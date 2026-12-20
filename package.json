@@ -1,0 +1,58 @@
+{
+  "name": "ketharune",
+  "version": "0.1.0",
+  "description": "Ketharune — local-first writing workshop for novels, screenplays, articles, worldbuilding, graphs, and SQL databases.",
+  "author": "Vestevi",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Vestevi/Ketharune",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vestevi/Ketharune.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vestevi/Ketharune/issues"
+  },
+  "keywords": [
+    "ketharune",
+    "writing",
+    "novel",
+    "screenplay",
+    "worldbuilding",
+    "knowledge-graph",
+    "sqlite",
+    "tauri",
+    "rust",
+    "react",
+    "local-first",
+    "offline"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.8",
+    "vite": "^6"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@valueerror/ltjs-core": "^0.3.0",
+    "@valueerror/ltjs-lang-ru": "^0.3.0",
+    "lucide-react": "^0.300.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.4.0"
+  }
+}

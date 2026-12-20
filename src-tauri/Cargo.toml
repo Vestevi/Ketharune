@@ -1,0 +1,37 @@
+[package]
+name = "ketharune"
+version = "0.1.0"
+description = "Ketharune - Local Writing and Worldbuilding Studio"
+edition = "2021"
+license = "GPL-3.0-only"
+rust-version = "1.82"
+authors = ["Vestevi"]
+repository = "https://github.com/Vestevi/Ketharune"
+homepage = "https://github.com/Vestevi/Ketharune"
+
+[lib]
+name = "ketharune_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+# Для работы с архивами (EPUB, DOCX, ODT)
+zip = "0.6"
+# Для экспорта в PDF
+printpdf = { version = "0.7", default-features = false }
+# Для подключения нейросети (OpenAI-совместимые API и Ollama)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+# Встроенная реляционная база данных SQLite 3 (SQL + визуальный конструктор)
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

@@ -1,0 +1,659 @@
+import { useDeferredValue, useMemo, useState } from 'react';
+import { useStore } from '../store/useStore';
+import { ChevronRight, ChevronDown, FileText, Folder, Plus, Trash2, FilePlus, FolderPlus, Download, Pin, Copy, ChevronsUpDown, CheckSquare, Merge, X, CalendarPlus, BookmarkPlus } from 'lucide-react';
+import {
+  BUILTIN_COLLECTIONS,
+  loadSmartCollections,
+  matchesCollection,
+  saveSmartCollections,
+  type SmartCollection,
+} from '../utils/customProperties';
+import type { Label, Node, Status } from '../types';
+import { nodeOwnWordCount, labelColor, projectWordCount, safeDocType, safeStatus, displayTitle, markDefaultTitle, uid, flattenDocuments } from '../utils/nodes';
+import { formatNumber, t } from '../i18n';
+import { showConfirm } from '../utils/dialog';
+import { useVirtualWindow } from './VirtualList';
+
+const STATUS_DOT: Record<Status, string> = {
+  idea: 'bg-yellow-400',
+  plan: 'bg-blue-400',
+  draft: 'bg-orange-400',
+  revision: 'bg-purple-400',
+  done: 'bg-emerald-500',
+};
+
+export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }) {
+  const currentProject = useStore((s) => s.currentProject);
+  const currentNode = useStore((s) => s.currentNode);
+  const selectNode = useStore((s) => s.selectNode);
+  const updateNode = useStore((s) => s.updateNode);
+  const addChild = useStore((s) => s.addChild);
+  const deleteNodeFromStore = useStore((s) => s.deleteNode);
+  const togglePin = useStore((s) => s.togglePin);
+  const duplicateNode = useStore((s) => s.duplicateNode);
+  const emptyTrash = useStore((s) => s.emptyTrash);
+  const moveNode = useStore((s) => s.moveNode);
+  const reparent = useStore((s) => s.reparent);
+  const moveToRoot = useStore((s) => s.moveToRoot);
+  const openOrCreateDailyNote = useStore((s) => s.openOrCreateDailyNote);
+  const defaultDocType = useStore((s) => s.defaultDocType);
+  const defaultStatus = useStore((s) => s.defaultStatus);
+  const lang = useStore((s) => s.language);
+  const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
+  const [showAddMenu, setShowAddMenu] = useState(false);
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<Status | 'all'>('all');
+  const [activeCollectionId, setActiveCollectionId] = useState<string>('all');
+  const [customCollections, setCustomCollections] = useState<SmartCollection[]>(() =>
+    loadSmartCollections(useStore.getState().currentProject?.id),
+  );
+  const deferredQuery = useDeferredValue(query);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<string | null>(null);
+  const [showTrash, setShowTrash] = useState(false);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameText, setRenameText] = useState('');
+  const [batchMode, setBatchMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+
+  const totalWordCount = useMemo(
+    () => (currentProject ? projectWordCount(currentProject.binder) : 0),
+    [currentProject?.binder],
+  );
+
+  // O(N) bottom-up subtree word rollup for folders
+  const subtreeWords = useMemo(() => {
+    const map = new Map<string, number>();
+    const walk = (list: Node[]): number => {
+      let sum = 0;
+      for (const n of list) {
+        const w = n.kind === 'folder' ? walk(n.children) : nodeOwnWordCount(n);
+        map.set(n.id, w);
+        sum += w;
+      }
+      return sum;
+    };
+    if (currentProject?.binder) walk(currentProject.binder);
+    return map;
+  }, [currentProject?.binder]);
+
+  const pinSet = useMemo(() => new Set(currentProject?.pins || []), [currentProject?.pins]);
+  const pinnedNodes = useMemo(() => {
+    const pins = currentProject?.pins;
+    if (!pins || pins.length === 0 || !currentProject?.binder) return [] as Node[];
+    const needed = new Set(pins);
+    const found = new Map<string, Node>();
+    const walk = (list: Node[]) => {
+      for (let i = 0; i < list.length && found.size < needed.size; i++) {
+        const n = list[i];
+        if (needed.has(n.id)) found.set(n.id, n);
+        if (n.children.length) walk(n.children);
+      }
+    };
+    walk(currentProject.binder);
+    return pins.map((id) => found.get(id)).filter((n): n is Node => !!n);
+  }, [currentProject?.pins, currentProject?.binder]);
+
+  // Flatten visible tree nodes into a virtualizable list so 20,000+ docs render only ~35 DOM rows!
+  const flatRows = useMemo(() => {
+    const binder = currentProject?.binder;
+    if (!binder) return [] as Array<{ node: Node; depth: number; hasChildren: boolean; isExpanded: boolean }>;
+    const q = deferredQuery.trim().toLowerCase();
+    const out: Array<{ node: Node; depth: number; hasChildren: boolean; isExpanded: boolean }> = [];
+
+    if (!q && statusFilter === 'all' && activeCollectionId === 'all') {
+      const walk = (list: Node[], depth: number) => {
+        for (let i = 0; i < list.length; i++) {
+          const n = list[i];
+          const hasChildren = n.children.length > 0;
+          const isExpanded = hasChildren && expandedNodes.has(n.id);
+          out.push({ node: n, depth, hasChildren, isExpanded });
+          if (isExpanded) walk(n.children, depth + 1);
+        }
+      };
+      walk(binder, 0);
+      return out;
+    }
+
+    const activeCollection =
+      [...BUILTIN_COLLECTIONS, ...customCollections].find((c) => c.id === activeCollectionId) ?? BUILTIN_COLLECTIONS[0];
+
+    // Filtered search mode (compute match memoized bottom-up in O(N))
+    const matchMemo = new Map<string, boolean>();
+    const doesMatch = (n: Node): boolean => {
+      const cached = matchMemo.get(n.id);
+      if (cached !== undefined) return cached;
+      const statusOk = statusFilter === 'all' || (n.kind === 'document' && n.status === statusFilter);
+      const colOk = activeCollection.id === 'all' || matchesCollection(n, activeCollection, displayTitle(n, lang));
+      let ok = statusOk && colOk && (!q || displayTitle(n, lang).toLowerCase().includes(q) || (q.length >= 2 && Boolean(n.content && n.content.toLowerCase().includes(q))));
+      if (!ok && n.children.length > 0) {
+        for (let i = 0; i < n.children.length; i++) {
+          if (doesMatch(n.children[i])) { ok = true; break; }
+        }
+      }
+      matchMemo.set(n.id, ok);
+      return ok;
+    };
+    const walkFiltered = (list: Node[], depth: number) => {
+      for (let i = 0; i < list.length; i++) {
+        const n = list[i];
+        if (!doesMatch(n)) continue;
+        const hasChildren = n.children.length > 0;
+        out.push({ node: n, depth, hasChildren, isExpanded: hasChildren });
+        if (hasChildren) walkFiltered(n.children, depth + 1);
+      }
+    };
+    walkFiltered(binder, 0);
+    return out;
+  }, [currentProject?.binder, expandedNodes, deferredQuery, statusFilter, activeCollectionId, customCollections, lang]);
+
+  const { containerRef: listRef, onScroll: onListScroll, range: vRange } = useVirtualWindow(flatRows.length, 36, 12);
+
+  if (!currentProject) return null;
+
+  const toggleExpand = (nodeId: string) => {
+    const next = new Set(expandedNodes);
+    if (next.has(nodeId)) next.delete(nodeId);
+    else next.add(nodeId);
+    setExpandedNodes(next);
+  };
+
+  const makeNode = (kind: 'document' | 'folder'): Node => ({
+    id: uid(kind === 'folder' ? 'folder' : 'doc'),
+    title: markDefaultTitle(kind === 'folder' ? 'Новая папка' : 'Новый документ'),
+    kind,
+    docType: safeDocType(defaultDocType),
+    content: '',
+    synopsis: '',
+    notes: '',
+    status: safeStatus(defaultStatus),
+    label: 'none',
+    include: true,
+    wordTarget: 0,
+    tags: [],
+    comments: [],
+    snapshots: [],
+    children: [],
+    origin: '',
+  });
+
+  const parentForNew = currentNode?.kind === 'folder' ? currentNode.id : null;
+
+  const createNewDocument = () => {
+    const node = makeNode('document');
+    addChild(parentForNew, node);
+    selectNode(node);
+    setShowAddMenu(false);
+    if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+  };
+
+  const createNewFolder = () => {
+    const node = makeNode('folder');
+    addChild(parentForNew, node);
+    selectNode(node);
+    setShowAddMenu(false);
+    if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+  };
+
+  const deleteNode = async (nodeId: string) => {
+    if (!(await showConfirm(t(lang, 'Удалить элемент? Он будет перемещён в корзину проекта.'), undefined, { danger: true, confirmLabel: t(lang, 'Подтвердить') }))) return;
+    deleteNodeFromStore(nodeId);
+  };
+
+  const toggleExpandAll = () => {
+    const allFolders: string[] = [];
+    const collect = (list: Node[]) => {
+      for (const n of list) {
+        if (n.children.length > 0) {
+          allFolders.push(n.id);
+          collect(n.children);
+        }
+      }
+    };
+    collect(currentProject.binder);
+    if (expandedNodes.size >= allFolders.length && allFolders.length > 0) {
+      setExpandedNodes(new Set());
+    } else {
+      setExpandedNodes(new Set(allFolders));
+    }
+  };
+
+  const toggleSelectId = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const batchApplyStatus = (st: Status) => {
+    selectedIds.forEach((id) => updateNode(id, { status: st }));
+  };
+
+  const batchApplyLabel = (lbl: Label) => {
+    selectedIds.forEach((id) => updateNode(id, { label: lbl }));
+  };
+
+  const mergeSelectedDocs = () => {
+    const docs = flattenDocuments(currentProject.binder).filter((d) => selectedIds.has(d.id));
+    if (docs.length < 2) return;
+    const merged: Node = {
+      ...makeNode('document'),
+      title: `${displayTitle(docs[0], lang)} (+${docs.length - 1})`,
+      content: docs.map((d) => `## ${displayTitle(d, lang)}\n\n${d.content}`).join('\n\n* * *\n\n'),
+      synopsis: docs.map((d) => d.synopsis).filter(Boolean).join(' · ').slice(0, 260),
+      tags: Array.from(new Set(docs.flatMap((d) => d.tags))),
+    };
+    addChild(null, merged);
+    selectNode(merged);
+    setSelectedIds(new Set());
+    setBatchMode(false);
+  };
+
+  const commitRename = () => {
+    if (renamingId && renameText.trim()) {
+      updateNode(renamingId, { title: renameText.trim() });
+    }
+    setRenamingId(null);
+  };
+
+  const renderFlatRow = (row: { node: Node; depth: number; hasChildren: boolean; isExpanded: boolean }) => {
+    const { node, depth, hasChildren, isExpanded } = row;
+    const isSelected = currentNode?.id === node.id;
+    const isFolder = node.kind === 'folder';
+    const wc = subtreeWords.get(node.id) ?? 0;
+    const isPinned = pinSet.has(node.id);
+    const isBatchChecked = selectedIds.has(node.id);
+
+    return (
+      <div
+        key={node.id}
+        draggable={!renamingId}
+        onDragStart={(e) => { setDragId(node.id); e.dataTransfer.effectAllowed = 'move'; }}
+        onDragEnd={() => { setDragId(null); setDropTarget(null); }}
+        onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); if (dragId && dragId !== node.id) setDropTarget(node.id); }}
+        onDragLeave={() => setDropTarget((t) => (t === node.id ? null : t))}
+        onDrop={(e) => {
+          e.preventDefault(); e.stopPropagation();
+          if (dragId && dragId !== node.id) {
+            const nest = node.kind === 'folder';
+            if (nest) reparent(dragId, node.id);
+            else moveNode(dragId, node.id);
+            setExpandedNodes((s) => new Set(s).add(node.id));
+          }
+          setDragId(null); setDropTarget(null);
+        }}
+        className={`flex items-center gap-1.5 px-3 h-9 cursor-pointer transition-colors group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSelected ? 'bg-accent/10 dark:bg-dark-accent/10' : ''} ${!node.include && !isFolder ? 'opacity-55' : ''} ${dragId === node.id ? 'opacity-40' : ''} ${dropTarget === node.id ? 'ring-2 ring-accent ring-inset' : ''}`}
+        style={{ paddingLeft: depth * 16 + 10 }}
+        onClick={(e) => {
+          if (batchMode || e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            if (!batchMode) setBatchMode(true);
+            toggleSelectId(node.id);
+            return;
+          }
+          selectNode(node);
+        }}
+        onDoubleClick={(e) => {
+          e.stopPropagation();
+          setRenamingId(node.id);
+          setRenameText(displayTitle(node, lang));
+        }}
+      >
+        {batchMode && (
+          <input
+            type="checkbox"
+            checked={isBatchChecked}
+            onChange={() => toggleSelectId(node.id)}
+            onClick={(e) => e.stopPropagation()}
+            className="accent-accent shrink-0"
+          />
+        )}
+        {hasChildren ? (
+          <button
+            onClick={(e) => { e.stopPropagation(); toggleExpand(node.id); }}
+            className="p-0.5 hover:bg-paper dark:hover:bg-dark-bg rounded"
+          >
+            {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </button>
+        ) : <div className="w-4" />}
+
+        {isFolder ? (
+          <Folder className="w-4 h-4 text-accent dark:text-dark-accent flex-shrink-0" />
+        ) : (
+          <FileText className="w-4 h-4 flex-shrink-0 text-ink-secondary dark:text-dark-text-secondary" />
+        )}
+
+        {renamingId === node.id ? (
+          <input
+            autoFocus
+            value={renameText}
+            onChange={(e) => setRenameText(e.target.value)}
+            onBlur={commitRename}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') commitRename();
+              if (e.key === 'Escape') setRenamingId(null);
+            }}
+            className="flex-1 text-sm bg-paper dark:bg-dark-bg border border-accent rounded px-1.5 py-0.5 outline-none min-w-0"
+          />
+        ) : (
+          <span className="flex-1 text-sm truncate" data-i18n-ignore>{displayTitle(node, lang) || t(lang, 'Без названия')}</span>
+        )}
+
+        {!isFolder && <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`} title={node.status} />}
+        {node.label !== 'none' && <div className={`w-2 h-2 rounded-full shrink-0 ${labelColor[node.label]}`} />}
+        {wc > 0 && <span className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary tabular-nums">{wc}</span>}
+
+        <button
+          onClick={(e) => { e.stopPropagation(); togglePin(node.id); }}
+          className={`${isPinned ? 'opacity-100 text-accent dark:text-dark-accent' : 'opacity-0 group-hover:opacity-100 text-ink-tertiary hover:text-accent'} p-1 hover:bg-accent/10 rounded transition-opacity`}
+          title={isPinned ? t(lang, 'Открепить') : t(lang, 'Закрепить')}
+        >
+          <Pin className="w-3 h-3" />
+        </button>
+        <button
+          onClick={(e) => { e.stopPropagation(); duplicateNode(node.id); }}
+          className="opacity-0 group-hover:opacity-100 p-1 hover:bg-paper dark:hover:bg-dark-bg rounded transition-opacity"
+          title={t(lang, 'Дублировать')}
+        >
+          <Copy className="w-3 h-3 text-ink-secondary dark:text-dark-text-secondary" />
+        </button>
+        {onExportNode && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onExportNode(node); }}
+            className="opacity-0 group-hover:opacity-100 p-1 hover:bg-accent/10 rounded transition-opacity"
+            title={t(lang, 'Экспорт элемента')}
+          >
+            <Download className="w-3 h-3 text-accent dark:text-dark-accent" />
+          </button>
+        )}
+        <button
+          onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
+          className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/10 rounded transition-opacity"
+          title={t(lang, 'Удалить в корзину')}
+        >
+          <Trash2 className="w-3 h-3 text-red-500" />
+        </button>
+      </div>
+    );
+  };
+
+  return (
+    <div
+      className="h-full flex flex-col bg-paper-surface dark:bg-dark-surface"
+      data-tutorial="binder"
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (e.key === 'F2' && currentNode && !renamingId) {
+          e.preventDefault();
+          setRenamingId(currentNode.id);
+          setRenameText(displayTitle(currentNode, lang));
+        }
+      }}
+    >
+      <div className="p-3 border-b border-border-light dark:border-dark-border space-y-2">
+        <div className="flex items-center justify-between gap-1">
+          <h2 className="font-semibold text-sm">{t(lang, 'Рукопись')}</h2>
+          <div className="flex items-center gap-0.5 relative">
+            <button
+              onClick={() => openOrCreateDailyNote()}
+              className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary hover:text-accent dark:hover:text-dark-accent"
+              title={t(lang, 'Заметка дня (Daily Note)')}
+            >
+              <CalendarPlus className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={toggleExpandAll}
+              className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary"
+              title={t(lang, 'Развернуть / свернуть всё')}
+            >
+              <ChevronsUpDown className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={() => { setBatchMode((v) => !v); setSelectedIds(new Set()); }}
+              className={`p-1.5 rounded-lg transition-colors ${batchMode ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary'}`}
+              title={t(lang, 'Пакетный выбор')}
+            >
+              <CheckSquare className="w-3.5 h-3.5" />
+            </button>
+            <button onClick={() => setShowAddMenu(!showAddMenu)} className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated transition-colors" title={t(lang, 'Добавить')}>
+              <Plus className="w-4 h-4" />
+            </button>
+            {showAddMenu && (
+              <div className="absolute right-0 top-8 w-48 bg-paper dark:bg-dark-bg rounded-lg shadow-lg border border-border-light dark:border-dark-border z-20">
+                <button onClick={createNewDocument} className="w-full px-4 py-2 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2 rounded-t-lg">
+                  <FilePlus className="w-4 h-4" /><span className="text-sm">{t(lang, 'Новый документ')}</span>
+                </button>
+                <button onClick={createNewFolder} className="w-full px-4 py-2 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2 rounded-b-lg">
+                  <FolderPlus className="w-4 h-4" /><span className="text-sm">{t(lang, 'Новая папка')}</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, 'Поиск по рукописи...')} className="input text-xs py-1.5" />
+        <div className="flex items-center gap-1 flex-wrap">
+          {([...BUILTIN_COLLECTIONS, ...customCollections]).map((col) => (
+            <button
+              key={col.id}
+              onClick={() => setActiveCollectionId(col.id)}
+              className={`px-1.5 py-0.5 rounded text-[10px] transition-colors flex items-center gap-0.5 ${
+                activeCollectionId === col.id
+                  ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium'
+                  : 'bg-paper-elevated/70 dark:bg-dark-elevated/70 text-ink-secondary hover:text-ink'
+              }`}
+            >
+              <span>{col.builtin ? t(lang, col.name) : col.name}</span>
+              {!col.builtin && (
+                <X
+                  className="w-2.5 h-2.5 opacity-70 hover:opacity-100"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const next = customCollections.filter((c) => c.id !== col.id);
+                    setCustomCollections(next);
+                    saveSmartCollections(currentProject.id, next);
+                    if (activeCollectionId === col.id) setActiveCollectionId('all');
+                  }}
+                />
+              )}
+            </button>
+          ))}
+          {(query.trim() || statusFilter !== 'all') && (
+            <button
+              onClick={() => {
+                const name = query.trim() || t(lang, statusFilter);
+                const next: SmartCollection[] = [
+                  ...customCollections,
+                  {
+                    id: uid('col'),
+                    name,
+                    query: query.trim() || undefined,
+                    statuses: statusFilter !== 'all' ? [statusFilter] : undefined,
+                  },
+                ];
+                setCustomCollections(next);
+                saveSmartCollections(currentProject.id, next);
+              }}
+              className="px-1.5 py-0.5 rounded text-[10px] border border-dashed border-accent/50 text-accent dark:text-dark-accent hover:bg-accent/10 flex items-center gap-0.5"
+              title={t(lang, 'Сохранить коллекцию')}
+            >
+              <BookmarkPlus className="w-2.5 h-2.5" />
+              <span>{t(lang, 'Коллекция')}</span>
+            </button>
+          )}
+        </div>
+        <div className="flex items-center gap-1 flex-wrap">
+          {(['all', 'idea', 'plan', 'draft', 'revision', 'done'] as const).map((st) => (
+            <button
+              key={st}
+              onClick={() => setStatusFilter(st)}
+              className={`px-1.5 py-0.5 rounded text-[10px] flex items-center gap-1 transition-colors ${
+                statusFilter === st
+                  ? 'bg-accent/15 text-accent dark:text-dark-accent font-medium'
+                  : 'text-ink-tertiary hover:bg-paper-elevated dark:hover:bg-dark-elevated'
+              }`}
+            >
+              {st !== 'all' && <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[st]}`} />}
+              <span>{st === 'all' ? t(lang, 'Все') : st === 'idea' ? t(lang, 'Идея') : st === 'plan' ? t(lang, 'План') : st === 'draft' ? t(lang, 'Черновик') : st === 'revision' ? t(lang, 'Правка') : t(lang, 'Готово')}</span>
+            </button>
+          ))}
+        </div>
+        {batchMode && selectedIds.size > 0 && (
+          <div className="p-2 rounded-lg bg-accent/8 border border-accent/25 space-y-1.5 text-[11px]">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">{t(lang, 'Выбрано:')} {selectedIds.size}</span>
+              <button onClick={() => { setSelectedIds(new Set()); setBatchMode(false); }} className="p-0.5"><X className="w-3 h-3" /></button>
+            </div>
+            <div className="flex flex-wrap gap-1">
+              <select
+                defaultValue=""
+                onChange={(e) => { if (e.target.value) batchApplyStatus(e.target.value as Status); e.target.value = ''; }}
+                className="input text-[11px] py-0.5 px-1.5 w-auto"
+              >
+                <option value="">{t(lang, 'Статус...')}</option>
+                <option value="idea">{t(lang, 'Идея')}</option>
+                <option value="plan">{t(lang, 'План')}</option>
+                <option value="draft">{t(lang, 'Черновик')}</option>
+                <option value="revision">{t(lang, 'Правка')}</option>
+                <option value="done">{t(lang, 'Готово')}</option>
+              </select>
+              <select
+                defaultValue=""
+                onChange={(e) => { if (e.target.value) batchApplyLabel(e.target.value as Label); e.target.value = ''; }}
+                className="input text-[11px] py-0.5 px-1.5 w-auto"
+              >
+                <option value="">{t(lang, 'Метка...')}</option>
+                <option value="none">{t(lang, 'Нет')}</option>
+                <option value="red">{t(lang, 'Красный')}</option>
+                <option value="orange">{t(lang, 'Оранжевый')}</option>
+                <option value="gold">{t(lang, 'Золотой')}</option>
+                <option value="green">{t(lang, 'Зелёный')}</option>
+                <option value="blue">{t(lang, 'Синий')}</option>
+                <option value="violet">{t(lang, 'Фиолетовый')}</option>
+              </select>
+              {selectedIds.size >= 2 && (
+                <button
+                  onClick={mergeSelectedDocs}
+                  className="px-2 py-0.5 rounded bg-accent text-white flex items-center gap-1"
+                  title={t(lang, 'Объединить документы')}
+                >
+                  <Merge className="w-3 h-3" />
+                  <span>{t(lang, 'Слить')}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div
+        ref={listRef}
+        onScroll={onListScroll}
+        className="flex-1 overflow-y-auto custom-scrollbar py-1"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => { e.preventDefault(); if (dragId) moveToRoot(dragId); setDragId(null); setDropTarget(null); }}
+      >
+        {pinnedNodes.length > 0 && !query.trim() && (
+          <div className="mb-2 pb-2 border-b border-border-light/70 dark:border-dark-border/70">
+            <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-tertiary dark:text-dark-text-tertiary flex items-center gap-1">
+              <Pin className="w-3 h-3 text-accent dark:text-dark-accent" />
+              <span>{t(lang, 'Закреплённые')}</span>
+            </div>
+            {pinnedNodes.map((pn) => {
+              const isSel = currentNode?.id === pn.id;
+              return (
+                <div
+                  key={`pin-${pn.id}`}
+                  onClick={() => selectNode(pn)}
+                  className={`flex items-center gap-2 px-3 py-1.5 cursor-pointer text-xs group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSel ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}
+                >
+                  {pn.kind === 'folder' ? <Folder className="w-3.5 h-3.5 text-accent dark:text-dark-accent flex-shrink-0" /> : <FileText className="w-3.5 h-3.5 flex-shrink-0 text-ink-secondary dark:text-dark-text-secondary" />}
+                  <span className="flex-1 truncate" data-i18n-ignore>{displayTitle(pn, lang) || t(lang, 'Без названия')}</span>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); togglePin(pn.id); }}
+                    className="opacity-0 group-hover:opacity-100 text-ink-tertiary hover:text-red-500"
+                    title={t(lang, 'Открепить')}
+                  >
+                    ✕
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {vRange.topPad > 0 && <div style={{ height: vRange.topPad }} />}
+        {flatRows.slice(vRange.start, vRange.end).map((row) => renderFlatRow(row))}
+        {vRange.bottomPad > 0 && <div style={{ height: vRange.bottomPad }} />}
+        {currentProject.binder.length === 0 && (
+          <div className="p-8 text-center text-ink-secondary dark:text-dark-text-secondary">
+            <FileText className="w-12 h-12 mx-auto mb-3 opacity-50" />
+            <p className="text-sm mb-2">{t(lang, 'Нет документов')}</p>
+            <p className="text-xs">{t(lang, 'Нажмите + чтобы создать')}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="p-4 border-t border-border-light dark:border-dark-border text-xs text-ink-secondary dark:text-dark-text-secondary">
+        <div className="flex justify-between mb-2">
+          <span>{t(lang, 'Всего:')}</span>
+          <span className="font-medium">
+            {formatNumber(lang, totalWordCount)} {t(lang, 'слов')}
+          </span>
+        </div>
+        {currentProject.trash.length > 0 && (
+          <div>
+            <button
+              onClick={() => setShowTrash((v) => !v)}
+              className="w-full text-left text-xs px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+            >
+              {t(lang, 'Корзина')} ({currentProject.trash.length}) {showTrash ? '▾' : '▸'}
+            </button>
+            {showTrash && (
+              <div className="mt-1 space-y-1">
+                <div className="max-h-40 overflow-auto custom-scrollbar space-y-1">
+                  {currentProject.trash.map((item) => (
+                    <div key={item.id} className="flex items-center gap-1 px-2 py-1 rounded bg-paper dark:bg-dark-bg">
+                      <span className="flex-1 truncate" data-i18n-ignore>{displayTitle(item, lang) || t(lang, 'Без названия')}</span>
+                      <button
+                        onClick={() => {
+                          const trash = currentProject.trash.filter((x) => x.id !== item.id);
+                          const binder = [...currentProject.binder, item];
+                          useStore.getState().updateProject({ trash, binder });
+                        }}
+                        className="text-accent dark:text-dark-accent text-[11px]"
+                        title={t(lang, 'Восстановить')}
+                      >
+                        ↩
+                      </button>
+                      <button
+                        onClick={() => useStore.getState().updateProject({ trash: currentProject.trash.filter((x) => x.id !== item.id) })}
+                        className="text-red-500 text-[11px]"
+                        title={t(lang, 'Удалить навсегда')}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={async () => {
+                    if (await showConfirm(t(lang, 'Очистить корзину навсегда? Это действие нельзя отменить.'), undefined, { danger: true, confirmLabel: t(lang, 'Подтвердить') })) {
+                      emptyTrash();
+                    }
+                  }}
+                  className="w-full text-[11px] py-1 px-2 rounded bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                >
+                  {t(lang, 'Очистить корзину')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {showAddMenu && <div className="fixed inset-0 z-0" onClick={() => setShowAddMenu(false)} />}
+    </div>
+  );
+}

@@ -1,0 +1,44 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/.kotlin/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/app/src/main/assets/
+src-tauri/gen/android/app/src/main/jniLibs/
+src-tauri/gen/android/local.properties
+src-tauri/.cargo/config.toml
+
+# Release binaries (uploaded via GitHub Releases)
+*.exe
+*.msi
+*.apk
+*.aab
+*.idsig
+*.deb
+*.rpm
+*.AppImage
+*.so
+Ketharune portable windows*/
+Ketharune portable windows*.zip
+
+# Signing keys and local environment
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+key.properties
+keystore.properties
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/

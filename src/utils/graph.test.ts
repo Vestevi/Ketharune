@@ -1,0 +1,252 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildGraph, extractLinks, extractTags, normalizeTitle,
+  connectedComponents, pageRank, analyze, computeLayout,
+  localGraph, localDepths, shortestPath, detectCommunities,
+  degreeStats, betweenness, closeness, commonNeighbors,
+  betweennessAdaptive, harmonicCloseness, diagnose, findUnlinkedMentions,
+} from './graph.ts';
+import type { GraphModel, GNode, GEdge } from './graph.ts';
+import type { Node } from '../types/index.ts';
+
+function n(id: string, extra: Partial<GNode> = {}): GNode {
+  return { id, title: id, kind: 'doc', docId: id, tags: [], folder: '', degree: 0, x: 0, y: 0, ...extra };
+}
+function model(nodes: GNode[], edges: Array<[string, string, 'link' | 'tag']>): GraphModel {
+  const byId = new Map(nodes.map((x) => [x.id, x]));
+  const es: GEdge[] = edges.map(([s, t, k], i) => ({ id: `${k}:${s}->${t}:${i}`, source: s, target: t, kind: k }));
+  for (const e of es) { byId.get(e.source)!.degree++; byId.get(e.target)!.degree++; }
+  return { nodes, edges: es, byId };
+}
+
+test('empty graph', () => {
+  const m = model([], []);
+  assert.deepEqual(connectedComponents(m), []);
+  assert.equal(pageRank(m).size, 0);
+  const a = analyze(m, detectCommunities(m));
+  assert.equal(a.components.length, 0);
+  assert.equal(a.top.length, 0);
+  assert.equal(a.isolated.length, 0);
+});
+
+test('single node', () => {
+  const m = model([n('a')], []);
+  assert.deepEqual(connectedComponents(m), [['a']]);
+  assert.equal(pageRank(m).get('a'), 1);
+  assert.equal(analyze(m, detectCommunities(m)).isolated.length, 1);
+});
+
+test('two disconnected components', () => {
+  const m = model([n('a'), n('b'), n('c'), n('d')], [['a', 'b', 'link'], ['c', 'd', 'link']]);
+  const comps = connectedComponents(m);
+  assert.equal(comps.length, 2);
+  assert.deepEqual(comps.map((c) => c.length).sort(), [2, 2]);
+});
+
+test('isolated detection ignores tags/ghosts', () => {
+  const m = model([n('a'), n('b'), n('t', { kind: 'tag' }), n('g', { kind: 'ghost' })], [['a', 't', 'tag']]);
+  const iso = analyze(m, detectCommunities(m)).isolated.map((x) => x.id);
+  assert.deepEqual(iso.sort(), ['b']);
+});
+
+test('directed pagerank flows to targets and sums to 1', () => {
+  const m = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['a', 'c', 'link']]);
+  const r = pageRank(m);
+  const sum = [...r.values()].reduce((x, y) => x + y, 0);
+  assert.ok(Math.abs(sum - 1) < 1e-6, `sum=${sum}`);
+  assert.ok(r.get('b')! > r.get('a')!, 'targets outrank source');
+  assert.ok(r.get('c')! > r.get('a')!);
+});
+
+test('pagerank handles dangling nodes', () => {
+  const m = model([n('a'), n('b')], [['a', 'b', 'link']]);
+  const r = pageRank(m);
+  assert.ok(Math.abs([...r.values()].reduce((x, y) => x + y, 0) - 1) < 1e-6);
+});
+
+test('extract links and tags', () => {
+  assert.deepEqual(extractLinks('see [[A]] and [[B|alias]] and [[C#sec]]'), ['A', 'B', 'C']);
+  assert.deepEqual(extractTags('text #one #two, #three.'), ['one', 'two', 'three']);
+  assert.equal(normalizeTitle('  Hello   World '), 'hello world');
+  assert.equal(normalizeTitle('\u200BГлава 1'), 'глава 1');
+});
+
+test('buildGraph dedups duplicate links and creates ghosts', () => {
+  const binder = [
+    { id: 'd1', title: 'Alpha', kind: 'document', content: '[[Beta]] [[Beta]] [[Missing]] #tag1', children: [], tags: [] },
+    { id: 'd2', title: 'Beta', kind: 'document', content: '', children: [], tags: [] },
+  ] as any;
+  const m = buildGraph(binder, { includeTags: true, includeGhosts: true });
+  const linkEdges = m.edges.filter((e) => e.kind === 'link');
+  assert.equal(linkEdges.filter((e) => e.source === 'd1' && e.target === 'd2').length, 1);
+  assert.ok(m.byId.has('ghost:missing'));
+  assert.ok(m.byId.has('tag:tag1'));
+});
+
+test('buildGraph without ghosts omits unresolved', () => {
+  const binder = [{ id: 'd1', title: 'A', kind: 'document', content: '[[Nope]]', children: [], tags: [] }] as any;
+  const m = buildGraph(binder, { includeTags: false, includeGhosts: false });
+  assert.equal(m.nodes.length, 1);
+});
+
+test('shortest path and no path', () => {
+  const m = model([n('a'), n('b'), n('c'), n('x')], [['a', 'b', 'link'], ['b', 'c', 'link']]);
+  assert.deepEqual(shortestPath(m, 'a', 'c'), ['a', 'b', 'c']);
+  assert.equal(shortestPath(m, 'a', 'x'), null);
+  assert.deepEqual(shortestPath(m, 'a', 'a'), ['a']);
+});
+
+test('local graph depth and direction', () => {
+  const m = model([n('a'), n('b'), n('c'), n('d')], [['a', 'b', 'link'], ['b', 'c', 'link'], ['c', 'd', 'link']]);
+  const sub = localGraph(m, 'a', 2, 'out');
+  assert.deepEqual(sub.nodes.map((x) => x.id).sort(), ['a', 'b', 'c']);
+  const dep = localDepths(m, 'a', 3, 'out');
+  assert.equal(dep.get('a'), 0);
+  assert.equal(dep.get('b'), 1);
+  assert.equal(dep.get('c'), 2);
+  assert.equal(dep.get('d'), 3);
+});
+
+test('communities separate two cliques', () => {
+  const m = model([n('a'), n('b'), n('c'), n('x'), n('y'), n('z')], [
+    ['a', 'b', 'link'], ['b', 'c', 'link'], ['a', 'c', 'link'],
+    ['x', 'y', 'link'], ['y', 'z', 'link'], ['x', 'z', 'link'],
+  ]);
+  const c = detectCommunities(m);
+  assert.equal(c.get('a'), c.get('b'));
+  assert.equal(c.get('b'), c.get('c'));
+  assert.equal(c.get('x'), c.get('y'));
+  assert.notEqual(c.get('a'), c.get('x'));
+});
+
+test('radial layout centers the root and is deterministic', () => {
+  const m = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['a', 'c', 'link']]);
+  const l1 = computeLayout(m, 'radial', 800, 600, 'a', detectCommunities(m));
+  const l2 = computeLayout(m, 'radial', 800, 600, 'a', detectCommunities(m));
+  assert.deepEqual(l1, l2);
+  assert.equal(l1.a.x, 400);
+  assert.equal(l1.a.y, 300);
+  assert.notEqual(l1.b.x, l1.c.x);
+});
+
+test('hierarchical layout assigns distinct levels', () => {
+  const m = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['b', 'c', 'link']]);
+  const l = computeLayout(m, 'hierarchical', 800, 600, 'a', detectCommunities(m));
+  assert.ok(l.a.y < l.b.y && l.b.y < l.c.y);
+});
+
+test('clustered layout places every node', () => {
+  const m = model([n('a'), n('b'), n('x'), n('y')], [['a', 'b', 'link'], ['x', 'y', 'link']]);
+  const l = computeLayout(m, 'clustered', 800, 600, null, detectCommunities(m));
+  for (const id of ['a', 'b', 'x', 'y']) assert.ok(l[id]);
+  assert.ok(Math.hypot(l.a.x - l.b.x, l.a.y - l.b.y) < Math.hypot(l.a.x - l.x.x, l.a.y - l.x.y));
+});
+
+test('force layout returns empty (handled by simulation)', () => {
+  const m = model([n('a')], []);
+  assert.deepEqual(computeLayout(m, 'force', 800, 600, null, detectCommunities(m)), {});
+});
+
+test('degree stats in/out', () => {
+  const m = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['a', 'c', 'link']]);
+  const d = degreeStats(m);
+  assert.equal(d.get('a')!.out, 2);
+  assert.equal(d.get('a')!.in, 0);
+  assert.equal(d.get('b')!.in, 1);
+  assert.equal(d.get('b')!.out, 0);
+});
+
+test('betweenness ranks the star center highest', () => {
+  const m = model([n('c'), n('a'), n('b'), n('d')], [['c', 'a', 'link'], ['c', 'b', 'link'], ['c', 'd', 'link']]);
+  const bc = betweenness(m);
+  const vals = [...bc.entries()].sort((x, y) => y[1] - x[1]);
+  assert.equal(vals[0][0], 'c');
+  assert.ok(vals[0][1] > 0);
+});
+
+test('betweenness is skipped above the node cap', () => {
+  const nodes = Array.from({ length: 30 }, (_, i) => n('n' + i));
+  const m = model(nodes, []);
+  assert.equal(betweenness(m, 10).size, 0);
+});
+
+test('closeness is higher for central nodes', () => {
+  const m = model([n('c'), n('a'), n('b')], [['c', 'a', 'link'], ['c', 'b', 'link']]);
+  const cl = closeness(m);
+  assert.ok(cl.get('c')! > cl.get('a')!);
+});
+
+test('common neighbors', () => {
+  const m = model([n('a'), n('b'), n('x'), n('y')], [['a', 'x', 'link'], ['b', 'x', 'link'], ['a', 'y', 'link']]);
+  const c = commonNeighbors(m, 'a', 'b').map((x) => x.id);
+  assert.deepEqual(c, ['x']);
+});
+
+test('layout after adding a node includes it', () => {
+  const m = model([n('a'), n('b')], [['a', 'b', 'link']]);
+  const l1 = computeLayout(m, 'radial', 800, 600, 'a', detectCommunities(m));
+  const m2 = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['a', 'c', 'link']]);
+  const l2 = computeLayout(m2, 'radial', 800, 600, 'a', detectCommunities(m2));
+  assert.ok(l1.c === undefined);
+  assert.ok(l2.c);
+});
+test('adaptive betweenness is exact on small graphs', () => {
+  const m = model([n('a'), n('b'), n('c')], [['a', 'b', 'link'], ['a', 'c', 'link']]);
+  const r = betweennessAdaptive(m);
+  assert.equal(r.approximate, false);
+  assert.ok(r.scores.get('a')! > 0);
+});
+
+test('adaptive betweenness samples deterministically on large graphs', () => {
+  const nodes = Array.from({ length: 900 }, (_, i) => n('n' + i));
+  const edges: Array<[string, string, 'link']> = [];
+  for (let i = 1; i < 900; i++) edges.push(['n' + (i - 1), 'n' + i, 'link']);
+  const m = model(nodes, edges);
+  const a = betweennessAdaptive(m, 100, 50);
+  const b = betweennessAdaptive(m, 100, 50);
+  assert.equal(a.approximate, true);
+  assert.deepEqual([...a.scores], [...b.scores]);
+});
+
+test('harmonic closeness works across disconnected components', () => {
+  const m = model([n('a'), n('b'), n('x'), n('y')], [['a', 'b', 'link'], ['x', 'y', 'link']]);
+  const r = harmonicCloseness(m);
+  assert.equal(r.approximate, false);
+  assert.ok(r.scores.get('a')! > 0);
+  assert.ok(r.scores.get('x')! > 0);
+});
+
+test('diagnose reports structural facts', () => {
+  const m = model([n('a'), n('b'), n('g', { kind: 'ghost' })], [['a', 'b', 'link'], ['a', 'b', 'link']]);
+  const d = diagnose(m);
+  assert.equal(d.unresolved, 1);
+  assert.equal(d.duplicateEdges, 1);
+  assert.equal(d.isolated, 0);
+  const clean = diagnose(model([n('a'), n('b')], [['a', 'b', 'link']]), 'en');
+  assert.equal(clean.notes[0], 'No structural problems found.');
+});
+
+test('approximate harmonic closeness covers all nodes and tracks exact ordering', () => {
+  const m = model([n('a'), n('b'), n('c'), n('d'), n('e'), n('f')], [['a','b','link'],['b','c','link'],['c','d','link'],['d','e','link'],['e','f','link']]);
+  const approx = harmonicCloseness(m, 2, 3);
+  const exact = harmonicCloseness(m, 100, 3);
+  assert.equal(approx.approximate, true);
+  for (const id of ['a','b','c','d','e','f']) assert.ok(approx.scores.get(id)! > 0, id);
+  assert.ok(approx.scores.get('c')! > approx.scores.get('a')!);
+  assert.ok(exact.scores.get('c')! > exact.scores.get('a')!);
+});
+
+test('findUnlinkedMentions finds plain mentions and skips existing wiki-links', () => {
+  const mk = (id: string, title: string, content: string): Node => ({
+    id, title, kind: 'document', docType: 'prose', content, synopsis: '', notes: '',
+    status: 'draft', label: 'none', tags: [], comments: [], snapshots: [], children: [],
+    wordTarget: 0, include: true, origin: '',
+  });
+  const target = mk('t1', 'Северный маяк', '');
+  const dLinked = mk('d1', 'Глава 1', 'Мы видели [[Северный маяк]] в тумане.');
+  const dPlain = mk('d2', 'Глава 2', 'Вдалеке виднелся Северный маяк на мысу.');
+  const mentions = findUnlinkedMentions([target, dLinked, dPlain], target);
+  assert.equal(mentions.length, 1);
+  assert.equal(mentions[0].sourceId, 'd2');
+});

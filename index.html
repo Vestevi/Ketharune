@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/Ketharune icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ketharune — Писательская Мастерская</title>
+    <script>
+      try {
+        const raw = localStorage.getItem('ketharune.settings');
+        if (raw) {
+          const s = JSON.parse(raw);
+          const root = document.documentElement;
+          if (['current', 'new', 'studio', 'zen', 'cyber'].includes(s.design)) root.dataset.design = s.design;
+          if (s.theme === 'dark') root.classList.add('dark');
+          else if (s.theme === 'sepia') root.classList.add('sepia');
+          if (typeof s.language === 'string' && s.language) root.lang = s.language;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

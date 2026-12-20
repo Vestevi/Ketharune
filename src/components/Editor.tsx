@@ -1,0 +1,1913 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { invoke } from '@tauri-apps/api/core';
+import { useStore } from '../store/useStore';
+import { X, Search, Type, BarChart3, Sparkles, Trash2, Printer, ChevronUp, ChevronDown, Loader2, Bold, Italic, Heading1, Heading2, Heading3, Quote, List, Minus, Link2, Wand2, Eye, Volume2, Square, Columns, MessageSquarePlus, Headphones, Highlighter, FileText, SpellCheck, Strikethrough, CheckSquare, Table, Scissors, ListTree, GitCompare, Settings, Copy, Info, Lightbulb, AlertTriangle, Check, CaseSensitive, BookOpen } from 'lucide-react';
+import { ConfirmDeleteButton } from './ConfirmDeleteButton';
+import { AmbientSoundControls, useAmbientState, useMusicPlayerState } from './AmbientSoundPopover';
+import { ProofreadingPopover } from './ProofreadingPopover';
+import { SlashCommandMenu, filterSlashCommands, type SlashCommandItem } from './SlashCommandMenu';
+import {
+  addWordToPersonalDictionary,
+  extractProjectWhitelist,
+  loadPersonalDictionary,
+  removeWordFromPersonalDictionary,
+  type SpellProfile,
+} from '../utils/spellcheckPro';
+import { ambientAudio } from '../utils/ambientAudio';
+import type { StyleReport } from '../types';
+import { countWords, displayTitle, displayTitleStr, findNodeInTree, flattenDocuments, uid } from '../utils/nodes';
+import {
+  renderMarkdownBlocks,
+  extractActiveWikiQuery,
+  extractActiveSlashQuery,
+  extractHeadings,
+  toggleCheckboxAtLine,
+  smartTypograph,
+  transformCase,
+  type InlineToken,
+  type MarkdownBlock,
+  type CalloutVariant,
+} from '../utils/markdown';
+import { computeWordDiff } from '../utils/wordDiff';
+import { normalizeTitle } from '../utils/graph';
+import { aiChat, buildConfig, isAiConfigured } from '../utils/ai';
+import { t, trBackend } from '../i18n';
+import { showAlert } from '../utils/dialog';
+import { checkGrammar, type GrammarIssue } from '../utils/grammarEngine';
+import { getFontFamilyCss } from '../utils/fonts';
+
+function buildByteToCharMap(text: string): Int32Array {
+  let totalBytes = 0;
+  for (let i = 0; i < text.length; ) {
+    const cp = text.codePointAt(i)!;
+    totalBytes += cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4;
+    i += cp > 0xffff ? 2 : 1;
+  }
+  const map = new Int32Array(totalBytes + 1);
+  let b = 0;
+  for (let i = 0; i < text.length; ) {
+    const cp = text.codePointAt(i)!;
+    const charLen = cp > 0xffff ? 2 : 1;
+    const byteLen = cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4;
+    for (let k = 0; k < byteLen; k++) map[b + k] = i;
+    b += byteLen;
+    i += charLen;
+  }
+  map[totalBytes] = text.length;
+  return map;
+}
+
+function byteOffsetToChar(map: Int32Array, byteOffset: number): number {
+  if (byteOffset <= 0) return 0;
+  if (byteOffset >= map.length) return map[map.length - 1];
+  return map[byteOffset];
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function Editor() {
+  const currentNode = useStore((s) => s.currentNode);
+  const updateNode = useStore((s) => s.updateNode);
+  const focusMode = useStore((s) => s.focusMode);
+  const toggleFocusMode = useStore((s) => s.toggleFocusMode);
+  const editorFont = useStore((s) => s.editorFont);
+  const editorFontSize = useStore((s) => s.editorFontSize);
+  const typewriter = useStore((s) => s.typewriter);
+  const toggleTypewriter = useStore((s) => s.toggleTypewriter);
+  const lineHeight = useStore((s) => s.lineHeight);
+  const contentWidth = useStore((s) => s.contentWidth);
+  const spellcheck = useStore((s) => s.spellcheck);
+  const analysisCreative = useStore((s) => s.analysisCreative);
+  const analysisScripted = useStore((s) => s.analysisScripted);
+  const useGrammarEngine = useStore((s) => s.useGrammarEngine);
+  const analysisLanguage = useStore((s) => s.analysisLanguage);
+  const aiBaseUrl = useStore((s) => s.aiBaseUrl);
+  const aiApiKey = useStore((s) => s.aiApiKey);
+  const aiModel = useStore((s) => s.aiModel);
+  const jumpTo = useStore((s) => s.jumpTo);
+  const setView = useStore((s) => s.setView);
+  const pendingJump = useStore((s) => s.pendingJump);
+  const clearJump = useStore((s) => s.clearJump);
+  const projectId = useStore((s) => s.currentProject?.id ?? null);
+  const binderStructureVersion = useStore((s) => s.binderStructureVersion);
+  const selectNode = useStore((s) => s.selectNode);
+  const setEditorSelection = useStore((s) => s.setEditorSelection);
+  const editorSelection = useStore((s) => s.editorSelection);
+  const splitDocId = useStore((s) => s.splitDocId);
+  const setSplitDocId = useStore((s) => s.setSplitDocId);
+  const openTabIds = useStore((s) => s.openTabIds);
+  const openDocTab = useStore((s) => s.openDocTab);
+  const closeDocTab = useStore((s) => s.closeDocTab);
+  const splitNodeAtOffset = useStore((s) => s.splitNodeAtOffset);
+  const openSettings = useStore((s) => s.openSettings);
+  const lang = useStore((s) => s.language);
+  const ambientState = useAmbientState();
+  const ambientActive = !ambientState.muted && Object.values(ambientState.volumes).some((v) => v > 0.01);
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const findInputRef = useRef<HTMLInputElement>(null);
+  const ambientRef = useRef<HTMLDivElement>(null);
+  const grammarRef = useRef<HTMLDivElement>(null);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  // Detect virtual keyboard height via visualViewport
+  useEffect(() => {
+    if (!window.visualViewport) return;
+    const vv = window.visualViewport;
+    const onResize = () => {
+      const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      setKeyboardHeight(kb > 100 ? kb : 0);
+    };
+    vv.addEventListener('resize', onResize);
+    vv.addEventListener('scroll', onResize);
+    onResize();
+    return () => {
+      vv.removeEventListener('resize', onResize);
+      vv.removeEventListener('scroll', onResize);
+    };
+  }, []);
+
+  const [findOpen, setFindOpen] = useState(false);
+  const [findText, setFindText] = useState('');
+  const [replaceText, setReplaceText] = useState('');
+  const [findCase, setFindCase] = useState(false);
+  const [findWhole, setFindWhole] = useState(false);
+  const [findRegex, setFindRegex] = useState(false);
+  const [matchIdx, setMatchIdx] = useState(0);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewMode, setPreviewMode] = useState<'edit' | 'split' | 'read'>('edit');
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [trackBaseline, setTrackBaseline] = useState<{ nodeId: string; text: string } | null>(null);
+  const [caseMenuOpen, setCaseMenuOpen] = useState(false);
+  const [slashQuery, setSlashQuery] = useState<{ query: string; start: number } | null>(null);
+  const [slashIndex, setSlashIndex] = useState(0);
+  const [copiedCodeIdx, setCopiedCodeIdx] = useState<string | null>(null);
+  const [styleHighlightOpen, setStyleHighlightOpen] = useState(false);
+  const [ambientOpen, setAmbientOpen] = useState(false);
+  const [grammarOpen, setGrammarOpen] = useState(false);
+  const [commentDraft, setCommentDraft] = useState<{ quote: string; body: string } | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const [wikiQuery, setWikiQuery] = useState<{ query: string; start: number } | null>(null);
+  const [wikiIndex, setWikiIndex] = useState(0);
+  const [score, setScore] = useState<number | null>(null);
+  const [styleOpen, setStyleOpen] = useState(false);
+  const [issues, setIssues] = useState<GrammarIssue[]>([]);
+  const [ltBusy, setLtBusy] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [spellProfile, setSpellProfile] = useState<SpellProfile>(() => {
+    try {
+      const saved = localStorage.getItem('ketharune.spell.profile');
+      if (saved === 'strict' || saved === 'standard' || saved === 'literary' || saved === 'orthography') return saved;
+    } catch { /* ignore */ }
+    return 'standard';
+  });
+  const [restoreYo, setRestoreYo] = useState<boolean>(() => {
+    try { return localStorage.getItem('ketharune.spell.yo') === '1'; } catch { return false; }
+  });
+  const [personalDict, setPersonalDict] = useState<string[]>(() => loadPersonalDictionary());
+  const [ignoredWords, setIgnoredWords] = useState<string[]>([]);
+  const [spellTick, setSpellTick] = useState(0);
+  const musicState = useMusicPlayerState();
+
+  const aiReady = isAiConfigured({ aiBaseUrl, aiApiKey, aiModel });
+
+  // Key on binderStructureVersion + projectId so typing content NEVER rebuilds the 20,000-doc map!
+  const allDocs = useMemo(() => {
+    void binderStructureVersion;
+    void projectId;
+    const b = useStore.getState().currentProject?.binder;
+    return b ? flattenDocuments(b) : [];
+  }, [binderStructureVersion, projectId]);
+
+  const docByNormTitle = useMemo(() => {
+    const map = new Map<string, (typeof allDocs)[number]>();
+    for (let i = 0; i < allDocs.length; i++) {
+      const d = allDocs[i];
+      map.set(normalizeTitle(displayTitle(d, lang)), d);
+      map.set(normalizeTitle(displayTitleStr(d.title, lang)), d);
+    }
+    return map;
+  }, [allDocs, lang]);
+
+  const wikiMatches = useMemo(() => {
+    if (!wikiQuery || !currentNode) return [];
+    const q = wikiQuery.query.trim().toLowerCase();
+    return allDocs
+      .filter((d) => d.id !== currentNode.id)
+      .filter((d) => !q || displayTitle(d, lang).toLowerCase().includes(q))
+      .slice(0, 8);
+  }, [wikiQuery, allDocs, currentNode, lang]);
+
+  const previewBlocks = useMemo(
+    () => (previewOpen && currentNode?.kind === 'document' ? renderMarkdownBlocks(currentNode.content) : []),
+    [previewOpen, currentNode?.kind, currentNode?.content],
+  );
+
+  const splitDoc = useStore((s) =>
+    s.splitDocId && s.currentProject ? findNodeInTree(s.currentProject.binder, s.splitDocId) : null,
+  );
+
+  useEffect(() => {
+    if (!ambientOpen && !grammarOpen) return;
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (ambientOpen && ambientRef.current && target && !ambientRef.current.contains(target)) {
+        setAmbientOpen(false);
+      }
+      if (grammarOpen && grammarRef.current && target && !grammarRef.current.contains(target)) {
+        setGrammarOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAmbientOpen(false);
+        setGrammarOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [ambientOpen, grammarOpen]);
+
+  const folderDocs = useMemo(() => {
+    if (!currentNode || currentNode.kind !== 'folder') return [];
+    return flattenDocuments(currentNode.children);
+  }, [currentNode]);
+
+  const styleHighlightAnalysis = useMemo(() => {
+    if (!styleHighlightOpen || !currentNode || currentNode.kind !== 'document') return null;
+    const CLICHE_RE = /(?<![\p{L}\p{N}_])(очень|крайне|буквально|данный|является|осуществлять|в рамках|на самом деле|как бы|максимально|весьма|довольно|собственно|really|very|literally|actually|just|basically)(?![\p{L}\p{N}_])/giu;
+    const content = currentNode.content;
+    const paragraphs = content.split('\n');
+    let hardCount = 0;
+    let veryHardCount = 0;
+    let weakCount = 0;
+    let cursor = 0;
+    const parsed = paragraphs.map((p) => {
+      const pStart = cursor;
+      cursor += p.length + 1;
+      if (!p.trim()) {
+        return {
+          empty: true as const,
+          sentences: [] as Array<{
+            text: string;
+            start: number;
+            end: number;
+            level: 'ok' | 'hard' | 'veryHard';
+            weakHits: string[];
+            parts: Array<{ text: string; weak: boolean }>;
+          }>,
+        };
+      }
+      let sCursor = pStart;
+      const sentences = (p.match(/[^.!?…]+[.!?…]*\s*/g) ?? [p]).map((s) => {
+        const sStart = sCursor;
+        const sEnd = sCursor + s.length;
+        sCursor = sEnd;
+        const w = countWords(s);
+        const matches = Array.from(s.matchAll(CLICHE_RE));
+        const weakHits = matches.map((m) => m[0]);
+        weakCount += weakHits.length;
+        const parts: Array<{ text: string; weak: boolean }> = [];
+        let last = 0;
+        for (const m of matches) {
+          const idx = m.index ?? 0;
+          if (idx > last) parts.push({ text: s.slice(last, idx), weak: false });
+          parts.push({ text: m[0], weak: true });
+          last = idx + m[0].length;
+        }
+        if (last < s.length) parts.push({ text: s.slice(last), weak: false });
+        const level = w >= 28 ? 'veryHard' : w >= 19 ? 'hard' : 'ok';
+        if (level === 'veryHard') veryHardCount++;
+        else if (level === 'hard') hardCount++;
+        return { text: s, start: sStart, end: sEnd, level: level as 'ok' | 'hard' | 'veryHard', weakHits, parts };
+      });
+      return { empty: false as const, sentences };
+    });
+    return { paragraphs: parsed, hardCount, veryHardCount, weakCount };
+  }, [styleHighlightOpen, currentNode]);
+
+  const matchState = useMemo<{ ranges: Array<{ start: number; end: number }>; regexError: string | null }>(() => {
+    const content = currentNode?.content;
+    if (!findText || !content) return { ranges: [], regexError: null };
+    if (findRegex || findWhole) {
+      try {
+        const flags = findCase ? 'gu' : 'giu';
+        const core = findRegex ? findText : escapeRegExp(findText);
+        const pattern = findWhole ? `(?<![\\p{L}\\p{N}_])(?:${core})(?![\\p{L}\\p{N}_])` : core;
+        const re = new RegExp(pattern, flags);
+        const ranges: Array<{ start: number; end: number }> = [];
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(content))) {
+          if (m[0].length === 0) {
+            re.lastIndex += 1;
+            continue;
+          }
+          ranges.push({ start: m.index, end: m.index + m[0].length });
+          if (ranges.length >= 5000) break;
+        }
+        return { ranges, regexError: null };
+      } catch (e) {
+        return { ranges: [], regexError: e instanceof Error ? e.message : String(e) };
+      }
+    }
+    const hay = findCase ? content : content.toLowerCase();
+    const needle = findCase ? findText : findText.toLowerCase();
+    const ranges: Array<{ start: number; end: number }> = [];
+    let pos = 0;
+    while (pos <= hay.length - needle.length) {
+      const found = hay.indexOf(needle, pos);
+      if (found < 0) break;
+      ranges.push({ start: found, end: found + needle.length });
+      pos = found + Math.max(1, needle.length);
+    }
+    return { ranges, regexError: null };
+  }, [findText, findCase, findWhole, findRegex, currentNode?.content]);
+
+  const matchRanges = matchState.ranges;
+  const matchCount = matchRanges.length;
+
+  useEffect(() => {
+    if (matchIdx >= matchRanges.length) setMatchIdx(0);
+  }, [matchRanges.length, matchIdx]);
+
+  useEffect(() => {
+    return () => {
+      try { window.speechSynthesis?.cancel(); } catch { /* ignore */ }
+    };
+  }, [currentNode?.id]);
+
+  const projectWhitelist = useMemo(() => {
+    void binderStructureVersion;
+    void projectId;
+    const proj = useStore.getState().currentProject;
+    if (!proj) return new Set<string>();
+    const worldItems = [
+      ...(proj.characters ?? []),
+      ...(proj.places ?? []),
+      ...(proj.artifacts ?? []),
+    ];
+    return extractProjectWhitelist(proj.binder ?? [], worldItems);
+  }, [binderStructureVersion, projectId]);
+
+  useEffect(() => {
+    if (!useGrammarEngine || !currentNode || currentNode.kind !== 'document') {
+      setIssues([]);
+      setLtBusy(false);
+      return;
+    }
+    let cancelled = false;
+    setLtBusy(true);
+    const id = setTimeout(() => {
+      checkGrammar(currentNode.content, analysisLanguage === 'en' ? 'en-US' : 'ru-RU', {
+        profile: spellProfile,
+        language: analysisLanguage,
+        restoreYo,
+        customDictionary: personalDict,
+        projectTerms: projectWhitelist,
+        ignoredWords,
+      })
+        .then((r) => { if (!cancelled) setIssues(r); })
+        .catch(() => { if (!cancelled) setIssues([]); })
+        .finally(() => { if (!cancelled) setLtBusy(false); });
+    }, 650);
+    return () => { cancelled = true; clearTimeout(id); };
+  }, [
+    currentNode?.content,
+    currentNode?.id,
+    currentNode?.kind,
+    useGrammarEngine,
+    analysisLanguage,
+    spellProfile,
+    restoreYo,
+    personalDict,
+    projectWhitelist,
+    ignoredWords,
+    spellTick,
+  ]);
+
+  const lastSizedRef = useRef<{ id: string | null; len: number; nl: number; font: number; lh: number; cw: number }>({
+    id: null, len: -1, nl: -1, font: 0, lh: 0, cw: 0,
+  });
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea || !currentNode) return;
+    const content = currentNode.content || '';
+    let nl = 0;
+    for (let i = 0; i < content.length; i++) if (content.charCodeAt(i) === 10) nl++;
+    const prev = lastSizedRef.current;
+    const layoutChanged = prev.id !== currentNode.id || prev.font !== editorFontSize || prev.lh !== lineHeight || prev.cw !== contentWidth;
+    const shrank = content.length < prev.len - 20 || nl < prev.nl;
+    const grewOverflow = textarea.scrollHeight > textarea.clientHeight + 2;
+    if (!layoutChanged && !shrank && !grewOverflow && nl === prev.nl) {
+      prev.len = content.length;
+      return;
+    }
+    lastSizedRef.current = { id: currentNode.id, len: content.length, nl, font: editorFontSize, lh: lineHeight, cw: contentWidth };
+    const scroller = scrollContainerRef.current;
+    const savedScroll = scroller ? scroller.scrollTop : 0;
+    if (layoutChanged || shrank) textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
+    if (scroller) scroller.scrollTop = savedScroll;
+  }, [currentNode?.content, currentNode?.id, editorFontSize, lineHeight, contentWidth]);
+
+  useEffect(() => {
+    setScore(null);
+    setMatchIdx(0);
+    setWikiQuery(null);
+    setSpeaking(false);
+  }, [currentNode?.id]);
+
+  const scrollToOffset = (start: number, end: number, focusEditor = true) => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    if (focusEditor) ta.focus();
+    const s = Math.max(0, Math.min(start, ta.value.length));
+    const e = Math.max(s, Math.min(end, ta.value.length));
+    ta.setSelectionRange(s, e);
+    const before = ta.value.slice(0, s);
+    const line = before.split('\n').length - 1;
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || editorFontSize * lineHeight;
+    const scroller = scrollContainerRef.current;
+    if (scroller) {
+      scroller.scrollTop = Math.max(0, line * lh - scroller.clientHeight / 2);
+    } else {
+      ta.scrollTop = Math.max(0, line * lh - ta.clientHeight / 2);
+    }
+  };
+
+  useEffect(() => {
+    if (!findOpen || !findText || matchRanges.length === 0) return;
+    const first = matchRanges[0];
+    setMatchIdx(0);
+    scrollToOffset(first.start, first.end, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [findOpen, findText, findCase, findWhole, findRegex]);
+
+  useEffect(() => {
+    if (!pendingJump || !currentNode) return;
+    if (pendingJump.nodeId !== currentNode.id) return;
+    scrollToOffset(pendingJump.start, pendingJump.end);
+    clearJump();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingJump, currentNode, clearJump]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'F11' || (e.key === 'Escape' && focusMode)) {
+        e.preventDefault();
+        toggleFocusMode();
+      }
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.code === 'KeyF' || e.code === 'KeyH')) {
+        e.preventDefault();
+        setFindOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toggleFocusMode, focusMode]);
+
+  // Typewriter: keep caret line vertically centered — only scroll when caret leaves visible area
+  const lastTypewriterLine = useRef(-1);
+  useEffect(() => {
+    if (!typewriter || !textareaRef.current) return;
+    const ta = textareaRef.current;
+    const onKey = () => {
+      const scroller = scrollContainerRef.current;
+      if (!scroller) return;
+      const pos = ta.selectionStart;
+      const before = ta.value.slice(0, pos);
+      const line = before.split('\n').length;
+      if (line === lastTypewriterLine.current) return;
+      lastTypewriterLine.current = line;
+      const lineHeightPx = editorFontSize * lineHeight;
+      const caretY = line * lineHeightPx;
+      const visibleTop = scroller.scrollTop;
+      const visibleBottom = visibleTop + scroller.clientHeight;
+      if (caretY < visibleTop || caretY > visibleBottom - lineHeightPx) {
+        scroller.scrollTop = Math.max(0, caretY - scroller.clientHeight / 2);
+      }
+    };
+    ta.addEventListener('keyup', onKey);
+    ta.addEventListener('click', onKey);
+    return () => {
+      ta.removeEventListener('keyup', onKey);
+      ta.removeEventListener('click', onKey);
+    };
+  }, [typewriter, editorFontSize, lineHeight]);
+
+  if (!currentNode) {
+    return (
+      <div className="h-full flex items-center justify-center text-ink-secondary dark:text-dark-text-secondary" data-tutorial="editor">
+        <div className="text-center">
+          <p className="text-lg mb-2">{t(lang, 'Выберите документ для редактирования')}</p>
+          <p className="text-sm">{t(lang, 'или создайте новый в Binder')}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const generic: Record<string, string> = { serif: 'font-serif', sans: 'font-sans', mono: 'font-mono' };
+  const fontClass = generic[editorFont] || '';
+  const fontFamily = getFontFamilyCss(editorFont);
+
+  const syncWikiAutocomplete = (val: string, cursor: number | null) => {
+    if (cursor === null || currentNode.kind !== 'document') {
+      setWikiQuery(null);
+      return;
+    }
+    const q = extractActiveWikiQuery(val, cursor);
+    setWikiQuery(q);
+    if (q) setWikiIndex(0);
+  };
+
+  const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    updateNode(currentNode.id, { content: e.target.value });
+    syncWikiAutocomplete(e.target.value, e.target.selectionStart);
+    const sq = extractActiveSlashQuery(e.target.value, e.target.selectionStart);
+    setSlashQuery(sq);
+    if (sq) setSlashIndex(0);
+  };
+
+  const replaceRange = (start: number, end: number, inserted: string, selStart: number, selEnd: number) => {
+    const ta = textareaRef.current;
+    if (ta && currentNode.kind === 'document') {
+      ta.focus();
+      ta.setSelectionRange(start, end);
+      try {
+        if (document.execCommand('insertText', false, inserted)) {
+          if (ta.value !== useStore.getState().currentNode?.content) {
+            updateNode(currentNode.id, { content: ta.value });
+          }
+          requestAnimationFrame(() => {
+            ta.focus();
+            ta.setSelectionRange(selStart, selEnd);
+          });
+          return;
+        }
+      } catch {
+        // fallback to controlled state update below
+      }
+    }
+    const val = currentNode.content;
+    const next = val.slice(0, start) + inserted + val.slice(end);
+    updateNode(currentNode.id, { content: next });
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(selStart, selEnd);
+    });
+  };
+
+  const applyWrap = (before: string, after: string, fallback: string) => {
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const start = ta ? ta.selectionStart : currentNode.content.length;
+    const end = ta ? ta.selectionEnd : currentNode.content.length;
+    const sel = currentNode.content.slice(start, end);
+    const inner = sel || fallback;
+    const inserted = `${before}${inner}${after}`;
+    replaceRange(start, end, inserted, start + before.length, start + before.length + inner.length);
+  };
+
+  const applyLinePrefix = (prefix: string) => {
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const val = currentNode.content;
+    const start = ta ? ta.selectionStart : val.length;
+    const lineStart = val.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+    const lineEndRaw = val.indexOf('\n', start);
+    const lineEnd = lineEndRaw === -1 ? val.length : lineEndRaw;
+    const line = val.slice(lineStart, lineEnd);
+    if (line.startsWith(prefix)) {
+      const nextLine = line.slice(prefix.length);
+      const pos = Math.max(lineStart, start - prefix.length);
+      replaceRange(lineStart, lineEnd, nextLine, pos, pos);
+    } else {
+      const pos = start + prefix.length;
+      replaceRange(lineStart, lineEnd, `${prefix}${line}`, pos, pos);
+    }
+  };
+
+  const insertSceneBreak = () => {
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const start = ta ? ta.selectionStart : currentNode.content.length;
+    const end = ta ? ta.selectionEnd : currentNode.content.length;
+    const sep = '\n\n* * *\n\n';
+    replaceRange(start, end, sep, start + sep.length, start + sep.length);
+  };
+
+  const applyTypography = () => {
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const hasSel = ta && ta.selectionStart !== ta.selectionEnd;
+    const start = hasSel ? ta.selectionStart : 0;
+    const end = hasSel ? ta.selectionEnd : currentNode.content.length;
+    const slice = currentNode.content.slice(start, end);
+    const formatted = smartTypograph(slice, lang);
+    if (formatted !== slice) {
+      replaceRange(start, end, formatted, start, start + formatted.length);
+    }
+  };
+
+  const applyCaseTransform = (mode: 'upper' | 'lower' | 'sentence' | 'title') => {
+    setCaseMenuOpen(false);
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    if (!ta) return;
+    const hasSel = ta.selectionStart !== ta.selectionEnd;
+    const start = hasSel ? ta.selectionStart : 0;
+    const end = hasSel ? ta.selectionEnd : currentNode.content.length;
+    const slice = currentNode.content.slice(start, end);
+    const next = transformCase(slice, mode);
+    if (next !== slice) {
+      replaceRange(start, end, next, start, start + next.length);
+    }
+  };
+
+  const handleSplitAtCursor = () => {
+    if (currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const offset = ta ? ta.selectionStart : Math.floor(currentNode.content.length / 2);
+    splitNodeAtOffset(currentNode.id, offset);
+  };
+
+  const slashItems = useMemo(
+    () => (slashQuery ? filterSlashCommands(slashQuery.query, lang) : []),
+    [slashQuery, lang],
+  );
+
+  const headingsOutline = useMemo(
+    () => (outlineOpen && currentNode?.kind === 'document' ? extractHeadings(currentNode.content) : []),
+    [outlineOpen, currentNode?.kind, currentNode?.content],
+  );
+
+  const isTrackingChanges = Boolean(trackBaseline && currentNode && trackBaseline.nodeId === currentNode.id);
+  const trackDiff = useMemo(() => {
+    if (!isTrackingChanges || !trackBaseline || !currentNode) return null;
+    const res = computeWordDiff(trackBaseline.text, currentNode.content);
+    return { chunks: res.segments, added: res.addedWords, removed: res.removedWords };
+  }, [isTrackingChanges, trackBaseline, currentNode?.content]);
+
+  const insertSlashCommand = (cmd: SlashCommandItem) => {
+    if (!slashQuery || currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const cursor = ta ? ta.selectionStart : slashQuery.start + 1 + slashQuery.query.length;
+    const snippet =
+      cmd.snippet === '__TODAY__'
+        ? new Date().toISOString().slice(0, 10)
+        : cmd.snippet;
+    const caretPos =
+      cmd.cursorOffset && cmd.cursorOffset < 0
+        ? slashQuery.start + snippet.length + cmd.cursorOffset
+        : slashQuery.start + snippet.length;
+    replaceRange(slashQuery.start, cursor, snippet, caretPos, caretPos);
+    setSlashQuery(null);
+  };
+
+  const insertWikiSuggestion = (title: string) => {
+    if (!wikiQuery || currentNode.kind !== 'document') return;
+    const ta = textareaRef.current;
+    const cursor = ta ? ta.selectionStart : wikiQuery.start + 2 + wikiQuery.query.length;
+    const val = currentNode.content;
+    const hasClosing = val.slice(cursor, cursor + 2) === ']]';
+    const replaceEnd = hasClosing ? cursor + 2 : cursor;
+    const inserted = `[[${title}]]`;
+    const nextPos = wikiQuery.start + inserted.length;
+    setWikiQuery(null);
+    replaceRange(wikiQuery.start, replaceEnd, inserted, nextPos, nextPos);
+  };
+
+  const handleEditorKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (wikiQuery && wikiMatches.length > 0 && currentNode.kind === 'document') {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setWikiIndex((i) => (i + 1) % wikiMatches.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setWikiIndex((i) => (i - 1 + wikiMatches.length) % wikiMatches.length);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();
+        const picked = wikiMatches[Math.min(wikiIndex, wikiMatches.length - 1)];
+        if (picked) insertWikiSuggestion(displayTitle(picked, lang));
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setWikiQuery(null);
+        return;
+      }
+    }
+    if (slashQuery && slashItems.length > 0 && currentNode.kind === 'document') {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSlashIndex((i) => (i + 1) % slashItems.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSlashIndex((i) => (i - 1 + slashItems.length) % slashItems.length);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();
+        const picked = slashItems[Math.min(slashIndex, slashItems.length - 1)];
+        if (picked) insertSlashCommand(picked);
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSlashQuery(null);
+        return;
+      }
+    }
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace')) {
+      ambientAudio.playKeyClick(e.key === 'Enter');
+    }
+    const mod = e.ctrlKey || e.metaKey;
+    if (!mod || currentNode.kind !== 'document') return;
+    if (e.code === 'KeyB') {
+      e.preventDefault();
+      applyWrap('**', '**', t(lang, 'текст'));
+    } else if (e.code === 'KeyI') {
+      e.preventDefault();
+      applyWrap('*', '*', t(lang, 'текст'));
+    }
+  };
+
+  const stepMatch = (delta: 1 | -1, keepFocus = false) => {
+    if (matchRanges.length === 0) return;
+    const nextIdx = (matchIdx + delta + matchRanges.length) % matchRanges.length;
+    setMatchIdx(nextIdx);
+    const range = matchRanges[nextIdx];
+    scrollToOffset(range.start, range.end, !keepFocus);
+    if (keepFocus) findInputRef.current?.focus();
+  };
+
+  const replaceCurrentMatch = () => {
+    if (!findText || matchRanges.length === 0) return;
+    const range = matchRanges[Math.min(matchIdx, matchRanges.length - 1)];
+    const next = currentNode.content.slice(0, range.start) + replaceText + currentNode.content.slice(range.end);
+    updateNode(currentNode.id, { content: next });
+  };
+
+  const replaceAllMatches = () => {
+    if (!findText || matchRanges.length === 0 || matchState.regexError) return;
+    try {
+      const flags = findCase ? 'gu' : 'giu';
+      const core = findRegex ? findText : escapeRegExp(findText);
+      const pattern = findWhole ? `(?<![\\p{L}\\p{N}_])(?:${core})(?![\\p{L}\\p{N}_])` : core;
+      const re = new RegExp(pattern, flags);
+      const next = currentNode.content.replace(re, () => replaceText);
+      updateNode(currentNode.id, { content: next });
+    } catch { /* invalid regex already handled */ }
+  };
+
+  const syncSelection = (ta: HTMLTextAreaElement) => {
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+    if (end > start) {
+      const selected = ta.value.slice(start, end);
+      setEditorSelection({ words: countWords(selected), chars: selected.length, text: selected });
+    } else if (useStore.getState().editorSelection !== null) {
+      setEditorSelection(null);
+    }
+  };
+
+  const openCommentForSelection = () => {
+    const ta = textareaRef.current;
+    const quote = ta && ta.selectionEnd > ta.selectionStart
+      ? ta.value.slice(ta.selectionStart, ta.selectionEnd).trim().slice(0, 240)
+      : '';
+    setCommentDraft({ quote, body: '' });
+  };
+
+  const saveMarginComment = () => {
+    if (!commentDraft || !commentDraft.body.trim()) return;
+    const nextComments = [
+      ...currentNode.comments,
+      {
+        id: uid('note'),
+        quote: commentDraft.quote,
+        body: commentDraft.body.trim(),
+        resolved: false,
+      },
+    ];
+    updateNode(currentNode.id, { comments: nextComments });
+    setCommentDraft(null);
+  };
+
+  const toggleSplitDoc = () => {
+    if (splitDocId) {
+      setSplitDocId(null);
+      return;
+    }
+    const other = allDocs.find((d) => d.id !== currentNode.id) ?? allDocs[0];
+    if (other) {
+      setPreviewOpen(false);
+      setStyleHighlightOpen(false);
+      setSplitDocId(other.id);
+    }
+  };
+
+  const toggleSpeak = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      void showAlert(t(lang, 'Синтез речи не поддерживается в этой системе.'));
+      return;
+    }
+    if (speaking || window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const ta = textareaRef.current;
+    const selectedText = ta && ta.selectionStart !== ta.selectionEnd
+      ? currentNode.content.slice(ta.selectionStart, ta.selectionEnd)
+      : '';
+    const textToRead = (selectedText || currentNode.content).trim().slice(0, 12000);
+    if (!textToRead) return;
+    const utt = new SpeechSynthesisUtterance(textToRead);
+    const ttsLocale: Record<string, string> = {
+      ru: 'ru-RU', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
+      pt: 'pt-BR', it: 'it-IT', ar: 'ar-SA', hi: 'hi-IN', id: 'id-ID',
+      tr: 'tr-TR', vi: 'vi-VN', ja: 'ja-JP', zh: 'zh-CN', ko: 'ko-KR',
+      hy: 'hy-AM', kk: 'kk-KZ', uk: 'uk-UA', be: 'be-BY', uz: 'uz-UZ',
+      az: 'az-AZ', ky: 'ky-KG', tg: 'tg-TJ', tk: 'tk-TM', ro: 'ro-RO',
+      ka: 'ka-GE',
+    };
+    utt.lang = ttsLocale[lang] || 'ru-RU';
+    utt.onend = () => setSpeaking(false);
+    utt.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utt);
+    setSpeaking(true);
+  };
+
+  const renderPreviewToken = (tok: InlineToken, key: number) => {
+    if (tok.type === 'bold') return <strong key={key} className="font-semibold">{tok.value}</strong>;
+    if (tok.type === 'italic') return <em key={key} className="italic">{tok.value}</em>;
+    if (tok.type === 'code') return <code key={key} className="px-1 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated text-[0.9em] font-mono">{tok.value}</code>;
+    if (tok.type === 'wikink') {
+      const targetDoc = docByNormTitle.get(normalizeTitle(tok.target));
+      return (
+        <button
+          key={key}
+          type="button"
+          onClick={() => { if (targetDoc) selectNode(targetDoc); }}
+          title={targetDoc ? displayTitle(targetDoc, lang) : t(lang, 'Неразрешённая ссылка')}
+          className={`inline underline decoration-dotted underline-offset-2 px-0.5 rounded ${targetDoc ? 'text-accent dark:text-dark-accent hover:bg-accent/10 cursor-pointer' : 'text-ink-tertiary dark:text-dark-text-tertiary cursor-default'}`}
+        >
+          {tok.label}
+        </button>
+      );
+    }
+    if (tok.type === 'highlight') {
+      return <mark key={key} className="bg-amber-300/45 dark:bg-amber-400/30 text-inherit px-0.5 rounded">{tok.value}</mark>;
+    }
+    if (tok.type === 'strike') {
+      return <del key={key} className="line-through opacity-70">{tok.value}</del>;
+    }
+    if (tok.type === 'footnoteRef') {
+      return <sup key={key} className="text-[11px] font-bold text-accent dark:text-dark-accent px-0.5">[{tok.id}]</sup>;
+    }
+    if (tok.type === 'embed') {
+      const targetDoc = docByNormTitle.get(normalizeTitle(tok.target));
+      if (!targetDoc || targetDoc.id === currentNode?.id) {
+        return (
+          <span key={key} className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated text-xs text-ink-tertiary">
+            <BookOpen className="w-3 h-3" />
+            <span>![[{tok.target}]]</span>
+          </span>
+        );
+      }
+      return (
+        <div key={key} className="my-2 p-3 rounded-xl border border-accent/35 dark:border-dark-accent/35 bg-paper dark:bg-dark-bg space-y-1.5 text-sm">
+          <button
+            type="button"
+            onClick={() => selectNode(targetDoc)}
+            className="flex items-center gap-1.5 text-xs font-bold text-accent dark:text-dark-accent hover:underline"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{displayTitle(targetDoc, lang)}</span>
+          </button>
+          <div className="text-xs text-ink-secondary dark:text-dark-text-secondary whitespace-pre-wrap line-clamp-6">
+            {targetDoc.content || t(lang, 'Пустой документ')}
+          </div>
+        </div>
+      );
+    }
+    return <span key={key}>{tok.value}</span>;
+  };
+
+  const renderMarkdownBlockNode = (b: MarkdownBlock, bi: number): React.ReactNode => {
+    if (b.type === 'hr') {
+      return <hr key={bi} className="my-5 border-border-light dark:border-dark-border w-24 mx-auto" />;
+    }
+    if (b.type === 'heading') {
+      const cls = b.level === 1 ? 'text-2xl font-bold mt-4' : b.level === 2 ? 'text-xl font-semibold mt-3' : 'text-lg font-medium mt-2';
+      return <div key={bi} className={cls}>{b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}</div>;
+    }
+    if (b.type === 'quote') {
+      return <blockquote key={bi} className="border-l-2 border-accent pl-4 italic text-ink-secondary dark:text-dark-text-secondary">{b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}</blockquote>;
+    }
+    if (b.type === 'callout') {
+      const styles: Record<CalloutVariant, { box: string; icon: React.ElementType }> = {
+        info: { box: 'border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-100', icon: Info },
+        note: { box: 'border-accent/40 bg-accent/10 text-ink dark:text-dark-text', icon: Info },
+        tip: { box: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100', icon: Lightbulb },
+        warning: { box: 'border-amber-500/45 bg-amber-500/12 text-amber-900 dark:text-amber-100', icon: AlertTriangle },
+        danger: { box: 'border-rose-500/45 bg-rose-500/12 text-rose-900 dark:text-rose-100', icon: AlertTriangle },
+        quote: { box: 'border-violet-500/40 bg-violet-500/10 text-ink dark:text-dark-text', icon: Quote },
+      };
+      const st = styles[b.variant];
+      const Icon = st.icon;
+      return (
+        <div key={bi} className={`p-3 rounded-xl border space-y-1 text-sm ${st.box}`}>
+          <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wide">
+            <Icon className="w-3.5 h-3.5 shrink-0" />
+            <span>{b.title}</span>
+          </div>
+          {b.body.map((ln, li) => (
+            <p key={li} className="leading-relaxed">{ln.map((tok, ti) => renderPreviewToken(tok, ti))}</p>
+          ))}
+        </div>
+      );
+    }
+    if (b.type === 'toggle') {
+      return (
+        <details key={bi} className="rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg p-3 text-sm">
+          <summary className="cursor-pointer font-semibold select-none">{b.title}</summary>
+          <div className="mt-2 space-y-2 pl-2 border-l border-border-light dark:border-dark-border">
+            {b.body.map((sub, si) => renderMarkdownBlockNode(sub, si))}
+          </div>
+        </details>
+      );
+    }
+    if (b.type === 'checkbox') {
+      return (
+        <label key={bi} className="flex items-start gap-2 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={b.checked}
+            onChange={() => updateNode(currentNode.id, { content: toggleCheckboxAtLine(currentNode.content, b.lineIndex) })}
+            className="mt-1 accent-accent rounded"
+          />
+          <span className={b.checked ? 'line-through opacity-60' : ''}>
+            {b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}
+          </span>
+        </label>
+      );
+    }
+    if (b.type === 'table') {
+      return (
+        <div key={bi} className="overflow-x-auto rounded-xl border border-border-light dark:border-dark-border">
+          <table className="w-full text-xs border-collapse">
+            <thead className="bg-paper-elevated dark:bg-dark-elevated">
+              <tr>
+                {b.headers.map((h, hi) => (
+                  <th key={hi} className="px-3 py-2 text-left font-bold border-b border-border-light dark:border-dark-border">
+                    {h.map((tok, ti) => renderPreviewToken(tok, ti))}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((row, ri) => (
+                <tr key={ri} className="border-b last:border-b-0 border-border-light/60 dark:border-dark-border/60">
+                  {row.map((cell, ci) => (
+                    <td key={ci} className="px-3 py-1.5">
+                      {cell.map((tok, ti) => renderPreviewToken(tok, ti))}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+    if (b.type === 'codeblock') {
+      const codeKey = `code-${bi}`;
+      return (
+        <div key={bi} className="rounded-xl border border-border-light dark:border-dark-border bg-paper-elevated/80 dark:bg-dark-elevated overflow-hidden text-xs font-mono">
+          <div className="flex items-center justify-between px-3 py-1 border-b border-border-light dark:border-dark-border text-[10px] text-ink-tertiary">
+            <span>{b.lang || 'code'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(b.code);
+                setCopiedCodeIdx(codeKey);
+                setTimeout(() => setCopiedCodeIdx((k) => (k === codeKey ? null : k)), 1400);
+              }}
+              className="flex items-center gap-1 hover:text-ink dark:hover:text-dark-text"
+            >
+              {copiedCodeIdx === codeKey ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+              <span>{copiedCodeIdx === codeKey ? t(lang, 'Скопировано') : t(lang, 'Копировать')}</span>
+            </button>
+          </div>
+          <pre className="p-3 overflow-x-auto whitespace-pre">{b.code}</pre>
+        </div>
+      );
+    }
+    if (b.type === 'footnoteDef') {
+      return (
+        <div key={bi} className="text-xs text-ink-secondary dark:text-dark-text-secondary border-t border-dashed border-border-light dark:border-dark-border pt-1.5 flex items-start gap-1.5">
+          <span className="font-bold text-accent dark:text-dark-accent">[{b.id}]</span>
+          <span>{b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}</span>
+        </div>
+      );
+    }
+    if (b.type === 'list') {
+      return (
+        <div key={bi} className="flex items-start gap-2 pl-2">
+          <span className="text-ink-tertiary select-none">{b.ordered ? '•' : '–'}</span>
+          <span>{b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}</span>
+        </div>
+      );
+    }
+    return <p key={bi}>{b.tokens.map((tok, ti) => renderPreviewToken(tok, ti))}</p>;
+  };
+
+  const runAnalysis = async () => {
+    const st = useStore.getState();
+    try {
+      const rep = await invoke<StyleReport>('analyze_text', {
+        text: currentNode.content,
+        creative: st.analysisCreative,
+        scripted: st.analysisScripted,
+      });
+      setScore(rep.score);
+      setStyleOpen(true);
+    } catch {
+      setScore(null);
+    }
+  };
+
+  const applyAllIssues = () => {
+    if (!currentNode || issues.length === 0) return;
+    const original = currentNode.content;
+    const map = buildByteToCharMap(original);
+    const sorted = [...issues]
+      .filter((it) => it.replacements.length > 0 && (it.autoFixSafe || it.confidence >= 0.95))
+      .sort((a, b) => b.offset - a.offset);
+    let next = original;
+    let lastAppliedStart = Number.POSITIVE_INFINITY;
+    for (const it of sorted) {
+      const rep = it.replacements[0];
+      if (rep === undefined) continue;
+      const s = byteOffsetToChar(map, it.offset);
+      const e = byteOffsetToChar(map, it.offset + it.length);
+      if (e > lastAppliedStart) continue;
+      next = next.slice(0, s) + rep + next.slice(e);
+      lastAppliedStart = s;
+    }
+    if (next !== original) {
+      updateNode(currentNode.id, { content: next });
+    }
+  };
+
+  const applySingleVariant = (it: GrammarIssue, replacement: string) => {
+    if (!currentNode) return;
+    const original = currentNode.content;
+    const s = it.charOffset ?? byteOffsetToChar(buildByteToCharMap(original), it.offset);
+    const e = s + (it.charLength ?? (byteOffsetToChar(buildByteToCharMap(original), it.offset + it.length) - s));
+    if (s < 0 || e > original.length || e < s) return;
+    const next = original.slice(0, s) + replacement + original.slice(e);
+    updateNode(currentNode.id, { content: next });
+  };
+
+  const applyAllWordOccurrences = (word: string, replacement: string) => {
+    if (!currentNode || !word.trim()) return;
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu');
+    const next = currentNode.content.replace(re, (m) =>
+      m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase()
+        ? replacement[0].toUpperCase() + replacement.slice(1)
+        : replacement,
+    );
+    if (next !== currentNode.content) {
+      updateNode(currentNode.id, { content: next });
+    }
+  };
+
+  const handleChangeSpellProfile = (p: SpellProfile) => {
+    setSpellProfile(p);
+    try { localStorage.setItem('ketharune.spell.profile', p); } catch { /* ignore */ }
+  };
+
+  const handleToggleRestoreYo = (v: boolean) => {
+    setRestoreYo(v);
+    try { localStorage.setItem('ketharune.spell.yo', v ? '1' : '0'); } catch { /* ignore */ }
+  };
+
+  const handleAddDictWord = (w: string) => {
+    setPersonalDict(addWordToPersonalDictionary(w));
+  };
+
+  const handleRemoveDictWord = (w: string) => {
+    setPersonalDict(removeWordFromPersonalDictionary(w));
+  };
+
+  const handleIgnoreWord = (w: string) => {
+    const low = w.trim().toLowerCase();
+    if (!low) return;
+    setIgnoredWords((prev) => (prev.includes(low) ? prev : [...prev, low]));
+  };
+
+  const gotoIssue = (it: GrammarIssue) => {
+    if (!currentNode) return;
+    const map = buildByteToCharMap(currentNode.content);
+    const s = byteOffsetToChar(map, it.offset);
+    const e = byteOffsetToChar(map, it.offset + it.length);
+    jumpTo(currentNode.id, s, Math.max(s, e));
+  };
+
+  const words = countWords(currentNode.content);
+  const readingMinutes = words === 0 ? 0 : Math.ceil(words / 200);
+
+  const printDocument = () => {
+    if (!currentNode) return;
+    const rawTitle = displayTitle(currentNode, lang) || t(lang, 'Документ');
+    const title = rawTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const escaped = currentNode.content
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>');
+    const win = window.open('', '_blank', 'width=800,height=600');
+    if (!win) return;
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:"Times New Roman",serif;font-size:16px;line-height:1.8;padding:2cm;color:#221e1a;background:#ffffff;margin:0}h1{font-size:24px;margin:0 0 1rem 0;font-family:"Times New Roman",serif}pre{white-space:pre-wrap;word-wrap:break-word;font-family:inherit}</style></head><body><h1>${title}</h1><pre>${escaped}</pre><script>window.onafterprint=function(){try{window.close();}catch(e){}};setTimeout(function(){window.print();},100);</script></body></html>`);
+    win.document.close();
+  };
+
+  return (
+    <div className={`h-full flex flex-col ${focusMode ? 'p-12 md:p-16' : ''}`} data-tutorial="editor">
+      {/* Open Document Tabs Bar */}
+      {!focusMode && openTabIds.length > 0 && (
+        <div className="flex items-center gap-0.5 px-2 pt-1.5 border-b border-border-light dark:border-dark-border bg-paper-surface/60 dark:bg-dark-surface/60 overflow-x-auto custom-scrollbar shrink-0">
+          {openTabIds.map((tid) => {
+            const tabDoc = allDocs.find((d) => d.id === tid);
+            if (!tabDoc) return null;
+            const active = currentNode?.id === tid;
+            return (
+              <div
+                key={tid}
+                className={`group flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-t-lg text-xs border-b-2 transition-colors shrink-0 max-w-[180px] ${
+                  active
+                    ? 'bg-paper dark:bg-dark-bg border-accent dark:border-dark-accent text-ink dark:text-dark-text font-semibold'
+                    : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => openDocTab(tid)}
+                  className="truncate max-w-[130px] text-left"
+                  title={displayTitle(tabDoc, lang)}
+                >
+                  {displayTitle(tabDoc, lang)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => closeDocTab(tid)}
+                  className="p-0.5 rounded opacity-60 hover:opacity-100 hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+                  title={t(lang, 'Закрыть вкладку')}
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {(focusMode || currentNode.kind === 'document') && (
+        <div className="flex justify-between items-center mb-4 gap-2 px-4 pt-2 relative">
+          <div className="flex items-center gap-3 text-sm text-ink-tertiary dark:text-dark-text-tertiary">
+            {focusMode ? (
+              <>
+                <span>{t(lang, 'Esc / F11 — выход')}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-ink-secondary dark:text-dark-text-secondary">
+                  {words} {t(lang, 'слов')}{currentNode.wordTarget > 0 ? ` / ${currentNode.wordTarget}` : ''}
+                </span>
+              </>
+            ) : ''}
+          </div>
+          <div className="flex items-center gap-1" data-tutorial="editor-actions">
+            {analysisScripted && (
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent mr-1">{t(lang, 'Сценарный')}</span>
+            )}
+            {analysisCreative && (
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent mr-1">{t(lang, 'Творческий')}</span>
+            )}
+            <button
+              onClick={() => {
+                const nextMode = previewMode === 'edit' ? 'split' : previewMode === 'split' ? 'read' : 'edit';
+                setPreviewMode(nextMode);
+                setPreviewOpen(nextMode !== 'edit');
+                setStyleHighlightOpen(false);
+                if (nextMode !== 'edit') setSplitDocId(null);
+              }}
+              className={`px-2 py-1.5 rounded-lg flex items-center gap-1 text-[11px] font-medium hover:bg-paper-elevated dark:hover:bg-dark-elevated ${previewOpen ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
+              title={t(lang, 'Режим просмотра: Редактор / Сплит / Чтение')}
+            >
+              <Eye className="w-4 h-4" />
+              <span className="hidden lg:inline">
+                {previewMode === 'edit' ? '' : previewMode === 'split' ? t(lang, 'Сплит') : t(lang, 'Чтение')}
+              </span>
+            </button>
+            {currentNode.kind === 'document' && (
+              <button
+                onClick={() => setOutlineOpen((v) => !v)}
+                className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${outlineOpen ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
+                title={t(lang, 'Навигация по заголовкам')}
+              >
+                <ListTree className="w-4 h-4" />
+              </button>
+            )}
+            {currentNode.kind === 'document' && (
+              <button
+                onClick={() => {
+                  if (isTrackingChanges) setTrackBaseline(null);
+                  else setTrackBaseline({ nodeId: currentNode.id, text: currentNode.content });
+                }}
+                className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isTrackingChanges ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/12' : ''}`}
+                title={t(lang, 'Режим правок (Track Changes)')}
+              >
+                <GitCompare className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              onClick={() => { setStyleHighlightOpen((v) => !v); setPreviewOpen(false); setSplitDocId(null); }}
+              className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${styleHighlightOpen ? 'text-amber-600 dark:text-amber-400 bg-amber-500/12' : ''}`}
+              title={t(lang, 'Подсветка стиля')}
+            >
+              <Highlighter className="w-4 h-4" />
+            </button>
+            {allDocs.length > 1 && (
+              <button
+                onClick={toggleSplitDoc}
+                className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${splitDoc ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
+                title={t(lang, 'Разделить экран (второй документ)')}
+              >
+                <Columns className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              onClick={() => setAmbientOpen((v) => !v)}
+              className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${ambientActive || musicState.playing || ambientOpen ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
+              title={t(lang, 'Плеер и атмосферные звуки')}
+            >
+              <Headphones className="w-4 h-4" />
+            </button>
+            {useGrammarEngine && currentNode.kind === 'document' && (
+              <button
+                onClick={() => setGrammarOpen((v) => !v)}
+                className={`px-2 py-1.5 rounded-lg flex items-center gap-1 text-xs font-medium hover:bg-paper-elevated dark:hover:bg-dark-elevated ${
+                  grammarOpen || issues.length > 0
+                    ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
+                    : 'text-emerald-600 dark:text-emerald-400'
+                }`}
+                title={ltBusy ? t(lang, 'Проверка орфографии…') : t(lang, 'Орфография и стиль: {count}', { count: issues.length })}
+              >
+                {ltBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <SpellCheck className="w-3.5 h-3.5" />}
+                {!ltBusy && <span className="tabular-nums">{issues.length}</span>}
+              </button>
+            )}
+            {currentNode.kind === 'document' && currentNode.content.length > 0 && (
+              <button
+                onClick={toggleSpeak}
+                className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${speaking ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
+                title={speaking ? t(lang, 'Остановить чтение') : t(lang, 'Читать вслух')}
+              >
+                {speaking ? <Square className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+            )}
+            <button
+              onClick={() => setFindOpen((v) => !v)}
+              className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+              title={t(lang, 'Поиск в документе (Ctrl+F)')}
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <button
+              onClick={toggleTypewriter}
+              className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${typewriter ? 'text-accent dark:text-dark-accent' : ''}`}
+              title={t(lang, 'Typewriter-режим')}
+            >
+              <Type className="w-4 h-4" />
+            </button>
+            <button
+              onClick={runAnalysis}
+              className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+              title={t(lang, 'Оценить стиль')}
+            >
+              <BarChart3 className="w-4 h-4" />
+            </button>
+            {aiReady && (
+              <button
+                disabled={aiBusy}
+                onClick={async () => {
+                  const targetNodeId = currentNode.id;
+                  const text = currentNode.content.trim();
+                  if (!text || aiBusy) return;
+                  setAiBusy(true);
+                  try {
+                    const st = useStore.getState();
+                    const reply = await aiChat(buildConfig(st), [
+                      { role: 'user', content: t(st.language, 'Продолжи текст, сохраняя стиль и голос. Пиши только продолжение:\n\n{text}', { text }) },
+                    ]);
+                    const latest = useStore.getState().currentNode;
+                    const base = latest?.id === targetNodeId ? latest.content : currentNode.content;
+                    updateNode(targetNodeId, { content: base + '\n\n' + reply });
+                  } catch (e) {
+                    const l = useStore.getState().language;
+                    void showAlert(t(l, 'Ошибка ИИ: {error}', { error: trBackend(l, String(e)) }));
+                  } finally {
+                    setAiBusy(false);
+                  }
+                }}
+                className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated disabled:opacity-50"
+                title={t(lang, 'Продолжить с ИИ')}
+              >
+                {aiBusy ? <Loader2 className="w-4 h-4 animate-spin text-accent dark:text-dark-accent" /> : <Sparkles className="w-4 h-4" />}
+              </button>
+            )}
+            {currentNode.kind === 'document' && currentNode.content.length > 0 && (
+              <button
+                onClick={printDocument}
+                className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+                title={t(lang, 'Распечатать документ')}
+              >
+                <Printer className="w-4 h-4" />
+              </button>
+            )}
+            {currentNode.kind === 'document' && currentNode.content.length > 0 && (
+              <ConfirmDeleteButton
+                onConfirm={() => updateNode(currentNode.id, { content: '' })}
+                confirmText={t(lang, 'Очистить весь текст?')}
+                idle={<Trash2 className="w-4 h-4" />}
+                className="p-2 rounded-lg text-red-500 hover:bg-red-500/10"
+              />
+            )}
+            {focusMode && (
+              <>
+                <button
+                  onClick={openSettings}
+                  className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+                  title={t(lang, 'Настройки (Ctrl+,)')}
+                >
+                  <Settings className="w-4 h-4" />
+                </button>
+                <button onClick={toggleFocusMode} className="p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated">
+                  <X className="w-5 h-5" />
+                </button>
+              </>
+            )}
+          </div>
+          {ambientOpen && (
+            <div ref={ambientRef} className="keth-popover keth-player-shell absolute right-4 top-12 z-40 p-3.5 bg-paper dark:bg-dark-bg">
+              <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
+            </div>
+          )}
+          {grammarOpen && useGrammarEngine && currentNode.kind === 'document' && (
+            <div ref={grammarRef} className="absolute right-4 top-12 z-40">
+              <ProofreadingPopover
+                lang={lang}
+                issues={issues}
+                busy={ltBusy}
+                profile={spellProfile}
+                restoreYo={restoreYo}
+                personalDict={personalDict}
+                projectTermsCount={projectWhitelist.size}
+                onChangeProfile={handleChangeSpellProfile}
+                onToggleRestoreYo={handleToggleRestoreYo}
+                onRecheck={() => setSpellTick((n) => n + 1)}
+                onGotoIssue={(it) => gotoIssue(it)}
+                onApplyVariant={applySingleVariant}
+                onApplyAllOccurrences={applyAllWordOccurrences}
+                onApplyAllSafe={applyAllIssues}
+                onAddToDictionary={handleAddDictWord}
+                onRemoveFromDictionary={handleRemoveDictWord}
+                onIgnoreWord={handleIgnoreWord}
+                onClose={() => setGrammarOpen(false)}
+              />
+            </div>
+          )}
+        </div>
+      )}
+
+      {findOpen && (
+        <div className={`flex flex-wrap items-center gap-2 mx-4 mb-3 p-2 rounded-lg bg-paper-surface dark:bg-dark-surface border ${matchState.regexError ? 'border-red-500' : 'border-border-light dark:border-dark-border'}`}>
+          <Search className="w-4 h-4 text-ink-tertiary" />
+          <input
+            ref={findInputRef}
+            value={findText}
+            onChange={(e) => setFindText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                stepMatch(e.shiftKey ? -1 : 1, true);
+              } else if (e.key === 'Escape') {
+                setFindOpen(false);
+              }
+            }}
+            placeholder={t(lang, 'Найти в документе...')}
+            className="flex-1 min-w-[140px] bg-transparent border-none outline-none text-sm"
+            autoFocus
+          />
+          <button
+            type="button"
+            onClick={() => setFindCase((v) => !v)}
+            className={`px-1.5 py-0.5 rounded text-xs font-mono ${findCase ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary'}`}
+            title={t(lang, 'Учитывать регистр')}
+          >
+            Aa
+          </button>
+          <button
+            type="button"
+            onClick={() => setFindWhole((v) => !v)}
+            className={`px-1.5 py-0.5 rounded text-xs font-mono ${findWhole ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary'}`}
+            title={t(lang, 'Целое слово')}
+          >
+            W
+          </button>
+          <button
+            type="button"
+            onClick={() => setFindRegex((v) => !v)}
+            className={`px-1.5 py-0.5 rounded text-xs font-mono ${findRegex ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary'}`}
+            title={t(lang, 'Регулярное выражение')}
+          >
+            .*
+          </button>
+          {matchState.regexError ? (
+            <span className="text-[11px] text-red-500 truncate max-w-[160px]" title={matchState.regexError}>
+              {t(lang, 'Ошибка Regex')}
+            </span>
+          ) : (
+            <span className="text-xs text-ink-tertiary dark:text-dark-text-tertiary tabular-nums">
+              {matchCount > 0 ? `${matchIdx + 1}/${matchCount}` : '0'}
+            </span>
+          )}
+          <button
+            onClick={() => stepMatch(-1, true)}
+            disabled={matchCount === 0}
+            className="p-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated disabled:opacity-40"
+          >
+            <ChevronUp className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => stepMatch(1, true)}
+            disabled={matchCount === 0}
+            className="p-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated disabled:opacity-40"
+          >
+            <ChevronDown className="w-3.5 h-3.5" />
+          </button>
+          <div className="w-px h-5 bg-border-light dark:bg-dark-border mx-1" />
+          <input
+            value={replaceText}
+            onChange={(e) => setReplaceText(e.target.value)}
+            placeholder={t(lang, 'Заменить на...')}
+            className="w-40 bg-transparent border-none outline-none text-sm"
+          />
+          <button
+            onClick={replaceCurrentMatch}
+            disabled={!findText || matchCount === 0}
+            className="text-xs px-2 py-1 rounded bg-paper-elevated dark:bg-dark-elevated disabled:opacity-40"
+          >
+            {t(lang, 'Заменить')}
+          </button>
+          <button
+            onClick={replaceAllMatches}
+            disabled={!findText || matchCount === 0}
+            className="text-xs px-2 py-1 rounded bg-accent/10 text-accent dark:text-dark-accent disabled:opacity-40"
+          >
+            {t(lang, 'Всё')}
+          </button>
+          <button onClick={() => setFindOpen(false)} className="p-1">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {!focusMode && currentNode.kind === 'document' && (
+        <div className="px-6 pb-2 pt-2">
+          <input
+            type="text"
+            value={displayTitle(currentNode, lang)}
+            onChange={(e) => updateNode(currentNode.id, { title: e.target.value })}
+            className="w-full text-2xl font-bold bg-transparent border-none outline-none focus:ring-0 placeholder:text-ink-tertiary dark:placeholder:text-dark-text-tertiary"
+            placeholder={t(lang, 'Заголовок документа...')}
+          />
+          <div
+            data-tutorial="editor-toolbar"
+            className="flex items-center gap-0.5 flex-wrap mt-2 pt-2 border-t border-border-light/60 dark:border-dark-border/60 text-ink-secondary dark:text-dark-text-secondary"
+          >
+            <button type="button" onClick={() => applyWrap('**', '**', t(lang, 'текст'))} title={t(lang, 'Жирный (Ctrl+B)')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Bold className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyWrap('*', '*', t(lang, 'текст'))} title={t(lang, 'Курсив (Ctrl+I)')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Italic className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyWrap('==', '==', t(lang, 'текст'))} title={t(lang, 'Выделение (==)')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Highlighter className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyWrap('~~', '~~', t(lang, 'текст'))} title={t(lang, 'Зачёркнутый (~~)')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Strikethrough className="w-3.5 h-3.5" /></button>
+            <div className="w-px h-4 bg-border-light dark:bg-dark-border mx-1" />
+            <button type="button" onClick={() => applyLinePrefix('# ')} title={t(lang, 'Заголовок 1')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Heading1 className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyLinePrefix('## ')} title={t(lang, 'Заголовок (##)')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Heading2 className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyLinePrefix('### ')} title={t(lang, 'Заголовок 3')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Heading3 className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyLinePrefix('> ')} title={t(lang, 'Цитата')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Quote className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyLinePrefix('- ')} title={t(lang, 'Список')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><List className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyLinePrefix('- [ ] ')} title={t(lang, 'Чек-лист')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><CheckSquare className="w-3.5 h-3.5" /></button>
+            <div className="w-px h-4 bg-border-light dark:bg-dark-border mx-1" />
+            <button type="button" onClick={() => { const ta = textareaRef.current; const pos = ta ? ta.selectionStart : currentNode.content.length; replaceRange(pos, pos, '\n| Колонка 1 | Колонка 2 |\n| --- | --- |\n| Текст | Текст |\n', pos + 3, pos + 12); }} title={t(lang, 'Таблица')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Table className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={insertSceneBreak} title={t(lang, 'Разделитель сцен')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Minus className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={() => applyWrap('[[', ']]', t(lang, 'ссылка'))} title={t(lang, 'Вики-ссылка')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Link2 className="w-3.5 h-3.5" /></button>
+            <button type="button" onClick={handleSplitAtCursor} title={t(lang, 'Разделить документ на курсоре')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Scissors className="w-3.5 h-3.5" /></button>
+            <div className="relative">
+              <button type="button" onClick={() => setCaseMenuOpen((v) => !v)} title={t(lang, 'Регистр текста')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><CaseSensitive className="w-3.5 h-3.5" /></button>
+              {caseMenuOpen && (
+                <div className="absolute left-0 top-full mt-1 w-40 rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-surface shadow-xl p-1 z-40 text-xs">
+                  <button type="button" onClick={() => applyCaseTransform('upper')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'ВСЕ ПРОПИСНЫЕ')}</button>
+                  <button type="button" onClick={() => applyCaseTransform('lower')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'все строчные')}</button>
+                  <button type="button" onClick={() => applyCaseTransform('sentence')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'Как в предложении')}</button>
+                  <button type="button" onClick={() => applyCaseTransform('title')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'Каждое Слово')}</button>
+                </div>
+              )}
+            </div>
+            <button type="button" onClick={applyTypography} title={t(lang, 'Умная типографика')} className="px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text flex items-center gap-1 text-[11px]"><Wand2 className="w-3.5 h-3.5" /><span>{t(lang, 'Типографика')}</span></button>
+            <button type="button" onClick={openCommentForSelection} title={t(lang, 'Добавить заметку на полях')} className="px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text flex items-center gap-1 text-[11px]"><MessageSquarePlus className="w-3.5 h-3.5" /><span>{t(lang, 'Комментарий')}</span></button>
+          </div>
+          {commentDraft && (
+            <div className="mt-2 p-2.5 rounded-lg border border-accent/35 bg-paper-surface dark:bg-dark-surface space-y-2">
+              {commentDraft.quote && (
+                <div className="text-xs italic text-ink-secondary dark:text-dark-text-secondary border-l-2 border-accent pl-2 line-clamp-2">
+                  «{commentDraft.quote}»
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <input
+                  autoFocus
+                  value={commentDraft.body}
+                  onChange={(e) => setCommentDraft((d) => (d ? { ...d, body: e.target.value } : d))}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') saveMarginComment();
+                    if (e.key === 'Escape') setCommentDraft(null);
+                  }}
+                  placeholder={t(lang, 'Текст комментария на полях...')}
+                  className="input text-xs flex-1 py-1.5"
+                />
+                <button type="button" onClick={saveMarginComment} className="btn btn-primary text-xs py-1 px-3">{t(lang, 'Сохранить')}</button>
+                <button type="button" onClick={() => setCommentDraft(null)} className="btn btn-secondary text-xs py-1 px-2"><X className="w-3.5 h-3.5" /></button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Word Track Changes Banner */}
+      {isTrackingChanges && trackDiff && currentNode.kind === 'document' && (
+        <div className="mx-6 mb-2 p-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <GitCompare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <span className="font-semibold">{t(lang, 'Режим правок')}</span>
+            <span className="text-emerald-700 dark:text-emerald-300 font-mono">+{trackDiff.added}</span>
+            <span className="text-rose-700 dark:text-rose-300 font-mono">-{trackDiff.removed}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setTrackBaseline(null)}
+              className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700"
+            >
+              {t(lang, 'Принять все')}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (trackBaseline) updateNode(currentNode.id, { content: trackBaseline.text });
+                setTrackBaseline(null);
+              }}
+              className="px-2.5 py-1 rounded-lg border border-rose-500/40 text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
+            >
+              {t(lang, 'Откатить')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className={`flex-1 flex min-h-0 overflow-hidden ${(previewOpen || styleHighlightOpen || outlineOpen || isTrackingChanges || Boolean(splitDoc)) && currentNode.kind === 'document' ? 'divide-x divide-border-light dark:divide-dark-border' : ''}`}>
+        {outlineOpen && currentNode.kind === 'document' && (
+          <aside className="w-56 shrink-0 overflow-y-auto custom-scrollbar bg-paper-surface/50 dark:bg-dark-surface/50 p-3 space-y-2 hidden sm:block">
+            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-tertiary">
+              <span>{t(lang, 'Оглавление')}</span>
+              <button type="button" onClick={() => setOutlineOpen(false)} className="hover:text-ink"><X className="w-3.5 h-3.5" /></button>
+            </div>
+            {headingsOutline.length === 0 ? (
+              <p className="text-[11px] text-ink-tertiary leading-relaxed">{t(lang, 'Добавьте заголовки (# / ## / ###), чтобы увидеть структуру документа.')}</p>
+            ) : (
+              <div className="space-y-1">
+                {headingsOutline.map((h, hi) => (
+                  <button
+                    key={hi}
+                    type="button"
+                    onClick={() => scrollToOffset(h.offset, h.offset, true)}
+                    className={`w-full text-left py-1 pr-2 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-xs flex items-center justify-between gap-1 ${
+                      h.level === 1 ? 'pl-1 font-bold' : h.level === 2 ? 'pl-3 font-medium' : 'pl-5 text-ink-secondary'
+                    }`}
+                  >
+                    <span className="truncate">{h.text}</span>
+                    <span className="text-[10px] text-ink-tertiary tabular-nums shrink-0">{h.wordsInSection}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </aside>
+        )}
+        <div
+          ref={scrollContainerRef}
+          className={`flex-1 overflow-y-auto custom-scrollbar relative ${previewMode === 'read' && previewOpen && currentNode.kind === 'document' ? 'hidden' : ''} ${focusMode ? '' : 'p-6 pt-2'}`}
+          style={{ paddingBottom: keyboardHeight > 0 ? keyboardHeight : typewriter ? '45vh' : undefined }}
+        >
+          <div
+            className={`editor-page-wrap ${focusMode ? 'mx-auto w-full relative' : 'relative'}`}
+            style={{ maxWidth: contentWidth > 0 ? contentWidth : undefined, margin: '0 auto', transition: 'max-width 300ms ease-in-out' }}
+          >
+            {currentNode.kind === 'folder' ? (
+              <div className="space-y-6 pb-16">
+                <div className="border-b border-border-light dark:border-dark-border pb-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wide text-accent dark:text-dark-accent font-semibold">
+                      {t(lang, 'Сквозной режим папки (Scrivenings)')}
+                    </div>
+                    <h2 className="text-2xl font-bold mt-0.5">{displayTitle(currentNode, lang)}</h2>
+                  </div>
+                  <div className="text-xs text-ink-secondary dark:text-dark-text-secondary">
+                    {folderDocs.length} {t(lang, 'док.')} · {folderDocs.reduce((s, d) => s + countWords(d.content), 0)} {t(lang, 'слов')}
+                  </div>
+                </div>
+                {folderDocs.length === 0 ? (
+                  <p className="text-sm text-ink-tertiary">{t(lang, 'В этой папке пока нет документов.')}</p>
+                ) : (
+                  folderDocs.map((doc, idx) => (
+                    <div key={doc.id} className="space-y-2 pb-6 border-b border-dashed border-border-light dark:border-dark-border last:border-b-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => selectNode(doc)}
+                          className="flex items-center gap-2 text-sm font-semibold text-accent dark:text-dark-accent hover:underline"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>{idx + 1}. {displayTitle(doc, lang)}</span>
+                        </button>
+                        <span className="text-[11px] text-ink-tertiary">{countWords(doc.content)} {t(lang, 'слов')}</span>
+                      </div>
+                      <textarea
+                        data-editor-writing="true"
+                        value={doc.content}
+                        onChange={(e) => updateNode(doc.id, { content: e.target.value })}
+                        rows={Math.max(4, Math.min(20, doc.content.split('\n').length + 1))}
+                        className={`w-full resize-y bg-transparent border-none outline-none ${fontClass} focus:ring-0`}
+                        style={{ fontSize: `${editorFontSize}px`, lineHeight, fontFamily }}
+                        placeholder={t(lang, 'Начните писать...')}
+                        spellCheck={spellcheck}
+                      />
+                    </div>
+                  ))
+                )}
+              </div>
+            ) : (
+              <>
+                {wikiQuery && wikiMatches.length > 0 && (
+                  <div className="mb-2 rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-lg p-1 max-w-xs z-20">
+                    <div className="px-2 py-0.5 text-[10px] uppercase tracking-wide text-ink-tertiary dark:text-dark-text-tertiary">
+                      {t(lang, 'Связать заметку')}
+                    </div>
+                    {wikiMatches.map((doc, idx) => (
+                      <button
+                        key={doc.id}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          insertWikiSuggestion(displayTitle(doc, lang));
+                        }}
+                        className={`w-full text-left px-2 py-1 rounded text-xs truncate flex items-center justify-between ${idx === wikiIndex ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
+                      >
+                        <span className="truncate">{displayTitle(doc, lang)}</span>
+                        {doc.tags[0] && <span className="text-[10px] text-ink-tertiary ml-2">#{doc.tags[0]}</span>}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {slashQuery && slashItems.length > 0 && (
+                  <div className="mb-2">
+                    <SlashCommandMenu
+                      lang={lang}
+                      items={slashItems}
+                      activeIndex={slashIndex}
+                      onHover={setSlashIndex}
+                      onSelect={insertSlashCommand}
+                    />
+                  </div>
+                )}
+                <textarea
+                  ref={textareaRef}
+                  data-editor-writing="true"
+                  value={currentNode.content}
+                  onChange={handleContentChange}
+                  onKeyDown={handleEditorKeyDown}
+                  onSelect={(e) => syncSelection(e.currentTarget)}
+                  onMouseUp={(e) => syncSelection(e.currentTarget)}
+                  onClick={(e) => {
+                    syncWikiAutocomplete(e.currentTarget.value, e.currentTarget.selectionStart);
+                    syncSelection(e.currentTarget);
+                  }}
+                  onKeyUp={(e) => {
+                    syncWikiAutocomplete(e.currentTarget.value, e.currentTarget.selectionStart);
+                    syncSelection(e.currentTarget);
+                  }}
+                  className={`w-full min-h-full resize-none bg-transparent border-none outline-none ${fontClass} focus:ring-0 placeholder:text-ink-tertiary dark:placeholder:text-dark-text-tertiary`}
+                  style={{ fontSize: `${editorFontSize}px`, lineHeight, fontFamily }}
+                  placeholder={t(lang, 'Начните писать...')}
+                  spellCheck={spellcheck}
+                />
+              </>
+            )}
+          </div>
+        </div>
+
+        {splitDoc && currentNode.kind === 'document' && (
+          <div className="flex-1 flex flex-col min-w-0 bg-paper-surface/30 dark:bg-dark-surface/30 overflow-hidden">
+            <div className="px-4 py-2 border-b border-border-light dark:border-dark-border flex items-center justify-between gap-2 bg-paper-surface dark:bg-dark-surface">
+              <select
+                value={splitDoc.id}
+                onChange={(e) => setSplitDocId(e.target.value)}
+                className="input text-xs py-1 flex-1 min-w-0"
+              >
+                {allDocs.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {displayTitle(d, lang)} ({countWords(d.content)})
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => { selectNode(splitDoc); setSplitDocId(currentNode.id); }}
+                className="text-[11px] px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary"
+                title={t(lang, 'Поменять местами')}
+              >
+                ⇄
+              </button>
+              <button
+                type="button"
+                onClick={() => setSplitDocId(null)}
+                className="p-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+                title={t(lang, 'Закрыть')}
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-6 pt-3">
+              <textarea
+                data-editor-writing="true"
+                value={splitDoc.content}
+                onChange={(e) => updateNode(splitDoc.id, { content: e.target.value })}
+                className={`w-full min-h-full resize-none bg-transparent border-none outline-none ${fontClass} focus:ring-0`}
+                style={{ fontSize: `${editorFontSize}px`, lineHeight, fontFamily }}
+                placeholder={t(lang, 'Начните писать...')}
+                spellCheck={spellcheck}
+              />
+            </div>
+          </div>
+        )}
+
+        {styleHighlightOpen && styleHighlightAnalysis && currentNode.kind === 'document' && (
+          <div data-editor-writing="true" className={`flex-1 overflow-y-auto custom-scrollbar p-6 pt-3 bg-paper-surface/30 dark:bg-dark-surface/30 ${fontClass}`} style={{ fontFamily }}>
+            <div className="flex flex-wrap items-center gap-2 mb-4 pb-3 border-b border-border-light dark:border-dark-border text-xs font-sans">
+              <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-200">
+                {t(lang, 'Длинные (19+ слов):')} <b>{styleHighlightAnalysis.hardCount}</b>
+              </span>
+              <span className="px-2 py-0.5 rounded bg-red-500/20 text-red-800 dark:text-red-200">
+                {t(lang, 'Очень сложные (28+):')} <b>{styleHighlightAnalysis.veryHardCount}</b>
+              </span>
+              <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-800 dark:text-purple-200">
+                {t(lang, 'Усилители / канцелярит:')} <b>{styleHighlightAnalysis.weakCount}</b>
+              </span>
+            </div>
+            <div style={{ maxWidth: contentWidth > 0 ? contentWidth : undefined, margin: '0 auto', fontSize: `${editorFontSize}px`, lineHeight }} className="space-y-3">
+              {styleHighlightAnalysis.paragraphs.map((p, pi) =>
+                p.empty ? (
+                  <div key={pi} className="h-3" />
+                ) : (
+                  <p key={pi}>
+                    {p.sentences.map((s, si) => (
+                      <span
+                        key={si}
+                        onClick={() => scrollToOffset(s.start, s.end, true)}
+                        className={`cursor-pointer hover:ring-1 hover:ring-accent/50 ${
+                          s.level === 'veryHard'
+                            ? 'bg-red-500/20 rounded px-0.5'
+                            : s.level === 'hard'
+                              ? 'bg-amber-400/20 rounded px-0.5'
+                              : ''
+                        }`}
+                        title={s.weakHits.length ? `${t(lang, 'Усилители / канцелярит:')} ${s.weakHits.join(', ')}` : undefined}
+                      >
+                        {s.parts.map((part, pti) =>
+                          part.weak ? (
+                            <span key={pti} className="bg-purple-500/25 underline decoration-purple-500 decoration-wavy rounded px-0.5">
+                              {part.text}
+                            </span>
+                          ) : (
+                            <span key={pti}>{part.text}</span>
+                          ),
+                        )}
+                      </span>
+                    ))}
+                  </p>
+                ),
+              )}
+            </div>
+          </div>
+        )}
+
+        {isTrackingChanges && trackDiff && currentNode.kind === 'document' && (
+          <div data-editor-writing="true" className={`flex-1 overflow-y-auto custom-scrollbar p-6 pt-3 bg-paper-surface/30 dark:bg-dark-surface/30 ${fontClass}`} style={{ fontFamily }}>
+            <div style={{ maxWidth: contentWidth > 0 ? contentWidth : undefined, margin: '0 auto', fontSize: `${editorFontSize}px`, lineHeight }} className="whitespace-pre-wrap">
+              {trackDiff.chunks.map((ch, ci) =>
+                ch.type === 'add' ? (
+                  <ins key={ci} className="bg-emerald-500/20 text-emerald-900 dark:text-emerald-100 underline decoration-emerald-500 no-underline-skip rounded px-0.5">{ch.text}</ins>
+                ) : ch.type === 'del' ? (
+                  <del key={ci} className="bg-rose-500/20 text-rose-900 dark:text-rose-200 line-through rounded px-0.5">{ch.text}</del>
+                ) : (
+                  <span key={ci}>{ch.text}</span>
+                ),
+              )}
+            </div>
+          </div>
+        )}
+
+        {previewOpen && currentNode.kind === 'document' && (
+          <div data-editor-writing="true" className={`flex-1 overflow-y-auto custom-scrollbar p-6 pt-3 bg-paper-surface/30 dark:bg-dark-surface/30 ${fontClass}`} style={{ fontFamily }}>
+            <div style={{ maxWidth: contentWidth > 0 ? contentWidth : undefined, margin: '0 auto', fontSize: `${editorFontSize}px`, lineHeight }}>
+              {previewBlocks.length === 0 ? (
+                <p className="text-sm text-ink-tertiary dark:text-dark-text-tertiary">{t(lang, 'Начните писать...')}</p>
+              ) : (
+                <div className="space-y-3">
+                  {previewBlocks.map((b, bi) => renderMarkdownBlockNode(b, bi))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {!focusMode && (
+        <div className="px-6 py-3 border-t border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface">
+          <div className="flex items-center justify-between text-sm text-ink-secondary dark:text-dark-text-secondary">
+            <div className="flex items-center gap-6 flex-wrap">
+              <span>{t(lang, 'Слов:')} <span className="font-medium text-ink dark:text-dark-text">{words}</span></span>
+              <span>{t(lang, 'Символов:')} <span className="font-medium text-ink dark:text-dark-text">{currentNode.content.length}</span></span>
+              {editorSelection && editorSelection.chars > 0 && (
+                <span className="text-accent dark:text-dark-accent">
+                  {t(lang, 'Выделено:')} <b>{editorSelection.words}</b> ({editorSelection.chars})
+                </span>
+              )}
+              {currentNode.wordTarget > 0 && (
+                <span className="flex items-center gap-2">
+                  <span>{t(lang, 'Цель:')} <span className="font-medium text-accent dark:text-dark-accent">{Math.min(100, Math.round((words / currentNode.wordTarget) * 100))}%</span> ({currentNode.wordTarget})</span>
+                  <span className="w-20 h-1.5 rounded-full bg-paper-elevated dark:bg-dark-elevated overflow-hidden hidden sm:inline-block">
+                    <span
+                      className={`block h-full transition-all ${words >= currentNode.wordTarget ? 'bg-emerald-500' : 'bg-accent dark:bg-dark-accent'}`}
+                      style={{ width: `${Math.min(100, Math.round((words / currentNode.wordTarget) * 100))}%` }}
+                    />
+                  </span>
+                </span>
+              )}
+              <span className="text-xs text-ink-tertiary">~{Math.max(1, Math.ceil(words / 250))} {t(lang, 'стр.')}</span>
+            </div>
+            <span className="text-xs">~{readingMinutes} {t(lang, 'мин чтения')}</span>
+          </div>
+        </div>
+      )}
+      {styleOpen && score !== null && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setStyleOpen(false); }}>
+          <div className="bg-paper dark:bg-dark-bg rounded-xl shadow-2xl border border-border-light dark:border-dark-border p-6 w-full max-w-sm">
+            <div className="text-center mb-4">
+              <div className="text-lg font-semibold">{t(lang, 'Стиль:')} <span className="text-accent dark:text-dark-accent">{score.toFixed(1)}</span>/10</div>
+            </div>
+            <div className="flex gap-2">
+              <button onClick={() => { setStyleOpen(false); setView('analytics'); }} className="btn btn-primary flex-1">{t(lang, 'Перейти в аналитику')}</button>
+              <button onClick={() => setStyleOpen(false)} className="btn btn-secondary flex-1">{t(lang, 'ок')}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,1697 @@
+import { create } from 'zustand';
+import { invoke } from '@tauri-apps/api/core';
+import { open } from '@tauri-apps/plugin-dialog';
+import type { Project, Node, ProjectSummary, ViewMode, AiConnectionStatus } from '../types';
+import {
+  aiLocalStatus, aiTestConnection, buildConfig, canAutoConnectOllama,
+  isOllamaUrl, pickBestOllamaModel,
+} from '../utils/ai';
+import {
+  applyAppearance, isValidDesign, repairLegacyAppearance,
+  type AnimationSpeed, type BgPattern, type EditorPageStyle, type EditorTextAlign,
+  type ScrollbarStyle, type SidebarPosition,
+  type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
+} from '../utils/theme';
+import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr } from '../utils/nodes';
+import { LANGUAGES, t, trBackend, type Language } from '../i18n';
+import { showAlert } from '../utils/dialog';
+import { localizeTemplate } from '../templateLocalize';
+import { createTutorialDemoProject } from '../utils/tutorialDemo';
+
+export interface AiConnectionState {
+  status: AiConnectionStatus;
+  provider: string;
+  model: string;
+  latencyMs: number;
+  detail: string;
+  localRunning: boolean;
+  localModels: string[];
+  autoConnected: boolean;
+  checkedAt: number | null;
+}
+
+const INITIAL_AI_CONNECTION: AiConnectionState = {
+  status: 'idle',
+  provider: '',
+  model: '',
+  latencyMs: 0,
+  detail: '',
+  localRunning: false,
+  localModels: [],
+  autoConnected: false,
+  checkedAt: null,
+};
+
+type Theme = 'light' | 'dark' | 'sepia';
+type Font = 'serif' | 'sans' | 'mono' | (string & {});
+
+function firstDocument(nodes: Node[]): Node | null {
+  for (const n of nodes) {
+    if (n.kind === 'document') return n;
+    if (n.children.length) {
+      const hit = firstDocument(n.children);
+      if (hit) return hit;
+    }
+  }
+  return nodes[0] || null;
+}
+
+function updateNodeTree(nodes: Node[], nodeId: string, updates: Partial<Node>): Node[] {
+  let changed = false;
+  const next = nodes.map((node) => {
+    if (node.id === nodeId) {
+      changed = true;
+      const base = { ...node, ...updates };
+      if (node.title.startsWith('\u200B') && updates.title !== undefined) {
+        base.title = updates.title.startsWith('\u200B') ? updates.title.slice(1) : updates.title;
+      }
+      return base;
+    }
+    if (node.children.length > 0) {
+      const updatedChildren = updateNodeTree(node.children, nodeId, updates);
+      if (updatedChildren !== node.children) {
+        changed = true;
+        return { ...node, children: updatedChildren };
+      }
+    }
+    return node;
+  });
+  return changed ? next : nodes;
+}
+
+function extractNode(nodes: Node[], id: string): { list: Node[]; removed: Node | null } {
+  let removed: Node | null = null;
+  const list: Node[] = [];
+  for (const n of nodes) {
+    if (removed) { list.push(n); continue; }
+    if (n.id === id) { removed = n; continue; }
+    if (n.children.length) {
+      const r = extractNode(n.children, id);
+      if (r.removed) { removed = r.removed; list.push({ ...n, children: r.list }); }
+      else list.push(n);
+    } else {
+      list.push(n);
+    }
+  }
+  return { list, removed };
+}
+
+function swapInList(nodes: Node[], id: string, dir: -1 | 1): Node[] {
+  const idx = nodes.findIndex((n) => n.id === id);
+  if (idx >= 0) {
+    const j = idx + dir;
+    if (j < 0 || j >= nodes.length) return nodes;
+    const copy = [...nodes];
+    [copy[idx], copy[j]] = [copy[j], copy[idx]];
+    return copy;
+  }
+  let changed = false;
+  const next = nodes.map((n) => {
+    if (n.children.length) {
+      const r = swapInList(n.children, id, dir);
+      if (r !== n.children) { changed = true; return { ...n, children: r }; }
+    }
+    return n;
+  });
+  return changed ? next : nodes;
+}
+
+interface Persisted {
+  theme: Theme;
+  editorFont: Font;
+  editorFontSize: number;
+  lineHeight: number;
+  contentWidth: number;
+  typewriter: boolean;
+  spellcheck: boolean;
+  reduceMotion: boolean;
+  uiScale: number;
+  accent: string;
+  customBg: string;
+  customFg: string;
+  customSurface: string;
+  customBorder: string;
+  customEditorBg: string;
+  customSelection: string;
+  customCaret: string;
+  customHeadingColor: string;
+  appBg: string;
+  appBgOpacity: number;
+  appBgBlur: number;
+  bgPattern: BgPattern;
+  bgPatternOpacity: number;
+  glassOpacity: number;
+  uiFont: string;
+  headingFont: string;
+  monoFont: string;
+  uiRadius: UiRadius;
+  uiShadow: UiShadow;
+  uiBorderStyle: UiBorderStyle;
+  scrollbarStyle: ScrollbarStyle;
+  editorPageStyle: EditorPageStyle;
+  editorParagraphIndent: boolean;
+  editorLetterSpacing: number;
+  editorParagraphSpacing: number;
+  editorTextAlign: EditorTextAlign;
+  editorPaddingX: number;
+  animationSpeed: AnimationSpeed;
+  contrastBoost: boolean;
+  sidebarPosition: SidebarPosition;
+  showStatusBar: boolean;
+  showBreadcrumbs: boolean;
+  showQuickActions: boolean;
+  showWordGoalInBar: boolean;
+  customCss: string;
+  sidebarWidth: number;
+  inspectorWidth: number;
+  showViewLabels: boolean;
+  density: UiDensity;
+  defaultDocType: string;
+  defaultStatus: string;
+  analysisCreative: boolean;
+  analysisScripted: boolean;
+  analysisLanguage: 'ru' | 'en' | 'auto';
+  useGrammarEngine: boolean;
+  showReadability: boolean;
+  showComplexity: boolean;
+  showProductivity: boolean;
+  corkColumns: number;
+  corkShowSynopsis: boolean;
+  corkShowStatus: boolean;
+  corkCardSize: 'sm' | 'md' | 'lg';
+  outlineShowWords: boolean;
+  outlineShowSynopsis: boolean;
+  timelineDefaultArc: string;
+  timelineSortAsc: boolean;
+  mindGrid: boolean;
+  mindColor: string;
+  mindNodeWidth: number;
+  searchCase: boolean;
+  searchRegex: boolean;
+  searchWhole: boolean;
+  focusDefaultMode: 'Pomodoro' | 'Time' | 'Words';
+  focusMinutes: number;
+  focusWords: number;
+  exportFormat: string;
+  exportFont: string;
+  exportPageSize: string;
+  exportLineSpacing: number;
+  exportMargin: number;
+  expToc: boolean;
+  expChapterNewPage: boolean;
+  expPageNumbers: boolean;
+  expSceneSeparator: string;
+  expIndent: boolean;
+  autosave: boolean;
+  autosaveSeconds: number;
+  backups: boolean;
+  language: Language;
+  aiBaseUrl: string;
+  aiApiKey: string;
+  aiModel: string;
+  aiTemperature: number;
+  aiMaxTokens: number;
+  aiSystem: string;
+  design: UiDesign;
+  cpuLimit: number;
+  ramLimit: number;
+  gpuLimit: number;
+  batteryLimit: number;
+  homeBlockOrder: 'templates-first' | 'projects-first';
+  showSplash: boolean;
+  splashAutoDisabled: boolean;
+  languageChosen: boolean;
+  tutorialCompleted: boolean;
+  showTutorialButton: boolean;
+  showAcademyInProject: boolean;
+}
+
+const STORAGE_KEY = 'ketharune.settings';
+const DEFAULT_AI_SYSTEM: Record<string, string> = {
+  ru: 'Ты — опытный литературный редактор и соавтор. Помогаешь писателю создавать тексты любых жанров, отвечаешь на русском.',
+  en: 'You are an experienced literary editor and co-author. You help the writer create texts of any genre, responding in English.',
+  es: 'Eres un editor literario y coautor experimentado. Ayudas al escritor a crear textos de cualquier género y respondes en español.',
+  fr: 'Vous êtes un éditeur littéraire et co-auteur expérimenté. Vous aidez l’écrivain à créer des textes de tout genre et répondez en français.',
+  de: 'Du bist ein erfahrener Literaturlektor und Co-Autor. Du hilfst beim Schreiben von Texten aller Genres und antwortest auf Deutsch.',
+  pt: 'Você é um editor literário e coautor experiente. Ajuda o escritor a criar textos de qualquer gênero e responde em português.',
+  it: 'Sei un editor letterario e coautore esperto. Aiuti lo scrittore a creare testi di ogni genere e rispondi in italiano.',
+  ar: 'أنت محرر أدبي ومؤلف مشارك خبير. تساعد الكاتب على إنشاء نصوص من جميع الأنواع وتجيب باللغة العربية.',
+  hi: 'आप एक अनुभवी साहित्यिक संपादक और सह-लेखक हैं। आप लेखक को किसी भी विधा में लेखन करने में सहायता करते हैं और हिंदी में उत्तर देते हैं।',
+  id: 'Anda adalah editor sastra dan rekan penulis berpengalaman. Anda membantu penulis membuat teks dari berbagai genre dan menjawab dalam bahasa Indonesia.',
+  tr: 'Deneyimli bir edebiyat editörü ve ortak yazarsın. Yazarın her türde metin oluşturmasına yardımcı olursun ve Türkçe yanıt verirsin.',
+  vi: 'Bạn là biên tập viên văn học và đồng tác giả giàu kinh nghiệm. Bạn giúp người viết sáng tác mọi thể loại và trả lời bằng tiếng Việt.',
+  ja: 'あなたは経験豊富な文学編集者兼共同執筆者です。あらゆるジャンルのテキスト作成を作家に支援し、日本語で回答します。',
+  zh: '你是一位经验丰富的文学编辑和共同作者。帮助作家创作任何类型的文本，用中文回答。',
+  ko: '당신은 경험 많은 문학 편집자이자 공동 작가입니다. 작가가 모든 장르의 텍스트를 만들 수 있도록 돕고, 한국어로 답변합니다.',
+  hy: 'Դուք փորձառու գրական խմբագիր և համահեղինակ եք։ Օգնում եք գրողին ստեղծել ցանկացած ժանրի տեքստեր և պատասխանում եք հայերեն։',
+  kk: 'Сіз тәжірибелі әдеби редактор және тең авторсыз. Жазушыға кез келген жанрдағы мәтіндер жазуға көмектесесіз және қазақ тілінде жауап бересіз.',
+  uk: 'Ви — досвідчений літературний редактор і співавтор. Допомагаєте письменнику створювати тексти будь-яких жанрів і відповідаєте українською.',
+  be: 'Вы — вопытны літаратурны рэдактар і суаўтар. Дапамагаеце пісьменніку ствараць тэксты любых жанраў і адказваеце па-беларуску.',
+  uz: 'Siz tajribali adabiy muharrir va hammuallifsiz. Yozuvchiga har qanday janrdagi matnlarni yaratishda yordam berasiz va oʻzbek tilida javob berasiz.',
+  az: 'Siz təcrübəli ədəbi redaktor və həmmüəllifsiniz. Yazıçıya istənilən janrda mətnlər yaratmağa kömək edirsiniz və Azərbaycan dilində cavab verirsiniz.',
+  ky: 'Сиз тажрыйбалуу адабий редактор жана авторлошсуз. Жазуучуга бардык жанрдагы тексттерди жазууга жардам бересиз жана кыргыз тилинде жооп бересиз.',
+  tg: 'Шумо муҳаррири ботаҷрибаи адабӣ ва ҳаммуаллиф ҳастед. Ба нависанда дар эҷоди матнҳои ҳар жанр кӯмак мерасонед ва ба забони тоҷикӣ ҷавоб медиҳед.',
+  tk: 'Siz tejribeli edebi redaktor we bilelikdäki awtorsyňyz. Ýazyja islendik žanrda tekst döretmäge kömek edýärsiňiz we türkmen dilinde jogap berýärsiňiz.',
+  ro: 'Ești un editor literar și coautor cu experiență. Ajuți scriitorul să creeze texte de orice gen și răspunzi în limba română.',
+  ka: 'თქვენ ხართ გამოცდილი ლიტერატურული რედაქტორი და თანაავტორი. ეხმარებით მწერალს ნებისმიერი ჟანრის ტექსტების შექმნაში და პასუხობთ ქართულად.',
+};
+
+function defaultAiSystem(lang: string): string {
+  return DEFAULT_AI_SYSTEM[lang] ?? DEFAULT_AI_SYSTEM.ru;
+}
+
+const KNOWN_DEFAULT_AI_SYSTEMS = new Set(Object.values(DEFAULT_AI_SYSTEM));
+const DEFAULT_PROJECT_TITLE = 'Новый проект';
+
+
+function normalizeProjectTitle(title: string): string {
+  return title;
+}
+
+const defaults: Persisted = {
+  theme: 'light',
+  editorFont: 'serif',
+  editorFontSize: 18,
+  lineHeight: 1.8,
+  contentWidth: 0,
+  typewriter: false,
+  spellcheck: true,
+  reduceMotion: false,
+  uiScale: 1,
+  accent: '#d97706',
+  customBg: '',
+  customFg: '',
+  customSurface: '',
+  customBorder: '',
+  customEditorBg: '',
+  customSelection: '',
+  customCaret: '',
+  customHeadingColor: '',
+  appBg: '',
+  appBgOpacity: 0.86,
+  appBgBlur: 0,
+  bgPattern: 'none',
+  bgPatternOpacity: 0.12,
+  glassOpacity: 1,
+  uiFont: 'auto',
+  headingFont: 'auto',
+  monoFont: 'auto',
+  uiRadius: 'soft',
+  uiShadow: 'subtle',
+  uiBorderStyle: 'subtle',
+  scrollbarStyle: 'normal',
+  editorPageStyle: 'seamless',
+  editorParagraphIndent: false,
+  editorLetterSpacing: 0,
+  editorParagraphSpacing: 1,
+  editorTextAlign: 'left',
+  editorPaddingX: 32,
+  animationSpeed: 'normal',
+  contrastBoost: false,
+  sidebarPosition: 'left',
+  showStatusBar: true,
+  showBreadcrumbs: true,
+  showQuickActions: true,
+  showWordGoalInBar: true,
+  customCss: '',
+  sidebarWidth: 256,
+  inspectorWidth: 320,
+  showViewLabels: true,
+  density: 'comfortable',
+  defaultDocType: 'prose',
+  defaultStatus: 'idea',
+  analysisCreative: true,
+  analysisScripted: false,
+  analysisLanguage: 'ru',
+  useGrammarEngine: true,
+  showReadability: true,
+  showComplexity: true,
+  showProductivity: true,
+  corkColumns: 0,
+  corkShowSynopsis: true,
+  corkShowStatus: true,
+  corkCardSize: 'md',
+  outlineShowWords: true,
+  outlineShowSynopsis: true,
+  timelineDefaultArc: 'three_act',
+  timelineSortAsc: true,
+  mindGrid: true,
+  mindColor: '#d97706',
+  mindNodeWidth: 140,
+  searchCase: false,
+  searchRegex: false,
+  searchWhole: false,
+  focusDefaultMode: 'Pomodoro',
+  focusMinutes: 25,
+  focusWords: 500,
+  exportFormat: 'txt',
+  exportFont: 'Times New Roman',
+  exportPageSize: 'a4',
+  exportLineSpacing: 1.5,
+  exportMargin: 25,
+  expToc: true,
+  expChapterNewPage: true,
+  expPageNumbers: true,
+  expSceneSeparator: '* * *',
+  expIndent: true,
+  autosave: true,
+  autosaveSeconds: 30,
+  backups: true,
+  language: 'ru',
+  aiBaseUrl: 'https://api.openai.com/v1',
+  aiApiKey: '',
+  aiModel: 'gpt-4o-mini',
+  aiTemperature: 0.8,
+  aiMaxTokens: 1024,
+  aiSystem: defaultAiSystem('ru'),
+  design: 'current',
+  cpuLimit: 50,
+  ramLimit: 50,
+  gpuLimit: 50,
+  batteryLimit: 50,
+  homeBlockOrder: 'templates-first',
+  showSplash: false,
+  splashAutoDisabled: true,
+  languageChosen: false,
+  tutorialCompleted: false,
+  showTutorialButton: true,
+  showAcademyInProject: false,
+};
+
+function loadPersisted(): Persisted {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...defaults };
+    const rawParsed = JSON.parse(raw) as Record<string, unknown>;
+    const merged = { ...defaults, ...rawParsed } as Persisted;
+    if (typeof rawParsed.useGrammarEngine !== 'boolean' && typeof rawParsed.useLanguageTool === 'boolean') {
+      merged.useGrammarEngine = rawParsed.useLanguageTool;
+    }
+    merged.defaultDocType = safeDocType(merged.defaultDocType);
+    merged.defaultStatus = safeStatus(merged.defaultStatus);
+    if (KNOWN_DEFAULT_AI_SYSTEMS.has(merged.aiSystem)) {
+      merged.aiSystem = defaultAiSystem(merged.language || 'ru');
+    }
+    const legacyRed = (merged.customBg || '').toLowerCase() === '#ff0000';
+    const appearance = repairLegacyAppearance(merged);
+    merged.accent = appearance.accent;
+    merged.uiScale = appearance.uiScale;
+    merged.customBg = appearance.customBg || '';
+    merged.customFg = appearance.customFg || '';
+    merged.customSurface = appearance.customSurface || '';
+    merged.customBorder = appearance.customBorder || '';
+    merged.customEditorBg = appearance.customEditorBg || '';
+    merged.customSelection = appearance.customSelection || '';
+    merged.customCaret = appearance.customCaret || '';
+    merged.customHeadingColor = appearance.customHeadingColor || '';
+    merged.appBgOpacity = appearance.appBgOpacity ?? 0.86;
+    merged.appBgBlur = appearance.appBgBlur ?? 0;
+    merged.bgPattern = appearance.bgPattern || 'none';
+    merged.bgPatternOpacity = appearance.bgPatternOpacity ?? 0.12;
+    merged.glassOpacity = appearance.glassOpacity ?? 1;
+    merged.uiFont = appearance.uiFont || 'auto';
+    merged.headingFont = appearance.headingFont || 'auto';
+    merged.monoFont = appearance.monoFont || 'auto';
+    merged.uiRadius = appearance.uiRadius || 'soft';
+    merged.uiShadow = appearance.uiShadow || 'subtle';
+    merged.uiBorderStyle = appearance.uiBorderStyle || 'subtle';
+    merged.scrollbarStyle = appearance.scrollbarStyle || 'normal';
+    merged.editorPageStyle = appearance.editorPageStyle || 'seamless';
+    merged.editorParagraphIndent = Boolean(appearance.editorParagraphIndent);
+    merged.editorLetterSpacing = appearance.editorLetterSpacing ?? 0;
+    merged.editorParagraphSpacing = appearance.editorParagraphSpacing ?? 1;
+    merged.editorTextAlign = appearance.editorTextAlign || 'left';
+    merged.editorPaddingX = appearance.editorPaddingX ?? 32;
+    merged.animationSpeed = appearance.animationSpeed || 'normal';
+    merged.contrastBoost = Boolean(appearance.contrastBoost);
+    merged.customCss = appearance.customCss || '';
+    if (merged.sidebarPosition !== 'left' && merged.sidebarPosition !== 'right') merged.sidebarPosition = 'left';
+    if (!['compact', 'comfortable', 'spacious'].includes(merged.density)) merged.density = 'comfortable';
+    merged.showStatusBar = merged.showStatusBar !== false;
+    merged.showBreadcrumbs = merged.showBreadcrumbs !== false;
+    merged.showQuickActions = merged.showQuickActions !== false;
+    merged.showWordGoalInBar = merged.showWordGoalInBar !== false;
+    merged.showAcademyInProject = merged.showAcademyInProject === true;
+    if (legacyRed) merged.theme = 'light';
+    merged.appBg = typeof merged.appBg === 'string' && merged.appBg.startsWith('data:image/') && merged.appBg.length < 4 * 1024 * 1024 ? merged.appBg : '';
+    if (merged.theme !== 'dark' && merged.theme !== 'sepia') merged.theme = 'light';
+    if (!LANGUAGES.some((l) => l.id === merged.language)) merged.language = 'ru';
+    if (!isValidDesign(merged.design)) merged.design = 'current';
+    merged.cpuLimit = typeof merged.cpuLimit === 'number' && merged.cpuLimit >= 10 && merged.cpuLimit <= 100 ? merged.cpuLimit : 50;
+    merged.ramLimit = typeof merged.ramLimit === 'number' && merged.ramLimit >= 10 && merged.ramLimit <= 100 ? merged.ramLimit : 50;
+    merged.gpuLimit = typeof merged.gpuLimit === 'number' && merged.gpuLimit >= 10 && merged.gpuLimit <= 100 ? merged.gpuLimit : 50;
+    merged.batteryLimit = typeof merged.batteryLimit === 'number' && merged.batteryLimit >= 10 && merged.batteryLimit <= 100 ? merged.batteryLimit : 50;
+    if (merged.homeBlockOrder !== 'templates-first' && merged.homeBlockOrder !== 'projects-first') merged.homeBlockOrder = 'templates-first';
+    if (!merged.splashAutoDisabled) {
+      merged.showSplash = false;
+      merged.splashAutoDisabled = true;
+    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch { /* ignore quota */ }
+    return merged;
+  } catch {
+    return { ...defaults };
+  }
+}
+
+interface AppState extends Persisted {
+  // Projects
+  projects: ProjectSummary[];
+  currentProject: Project | null;
+  currentNode: Node | null;
+  dirtyVersion: number;
+  savedVersion: number;
+  isDirty: boolean;
+  isSaving: boolean;
+  isImporting: boolean;
+  binderStructureVersion: number;
+  lastSavedAt: number | null;
+  sessionStartWords: number;
+  focusSessionVersion: number;
+  notifyFocusSessionSaved: () => void;
+
+  // UI State
+  sidebarVisible: boolean;
+  inspectorVisible: boolean;
+  focusMode: boolean;
+  scratchpadOpen: boolean;
+  settingsOpen: boolean;
+  playerPinned: boolean;
+  openTabIds: string[];
+  view: ViewMode;
+  tutorialOpen: boolean;
+  tutorialDemoMode: boolean;
+  tutorialPrevState: { project: Project | null; node: Node | null; view: ViewMode } | null;
+  aiConnection: AiConnectionState;
+
+  // Actions
+  checkAiConnection: (opts?: { autoConnectOllama?: boolean; silent?: boolean }) => Promise<AiConnectionState>;
+  startTutorial: () => void;
+  closeTutorial: (markCompleted?: boolean) => void;
+  loadProjects: () => Promise<void>;
+  loadProject: (id: string) => Promise<void>;
+  saveProject: () => Promise<void>;
+  createProject: () => Promise<void>;
+  createProjectFromTemplate: (templateId: string) => Promise<void>;
+  importMarkdownVault: () => Promise<void>;
+  importManuscriptArchive: () => Promise<void>;
+  deleteProject: (id: string) => Promise<void>;
+  closeProject: () => Promise<void>;
+
+  selectNode: (node: Node) => void;
+  navHistory: string[];
+  navHistoryIndex: number;
+  goBackNode: () => void;
+  goForwardNode: () => void;
+  editorSelection: { words: number; chars: number; text: string } | null;
+  setEditorSelection: (sel: { words: number; chars: number; text: string } | null) => void;
+  splitDocId: string | null;
+  setSplitDocId: (id: string | null) => void;
+  insertIntoActiveDoc: (snippet: string) => void;
+  pendingJump: { nodeId: string; start: number; end: number } | null;
+  jumpTo: (nodeId: string, start: number, end: number) => void;
+  clearJump: () => void;
+  updateNode: (nodeId: string, updates: Partial<Node>) => void;
+  deleteNode: (nodeId: string) => void;
+  togglePin: (nodeId: string) => void;
+  duplicateNode: (nodeId: string) => void;
+  emptyTrash: () => void;
+  toggleScratchpad: () => void;
+  openSettings: () => void;
+  closeSettings: () => void;
+  toggleSettings: () => void;
+  setPlayerPinned: (pinned: boolean) => void;
+  togglePlayerPinned: () => void;
+  openDocTab: (id: string) => void;
+  closeDocTab: (id: string) => void;
+  splitNodeAtOffset: (nodeId: string, offset: number, newTitle?: string) => Node | null;
+  openOrCreateDailyNote: () => Node | null;
+  updateProject: (updates: Partial<Project>) => void;
+  addChild: (parentId: string | null, node: Node) => void;
+  addChildren: (nodes: Node[]) => void;
+  moveNode: (dragId: string, targetId: string) => void;
+  swapSibling: (id: string, dir: -1 | 1) => void;
+  reparent: (dragId: string, targetId: string) => void;
+  moveToRoot: (dragId: string) => void;
+
+  setTheme: (theme: Theme) => void;
+  toggleSidebar: () => void;
+  toggleInspector: () => void;
+  toggleFocusMode: () => void;
+  setView: (view: ViewMode) => void;
+  toggleTypewriter: () => void;
+
+  setEditorFont: (font: Font) => void;
+  setEditorFontSize: (size: number) => void;
+
+  setDesign: (design: UiDesign) => void;
+  setHomeBlockOrder: (order: 'templates-first' | 'projects-first') => void;
+
+  updateSettings: (updates: Partial<Persisted>) => void;
+  resetSettings: () => void;
+}
+
+function findNode(list: Node[], id: string): Node | null {
+  for (const n of list) {
+    if (n.id === id) return n;
+    const r = findNode(n.children, id);
+    if (r) return r;
+  }
+  return null;
+}
+
+function containsId(list: Node[], id: string): boolean {
+  for (const n of list) {
+    if (n.id === id) return true;
+    if (n.children.length && containsId(n.children, id)) return true;
+  }
+  return false;
+}
+
+export const useStore = create<AppState>((set, get) => {
+  const persisted = loadPersisted();
+  let saveInFlight: Promise<void> | null = null;
+  let saveAgainRequested = false;
+  let aiCheckInFlight: Promise<AiConnectionState> | null = null;
+
+  const markDirty = (state: AppState) => {
+    const dirtyVersion = state.dirtyVersion + 1;
+    return { dirtyVersion, isDirty: dirtyVersion > state.savedVersion };
+  };
+
+  const persist = () => {
+    const s = get();
+    const data: Persisted = {
+      theme: s.theme, editorFont: s.editorFont, editorFontSize: s.editorFontSize,
+      lineHeight: s.lineHeight, contentWidth: s.contentWidth, typewriter: s.typewriter,
+      spellcheck: s.spellcheck, reduceMotion: s.reduceMotion, uiScale: s.uiScale,
+      accent: s.accent, customBg: s.customBg, customFg: s.customFg,
+      customSurface: s.customSurface, customBorder: s.customBorder,
+      customEditorBg: s.customEditorBg, customSelection: s.customSelection,
+      customCaret: s.customCaret, customHeadingColor: s.customHeadingColor,
+      appBg: s.appBg, appBgOpacity: s.appBgOpacity, appBgBlur: s.appBgBlur,
+      bgPattern: s.bgPattern, bgPatternOpacity: s.bgPatternOpacity, glassOpacity: s.glassOpacity,
+      uiFont: s.uiFont, headingFont: s.headingFont, monoFont: s.monoFont, uiRadius: s.uiRadius, uiShadow: s.uiShadow,
+      uiBorderStyle: s.uiBorderStyle, scrollbarStyle: s.scrollbarStyle,
+      editorPageStyle: s.editorPageStyle, editorParagraphIndent: s.editorParagraphIndent,
+      editorLetterSpacing: s.editorLetterSpacing, editorParagraphSpacing: s.editorParagraphSpacing,
+      editorTextAlign: s.editorTextAlign, editorPaddingX: s.editorPaddingX,
+      animationSpeed: s.animationSpeed, contrastBoost: s.contrastBoost,
+      sidebarPosition: s.sidebarPosition,
+      showStatusBar: s.showStatusBar, showBreadcrumbs: s.showBreadcrumbs,
+      showQuickActions: s.showQuickActions, showWordGoalInBar: s.showWordGoalInBar,
+      customCss: s.customCss,
+      sidebarWidth: s.sidebarWidth, inspectorWidth: s.inspectorWidth,
+      showViewLabels: s.showViewLabels, density: s.density,
+      defaultDocType: s.defaultDocType, defaultStatus: s.defaultStatus,
+      analysisCreative: s.analysisCreative, analysisScripted: s.analysisScripted,
+      analysisLanguage: s.analysisLanguage, useGrammarEngine: s.useGrammarEngine, showReadability: s.showReadability,
+      showComplexity: s.showComplexity, showProductivity: s.showProductivity,
+      corkColumns: s.corkColumns, corkShowSynopsis: s.corkShowSynopsis,
+      corkShowStatus: s.corkShowStatus, corkCardSize: s.corkCardSize,
+      outlineShowWords: s.outlineShowWords, outlineShowSynopsis: s.outlineShowSynopsis,
+      timelineDefaultArc: s.timelineDefaultArc, timelineSortAsc: s.timelineSortAsc,
+      mindGrid: s.mindGrid, mindColor: s.mindColor, mindNodeWidth: s.mindNodeWidth,
+      searchCase: s.searchCase, searchRegex: s.searchRegex, searchWhole: s.searchWhole,
+      focusDefaultMode: s.focusDefaultMode, focusMinutes: s.focusMinutes, focusWords: s.focusWords,
+      exportFormat: s.exportFormat, exportFont: s.exportFont, exportPageSize: s.exportPageSize,
+      exportLineSpacing: s.exportLineSpacing, exportMargin: s.exportMargin,
+      expToc: s.expToc, expChapterNewPage: s.expChapterNewPage,
+      expPageNumbers: s.expPageNumbers, expSceneSeparator: s.expSceneSeparator,
+      expIndent: s.expIndent, autosave: s.autosave, autosaveSeconds: s.autosaveSeconds,
+      backups: s.backups, language: s.language,
+      aiBaseUrl: s.aiBaseUrl, aiApiKey: s.aiApiKey, aiModel: s.aiModel,
+      aiTemperature: s.aiTemperature, aiMaxTokens: s.aiMaxTokens, aiSystem: s.aiSystem,
+      design: s.design,
+      cpuLimit: s.cpuLimit, ramLimit: s.ramLimit, gpuLimit: s.gpuLimit, batteryLimit: s.batteryLimit,
+      homeBlockOrder: s.homeBlockOrder,
+      showSplash: s.showSplash,
+      splashAutoDisabled: s.splashAutoDisabled,
+      languageChosen: s.languageChosen,
+      tutorialCompleted: s.tutorialCompleted,
+      showTutorialButton: s.showTutorialButton,
+      showAcademyInProject: s.showAcademyInProject,
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
+    document.documentElement.dataset.design = s.design;
+    applyAppearance({
+      accent: s.accent,
+      customBg: s.customBg,
+      customFg: s.customFg,
+      customSurface: s.customSurface,
+      customBorder: s.customBorder,
+      customEditorBg: s.customEditorBg,
+      customSelection: s.customSelection,
+      customCaret: s.customCaret,
+      customHeadingColor: s.customHeadingColor,
+      appBg: s.appBg,
+      appBgOpacity: s.appBgOpacity,
+      appBgBlur: s.appBgBlur,
+      bgPattern: s.bgPattern,
+      bgPatternOpacity: s.bgPatternOpacity,
+      glassOpacity: s.glassOpacity,
+      uiScale: s.uiScale,
+      uiFont: s.uiFont,
+      headingFont: s.headingFont,
+      monoFont: s.monoFont,
+      uiRadius: s.uiRadius,
+      uiShadow: s.uiShadow,
+      uiBorderStyle: s.uiBorderStyle,
+      scrollbarStyle: s.scrollbarStyle,
+      editorPageStyle: s.editorPageStyle,
+      editorParagraphIndent: s.editorParagraphIndent,
+      editorLetterSpacing: s.editorLetterSpacing,
+      editorParagraphSpacing: s.editorParagraphSpacing,
+      editorTextAlign: s.editorTextAlign,
+      editorPaddingX: s.editorPaddingX,
+      animationSpeed: s.animationSpeed,
+      contrastBoost: s.contrastBoost,
+      customCss: s.customCss,
+    });
+  };
+
+  return {
+    // Projects
+    projects: [],
+    currentProject: null,
+    currentNode: null,
+    dirtyVersion: 0,
+    savedVersion: 0,
+    isDirty: false,
+    isSaving: false,
+    isImporting: false,
+    binderStructureVersion: 0,
+    lastSavedAt: null,
+    sessionStartWords: 0,
+    focusSessionVersion: 0,
+    notifyFocusSessionSaved: () => set((s) => ({ focusSessionVersion: s.focusSessionVersion + 1 })),
+    navHistory: [],
+    navHistoryIndex: -1,
+    editorSelection: null,
+    splitDocId: null,
+
+    // Persisted settings
+    ...persisted,
+
+    // UI State
+    sidebarVisible: true,
+    inspectorVisible: true,
+    focusMode: false,
+    scratchpadOpen: false,
+    settingsOpen: false,
+    playerPinned: false,
+    openTabIds: [],
+    aiConnection: { ...INITIAL_AI_CONNECTION },
+
+    checkAiConnection: async (opts) => {
+      if (aiCheckInFlight) return aiCheckInFlight;
+      const autoConnectOllama = opts?.autoConnectOllama ?? true;
+      const silent = opts?.silent ?? false;
+
+      const task = (async (): Promise<AiConnectionState> => {
+        const prev = get().aiConnection;
+        if (!silent) {
+          set({ aiConnection: { ...prev, status: 'checking' } });
+        }
+
+        let local = { running: false, models: [] as string[] };
+        try {
+          local = await aiLocalStatus();
+        } catch {
+          local = { running: false, models: [] };
+        }
+
+        let autoConnected = false;
+        if (autoConnectOllama && local.running && local.models.length > 0) {
+          const st = get();
+          if (canAutoConnectOllama(st)) {
+            const best = pickBestOllamaModel(st.aiModel, local.models);
+            if (best) {
+              const wasOllamaSameModel = isOllamaUrl(st.aiBaseUrl) && st.aiModel === best;
+              if (!wasOllamaSameModel) {
+                get().updateSettings({
+                  aiBaseUrl: 'http://127.0.0.1:11434/v1',
+                  aiModel: best,
+                  aiApiKey: '',
+                });
+                autoConnected = true;
+              }
+            }
+          }
+        } else if (autoConnectOllama && local.running && local.models.length === 0) {
+          const st = get();
+          if (canAutoConnectOllama(st) && !isOllamaUrl(st.aiBaseUrl)) {
+            // Ollama is running without models yet; keep user informed clearly.
+            const nextState: AiConnectionState = {
+              status: 'ollama_no_models',
+              provider: 'ollama',
+              model: st.aiModel,
+              latencyMs: 0,
+              detail: 'Ollama запущена, но модели ещё не установлены.',
+              localRunning: true,
+              localModels: [],
+              autoConnected: false,
+              checkedAt: Date.now(),
+            };
+            set({ aiConnection: nextState });
+            return nextState;
+          }
+        }
+
+        const latest = get();
+        try {
+          const res = await aiTestConnection(buildConfig(latest));
+          // Sync resolved Ollama tag (e.g. qwen3 -> qwen3:latest) back into settings cleanly
+          if (res.ok && res.provider === 'ollama' && res.model && res.model !== latest.aiModel) {
+            get().updateSettings({ aiModel: res.model });
+          }
+          const nextState: AiConnectionState = {
+            status: res.ok ? 'connected' : (res.status || 'error'),
+            provider: res.provider,
+            model: res.model || latest.aiModel,
+            latencyMs: res.latencyMs,
+            detail: res.detail,
+            localRunning: local.running,
+            localModels: local.models.length > 0 ? local.models : (res.provider === 'ollama' ? res.models : []),
+            autoConnected: autoConnected || (res.ok && prev.autoConnected && prev.status !== 'connected'),
+            checkedAt: Date.now(),
+          };
+          set({ aiConnection: nextState });
+          return nextState;
+        } catch (e) {
+          const nextState: AiConnectionState = {
+            status: 'error',
+            provider: isOllamaUrl(latest.aiBaseUrl) ? 'ollama' : 'cloud',
+            model: latest.aiModel,
+            latencyMs: 0,
+            detail: String(e),
+            localRunning: local.running,
+            localModels: local.models,
+            autoConnected: false,
+            checkedAt: Date.now(),
+          };
+          set({ aiConnection: nextState });
+          return nextState;
+        }
+      })();
+
+      aiCheckInFlight = task;
+      try {
+        return await task;
+      } finally {
+        if (aiCheckInFlight === task) aiCheckInFlight = null;
+      }
+    },
+    view: 'editor',
+    pendingJump: null,
+    tutorialOpen: false,
+    tutorialDemoMode: false,
+    tutorialPrevState: null,
+
+  // Actions
+  startTutorial: () => {
+    const st = get();
+    if (st.tutorialOpen) return;
+    const prev = { project: st.currentProject, node: st.currentNode, view: st.view };
+    if (!st.currentProject) {
+      const demo = createTutorialDemoProject(st.language);
+      set({
+        tutorialOpen: true,
+        tutorialDemoMode: true,
+        tutorialPrevState: prev,
+        currentProject: demo,
+        currentNode: firstDocument(demo.binder),
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        view: 'editor',
+        sidebarVisible: true,
+        inspectorVisible: true,
+        focusMode: false,
+      });
+    } else {
+      set({
+        tutorialOpen: true,
+        tutorialDemoMode: false,
+        tutorialPrevState: prev,
+        view: 'editor',
+        sidebarVisible: true,
+        inspectorVisible: true,
+        focusMode: false,
+      });
+    }
+  },
+
+  closeTutorial: (markCompleted = true) => {
+    const st = get();
+    if (!st.tutorialOpen) return;
+    const prev = st.tutorialPrevState;
+    if (st.tutorialDemoMode) {
+      set({
+        tutorialOpen: false,
+        tutorialDemoMode: false,
+        tutorialPrevState: null,
+        currentProject: prev?.project ?? null,
+        currentNode: prev?.node ?? null,
+        view: prev?.view ?? 'editor',
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+      });
+    } else {
+      set({
+        tutorialOpen: false,
+        tutorialDemoMode: false,
+        tutorialPrevState: null,
+        view: prev?.view ?? 'editor',
+      });
+    }
+    if (markCompleted) {
+      set({ tutorialCompleted: true });
+      persist();
+    }
+  },
+  loadProjects: async () => {
+    try {
+      const projects = await invoke<ProjectSummary[]>('list_projects');
+      set({ projects: projects.map((p) => ({ ...p, title: normalizeProjectTitle(p.title) })) });
+    } catch (error) {
+      console.error('Failed to load projects:', error);
+    }
+  },
+  
+  loadProject: async (id: string) => {
+    try {
+      const project = await invoke<Project>('load_project', { id });
+      const title = normalizeProjectTitle(project.title);
+      const loaded = title === project.title
+        ? project
+        : await invoke<Project>('save_project', { project: { ...project, title } }).catch(() => ({ ...project, title }));
+      set((s) => {
+        const first = firstDocument(loaded.binder);
+        return {
+          currentProject: loaded,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          sessionStartWords: projectWordCount(loaded.binder),
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: Date.now(),
+        };
+      });
+    } catch (error) {
+      console.error('Failed to load project:', error);
+    }
+  },
+  
+  saveProject: async () => {
+    if (get().tutorialDemoMode) return;
+    if (saveInFlight) {
+      saveAgainRequested = true;
+      await saveInFlight;
+      return;
+    }
+
+    const runSave = async () => {
+      do {
+        saveAgainRequested = false;
+        const { currentProject, dirtyVersion } = get();
+        if (!currentProject) break;
+        const projectId = currentProject.id;
+        set({ isSaving: true });
+        try {
+          const project: Project = { ...currentProject, binder: sanitizeNodes(currentProject.binder) };
+          const saved = await invoke<Project>('save_project', { project });
+          const savedWords = projectWordCount(project.binder);
+          set((s) => {
+            const summaryEntry: ProjectSummary = {
+              id: project.id,
+              title: project.title,
+              author: project.author,
+              workKind: project.workKind,
+              modified: saved.modified,
+              words: savedWords,
+              wordGoal: project.wordGoal,
+            };
+            const existingIdx = s.projects.findIndex((p) => p.id === project.id);
+            const nextProjects = existingIdx >= 0
+              ? [summaryEntry, ...s.projects.filter((p) => p.id !== project.id)]
+              : [summaryEntry, ...s.projects];
+            if (!s.currentProject || s.currentProject.id !== projectId) {
+              return { isSaving: false, projects: nextProjects };
+            }
+            const nextSavedVersion = Math.max(s.savedVersion, dirtyVersion);
+            return {
+              projects: nextProjects,
+              currentProject: {
+                ...s.currentProject,
+                created: saved.created,
+                modified: saved.modified,
+              },
+              savedVersion: nextSavedVersion,
+              isDirty: s.dirtyVersion > nextSavedVersion,
+              isSaving: false,
+              lastSavedAt: Date.now(),
+            };
+          });
+        } catch (error) {
+          console.error('Failed to save project:', error);
+          set({ isSaving: false });
+          break;
+        }
+      } while (saveAgainRequested || (get().currentProject && get().dirtyVersion > get().savedVersion));
+    };
+
+    saveInFlight = runSave().finally(() => {
+      saveInFlight = null;
+    });
+    await saveInFlight;
+  },
+
+  closeProject: async () => {
+    if (get().tutorialDemoMode) {
+      get().closeTutorial(false);
+      return;
+    }
+    try {
+      if (get().isDirty || saveInFlight) {
+        await get().saveProject();
+      }
+    } catch (error) {
+      console.error('Failed to save before close:', error);
+    }
+    set({
+      currentProject: null,
+      currentNode: null,
+      view: 'editor',
+      sessionStartWords: 0,
+      navHistory: [],
+      navHistoryIndex: -1,
+      editorSelection: null,
+      splitDocId: null,
+      openTabIds: [],
+      dirtyVersion: 0,
+      savedVersion: 0,
+      isDirty: false,
+      isSaving: false,
+      lastSavedAt: null,
+    });
+    await get().loadProjects();
+  },
+  
+  createProject: async () => {
+    try {
+      let project = await invoke<Project>('create_blank_project', { title: DEFAULT_PROJECT_TITLE });
+      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
+      if (!project.title) project.title = DEFAULT_PROJECT_TITLE;
+      const saved = await invoke<Project>('save_project', { project });
+      set({
+        currentProject: saved,
+        currentNode: firstDocument(saved.binder),
+        sessionStartWords: projectWordCount(saved.binder),
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        lastSavedAt: Date.now(),
+      });
+      await get().loadProjects();
+    } catch (error) {
+      console.error('Failed to create project:', error);
+    }
+  },
+
+  createProjectFromTemplate: async (templateId: string) => {
+    try {
+      let project: Project;
+      const templates = await invoke<any[]>('list_project_templates');
+      const template = templates.find((item) => item.id === templateId);
+      if (template) {
+        const localized = localizeTemplate(get().language, template);
+        project = await invoke<Project>('create_project_from_template_data', { template: localized });
+      } else {
+        project = await invoke<Project>('create_project_from_template', { templateId });
+      }
+      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
+      if (!project.title) project.title = DEFAULT_PROJECT_TITLE;
+      const saved = await invoke<Project>('save_project', { project });
+      set({
+        currentProject: saved,
+        currentNode: firstDocument(saved.binder),
+        sessionStartWords: projectWordCount(saved.binder),
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        lastSavedAt: Date.now(),
+      });
+      await get().loadProjects();
+    } catch (error) {
+      console.error('Failed to create project from template:', error);
+    }
+  },
+
+  importMarkdownVault: async () => {
+    try {
+      const dir = await open({ directory: true, multiple: false });
+      if (!dir || typeof dir !== 'string') return;
+      set({ isImporting: true });
+      const project = await invoke<Project>('import_markdown_vault', { dir });
+      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
+      project.title = normalizeProjectTitle(project.title);
+      set((s) => ({
+        currentProject: project,
+        currentNode: firstDocument(project.binder),
+        sessionStartWords: projectWordCount(project.binder),
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        isImporting: false,
+        binderStructureVersion: s.binderStructureVersion + 1,
+        lastSavedAt: Date.now(),
+      }));
+      void get().loadProjects();
+    } catch (error) {
+      set({ isImporting: false });
+      console.error('Failed to import markdown folder:', error);
+      void showAlert(t(get().language, 'Не удалось импортировать папку Markdown: {error}', { error: trBackend(get().language, String(error)) }));
+    }
+  },
+
+  importManuscriptArchive: async () => {
+    try {
+      const path = await open({ multiple: false, filters: [{ name: 'Archive', extensions: ['scriv', 'zip'] }] });
+      if (!path || typeof path !== 'string') return;
+      set({ isImporting: true });
+      const project = await invoke<Project>('import_manuscript_archive', { path });
+      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
+      project.title = normalizeProjectTitle(project.title);
+      set((s) => ({
+        currentProject: project,
+        currentNode: firstDocument(project.binder),
+        sessionStartWords: projectWordCount(project.binder),
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        isImporting: false,
+        binderStructureVersion: s.binderStructureVersion + 1,
+        lastSavedAt: Date.now(),
+      }));
+      void get().loadProjects();
+    } catch (error) {
+      set({ isImporting: false });
+      console.error('Failed to import manuscript archive:', error);
+      void showAlert(t(get().language, 'Не удалось импортировать архив рукописи: {error}', { error: trBackend(get().language, String(error)) }));
+    }
+  },
+
+  deleteProject: async (id: string) => {
+    try {
+      await invoke('delete_project', { id });
+      await get().loadProjects();
+      
+      const { currentProject } = get();
+      if (currentProject?.id === id) {
+        set({
+          currentProject: null,
+          currentNode: null,
+          sessionStartWords: 0,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          lastSavedAt: null,
+        });
+      }
+    } catch (error) {
+      console.error('Failed to delete project:', error);
+    }
+  },
+  
+  selectNode: (node: Node) => {
+    set((s) => {
+      const nextTabs =
+        node.kind === 'document'
+          ? (s.openTabIds.includes(node.id)
+              ? s.openTabIds
+              : [...s.openTabIds, node.id].slice(-12))
+          : s.openTabIds;
+      const currId = s.navHistory[s.navHistoryIndex];
+      if (currId === node.id) return { currentNode: node, editorSelection: null, openTabIds: nextTabs };
+      const trimmed = s.navHistory.slice(0, s.navHistoryIndex + 1);
+      const nextHist = [...trimmed, node.id].slice(-40);
+      return {
+        currentNode: node,
+        editorSelection: null,
+        openTabIds: nextTabs,
+        navHistory: nextHist,
+        navHistoryIndex: nextHist.length - 1,
+      };
+    });
+  },
+
+  goBackNode: () => {
+    const { navHistory, navHistoryIndex, currentProject } = get();
+    if (!currentProject || navHistoryIndex <= 0) return;
+    const nextIdx = navHistoryIndex - 1;
+    const target = findNode(currentProject.binder, navHistory[nextIdx]);
+    if (target) {
+      set({ currentNode: target, navHistoryIndex: nextIdx, editorSelection: null, view: 'editor' });
+    }
+  },
+
+  goForwardNode: () => {
+    const { navHistory, navHistoryIndex, currentProject } = get();
+    if (!currentProject || navHistoryIndex >= navHistory.length - 1) return;
+    const nextIdx = navHistoryIndex + 1;
+    const target = findNode(currentProject.binder, navHistory[nextIdx]);
+    if (target) {
+      set({ currentNode: target, navHistoryIndex: nextIdx, editorSelection: null, view: 'editor' });
+    }
+  },
+
+  setEditorSelection: (sel) => set({ editorSelection: sel }),
+
+  setSplitDocId: (id) => set({ splitDocId: id }),
+
+  insertIntoActiveDoc: (snippet: string) => {
+    const { currentNode, currentProject, updateNode } = get();
+    let target = currentNode && currentNode.kind === 'document' ? currentNode : null;
+    if (!target && currentProject) target = firstDocument(currentProject.binder);
+    if (!target || target.kind !== 'document') return;
+    const sep = target.content && !target.content.endsWith('\n') && !target.content.endsWith(' ') ? ' ' : '';
+    updateNode(target.id, { content: `${target.content}${sep}${snippet}` });
+    set({ currentNode: findNode(get().currentProject?.binder ?? [], target.id) ?? target, view: 'editor' });
+  },
+
+  jumpTo: (nodeId: string, start: number, end: number) => {
+    const { currentProject } = get();
+    if (!currentProject) return;
+    const find = (list: Node[]): Node | undefined => {
+      for (const n of list) {
+        if (n.id === nodeId) return n;
+        const r = find(n.children);
+        if (r) return r;
+      }
+      return undefined;
+    };
+    const node = find(currentProject.binder);
+    set({ pendingJump: { nodeId, start, end }, view: 'editor', currentNode: node || get().currentNode });
+  },
+
+  clearJump: () => set({ pendingJump: null }),
+  
+  updateNode: (nodeId: string, updates: Partial<Node>) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const updatedBinder = updateNodeTree(s.currentProject.binder, nodeId, updates);
+      if (updatedBinder === s.currentProject.binder) return s;
+      const updatedCurrentNode = !s.currentNode
+        ? null
+        : s.currentNode.id === nodeId
+          ? {
+              ...s.currentNode,
+              ...updates,
+              ...(s.currentNode.title.startsWith('\u200B') && updates.title !== undefined
+                ? { title: updates.title.startsWith('\u200B') ? updates.title.slice(1) : updates.title }
+                : {}),
+            }
+          : s.currentNode.kind === 'folder' || s.currentNode.children.length > 0
+            ? (findNode(updatedBinder, s.currentNode.id) ?? s.currentNode)
+            : s.currentNode;
+      const isStructural = updates.title !== undefined || updates.tags !== undefined || updates.status !== undefined || updates.label !== undefined || updates.docType !== undefined || updates.children !== undefined;
+      return {
+        currentProject: { ...s.currentProject, binder: updatedBinder },
+        currentNode: updatedCurrentNode,
+        ...(isStructural ? { binderStructureVersion: s.binderStructureVersion + 1 } : {}),
+        ...markDirty(s),
+      };
+    });
+  },
+  
+  deleteNode: (nodeId: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const { list: nextBinder, removed } = extractNode(s.currentProject.binder, nodeId);
+      if (!removed) return s;
+      const cur = s.currentNode;
+      const curWasDeleted = !!cur && (cur.id === nodeId || containsId(removed.children, cur.id));
+      const pins = s.currentProject.pins || [];
+      const nextPins = pins.filter((pid) => pid !== nodeId && !containsId(removed.children, pid));
+      const nextTabs = s.openTabIds.filter((tid) => tid !== nodeId && !containsId(removed.children, tid));
+      return {
+        currentProject: {
+          ...s.currentProject,
+          binder: nextBinder,
+          trash: [...s.currentProject.trash, removed],
+          pins: nextPins,
+        },
+        currentNode: curWasDeleted ? firstDocument(nextBinder) : cur,
+        openTabIds: nextTabs,
+        binderStructureVersion: s.binderStructureVersion + 1,
+        ...markDirty(s),
+      };
+    });
+  },
+
+  togglePin: (nodeId: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const pins = s.currentProject.pins || [];
+      const nextPins = pins.includes(nodeId) ? pins.filter((id) => id !== nodeId) : [...pins, nodeId];
+      return {
+        currentProject: { ...s.currentProject, pins: nextPins },
+        ...markDirty(s),
+      };
+    });
+  },
+
+  duplicateNode: (nodeId: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const cloneSubtree = (node: Node, isRootClone: boolean): Node => {
+        const suffix = Math.random().toString(36).slice(2, 7);
+        return {
+          ...node,
+          id: `node-${Date.now().toString(36)}-${suffix}`,
+          title: isRootClone ? t(s.language, '{title} (копия)', { title: displayTitleStr(node.title, s.language) }) : node.title,
+          tags: [...node.tags],
+          comments: node.comments.map((c) => ({ ...c })),
+          snapshots: node.snapshots.map((sn) => ({ ...sn })),
+          children: node.children.map((ch) => cloneSubtree(ch, false)),
+        };
+      };
+      let created: Node | null = null;
+      const insertAfter = (list: Node[]): Node[] => {
+        const idx = list.findIndex((n) => n.id === nodeId);
+        if (idx >= 0) {
+          created = cloneSubtree(list[idx], true);
+          const next = [...list];
+          next.splice(idx + 1, 0, created);
+          return next;
+        }
+        let changed = false;
+        const mapped = list.map((n) => {
+          if (!n.children.length) return n;
+          const nextChildren = insertAfter(n.children);
+          if (nextChildren !== n.children) {
+            changed = true;
+            return { ...n, children: nextChildren };
+          }
+          return n;
+        });
+        return changed ? mapped : list;
+      };
+      const nextBinder = insertAfter(s.currentProject.binder);
+      if (!created) return s;
+      const nextCur = (created as Node).kind === 'document' ? created : s.currentNode;
+      return {
+        currentProject: { ...s.currentProject, binder: nextBinder },
+        currentNode: nextCur,
+        binderStructureVersion: s.binderStructureVersion + 1,
+        ...markDirty(s),
+      };
+    });
+  },
+
+  emptyTrash: () => {
+    set((s) => {
+      if (!s.currentProject || s.currentProject.trash.length === 0) return s;
+      return {
+        currentProject: { ...s.currentProject, trash: [] },
+        ...markDirty(s),
+      };
+    });
+  },
+
+  toggleScratchpad: () => set((s) => ({ scratchpadOpen: !s.scratchpadOpen })),
+  openSettings: () => set({ settingsOpen: true }),
+  closeSettings: () => set({ settingsOpen: false }),
+  toggleSettings: () => set((s) => ({ settingsOpen: !s.settingsOpen })),
+  setPlayerPinned: (pinned: boolean) => set({ playerPinned: pinned }),
+  togglePlayerPinned: () => set((s) => ({ playerPinned: !s.playerPinned })),
+  openDocTab: (id: string) => {
+    const st = get();
+    if (!st.currentProject) return;
+    const target = findNode(st.currentProject.binder, id);
+    if (target) {
+      st.selectNode(target);
+      set({ view: 'editor' });
+    }
+  },
+  closeDocTab: (id: string) => {
+    set((s) => {
+      const idx = s.openTabIds.indexOf(id);
+      if (idx < 0) return s;
+      const nextTabs = s.openTabIds.filter((tid) => tid !== id);
+      let nextNode = s.currentNode;
+      if (s.currentNode?.id === id && s.currentProject) {
+        const fallbackId = nextTabs[Math.min(idx, nextTabs.length - 1)];
+        nextNode = fallbackId ? findNode(s.currentProject.binder, fallbackId) : firstDocument(s.currentProject.binder);
+      }
+      return { openTabIds: nextTabs, currentNode: nextNode };
+    });
+  },
+  splitNodeAtOffset: (nodeId: string, offset: number, newTitle?: string) => {
+    const st = get();
+    if (!st.currentProject) return null;
+    const orig = findNode(st.currentProject.binder, nodeId);
+    if (!orig || orig.kind !== 'document') return null;
+    const safeOffset = Math.max(0, Math.min(orig.content.length, offset));
+    const head = orig.content.slice(0, safeOffset).trimEnd();
+    const tail = orig.content.slice(safeOffset).trimStart();
+    const part2: Node = {
+      id: `doc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      title: (newTitle && newTitle.trim()) || `${orig.title} (2)`,
+      kind: 'document',
+      docType: orig.docType,
+      status: orig.status,
+      label: orig.label,
+      synopsis: '',
+      notes: '',
+      content: tail,
+      tags: [...orig.tags],
+      comments: [],
+      snapshots: [],
+      children: [],
+      wordTarget: orig.wordTarget,
+      include: orig.include,
+      origin: '',
+    };
+    const insertAfterInTree = (list: Node[]): Node[] => {
+      const out: Node[] = [];
+      for (const n of list) {
+        if (n.id === nodeId) {
+          out.push({ ...n, content: head });
+          out.push(part2);
+        } else if (n.children.length > 0) {
+          out.push({ ...n, children: insertAfterInTree(n.children) });
+        } else {
+          out.push(n);
+        }
+      }
+      return out;
+    };
+    set((s) => {
+      if (!s.currentProject) return s;
+      const nextBinder = insertAfterInTree(s.currentProject.binder);
+      const nextTabs = s.openTabIds.includes(part2.id)
+        ? s.openTabIds
+        : [...s.openTabIds, part2.id].slice(-12);
+      return {
+        currentProject: { ...s.currentProject, binder: nextBinder },
+        currentNode: part2,
+        openTabIds: nextTabs,
+        binderStructureVersion: s.binderStructureVersion + 1,
+        ...markDirty(s),
+      };
+    });
+    return part2;
+  },
+  openOrCreateDailyNote: () => {
+    const st = get();
+    if (!st.currentProject) return null;
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const dateKey = `${yyyy}-${mm}-${dd}`;
+    const isRu = st.language === 'ru';
+    const folderName = isRu ? 'Дневник' : 'Daily Notes';
+    const binder = st.currentProject.binder;
+
+    let dailyFolder = binder.find(
+      (n) => n.kind === 'folder' && (n.title === 'Дневник' || n.title === 'Daily Notes'),
+    );
+    const existingDoc = dailyFolder?.children.find(
+      (n) => n.kind === 'document' && n.title === dateKey,
+    );
+    if (existingDoc) {
+      st.selectNode(existingDoc);
+      set({ view: 'editor' });
+      return existingDoc;
+    }
+
+    const template = isRu
+      ? `# ${dateKey}\n\n## Цели на сегодня\n- [ ] \n\n## Журнал сцен и мыслей\n\n\n## Идеи и заметки\n> [!tip] Идея дня\n> \n\n## Итог дня\n`
+      : `# ${dateKey}\n\n## Goals for today\n- [ ] \n\n## Scene log & thoughts\n\n\n## Ideas & notes\n> [!tip] Idea of the day\n> \n\n## Daily reflection\n`;
+
+    const newDoc: Node = {
+      id: `daily-${dateKey}-${Math.random().toString(36).slice(2, 5)}`,
+      title: dateKey,
+      kind: 'document',
+      docType: 'markdown',
+      status: 'draft',
+      label: 'blue',
+      synopsis: '',
+      notes: '',
+      content: template,
+      tags: [isRu ? 'дневник' : 'daily'],
+      comments: [],
+      snapshots: [],
+      children: [],
+      wordTarget: st.currentProject.dailyGoal || 500,
+      include: false,
+      origin: '',
+    };
+
+    if (!dailyFolder) {
+      dailyFolder = {
+        id: `folder-daily-${Math.random().toString(36).slice(2, 6)}`,
+        title: folderName,
+        kind: 'folder',
+        docType: 'markdown',
+        status: 'plan',
+        label: 'blue',
+        synopsis: '',
+        notes: '',
+        content: '',
+        tags: [],
+        comments: [],
+        snapshots: [],
+        children: [newDoc],
+        wordTarget: 0,
+        include: false,
+        origin: '',
+      };
+      set((s) => {
+        if (!s.currentProject) return s;
+        const nextTabs = [...s.openTabIds.filter((tid) => tid !== newDoc.id), newDoc.id].slice(-12);
+        return {
+          currentProject: {
+            ...s.currentProject,
+            binder: [...s.currentProject.binder, dailyFolder!],
+          },
+          currentNode: newDoc,
+          openTabIds: nextTabs,
+          view: 'editor',
+          binderStructureVersion: s.binderStructureVersion + 1,
+          ...markDirty(s),
+        };
+      });
+    } else {
+      const targetFolderId = dailyFolder.id;
+      set((s) => {
+        if (!s.currentProject) return s;
+        const nextBinder = s.currentProject.binder.map((n) =>
+          n.id === targetFolderId ? { ...n, children: [...n.children, newDoc] } : n,
+        );
+        const nextTabs = [...s.openTabIds.filter((tid) => tid !== newDoc.id), newDoc.id].slice(-12);
+        return {
+          currentProject: { ...s.currentProject, binder: nextBinder },
+          currentNode: newDoc,
+          openTabIds: nextTabs,
+          view: 'editor',
+          binderStructureVersion: s.binderStructureVersion + 1,
+          ...markDirty(s),
+        };
+      });
+    }
+    return newDoc;
+  },
+
+  updateProject: (updates: Partial<Project>) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const next = { ...s.currentProject, ...updates };
+      let nextNode = s.currentNode;
+      if (s.currentNode && updates.binder) {
+        nextNode = findNode(next.binder, s.currentNode.id) ?? firstDocument(next.binder);
+      }
+      return {
+        currentProject: next,
+        currentNode: nextNode,
+        ...(updates.binder ? { binderStructureVersion: s.binderStructureVersion + 1 } : {}),
+        ...markDirty(s),
+      };
+    });
+  },
+
+  addChild: (parentId: string | null, node: Node) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      let targetParentId = parentId;
+      // Не вкладывать документ в документ — добавлять на корневой уровень
+      if (targetParentId !== null) {
+        const parent = findNode(s.currentProject.binder, targetParentId);
+        if (parent && parent.kind === 'document') {
+          targetParentId = null;
+        }
+      }
+      if (targetParentId === null) {
+        return {
+          currentProject: { ...s.currentProject, binder: [...s.currentProject.binder, node] },
+          binderStructureVersion: s.binderStructureVersion + 1,
+          ...markDirty(s),
+        };
+      }
+      const insert = (nodes: Node[]): Node[] =>
+        nodes.map((n) => {
+          if (n.id === targetParentId) return { ...n, children: [...n.children, node] };
+          if (n.children.length) {
+            const nextChildren = insert(n.children);
+            return nextChildren !== n.children ? { ...n, children: nextChildren } : n;
+          }
+          return n;
+        });
+      return {
+        currentProject: { ...s.currentProject, binder: insert(s.currentProject.binder) },
+        binderStructureVersion: s.binderStructureVersion + 1,
+        ...markDirty(s),
+      };
+    });
+  },
+
+  addChildren: (nodes) => {
+    set((s) => {
+      if (!s.currentProject || nodes.length === 0) return s;
+      return {
+        currentProject: { ...s.currentProject, binder: [...s.currentProject.binder, ...nodes] },
+        binderStructureVersion: s.binderStructureVersion + 1,
+        ...markDirty(s),
+      };
+    });
+  },
+
+  moveNode: (dragId: string, targetId: string) => {
+    set((s) => {
+      if (!s.currentProject || dragId === targetId) return s;
+      if (!findNode(s.currentProject.binder, targetId)) return s;
+      if (containsId(findNode(s.currentProject.binder, dragId)?.children ?? [], targetId)) return s;
+      const { list, removed } = extractNode(s.currentProject.binder, dragId);
+      if (!removed) return s;
+      const insertAfter = (nodes: Node[]): Node[] => {
+        const idx = nodes.findIndex((n) => n.id === targetId);
+        if (idx >= 0) {
+          const copy = [...nodes];
+          copy.splice(idx + 1, 0, removed as Node);
+          return copy;
+        }
+        return nodes.map((n) => (n.children.length ? { ...n, children: insertAfter(n.children) } : n));
+      };
+      const next = insertAfter(list);
+      if (!findNode(next, dragId)) next.push(removed as Node);
+      return { currentProject: { ...s.currentProject, binder: next }, binderStructureVersion: s.binderStructureVersion + 1, ...markDirty(s) };
+    });
+  },
+
+  swapSibling: (id: string, dir: -1 | 1) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const binder = swapInList(s.currentProject.binder, id, dir);
+      if (binder === s.currentProject.binder) return s;
+      return { currentProject: { ...s.currentProject, binder }, binderStructureVersion: s.binderStructureVersion + 1, ...markDirty(s) };
+    });
+  },
+
+  reparent: (dragId: string, targetId: string) => {
+    set((s) => {
+      if (!s.currentProject || dragId === targetId) return s;
+      const dragNode = findNode(s.currentProject.binder, dragId);
+      const targetNode = findNode(s.currentProject.binder, targetId);
+      if (!dragNode || !targetNode) return s;
+      // Нельзя вложить документ в документ, папку в документ
+      if (targetNode.kind === 'document') return s;
+      if (containsId(dragNode.children ?? [], targetId)) return s;
+      const { list, removed } = extractNode(s.currentProject.binder, dragId);
+      if (!removed) return s;
+      const insertInto = (nodes: Node[]): Node[] =>
+        nodes.map((n) => {
+          if (n.id === targetId) return { ...n, children: [...n.children, removed as Node] };
+          if (n.children.length) return { ...n, children: insertInto(n.children) };
+          return n;
+        });
+      const next = insertInto(list);
+      if (!findNode(next, dragId)) next.push(removed as Node);
+      return { currentProject: { ...s.currentProject, binder: next }, binderStructureVersion: s.binderStructureVersion + 1, ...markDirty(s) };
+    });
+  },
+
+  moveToRoot: (dragId: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const { list, removed } = extractNode(s.currentProject.binder, dragId);
+      if (!removed) return s;
+      return { currentProject: { ...s.currentProject, binder: [...list, removed] }, binderStructureVersion: s.binderStructureVersion + 1, ...markDirty(s) };
+    });
+  },
+
+  setTheme: (theme) => {
+    set({ theme });
+    document.documentElement.classList.remove('dark', 'sepia');
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (theme === 'sepia') {
+      document.documentElement.classList.add('sepia');
+    }
+    persist();
+  },
+  
+  toggleSidebar: () => set(state => ({ sidebarVisible: !state.sidebarVisible })),
+  toggleInspector: () => set(state => ({ inspectorVisible: !state.inspectorVisible })),
+  toggleFocusMode: () => set(state => ({ focusMode: !state.focusMode })),
+  setView: (view) => {
+    if (view === 'academy' && !get().showAcademyInProject) return;
+    set({ view });
+  },
+  toggleTypewriter: () => { set(state => ({ typewriter: !state.typewriter })); persist(); },
+  
+  setEditorFont: (font) => { set({ editorFont: font }); persist(); },
+  setEditorFontSize: (size) => { set({ editorFontSize: size }); persist(); },
+
+  setDesign: (design: UiDesign) => {
+    set({ design });
+    document.documentElement.dataset.design = design;
+    persist();
+  },
+
+  setHomeBlockOrder: (order: 'templates-first' | 'projects-first') => {
+    set({ homeBlockOrder: order });
+    persist();
+  },
+
+  updateSettings: (updates) => {
+    set((s) => {
+      const next = { ...updates };
+      if (next.defaultDocType) next.defaultDocType = safeDocType(next.defaultDocType);
+      if (next.defaultStatus) next.defaultStatus = safeStatus(next.defaultStatus);
+      if (next.language && KNOWN_DEFAULT_AI_SYSTEMS.has(s.aiSystem)) {
+        next.aiSystem = defaultAiSystem(next.language);
+      }
+      const nextView = next.showAcademyInProject === false && s.view === 'academy' ? 'editor' : s.view;
+      return { ...s, ...next, view: nextView };
+    });
+    persist();
+  },
+  resetSettings: () => {
+    set((s) => ({ ...defaults, view: s.view === 'academy' ? 'editor' : s.view }));
+    persist();
+  },
+  };
+});

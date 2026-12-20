@@ -1,64 +1,66 @@
 # Ketharune
 
+**English** | [Русский](README.ru.md) | [Español](docs/readme/README.es.md) | [Français](docs/readme/README.fr.md) | [Deutsch](docs/readme/README.de.md) | [Português](docs/readme/README.pt.md) | [Italiano](docs/readme/README.it.md) | [العربية](docs/readme/README.ar.md) | [हिन्दी](docs/readme/README.hi.md) | [Bahasa Indonesia](docs/readme/README.id.md) | [Türkçe](docs/readme/README.tr.md) | [Tiếng Việt](docs/readme/README.vi.md) | [日本語](docs/readme/README.ja.md) | [中文](docs/readme/README.zh.md) | [한국어](docs/readme/README.ko.md) | [Հայերեն](docs/readme/README.hy.md) | [Қазақша](docs/readme/README.kk.md) | [Українська](docs/readme/README.uk.md) | [Беларуская](docs/readme/README.be.md) | [Oʻzbekcha](docs/readme/README.uz.md) | [Azərbaycanca](docs/readme/README.az.md) | [Кыргызча](docs/readme/README.ky.md) | [Тоҷикӣ](docs/readme/README.tg.md) | [Türkmençe](docs/readme/README.tk.md) | [Română](docs/readme/README.ro.md) | [ქართული](docs/readme/README.ka.md)
+
 ![Ketharune](public/Ketharune%20icon.png)
 
-Ketharune — локальная рабочая среда для писателей, сценаристов, исследователей и создателей вымышленных миров.
+Ketharune is a local-first desktop and mobile workspace for writers, screenwriters, researchers, and worldbuilders.
 
-Все проекты, настройки и аудиофайлы хранятся только на вашем компьютере или телефоне. Облака, подписки и телеметрия не требуются.
+All projects, settings, and audio files stay strictly on your computer or phone. No cloud, no subscriptions, and no telemetry.
 
-Версия: **v0.1.0** | Лицензия: **GPL-3.0** | Автор: **Vestevi**
+Version: **v0.1.0** | License: **GPL-3.0** | Author: **Vestevi**
 
-## Что внутри
+## What's Inside
 
-- **Редактор** — вкладки документов, режим сплит (`Edit / Split / Read`), слэш-команды (`/`), вики-ссылки (`[[...]]`), вставки документов (`![[...]]`), коллоуты, спойлеры, таблицы, сноски, чекбоксы, умная типографика, смена регистра, режим правок, оглавление по заголовкам, разделение документа на курсоре, ежедневные заметки, режим пишущей машинки, фокус-режим и печать.
-- **Проверка орфографии** — офлайн-проверка грамматики и орфографии с несколькими вариантами исправлений, распознаванием неверной раскладки, паронимов, профилями проверки, опциональным восстановлением буквы «ё», личным словарём и белым списком терминов проекта.
-- **Карточки (Corkboard)** — доска сцен с перетаскиванием, цветами, статусами, тегами, фильтрацией и синопсисами.
-- **Структура (Outline)** — дерево рукописи, смарт-коллекции, типы объектов и пользовательские свойства.
-- **Таймлайн** — хронология событий и сюжетных линий с шаблонами (трёхактная структура, путь героя, кисётэнкэцу).
-- **Исследования** — база персонажей, локаций, предметов, источников и заметок с форматированием цитат (GOST, APA, MLA, Chicago, BibTeX).
-- **Интеллект-карта** — ассоциативные карты идей с цветами, историей отмены/повтора и экспортом.
-- **Граф знаний 2D / 3D** — быстрый граф на тысячи узлов (spatial hash grid), раскладки (силовая, радиальная, иерархическая, кластерная), PageRank, метрики центральности, сообщества, кратчайший путь, локальный мини-граф, 3D-режим с сохранением расстановки узлов и режим 3D-планеты с выбором формы и спутников.
-- **База данных и SQL** — встроенная SQLite 3, визуальный конструктор таблиц, SQL-консоль, четыре вида (`Таблица`, `Канбан`, `Карточки`, `Сводка`), фильтры, сортировка и экспорт в CSV.
-- **Аналитика** — читабельность, сложность текста, доля диалогов, повторы, ритм, статистика сессий и серии дней письма.
-- **Академия письма** — персональный конструктор курса (роль, формат, объём): 30 модулей, 138 уроков, 61 термин в глоссарии, 26 тестов и экзаменов с разбором ошибок и 32 практических задания с мгновенной локальной проверкой. По умолчанию открывается с главного экрана; при желании можно включить вкладку и внутри проекта в настройках.
-- **Плеер и фоновые звуки** — плейлист Lofi Hip Hop (50 треков), три 10-минутные записи атмосферы (дождь, кофейня, камин), глубокий фокус-шум и клики печатной машинки. Можно загружать свою музыку (MP3, WAV, OGG, FLAC, M4A), добавлять треки в избранное, собирать свои плейлисты, ставить очередь «Далее», перематывать на ±10 сек, включать пресеты 3-полосного эквалайзера, таймер сна с плавным затуханием, менять громкость в процентах и закреплять плеер как перетаскиваемое окно.
-- **ИИ-соавтор (по желанию)** — подключение к локальной Ollama (с автопоиском при запуске), LM Studio, OpenAI, OpenRouter, Groq или любому OpenAI-совместимому API. Контекст проекта, который уходит модели, можно просматривать и править вручную.
+- **Editor** — document tabs, split view (`Edit / Split / Read`), slash commands (`/`), wiki links (`[[...]]`), document embeds (`![[...]]`), callouts, toggles, tables, footnotes, checkboxes, smart typography, case conversion, revision mode, heading outline, split at cursor, daily notes, typewriter mode, focus mode, and printing.
+- **Spellcheck & Grammar** — offline grammar and spelling engine with multi-variant suggestions, wrong-layout detection, paronyms, proofreading profiles, optional Russian `ё` restoration, personal dictionary, and project term whitelist.
+- **Corkboard** — drag-and-drop scene cards with colors, statuses, tags, filters, and synopses.
+- **Outline** — manuscript tree, smart collections, object types, and custom properties.
+- **Timeline** — event chronology and story arcs with templates (Three-Act Structure, Hero's Journey, Kishōtenketsu).
+- **Research** — database of characters, locations, items, sources, and notes with citation formatting (GOST, APA, MLA, Chicago, BibTeX).
+- **Mind Map** — associative idea maps with colors, undo/redo history, and export.
+- **2D / 3D Knowledge Graph** — high-speed graph for thousands of nodes (spatial hash grid), custom layout by default preserving imported coordinates (`.md` YAML, `.canvas`, JSON), dedicated multi-planet system (unlimited planets and rings, presets, folder/document planet cores, per-node zone assignment), clustered, force, radial, and hierarchical layouts, marquee box selection (`Shift + Drag`), group dragging with undo/redo, directional arrows, 3D camera presets, 3D mouse-drag invert toggle, PageRank, centrality metrics, shortest path, and SVG / PNG / JSON export.
+- **Database & SQL** — built-in SQLite 3, visual schema designer, SQL query console, four views (`Table`, `Kanban`, `Cards`, `Summary`), filters, sorting, and CSV export.
+- **Analytics** — readability scores, text complexity, dialogue ratio, repetitions, pacing, writing session stats, and streaks.
+- **Writing Academy** — personalized course builder (role, format, depth): 30 modules, 138 lessons, 61 glossary terms, 26 quizzes and exams with targeted remediation, and 32 practical exercises with instant local grading. Accessible from the home screen by default, with an optional toggle inside projects.
+- **Music & Ambient Player** — bundled Lofi Hip Hop playlist (50 tracks), three 10-minute ambient recordings (rain, cafe, fireplace), deep focus noise, and typewriter sounds. Upload your own music (MP3, WAV, OGG, FLAC, M4A), favorites, custom playlists, Up Next queue, ±10s seek, 3-band EQ presets, sleep timer with fade-out, percentage volume, and a draggable floating window.
+- **Local AI Co-Author (optional)** — connects to local Ollama (auto-detected on startup), LM Studio, OpenAI, OpenRouter, Groq, or any OpenAI-compatible API. The project context sent to the model can be viewed and edited manually.
 
-## Оформление и шрифты
+## Appearance & Fonts
 
-- 5 отдельных макетов интерфейса (Классический, Минимализм, Книжная студия, Дзен-фокус, Кибер-кокпит), отличающихся компоновкой, окнами и видом плеера.
-- 3 темы (светлая, тёмная, сепия) и 20 цветовых пресетов.
-- Отдельная настройка шрифта интерфейса, шрифта заголовков и моноширинного шрифта для кода и цифр — независимо от шрифта письма.
-- 255+ шрифтов для редактора (201 встроенный офлайн и классические системные), галерея с поиском, категориями, избранным и вводом любого установленного в системе шрифта.
-- Текстуры фона, загрузка своего изображения с размытием, настройка скруглений, теней, границ, масштаба (80–140%), плотности, пользовательский CSS, профили оформления и импорт/экспорт в JSON.
+- 5 distinct UI layouts (Classic, Minimal, Book Studio, Zen Focus, Cyber Cockpit) with different structures, windows, and player designs.
+- 3 themes (light, dark, sepia) and 20 color presets.
+- Independent font settings for UI text, headings, and monospace numbers/code — separate from your writing font.
+- 255+ editor fonts (201 bundled offline plus classic system fonts), gallery with search, categories, favorites, and custom system font entry.
+- Background textures, custom background image with blur, customizable radii, shadows, borders, UI scale (80–140%), density, custom CSS, saved appearance profiles, and JSON import/export.
 
-## Языки (26)
+## Languages (26)
 
-Интерфейс, сообщения бэкенда, шаблоны и Академия письма переведены на 26 языков:
+Interface, backend messages, templates, and the Writing Academy are translated into 26 languages:
 
 - Русский, English, Español, Français, Deutsch, Português, Italiano, العربية (RTL), हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, 日本語, 中文, 한국어.
 - Հայերեն, Қазақша, Українська, Беларуская, Oʻzbekcha, Azərbaycanca, Кыргызча, Тоҷикӣ, Türkmençe, Română, ქართული.
 
-## Экспорт и импорт
+## Export & Import
 
-- **Экспорт:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), архив рукописи (`.scriv`), а также CSV, OPML 2.0, SVG и JSON для карт, графа и БД.
-- **Импорт:** папки Markdown (`.md` с сохранением координат графа и `.canvas`), архивы рукописи (`.scriv`), `.json`, `.txt`, `.md`.
+- **Export:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), manuscript archive (`.scriv`), plus CSV, OPML 2.0, SVG, PNG, and JSON for maps, graph, and database.
+- **Import:** Markdown folders (`.md` with graph coordinate preservation and `.canvas`), manuscript archives (`.scriv`), `.json`, `.txt`, `.md`.
 
-## Установка
+## Installation
 
-Готовые файлы релиза `v0.1.0` публикуются в [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Хэши для проверки целостности лежат в [SHA256SUMS.txt](SHA256SUMS.txt).
+Prebuilt `v0.1.0` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ### Windows (10 / 11, x64)
 
-| Вариант | Файл | Примечание |
+| Option | File | Notes |
 |---|---|---|
-| Установщик (NSIS) | `Ketharune-setup.exe` | С выбором языка и проверкой установленной версии |
-| Установщик (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Стандартный пакет Windows Installer |
-| Портативная версия | `Ketharune portable windows 0.1.0/Ketharune.exe` | Без установки; файл `portable.txt` включает хранение данных в `KetharuneData` рядом с exe |
+| Installer (NSIS) | `Ketharune-setup.exe` | Language selection and existing-version detection |
+| Installer (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standard Windows Installer package |
+| Portable | `Ketharune portable windows 0.1.0/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
 
 ### Linux (x64)
 
-Пакеты собираются в [linux-build.yml](.github/workflows/linux-build.yml):
+Packages are built by [linux-build.yml](.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
@@ -73,56 +75,56 @@ chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
 
 ### Android (8.0+)
 
-- `app-arm64-release-unsigned.apk` (большинство современных устройств)
+- `app-arm64-release-unsigned.apk` (most modern devices)
 - `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86-планшеты и эмуляторы)
-- `app-universal-release-unsigned.apk` (универсальный APK)
+- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 tablets and emulators)
+- `app-universal-release-unsigned.apk` (universal APK)
 
-## Горячие клавиши
+## Keyboard Shortcuts
 
-| Сочетание | Действие |
+| Shortcut | Action |
 |---|---|
-| `Ctrl + ,` | Открыть / закрыть настройки из любого раздела |
-| `Ctrl + K` | Палитра команд |
-| `Ctrl + S` | Сохранить проект |
-| `Ctrl + Shift + F` | Поиск и замена по всему проекту |
-| `Ctrl + F` / `Ctrl + H` | Поиск / замена в текущем документе |
-| `Ctrl + Shift + N` | Быстрый блокнот |
-| `Ctrl + B` / `Ctrl + I` | Жирный / курсив |
-| `[[` | Автодополнение вики-ссылок |
-| `/` | Слэш-команды в редакторе |
-| `Alt + ← / →` | Назад / вперёд по истории документов |
-| `Ctrl + Enter` | Выполнить SQL-запрос |
-| `F11` / `Esc` | Войти / выйти из режима фокуса |
-| `Ctrl + /` | Список горячих клавиш |
+| `Ctrl + ,` | Open / close settings from any view |
+| `Ctrl + K` | Command palette |
+| `Ctrl + S` | Save project |
+| `Ctrl + Shift + F` | Find and replace across the whole project |
+| `Ctrl + F` / `Ctrl + H` | Find / replace in current document |
+| `Ctrl + Shift + N` | Scratchpad |
+| `Ctrl + B` / `Ctrl + I` | Bold / italic |
+| `[[` | Wiki-link autocomplete |
+| `/` | Slash commands in editor |
+| `Alt + ← / →` | Back / forward in document history |
+| `Ctrl + Enter` | Execute SQL query |
+| `F11` / `Esc` | Enter / exit focus mode |
+| `Ctrl + /` | Keyboard shortcuts list |
 
-## Где хранятся данные
+## Data Locations
 
 - Windows: `%APPDATA%\dev.ketharune.desk\projects`
 - Linux: `~/.local/share/dev.ketharune.desk/projects`
-- Портативный режим: `KetharuneData` рядом с `Ketharune.exe` (при наличии `portable.txt`)
-- Настройки: `localStorage['ketharune.settings']`
-- Загруженная музыка: `IndexedDB` внутри WebView
+- Portable mode: `KetharuneData` next to `Ketharune.exe` (when `portable.txt` is present)
+- Settings: `localStorage['ketharune.settings']`
+- Uploaded music: `IndexedDB` inside WebView
 
-## Стек
+## Tech Stack
 
 - Frontend: React 18, TypeScript 5.8, Vite 6, Tailwind CSS 3, Zustand, Lucide Icons
 - Backend: Rust, Tauri 2, SQLite 3 (`rusqlite`), `reqwest` (`rustls-tls`), `zip`, `printpdf`
-- Платформы: Windows (WebView2), Linux (WebKitGTK 4.1), Android (WebView)
+- Platforms: Windows (WebView2), Linux (WebKitGTK 4.1), Android (WebView)
 
-## Сборка из исходников
+## Building from Source
 
-Нужно: Node.js 18+, Rust 1.82+ и Cargo ([rustup.rs](https://rustup.rs/)). На Linux также нужны `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libssl-dev`, `libgtk-3-dev`. Для Android — Android SDK и NDK 27.
+Requirements: Node.js 18+, Rust 1.82+, and Cargo ([rustup.rs](https://rustup.rs/)). On Linux you also need `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libssl-dev`, and `libgtk-3-dev`. For Android: Android SDK and NDK 27.
 
-На Windows можно запустить [install-and-run.bat](install-and-run.bat), либо выполнить команды вручную:
+On Windows you can run [install-and-run.bat](install-and-run.bat) or run the commands manually:
 
 ```bash
 npm install
-npm run dev       # фронтенд в браузере
-npm run tauri dev # приложение целиком
+npm run dev       # frontend in browser
+npm run tauri dev # full desktop app
 ```
 
-Проверки:
+Checks:
 
 ```bash
 npx tsc --noEmit
@@ -130,19 +132,19 @@ npm test
 cd src-tauri && cargo test
 ```
 
-Сборка релизов:
+Release builds:
 
 ```bash
 npx tauri build --bundles msi,nsis      # Windows
 npx tauri build --bundles deb,rpm,appimage # Linux
-npx tauri icon "public/Ketharune icon.png" # обновление иконок
+npx tauri icon "public/Ketharune icon.png" # regenerate icons
 ```
 
-## Участие
+## Contributing
 
-Порядок работы и проверки описаны в [CONTRIBUTING.md](CONTRIBUTING.md). Баги и идеи — в [GitHub Issues](https://github.com/Vestevi/Ketharune/issues).
+Workflow and checks are described in [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature ideas belong in [GitHub Issues](https://github.com/Vestevi/Ketharune/issues).
 
-## Автор и лицензия
+## Author & License
 
-Автор: [Vestevi](https://github.com/Vestevi)  
-Лицензия: [GNU GPLv3](LICENSE) — © 2026 Vestevi
+Author: [Vestevi](https://github.com/Vestevi)  
+License: [GNU GPLv3](LICENSE) — © 2026 Vestevi

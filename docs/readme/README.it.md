@@ -1,0 +1,150 @@
+# Ketharune
+
+[English](../../README.md) | [Русский](../../README.ru.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | **Italiano** | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Bahasa Indonesia](README.id.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [日本語](README.ja.md) | [中文](README.zh.md) | [한국어](README.ko.md) | [Հայերեն](README.hy.md) | [Қазақша](README.kk.md) | [Українська](README.uk.md) | [Беларуская](README.be.md) | [Oʻzbekcha](README.uz.md) | [Azərbaycanca](README.az.md) | [Кыргызча](README.ky.md) | [Тоҷикӣ](README.tg.md) | [Türkmençe](README.tk.md) | [Română](README.ro.md) | [ქართული](README.ka.md)
+
+![Ketharune](../../public/Ketharune%20icon.png)
+
+Ketharune è uno spazio di lavoro mobile e desktop locale per scrittori, sceneggiatori, ricercatori e creatori di mondi.
+
+Tutti i progetti, le impostazioni e i file audio rimangono rigorosamente sul tuo computer o telefono. Nessun cloud, nessun abbonamento e nessuna telemetria.
+
+Versione: **v0.1.0** | Licenza: **GPL-3.0** | Autore: **Vestevi**
+
+## Cosa c'è dentro
+
+- **Editor**: schede di documenti, visualizzazione divisa (`Edit / Split / Read`), comandi barra (`/`), collegamenti wiki (`[[...]]`), incorporamenti di documenti (`![[...]]`), callout, alternatori, tabelle, note a piè di pagina, caselle di controllo, tipografia intelligente, conversione maiuscole e minuscole, modalità di revisione, struttura dell'intestazione, divisione al cursore, note giornaliere, modalità macchina da scrivere, modalità messa a fuoco e stampa.
+- **Controllo ortografico e grammatica**: motore offline per grammatica e ortografia con suggerimenti multivarianti, rilevamento di layout errati, paronimi, profili di correzione, ripristino opzionale del russo `ё`, dizionario personale e whitelist dei termini del progetto.
+- **Bacheca**: trascina e rilascia le schede delle scene con colori, stati, tag, filtri e sinossi.
+- **Struttura**: struttura del manoscritto, raccolte intelligenti, tipi di oggetto e proprietà personalizzate.
+- **Cronologia**: cronologia degli eventi e archi narrativi con modelli (struttura in tre atti, Viaggio dell'eroe, Kishōtenketsu).
+- **Ricerca**: database di personaggi, luoghi, elementi, fonti e note con formattazione delle citazioni (GOST, APA, MLA, Chicago, BibTeX).
+- **Mappa mentale**: mappe di idee associative con colori, cronologia annulla/ripristina ed esportazione.
+- **Grafico della conoscenza 2D/3D**: grafico ad alta velocità per migliaia di nodi (griglia hash spaziale), layout personalizzato per impostazione predefinita preservando le coordinate importate (`.md` YAML, `.canvas`, JSON), sistema multi-pianeta dedicato (pianeti e anelli illimitati, preimpostazioni, nuclei dei pianeti in cartelle/documenti, assegnazione di zone per nodo), layout in cluster, forzati, radiali e gerarchici, selezione di caselle di selezione (`Shift + Drag`), trascinamento di gruppi con annulla/ripristina, frecce direzionali, preimpostazioni della fotocamera 3D, attivazione/disattivazione dell'inversione tramite trascinamento del mouse 3D, PageRank, metriche di centralità, percorso più breve ed esportazione SVG/PNG/JSON.
+- **Database e SQL**: SQLite 3 integrato, progettazione di schemi visivi, console di query SQL, quattro visualizzazioni (`Table`, `Kanban`, `Cards`, `Summary`), filtri, ordinamento ed esportazione CSV.
+- **Analisi**: punteggi di leggibilità, complessità del testo, rapporto dialoghi, ripetizioni, ritmo, statistiche della sessione di scrittura e strisce.
+- **Writing Academy**: struttura di corsi personalizzata (ruolo, formato, profondità): 30 moduli, 138 lezioni, 61 termini di glossario, 26 quiz ed esami con rimedi mirati e 32 esercizi pratici con valutazione locale istantanea. Accessibile dalla schermata iniziale per impostazione predefinita, con un interruttore facoltativo all'interno dei progetti.
+- **Lettore musicale e ambientale**: playlist Lofi Hip Hop in bundle (50 tracce), tre registrazioni ambientali da 10 minuti (pioggia, caffè, camino), rumore profondo e suoni di macchina da scrivere. Carica la tua musica (MP3, WAV, OGG, FLAC, M4A), preferiti, playlist personalizzate, coda Up Next, ricerca di ±10 secondi, preimpostazioni EQ a 3 bande, timer di spegnimento con dissolvenza in chiusura, volume percentuale e una finestra mobile trascinabile.
+- **Coautore AI locale (facoltativo)**: si connette a Ollama locale (rilevato automaticamente all'avvio), LM Studio, OpenAI, OpenRouter, Groq o qualsiasi API compatibile con OpenAI. Il contesto del progetto inviato al modello può essere visualizzato e modificato manualmente.
+
+## Aspetto e caratteri
+
+- 5 layout dell'interfaccia utente distinti (Classic, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) con strutture, finestre e design dei giocatori diversi.
+- 3 temi (chiaro, scuro, seppia) e 20 colori preimpostati.
+- Impostazioni dei caratteri indipendenti per testo dell'interfaccia utente, intestazioni e numeri/codici a spaziatura fissa, separati dal carattere di scrittura.
+- Oltre 255 caratteri dell'editor (201 in bundle offline più caratteri di sistema classici), galleria con ricerca, categorie, preferiti e immissione di caratteri di sistema personalizzati.
+- Trame di sfondo, immagine di sfondo personalizzata con sfocatura, raggi personalizzabili, ombre, bordi, scala dell'interfaccia utente (80–140%), densità, CSS personalizzato, profili di aspetto salvati e importazione/esportazione JSON.
+
+## Lingue (26)
+
+L'interfaccia, i messaggi di backend, i modelli e l'Accademia di scrittura sono tradotti in 26 lingue:
+
+- Русский, English, Español, Français, Deutsch, Português, Italiano, العربية (RTL), हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, 日本語, 中文, 한국어.
+- Հայերեն, Қазақша, Українська, Беларуская, Oʻzbekcha, Azərbaycanca, Кыргызча, Тоҷикӣ, Türkmençe, Română, ქართული.
+
+## Esporta e importa
+
+- **Esportazione:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), archivio manoscritti (`.scriv`), oltre a CSV, OPML 2.0, SVG, PNG e JSON per mappe, grafici e database.
+- **Importazione:** cartelle Markdown (`.md` con conservazione delle coordinate del grafico e `.canvas`), archivi manoscritti (`.scriv`), `.json`, `.txt`, `.md`.
+
+## Installazione
+
+I binari `v0.1.0` predefiniti sono pubblicati su [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). I checksum di integrità si trovano in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+
+### Windows (10/11, x64)
+
+| Opzione | File | Note |
+|---|---|---|
+| Installatore (NSIS) | `Ketharune-setup.exe` | Selezione della lingua e rilevamento della versione esistente |
+| Installatore (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Pacchetto standard di Windows Installer |
+| Portatile | `Ketharune portable windows 0.1.0/Ketharune.exe` | Nessuna installazione richiesta; `portable.txt` memorizza i dati in `KetharuneData` accanto all'exe |
+
+### Linux (x64)
+
+I pacchetti sono creati da [linux-build.yml](../../.github/workflows/linux-build.yml):
+
+```bash
+# Ubuntu / Debian
+sudo dpkg -i ketharune_0.1.0_amd64.deb
+
+# Fedora / openSUSE
+sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+
+# AppImage
+chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+```
+
+### Android (8.0+)
+
+- `app-arm64-release-unsigned.apk` (dispositivi più moderni)
+- `app-arm-release-unsigned.apk` (ARMv7)
+- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (tablet ed emulatori x86)
+- `app-universal-release-unsigned.apk` (APK universale)
+
+## Scorciatoie da tastiera
+
+| Scorciatoia | Azione |
+|---|---|
+| `Ctrl + ,` | Apri/chiudi le impostazioni da qualsiasi vista |
+| `Ctrl + K` | Tavolozza dei comandi |
+| `Ctrl + S` | Salva progetto |
+| `Ctrl + Shift + F` | Trova e sostituisci nell'intero progetto |
+| `Ctrl + F` / `Ctrl + H` | Trova/sostituisci nel documento corrente |
+| `Ctrl + Shift + N` | Blocco note |
+| `Ctrl + B` / `Ctrl + I` | Grassetto/corsivo |
+| `[[` | Completamento automatico del collegamento Wiki |
+| `/` | Comandi barra nell'editor |
+| `Alt + ← / →` | Indietro/Avanti nella cronologia del documento |
+| `Ctrl + Enter` | Esegui la query SQL |
+| `F11` / `Esc` | Accedere/uscire dalla modalità di messa a fuoco |
+| `Ctrl + /` | Elenco delle scorciatoie da tastiera |
+
+## Posizioni dei dati
+
+- Finestre: `%APPDATA%\dev.ketharune.desk\projects`
+- Linux: `~/.local/share/dev.ketharune.desk/projects`
+- Modalità portatile: `KetharuneData` accanto a `Ketharune.exe` (quando è presente `portable.txt`)
+- Impostazioni: `localStorage['ketharune.settings']`
+- Musica caricata: `IndexedDB` all'interno di WebView
+
+## Pila tecnologica
+
+- Frontend: React 18, TypeScript 5.8, Vite 6, Tailwind CSS 3, Zustand, Lucide Icons
+- Backend: Rust, Tauri 2, SQLite 3 (`rusqlite`), `reqwest` (`rustls-tls`), `zip`, `printpdf`
+- Piattaforme: Windows (WebView2), Linux (WebKitGTK 4.1), Android (WebView)
+
+## Costruire dalla fonte
+
+Requisiti: Node.js 18+, Rust 1.82+ e Cargo ([rustup.rs](https://rustup.rs/)). Su Linux sono necessari anche `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libssl-dev` e `libgtk-3-dev`. Per Android: SDK Android e NDK 27.
+
+Su Windows puoi eseguire [install-and-run.bat](../../install-and-run.bat) o eseguire i comandi manualmente:
+
+```bash
+npm install
+npm run dev       # frontend in browser
+npm run tauri dev # full desktop app
+```
+
+Controlli:
+
+```bash
+npx tsc --noEmit
+npm test
+cd src-tauri && cargo test
+```
+
+Build di rilascio:
+
+```bash
+npx tauri build --bundles msi,nsis      # Windows
+npx tauri build --bundles deb,rpm,appimage # Linux
+npx tauri icon "public/Ketharune icon.png" # regenerate icons
+```
+
+## Contribuire
+
+Il flusso di lavoro e i controlli sono descritti in [CONTRIBUTING.md](../../CONTRIBUTING.md). Le segnalazioni di bug e le idee sulle funzionalità appartengono a [Problemi di GitHub](https://github.com/Vestevi/Ketharune/issues).
+
+## Autore e licenza
+
+Autore: [Vestevi](https://github.com/Vestevi)  
+Licenza: [GNU GPLv3](../../LICENSE) — © 2026 Vestevi

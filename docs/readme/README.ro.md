@@ -8,7 +8,7 @@ Ketharune este un spațiu de lucru desktop și mobil pentru scriitori, scenariș
 
 Toate proiectele, setările și fișierele audio rămân strict pe computer sau pe telefon. Fără cloud, fără abonamente și fără telemetrie.
 
-Versiune: **v0.1.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
+Versiune: **v0.1.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
 
 ## Ce este înăuntru
 
@@ -19,15 +19,18 @@ Versiune: **v0.1.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
 - **Cronologie** — cronologia evenimentelor și arcuri de poveste cu șabloane (structură în trei acte, Călătoria eroului, Kishōtenketsu).
 - **Cercetare** — bază de date cu caractere, locații, articole, surse și note cu formatare citate (GOST, APA, MLA, Chicago, BibTeX).
 - **Hartă mentală** — hărți de idei asociative cu culori, istoric de anulare/refacere și export.
-- **Grafic de cunoștințe 2D / 3D** — grafic de mare viteză pentru mii de noduri (grilă hash spațială), aspect personalizat în mod implicit, păstrând coordonatele importate (`.md` YAML, `.canvas`, JSON), sistem multi-planete dedicat (planete și inele nelimitate, presetări, folder/documentare, forțe de zonă, alocare pe clustere radiale, nuclee de planete radiale, alocare pentru fiecare grup de documente, nuclee de planete radiale, layout-uri, selecția casetei de marcaj (`Shift + Drag`), glisare de grup cu anulare/refacere, săgeți direcționale, presetări ale camerei 3D, comutare inversare 3D prin glisare a mouse-ului, PageRank, metrici de centralitate, calea cea mai scurtă și export SVG / PNG / JSON.
+- **Fișiere universale și extensii vizibile** — **creați fișiere de orice format și extensie** (20 de categorii de format, peste 320 de extensii încorporate plus extensii personalizate arbitrare) cu detectare automată bidirecțională (alegerea unui format selectează automat extensia sa optimă pentru calitate și compatibilitate universală; alegerea/tastarea oricărei extensii detectează automat formatul său) și compatibilitatea spec-valid @ 0@@ `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp3`, `.xlsx`, `.xlsx`, `.xlsx`, `.xlsx`, `.sqlite`). **Citiți orice fișier chiar în Ketharune**: imagini/SVG (mărire și rotire), audio/video (controlul vitezei), PDF, Office și cărți electronice (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), foi de calcul @@@@), foi de calcul @@@@), baze de date @@`.pptx`@@T2, baze de date arhive (`.zip`/`.jar`/`.apk`/`.cbz`), fonturi (previzualizare specimen live), cod/JSON/CSV/HTML, plus text UTF-8 / semnătură magic-byte / dump hex și ASCII / șiruri imprimabile pentru binare arbitrare necunoscute. Extensiile vizibile apar clar în Binder, file, editor, Corkboard, Outline și Inspector, cu importarea prin glisare și plasare a sistemului de operare.
+- **Grafic de cunoștințe 2D / 3D** — grafic de mare viteză pentru mii de noduri (grilă hash spațială), comutare **Mod Vault vs Modul complet Ketharune** (păstrând semantica și coordonatele legăturii Markdown-vault importate), Instrumentul Mână/Pan (`H`, `Space`, `Space`@), așa că nu trageți niciodată din dreapta sau nu accidental Aspecte 2D cu suprapunere zero cu roluri ierarhice de dependență structurală (`Root / Hub / Bridge / Branch / Leaf / Isolated`) și fundaluri de inel/nivel/cluster, sistem multi-planete dedicat (planete și inele nelimitate, presetări, nuclee de planete de foldere/documente, alocare zone per-nod), aranjamente grupate, forțate, radiale și ierarhice, selecție casetă de marcaj (@@, glisare cu săgeată nelimitată) Presetări pentru camere 3D, comutare inversă cu tragerea mouse-ului 3D, PageRank, valori de centralitate, calea cea mai scurtă și export SVG/PNG/JSON.
 - **Bază de date și SQL** — SQLite 3 încorporat, proiectant de schemă vizuală, consolă de interogări SQL, patru vizualizări (`Table`, `Kanban`, `Cards`, `Summary`), filtre, sortare și export CSV.
 - **Analitice** — scoruri de lizibilitate, complexitatea textului, raportul de dialog, repetări, ritm, scrierea statisticilor sesiunii și strie.
-- **Writing Academy** — generator de cursuri personalizate (rol, format, profunzime): 30 de module, 138 de lecții, 61 de termeni de glosar, 26 de chestionare și examene cu remediere direcționată și 32 de exerciții practice cu notare locală instantanee. Accesibil din ecranul de start în mod implicit, cu o comutare opțională în interiorul proiectelor.
+- **Tutorial aplicație interactivă** — ghid încorporat în 39 de pași în 9 module cu căutare live TOC care acoperă fiecare caracteristică a Ketharune.
+- **Writing Academy** — generator de cursuri personalizate (rol, format, profunzime): 38 de module (24 de nucleu + 14 format), 170 de lecții, 85 de termeni de glosar, 42 de întrebări tip test (plus examene de terminologie dinamice cu remediere țintită) și 44 de exerciții practice cu notare deterministă locală instantanee. Accesibil din ecranul de start în mod implicit, cu o comutare opțională în interiorul proiectelor.
 - **Music & Ambient Player** — listă de redare Lofi Hip Hop (50 de piese), trei înregistrări ambientale de 10 minute (ploaie, cafenea, șemineu), zgomot de focalizare profundă și sunete de mașină de scris. Încărcați-vă propria muzică (MP3, WAV, OGG, FLAC, M4A), favorite, liste de redare personalizate, coadă Up Next, căutare ± 10 s, presetări EQ în 3 benzi, temporizator de repaus cu fade-out, volum procentual și o fereastră plutitoare.
 - **Coautor local AI (opțional)** — se conectează la Ollama local (detectat automat la pornire), LM Studio, OpenAI, OpenRouter, Groq sau orice API compatibil OpenAI. Contextul proiectului trimis modelului poate fi vizualizat și editat manual.
 
 ## Aspect și fonturi
 
+- **Modul interfață de utilizare Full Liquid Glass** — interfață opțională opțională din sticlă mată pentru toate cele 5 modele și 3 teme cu adâncime/neclaritate reglabilă (25–100%), 5 nuanțe de refracție (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), evidențieri subpunctuale, evidențieri de punct specular și subactiv.
 - 5 layout-uri distincte ale interfeței de utilizare (Classic, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) cu diferite structuri, ferestre și design de player.
 - 3 teme (luminoasă, întunecată, sepia) și 20 de culori presetate.
 - Setări independente de font pentru textul interfeței de utilizare, titlurile și numerele/codurile monospațiu – separate de fontul de scriere.
@@ -44,19 +47,19 @@ Interfața, mesajele backend, șabloanele și Academia de Scriere sunt traduse �
 ## Export și import
 
 - **Export:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), arhivă de manuscrise (`.scriv`), plus CSV, OPML 2.0, SVG, PNG și JSON pentru hărți, grafice și baze de date.
-- **Import:** foldere Markdown (`.md` cu păstrarea coordonatelor grafice și `.canvas`), arhive de manuscrise (`.scriv`), `.json`, `.txt`, `.md`.
+- **Import:** orice tip de fișier/extensie prin Binder sau prin glisare și plasare, foldere Markdown (păstrând toate extensiile, activele binare, `.canvas` și coordonatele grafice), arhive de manuscrise (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## Instalare
 
-Binarele `v0.1.0` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Binarele `v0.1.5` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opţiune | Fişier | Note |
 |---|---|---|
 | Instalator (NSIS) | `Ketharune-setup.exe` | Selectarea limbii și detectarea versiunii existente |
-| Instalator (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Pachetul standard Windows Installer |
-| Portabil | `Ketharune portable windows 0.1.0/Ketharune.exe` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
+| Instalator (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Pachetul standard Windows Installer |
+| Portabil | `Ketharune portable windows 0.1.5/Ketharune.exe` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Pachetele sunt construite de [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, versiuni APK-uri semnate)
 
-- `app-arm64-release-unsigned.apk` (cele mai moderne dispozitive)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (tablete x86 și emulatori)
-- `app-universal-release-unsigned.apk` (APK universal)
+- `ketharune-0.1.5-arm64-v8a.apk` (cele mai moderne dispozitive)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tablete x86 și emulatori)
+- `ketharune-0.1.5-universal.apk` (APK universal)
 
 ## Comenzi rapide de la tastatură
 

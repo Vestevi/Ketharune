@@ -169,13 +169,23 @@ export function NewDesignLayout() {
 
   useEffect(() => {
     if (!ambientOpen && !goalOpen) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       const target = e.target as globalThis.Node;
       if (ambientOpen && ambientRef.current && !ambientRef.current.contains(target)) setAmbientOpen(false);
       if (goalOpen && goalRef.current && !goalRef.current.contains(target)) setGoalOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAmbientOpen(false);
+        setGoalOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
+    };
   }, [ambientOpen, goalOpen]);
 
   const totalWords = useMemo(
@@ -798,7 +808,7 @@ export function NewDesignLayout() {
 
               {/* Goal Editor Popover */}
               {goalOpen && (
-                <div className="absolute bottom-9 left-3 w-72 p-3.5 rounded-2xl nd-sheet shadow-2xl z-50 space-y-3" style={{ color: 'var(--nd-ink)' }}>
+                <div className="absolute bottom-9 left-3 w-72 max-w-[calc(100vw-16px)] p-3.5 rounded-2xl nd-sheet shadow-2xl z-50 space-y-3" style={{ color: 'var(--nd-ink)' }}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 font-semibold text-xs">
                       <Target className="w-3.5 h-3.5 text-accent dark:text-dark-accent" />

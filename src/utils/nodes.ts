@@ -1,5 +1,5 @@
-import type { Node } from '../types';
-import { t as translate, type Language } from '../i18n';
+import type { Node } from '../types/index.ts';
+import { t as translate, type Language } from '../i18n.ts';
 
 /** Zero-width space prefix marks a default title that should be translated until user interacts */
 const DEFAULT_PREFIX = '\u200B';
@@ -115,7 +115,8 @@ export function countWords(text: string): number {
 export function nodeOwnWordCount(node: Node): number {
   const cached = nodeOwnWordsCache.get(node);
   if (cached !== undefined) return cached;
-  const count = node.kind === 'document' ? countWords(node.content) : 0;
+  const isBinary = Boolean(node.assetPath) && !node.content;
+  const count = node.kind === 'document' && !isBinary ? countWords(node.content) : 0;
   nodeOwnWordsCache.set(node, count);
   return count;
 }

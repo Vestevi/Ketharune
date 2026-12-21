@@ -91,6 +91,16 @@
       "subtitle": "Dramatik konflikt, danışıq ritmi, səhnə istiqamətləri, məkan vəhdəti və alt mətn",
       "title": "Səhnə Oyunu / Teatr Dram",
       "typicalVolume": "25-80 səhifə"
+    },
+    "detective_thriller": {
+      "title": "Dedektiv / Triller / Gerilim",
+      "subtitle": "Ədalətli oyun, ipuçları və yalançı məlumatlar, şübhəlilər şəbəkəsi, sorğu-suallar, şübhə və ifşa",
+      "typicalVolume": "30.000 - 110.000 söz"
+    },
+    "interactive_rpg": {
+      "title": "İnteraktiv hekayə / RPG / Tapşırıqlar",
+      "subtitle": "Budaqlanma və darboğazlar, sonlu dövlət maşınları, ətraf mühit haqqında hekayələr və barjlar",
+      "typicalVolume": "15.000 – 250.000+ söz"
     }
   },
   "scopes": {
@@ -107,10 +117,10 @@
       "title": "Ekspres Başlanğıc"
     },
     "full_massive": {
-      "title": "Tam Kurs",
+      "title": "Tam kurs",
       "badge": "Maksimum",
-      "subtitle": "Əl sənətinin ən əhatəli ensiklopediyası: bütün 18 modul və ən incə detallara qədər dərin formatlı ixtisas kursu",
-      "description": "Bütün 19 modul, maksimum dərinlik, bölmə və glossary viktorinaları, genişləndirilmiş parçalanmalar və praktiki təcrübə."
+      "subtitle": "Ən tam sənətkarlıq ensiklopediyası: bütün 24 modul + ən kiçik detallara qədər xüsusi kurs formatı",
+      "description": "Bütün 25 modul, maksimum dərinlik, bölmələr və terminlər üzrə testlər, intensiv təhlil və təcrübə."
     },
     "partial": {
       "badge": "Modul",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Modul 19. Narratologiya, fokalizasiya və diegesis",
+      "subtitle": "Gerard Genette'nin dəqiq aparatı: danışan, hekayənin səviyyələrinin necə qurulduğunu görən, düzgün olmayan nitq və zaman",
+      "badge": "Narratologiya",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Diegetik səviyyələr: ekstra-, intra- və metadiegez",
+          "summary": "Oxucunun fikirlərini itirməməsi üçün hekayəni hekayənin (çərçivə hekayəsi, gündəliklər, dünyadakı əfsanələr) içərisinə necə təhlükəsiz şəkildə yerləşdirmək olar.",
+          "coreIdea": {
+            "idea": "Hekayənin səviyyəsi rəvayətçinin təsvir olunan dünyadan kənarda (ekstradiegetik), onun daxilində personaj (intradiegetik) və ya daxil edilmiş hekayəni (metadiegetik) danışdığını müəyyən edir.",
+            "whyThisWay": "Səviyyələrin aydın sərhədi dərinlik və stereoskopiklik verir - oxucu hər təbəqənin kimin yaddaşını və ya prizmasını rəngləndirdiyini başa düşür.",
+            "whyNotOther": "Səviyyələri aydın giriş və çıxış markerləri olmadan qarışdırmaqla, oxucu kimin danışdığını və əsas süjetdə hansı hadisənin real olduğunu çaşdırır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Diegetic səviyyələr yuva quran kukla və ya brauzer pəncərəsinə bənzəyir: xarici müəllif çərçivəsi (pəncərə) var, onun içərisində qəhrəman yanğın ətrafında bir hekayə danışır (tab) və bu hekayədə köhnə əfsanə səslənir (pop-up pəncərə).",
+            "stepByStep": [
+              "Əsas xətti düzəldin (əsas hekayəni kim danışır və hansı vaxtda yerləşir).",
+              "Daxil edilmiş hekayənin girişində aydın bir keçid verin: rəvayətçinin jesti, abzas boşluğu, ritm və ya fel zamanında dəyişiklik.",
+              "Alt təbəqənin funksiyasına diqqət yetirin: keçmişi izah edir, güzgüdə əsas mövzunu əks etdirir və ya gözləntiləri qarışdırır.",
+              "Çıxışda oxucunu qısa fiziki təfərrüatla yenidən xarici çərçivəyə gətirməyinizə əmin olun (“yanmış log kül oldu”)."
+            ],
+            "selfDiagnostic": "Fəsildə yaddaşa, məktuba və ya başqasının hekayəsinə hər keçidi rəngli zolaqlarla qeyd edin: əgər oxucu kimin danışdığını başa düşmək üçün abzası yenidən oxumalı olursa, xətt bulanıq olur.",
+            "quickDrill": "150 sözlə mini-səhnə yazın: iki nəfər qatarı gözləyir (xarici kadr), biri uşaqlıqdan bir hadisəni danışır (iç-içə səviyyə), stansiya fitinin kəskin səsi onları geri qaytarır."
+          },
+          "sections": [
+            {
+              "heading": "Gerard Genette görə üç səviyyə",
+              "body": [
+                "Digesis konsepsiyası (tarixin məkan-zaman dünyasının məcmusu) səsin haradan gəldiyini dəqiq ayırmağa imkan verir:"
+              ],
+              "bullets": [
+                "Ekstradiegetik səviyyə: əsas hekayə çərçivəsindən kənarda olan əsas rəvayətçi (klassik müəllifin səsi və ya oxucuya ünvanlanan gündəlik).",
+                "İntradiegetic (diegetic) səviyyə: Dünyadakı hekayəçi hekayəni başqa bir personajla paylaşan bir personajdır.",
+                "Metadiegetic (hipodiegetik) səviyyə: hekayə daxilində hekayə (məsəl, yuxu, qəhrəmanın hekayəsi daxilində arxiv sənədi)."
+              ]
+            },
+            {
+              "heading": "Çərçivə effekti",
+              "body": [
+                "Yuvalanmış hekayə demək olar ki, heç vaxt ekspozisiyanı təkrarlamamalıdır. Güclü daxili hekayə ya dastançının mövqeyi ilə mübahisə edir (tematik əks nöqtə) və ya əsas səhnədə dinləyicilər arasındakı əlaqəni dəyişdirir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bulanıq keçid və təmiz çərçivə qaytarılması",
+              "before": "Peter babasının köhnə dəyirman haqqında danışdığını xatırladı və bir dəfə oğlunu itirən bir dəmirçi yaşayırdı, sonra baba susdu və çovğun gücləndi.",
+              "after": "\"Baba dəyirmana gəlmədi\" dedi Peter. Bir kibrit çıxarıb yavaş-yavaş yarıya böldü. \"Dedi: 1947-ci ilin qışında dəmirçi oğlu buzun altına düşdü. Çayın keçməsinə baxmayaraq, deyirlər, təkər hələ də cırıldayır. Kibrit çatladı. Vaqonun pəncərəsindən bayırda həqiqətən mufta cırıldadı.",
+              "why": "Səviyyənin dəyişməsi replika, kibritlə hərəkət və vaqona qayıtdıqda səsin əks-sədası ilə vurğulanır - təbəqələr bir-birinə yapışmır."
+            }
+          ],
+          "mistakes": [
+            "Əsas kadrda dinləyici reaksiyası olmadan üç səhifəlik əfsanə daxil edin.",
+            "İç içə keçən hekayədən çıxarkən fel zamanını itirin."
+          ],
+          "cheatsheet": [
+            "Ekstradiegez - xarici hekayə; intradiegez - qəhrəman dünya daxilində deyir; metadiegez - tarix daxilində tarix.",
+            "Hər səviyyə keçidi girişdə aydın siqnal və çıxışda armatur tələb edir."
+          ],
+          "checklist": [
+            "Mən fəslin hər bir hissəsinin hansı dietik səviyyədə baş verdiyini bilirəm",
+            "İçəridə qurulmuş hekayəyə daxil olmaq və çıxmaq ritm və ya fiziki detal ilə qeyd olunur",
+            "Yuvalanmış povest əsas səhnədəki personajların münasibətlərinə təsir göstərir"
+          ],
+          "exercise": {
+            "title": "İkiqat alt hekayə",
+            "prompt": "Bir personajın öz günahını ört-basdır etmək üçün başqasının qısa hekayəsini danışdığı bir səhnə (200-300 söz) yazın."
+          },
+          "quiz": {
+            "question": "Narratologiyada əsas süjet daxilində bir personajın digərinə danışdığı hekayə necə adlanır?",
+            "options": [
+              "Sıfır fokalizasiya",
+              "Hekayənin metadiegetik (iç-içə) səviyyəsi",
+              "Sintaktik paralellik"
+            ],
+            "explanation": "Xarakterin artıq davam edən hekayəsinə daxil edilmiş hekayə metadiegetik (hipodiegetik) səviyyəyə aiddir."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Fokallaşdırma: \"danışan\" və \"görən\" arasındakı fərq",
+          "summary": "Üç Genette fokallaşdırma rejimi - sıfır (hər şeyi bilən), daxili (qəhrəmanın gözü ilə) və xarici (xarici kamera) - və tapşırıq üçün optika seçimi.",
+          "coreIdea": {
+            "idea": "Səs (danışan: 1-ci və ya 3-cü şəxs) və fokalizasiya (faktları qəbul edən və bilən) iki müstəqil keçiddir.",
+            "whyThisWay": "Səsi və qavrayış nöqtəsini bir-birindən ayırmaqla siz “başların üstündən tullanmaqdan” qaçırsınız və oxucunun nə qədər sirri bildiyini dəqiq ölçürsünüz.",
+            "whyNotOther": "Müəllif abzasın ortasında hər hansı personajın düşüncələrinə baxmaq hüququ ilə 3-cü şəxsi çaşdırdıqda, varlıq illüziyası dağılır və gərginlik aradan qalxır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Səs qulaqlıqlarda dinamikdir, fokallaşdırma isə kamera obyektividir. Diktor “o” (3-cü şəxs) deyə bilər, lakin kamera bir personajın çiyninə möhkəm yapışıb və yalnız ona görünənləri görür.",
+            "stepByStep": [
+              "Fəslin müqaviləsini müəyyənləşdirin: sıfır (hər şeyi bilən daha çox qəhrəman tanıyır), daxili (bir qəhrəmanın biliyinə bərabərdir) və ya xarici (kamera daha az qəhrəman tanıyır).",
+              "Daxili fokallaşdırma rejimində alt növ seçin: sabit (bütün kitab üçün bir qəhrəman), dəyişən (fəsillər boyu müxtəlif qəhrəmanlar) və ya çoxlu (bir neçə qəhrəmanın gözü ilə bir hadisə).",
+              "Fokus xarakterinin o an görə bilmədiyi, eşitmədiyi və ya bilmədiyi hər hansı bir məlumatı (məsələn, güzgüsüz öz gözlərinin rəngini) kəsin.",
+              "Kommutasiya ritmini yoxlayın: dəyişən fokalizasiyada qavrayış daşıyıcısını yalnız aydın ayırıcıda və ya yeni fəsildə dəyişdirin."
+            ],
+            "selfDiagnostic": "Bir səhnədə bütün bilik və hiss fellərinin (“anlaşılan”, “hiss olunan”, “düşünülmüş”) altını çəkin. Bir abzasda onlar iki fərqli simvola aiddirsə, qeyri-ixtiyari \"baş atlama\" baş verdi.",
+            "quickDrill": "Eyni anı təsvir edin - bir şəxs kafeyə girir və başqasının çətirini götürür - iki versiyada: ciddi şəkildə xarici fokalizasiya (yalnız kamera) və daxili (çətirin çaşqın sahibinin gözü ilə)."
+          },
+          "sections": [
+            {
+              "heading": "Üç növ fokalizasiya",
+              "body": [
+                "Qəhrəman haqqında rəvayətçinin biliklərinin həcminə görə bölgü:"
+              ],
+              "bullets": [
+                "Sıfır Fokallaşdırma (Nəvayətçi > Qəhrəman): Klassik hər şeyi bilmək; keçmiş və gələcək bütün insanların motivlərini bilir.",
+                "Daxili Fokallaşdırma (Narrator = Qəhrəman): Qəhrəmanın şüuru ilə məhdudlaşan qavrayış - sabit, dəyişkən və ya çoxlu.",
+                "Xarici fokallaşdırma (Narrator < Hero): obyektiv \"kamera\"; yalnız düşüncələrə çıxışı olmayan hərəkətləri, duruşları və sözləri qeyd edir."
+              ]
+            },
+            {
+              "heading": "Hansı optika nə vaxt daha güclüdür?",
+              "body": [
+                "Daxili fokallaşma maksimum empatiya yaradır və sirli detektiv üçün əlverişlidir (oxucu detektivlə yanaşı səhvlər də edir). Xarici fokallaşdırma təmkinli nəsr və hərəkətin öz sözünü deməli olduğu səhnələr üçün idealdır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Baş atlama və təmiz daxili fokalizasiya",
+              "before": "Mark Alisanın hər şeyi bağışladığına əmin olaraq açarı stolun üstünə qoydu. Amma Alice artıq gizlicə sübh vaxtı getməyə qərar vermişdi və bu açara nifrət edirdi.",
+              "after": "Mark açarı stolun üstünə qoydu. Alisa metala belə baxmadı - o, əvvəllər dəhlizdə görmədiyi səyahət çantasını diqqətlə sıxdı.",
+              "why": "Biz ciddi şəkildə Markın gözündə qalırıq, lakin oxucu narahatedici nəticəni birbaşa izahatdan daha dəqiq şəkildə çantadan oxuyur."
+            }
+          ],
+          "mistakes": [
+            "Dialoqun ortasında təsadüfi başqasının başından həmsöhbətin başına sıçrayır.",
+            "Fokus xarakterinin üz ifadəsini sanki özünü kənardan görür kimi təsvir edin."
+          ],
+          "cheatsheet": [
+            "Sıfır: rəvayətçi daha çox bilir. Daxili: eyni. Xarici: daha kiçik (yalnız kamera).",
+            "Hadisə yerində və ya bölmə sərhədində daxili fokalizasiyanı dəyişdirin."
+          ],
+          "checklist": [
+            "Hər səhnədə dəqiq bir fokallaşdırma rejimi seçilir",
+            "Bir paraqraf daxilində düşüncələr yalnız bir fokus xarakterə aiddir",
+            "Seçilmiş qəhrəmanın fiziki baxış bucağını heç bir detal pozmur"
+          ],
+          "exercise": {
+            "title": "Lens testi",
+            "prompt": "Hər hansı bir dialoqunuzu (150-250 söz) xarici fokalizasiyada yenidən yazın - yalnız jestləri, pauzaları və qeydləri tərk edərək bütün fikir və hissləri çıxarın."
+          },
+          "quiz": {
+            "question": "Xarici fokalizasiyanı daxili fokalizasiyadan nə ilə fərqləndirir?",
+            "options": [
+              "Xarici həmişə indiki zamanda yazılır",
+              "Xarici fokallaşdırma ilə, rəvayətçi qəhrəmanı düşüncələrinə çıxışı olmayan bir kamera kimi ciddi şəkildə kənardan təsvir edir.",
+              "Xarici yalnız birinci şəxsdə mümkündür"
+            ],
+            "explanation": "Xarici fokalizasiya ilə rəvayətçi xarakter haqqında daha az şey bilir: yalnız hərəkətlər, pozalar, səslər və sözlər görünür."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Pulsuz dolayı diskurs",
+          "summary": "Bir personajın intonasiyasını, lüğətini və emosiyalarını çətin \"o düşündüyü\" əlaqələr olmadan birbaşa üçüncü şəxsə necə mükəmməl şəkildə aşılamaq olar.",
+          "coreIdea": {
+            "idea": "Düzgün olmayan birbaşa nitq (IDS) üçüncü şəxsin və keçmiş zamanın qrammatikasını saxlayır, lakin personajın lüğətini, qərəzlərini və suallarını tamamilə mənimsəyir.",
+            "whyThisWay": "NPR müəlliflə qəhrəman arasındakı divarı aradan qaldırır: oxucu eyni zamanda qəhrəmanı obyektiv görür və onun şüurunun canlı nəbzini eşidir.",
+            "whyNotOther": "“O düşündü ki...”, “o hiss etdi...” kimi filtrlərdən həddən artıq istifadə ifadələri uzadır və məsafə yaradır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Birbaşa nitq dırnaq içərisindəki dırnaqdır; dolayı - quru müstəntiqin rəyi; NPR, rəvayətçinin bir saniyə qəhrəmanın eynəklərini taxdığı və dünyanı öz sözləri ilə şərh etməyə başladığı andır.",
+            "stepByStep": [
+              "Qaralamada dırnaq içərisində birbaşa fikir və ya “o düşündü ki...” konstruksiyasını axtarın.",
+              "Dırnaq işarələrini və giriş felini (“düşündüm”, “hiss etdim”, “anladım”) çıxarın.",
+              "Qəhrəmanın suallarını, ünsiyətlərini və sözlərini saxlayaraq əvəzlikləri 3-cü şəxsə (“I” → “he/she”) tərcümə edin.",
+              "Paraqrafı yüksək səslə oxuyun: müəllifin ifadəsi ilə personajın səsi arasında keçid qüsursuz səslənməlidir."
+            ],
+            "selfDiagnostic": "İki bitişik cümləni müqayisə edin: müəllifin xətti bu qəhrəmanın xarakterinin qoxusu varmı - peşəsi, yaşı, qıcıqlanması? Bütün simvollar üçün eyni səslənirsə, CPD hələ aktiv deyil.",
+            "quickDrill": "Qəhrəmanın nitqinə peşəkar və ya gündəlik ton əlavə edərək, “o düşündü ki...” ilə üç ifadəni dolayı nitqə çevirin."
+          },
+          "sections": [
+            {
+              "heading": "Fikrinizi çatdırmağın üç yolu",
+              "body": [
+                "Hər bir variantın sıxlığını və məsafəsini müqayisə edin:"
+              ],
+              "bullets": [
+                "Birbaşa fikir: \"Mən itirdim\" deyə düşündü. \"İndi borcu necə qaytarmalı?\" (çərçivəni təmizləyin, fasilə).",
+                "Dolayı nitq: “O fikirləşdi ki, itib, borcunu necə qaytaracağını bilmir” (maksimum məsafə, quru).",
+                "Düzgün olmayan nitq (İDS): \"O, yoxa çıxdı. İndi dua et, borcunu necə qaytara bilərik?\" (yaxınlıq + ritm)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Məsafəli təkrarlama və CPD",
+              "before": "Anna qonaqlara baxıb fikirləşdi ki, onlar onun işinə ümumiyyətlə hörmət etmirlər və çox tez gəliblər.",
+              "after": "Qonaqlar, təbii ki, qırx dəqiqə əvvəl gəliblər. Yəqin fikirləşdilər ki, tort öz-özünə bişəcək və süfrə hamarlanacaq.",
+              "why": "\"Əlbəttə\", \"sürükləndi\" sözləri və istehzalı bir məzəmmət dərhal Annanın qıcıqlanmış şüuruna bir dəfə də olsun \"düşündü\"."
+            }
+          ],
+          "mistakes": [
+            "Qəhrəmanın bilmədiyi başqasının lüğəti ilə düzgün olmayan birbaşa nitqi qarışdırın.",
+            "CPD təklifindən dərhal əvvəl əlavə \"o bunu başa düşdü\" buraxın."
+          ],
+          "cheatsheet": [
+            "Qrammatika: 3-cü şəxs (o). İntonasiya və lüğət: 1-ci şəxs (qəhrəmanın səsi).",
+            "Klimaktik anlarda dırnaq işarələrini və giriş “fikir/hiss”i çıxarın."
+          ],
+          "checklist": [
+            "Əsas məqamlarda lazımsız filtr felləri (“düşündüm”, “gördüm”) silindi",
+            "Paraqrafdakı lüğət bu xüsusi xarakterin yaşına və xarakterinə uyğundur",
+            "Qrammatik zaman və şəxs ardıcıl olaraq qalır"
+          ],
+          "exercise": {
+            "title": "CPD-ə keçid",
+            "prompt": "Təvazökar bir mühasib və həvəsli aktyorun eyni köhnə evi növbə ilə qiymətləndirdiyi 120-180 sözdən ibarət bir abzas yazın - yalnız CPD vasitəsilə."
+          },
+          "quiz": {
+            "question": "Düzgün olmayan birbaşa nitqi tam olaraq nə təsvir edir?",
+            "options": [
+              "Tire olmadan istənilən dialoq xətti",
+              "Giriş sözü və dırnaq işarələri olmadan qəhrəmanın söz ehtiyatını, intonasiyasını və qiymətləndirməsini qəbul edən 3-cü şəxslə rəvayət.",
+              "Gündəlik kursivlə hərfi sitat"
+            ],
+            "explanation": "NPR hekayəçinin xarici qrammatikasını (3-cü şəxs, keçmiş zaman) personajın canlı daxili nitqi ilə əlaqələndirir."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Hekayə vaxtı: sıra, müddət və tezlik",
+          "summary": "Anaxroniyalara (analepsis və prolepsis), nümayişin sürətinə (səhnə, xülasə, ellips, pauza) və hadisələrin təkrarlanmasına nəzarət.",
+          "coreIdea": {
+            "idea": "Süjetin (süjetin) vaxtı ilə mətnin vaxtı demək olar ki, üst-üstə düşmür - anın ritmini, sirrini və ağırlığını yaradan onların arasındakı fərqdir.",
+            "whyThisWay": "Ellips, xülasə, səhnə və pauza arasında şüurlu seçim bir ili 3 səhifədə yaşamağa və seçimin 10 saniyəsini bir fəsildə uzatmağa imkan verir.",
+            "whyNotOther": "Hər şeyi eyni sürətlə söyləsəniz (\"səhər oyandım, sonra getdim ...\"), vacib dönüşlər gündəlik səs-küydə boğulur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Müəllif əlində redaktə konsolu tutur: ellips - illər boyu yapışdırmaq; davam - sürətlə irəli; səhnə - real vaxt; fasilə - bir vacib detalın dondurulması.",
+            "stepByStep": [
+              "Sifarişi yoxlayın: indi flashback (analepsi) lazımdır, yoxsa faktı bir cümlə ilə toxumaq olar? Əgər gələcəyin işarəsindən (prolepsis) istifadə edirsinizsə, “bu, necə oldu?” sualını verin.",
+              "Müddəti əhəmiyyəti ilə uyğunlaşdırın: boş iş rejimini ellips və ya xülasə ilə sıxışdırın və tam səhnə ilə ziddiyyət anını aşkar edin.",
+              "Tezliyi izləyin: gündəlik həyatı təkrar-təkrar təkrarlamağı təsvir edin (“hər cümə o dükanı bağladı”) və bir vərdişin qırılmasını tək-tək vurğulayın (“həmin cümə günü açar qırıldı”)."
+            ],
+            "selfDiagnostic": "Fəsil paraqraflarını S (səhnə), P (xülasə), E (ellips), P (fasilə) hərfləri ilə etiketləyin. Ardıcıl iki səhifə yalnız P ilə işarələnirsə, hekayə göstərilmir, təkrar danışılır.",
+            "quickDrill": "Qəhrəmanın həyatının bir ilini 2 cümləyə yığışdırın (xülasə), 5 ili sıçrayın (ellips) və sonra 8 cümlə (səhnə) üzərində 15 saniyəlik yöndəmsiz söhbəti göstərin."
+          },
+          "sections": [
+            {
+              "heading": "Genetteyə görə üç zaman oxu",
+              "body": [
+                "Mətndə tam zamanlı idarəetmə matrisi:"
+              ],
+              "bullets": [
+                "Sifariş: analepsis (geriyə baxmaq/flashback) və prolepsis (irəliyə baxmaq/gözləmə).",
+                "Müddət: ellips (atlama), xülasə (sıxılma), səhnə (≈1:1 həyat ilə), pauza (təsvir/fikir xatirinə süjetin dayandırılması).",
+                "Tezlik: tək (bir hadisə haqqında bir dəfə), iterativ (bir dəfə müntəzəm vərdiş haqqında), məşq (bir həlledici hadisə haqqında bir neçə dəfə)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "İterasiya və səhnə arasındakı ziddiyyətə qarşı monoton xülasə",
+              "before": "Tam bir il körpüyə gedib suya baxdı. Bir axşam bir qadın ona yaxınlaşıb kimi gözlədiyini soruşdu.",
+              "after": "Hər bazar günü saat altıda estakadanın kənarında oturub alma qabığını soyurdu. Qabıq həmişə spiral şəklində suya düşürdü. Noyabrın ilk bazar günü bıçaq sürüşdü: çəkmələrinin düz yanında qadının rezin çəkmələri dayandı.",
+              "why": "Vərdiş bir iterativ vuruşda göstərilir və bir hadisə ritmdə kəskin qırılma kimi onu pozur."
+            }
+          ],
+          "mistakes": [
+            "Oxucu indiki qəhrəmanla maraqlanmazdan əvvəl flashbacki birinci səhifəyə qoyun.",
+            "Dramatik mənası olmayan uzun təsviri pauza ilə klimaktik səhnənin dayandırılması."
+          ],
+          "cheatsheet": [
+            "Analepsi - geri; prolepsis - irəli.",
+            "Ellips → Xülasə → Səhnə → Pauza: hekayəni sürətləndirmək və yavaşlatmaq."
+          ],
+          "checklist": [
+            "Klimaks səhnə kimi verilir (1:1), nəinki quru təkrar anlatma",
+            "Flashback oxucunun artıq verdiyi suala cavab verir.",
+            "Gündəlik təkrarlar bir ifadəli iterativ paraqrafa sıxılır"
+          ],
+          "exercise": {
+            "title": "Redaktə paneli",
+            "prompt": "Alternativ olaraq iterativ abzas, kəskin fasilə (səhnə) və son cümlədə bir dəqiq prolepsi istifadə edərək 200 sözdən ibarət parça yazın."
+          },
+          "quiz": {
+            "question": "Dəfələrlə təkrarlanan hərəkəti hansı texnika bir təsvirə sıxışdırır (“hər çərşənbə günü tam günorta gəlirdi”)?",
+            "options": [
+              "Prolepsis",
+              "İterativ hekayə",
+              "Xarici fokalizasiya"
+            ],
+            "explanation": "İterativ rejim müntəzəm olaraq təkrarlanan bir hərəkət haqqında bir dəfə məlumat verir - bu, həcmi saxlayır və vərdişin uğursuzluğu üçün fon yaradır."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Modul 20. Ritorika, məntiq və inandırma",
+      "subtitle": "Aristotel (ethos, pathos, logos), entimme, Tulminin arqumentasiya modeli və mətnin məntiqi səhvlərdən qorunması",
+      "badge": "Ritorika",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Aristotel üçlüyü: Etos, Patos və Loqos",
+          "summary": "Müəllifə inam, canlı emosiya və dəmir məntiqə eyni vaxtda necə etibar etmək olar - yüksək səslə manipulyasiya etmədən.",
+          "coreIdea": {
+            "idea": "Güclü inandırıcı yazı üç sütuna söykənir: Ethos (niyə etibar etmək olar), Loqos (arqument niyə etibarlıdır) və Pathos (oxucunun niyə qayğısına qalır).",
+            "whyThisWay": "Dəstəklərdən biri əskik olarsa, mətn dağılır: çılpaq loqolar sizi yuxuya aparır, çılpaq pafos manipulyasiya kimi görünür, mübahisəsiz ethos isə öyünməyə bənzəyir.",
+            "whyNotOther": "Müəlliflər tez-tez canlı oxucunu unudaraq, yalnız böyük sözlərdən və ya əksinə, quru rəqəmlər cədvəlindən istifadə edərək tezisi irəli sürməyə çalışırlar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Üç ayağı olan bir tabure təsəvvür edin. Loqos ayaqları olan güclü ağacdır; Etos onu yığan ustanın sabitliyidir; İnsanın hətta bu stulda oturmaq istəməsinin səbəbi patosdur.",
+            "stepByStep": [
+              "Ethos-u yoxlayın: Bacarıq göstərin, mənbələrə dürüst istinad edin və mövqeyinizin məhdudiyyətlərini sakit şəkildə etiraf edin.",
+              "Loqo yaradın: əsas tezisi faktlar, məlumatlar və aydın səbəb-nəticə körpüləri ilə birləşdirin.",
+              "İsterik nidalar olmadan bir xüsusi insan hekayəsi və ya maddi pay vasitəsilə Pathos-u birləşdirin."
+            ],
+            "selfDiagnostic": "Məqalənin və ya essenin layihəsini üç amil üzrə qiymətləndirin: orada ən azı bir təsdiqlənmiş fakt (Loqos), başqasının arqumentinin tanınması (Ethos) və payın konkret təsviri (Pathos) varmı?",
+            "quickDrill": "“Şəhər parkları niyə lazımdır” mövzusunda 3 qısa abzas yazın: birincisi sırf Logos vasitəsilə, ikincisi Ethos vasitəsilə, üçüncüsü Pathos vasitəsilə və sonra onları bir abzasda birləşdirin."
+          },
+          "sections": [
+            {
+              "heading": "Üç sütun bir-birini necə gücləndirir",
+              "body": [
+                "Sübut mətnində rolların düzgün bölüşdürülməsi:"
+              ],
+              "bullets": [
+                "Ethos (səlahiyyət və bütövlük): şəffaf mənbələr, heç bir təhqir, səliqəli sintaksis.",
+                "Loqolar (məntiq): yoxlanıla bilən məlumatlar, təmiz analogiyalar, düzgün səbəb əlaqəsi.",
+                "Pafos (əhəmiyyəti): mücərrəd şüarlar əvəzinə konkret bir şəxs, səhnə və ya hərəkətsizlik dəyəri."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sloqana qarşı triada balansı",
+              "before": "Dəhşətli tıxaclar gözəl şəhərimizi tamamilə məhv edir! Hər bir vicdanlı insan buna son qoymalıdır!",
+              "after": "Şəhərin nəqliyyat hesabatına görə, sürücülər pik saatlarda gündə təxminən 40 dəqiqə tıxacda qalırlar. On ildir ki, avtobus marşrutlarının layihələndirilməsi ilə məşğulam və bir şeyi görürəm: ayrılmış zolaq həftədə iki axşam uşaqlarla bir ailəni xilas edəndə, çiyin eni ilə bağlı mübahisə öz-özünə həll olunur.",
+              "why": "Məlumatlar (Loqos) və sakit təcrübə təcrübəsi (Ethos) və uşaqlarla bir axşamın canlı görüntüsü (Pafos) var."
+            }
+          ],
+          "mistakes": [
+            "Loqoları yüksək səsli epitetlərlə əvəz edin (“fəlakətli”, “hamıya açıqdır”).",
+            "Rəqiblərə hörmətsizlik edərək Ethos-u korlayın."
+          ],
+          "cheatsheet": [
+            "Ethos güvəndir. Loqo sübutdur. Patos - iştirak.",
+            "Ən yaxşı pafos nida işarələri deyil, konkret detallar üzərində qurulur."
+          ],
+          "checklist": [
+            "Müəllifin mövzuda səriştəli və dürüst olmasının səbəbi aydındır",
+            "Əsas tezis yoxlanıla bilən əsaslarla dəstəklənir",
+            "Emosional vurğu təzyiqə deyil, konkret nümunəyə əsaslanır"
+          ],
+          "exercise": {
+            "title": "Üç ayaqlı dəstək",
+            "prompt": "Ethos, Logos və Pathos-u açıq şəkildə əhatə edən bir gündəlik vərdişi yenidən nəzərdən keçirməyə inandıran qısa bir çıxış və ya yazı (180-250 söz) yazın."
+          },
+          "quiz": {
+            "question": "Klassik ritorikanın hansı sütunu müəllifin dürüstlüyünə, səriştəsinə və etibarlılığına cavabdehdir?",
+            "options": [
+              "Patos",
+              "ethos",
+              "Alleqoriya"
+            ],
+            "explanation": "Ethos xarakter, mənbələrin şəffaflığı və təqdimatın dürüstlüyü vasitəsilə tamaşaçılara inam yaradır."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Entimem: deyilməmiş mesajın gücü",
+          "summary": "Niyə oxucu məntiqi əlaqəsini zehnində tamamladığı bir arqumentlə razılaşmağa daha çox meyllidir?",
+          "coreIdea": {
+            "idea": "Entimema, oxucuya öz fikrini tamamlamağa imkan vermək üçün bir ümumi müqəddimənin buraxıldığı sıxlaşdırılmış sillogizmdir.",
+            "whyThisWay": "İnsan zehni olaraq aşkar bir addımı başa vurduqda, nəticə özünün kəşfi kimi hiss olunur və mətn yığcam və enerjili olur.",
+            "whyNotOther": "Hər bir həqiqəti yazmaq (“bütün insanlar sağlam olmaq istəyir...”) darıxdırıcı səslənir, tempi aşağı salır və təbliğat hissi verir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Tam sillogizm müəllifin dərhal çeynədiyi zarafat kimidir. Entimeme kiçik bir məntiqi körpü qoyur - oxucunun beyni bir saniyə ərzində onun üzərindən tullanır və öz zəkasına sevinir.",
+            "stepByStep": [
+              "Bütün arqumenti yazın: ümumi müddəa + xüsusi fakt + nəticə.",
+              "Tamaşaçıların həqiqətən də ümumi əsasla razı olub-olmadığını yoxlayın.",
+              "Razısınızsa, kəskin faktı və nəticəni tərk edərək ümumi müddəanı çıxarın.",
+              "RAZI OLMAZSINIZsa, müqəddiməni tərk edin və ayrıca sübut edin, əks halda məntiqi uğursuzluqla nəticələnəcəksiniz."
+            ],
+            "selfDiagnostic": "Məqalənin ən diqqət çəkən ifadəsinə baxın: gizli mesajı bərpa edin. Neytral skeptik onunla mübahisəsiz razılaşarmı? Yoxdursa, onu gizlətmək olmaz.",
+            "quickDrill": "İki darıxdırıcı sillogizm götürün və dəqiqliyini itirmədən hər birini bir enerjili entimeme sıxışdırın."
+          },
+          "sections": [
+            {
+              "heading": "Gizli səhvdən çəkinin",
+              "body": [
+                "Entimme yalnız buraxılmış müddəa doğru olduqda və oxucu tərəfindən paylaşıldığında dürüst işləyir. Təbliğatda və pis esselərdə entimemlər tez-tez mübahisəli və ya yanlış bir fərziyyəni gizlədirlər, bu da sınaqdan keçirildikdə dərhal dağılır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Darıxdırıcı sillogizm və entimme",
+              "before": "Tükənmənin qarşısını almağa kömək edən hər şey komandaya tətbiq edilməlidir. Cümə günləri qısa görüşlər tükənmənin qarşısını almağa kömək edir. Ona görə də cümə günləri qısa görüşlər keçirməliyik.",
+              "after": "Cümə günləri görüşləri on beş dəqiqəyə qədər azaldırıq - əks halda yayda komandanın yalnız gözləri yorğun olacaq.",
+              "why": "Çatışmayan müddəa (\"komandanın tükənməsi qəbuledilməzdir\") hər kəs üçün aydındır, buna görə də ifadə evə dəqiq və aydın şəkildə vurur."
+            }
+          ],
+          "mistakes": [
+            "Mübahisəli bir tezisi gizli bir müqəddimədə gizlətmək və özünü aydın şəkildə ötürmək."
+          ],
+          "cheatsheet": [
+            "Entimema = aşkar ümumi müqəddimə olmayan sillogizm.",
+            "Gizli paketi skeptikin gözü ilə yoxlayın."
+          ],
+          "checklist": [
+            "Oxucu üçün aydın olan çətin bağlantılar silindi",
+            "Bütün gizli binalar birbaşa yoxlama zamanı doğru olaraq qalır"
+          ],
+          "exercise": {
+            "title": "Gizli paketin rentgen şüası",
+            "prompt": "3 reklam və ya jurnalist tezisini yazın və hər birinin çatışmayan mesajını onun yanına yazın."
+          },
+          "quiz": {
+            "question": "Entimem nədir?",
+            "options": [
+              "Şeirdə mürəkkəb çoxsəviyyəli metafora",
+              "Əsaslardan birinin nəzərdə tutulduğu, lakin ucadan danışılmadığı qısaldılmış sillogizm",
+              "Hər paraqrafın əvvəlində eyni sözü təkrarlamaq"
+            ],
+            "explanation": "Entimema ümumi qəbul edilmiş müqəddiməni buraxır, nitqi daha qısa edir və oxucunu nəticənin qurulmasına cəlb edir."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Stiven Toulminin arqumentasiya modeli",
+          "summary": "Yenilməz arqumentin altı elementi bunlardır: tezis, səbəblər, zəmanət, dəstək, imtina və əks arqument.",
+          "coreIdea": {
+            "idea": "Real həyatda arqumentlər nadir hallarda tamamilə \"ağ-qara\" olur - Toulminin modeli sizi məntiqi körpünü, tətbiq olunma məhdudiyyətlərini və istisnaları açıq şəkildə adlandırmağa məcbur edir.",
+            "whyThisWay": "Aydın keyfiyyətlər (“əksər hallarda”, “tabedir”) və istisnaların dürüst müzakirəsi düşüncəli oxucu üçün mövqeyinizi üç dəfə daha inandırıcı edir.",
+            "whyNotOther": "Məntiqi körpünü atlasanız və əks arqumentlərə yalnız sükutla cavab versəniz, tənqidçi bir dəqiq sualla bütün mətni asanlıqla məhv edəcək."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Adi bir mübahisə ətrafında şüarlar atırsa, onda Toulmin modeli bir körpünün rəsmidir: hər iki bank görünür (məlumatlar və tezis), onların arasındakı şüanın özü (əsas), dayaqlar (dəstək) və maksimum yükü olan bir işarə (şərtlər və istisnalar).",
+            "stepByStep": [
+              "Tezis (İddia) tərtib edin - müdafiə etdiyiniz xüsusi bir fikir.",
+              "Əsasları/Məlumatları əlavə edin - faktlar, rəqəmlər, müşahidələr.",
+              "Körpü (Qarant) yazın - niyə məhz bu faktlar tezisə gətirib çıxarır; zəruri hallarda dəstək əlavə edin.",
+              "Kvalifikator (Qualifier: \"adətən\", \"ehtimal\") və İstisna (Təkzib: \"əgər...\") əlavə edin."
+            ],
+            "selfDiagnostic": "Xəyali skeptikdən soruşun: \"Yaxşı, bu faktlardan necə nəticə çıxarırsınız?\" Cavab verəcək bir şey yoxdursa, Sərəncam da yoxdur.",
+            "quickDrill": "Hər hansı mübahisəli işi və ya elmi tezisi 6 sətirə bölün: Tezis / Səbəblər / Körpü / Dəstək / Rezervasyon / İstisna."
+          },
+          "sections": [
+            {
+              "heading": "Altı dizayn detalları",
+              "body": [
+                "İstənilən analitik esse, məqalə və ya təqdimat üçün yoxlama siyahısı:"
+              ],
+              "bullets": [
+                "Tezis (İddia): iddia etdiyiniz şey.",
+                "Əsaslar: dəstək üçün faktlar və məlumatlar.",
+                "Körpü (Qarant): səbəbləri tezislə birləşdirən məntiqi qayda.",
+                "Dəstək: Körpünün özünün əlavə sübutu.",
+                "Kvalifikator: əminlik ölçüsü (“ən çox vaxt”, “bərabər şəraitdə”).",
+                "Təkzib / İstisna (Təkzib): tezisin fəaliyyətini dayandırdığı hallar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Toulminə görə kateqoriyalı tezis və arqument",
+              "before": "Uzaqdan iş həmişə şirkətlərin məhsuldarlığını artırır.",
+              "after": "Məqsədləri aydın olan layihələr üçün (imtina), hibrid formata keçid dövriyyəni azaldır və diqqəti (tezisini) saxlayır, çünki səyahət vaxtı və spontan görüşlər azalır (təməllər və körpü). İstisna tez-tez üz-üzə eksperimentlər keçirən komandalar və öyrənmə mərhələsində yeni gələnlərdir (istisna).",
+              "why": "Kateqorik \"həmişə\" müdafiə etmək mümkün deyil, lakin qeyd-şərt və istisna ilə dəqiq düstur istənilən sınaqdan keçir."
+            }
+          ],
+          "mistakes": [
+            "Analitik mətnlərdə mütləq sözlərdən (“həmişə”, “heç vaxt”, “hamısı”) sui-istifadə edin.",
+            "Aşkar istisnalara məhəl qoymadan zəif əlaqəni gizlətmək."
+          ],
+          "cheatsheet": [
+            "Tezis + Səbəblər + Körpü + Dəstək + İmtina + İstisna.",
+            "Haqqınızın sərhədlərini göstərməklə, tənqidçini əvvəlcədən tərksilah edirsiniz."
+          ],
+          "checklist": [
+            "Məlumat və çıxış arasında məntiqi əlaqə göstərilir (Zəmanət)",
+            "Əsassız mütləq ümumiləşdirmələr silindi",
+            "Ən azı bir real istisna və ya məhdudiyyət qeyd olunur"
+          ],
+          "exercise": {
+            "title": "Toulminə görə montaj",
+            "prompt": "Toulmin modelinin bütün elementlərini açıq şəkildə daxil olmaqla, hər hansı mübahisəli ideyanı müdafiə edən bir sıx abzas (120-180 söz) yazın."
+          },
+          "quiz": {
+            "question": "Toulmin modelində “məntiqi körpü” (Varrant) nə adlanır?",
+            "options": [
+              "Məqalənin əvvəlində gözəl giriş sitatı.",
+              "Verilmiş faktların niyə bu xüsusi tezisi təsdiq etdiyini izah edən prinsip və ya qayda",
+              "Fəaliyyətə son çağırış"
+            ],
+            "explanation": "Varrant səbəbləri (məlumatları) tezislə əlaqələndirir və skeptikin “niyə bu nəticəyə gəlməyinizə səbəb olur?” sualına cavab verir."
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Məntiqi səhvlər və sofizmə qarşı müdafiə",
+          "summary": "Biz saman adamları, saxta dilemmaları, post hoc səhvləri və tezisin başqalarının və öz layihələrimizdə əvəzlənməsini tez tapmağı öyrənirik.",
+          "coreIdea": {
+            "idea": "Hətta bir aşkar məntiqi səhv on səhifəlik güclü faktları etibarsız edir, çünki müəllifin etibarını (Ethos) məhv edir.",
+            "whyThisWay": "Tipik tələləri bilərək, dürüstlük üçün öz arqumentlərinizi yoxlayır və zəif etirazları sakitcə təhlil edirsiniz.",
+            "whyNotOther": "Rəqibin karikatura versiyası ilə mübahisələr və ya \"nəticədə vasitələrdən sonra\" nəticələr diqqətli oxucular tərəfindən asanlıqla tanınır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Məntiqi səhvlər bünövrədəki çatlara bənzəyir: divarın xarici tərəfi gözəl suvanmış ola bilər, ancaq lazımi yerə basan kimi bütün arqument dağılır.",
+            "stepByStep": [
+              "Rəqiblərinizin təsvirlərini yoxlayın: siz onların ideyasının ən güclü versiyası ilə (“polad adam”) mübahisə edirsiniz, yoxsa bəsit karikatura ilə (“saman adam”)?",
+              "Bütün \"ya A, ya da B\"-ni izləyin - üçüncü, kompromis və ya daha dəqiq seçim varmı?",
+              "Səbəb-nəticə ifadələrini yoxlayın: əgər B hadisəsi A-dan sonra baş veribsə, əlaqə mexanizminin özü sübut olunubmu?"
+            ],
+            "selfDiagnostic": "Qarşılıqlı arqument bölməsini yenidən oxuyun: Əgər rəqibiniz onun ifadəli arqumentini oxuyub desə, “Mən əslində bunu nəzərdə tutmuram” desə, siz saman adamı yaratmısınız.",
+            "quickDrill": "Qaralamalarınızdan birində və ya son müzakirədə 3 mübahisəli arqument tapın, mümkün səhvin növünü adlandırın və hər birini vicdanla yenidən yazın."
+          },
+          "sections": [
+            {
+              "heading": "Mətnlərdə ən çox yayılmış dörd səhv",
+              "body": [
+                "Nəşrdən əvvəl özünü test arayışı:"
+              ],
+              "bullets": [
+                "Saman adamı: təkzib etməyi asanlaşdırmaq üçün başqasının fikirlərini absurd ifrat dərəcədə təhrif etmək.",
+                "Yanlış dilemma: bütün variantların süni şəkildə yalnız ikiyə endirilməsi (“ya tam qadağa, ya da xaos”).",
+                "Post hoc ergo propter hoc: səbəb haqqında yalnız zaman ardıcıllığına əsaslanaraq nəticə çıxarmaq (“nə görə vasitələrdən sonra”).",
+                "Ad hominem: arqumentini araşdırmaq əvəzinə müəllifin xarakterinə və ya keçmişinə hücum etmək."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yalan dilemma və saman adam vs vicdanlı redaktə",
+              "before": "Qısa iş həftəsinin tərəfdarları sadəcə heç kimin işləməsini və iqtisadiyyatın çökməsini istəyirlər. Ya gündə on saat işləyirik, ya da kasıblaşırıq.",
+              "after": "Dörd günlük həftə üçün arqument artan konsentrasiyaya əsaslanır, lakin növbəli iş (tibb, nəqliyyat) olan sənayelər üçün eyni cədvəl əlavə işə qəbul tələb edir.",
+              "why": "Cizgi filmi mövqenin güclü versiyası və real məhdudiyyətin işgüzar təhlili ilə əvəz olunur."
+            }
+          ],
+          "mistakes": [
+            "Tutaq ki, iki qrafikin üst-üstə düşməsi avtomatik olaraq səbəb əlaqəsini sübut edir."
+          ],
+          "cheatsheet": [
+            "Saman adam · Yalan dilemma · Post hoc · Ad hominem.",
+            "Başqasının arqumentinin ən güclü ifadəsi ilə mübahisə edin."
+          ],
+          "checklist": [
+            "Heç bir rəqibin mövqeyi asan qələbə naminə təhrif olunmur.",
+            "Mətndə heç bir süni “hamısı və ya heç nə” seçimi yoxdur",
+            "Hər bir səbəb əlaqəsi yalnız tarixlərin təsadüfü deyil, bir mexanizmlə təsdiqlənir"
+          ],
+          "exercise": {
+            "title": "Sofizmin yenidən yazılması",
+            "prompt": "Saman adamı, saxta dilemma və post hoc yanlışlığına dair hər birinə 1 misal göstərin, ardınca vicdanlı, məntiqi ciddi şəkildə ifadə edin."
+          },
+          "quiz": {
+            "question": "Müəllifin onu asanlıqla təkzib etmək üçün rəqibin mövqeyini sadələşdirdiyi və təhrif etdiyi səhvin adı nədir?",
+            "options": [
+              "Entimme",
+              "Saman Adam",
+              "Analepsi"
+            ],
+            "explanation": "“Saman adamı” əsl güclü mübahisəni rahat karikatura ilə əvəz edir və onunla mübahisə edir."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Modul 21. Komediya, ironiya və satira",
+      "subtitle": "Yalansız gülüş mexanikası: xoşagəlməz qüsur nəzəriyyəsi, üçlük qaydası, dramatik istehza, zamanlama və satira.",
+      "badge": "Komediya",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Xoşxassəli dəyərsizləşmə nəzəriyyəsi (BVT)",
+          "summary": "Peter McGraw-un yumorunun arxasında duran elm: niyə eyni zarafat gülüş, cansıxıcılıq və ya qıcıqlanmaya səbəb olur.",
+          "coreIdea": {
+            "idea": "Yumor eyni vaxtda iki şərtin kəsişməsində yaranır: normanın pozulması (məntiq, ədəb, gözləmə), lakin o, təhlükəsiz (xeyirxah) kimi qəbul edilir.",
+            "whyThisWay": "Bu düstur pis zarafata dəqiq diaqnoz qoymağa kömək edir: gülmə yoxdursa, ya pozuntu yoxdur (darıxdırıcı), ya da çox ağrılıdır və özünü təhlükəsiz hiss etmir.",
+            "whyNotOther": "Normanı pozmadan gərginləşmiş “pozitivlik” sizi yuxuya aparır, məsafəsiz və həqiqətsiz sərtlik kobudluğa çevrilir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir zarafat qıdıq kimidir: bu, simulyasiya edilmiş bir hücumdur (şəxsi sərhədin pozulması), lakin zərər verməyəcək bir şəxsdən (təhlükəsizlik). Heç bir təhlükə yoxdursa, darıxdırıcıdır; ağrı gerçəkdirsə, qorxudur.",
+            "stepByStep": [
+              "Vəziyyətin gözlənilən normasını formalaşdırın (bu epizodda necə \"düzgün\" davranmaq lazımdır).",
+              "Xüsusi bir pozuntu axtarın: gözlənilməz dürüstlük, gülünc məntiq, status uğursuzluğu və ya hərfi anlayış.",
+              "Məsafənin təhlükəsizliyini yoxlayın: oxucu müdafiəsizin amansız alçaldılmasına görə yox, müəlliflə bərabər zəifliyə/vəziyyətə gülürmü?"
+            ],
+            "selfDiagnostic": "Zarafat \"saxlanır\"sa, iki qütbü yoxlayın: mülayim (pozulma və kontrastı artırın) və ya xoşagəlməz səslənir (məsafə əlavə edin və ya zərbəni daha yüksəklərə yönəldin - statusa, pafosa, bürokratiyaya).",
+            "quickDrill": "Sərt bir iş reklamı götürün və iki gülməli versiya hazırlayın: biri reyestrin cüzi sürüşməsi ilə, digəri isə gülünc dərəcədə dürüst etirafla."
+          },
+          "sections": [
+            {
+              "heading": "Düsturun üç nəticəsi",
+              "body": [
+                "Bu üç sahədə istənilən komediya səhnəsini yoxlayın:"
+              ],
+              "bullets": [
+                "Yalnız təhlükəsizlik (pozulma yoxdur) → bayağılıq və cansıxıcılıq.",
+                "Yalnız narahatlıq (təhlükəsizlik yoxdur) → yöndəmsizlik, rədd etmə və ya qəzəb.",
+                "Pozulma + Eyni zamanda Təhlükəsizlik → canlı gülüş və istirahət."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Banallıq və xoşxassəli pozğunluq",
+              "before": "Yığıncaq uzandı və bütün işçilər həqiqətən evə getmək istəyirdilər.",
+              "after": "Performansı təkmilləşdirmə görüşünün üçüncü saatı ərzində direktor növbəti görüşə razılaşdırılmaq üçün vaxt vermək üçün nahar vaxtını dəyişdirməyi təklif etdi.",
+              "why": "Bürokratik norma absurd tərəfindən pozulur, lakin vəziyyət tanınır və təhlükəsizdir - dəqiq bir gülüş doğulur."
+            }
+          ],
+          "mistakes": [
+            "Növbəti cümlədəki zarafatı izah etməyə çalışmaq (təsiri dərhal öldürür)."
+          ],
+          "cheatsheet": [
+            "Gülüş = Normanı pozmaq + Eyni zamanda özünü təhlükəsiz hiss etmək.",
+            "Hədəfin statusu nə qədər yüksəkdir (pafos, üstünlər, rəvayətçinin özü), zərbə bir o qədər təhlükəsizdir."
+          ],
+          "checklist": [
+            "Zarafatda hansı normanın pozulduğu aydın görünür",
+            "Məsafə oxucu üçün təhlükəsiz olaraq qalır",
+            "Stildən sonra əlavə izahat yoxdur"
+          ],
+          "exercise": {
+            "title": "Giggle kalibrləmə",
+            "prompt": "Gündəlik və ya iş vəziyyəti haqqında 3 qısa komediya sətirləri yazın, hər birini adi normanın pozulması ətrafında qurun."
+          },
+          "quiz": {
+            "question": "Xoşxassəli pozğunluq nəzəriyyəsinə görə (BVT), gülüş nə vaxt baş verir?",
+            "options": [
+              "Mətn mümkün qədər çox gülməli sözlərdən istifadə etdikdə",
+              "Vəziyyət eyni vaxtda norma/gözləntiləri pozduqda və təhlükəsiz olaraq qəbul olunduqda",
+              "Yalnız qəhrəman yıxıldıqda və ya səhv etdikdə"
+            ],
+            "explanation": "Pozulma olmadan darıxdırıcıdır, təhlükəsizlik olmadan xoşagəlməzdir; yumor məhz onların eyni vaxtda təsadüf etdiyi nöqtədə doğulur."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Üçlük Qaydası və Punchline Arxitektura",
+          "summary": "Naxışın quraşdırılması, konsolidasiyası və qəfil pozulması - vurğulanan sözü ciddi şəkildə ifadənin ən sonunda yerləşdiririk.",
+          "coreIdea": {
+            "idea": "Ritmik naxış yaratmaq və onu pozmaq üçün minimum üç element var: 1-ci addım qayda təyin edir, 2-ci addım təsdiqləyir, 3-cü addım pozulur.",
+            "whyThisWay": "İnsan beyni iki təkrardan sonra nümunəni avtomatik tamamlayır - üçüncü elementin kəskin dönüşü onu təəccübləndirir və gülüşə səbəb olur.",
+            "whyNotOther": "Cümlənin ortasına gözlənilməz bir söz, ardınca isə izahat quyruğu qoysanız, gülüş hələ başlamamış sönür."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "İlk iki addım qaçış və hamar sıçrayış kimidir, üçüncüsü isə yumşaq döşəklə ayaqlarınızın altındakı tələdir. Vacibdir: ən gülməli söz həmişə nağara döyüntüsü kimi son nöqtə ilə gəlir.",
+            "stepByStep": [
+              "İlk iki elementi inandırıcı, ardıcıl və spesifik edin.",
+              "Üçüncü elementdə kateqoriyanı, miqyasını və ya motivasiyasını dəyişdirin (yüksəkdən gündəlikə, nəcibdən eqoistə).",
+              "Sürpriz açar sözünü dövrdən əvvəl ən son mövqeyə köçürün."
+            ],
+            "selfDiagnostic": "Zarafatınızdakı son bir neçə sözü bağlayın: əgər mətləb hələ də aydındırsa, deməli, söz sonda deyil. İfadəni yenidən düzəldin.",
+            "quickDrill": "\"Layiqli / layiqli / gülünc və ya çox dürüst\" sxeminə uyğun olaraq 5 üçlük yazın, dönüş sözü ciddi şəkildə finala qoyun."
+          },
+          "sections": [
+            {
+              "heading": "\"Son söz\" qanunu",
+              "body": [
+                "Komediya sintaksisində mövqe hər şeyə qərar verir: punchline-dən sonra hər hansı əlavə əlaqə (“... çünki mən tənbələm”, “... özü də sonradan etiraf etdiyi kimi”) enerjini söndürür. Tətildən dərhal sonra xətti kəsin."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Son zərbə ilə üçlüyə qarşı zarafatdan sonra quyruq",
+              "before": "O, həkim, musiqiçi və ya sadəcə kifayət qədər yuxu alan bir insan olmaq istəyirdi, bunu hamıya səmimi etiraf etdi.",
+              "after": "Həyat planları ilə bağlı sorğuda o, üç məqsəd göstərdi: Yapon dilini öyrənmək, Elbrusu fəth etmək və nəhayət bir az yatmaq.",
+              "why": "İki iddialı nöqtə bir şablon qurur və \"kifayət qədər yuxu almaq\" əlavə quyruq olmadan kəskin son nöqtəni qoyur."
+            }
+          ],
+          "mistakes": [
+            "Ritmi bulandıran eyni tipli dörd və ya beş zarafatı bir sıraya qoyun.",
+            "Vurğulanmış sözdən sonra aydınlıqlar əlavə edin."
+          ],
+          "cheatsheet": [
+            "1 (naxış) → 2 (təsdiq) → 3 (fasilə).",
+            "Punchline'ın əsas sözü dövrdən əvvəl gəlir."
+          ],
+          "checklist": [
+            "İlk iki element aydın bir gözlənti yaradır",
+            "Üçüncü element məna müstəvisini kəskin şəkildə dəyişir",
+            "Vurğulanmış sözdən sonra əlavə quyruq yoxdur"
+          ],
+          "exercise": {
+            "title": "Beş təmiz üçlük",
+            "prompt": "Uydurma personajını təsvir etmək üçün üç qaydadan (quraşdırma → ankraj → parçalanma) istifadə edərək 5 ifadəli ifadə tapın."
+          },
+          "quiz": {
+            "question": "Punchline-nin əsas dönüş nöqtəsi harada olmalıdır?",
+            "options": [
+              "Oxucu fikri itirməsin deyə cümlənin lap əvvəlində",
+              "Ciddi olaraq bir nöqtə və ya fasilədən əvvəl bir ifadənin sonunda",
+              "İki uzun iştirakçının tam ortasında"
+            ],
+            "explanation": "Son mövqe ani açılış effekti yaradır və sonrakı sözlərin gülüşü bulandırmasına mane olur."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Dramatik istehza və komediya vaxtı",
+          "summary": "Qəhrəmanla oxucu arasındakı fasilələrin ritmini, aşağı ifadəni və bilik fərqini necə idarə etmək olar.",
+          "coreIdea": {
+            "idea": "İroniya təzadla işləyir: sözlə reallıq arasında (şifahi), niyyətlə nəticə arasında (situasiya) və ya oxucunun biliyi ilə qəhrəmanın korluğu (dramatik).",
+            "whyThisWay": "Özünə güvənən xarakterdən daha çox şey bilən oxucu əvvəlcədən yöndəmsiz qarşıdurma gözləyir - gecikmənin hər saniyəsi təbəssümü artırır.",
+            "whyNotOther": "Əgər personaj baş verənlərin absurdluğunu dərhal anlayırsa, təzad yox olur və bununla da ironik gərginlik."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Həyatda vaxtı aktyorun pauzası təyin edir; səhifədə bir abzas, qısa bir cümlə, şüşə ilə hərəkət və ya qeyddən əvvəl bir nöqtə ilə fasilə qurulur.",
+            "stepByStep": [
+              "İstehza növünü seçin: qəhrəmana gizli həqiqət (dramatik) və ya absurdluq (şifahi) fonunda sakit bir tonla yüksək inam verin.",
+              "Sona qədər bir mikro pauza daxil edin - qısa bir jest və ya yeni bir xətt.",
+              "Gərəksiz ifadəni kəsin: quru ölü (\"ölü\") çox vaxt qışqırmaqdan daha gülməli olur."
+            ],
+            "selfDiagnostic": "İronik səhnədə rəvayətçinin intonasiyasını yoxlayın: əgər o, gözünü qırpıb gülürsə (“oh, nə axmaq!”), effekt yox olur. Düz üz tutun.",
+            "quickDrill": "6 sətirdən ibarət bir dialoq yazın, burada qəhrəman inamla yeni bir hədiyyə ilə öyünür və oxucu ilk sətirdən hədiyyənin qarışdırıldığını bilir."
+          },
+          "sections": [
+            {
+              "heading": "Səhifədə vaxt təyinetmə vasitələri",
+              "body": [
+                "Video kamera olmadan dayandırmağın dörd yolu:"
+              ],
+              "bullets": [
+                "Paraqraf sonu: Diqqət çəkən ifadəni ayrıca sətirdə yerləşdirin.",
+                "Cavabdan əvvəl qısa bir jest (“Qaşığı yavaşca yerə qoydu.”).",
+                "İfadə uzunluğunun dəyişdirilməsi: uzun sürətləndirmə → 2-3 sözdən ibarət kəskin stub.",
+                "Sükut və şahidin reaksiyası (səssiz baxış gülməkdən daha gülməlidir)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Birbaşa təkrar izahat və fasilə ilə quru zamanlama",
+              "before": "O, kranı düzəltdiyinə görə çox qürurlandı və dərhal arvadını ucadan çağırdı ki, baxsın, amma qəfildən kran qopdu.",
+              "after": "\"Görürsən\" dedi İqor açarı kənara qoydu. — Əllər olanda santexniklar işsiz qalır.\n\nMətbəxdə nəsə sakitcə ah çəkdi. Sonra tavandan lampa düşdü.",
+              "why": "Abzas uzunluğunda pauza və qeyri-müəyyən “yumşaq ah çəkdi” ritmi qüsursuz saxlayır."
+            }
+          ],
+          "mistakes": [
+            "Müəllifin gülüşü və şərhləri ilə ironiyanı pozmaq “çox gülməli idi”."
+          ],
+          "cheatsheet": [
+            "Dramatik istehza: oxucu qəhrəmanın görmədiyi bir şeyi bilir.",
+            "Bir abzas, jest və qısa ifadə kağız üzərində pauzanı idarə edir."
+          ],
+          "checklist": [
+            "İronik səhnədə rəvayətçinin tonu passiv olaraq qalır",
+            "Düymə vuruşundan əvvəl ritmik bir fasilə var"
+          ],
+          "exercise": {
+            "title": "Deadpan hekayəçisi",
+            "prompt": "Kiçik bir məişət fəlakətini (150-220 söz) tamamilə işgüzar, dayanıqlı bir tonda təsvir edin - reyestrin kontrastı vasitəsilə."
+          },
+          "quiz": {
+            "question": "Dramatik ironiya nədir?",
+            "options": [
+              "Səhnədə iki komediyaçı arasında mübahisə",
+              "Oxucunun/tamaşaçının xarakterin özünün hələ də bilmədiyi vacib bir həqiqəti bildiyi vəziyyət",
+              "Müasir mətndə köhnəlmiş sözlərdən istifadə"
+            ],
+            "explanation": "Oxucunun biliyi ilə qəhrəmanın korluğu arasındakı uçurum həm komediya, həm də gərgin gerilim yaradır."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Satira, qrotesk və mənəviyyatsız absurdluq",
+          "summary": "Bədii gücü və ağlını qoruyaraq, pislikləri, sistemləri və ikili standartları necə dəqiq tənqid etmək olar.",
+          "coreIdea": {
+            "idea": "Satira real ziddiyyəti öz məntiqi həddinə çatdırır - mühazirə oxumur, əksinə daxildən absurd göstərir, oxucunu güldürür, düşündürür.",
+            "whyThisWay": "İdeya dəqiq absurdluq vasitəsilə təqdim edildikdə, o, oxucunun müdafiə reaksiyasından yan keçir və hər hansı qəzəbli sütundan daha yaxşı yadda qalır.",
+            "whyNotOther": "Satira oyunsuz düz təbliğata və qəzəbə çevrilirsə, komediya yüngüllüyünü itirir və darıxdırıcı mühazirəyə çevrilir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Satira böyüdücü, təhrif edən bir güzgüdür: o, başqasının üzünü sıfırdan çəkmir, amma vicdanla real bir xüsusiyyət çəkir ki, artıq onu görməmək mümkün olmasın.",
+            "stepByStep": [
+              "Sözlərin hərəkətlərlə qarşılaşdığı real sistem və ya vərdiş seçin.",
+              "Onun açıqlanmayan qaydasını formalaşdırın və onu absurd, lakin mükəmməl məntiqi ifrat vəziyyətə gətirin.",
+              "Bu dünyanı absurdluğu tamamilə ciddi qəbul edən insanlarla doldurun."
+            ],
+            "selfDiagnostic": "Bütün ittihamedici sifətləri (“acgöz”, “ikiüzlü”) səhnədən çıxarın. Tənqidin özü absurd qaydalara və hərəkətlərə bərabərdirmi?",
+            "quickDrill": "Ofis bürokratiyası dünyasından 3 sətir absurd, lakin olduqca ağlabatan göstərişlərlə gəlin."
+          },
+          "sections": [
+            {
+              "heading": "Qroteskin əsas qanunu",
+              "body": [
+                "Satirada dünyanın hökmü nə qədər çılğındırsa, onun içindəki personajlar da bir o qədər ciddi və gündəlik davranmalıdırlar. Mətni həqiqətən təsirli edən vəhşi norma ilə işgüzar sakitlik arasındakı ziddiyyətdir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Əxlaq düz irəliyə doğru satirik normaya qarşı",
+              "before": "Bu müdhiş ofis insanlara sonsuz sorğu-suallarla ancaq əzab verirdi və heç kömək etmirdi.",
+              "after": "4 nömrəli pəncərədə borcun olmaması haqqında arayışın verilməsini sürətləndirmək üçün bu rübdə artıq 4 nömrəli pəncərədə dayandığınızı bildirən əvvəlcədən təsdiq edilmiş sertifikat tələb olunurdu.",
+              "why": "Bir dənə də olsun lənət sözü - yalnız hamının tanıdığı həddinə qədər götürülən məntiq."
+            }
+          ],
+          "mistakes": [
+            "Son abzasda birbaşa mənəviyyatla satiranı kəsin."
+          ],
+          "cheatsheet": [
+            "Onun məntiqi ifratına əsl ziddiyyət götürün.",
+            "Absurdun içindəki personajlar tamamilə ciddi qalmalıdır."
+          ],
+          "checklist": [
+            "Tənqid etiketlərlə deyil, qayda/situasiya ilə ifadə olunur",
+            "Finalda çeynənmiş əxlaq yoxdur"
+          ],
+          "exercise": {
+            "title": "Absurdluğun daxili qaydası",
+            "prompt": "Bir miniatür (200 söz) yazın - bir tanınan müasir fenomenin həddindən artıq götürüldüyü bir dünyadan rəsmi qayda və ya qeyd."
+          },
+          "quiz": {
+            "question": "Satirik səhnəni birbaşa tənqiddən daha kəskin və inandırıcı edən nədir?",
+            "options": [
+              "Sonda uzun bir əxlaq əlavə edin",
+              "Personajların absurdluğu ciddi qəbul etdiyi məntiqi həddi ilə real ziddiyyət təşkil edir",
+              "Yalnız uydurma sözlərdən istifadə"
+            ],
+            "explanation": "Absurd bir qaydanın ciddi şəkildə həyata keçirilməsi, ziddiyyəti təbliğ etmədən ortaya qoyur və tanınmağa səbəb olur."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Modul 22. Detektiv, sirr və ədalətli oyun",
+      "subtitle": "Ronald Knoksun qaydaları, dəlillərin maskalanması və qırmızı siyənəklər, sirr ilə Hitchcock-un şübhəsi və məclis arasındakı fərq.",
+      "badge": "detektiv",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) və Ronald Knox Qaydaları",
+          "summary": "Oxucu ilə sosial müqavilə: niyə bütün əsas sübutlar son vəhydən əvvəl səhifədə olmalıdır.",
+          "coreIdea": {
+            "idea": "Dürüst bir detektiv hekayəsində oxucu və detektiv eyni lövhədə oynayırlar: həll üçün lazım olan bütün sübutlar əvvəlcədən təqdim olunur və diqqətli bir göz üçün əlçatandır.",
+            "whyThisWay": "Əvvəllər göstərilən detallar üzərində bükülmə qurulduqda, oxucu qəzəblənmir, əksinə heyran qalır və geriyə dönüb deyir: \"Doğrudur, elə orada idi!\"",
+            "whyNotOther": "Qatilin təsadüfi bir qərib, gizli əkiz və ya dastançının başında gizlənmiş fakt olduğu ortaya çıxsa da, oxucu özünü aldadılmış hiss edir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Vicdanlı detektiv yüksək keyfiyyətli sehrbazlıq və ya şahmat problemi kimidir: hər şey gözünüzün qabağında olur, diqqətiniz sadəcə başqa istiqamətə yönəldilir. Sübutları ekrandan kənarda gizlətmək hiylə deyil, işıqları söndürməkdir.",
+            "stepByStep": [
+              "Bütün sübutların cədvəlini tərtib edin, onsuz məntiqi bir nəticəyə gəlmək mümkün deyil.",
+              "Hər bir ipucunun mətndə sondan çox əvvəl göründüyünə əmin olun.",
+              "Knox qaydalarının ruhunu yoxlayın: qəfil zəhərlər yoxdur, real detektiv hekayədə mistisizm, təsadüfi təsadüflər və diqqət mərkəzində olan qəhrəmandan gizlənən düşüncələr."
+            ],
+            "selfDiagnostic": "Sondan sonra test oxucusundan həqiqətən həllə aparan 3 ipucunu adlandırmağı xahiş edin. Birini xatırlaya bilmirsə, sən ədalətli oynamamısan.",
+            "quickDrill": "Cinayət icad edin və hər biri iki inandırıcı şərhə imkan verən 3 dürüst fiziki ipucu yazın."
+          },
+          "sections": [
+            {
+              "heading": "Ədalətli oyunun əsas prinsipləri (R. Knoksa görə, 1928)",
+              "body": [
+                "Klassik detektiv müqaviləsinin müasir mahiyyəti:"
+              ],
+              "bullets": [
+                "Cinayətkar hekayənin birinci hissəsində görünməlidir (sondan təsadüfi yoldan keçən deyil).",
+                "Tarix dünyasında heç bir möcüzə və qeyri-müəyyən fantastika mümkün deyil.",
+                "Heç bir yerdən \"təsadüfi\" sirli təsadüflər və ya xilasetmələr yoxdur.",
+                "Detektiv aşkar etdiyi sübutları oxucudan gizlətmir (əgər biz ciddi şəkildə köməkçinin gözü ilə baxmırıqsa)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Haqsız sürpriz və dürüst sübut",
+              "before": "Sonda müfəttiş elan etdi: \"Ancaq birinci fəsildən bilirdim ki, bağbanın ehtiyat açarı var - mən sadəcə bu barədə danışmadım!\"",
+              "after": "2-ci fəsildə detektiv masanın üstündə təzə mis yonqarlara diqqət yetirir, lakin onları anbarın kilidini düzəltməyə təbaşir edir - finalda aktyor heyətinin hazırlanmasını sübut edən bu sənədləşdirmədir.",
+              "why": "Fakt hər zaman oxucunun gözü qarşısında idi, sadəcə olaraq tənbehdən əvvəl səhv gündəlik izahat aldı."
+            }
+          ],
+          "mistakes": [
+            "Detektivin aşkar etdiyi faktları daxili diqqət mərkəzində gizlədin."
+          ],
+          "cheatsheet": [
+            "Çıxarılma üçün bütün sübutlar ləğv edilməzdən əvvəl mətndə olmalıdır.",
+            "Yaxşı bir dönüş: birinci oxunuşda gözlənilməz, ikinci oxunuşda isə qaçılmazdır."
+          ],
+          "checklist": [
+            "Hekayənin birinci yarısında cinayətkar təqdim olunur",
+            "Həlldəki hər bir keçid əvvəllər göstərilən sübutlara əsaslanır.",
+            "Məntiqsiz “kolluqda piano” yoxdur"
+          ],
+          "exercise": {
+            "title": "Ədalətli sübut vərəqi",
+            "prompt": "Qısa bir sirr hazırlayın və 4 elementi yazın: cinayətkar, motiv, 3 dürüst ipucu və əsası maskalayan yalan izahat."
+          },
+          "quiz": {
+            "question": "Klassik detektiv hekayəsində ədalətli oyun (Fair Play) prinsipini nə pozur?",
+            "options": [
+              "Emosional mübahisədə əsas sübutları gizlətmək",
+              "Əvvəllər qeyd olunmamış cinayətkarı ən sonunda təqdim edin və ya fokus detektivi tərəfindən aşkar edilmiş bir faktı gizlədin",
+              "Çoxlu şübhəlilərə inandırıcı motivlər verin"
+            ],
+            "explanation": "Ədalətli oyun müqaviləsi oxucudan istintaqla eyni faktiki sübuta malik olmasını tələb edir."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Gizlədilmiş sübutlar və dürüst yalançı məlumatlar (Qırmızı siyənəklər)",
+          "summary": "Əsas şeyi açıq şəkildə gizlətmək - mübahisələr, siyahılar və yumor içərisində - və aldatmadan yalançı cığırlar qurmaq.",
+          "coreIdea": {
+            "idea": "Sübutları qaranlıq bir şkafda gizlətmək lazım deyil - onu işığa qoymaq daha yaxşıdır, ancaq güclü bir duyğu, gülüş və ya ikinci bir inandırıcı məna ilə sarın.",
+            "whyThisWay": "İnsan beyni təfərrüatlardan əvvəl dramı emal edir: oxucu mübahisəni seyr edərkən, əsas detal sakitcə yaddaşa hopub gedir.",
+            "whyNotOther": "“Qəribə mavi zərfə mənalı baxdı” yazsanız, hər hansı bir oxucu fikri dərhal görər."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Mükəmməl yalançı qurğuşun (qırmızı siyənək) əsl aparıcıdır, başqa bir əsl sirrə aparır: şübhəli yalan danışırdı, qətl haqqında deyil, borc və ya xəyanət haqqında.",
+            "stepByStep": [
+              "Həqiqi sübut üçün \"səs-küylü\" anı seçin (emosional mübahisə, tələskənlik, zarafat) və təfərrüatı təsadüfi şəkildə doldurun.",
+              "Yalan izi yaratmaq üçün şübhəli şəxsə öz həqiqi, lakin cinayət sirrini verin.",
+              "Yalan izi məntiqlə açın: o, hekayəni zənginləşdirməli, boş aldatmaca qalmamalıdır."
+            ],
+            "selfDiagnostic": "Hər bir \"şübhəli\" işarəni yoxlayın: sonluq bu personajın niyə qəribə davrandığını izah etdi? Cavabsız boş qırmızı siyənəklər bezdiricidir.",
+            "quickDrill": "Qısa ailə mübahisəsində “saat kəməri yaşdır” təfərrüatını gizlədin ki, oxucunun diqqəti mübahisəyə yönəlsin."
+          },
+          "sections": [
+            {
+              "heading": "Detalları maskalamaq üçün üç texnika",
+              "body": [
+                "Vacib sübutlardan vurğulamağı necə aradan qaldırmaq olar:"
+              ],
+              "bullets": [
+                "Emosional kamuflyaj: münaqişə və ya etirafın ortasına bir detal yerləşdirmək.",
+                "Üçün siyahısı: iki ev əşyası arasında ikinci (orta) əşya ilə əsas sübutu gizlədin.",
+                "İkiqat şərh: dərhal sadə, məsum izahat verin ki, oxucunun beyni sakitləşsin."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Siyahının ortasında kamuflyajla müqayisədə vurğulanmış sübutlar",
+              "before": "Dedektif asılqanda qəribə sarı şərf gördü. Bu yaylıqda nə isə ona şübhəli görünürdü.",
+              "after": "Koridordan yaş yun iyi gəlirdi: qarmaqda atasının ağır paltosu, sarı kaşmir yaylığı və unudulmuş uşaq kürəyi asılıb. Marina hönkürərək yataq otağının qapısını bağladı.",
+              "why": "Şərf üçlük siyahının ortasında itib və dərhal emosional hönkürtü ilə örtülür."
+            }
+          ],
+          "mistakes": [
+            "Xarakterin niyə yalan danışdığına dair heç bir real izahat vermədən yalançı ipucu atmaq."
+          ],
+          "cheatsheet": [
+            "Vacib olanı siyahıdakı ikinci maddə kimi və ya emosional zirvədə gizlədin.",
+            "Hər bir yalançı aparıcı şübhəlinin əsl sirrini izah etməlidir."
+          ],
+          "checklist": [
+            "Əsas sübutlar \"qəribə/şübhəli\" süni sözləri ilə vurğulanmayıb",
+            "Hər yalançı izin məntiqi nəticəsi var"
+          ],
+          "exercise": {
+            "title": "Kamuflyaj detalları",
+            "prompt": "Gərgin bir söhbət səhnəsi (180-250 söz) yazın və günahsız bir izahatla bir tənqidi sübut parçası ilə incə şəkildə toxuyun."
+          },
+          "quiz": {
+            "question": "Həqiqi dəlilləri göz qabağında gizlətmək üçün ən yaxşı üsul hansıdır?",
+            "options": [
+              "Bunu “qəribə obyektə şübhə ilə baxdı” sözləri ilə vurğulayın.",
+              "Bunu gündəlik siyahınızın ortasına və ya mübahisədə emosional yüklənmiş bir anda yazın.",
+              "Son səhifəyə qədər onun adını çəkməyin"
+            ],
+            "explanation": "Siyahıdakı emosional intensivlik və mövqe diqqəti təfərrüatdan yayındırır, lakin mətndə vicdanla onu qoruyur."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Mystery vs Suspense: Hitchcock-un \"masanın altındakı bomba\"",
+          "summary": "Əsas fərq maraq (kim etdi?) və narahatlıq (nə olacaq?) və hər iki sürücünü necə birləşdirməkdir.",
+          "coreIdea": {
+            "idea": "Bir sirr (sürpriz/sirr) o zaman işləyir ki, oxucu müəllifdən daha az şey bilir və keçmişi açmaq istəyir; Gərginlik o zaman işləyir ki, oxucu personajlardan daha çox şey bilir və gələcəkdən qorxur.",
+            "whyThisWay": "İntellektual sualı \"kim?\" “Bacaracaqmı?” təhdidi ilə siz oxucunu həm həyəcanlı, həm də şübhəli saxlayırsınız.",
+            "whyNotOther": "Şəxsi təhlükəsi olmayan təmiz bir tapmaca soyuq görünə bilər, lakin sualsız davamlı narahatlıq sizi tez yorur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hitchcock düsturu: dörd nəfər bir masada danışır və birdən bir partlayış 10 saniyəlik şokdur (sürpriz). Eyni dörd nəfər danışır, amma masanın altındakı tıqqıltılı bombanı ƏVVƏLDƏN görürük - bu, 15 dəqiqəlik dözülməz gərginlikdir.",
+            "stepByStep": [
+              "Səhnənin əsas sürücüsünü müəyyənləşdirin: cavab üçün intellektual axtarış (sirr) və ya bir zərbə gözləntisi (spens).",
+              "Gərginliyi artırmaq üçün qəhrəmandan əvvəl oxucuya təhlükəni göstərin (məlumat klapanını açın).",
+              "Hər bir replikanın daha uzun görünməsi üçün taymer və ya geri dönməz xəta dəyəri əlavə edin."
+            ],
+            "selfDiagnostic": "Trillerin əsas səhnəsini yoxlayın: əgər oxucu təhlükə haqqında sonuncu sətirdəki qəhrəmanla eyni vaxtda xəbər tutsa, bu, şübhə deyil, sürprizdir.",
+            "quickDrill": "İki qonşunun çay içməsi səhnəsini çəkin və birinci abzasda yalnız oxucunun başa düşə biləcəyi bir məlumat əlavə edin ki, sakit söhbət dözülməz dərəcədə gərginləşsin."
+          },
+          "sections": [
+            {
+              "heading": "Valf nəzarət məlumatı",
+              "body": [
+                "Janrlar arasında keçid sxemi:"
+              ],
+              "bullets": [
+                "Oxucu < Qəhrəman: sirr (kimdir? nə olub?).",
+                "Oxucu = Qəhrəman: daldırma və birgə araşdırma.",
+                "Oxucu > Qəhrəman: sırf gerilim (xəbərdar etmək olmaz, vaxt tükənir)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hitchcock-a görə qəfil sürpriz və şübhə",
+              "before": "Sergey sakitcə dostundan qəhvə içdi və birdən kəskin ağrı hiss etdi - qəhvə zəhərləndi.",
+              "after": "Sergey paltosunu çıxararkən sahibi boş şüşəni cəld qənd qabının arxasında gizlətdi. - Şəkər? – deyə gülümsəyərək soruşdu. Sergey düşüncəli şəkildə qaşığı üç uzun döndərərək qarışdırdı.",
+              "why": "Təhlükəni əvvəlcədən görürük - hətta məsum bir qaşıqla qarışdırmaq da əsəbi dərhal sıxır."
+            }
+          ],
+          "mistakes": [
+            "Həqiqi artan intizar əvəzinə yalançı qışqırıqlardan çox istifadə edin."
+          ],
+          "cheatsheet": [
+            "Sirr keçmişə olan maraqdır. Gərginlik gələcəklə bağlı narahatlıqdır.",
+            "Partlayışdan əvvəl \"masanın altındakı bomba\"nı göstərin."
+          ],
+          "checklist": [
+            "Səhnədə nəyin daha vacib olduğu aydındır: sirr və ya zərbənin əvvəlcədən xəbəri",
+            "Gərginlikli səhnədə oxucu qəhrəmandan əvvəl riskin fərqindədir"
+          ],
+          "exercise": {
+            "title": "Masanın altındakı bomba effekti",
+            "prompt": "Oxucuya qəhrəmanın fərq etmədiyi təhlükəni əvvəlcədən göstərən 150-220 sözdən ibarət dinc dialoq yazın."
+          },
+          "quiz": {
+            "question": "Alfred Hitchcock-a görə, adi söhbəti gərgin təlaşa çevirən nədir?",
+            "options": [
+              "Heç bir xəbərdarlıq etmədən qəfil partlayış",
+              "Oxucuya/tamaşaçıya masadakı personajların bilmədiyi bir təhlükəni (“masa altındakı bomba”) əvvəlcədən göstərin.",
+              "Mebel və havanın uzun təsvirini əlavə edin"
+            ],
+            "explanation": "Oxucunun informasiya üstünlüyü sakit səhnəni əzablı bir gerilimə çevirir."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "İstintaqın təhvil və taymerdən yığılması",
+          "summary": "Geriyə doğru bir dəlil zəncirinin dizaynı və vaxt məhdudiyyəti ilə payların artırılması.",
+          "coreIdea": {
+            "idea": "İstənilən detektiv hekayəni dəqiq həqiqətdən (kim, necə, niyə) ilk səhnəyə qaytarmaq daha etibarlıdır - əks halda iplər dağılacaq.",
+            "whyThisWay": "Cinayətin hər addımını dəqiqə-dəqiqə bilərək, cinayətkarın harada iz qoymalı olduğunu və hansı səhvi etməkdən qaça bilməyəcəyini dəqiq görürsən.",
+            "whyNotOther": "Plansız bir günahkarı yarı yolda tapsanız, ilkin sübutlar nəticə ilə ziddiyyət təşkil etməyə başlayır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu, çıxışdan girişə qədər labirint çəkmək kimi bir şeydir: o zaman bir dürüst marşrut olacağına zəmanət verilir və çıxılmaz yollar (yalançı cığırlar) qəsdən tikilir.",
+            "stepByStep": [
+              "Cinayətin əsl xronologiyasını yazın (oxucunun görəcəyini yox, əslində nə baş verdiyini).",
+              "Hər addımda yan izi qeyd edin - fiziki, rəqəmsal və ya psixoloji.",
+              "Oxucu üçün tapıntıların sırasını daha az aşkardan həllediciyə düzün və taymer əlavə edin (niyə bunu səhər/qatar/seçkilərdən ƏVVƏL həll etməlisiniz)."
+            ],
+            "selfDiagnostic": "Bütün personajların alibisini saata görə yoxlayın: cinayətkar izahatsız fiziki olaraq iki yerdə olur?",
+            "quickDrill": "Mini-tədqiqat üçün iki qısa sütun hazırlayın: “Reallıq (saata görə)” və “Dedektifin tapıntılarının sırası”."
+          },
+          "sections": [
+            {
+              "heading": "Detektivə niyə taymer lazımdır?",
+              "body": [
+                "Xarici məhdudiyyət (yağış izləri yuyub aparacaq, şübhəli uçub qaçır, qatil növbəti qurbanı hədəfə alır) dedektivin stulda sakit oturmasına imkan vermir və sirri sürücülük hərəkətinə çevirir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Üzvi taymerə qarşı əsassız son tarix",
+              "before": "Əməliyyatçı qərara aldı ki, cümə gününə qədər bu işlə mütləq məşğul olacaq.",
+              "after": "Cümə günü səhər yarılma arxivi möhürlənir və sonuncu şahid bərəyə minir - detektivin düz 24 saatı qalıb.",
+              "why": "Müddəti dünyanın məntiqi ilə diktə edir və qəhrəmanın hər qərarına təzyiq göstərir."
+            }
+          ],
+          "mistakes": [
+            "İki əsas səhnə arasında vaxt və məsafədə uyğunsuzluqlar buraxın."
+          ],
+          "cheatsheet": [
+            "Addım 1: həqiqət dəqiqəbə dəqiqədir. Addım 2: izlər. Addım 3: açıqlama sifarişi. Addım 4: Taymer."
+          ],
+          "checklist": [
+            "Fiziki xronologiya qorunur (səyahət və günün vaxtı daxil olmaqla)",
+            "Detektivin tələsmək üçün əsl səbəbi var"
+          ],
+          "exercise": {
+            "title": "İki vaxt xətti",
+            "prompt": "Hadisənin faktiki gedişatını (5 bal) və oxucunun dəlilləri öyrənmə ardıcıllığını (5 xal) taymerin göstəricisi ilə müqayisə edin."
+          },
+          "quiz": {
+            "question": "Bir detektiv hekayəni planlaşdırmaq üçün ən yaxşı sifariş hansıdır?",
+            "options": [
+              "Əvvəlcə təsadüfi sonluğu yazın və sübutları kəsin",
+              "Əvvəlcə cinayətin əsl xronologiyasını (kim, necə, nə vaxt), sonra ondan geriyə - izləri və onların açılması qaydasını təsvir edin.",
+              "Yalnız son fəsildə bir qatil icad edin"
+            ],
+            "explanation": "Həqiqi həqiqətdən layihələndirmə dəlillərdə, motivlərdə və alibilərdəki ziddiyyətləri aradan qaldırır."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Modul 23. Poetika, prosodiya və səs yazısı",
+      "subtitle": "Şeir və lirik nəsrdə metr və fut, sezura və enjambment, alliterasiya/assonans və dəqiq obrazlı sıxlıq",
+      "badge": "Poetika",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Syllabo-tonik, tonik, sərbəst şeir və 5 əsas ayaq",
+          "summary": "İambik, trochee, dactyl, amphibrachium və anapest arasında necə fərqlənmək olar - və niyə ritm pirrik və spondiyə ehtiyac duyur.",
+          "coreIdea": {
+            "idea": "Metr ideal stresslər şəbəkəsidir və canlı ritm şəbəkə ilə təbii nitq (buraxılmış vurğular və intonasiya sürüşmələri) arasındakı oyundur.",
+            "whyThisWay": "Sayğacın mənaya necə uyğun gəldiyini dinləyərək (inamlı iambik addım, amfibraxili melodiya, enerjili anapest) siz oxucunun nəfəsini idarə edirsiniz.",
+            "whyNotOther": "Məcburi şəkildə yenidən qurulmuş vurğularla mexaniki \"bom-bum-bum\" lülə orqanı kimi səslənir və ifadənin təbiiliyini pozur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metr bir metronomun tıqqıltısıdır; canlı ritm - melodiya nəfəs alması üçün bir az pauza edən və bəzi ritmləri yumşaldan pianoçu.",
+            "stepByStep": [
+              "Həqiqi vurğu qoyaraq sətri təbii şəkildə yüksək səslə oxuyun.",
+              "Vurğulu hecaların mövqelərini qeyd edin (2, 4, 6 - iambic; 1, 3, 5 - trochee; 1, 4, 7 - dactyl; 2, 5, 8 - amphibrachic; 3, 6, 9 - anapest).",
+              "Əlavə və ya udulmuş hecaya baxın: itkin vurğunun (pirrik) təbii səsləndiyinə və büdrəmədiyinə əmin olun."
+            ],
+            "selfDiagnostic": "Xətti qələmlə vurun: ölçü naminə vurğunu bir sözlə qeyri-təbii şəkildə yenidən təşkil etmək istəyirsinizsə, xətti yenidən təşkil etmək lazımdır.",
+            "quickDrill": "Yağış haqqında iki sətir iambic (vurğulu 2-ci heca) və trochee (vurğulu 1-ci heca) ilə yazın, intonasiya fərqini müqayisə edin."
+          },
+          "sections": [
+            {
+              "heading": "Beş klassik ayaq",
+              "body": [
+                "Vurğu nümunəsi (U - vurğulanmamış, - - vurğulanmış):"
+              ],
+              "bullets": [
+                "İambik (U -): iki hecalı, 2-ci hecaya vurğu (“Şaxta və günəş; gözəl gün”).",
+                "Trochee (- U): ikihecalı, 1-ci hecaya vurğu (“Fırtına səmanı qaranlıqla örtür”).",
+                "Daktil (— U U): üç hecalı, 1-ci hecaya vurğu (“Cənnət buludları, əbədi sərgərdanlar”).",
+                "Amphibrachium (U - U): üç hecalı, 2-ci hecaya vurğu (“Meşə üzərində külək deyil”).",
+                "Anapest (U U -): üç hecalı, 3-cü hecada vurğu (“Çay üzərində dumanlar yüksəlir”)."
+              ]
+            },
+            {
+              "heading": "Sərbəst ayə (sərbəst ayə)",
+              "body": [
+                "Sərbəst ayə adi qafiyə və sayğacdan imtina edir, lakin ifadənin ritminə, fasilələrə, təkrarlara və təsvirin dəqiqliyinə əsaslanır - bu \"sütundakı nəsr\" deyil."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Süni söz sırası və təbii iambic",
+              "before": "Birdən gecə gələndə çox qaranlıq bir meşə gördüm.",
+              "after": "Aranlarda qaranlıq meşə xışıltısı,\nVə yanğın pəncərələrdən kənarda söndü.",
+              "why": "İkinci seçim məcburi inversiyalar olmadan təbii söz sırasını və təmiz zərb impulsunu saxlayır."
+            }
+          ],
+          "mistakes": [
+            "Sayğaca sığmaq üçün sözün təbii stressini pozun."
+          ],
+          "cheatsheet": [
+            "Iambic (U—), Trochee (—U), Dactyl (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pirr (stressin buraxılması) xətti canlı və çevik edir."
+          ],
+          "checklist": [
+            "Bütün sözlər ucadan oxuduqda təbii stressi saxlayır",
+            "Ritmik naxış mətnin əhval-ruhiyyəsinə uyğun gəlir"
+          ],
+          "exercise": {
+            "title": "Bir mövzunun beş zərbəsi",
+            "prompt": "Qış axşamı haqqında hər biri iambic, trochee və amphibrach ilə, sonra isə sərbəst şeirlə (sərbəst ayə) 2 sətir yazın."
+          },
+          "quiz": {
+            "question": "Hansı üçhecalı ayaqda vurğu ciddi şəkildə ikinci hecada (U - U) var?",
+            "options": [
+              "Daktil",
+              "Amfibraxium",
+              "Anapaest"
+            ],
+            "explanation": "Daktil: vurğulanmış 1-ci (—UU); amphibrachium: zərb 2-ci (U-U); anapaest: vurğuladı 3-cü (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Qeysura, encəb və bənd",
+          "summary": "Nəfəs almağa, semantik vurğuya və sətir fasilələrində gərginliyə nəzarət.",
+          "coreIdea": {
+            "idea": "Xətt sadəcə kağız vahidi deyil, musiqi döyüntüsüdür: onun daxilində fasilə (kesura) və fikrin sərhəddən ötürülməsi (enjambment) dramatik gərginlik yaradır.",
+            "whyThisWay": "İfadə nöqtəsiz növbəti sətirə keçəndə baxış sürətlənir və yeni sətirin əvvəlindəki söz ikiqat vurğu alır.",
+            "whyNotOther": "Əgər hər sətir nöqtə ilə bitirsə və həmişə sintaktik fasilə ilə üst-üstə düşürsə, misra tez susmağa başlayır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nöqtə ilə xəttin sonu hər mərtəbədəki lift dayanacağıdır. Enjambement bir mərtəbənin yanından uçan və doğru sözlə qəfil yavaşlayan bir şüşə liftdir.",
+            "stepByStep": [
+              "Nəfəs almanın təbii olaraq uzun bir xəttə düşdüyü yerə baxın - bu caesura.",
+              "Cümlənin ortasında bir mənalı söz seçin və düz ondan əvvəl sətri kəsin (enjambment).",
+              "Sətir sonluqlarını (bəndləri) izləyin: kişi (vurğulu son heca) kəskin və möhkəm səslənir; qadın (vurğusuz) - daha yumşaq və daha uzun."
+            ],
+            "selfDiagnostic": "Şeirin sağ kənarına baxın: ard-arda hər sətirdə vergül və ya nöqtə varsa, monotonluğu pozmaq üçün bir güclü tire çəkin.",
+            "quickDrill": "Qısa bir kuplet götürün və sətir sonunu elə düzəldin ki, açar söz növbəti sətirin əvvəlinə düşsün və daha kəskin səslənsin."
+          },
+          "sections": [
+            {
+              "heading": "Poetik nəfəsin üç rıçaqları",
+              "body": [
+                "Həm şeirdə, həm də ritmik nəsrdə işləyən alətlər:"
+              ],
+              "bullets": [
+                "Caesura: şeir sətirində nəzərə çarpan fasilə (çox vaxt yarımdan sonra).",
+                "Enjambment (defis): sintaktik ifadənin əvvəlki sətirin sonunda fasiləsiz növbəti sətirdə davamı.",
+                "Maddə: xəttin ritmik sonu (kişi - vurğu ilə, qadın - 1 vurğusuz, daktil - 2 vurğusuz)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hətta fasilə və ifadəli tıxanma",
+              "before": "O, ən kənarında dayandı və sörf sakitcə aşağıda xışıltı verdi.",
+              "after": "Bir addım atıb donub qaldı\ndalğanın aşağıdan qopduğu kənar.",
+              "why": "Sətir kəsilməsi oxucunu növbəti sətirə keçməzdən əvvəl sözün əsl mənasında kənarda asılmış vəziyyətdə qoyur."
+            }
+          ],
+          "mistakes": [
+            "Bədii mənası olmayan hər bir rəsmi bəhanə ilə mexaniki şəkildə tıxac qoymaq."
+          ],
+          "cheatsheet": [
+            "Caesura bir xətt daxilində fasilədir. Enjambment - xəttin sonundan bükmək.",
+            "Kişi bəndi - şok sonluq; qadın - yumşaq (vurğusuz) quyruq."
+          ],
+          "checklist": [
+            "Sətir fasilələri yalnız uzunluğu deyil, mənasını vurğulayır",
+            "Vurğu üçün tire işarələri (enjambments) nöqtə istiqamətində istifadə olunur"
+          ],
+          "exercise": {
+            "title": "Transfer qüvvəsi",
+            "prompt": "Ən azı bir mənalı bəndlə dördlük yazın və kişi/qadın bəndlərini qeyd edin."
+          },
+          "quiz": {
+            "question": "Yarımçıq qalmış sintaktik frazanın sətirdən növbəti sətirə daşınması necə adlanır?",
+            "options": [
+              "Alliterasiya",
+              "Bağlama",
+              "Caesura"
+            ],
+            "explanation": "Enjambment sintaktik fasiləni və sətrin sonunu pozur, oxunu sürətləndirir və defisdəki açar sözü vurğulayır."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Səs yazısı və alətlər: alliterasiya, assonans, konsonans",
+          "summary": "Şəklin teksturasına uyğun sait və samitləri necə seçmək olar - xışıltı, üfürmə, uğultu, səs-küy - gərgin dil bükmələri olmadan.",
+          "coreIdea": {
+            "idea": "Səs toxuması mənasını hiss olunmaz şəkildə artırır: saitlərin təkrarı (assonans) melodiya və əhval-ruhiyyəni, samitlərin təkrarı (alliterasiya, konsonans) fiziki teksturanı təyin edir.",
+            "whyThisWay": "Qulaq fısıltılı “ş/s/h” səssizliyi və külək kimi, partlayıcı “q/r/k/t” isə ildırım, daş və zərbə kimi oxuyur – mətn sözün əsl mənasında şəkli “səsləndirir”.",
+            "whyNotOther": "Ard-arda eyni hərflərlə həddi aşsanız, sətir parodiya dili döngəsinə çevrilir və mənadan yayındırır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Məna notlardırsa, səs tərtibatı alətin seçimidir: çəkilmiş “o/u” üçün violonçel, sərt “k/r/t” üçün nağara, “i/e/l” yüngül üçün fleyta.",
+            "stepByStep": [
+              "Şəklin fiziki hissini müəyyənləşdirin: səssizlik, üyüdülmə, sıçrama, istilik, soyuqluq.",
+              "Artıq xəttin əsas sözündə olan səsləri qeyd edin.",
+              "Məna dəqiqliyini itirmədən oxşar sait və ya samitlərlə 2-3 bitişik sözü yumşaq bir şəkildə dəstəkləyin."
+            ],
+            "selfDiagnostic": "Sətiri yüksək səslə oxuyun və soruşun: səs yazısı görünməz şəkildə şəkil üzərində işləyir, yoxsa \"görün, C hərfini necə yaza bilərəm\" deyə qışqırır?",
+            "quickDrill": "2 sətir (və ya 2 nəsr cümləsi) yazın: biri yumşaq sibilantlarla (otların xışıltısı), ikincisi kəskin samitlərlə (qalay damda dolu)."
+          },
+          "sections": [
+            {
+              "heading": "Əsas qeyd alətləri",
+              "body": [
+                "Şərtlər arasında aydın fərq:"
+              ],
+              "bullets": [
+                "Alliterasiya: eyni samitlərin təkrarı (adətən sözlərin və ya vurğulanmış hecaların əvvəlində): \"Şəhərin üzərində tufan qopur.\"",
+                "Assonans: melodiklik və ya rezonans üçün sait səslərin təkrarı: “Qaranlıq hovuz, yuxulu soyuq”.",
+                "Konsonans: daxili və ya son samitlərin müxtəlif saitlərlə təkrarlanması."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Neytral səs və alətlər",
+              "before": "Güclü yağış damın üstünə yağırdı və hava qaralmışdı.",
+              "after": "Ağır damcıların bir hissəsi qalay üzərində döyüldü və nəm qaranlıq bacada zümzümə etdi.",
+              "why": "Sərt “f/b/d/r/t/k” dolunun təsirini və trubanın gurultusunu bir dənə də lazımsız epitet olmadan təsvir edir."
+            }
+          ],
+          "mistakes": [
+            "Bir hərfi təkrarlamaq üçün mənasız sözləri sətirə uzatmaq."
+          ],
+          "cheatsheet": [
+            "Alliterasiya samitlərin təkrarıdır. Assonans saitlərin təkrarıdır.",
+            "Ölçü vacibdir: səs mənasını dəstəkləyir, lakin onu əvəz etmir."
+          ],
+          "checklist": [
+            "Səs seçimi səhnənin fakturasına uyğun gəlir",
+            "Xətt heç də qəliz patternə çevrilmədi"
+          ],
+          "exercise": {
+            "title": "İki elementin səslə işləməsi",
+            "prompt": "Hər biri 3-4 sətirdən ibarət iki miniatür yazın: biri - \"Səssiz qar\" (yumşaq sonorantlar və saitlər), ikincisi - \"Döymə və ya ildırım\" (sərt partlayıcılar)."
+          },
+          "quiz": {
+            "question": "Assonans nə adlanır?",
+            "options": [
+              "Qonşu sözlərdə eyni saitlərin təkrarlanması",
+              "Bütün sətirlərin sonunda bir sözü təkrarlayın",
+              "Cümlədə felin buraxılması"
+            ],
+            "explanation": "Assonans vurğulu və ya yaxın sait səslərin təkrarıdır; samitlərin təkrarına alliterasiya/konsonans deyilir."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metafora, metonimiya, sinekdoxa və təsvir sıxlığı",
+          "summary": "Oxşarlığa görə müqayisə (metafora) ilə bitişikliyə (metonimiya) və bütövlük əvəzinə hissələrin (sinekdoxa) əvəzlənməsi arasında fərq nədir.",
+          "coreIdea": {
+            "idea": "Dəqiq görüntü iki dünyanı gözlənilmədən, lakin həqiqətlə birləşdirir - və \"gözlərdə buz\" və ya \"göz yaşları dənizi\" kimi köhnəlmiş klişelərdən qaçınır.",
+            "whyThisWay": "Metonimiya (“Bütün Puşkini oxuyuram”, “bütün zal səssizdir”) sözləri qənaət edir və kino dəqiqliyi verir, təzə metafora isə baxış bucağını dəyişir.",
+            "whyNotOther": "Ölü klişelər və qarışıq metaforalar (“sıx problemlər meşəsinə üzən yanğın dalğası”) güclü hiss əvəzinə qeyri-ixtiyari təbəssüm yaradır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafora iki fərqli obyekt arasında körpü qurur (“zaman çaydır”). Metonimiya sadəcə bitişik detala aiddir (“rejissor susur” əvəzinə stul susur). Sinekdoxa bütövlükdə hissəni götürür (“otuz gəmi” əvəzinə otuz yelkən).",
+            "stepByStep": [
+              "Qaralamadakı hər bir şəkli yoxlayın: sizdən əvvəlki yüzlərlə mətndə tapılmayıbmı?",
+              "Xarakterin təcrübəsindən müəyyən bir fiziki detal vasitəsilə yeni bir əlaqə yaradın.",
+              "Birliyi qoruyun: bir paraqraf daxilində uyğun olmayan metaforaları (gəmi + ağac + atəş) keçməyin."
+            ],
+            "selfDiagnostic": "Metaforanızı hərfi mənada qələmlə çəkməyə çalışın. Fərqli dünyalardan absurd bir qarışıqlıq əldə edirsinizsə, bu qarışıq bir metaforadır, onu ayırmaq lazımdır.",
+            "quickDrill": "Üç klişe (“ürəkdə buz”, “sərt baxış”, “səssizlik qulaqları incidir”) təzə, hiss olunan şəkillərlə əvəz edin."
+          },
+          "sections": [
+            {
+              "heading": "Üç yolun dəqiq xəritəsi",
+              "body": [
+                "Şeir və nəsr üçün əsas fərq:"
+              ],
+              "bullets": [
+                "Metafora (oxşarlığı ilə): “Polad gün batımı”, “yaddaş tozlu çardaqdır”.",
+                "Metonimiya (bitişikliyə görə): \"Şəhər yatmadı\", \"iki boşqab içdi\", \"bütün şöbə mübahisə etdi\".",
+                "Sinekdoxa (bütün yerinə hissə və ya əksinə): \"Sürüdə yüz baş var\", \"əlavə əllər lazımdır.\""
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Silinmiş möhür və dəqiq metonimiya və təzə təsvir",
+              "before": "Gözlərində soyuqluq vardı, ürəyi min parçaya parçalandı.",
+              "after": "Qapıda iki yaş əlcək qalmışdı; otaqdan soyumuş kömür iyi gəlirdi.",
+              "why": "Təzə bir obyekt təfərrüatı itki və yadlaşmanı silinmiş \"ürək qırıqlarından\" daha dəqiq çatdırır."
+            }
+          ],
+          "mistakes": [
+            "Üç metaforanı bir cümləyə yığın ki, bir-birinə müdaxilə etsinlər."
+          ],
+          "cheatsheet": [
+            "Metafora - oxşarlıq. Metonimiya - bitişiklik. Sinekdoxa - hissə/bütöv.",
+            "Vizual uyğunluq üçün şəkli yoxlayın."
+          ],
+          "checklist": [
+            "Silinmiş möhürlər silindi",
+            "Bir abzasda ziddiyyətli (qarışıq) metafora yoxdur"
+          ],
+          "exercise": {
+            "title": "Markaların yenidən yüklənməsi",
+            "prompt": "Tam olaraq 1 təzə metafora, 1 dəqiq metonimiya və 1 sinekdoxadan istifadə edərək mini-iş (100-140 söz) yazın."
+          },
+          "quiz": {
+            "question": "Bitişiklik prinsipinə əsasən obyekti başqası ilə əvəz edən tropanın adı nədir (“bütün zal alqışladı”, “Blok oxuyuram”)?",
+            "options": [
+              "Metonimiya",
+              "Anapaest",
+              "Hiperbola"
+            ],
+            "explanation": "Metonimiya məfhumları real bitişikliklə əlaqələndirir (müəllif onun kitablarıdır, yer ondakı insanlardır)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Modul 24. Seriyalar, dövrlər, tərcümələr və uyğunlaşmalar",
+      "subtitle": "Uzun məsafə: kəsişən qövslər, kanon İncil, media arasında köçürmə (nəsr ↔ ssenari ↔ komiks) və bədii tərcümə",
+      "badge": "Serial və media",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Dövr və seriya arxitekturası: həcm qövsü ilə qövs arası",
+          "summary": "Birinci kitabın/seriyanın sonunda oxucunu tam məmnuniyyətlə necə təmin etmək və eyni zamanda onu ikinci cildə səmimiyyətlə dəvət etmək.",
+          "coreIdea": {
+            "idea": "Bir seriya və ya seriyadakı hər bir kitab öz əsas sualını (həcmi qövs) bağlamalı və eyni zamanda daha böyük hekayəni bir addım irəli çəkməlidir (qövs vasitəsilə).",
+            "whyThisWay": "Oxucu hər alışda/baxışda tamlıq və dəyər hiss edir və yeni üfüq ucuz uçurum hissi olmadan daha da uzanır.",
+            "whyNotOther": "Birinci kitab heç bir cavab vermədən cümlənin ortasında bitirsə (“davamı olacaq...”), oxucu qəzəblənir və seriyanı tərk edir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Döngə enişli pilləkənlərə bənzəyir: hər bir kitab sabit platformaya tam uçuşdur (öz sonu), oradan növbəti uçuşu daha yüksəkdə görə bilərsiniz (böyük bir sirr).",
+            "stepByStep": [
+              "Süjeti iki cədvələ bölün: həcmin yerli sualı (tamamilə yaxın!) və seriyanın başdan-başa sirri (bir addım irəliləyin).",
+              "Əmin olun ki, 1-ci kitabın sonu oxucunu kitabın əsas münaqişəsində qələbə və ya məğlubiyyətlə ədalətli şəkildə mükafatlandırsın.",
+              "Kitabı açın 2 sualı təsadüfi yeni bir fəlakətdən çox, verilən qərarın birbaşa nəticəsi olaraq."
+            ],
+            "selfDiagnostic": "Baxın, ilk kitabınızı hələ 5 cild oxumağa hazır olmayan birinə tövsiyə edə bilərsinizmi? Cavab \"yox, heç bir şey orada bitmir\"sə, səs qövsü yoxdur.",
+            "quickDrill": "Hər hansı bir seriya ideyası üçün 3 maddədən ibarət iki siyahı yazın: “1-ci kitabın sonunda nə bağlanır” və “2-ci kitabı hansı nəticə açır”."
+          },
+          "sections": [
+            {
+              "heading": "Üç növ seriyalı quruluş",
+              "body": [
+                "Əvvəlcədən oxucu ilə müqavilə seçin:"
+              ],
+              "bullets": [
+                "Epizodik (avtonom hallar): hər kitabda yeni bir hal olur, personajların münasibətləri yavaş-yavaş inkişaf edir.",
+                "Davamlı dastan: böyük akt-cildlərə bölünmüş böyük bir hekayə.",
+                "Hibrid (qızıl standart): müstəqil həcm qövsü + xətt boyunca böyüyən."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Nəticəsiz fasilə və körpü ilə tamamlanmış həcm",
+              "before": "Qəhrəman yaramazı vurmaq üçün əlini qaldırır... Birinci kitabın sonu.",
+              "after": "Qəhrəman qubernatoru ifşa edir və şəhəri xilas edir, lakin qubernatorun seyfində paytaxtın əmrlərini yerinə yetirdiyinə dair qeyd olan bir kart tapır.",
+              "why": "Cildin konflikti tamamilə həll olunur və növbəti kitab qələbənin məntiqi nəticələrindən doğulur."
+            }
+          ],
+          "mistakes": [
+            "Hər yeni cildin əvvəlində xarakter artımını süni şəkildə sıfırlayın."
+          ],
+          "cheatsheet": [
+            "Həcmin qövsünü bağlayın, seriyanın nəticəsini açın.",
+            "2-ci kitabdakı böyük problem 1-ci kitabdakı qələbənin qiymətidir."
+          ],
+          "checklist": [
+            "Birinci kitabın öz bitmiş sonu var",
+            "Serial qövsü həqiqətən irəli getdi"
+          ],
+          "exercise": {
+            "title": "Trilogiyanın konturları bir səhifədə",
+            "prompt": "Trilogiya üçün 1-ci cild, 2-ci cild və 3-cü cild üçün hər bir yerli məqsəd və əsas nəticəni 1 cümlə ilə ifadə edin."
+          },
+          "quiz": {
+            "question": "Seriyanın ilk kitabının güclü sonluğu zəif sonluqdan nə ilə fərqlənir?",
+            "options": [
+              "O, həcmin əsas sualını tamamilə bağlayır və sonluğun nəticəsi olaraq növbəti addımı açır",
+              "Döyüşün ortasında cavab vermədən müdaxilə edir",
+              "O, bütün personajları bir anda öldürür"
+            ],
+            "explanation": "İkinci cilddəki nəticələrə keçməzdən əvvəl oxucunun birinci cilddə tam hekayəsi olmalıdır."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "İncil seriyası və kanon davamlılığına nəzarət",
+          "summary": "Ketharune köməyi ilə 500.000 söz məsafəsində göz rəngini, tarixləri, məsafələri və sirləri necə qarışdırmamaq olar.",
+          "coreIdea": {
+            "idea": "İnsan yaddaşı uzun bir dövrün təfərrüatlarına tab gətirə bilməz - kanon strukturlaşdırılmış verilənlər bazasında (kartlar, SQLite cədvəllər, zaman çizelgesi) yaşamalıdır.",
+            "whyThisWay": "Xarakter kartında və ya SQL cədvəlindəki bir fakt sizi utancverici səhvlərdən xilas edir (“çapıq sol yanaqdan sağa sıçradı”).",
+            "whyNotOther": "“Son kitabda qışın bir ay davam etdiyini xatırlayıram”a güvənirsinizsə, qaçılmaz olaraq məntiqi çatlar yaranır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Serialın İncilləri gəmi jurnalına bənzəyir: kapitan hər dərinliyi və küləyin sürətini əzbərləmir, hadisədən dərhal sonra qeyd edir.",
+            "stepByStep": [
+              "Layihənizdə kanon üçün qovluq/verilənlər bazası yaradın: tarixlər, coğrafiya, sehr/texnologiya qanunları, terminlər lüğəti.",
+              "Hər tamamlanan cilddən sonra dəyişikliklər cədvəlini yeniləyin (“kim sağdır”, “kim nə bilir”, “hansı artefakt haradadır”).",
+              "Təkcə faktları deyil, həm də qadağaların qaydalarını (bu dünyada MÜMKÜN OLMAZ) qeyd edin."
+            ],
+            "selfDiagnostic": "Layihənizin əsasından 30 saniyə ərzində cavab verə bildiyinizə baxın, 3-cü kitabın əvvəlində qəhrəman neçə yaşındadır və 1-ci kitabda hansı yaralar alıb.",
+            "quickDrill": "Sahələrin adı, statusu, məlum_sirləri, zədə_tarixi ilə SQLite Studio-da \"Canon_Characters\" cədvəli yaradın."
+          },
+          "sections": [
+            {
+              "heading": "Dövrün İncilində nə qeyd edilməlidir",
+              "body": [
+                "Kanonun beş məcburi təbəqəsi:"
+              ],
+              "bullets": [
+                "Xronologiya və xəritə nöqtələri arasında səyahət vaxtı.",
+                "Bilik Matrisi: hər fəslin sonunda əsas sirri artıq bilən.",
+                "Dünyanın qaydaları və məhdudiyyətləri (gücün qiyməti, resurslar, tabular).",
+                "Adlar, toponimlər və ümumi orfoqrafiya lüğəti (onları şəxsi yoxlama lüğətinizə əlavə edin).",
+                "Açılmamış vədlər vərəqi (\"silahlar\" və vəd edilmiş görüşlər)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Səpələnmiş qeydlər və tək kanon girişi",
+              "before": "3-cü fəslin layihəsinin bir yerində yazılıb ki, liman iki günlük piyada yoldur; 18-ci fəsildə qəhrəmanlar üç saatda qaçırlar.",
+              "after": "Marşrut kartında deyilir: “Şəhər - Liman: 60 km, 2 gün piyada, 1 gün atla.” 18-ci fəsli redaktə edərkən uyğunsuzluq dərhal aydın olur.",
+              "why": "Qeydə alınmış nömrələr öz yaddaşınızla mübahisələri aradan qaldırır."
+            }
+          ],
+          "mistakes": [
+            "Hər fəsildən sonra yeniləmək əvəzinə, ildə bir dəfə retroaktiv olaraq kanon dəyişikliklərini qeyd edin."
+          ],
+          "cheatsheet": [
+            "Kanon kartlarda, zaman cədvəlində və SQLite-da saxlanılır - başda deyil.",
+            "“Bilik matrisi” xüsusilə vacibdir: sirri kim və nə vaxt öyrənib."
+          ],
+          "checklist": [
+            "Məsafələr, son tarixlər və dünyanın əsas qaydaları yazılmışdır",
+            "Açıqlanmayan vədlərin və sirlərin siyahısı saxlanılır"
+          ],
+          "exercise": {
+            "title": "Bilik matrisi",
+            "prompt": "Dünyanızın 3 əsas sirrini təsvir edin və hər biri üçün hekayənin əvvəlində, ortasında və sonunda 3 qəhrəmandan hansının bunu bildiyini göstərin."
+          },
+          "quiz": {
+            "question": "Uzun kitablar silsiləsində ziddiyyətlərdən (“axmaqlar”) qaçmağın ən yaxşı yolu nədir?",
+            "options": [
+              "Öz yaddaşınıza etibar edin və qeydlər olmadan yazın",
+              "Yenilənmiş kanon İncilini qoruyun (kartlar, qrafika, bilik matrisi və cədvəllər SQLite)",
+              "Dərcdən dərhal sonra köhnə fəsilləri silin"
+            ],
+            "explanation": "Strukturlaşdırılmış kanon hər bir qəhrəmanın tarixlərini, məsafələrini, yaralarını və bilik səviyyəsini qeyd edir."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Media arasında uyğunlaşma (nəsr ↔ ssenari ↔ komiks ↔ audio)",
+          "summary": "Nə itkisiz köçürülür və nə yeni mühitin təbiətinə uyğun olaraq yenidən kəşf edilməlidir.",
+          "coreIdea": {
+            "idea": "Sadiq uyğunlaşma orijinalın hər sözünü və səhnəsini deyil, onun əsas sinirini, mövzusunu və emosional təsirini - yeni media vasitəsi ilə qoruyur.",
+            "whyThisWay": "Romandan filmə daxili monoloqların birbaşa köçürülməsi filmi yapışqan edir; eyni düşüncəni jest və redaktəyə çevirmək ekran səhnəsini güclü edir.",
+            "whyNotOther": "“Səhifədən-səhifəyə” kor-koranə surətdə çıxarmaq skript və ya komiksi oxumaq və baxmaq üçün darıxdırıcı bir illüstrasiyaya çevirir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kitabı filmə çevirmək simfoniyanın fortepiano üçün tərcüməsinə bənzəyir: siz eyni səslərin hamısını eyni anda ifa edə bilməzsiniz, melodiya və gərginliyi düymələr vasitəsilə çatdırmaq lazımdır.",
+            "stepByStep": [
+              "\"Ruh daşıyan\" səhnəni təyin edin (bir duyğu və bir bükülmə).",
+              "Görünməz fikirləri hədəf formatın alətlərinə çevirin: kino - görüntü və səs; komik - panellərin kontrastı və növbədə fasilə; audio - intonasiya və sükut.",
+              "Köməkçi səhnələri və lazımsız personajları amansızcasına birləşdirin."
+            ],
+            "selfDiagnostic": "Uyğunlaşdırılmış səhnəni yoxlayın: səsi söndürsəniz (filmdə) və ya mətn başlıqlarını silsəniz (komiksdə), əsas münaqişə hələ də oxuna bilərmi?",
+            "quickDrill": "Nəsrdən daxili düşüncələrdən bir abzas götürün və onu 1) “düşünür” sözü olmayan 4 sətir ssenariyə çevirin, 2) komik zolağın 3 panelinin təsviri."
+          },
+          "sections": [
+            {
+              "heading": "Hər bir medianın əsas qüvvələri",
+              "body": [
+                "Format imkanlarının müqayisəsi:"
+              ],
+              "bullets": [
+                "Nəsr: daxili həyatın dərinliyi, dilin ritmi, düzgün olmayan birbaşa nitq.",
+                "Film/serial: vizual alt mətn, montaj, musiqi, aktyorun canlı iştirakı.",
+                "Komik lent: zolaq kompozisiyası, çərçivə ritmi və gözlənilməz səhifə yayılması.",
+                "Audio/podkast: səs tonu, mikrofon məsafəsi, səs mənzərəsi və sükut."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Daxili nəsr və vizual uyğunlaşma",
+              "before": "Nəsr: “Atasının onu yenidən aldatdığını anladı və ürəyi uşaqlıq acısı ilə sıxıldı”.",
+              "after": "Ssenari: \"INT. MƏTBƏX - AXŞAM. Stolun üstündə təzə bahalı çek var. Anna tarixə baxır, sonra köhnə, çatlamış zəngli saata baxır. Çeki yavaş-yavaş yarıya bölür.\"",
+              "why": "Mücərrəd “acılıq” iki obyekt və hərəkət arasında dəqiq vizual kontrasta çevrilir."
+            }
+          ],
+          "mistakes": [
+            "Vizual hərəkət axtarmaq əvəzinə skriptə uzun səsli monoloq qoymaq."
+          ],
+          "cheatsheet": [
+            "Hərfi formanı deyil, məna və emosiyanı uyğunlaşdırın.",
+            "Hər bir media öz əsas dilində danışır."
+          ],
+          "checklist": [
+            "Bütün daxili təcrübələr hədəf media alətlərinə çevrilir",
+            "Səhnənin emosional yükü qorunub saxlanılır"
+          ],
+          "exercise": {
+            "title": "Çərçivə dilinə tərcümə",
+            "prompt": "Nəsrin 1 qısa daxili abzasını tək bir düşüncə feli olmadan ssenarili epizoda çevirin."
+          },
+          "quiz": {
+            "question": "Bir romanı film ssenarisinə uyğunlaşdırarkən nəyi yadda saxlamaq lazımdır?",
+            "options": [
+              "Təbiətin bütün təsvirlərinin sözlə mətni",
+              "Əsas münaqişə, mövzu və emosional twist - onları görünən hərəkətə və səsə çevirmək",
+              "Məhz eyni sayda kiçik simvol"
+            ],
+            "explanation": "Yaxşı uyğunlaşma əsas mənasını yeni mühitin ana dilinə çevirir."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Bədii tərcümə və səsin lokallaşdırılması",
+          "summary": "Ritmin, nitqin reyestrinin, idiomların və mədəni reallıqların “kargüzar izi” və xarakter itkisi olmadan ötürülməsi.",
+          "coreIdea": {
+            "idea": "Yaxşı tərcümə lüğətlə deyil, effektlə tərcümə olunur: o, hədəf dilin oxucusunda orijinal ilə eyni reaksiya, ritm və inam tonunu oyadır.",
+            "whyThisWay": "Canlı deyimi intonasiyada ekvivalent canlı ifadə ilə çatdırmaqla siz ölü “tərcümə” dilinin əvəzinə personajın səsini qoruyursunuz.",
+            "whyNotOther": "Verbatim izləmə sözlərin sırasını pozur, küçə nitqini məktəb essesinə çevirir və immersiyanı pozur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sözlərlə tərcümə - rəsmə baxmadan mozaikanı necə köçürmək olar. Mənanın lokallaşdırılması əvvəlcə portreti bütövlükdə görür, sonra isə onu ana dilinin canlı kaşılarından diqqətlə yığır.",
+            "stepByStep": [
+              "İfadə registrini və sosial konnotasiyasını müəyyən edin (rəsmi, ironik, kobud, poetik).",
+              "İdiom və ya söz oyunu üçün köklərin hərfi tərcüməsini deyil, funksional ekvivalentini axtarın.",
+              "Orijinalı bir kənara qoyun və tərcüməni müstəqil mətn kimi ucadan oxuyun - istənilən xarici sintaksisi təmizləyin."
+            ],
+            "selfDiagnostic": "Tərcümədə heç vaxt yüksək səslə deməyəcəyiniz və ya bu dildə yaxşı kitabda rast gəlmədiyiniz sözləri vurğulayın - bunlar axtarış üçün namizədlərdir.",
+            "quickDrill": "Başqa dildən 3 deyim götürün və iki tərcümə variantı verin: hərfi (xeyirxah) və canlı funksional analoq."
+          },
+          "sections": [
+            {
+              "heading": "Canlı lokalizasiyanın üç qaydası",
+              "body": [
+                "Tərcümə və çoxdilli layihələr üçün keyfiyyət standartları:"
+              ],
+              "bullets": [
+                "Terminlərin, adların və coğrafi adların vahid lüğəti (fəsillərdə uyğunsuzluqlar olmadan).",
+                "Reyestrə uyğunluq: zarafat gülməli, iş sənədi işgüzar qalmalıdır.",
+                "Təbii söz sırası və ucadan oxuduqda ifadələrin canlı ritmi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "İzləmə kağızı və təbii tərcümə",
+              "before": "Vəziyyət isti olanda tələsik nəticə çıxarmağa meylli idi.",
+              "after": "İsti bir anda çiynindən kəsməyə alışmışdı.",
+              "why": "Enerji, məna və görüntü qorunub saxlanılır, lakin ağır iz kağızı yoxa çıxıb."
+            }
+          ],
+          "mistakes": [
+            "Ana dilinin fərqli səsləndiyi yerdə ingilis/xarici söz sırasını və passiv səsi qoruyun."
+          ],
+          "cheatsheet": [
+            "Fərdi sözləri deyil, təsir, qeyd və ritmi tərcümə edin.",
+            "Bitmiş tərcüməni yaxınlıqda orijinalı OLMADAN yüksək səslə yoxlayın."
+          ],
+          "checklist": [
+            "Mətndə hərfi şikəstlik və ya yad söz sırası yoxdur",
+            "Adların və terminlərin vahid lüğəti qorunub saxlanılmışdır"
+          ],
+          "exercise": {
+            "title": "İzləmə kağızından canlı sözə qədər",
+            "prompt": "4 sözbəsöz “tərcümə” ifadəsini registr və tonu qoruyaraq canlı, təbii mətnə ​​yenidən yazın."
+          },
+          "quiz": {
+            "question": "Güclü bədii tərcüməni hərfi izdən nə fərqləndirir?",
+            "options": [
+              "Orijinalın söz sırasının ən dəqiq surəti",
+              "Hədəf dilin təbii vasitələrindən istifadə edərək mənanın, nitqin registrinin, ritm və emosional effektin çatdırılması",
+              "Qəhrəmanın xarakterini qorumaqdan tamamilə imtina"
+            ],
+            "explanation": "Canlı tərcümə hədəf dilin təbii quruluşunu pozmadan orijinalın niyyətini və təsirini qoruyur."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Xüsusi kurs: Dedektiv, triller və gerilim",
+      "subtitle": "Keçilməz bir araşdırmanı necə bir araya gətirmək, dəlilləri vicdanla gizlətmək, qorxunu idarə etmək və güclü bir ifşaya səbəb olmaq",
+      "badge": "detektiv",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Cinayət və qoşa süjet memarlığı",
+          "summary": "Biz iki müstəqil hekayəni birləşdiririk - cinayətin necə baş verdiyini (keçmişdə) və detektivin onu necə araşdırdığını (indiki dövrdə).",
+          "coreIdea": {
+            "idea": "Hər bir detektiv hekayədə eyni vaxtda iki süjet gedir: cinayətin süjeti (gizli həqiqət) və istintaqın süjeti (həqiqətin tədricən aşkarlanması).",
+            "whyThisWay": "Birinci səhnədən əvvəl ilk süjeti aydın şəkildə müəyyənləşdirməklə, sübutu asanlıqla ikinciyə ziddiyyətsiz paylaya bilərsiniz.",
+            "whyNotOther": "Əgər irəlilədikcə motiv və üsul uydurursansa, ortada alibi və məntiqdə boşluqlar yaranır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir arxeoloji qazıntı təsəvvür edin: əvvəlcə bütöv bir qədim şəhər (cinayət) var idi, sonra torpaqla örtüldü və indi arxeoloq (detektiv) təbəqələri tərs qaydada çıxarır.",
+            "stepByStep": [
+              "Əsl cinayəti 6 bənddə yazın: motiv, fürsət, silah, plan, uğursuzluq/qəza, ört-basdır.",
+              "Uğursuzluq mərhələsində hansı izlərin qaldığına diqqət yetirin - izsiz mükəmməl cinayətlər yoxdur.",
+              "Detektivin tapıntılarını elə təşkil edin ki, hər yeni sübut parçası köhnə, rahat versiyanı təkzib etsin."
+            ],
+            "selfDiagnostic": "Yoxlayın: tapılan dəlillər qəhrəmanı faktiki olaraq istintaqın istiqamətini dəyişməyə məcbur edirmi, yoxsa sadəcə bildiyini təsdiqləyir?",
+            "quickDrill": "Mini-detektiv üçün yazın: 1) cinayətkarın ideal planı; 2) səhv gedən yeganə məişət kiçik şey."
+          },
+          "sections": [
+            {
+              "heading": "Güclü cinayətin üç sütunu",
+              "body": [
+                "Vasitə, Motiv, İmkan:"
+              ],
+              "bullets": [
+                "Motiv: niyə bu xüsusi şəxs hazırda hər şeyi riskə atmağa hazırdır?",
+                "Vasitələr: alətə, bacarıq və ya məlumata faktiki giriş.",
+                "Fürsət: onun hərəkət edə biləcəyi zaman pəncərəsi (o cümlədən alibi saxtalaşdırmaq)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Təsadüfi təxmin və mükəmməl plan səhv getdi",
+              "before": "Detektiv sadəcə eşikağasının qəribə hərəkət etdiyini hiss etdi və qatili təxmin etdi.",
+              "after": "Cinayətkar saatı qabaqcadan kamin üzərinə qoyub, amma unudub ki, qonşu otaqdakı avtomatik zəng real vaxt rejimində işləyəcək - 12 dəqiqəlik boşluq alibi məhv edir.",
+              "why": "İpucu müəyyən bir planın uğursuzluğuna və fiziki fakta əsaslanır."
+            }
+          ],
+          "mistakes": [
+            "Təsdiq edilə bilən ziddiyyət əvəzinə detektivin intuisiyasına əsaslanaraq həll yolu qurun."
+          ],
+          "cheatsheet": [
+            "Əvvəlcə cinayət süjeti (100% doğru) → sonra istintaq süjeti.",
+            "Motiv + Vasitə + İmkan + Həqiqi uğursuzluq."
+          ],
+          "checklist": [
+            "Cinayət dəqiqələrlə ayrıca təsvir edilir",
+            "Baş şübhəlinin motivi, vasitələri və imkanı sübuta yetirilib"
+          ],
+          "exercise": {
+            "title": "Planlaşdırın və çatlayın",
+            "prompt": "Cinayəti təsvir edin (150-220 söz): zahirən qüsursuz bir plan və əsas sübuta çevriləcək bir gündəlik səhv."
+          },
+          "quiz": {
+            "question": "Klassik detektiv hekayəsində hansı iki paralel süjet bağlıdır?",
+            "options": [
+              "İki əlaqəsiz sevgi xətti",
+              "Cinayətin gizli planı və istintaqın görünən süjeti",
+              "Şəhərin iki eyni təsviri"
+            ],
+            "explanation": "Oxucu indiki zamanda araşdırmanı izləyir, keçmişdəki cinayətlərin əsl zəncirini tədricən yenidən qurur."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Şübhəlilər və güclü alibilər şəbəkəsi",
+          "summary": "Hər bir şübhəlini necə canlı və inandırıcı etmək olar - öz sirri və inandırıcı müdafiə xətti ilə.",
+          "coreIdea": {
+            "idea": "Şübhəlilərin yaxşı dairəsi 4-6 ziddiyyətli şəxsdən ibarətdir ki, onların hər birinin istintaqa yalan söyləmək üçün əsaslı səbəbi var.",
+            "whyThisWay": "Şübhəlinin yalanına onun öz sirri səbəb olduqda, oxucu sona qədər səmimi şəkildə şübhələnir.",
+            "whyNotOther": "Bir şübhəli dərhal pis bir cani kimi davranırsa, qalanları isə günahsız mələklərdirsə, ikinci fəsildə sirr ölür."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu, bir neçə kilidli qutu olan masaya bənzəyir: hər biri səylə açılır, amma əsl həqiqət yalnız birində yatır, qalanları isə başqalarının günahlarını ehtiva edir.",
+            "stepByStep": [
+              "Hər bir şübhəli şəxs üçün bir kart doldurun: qurbanla əlaqə, motiv, alibi, şəxsi sirr (qətllə əlaqəli deyil).",
+              "Onların xarakterlərini və danışıq tərzini fərqləndirin ki, oxucu adları qarışdırmasın.",
+              "Dindirmə zamanı hər bir şübhəlinin yalanının təbii çıxmasına diqqət yetirin."
+            ],
+            "selfDiagnostic": "Şübhəlilərin siyahısını qiymətləndirin: kitabın yarısında onlardan ən azı üçünü məntiqlə ittiham edə bilərsinizmi?",
+            "quickDrill": "Mini-dindirmə yazın: şahid görüş vaxtı haqqında ümidsizcəsinə yalan danışır, amma məlum olur ki, o, öz reputasiyasını qoruyur və qətli ört-basdır etmir."
+          },
+          "sections": [
+            {
+              "heading": "“İkinci dərəcəli sirr” nə üçün lazımdır?",
+              "body": [
+                "Əsl insanlar dindirmə zamanı nadir hallarda aydın olurlar. Kiçik sirlər (borclar, iş, saxtalaşdırılmış hesabat) süni quraşdırma olmadan üzvi gərginlik yaradır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Cizgi film qəhrəmanları canlı internetə qarşı",
+              "before": "Qonşuların hamısı çox mehriban idilər, küncdə ancaq tutqun mühasib qaşqabağını çəkdi.",
+              "after": "Hər bir kirayəçinin öz hesabı var: dul qadın vəsiyyətini dəyişdi, qonşu qeydiyyata alınmamış biznesini gizlətdi və mehriban həkim açarın itdiyi saatda uçuşa gecikdi.",
+              "why": "Oxucu müəllifdən hazır eyham almadan faktları özü ölçüb-biçir."
+            }
+          ],
+          "mistakes": [
+            "Çox oxşar şübhəlilər yaradın (fərqləndirici xüsusiyyətləri olmayan 10+ adam)."
+          ],
+          "cheatsheet": [
+            "Optimal əsas öz “ikinci sirri” olan 4-6 parlaq şübhəlidir."
+          ],
+          "checklist": [
+            "Hekayənin yarısında ən azı üç versiya inandırıcıdır",
+            "Hər bir şübhəlinin öz səsi və həqiqəti gizlətmək motivi var."
+          ],
+          "exercise": {
+            "title": "Üçü şübhə altındadır",
+            "prompt": "3 şübhəli kart hazırlayın: ictimai rol, motiv, alibi və şəxsi qeyri-cinayət sirri."
+          },
+          "quiz": {
+            "question": "Nə üçün detektivdə şübhəli bilinən şəxslərə əsas cinayətlə bağlı olmayan şəxsi sirlər verilir?",
+            "options": [
+              "Fəsillərin həcmini süni şəkildə uzatmaq üçün",
+              "Belə ki, dindirmə zamanı onların yayınmaları və yalanları həyati görünür və vicdanla şübhə yaradır",
+              "Müəllifin özünü çaşdırmaq üçün"
+            ],
+            "explanation": "Həqiqi sirlər, istintaqın gedişində vicdanla izah edilən inandırıcı yalançı məlumatlara səbəb olur."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Dindirmə səhnəsi və versiya dueli",
+          "summary": "Masa arxasında söhbəti fasilələr, tələlər və təşəbbüslə dinamik duelə necə çevirmək olar.",
+          "coreIdea": {
+            "idea": "Güclü sorğu sual-cavab anketi deyil, iki məqsədin duelidir: biri həqiqəti üzə çıxarmaq, ikincisi versiyanı müdafiə etmək və detektivin bildiklərini araşdırmaq istəyir.",
+            "whyThisWay": "Hər iki tərəf sual verəndə, blef edəndə və cavab verməkdən yayınanda söhbət qılıncoynatma kimi olur.",
+            "whyNotOther": "Şahid birinci sualdan bütün faktları layiqincə ortaya qoyursa, gərginlik aradan qalxır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dindirmə poker oyunudur: siz ilk dəqiqədə bütün kozularınızı masaya qoya bilməzsiniz; Əvvəlcə kiçik bir bahisə reaksiyanı sınayırsınız.",
+            "stepByStep": [
+              "Müstəntiqə kiçik bir hiylə verin (şəxsi təfərrüat) və səhnənin sonuna qədər əsas kozırdan tutun.",
+              "Qoy şübhəli şəxs sualla cavab versin, mövzunu dəyişsin və ya xırda şeylərə qapılsın.",
+              "Versiyanı qışqırmaqla deyil, təfərrüatı ilə konkret bir ziddiyyət üzərində parçalayın."
+            ],
+            "selfDiagnostic": "Dindirməni yoxlayın: səhnənin əvvəlində təşəbbüs kimindir və sonda əl dəyişirmi?",
+            "quickDrill": "Detektivin həmsöhbətini uyğunsuzluqda tutmaq üçün hava və ya vaxt haqqında məsum sual verdiyi 8 sətirlik duel yazın."
+          },
+          "sections": [
+            {
+              "heading": "\"Ters tələ\" texnikası",
+              "body": [
+                "Əvvəlcə şübhəlinin üstünlük təşkil etməsinə icazə verin (cazibə, zarafat, hücum). Kresloda nə qədər arxayın olarsa, müdafiəsini pozan sakit fakt bir o qədər yüksək səslənir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Anket vs kozır ilə duel",
+              "before": "-Harada olmusan? - Evdə. - Yalan deyirsən! - Yaxşı, parkda idim.",
+              "after": "— Bütün axşam evdə hesabları çeşidləməklə keçirdim. - Sakit axşam, elə deyilmi? - Şikayət etmirəm. \"Təəccüblüdür ki, səkkizdən ona qədər bütün blokda işıqların necə söndürüldüyünü heç kim görmədi.\"",
+              "why": "Qışqırmadan sakit bir detal alibi bərk-bərk pozur."
+            }
+          ],
+          "mistakes": [
+            "Sakit, dəqiq bir faktın on qat daha güclü işlədiyi yerdə qışqırıqlar və təhdidlər edin."
+          ],
+          "cheatsheet": [
+            "Sual + müdafiə + pauza + gizlədilən fakt.",
+            "Səhnə daxilində təşəbbüs sahibini dəyişdirin."
+          ],
+          "checklist": [
+            "Şübhəli şəxs sadəcə məlumat verməkdənsə özünü fəal şəkildə müdafiə edir",
+            "Dönüş nöqtəsi müəyyən bir ziddiyyət üzərində qurulur"
+          ],
+          "exercise": {
+            "title": "Dialoqda tələ",
+            "prompt": "Detektivin yalanı sakit, xırda təfərrüatlarla açdığı qısa bir sorğu yazın (180-250 söz)."
+          },
+          "quiz": {
+            "question": "Dindirmə səhnəsini həqiqətən gərgin edən nədir?",
+            "options": [
+              "Detektiv birinci sətirdən yüksək səslə qışqırır",
+              "Hər iki tərəfin gizli məqsədi var, bir-birini araşdırır, təşəbbüs də dəqiq faktdan keçir",
+              "Şahid siyahıdakı bütün suallara dərhal vicdanla cavab verir"
+            ],
+            "explanation": "Gizli təfərrüatlı psixoloji duel quru anketdən daha güclü gərginlik saxlayır."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Vəhy səhnəsi və emosional dad",
+          "summary": "Bütün ipləri bir zərbədə necə toplamaq, mühazirələri təkrarlamaqdan qaçınmaq və dürüst bir sonluq buraxmaq.",
+          "coreIdea": {
+            "idea": "Açıqlama emosional və məntiqi inqilab anıdır, istintaqın hər addımı haqqında uzun mühazirə deyil.",
+            "whyThisWay": "Oxucu özü tapmacanın hissələrini 80% birləşdirir, siz 3 əsas ipucunu bir flaşda toplayır və dərhal hərəkətin qiymətini təyin edir.",
+            "whyNotOther": "Detektiv 15 səhifəni monoton şəkildə oxucunun artıq gördüyü hər şeyi təkrarlamağa sərf edərsə, gərginlik kulminasiya nöqtəsində uçur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ekspozisiya tanış otaqda açarı çevirmək kimidir: bütün obyektlər dərhal yeni işıqda görünür. Hər bir kreslonun rəngini sadalamaq üçün 10 dəqiqə sərf etmək lazım deyil.",
+            "stepByStep": [
+              "3 ən güclü faktı toplayın (zəif olanları atın) və onları artan ardıcıllıqla düzün.",
+              "Kitabxanada təhlükəsiz nitq deyil, bir hərəkət və ya riskli tələ kimi məlumat verin.",
+              "Qısa bir dad səhnəsi buraxın (denouement): sağ qalanlar hansı qiymətə ödədilər?"
+            ],
+            "selfDiagnostic": "Detektivin son nitqini yoxlayın: məntiqi itirmədən onu yarıya endirmək olarsa, davam edin və kəsin.",
+            "quickDrill": "Detektivinizin həllini tam üç qısa sübut ifadəsinə və günahkarın bir reaksiyasına qədər azaldın."
+          },
+          "sections": [
+            {
+              "heading": "Həqiqətin qiyməti",
+              "body": [
+                "Ən güclü detektiv hekayələr və trillerlər təkcə “kim?” cavabı ilə deyil, həm də mənəvi seçimlə bitir: qəhrəman aşkar həqiqətlə nə edir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Mühazirə vs 3 fakt və qiymət",
+              "before": "Detektiv 1-ci fəsildən 14-cü fəslə qədər bütün hadisələri ətraflı danışdı və sonra günahkar sadəcə olaraq götürüldü.",
+              "after": "Masanın üstündə bilet, açarlar və cırıq vərəq uzanmışdı. \"Qatar on dəqiqə tez getdi\" dedi sakitcə. - Amma siz bu haqda zəngdən əvvəl də bilirdiniz. Qadın qapıya tələsmədi - üzüyü çıxarıb açarların yanına qoydu.",
+              "why": "Üç ipucunun qısa zərbəsi və təmkinli jest güclü emosional sonluq təmin edir."
+            }
+          ],
+          "mistakes": [
+            "Hər şeydən sonra yaramazın hərəkətlərini nəhəng monoloqla əsaslandırmaq artıq aydındır."
+          ],
+          "cheatsheet": [
+            "Açıqlamanın kulminasiya nöqtəsində 3-dən çox şok ipucu yoxdur.",
+            "“Kim?” cavabından sonra həqiqətin qiymətini göstərin."
+          ],
+          "checklist": [
+            "Yekun izahat qısa və dinamikdir",
+            "İflasın emosional nəticələri göstərilir"
+          ],
+          "exercise": {
+            "title": "Son klik",
+            "prompt": "Açıqlama səhnəsini (180-240 söz) yazın, məntiqi zərbəni tam üç detala yığın."
+          },
+          "quiz": {
+            "question": "Son ifşa səhnəsində nədən çəkinməlisiniz?",
+            "options": [
+              "Əsas Dəlilləri Bir araya gətirmək",
+              "Oxucuya artıq məlum olan səhnələrin çox səhifəli monoloqu ilə sonluğu çəkin",
+              "Həqiqətin emosional dəyərini göstərin"
+            ],
+            "explanation": "2-3 həlledici detalı olan dəqiq zərbə uzun mühazirədən daha güclü işləyir."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Xüsusi kurs: İnteraktiv tarix, RPG və qonaqlar",
+      "subtitle": "Kombinator partlayışı olmadan budaqlanma, sonlu dövlət maşınları və dünya bayraqları, ekoloji hekayələr və reaktiv barjlar",
+      "badge": "Oyun hekayəsi",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Budaqlanma və darboğazlar (Branch-and-Bottleneck)",
+          "summary": "Eksponensial mətn artımında (2^n) boğulmadan oyunçuya real azadlıq və nəticələr hissini necə vermək olar.",
+          "coreIdea": {
+            "idea": "Budaqlanma fanat kimi sonsuzluğa deyil, “muncuqlarda” qurulur: oyunçular yerli seçkilərdə sərbəst şəkildə ayrılırlar, lakin dəyişdirilmiş vəziyyətlə əsas süjet qovşaqlarında birləşirlər.",
+            "whyThisWay": "Büdcəyə və səylərə qənaət edirsiniz, lakin əsl oyunçu sahibliyi hissini qoruyursunuz: keçmiş seçimlər növbəti səhnənin tonunu, müttəfiqlərini və dəyərini dəyişir.",
+            "whyNotOther": "Əgər hər seçimi tamamilə yeni bir sətirdə budaqlasanız, 10 ikili seçimdən sonra 1024 müxtəlif sonluq yazmalı olacaqsınız."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir çay deltasını və ya ipdəki muncuqları təsəvvür edin: çay yataqları müxtəlif sahillərə ayrılır, qayıqları və yoldaşlarını dəyişir, lakin hər kəs bir böyük kulminasiya gölə axır - və ona müxtəlif yollarla üzmək.",
+            "stepByStep": [
+              "Əksər oyunçuların keçəcəyi 3-4 məcburi süjet nöqtəsini (\"darboğazları\") müəyyənləşdirin.",
+              "Düyünlər arasında məqsədə çatmaq üçün 2-3 mənalı yol verin (diplomatiya, hiyləgərlik, güc).",
+              "Konvergensiya nöqtəsində keçmiş seçimi reaktiv sıra və ya resurs dəyişikliyi ilə əks etdirdiyinizə əmin olun (seçim boş görünmür)."
+            ],
+            "selfDiagnostic": "Hər seçimi yoxlayın: ondan sonrakı üç seçimdən ən azı biri fərqlidir - personajın münasibəti, qiyməti / resursu və ya səhnənin həlli yolu? Yoxdursa, seçim yanlışdır.",
+            "quickDrill": "5 qovşaqdan ibarət bir araşdırma çəkin: Başlayın → 3 müxtəlif yanaşma → NPC reaksiyasının seçilmiş yanaşmadan asılı olduğu ümumi yaxınlaşma səhnəsi."
+          },
+          "sections": [
+            {
+              "heading": "Şrödingerin seçimi və yerli nəticələr",
+              "body": [
+                "Bəzən iki fərqli cavab eyni hadisəyə səbəb olur, lakin müttəfiqin münasibətini, məlumatını və ya mükafatını dəyişir. Əsas odur ki, cavab vermədən eyni sətri “seçim” kimi gizlətməyin."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Düyündə əks olunan filiala qarşı seçim illüziyası",
+              "before": "Seçim A: \"Mühafizəçiyə kömək et.\" Seçim B: Məhəl qoymayın. Hər iki halda mühafizəçi daha sonra eyni ifadəni deyir.",
+              "after": "Qapıdakı yaxınlaşma nöqtəsində: kömək etsəniz, mühafizəçi səssizcə yan girişin açarını verir; yanından keçsən, rüşvət və ya reputasiya yoxlamasını tələb edir.",
+              "why": "Süjet nöqtəsi ümumidir, lakin oyunçu hərəkətinin ağırlığını açıq şəkildə hiss edir."
+            }
+          ],
+          "mistakes": [
+            "Finala qədər kifayət qədər gücü olmayan ilk aktda sonsuz budaqlar istehsal etmək.",
+            "Oyunçuya tamamilə eyni cavabı verən üç cavab variantını verin NPC."
+          ],
+          "cheatsheet": [
+            "Filial → darboğaz arxitekturası 2^n-ni partlayışdan xilas edir.",
+            "Hər bir seçim tonu, biliyi, resursu və ya əlaqəni dəyişmək məcburiyyətindədir."
+          ],
+          "checklist": [
+            "Əsas çəngəllər idarə olunan süjet qovşaqlarına yaxınlaşır",
+            "Keçmiş seçimlər yaxınlaşma nöqtəsində nəzərəçarpacaq dərəcədə əks olunur"
+          ],
+          "exercise": {
+            "title": "Quest muncuq",
+            "prompt": "Mini-quest (200 söz) tərtib edin: başlanğıc, 3 fərqli yol və 3 reaksiya variantı ilə 1 ümumi nəticə NPC."
+          },
+          "quiz": {
+            "question": "Nə üçün hekayə dizaynında “budaqlar və darboğazlar” modeli istifadə olunur?",
+            "options": [
+              "Oyunçunun hər hansı seçim etməsinə tamamilə mane olmaq",
+              "Unikal filialların sayının eksponensial artımından qaçaraq seçkilərin azadlığını və nəticələrini qorumaq (2^n)",
+              "Doku yüklənməsini sürətləndirmək üçün"
+            ],
+            "explanation": "Yığılmış bayraqları nəzərə alaraq ümumi qovşaqlara yaxınlaşmaq hekayəni dərin və həqiqətən tam edir."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Sonlu dövlət maşınları (FSM) və dünya dövlət bayraqları",
+          "summary": "Modul dialoqlar, dəyişən şərtlər və reaktivlik: Ssenari müəllifi sistem memarı kimi necə düşünür.",
+          "coreIdea": {
+            "idea": "Nəhəng sərt replika ağacları əvəzinə, müasir oyun hekayəsi dünya bayraqlarını (Dövlət Maşınları) saxlayır və şərtlərə uyğun olaraq qısa modul bloklardan dialoq toplayır.",
+            "whyThisWay": "`FactionTrust >= 5` kimi bir bayraq bütün şəhərə yüzlərlə filialı yenidən yazmadan oyunçuya yeni şəkildə reaksiya verməyə imkan verir.",
+            "whyNotOther": "Məntiqi dəyişənlər olmadan yalnız xətti mətndə saxlayırsınızsa, oyunun ortasında NPC şəhərlərini saxladıqdan sonra onları qərib kimi salamlamağa başlayın."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dövlət maşını yaddaşı olan svetofor kimidir: NPC cari vəziyyətini (\"sakit\", \"şübhəli\", \"düşmən\", \"müttəfiq\") bilir və yalnız aydın hadisələrə əsaslanaraq onlar arasında keçid edir.",
+            "stepByStep": [
+              "Layihə dəyişənlərinin aydın lüğətini yaradın (məsələn, SQLite cədvəlində: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "NPC açarının etibarlı vəziyyətlərini və keçid tetikleyici hadisələrini təsvir edin.",
+              "Hər bir vəziyyət üçün qısa modul replika əlavələri yazın."
+            ],
+            "selfDiagnostic": "Təsəvvür edin ki, oyunçu axtarışı tərs qaydada tamamladı (əvvəlcə sübut tapdı, sonra müştəri ilə danışdı). Bunun üçün uyğun bir ip varmı?",
+            "quickDrill": "3 ştatda bir taciri təsvir edin (`neytral`, `etibarlı`, `düşmən`): keçid triggeri + hər biri üçün 1 salamlama işarəsi."
+          },
+          "sections": [
+            {
+              "heading": "Ardıcıllıq, yalnız bir ağac deyil",
+              "body": [
+                "Bayraqları yığcam və mənalı şəkildə saxlayın: 200 təsadüfi `flag_42` deyil, oxuna bilən vəziyyətlər (`BridgeDestroyed = true`, `CompanionTrust = 3`). Bu, sizi sınaq zamanı səhvlərdən xilas edir və redaktə etməyi asanlaşdırır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Statik NPC vs maşının vəziyyəti",
+              "before": "Mühafizəçi həmişə: “İçəri gir, səyyah, heç bir səs-küy salma”.",
+              "after": "DEFAULT: “Gir, səs-küy salma” | ƏGƏR Siqnal=true: \"Dayan! Siqnalı kim verdi? | SavedCaptain=true: \"Qapılar sizin üçün həmişə açıqdır.\"",
+              "why": "Dünya oyunçunun hərəkətlərini xatırladığı üçün canlı hiss edir."
+            }
+          ],
+          "mistakes": [
+            "Daha sonra heç bir yerdə yoxlanılmayan dəyişənlər yaradın."
+          ],
+          "cheatsheet": [
+            "FSM = Dövlətlər + Keçid Tətikləri + Şərti Replikalar.",
+            "Tapşırıqların \"yanlış\" sırasını yoxlayın."
+          ],
+          "checklist": [
+            "Hər bir açar bayrağın aydın adı və yoxlama yeri var",
+            "Söhbətdən əvvəl oyunçunun əşyanı tapması halı nəzərə alınır"
+          ],
+          "exercise": {
+            "title": "Xarakterli pulemyot",
+            "prompt": "NPC axtarışı üçün keçid cədvəli hazırlayın: 3 dövlət, 2 bayraq və 3 qısa təbrik."
+          },
+          "quiz": {
+            "question": "Niyə biz oyun ssenarisində sonlu dövlət maşınlarından (FSM) və dünya dövlət bayraqlarından istifadə edirik?",
+            "options": [
+              "Bütün dialoqları musiqi ilə əvəz etmək",
+              "Dünya/münasibət dəyişikliklərini izləmək və nəhəng ağacları olmayan uyğun replikaları dinamik şəkildə seçmək",
+              "Oyunu bütün dillərə avtomatik tərcümə etmək"
+            ],
+            "explanation": "Dövlətlər və dəyişənlər dünyanı reaktiv edir və böyük ssenarilərin saxlanmasını xeyli asanlaşdırır."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Ətraf mühitə görə hekayələr: bir söz olmayan hekayə",
+          "summary": "İrfan və dramın səssiz daşıyıcısı kimi məkan, işıq, izlər və obyektlərin düzülüşü.",
+          "coreIdea": {
+            "idea": "Oyunlarda ən yaxşı hekayə çox vaxt dialoq olmadan oxunur: toxunulmamış çayın yanında çevrilmiş bir stul üç ekranlı qeyddən daha çox şey deyir.",
+            "whyThisWay": "Oyunçu məkanı araşdıraraq öz nəticələrini çıxarır və özünü mühazirə dinləyicisi deyil, kəşfiyyatçı kimi hiss edir.",
+            "whyNotOther": "Dünyanın bütün tarixini uzun, məcburi dialoqlara və sürüşmələrə köçürsəniz, bir çox oyunçu sadəcə mətni klikləyir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ətraf mühitin nağılları otaqda məhkəmə tibb işçisinin işidir: toz, işıq, cızıqlar və vəziyyətin özü fəlakətdən bir dəqiqə əvvəl ssenari təşkil edir.",
+            "stepByStep": [
+              "Otağın mikrohekayəsini bir cümlə ilə tərtib edin (məsələn: “o getməyə tələsirdi, ancaq bir şəkil çəkə bildi”).",
+              "Mətn olmadan aydın oxuna bilən 3 fiziki ipucu/təfsilatı seçin.",
+              "Bir “cazibə nöqtəsi” (işıq şüası, ziddiyyətli rəng) əlavə edin ki, göz hekayənin özünü tapsın."
+            ],
+            "selfDiagnostic": "Bütün qeydləri silməklə yeri təsvir edin və NPC: kənar oxucu burada nə baş verdiyini təxmin edə bilərmi?",
+            "quickDrill": "Bir sətir mətn olmadan tələsik evakuasiya hekayəsini izah edən tərk edilmiş xəstəxana otağı üçün 3 mövzu detalı yaradın."
+          },
+          "sections": [
+            {
+              "heading": "Kosmosun üç qaydası",
+              "body": [
+                "Səviyyəli dizayner və ssenarist üçün xüsusi texnikalar:"
+              ],
+              "bullets": [
+                "Vəziyyətin kontrastı: yandırılmış dəhlizdə təmiz uşaq oyuncağı.",
+                "Gözə rəhbərlik: işıq, izlər, səpələnmiş kağızlar oxlar olmadan marşrutu göstərir.",
+                "Qeyd sadəcə tortun üzərindəki buzlanmadır: o, ad və ya emosiya əlavə edir, lakin artıq görünənləri təkrarlamır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sözsüz səhnəyə qarşı qeyddə mühazirə",
+              "before": "Qeyd: “Dünən düşmənlər hücuma keçdi, hamı qorxdu, nahardan çıxdı və tez zirzəmiyə qaçdı.”",
+              "after": "Stolun üstündə iki boşqab qurudulmuş şorba və çevrilmiş tabure var. Masadan zirzəminin açıq lyukuna qədər, ilgəkdə bir tutam şərflə nəm cığır uzanır.",
+              "why": "Oyunçu qaçış sürətini və istiqamətini dərhal özü oxuyur."
+            }
+          ],
+          "mistakes": [
+            "Kodeksdə uzun təsviri ilə açıq-aydın vizual səhnəni təkrarlayın."
+          ],
+          "cheatsheet": [
+            "Əvvəlcə 3 mövzu izi → sonra (lazım olduqda) 2-3 sətirlik qısa qeyd."
+          ],
+          "checklist": [
+            "Otaq qeydlər olmadan da mikro hekayə danışır",
+            "İşıq və izlər təbii olaraq oyunçunun gözünü istiqamətləndirir"
+          ],
+          "exercise": {
+            "title": "Qeydləri olmayan otaq",
+            "prompt": "İki sakin arasındakı münaqişənin 4 obyektdən istifadə etməklə asanlıqla həll oluna biləcəyi oyun otağını (150-200 söz) təsvir edin."
+          },
+          "quiz": {
+            "question": "Ekoloji hekayənin əsas gücü nədir?",
+            "options": [
+              "Səs və musiqini tamamilə əvəz edir",
+              "Oyunçu özü hekayəni obyektlər, izlər, işıq və məkan vasitəsilə oxuyur - məcburi mühazirələr olmadan",
+              "Bu, mümkün qədər uzun gündəliklər yazmağa imkan verir"
+            ],
+            "explanation": "Kosmos hekayəni dərhal çatdırır və oyunçunu müşahidəçi və kəşfiyyatçı kimi cəlb edir."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (jet replikaları) və qısa kod",
+          "summary": "Təkrarlanan döyüş/gündəlik qışqırıqlar üçün maksimum xarakteri 3-6 sözə necə daxil etmək və irfan girişlərini oxunaqlı etmək olar.",
+          "coreIdea": {
+            "idea": "Qabıqlar tez-tez səslənir, bu o deməkdir ki, hər bir xətt son dərəcə qısa, xarakterik olmalıdır və dünyanın vəziyyətinə uyğun dəyişikliyə malik olmalıdır.",
+            "whyThisWay": "Qısa, ifadəli qabıq AI xarakterini canlandırır və oyunu aşağı salmadan atmosferi gücləndirir.",
+            "whyNotOther": "Mühafizəçi hər 20 saniyədən bir eyni uzun ifadəni desə, oyunçu dərhal yorulacaq və immersionu itirəcək."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Qabıq arxa fonda fırça vuruşuna bənzəyir: hər kirpiği çəkməyə ehtiyac yoxdur, sizə hava və təhlükə ilə dəyişən canlı, dəqiq rəng lazımdır.",
+            "stepByStep": [
+              "Tətiklər şəbəkəsi yaradın (boş / xəbərdarlıq / döyüş / döyüş sonrası / yağış / aşağı_sağlamlıq).",
+              "Darıxdırıcı təkrarlardan qaçmaq üçün hər bir tətik üçün 3 fərqli variant yazın (hər biri 6-8 sözə qədər).",
+              "Səs sınağı keçirin: Oxucu veteranın nitqini natiqin adı olmadan işə qəbul edilmiş nitqdən ayıra bilərmi?"
+            ],
+            "selfDiagnostic": "Təsəvvür edin ki, axşam saatlarında 15 dəfə qabıqlarınızı eşitmisiniz: həddindən artıq iddialılıq və ya uzunluq səbəbindən qıcıqlanmaya səbəb olur?",
+            "quickDrill": "Muzdlu və əsəbi sehrbazın şagirdi üçün \"sakit növbə\", \"həyəcan\" və \"vəzifə qayıtmaq\" üçün hər biri 2 qısa barja yazın."
+          },
+          "sections": [
+            {
+              "heading": "Kodeksin qızıl standartı (oyundaxili qeydlər)",
+              "body": [
+                "Kodeks hər bir kartda quru bir dərslik paraqrafı deyil, aydın müəllif səsi (sifariş, şikayət, resept, təmir hesabı), 2-4 qısa abzas və bir konkret detal olduqda məmnuniyyətlə oxunur."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Üzü olmayan qabıq və şərt altında xarakter",
+              "before": "Mühafizə: \"Mən bir şey eşidirəm. Gedim orada nə baş verdiyini yoxlayacağam, bəlkə düşməndir.\"",
+              "after": "BOŞ: “Çəkmələr yenidən sızır...” | XƏBƏRDARLIQ: \"Hey! Məşəli kim söndürdü? | Xəbərdarlıqdan Sonra: \"Siçovullar. Siçovullar kimi. Bəlkə…”",
+              "why": "Hər bir sətir 2-5 sözə sığar, lakin dərhal canlı, yorğun bir insanı çəkir."
+            }
+          ],
+          "mistakes": [
+            "Tez-tez tetikleyici (təkrarlardan ani yorğunluq) üçün qabığın yalnız 1 versiyasını yazın."
+          ],
+          "cheatsheet": [
+            "Qabıq: 2–7 söz · 3+ variasiya · AI/dünya vəziyyətindən asılıdır.",
+            "Kod: həmişə dünyada yaşayan müəllifin adından."
+          ],
+          "checklist": [
+            "Hər ümumi tətik üçün ən azı 3 variant yazılır",
+            "Müxtəlif arxetiplərin cavabları ritm və lüğətdə fərqlənir"
+          ],
+          "exercise": {
+            "title": "Barque Paketi",
+            "prompt": "Bir parlaq xarakter üçün 3 vəziyyət (sakitlik, narahatlıq, iz itkisi) üçün qabıqların 2 variantını yazın."
+          },
+          "quiz": {
+            "question": "Oyun hekayəsində qabıq nədir?",
+            "options": [
+              "10 dəqiqəlik uzun fon videosu",
+              "Qısa reaktiv cavab NPC oyun vəziyyəti və ya hadisə ilə işə salındı",
+              "Əşyanın bütün xüsusiyyətlərinin məcburi təsviri"
+            ],
+            "explanation": "Qabıqlar AI-nin mexaniki vəziyyətlərini xarakterin xarakteri ilə əlaqələndirən qısa situasiya qışqırıqları və ifadələrdir."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Kitabın üz qabığı və ya mağaza səhifəsi üçün qısa satış nüsxəsi (100-180 söz) baş qəhrəmanı, münaqişəni və sonluğu pozmadan təqdim edir.",
       "whyItMatters": "Oxucunun birinci səhifəni açıb-açmayacağına qərar verir - süjetin xülasəsi deyil, çəngəl və intriqa üzərində işləyir.",
       "example": "Baş qəhrəman + adi dünyanın pozulması + mərkəzi təhlükə + kəskin son xətt dilemması."
+    },
+    "term-diegesis": {
+      "term": "Diegez",
+      "definition": "Qəhrəmanların yaşadığı uydurma dünyanın özündə məkan, zaman və hadisələrin məcmusudur.",
+      "whyItMatters": "Danışanın xarici səsi ilə personajların daxili hekayələri (çərçivə kompozisiyaları, əfsanələr, yuxular) arasında fərq qoymağa kömək edir.",
+      "example": "Ekstradiegetik müəllif çərçivəsi → qəhrəmanın yanğın ətrafındakı intradiegetik hekayəsi."
+    },
+    "term-genette-focalization": {
+      "term": "Fokallaşdırma (üç Genette rejimi)",
+      "definition": "Məlumatın məhdudlaşdırılması rejimi: rəvayətçinin qrammatik şəxsiyyətindən asılı olmayaraq “kim görür və hiss edir” sualına cavab verir.",
+      "whyItMatters": "Təsadüfi \"baş yarışını\" aradan qaldırır və sirr və empatiyanı dəqiq dozada verməyə imkan verir.",
+      "example": "Sıfır (hər şeyi bilmək), daxili (bir xarakter) və xarici (obyektiv kamera)."
+    },
+    "term-fid": {
+      "term": "Dolayı nitq (FID)",
+      "definition": "Dırnaq işarəsi və giriş sözü olmadan personajın lüğətini, intonasiyasını və suallarını mənimsəyən 3-cü şəxsdəki rəvayət.",
+      "whyItMatters": "Obyektiv mənzərəni və qəhrəmanın canlı şüurunu birləşdirərək məsafəni və lazımsız filtr fellərini aradan qaldırır.",
+      "example": "“Qonaqlar, əlbəttə ki, bir saat əvvəl gəliblər, onlardan kim soruşdu?"
+    },
+    "term-analepsis": {
+      "term": "Analepsis (flashback)",
+      "definition": "Povestin cari süjet xəttindən əvvəl baş vermiş hadisəyə müvəqqəti qayıdışı.",
+      "whyItMatters": "Oxucunun sualı yetişəndə ​​qəhrəmanın motivini və ya travmasını aşkar etməyə imkan verir: \"niyə belə etdi?\"",
+      "example": "Həqiqi səhnədəki yanma qoxusunun səbəb olduğu yanğına qısa bir dönüş."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsis",
+      "definition": "Hadisələr gəlməmişdən əvvəl gələcək nəticəni ortaya qoyan hekayənin irəliyə qısa bir nəzər salması.",
+      "whyItMatters": "Güclü bir sual yaradır: \"bu, necə oldu?\" və səhnəyə qaçılmazlıq toxunuşu verir.",
+      "example": "\"O, bu açarın öz hüceyrəsini açacağını bilmirdi.\""
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Ethos, Pathos və Logos",
+      "definition": "Aristotelə görə inandırmanın üç sütunu: müəllifə güvən (ethos), emosional reaksiya (pathos) və faktların məntiqi (loqos).",
+      "whyItMatters": "Balanslaşdırılmış mətn manipulyasiyaya sığışmadan ağlı, vicdanı və hissi eyni anda inandırır.",
+      "example": "Praktiki təcrübə (ethos) + şəhər statistikası (loqos) + bir ailənin tarixi (pafos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimme",
+      "definition": "Aşkar ümumi müqəddimənin buraxıldığı və oxucu tərəfindən müstəqil şəkildə tamamlandığı qısaldılmış sillogizm.",
+      "whyItMatters": "Mübahisəni qısa, enerjili və cəlbedici edir.",
+      "example": "\"Biz planlaşdırma görüşlərini yarıya endirəcəyik, əks halda komanda yayda yanacaq.\""
+    },
+    "term-toulmin": {
+      "term": "Toulmin modeli",
+      "definition": "Praktiki arqumentin 6 hissəli konturları: tezis, səbəblər, zəmanət, dəstək, ixtisas və istisna.",
+      "whyItMatters": "Tezisi tənqiddən qoruyur, onun tətbiqi imkanlarının real sərhədlərini göstərir.",
+      "example": "“Aydın texniki spesifikasiyası (imtina) olan tapşırıqlarda hibrid cədvəl dövriyyəni azaldır... İstisna növbəli komandalardır.”"
+    },
+    "term-strawman": {
+      "term": "Saman adam",
+      "definition": "Rəqibin mövqeyinin təkzib edilməsini asanlaşdırmaq üçün absurd ifrat həddə qədər təhrif edildiyi məntiqi yanlışlıq.",
+      "whyItMatters": "Düşünən oxucunun müəllifə olan inamını (etikası) məhv edir.",
+      "example": "Çevik saatlarla bağlı sorğuları “heç işləməmək tələbi” kimi yenidən tərtib edin."
+    },
+    "term-bvt": {
+      "term": "Xoşxassəli pozuntu (BVT)",
+      "definition": "Yumorun psixoloji mexanizmi: vəziyyət eyni zamanda adi normanı pozur və özünü təhlükəsiz hiss edir.",
+      "whyItMatters": "Qırılmış zarafatları dəqiq düzəltməyə imkan verir - kontrastı artırın və ya məsafəni tənzimləyin.",
+      "example": "Öz yöndəmsizliyi və ya bürokratiyanın zərif satirası haqqında özünə ironiya."
+    },
+    "term-rule-of-three": {
+      "term": "Üçlüyün qaydası (komediya)",
+      "definition": "Ritmik üç: ilk iki element bir naxış qurur, üçüncüsü onu qəfil pozur.",
+      "whyItMatters": "Gərginliyi yaratmaq və gözlənilmədən sona çatdırmaq üçün kifayət qədər minimal struktur.",
+      "example": "\"İlin məqsədləri: Yapon dilini öyrənin, marafon qaçın və nəhayət bir az yatın.\""
+    },
+    "term-comic-irony-timing": {
+      "term": "Komediya vaxtı (hər səhifə üçün)",
+      "definition": "Abzas fasiləsi, qısa jest və ya ifadənin uzunluğunu dəyişdirərək punchline əvvəl fasilənin ritminə nəzarət edin.",
+      "whyItMatters": "Həm komediya (yöndəmsiz qarşılaşma), həm də ironik kontrast üçün işləyir.",
+      "example": "Uzun bir sürətlənmədən sonra qısa bir xətt fasilə yaradır və zərbəni gücləndirir."
+    },
+    "term-fair-play": {
+      "term": "Fair play (Fair Play)",
+      "definition": "Dedektiv müqavilə: tapmacanın məntiqi həlli üçün lazım olan bütün sübutlar əvvəlcədən oxucuya təqdim olunur.",
+      "whyItMatters": "Sonda aldatmaqdansa, intellektual həzz hissi verir.",
+      "example": "2-ci fəsildə mis yonqarları tapın və onları sona qədər ev əşyaları kimi izah edin."
+    },
+    "term-clue-camouflage": {
+      "term": "Kamuflyaj sübutu",
+      "definition": "Əhəmiyyətli bir fiziki təfərrüatı ən çox görünən yerdə - emosional mübahisənin içərisində və ya ev siyahılarının ortasında gizlətmək.",
+      "whyItMatters": "Detektivin tam dürüstlüyünü qoruyaraq, detalın süni “vurğulanmasını” aradan qaldırır.",
+      "example": "Sarı yaylıq palto və uşaq çiyin bıçağı arasında ikinci maddə kimi qeyd olunur."
+    },
+    "term-info-asymmetry": {
+      "term": "İnformasiya asimmetriyası",
+      "definition": "Oxucu, müəllif və personaj arasındakı bilik miqdarındakı fərq sirr və şübhə arasındakı əsas qapaqdır.",
+      "whyItMatters": "Oxucu < Qəhrəman tapmaca verir; Oxucu > Qəhrəman “masanın altında bomba” verir (görüş).",
+      "example": "Qəhrəman götürməzdən əvvəl stəkanda olan zəhəri oxucuya göstərin."
+    },
+    "term-syllabo-tonic": {
+      "term": "Syllabo-tonik",
+      "definition": "Müəyyən sayda hecaları və vurğulanmış və vurğulanmamış mövqelərin (dayanların) müntəzəm növbəsini birləşdirən versifikasiya sistemi.",
+      "whyItMatters": "Ayənin tanınan ritmik nəbzini yaradır (iamb, trochee, dactyl, amphibrach, anapest).",
+      "example": "Iambic: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Caesura",
+      "definition": "Poetik xətt daxilində sabit ritmik pauza.",
+      "whyItMatters": "Sayğacın monoton addımını pozur və ifadəli nəfəs verir.",
+      "example": "\"Kədərli vaxtdır! || Gözlərin cazibəsi!"
+    },
+    "term-enjambment": {
+      "term": "Köçürmə (köçürmə)",
+      "definition": "Yarımçıq qalmış sintaktik frazanın bir poetik misradan digərinə köçürülməsi.",
+      "whyItMatters": "Sürətlənmə, qırılma hissi yaradır və yeni sətirin əvvəlində sözü vurğulayır.",
+      "example": "\"Bir addım atdı və dalğanın qırıldığı kənarda dondu.\""
+    },
+    "term-assonance": {
+      "term": "Assonans",
+      "definition": "Qonşu sözlərdə eyni və ya oxşar saitlərin təkrarına əsaslanan səs yazısı.",
+      "whyItMatters": "Xəttin akustik melodiyasını və əhvalını təyin edir (uzunluq, sönüklük, işıq).",
+      "example": "“O/u” təkrarı alovlanan axşam tembrini yaradır."
+    },
+    "term-alliteration": {
+      "term": "Alliterasiya",
+      "definition": "Qonşu sözlərdə eyni və ya əlaqəli samit səslərin təkrarlanması (xüsusilə başlanğıcda).",
+      "whyItMatters": "Təsvirə fiziki bir quruluş verir - xışıltı, ildırım, zəng və ya zərbə.",
+      "example": "“Şəhərin üzərində tufan qopur”."
+    },
+    "term-metonymy": {
+      "term": "Metonimiya",
+      "definition": "Həqiqi bitişikliyə əsaslanaraq bir anlayışı digəri ilə əvəz etmək (müəllif ↔ kitab, otaq ↔ insanlar).",
+      "whyItMatters": "Sözləri saxlayır və klişelər olmadan məcazi dəqiqlik verir.",
+      "example": "“Bütün zal ayağa qalxdı”, “Çexovu oxuyuram”."
+    },
+    "term-bottleneck": {
+      "term": "Darboğaz (Budaq və Darboğaz)",
+      "definition": "Keçmiş qərarların bayraqlarını nəzərə alaraq pulsuz yerli filialların ümumi qovşaqlara birləşdiyi interaktiv süjetin arxitekturası.",
+      "whyItMatters": "Azadlıq hissini qoruyarkən layihəni eksponensial artımdan (2^n) qoruyur.",
+      "example": "Qalaya girməyin üç yolu müxtəlif müttəfiqlərlə taxt otağında birləşir."
+    },
+    "term-fsm": {
+      "term": "Sonlu dövlət maşını (FSM)",
+      "definition": "Dünya dövlət modeli və ya NPC, burada rejimlər arasında keçidlər (sakit/həyəcan/müttəfiq) aydın tetikler və bayraqlarla müəyyən edilir.",
+      "whyItMatters": "Dünyanın yüzlərlə dublikat filialı olmadan oyunçunun hərəkətlərini inandırıcı şəkildə xatırlamağa imkan verir.",
+      "example": "ƏGƏR CityAlert=true → gözətçi adi salamı axtarışa çevirir."
+    },
+    "term-bark": {
+      "term": "qabıq",
+      "definition": "Oyun hadisəsi və ya dünya vəziyyəti ilə tətiklənən qısa reaktiv cavab NPC (adətən 2-7 söz).",
+      "whyItMatters": "Oyunu dayandırmadan personajları dinamik şəkildə canlandırır.",
+      "example": "\"Hey! Məşəli kim söndürdü? / \"Çəkmələr yenə sızır...”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Telefonun ekranını işıqlandıran bir mətn: \"O, artıq buradadır\".\""
       ],
       "explanation": "Kamera daxili xatirələri və ya mücərrəd “təəssüfləri” çəkə bilməz — ekran işində hər şey görünən hərəkətə, səsə və dialoqa çevrilməlidir."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Fokalizasiya təmizliyi",
+      "question": "Hansı cümlədə A qəhrəmanının bir daxili fokalizasiyası daxilində “baş atlamasına” icazə verilir?",
+      "options": [
+        "\"A gördüm B yumruqlarını sıxıb pəncərəyə tərəf döndü.\"",
+        "\"A mübahisədə qalib gəldiyinə əmin idi, lakin B artıq sabah səhər gizli şəkildə komandanı tərk etmək qərarına gəldi.\"",
+        "\"B quru cavab verdi və açarları stolun üstünə qoydu.\"",
+        "\"Düşüncə B-nin səsi çox zərif səsləndi.\""
+      ],
+      "explanation": "Daxili fokallaşdırma A gizli fikirlərin B-yə birbaşa əlaqəsini qadağan edir - onları yalnız xarici əlamətlərlə təxmin etmək olar."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Düzgün olmayan birbaşa danışma",
+      "question": "Hansı ifadə dolayı nitqin (FID) təmiz nümunəsidir?",
+      "options": [
+        "“O, düşündü: “Mən bu görüşlərdən çox yoruldum!”",
+        "\"O, görüşlərdən çox yorulduğunu düşünürdü.\"",
+        "\"Yenə bir görüş. Əlbəttə, qovluqların rəngi haqqında iki saatlıq söhbət olmasa, ofis mütləq dağılacaq.\"",
+        "\"Müdir iclasın başladığını elan etdi.\""
+      ],
+      "explanation": "FID giriş sözlərini və dırnaq işarələrini silərək personajın ironiyasını və intonasiyasını 3-cü şəxs daxilində tamamilə çatdırır."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Toulmin modeli: rezervasiya və istisna",
+      "question": "Niyə onlar Tulminin arqumentasiya modelinə Qualifier və Rebuttal əlavə edirlər?",
+      "options": [
+        "Mətni daha az aydın və uzun etmək üçün",
+        "Tezisin tətbiqi sərhədlərini vicdanla müəyyən etmək və tənqidçinin aşkar etirazlarını əvvəlcədən bağlamaq",
+        "Sübutları tamamilə rədd etmək"
+      ],
+      "explanation": "İmtina və istisnalar etibarlılığı (etikası) artırır və tezisi əks nümunə ilə asan təkzibdən qoruyur."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Post hoc xətası",
+      "question": "\"İşarəni dəyişdirdikdən sonra mağazanın gəliri artdı, bu da yeni işarənin satışları ikiqat artırması deməkdir.\" Bu nə səhvdir?",
+      "options": [
+        "Anapaest",
+        "Post hoc ergo propter hoc (nəticədə vasitələrdən sonra)",
+        "Sinekdoxa"
+      ],
+      "explanation": "Zaman ardıcıllığı özlüyündə səbəbiyyəti sübut etmir - mövsüm, endirimlər və ya reklam buna təsir edə bilərdi."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Zarafat niyə alınmadı",
+      "question": "Komediya səhnəsi tamamilə mülayim oldu və məni güldürmədi. BVT modelinə görə ən çox nə pozulur?",
+      "options": [
+        "Mətndə bir neçə nida işarəsi var",
+        "Normanın nəzərəçarpacaq dərəcədə pozulması və ya gözləntilərin pozulması yoxdur - hər şey çox düzgün və proqnozlaşdırıla biləndir",
+        "Hava təsviri kifayət qədər uzun deyil"
+      ],
+      "explanation": "Gözləntiləri pozmadan tam təhlükəsizlik adi darıxdırıcı bir ifadə kimi qəbul edilir."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Punchline mövqeyi",
+      "question": "Üç qaydasının hansı variantı sintaktik cəhətdən daha dəqiqdir?",
+      "options": [
+        "\"Onun ən sevimli işləri nahara qədər yatmaq, kitab oxumaq və səyahət etməkdir.\"",
+        "\"Onun sevimli işləri səyahət etmək, klassikləri oxumaq və nahara qədər inamla yatmaqdır.\"",
+        "\"Yorğun olduğu üçün nahara qədər yatmağı sevir, səyahət etməyi və oxumağı sevir.\""
+      ],
+      "explanation": "İki \"düzgün\" nöqtə bir gözlənti təşkil edir və gözlənilməz üçüncü nöqtə nöqtədən əvvəl ən sonunda yerləşdirilir."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Fair Play Müqavilə",
+      "question": "Hansı detektiv sonluğu Fair Play prinsipinə sadiq qalır?",
+      "options": [
+        "Hadisəni törədənin qurbanın adı çəkilməyən qardaşı olduğu üzə çıxır.",
+        "Həll gündəlik səhnələrdə daha əvvəl parlayan və qəhrəman tərəfindən yanlış şərh edilən 3 fiziki detala əsaslanır.",
+        "Dedektiv peyğəmbərlik yuxusu sayəsində qatili təxmin edir"
+      ],
+      "explanation": "Bütün zəruri faktlar əvvəlcədən təqdim olunur - oxucunun tapmacanı tamamlamaq üçün bərabər şansı var."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Hitchcock düsturu",
+      "question": "Gərginliyi anlıq sürprizdən nə fərqləndirir?",
+      "options": [
+        "Münaqişənin tam olmaması",
+        "Qəhrəmanın hələ bilmədiyi bir təhlükə oxucuya əvvəlcədən aşkar edilmişdir.",
+        "Heç bir ipucu olmayan gizli sonluq"
+      ],
+      "explanation": "Oxucunun informasiya üstünlüyü qarşıdurma anına qədər gərginliyi saxlayır."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Ölçü",
+      "question": "U - U - U - (hər 2-ci hecada vurğulanır) vurğu nümunəsinə hansı poetik sayğac uyğun gəlir?",
+      "options": [
+        "Trochee",
+        "İambik",
+        "Daktil"
+      ],
+      "explanation": "İambik ikinci hecada vurğu olan iki hecalı ayaqdır (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Bağlama funksiyası",
+      "question": "Ən çox hansı effekt mənalı tıxanma verir (ibarəni yeni sətirə köçürmək)?",
+      "options": [
+        "Ritmi tamamilə dayandırır və oxucunu yuxuya verir",
+        "Hərəkəti sürətləndirir və sətir fasiləsindən sonra sözə semantik vurğu verir",
+        "Şeir boyu qafiyəni əvəz edir"
+      ],
+      "explanation": "Sətir fasiləsi qısa fasilə yaradır və köçürülmüş sözə çəki əlavə edir."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Serialın birinci cildinin finalı",
+      "question": "Kitab seriyasının birinci cildini yekunlaşdırmağın ən yaxşı yolu hansıdır?",
+      "options": [
+        "Heç bir nəticəsi olmayan, kəskin döyüşün ortasında hərəkəti kəsmək",
+        "Cildin əsas konfliktini tamamilə bağlayın və onun birbaşa nəticəsi kimi ikinci cildin məsələsini açın",
+        "Bütün hekayə xətlərini açıq buraxın"
+      ],
+      "explanation": "Oxucu ilk kitabdan tam zövq alır və davamını izləməyə həvəslənir."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Nəsrin ekrana gətirilməsi",
+      "question": "Bir personajın daxili düşüncələrinin mürəkkəb abzasını film ssenarisinə uyğunlaşdırarkən onu nə etmək lazımdır?",
+      "options": [
+        "Tamamilə kursivlə qeydin içərisinə daxil edin",
+        "Hisslərin mahiyyətini görünən hərəkətə, fasiləyə, obyektlərin kontrastına və ya səsə çevirin",
+        "Paraqrafı boş səhifə ilə əvəz edin"
+      ],
+      "explanation": "Kino görünən və eşidilən obrazlar vasitəsilə daxili həyatı ifadə edir."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Detektiv məclis",
+      "question": "Nə üçün detektivdə cinayətin gizli süjetini dəqiqə-dəqiqə ayrıca təsvir etməlisiniz?",
+      "options": [
+        "Onu tamamilə birinci fəslə daxil etmək üçün",
+        "Alibidəki boşluqları aradan qaldırmaq və istintaqın süjetində dürüst izləri dəqiq yerləşdirmək",
+        "Əlyazmanın uzunluğunu artırmaq üçün"
+      ],
+      "explanation": "Cinayətin möhkəm xronologiyası sübutların ədalətli və ardıcıl bir yol izləməsini təmin edir."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Canlı sorğu-sual",
+      "question": "Detektiv soruşanda və şahid itaətkarlıqla cavab verəndə niyə dindirmə səhnəsi düz görünür?",
+      "options": [
+        "Ofis divarlarının kifayət qədər uzun təsviri yoxdur",
+        "Məqsədlərin toqquşması yoxdur: şübhəli öz versiyasını müdafiə etmir və təşəbbüsü ələ keçirmir",
+        "Səhnədə çox az nida işarəsi var"
+      ],
+      "explanation": "Əsl sorğu-sual, gizli təfərrüatlar və təşəbbüs dəyişikliyi ilə hədəflərin duelidir."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Quest strukturu",
+      "question": "1000 sonluq yazmadan böyük RPG-questdə oyunçuya real seçim hissini necə vermək olar?",
+      "options": [
+        "Nəticələrdə bütün cavab variantlarını eyni edin",
+        "Bayraqlarla keçmiş seçimləri xatırlayaraq və onları ümumi qovşaqlarda əks etdirərək \"filiallar və darboğazlar\" modelindən istifadə edin.",
+        "Bütün dialoqları tamamilə silin"
+      ],
+      "explanation": "Yığılmış vəziyyəti nəzərə alaraq filialların yaxınlaşması skriptin reaktivliyini və idarə olunan həcmini saxlayır."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Ətraf mühitə görə hekayələr",
+      "question": "Hansı variant ekoloji hekayəni daha yaxşı təsvir edir?",
+      "options": [
+        "Otağa girməzdən əvvəl uzun, məcburi 5 səhifəlik ensiklopediya",
+        "İki toxunulmamış boşqab, aşmış stul və açıq zirzəmi lyukuna gedən yaş cığır",
+        "“Burada dəhşətli döyüş baş verdi” işarəsi"
+      ],
+      "explanation": "Kosmosdakı fiziki izlər dərhal bir söz olmadan hekayə yaradır."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Kövrək vizual təfərrüat klişelər olmadan zamanın keçməsini çatdırır."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Baş yarışı və fokalizasiya pozğunluqlarını tutun",
+      "skillLabel": "Fokallaşdırma",
+      "instruction": "Əsas xarakter Oleqin daxili fokalizasiyasını pozan bütün fraqmentləri qeyd edin. Təmiz müşahidələri qeyd etməyin.",
+      "summaryRule": "Daxili fokalizasiya ilə bir səhnə daxilində biz yalnız bir personajın gözü ilə dünyanı görürük - digər insanların düşüncələrinə yalnız jestlər və sözlər vasitəsilə daxil olmaq mümkündür.",
+      "segments": {
+        "s1": {
+          "text": "Oleq qovluğu stolun üstündən uzatdı."
+        },
+        "s2": {
+          "text": "Müfəttiş xəlvəti qərar verdi ki, sabah Oleqi işdən çıxaracaq.",
+          "reason": "Oleqin optikası zədələnib: o, müfəttişin məxfi qərarlarını oxuya bilmir.",
+          "fix": "Müfəttiş qovluğu da açmadı və yorğun halda saatına baxdı."
+        },
+        "s3": {
+          "text": "Pəncərədən kənarda yaş tramvay səs-küy salırdı."
+        },
+        "s4": {
+          "text": "Oleqin yanaqları solğunlaşdı və göz bəbəkləri daraldı.",
+          "reason": "Qəhrəman güzgüsüz yanaqlarının rəngini və göz bəbəklərinin ölçüsünü görə bilmir.",
+          "fix": "Məbədlərdə bir vuruş oldu və xurma istər-istəməz yaxasına çatdı."
+        },
+        "s5": {
+          "text": "Dəstək sanki saniyələri geri hesablayırmış kimi iki dəfə çıqqıldadı."
+        },
+        "s6": {
+          "text": "Qapının arxasındakı katib fikirləşdi ki, bu gün qalmamalı idi.",
+          "reason": "Divarın arxasındakı üçüncü personajın şüuruna qeyri-ixtiyari sıçrayış.",
+          "fix": "Qapının kənarında stul cırıldadı və bir dəstə açar cingildədi."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Qeyddə məntiqi səhvləri və sofizmi tapın",
+      "skillLabel": "Ritorika və məntiq",
+      "instruction": "Məntiqi səhv olan hissələri qeyd edin (yalan dilemma, saman adam, post hoc). Düzgün tezislərə toxunmayın.",
+      "summaryRule": "Sağlam arqument karikaturalardan, ya hər şeydən, ya da heç nədən və yalnız təsadüfi tarixlərə əsaslanan səbəb-nəticə qənaətlərindən qaçınır.",
+      "segments": {
+        "s1": {
+          "text": "Keçən rübdə şirkət artıq planlaşdırmanı 30% azaldıb."
+        },
+        "s2": {
+          "text": "Uzun görüşləri tənqid edənlər sadəcə işçilərin heç bir şəkildə ünsiyyət qurmamasını və bütün layihələri pozmamasını istəyirlər.",
+          "reason": "Straw Man: Ağlabatan təklif gülünc ifrat dərəcədə bükülmüşdür.",
+          "fix": "Rəqiblər şöbələr arasında koordinasiyanın itirilməsindən qorxurlar."
+        },
+        "s3": {
+          "text": "Ya hər gün üç saat iclaslarda oturacağıq, ya da iş tamamilə bağlanacaq.",
+          "reason": "Yanlış dilemma: bütün ara həllər süni şəkildə rədd edilir.",
+          "fix": "Hibrid mümkündür: qısa stand-uplar və yazılı xülasələr."
+        },
+        "s4": {
+          "text": "Mürəkkəb tapşırıqlar üçün komanda yazılı müzakirə formatına keçdi."
+        },
+        "s5": {
+          "text": "Divarları yaşıl rənglə boyadıq və eyni ayda satışlar artdı - bu, rəngin qazanc əldə etməsi deməkdir.",
+          "reason": "Post hoc xətası: B hadisəsi A-dan sonra baş verib, lakin əlaqə mexanizmi sübut olunmayıb.",
+          "fix": "Artım təmir işləri və yeni xəttin mövsümi istifadəyə verilməsi ilə üst-üstə düşdü."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Dedektiv səhnədəki dəlillərdən vurğunu çıxarın",
+      "skillLabel": "Dəlillərin maskalanması",
+      "instruction": "Oxucuya yöndəmsiz şəkildə “diqqət, bu sübutdur!” deyə qışqıran ifadələrə diqqət yetirin. və ya ədalətli oyunu pozur.",
+      "summaryRule": "İpuçları \"qəribə/şübhəli/məhsiyyətli\" indikator sözləri olmadan daha yaxşı işləyir - onları səhnənin təbii axınında gizlədir.",
+      "segments": {
+        "s1": {
+          "text": "Dəhlizdən yaş yun və şam iynələri iyi gəlirdi."
+        },
+        "s2": {
+          "text": "Əməliyyatçı qatilin kim olduğunu dərhal anladı, lakin hələ ki, heç kimə deməməyə qərar verdi.",
+          "reason": "Daxili fokalizasiya çərçivəsində ədalətli oyunun pozulması.",
+          "fix": "Dedektif qəbzi bir kənara qoydu: beynində bir dəqiqə hələ bir araya gəlməmişdi."
+        },
+        "s3": {
+          "text": "Sahibinin paltosu və göy rəngli çətiri asılqandan asılmışdı."
+        },
+        "s4": {
+          "text": "Stolun kənarında çox qəribə və son dərəcə şübhəli sarı bilet uzanmışdı.",
+          "reason": "Süni işıqlandırma dəlilin vacibliyini vaxtından əvvəl ortaya qoyur.",
+          "fix": "Eynəyin yanında köhnə qatar bileti və aptekdən bir qəbz vardı."
+        },
+        "s5": {
+          "text": "Yeri gəlmişkən, oxucu astanada bu yaş izi xatırlamalıdır!",
+          "reason": "Müəllifin birbaşa müdaxiləsi tarix illüziyasını qırır.",
+          "fix": "Eşikdə nazik ərimiş su zolağı parıldayırdı."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Toulmin modelindən istifadə edərək arqument toplayın",
+      "skillLabel": "Toulmin modeli",
+      "instruction": "Elementləri məntiqi ardıcıllıqla yerləşdirin: Tezis → Əsaslar → Körpü (Qarant) → Maddə → İstisna.",
+      "summaryRule": "Toulmin modelinin aydın ardıcıllığı oxucuya arqumentin gücünü addım-addım sınamağa imkan verir.",
+      "items": {
+        "t1": {
+          "text": "Tezis: Kitabxana iş günləri axşam saatlarını uzatmalıdır.",
+          "explanation": "Aydın bir bəyanatla başlayaq."
+        },
+        "t2": {
+          "text": "Səbəblər: sorğu göstərdi ki, 5 oxucudan 4-ü saat 18:00-dan sonra gəlir.",
+          "explanation": "Məlumatlar real tələbi təsdiqləyir."
+        },
+        "t3": {
+          "text": "Körpü: İctimai xidmətin iş saatları onun auditoriyasının saatları ilə üst-üstə düşməlidir.",
+          "explanation": "Qayda məlumatları tezislə əlaqələndirir."
+        },
+        "t4": {
+          "text": "İmtina: daimi ziyarətçi axını olan mərkəzi filiallardan danışırıq.",
+          "explanation": "Tətbiq olunma hüdudlarını aydınlaşdırır."
+        },
+        "t5": {
+          "text": "İstisna: ərazidə axşam nəqliyyatı yoxdursa, uzadılması öz nəticəsini verməyəcək.",
+          "explanation": "Tezisin işləməyəcəyi vəziyyəti vicdanla adlandırır."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Vicdanlı detektivin tərtib edilməsi proseduru",
+      "skillLabel": "İstintaqın süjeti",
+      "instruction": "İlk addımdan sonuncuya qədər detektiv hekayənin planlaşdırılması mərhələlərini təşkil edin.",
+      "summaryRule": "Detektiv hekayə keçmişin sərt həqiqətindən izlərə və yalnız bundan sonra oxucunun kəşflərinin nizamına uyğun qurulur.",
+      "items": {
+        "m1": {
+          "text": "Cinayətin əsl xronologiyasını yazın (kim, niyə, necə, nə vaxt).",
+          "explanation": "Həqiqətin təməli məntiqi boşluqları aradan qaldırır."
+        },
+        "m2": {
+          "text": "Cinayətkarın planında nasazlıq və bunun nəticəsində yaranan fiziki izlər tapın.",
+          "explanation": "Sübutlar faktiki hərəkətlərdən gəlir."
+        },
+        "m3": {
+          "text": "Şübhəlilər üçün vicdanlı yalan məlumatlar yaratmaq üçün şəxsi sirləri icad edin.",
+          "explanation": "Yalan versiyalar həyat həqiqətini qəbul edir."
+        },
+        "m4": {
+          "text": "Zəif ipucundan həlledici fakta qədər detektivin tapıntılarının sırasını təşkil edin.",
+          "explanation": "Spoylerlər olmadan gərginliyi artırır."
+        },
+        "m5": {
+          "text": "Üzvi taymer və həqiqətin qiyməti ilə bir vəhy səhnəsi əlavə edin.",
+          "explanation": "Sonu gərginlik və məna ilə doldurur."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "\"Budaqlar və darboğaz\" sxeminə uyğun olaraq bir axtarış yığın",
+      "skillLabel": "Quest dizaynı",
+      "instruction": "Girişdən reaktiv nəticəyə qədər interaktiv axtarış qovşaqlarını təşkil edin.",
+      "summaryRule": "Birincisi, aydın məqsəd → aydın yollar → bayraq girişi → reaktiv nəticə ilə yaxınlaşma nöqtəsi.",
+      "items": {
+        "q1": {
+          "text": "Problemin ifadəsi: oyunçu səhərə qədər bələdiyyə arxivinə getməli olduğunu öyrənir.",
+          "explanation": "Aydın bir başlanğıc hədəfi."
+        },
+        "q2": {
+          "text": "Yanaşmalarda çəngəl: məmura rüşvət verin, patrulla danışın və ya damları sürün.",
+          "explanation": "Əsl oyun tərzi azadlığı."
+        },
+        "q3": {
+          "text": "Status bayrağının düzəldilməsi: `EntryMethod` və `GuardAlerted` yazın.",
+          "explanation": "Dövlət dünyanın yaddaşı üçün saxlanılır."
+        },
+        "q4": {
+          "text": "Darboğaz: bütün yollar arxiv otağının özündə, kilidli seyfin yanında birləşir.",
+          "explanation": "Budaqların sayının 2^n-ə qədər partlamasının qarşısını alır."
+        },
+        "q5": {
+          "text": "Reaktiv Nəticə: Mühafizəçi və ya müttəfiq saxlanılan bayraqlara uyğun olaraq reaksiya verir.",
+          "explanation": "Futbolçu öz seçiminin ağırlığını hiss edir."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Fraqmentləri fokallaşdırma növünə görə sıralayın",
+      "skillLabel": "Narratologiya",
+      "instruction": "Hər keçid üçün müəyyən edin: sıfır (hər şeyi bilən), daxili və ya xarici fokalizasiya.",
+      "summaryRule": "Sıfır hamıdan çox bilir; daxili tək bir şüurda saxlayır; xarici biri qərəzsiz kamera kimi işləyir.",
+      "categories": {
+        "zero": {
+          "label": "Sıfır (hər şeyi bilən)",
+          "description": "Bir neçə qəhrəmanın və gələcəyin sirlərini bilir"
+        },
+        "internal": {
+          "label": "Daxili",
+          "description": "Bir xarakterin qavranılması ilə məhdudlaşır"
+        },
+        "external": {
+          "label": "Xarici (kamera)",
+          "description": "Yalnız görünən hərəkətlər, duruşlar və sözlər"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Masada oturan üçünün heç biri axşama qədər körpünün bağlanacağından şübhələnmirdi və məktub artıq yanmışdı.",
+          "explanation": "Danışan hər kəsdən daha çox bilir."
+        },
+        "i2": {
+          "text": "Sikkəni piştaxtanın üstünə qoydu, şlyapasını taxdı və arxasına baxmadan bayıra çıxdı.",
+          "explanation": "Düşüncələrə giriş olmadan hərəkətlərin ciddi şəkildə xarici təsbiti."
+        },
+        "i3": {
+          "text": "Qonaqlar, əlbəttə ki, gecikdilər - və heç olmasa kimsə onları xəbərdar etmək üçün zəng edə bilərdi.",
+          "explanation": "Bir fokus xarakterinin qiymətləndirilməsi və qıcıqlanması."
+        },
+        "i4": {
+          "text": "Hər iki qardaş yalan danışdı: böyük borcunu gizlətdi, kiçik - səhər qatarına bilet.",
+          "explanation": "Eyni anda iki gizli ağla birbaşa çıxış."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Səs yazma texnikasını və ritmini müəyyənləşdirin",
+      "skillLabel": "Poetika və səs yazısı",
+      "instruction": "Hər sətri əsas cihazla uyğunlaşdırın: alliterasiya, assonans və ya enjambment.",
+      "summaryRule": "Alliterasiya samitləri təkrarlayır, assonans saitləri təkrarlayır, enjambment fikri xəttin sonundan keçir.",
+      "categories": {
+        "allit": {
+          "label": "Alliterasiya",
+          "description": "Təkrarlanan samitlər"
+        },
+        "asson": {
+          "label": "Assonans",
+          "description": "Sait səslərin təkrarlanması"
+        },
+        "enjamb": {
+          "label": "Təcrübə",
+          "description": "İfadəni yeni sətirə köçürün"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Boz şəhərin üzərində tufan qopur.",
+          "explanation": "“g/r” sərt samitlərinin təkrarı."
+        },
+        "p2": {
+          "text": "Qaranlıq hovuz, yuxulu soyuq.",
+          "explanation": "Vurğulanmış və vurğulanmamış “o”-nun qalın təkrarı."
+        },
+        "p3": {
+          "text": "Qapını açır və eşikdə ancaq sarı bir yarpaq görür.",
+          "explanation": "\"On\" ön sözü sətir fasiləsi boyunca sintaksisi daşıyır."
+        },
+        "p4": {
+          "text": "Quru qamışlar sakitcə pıçıldayır.",
+          "explanation": "“Ş/s” tıslayan samitlər xışıltını təqlid edir."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Oyun Təsviri Alətini müəyyənləşdirin",
+      "skillLabel": "Oyun ssenarisi",
+      "instruction": "Nümunələri üç kateqoriyaya bölün: Bark, State Flag (FSM) və Environment Storytelling.",
+      "summaryRule": "Yaxşı bir oyun hekayəni məkan, vəziyyət dəyişənləri və qısa reaktiv işarələr arasında yayır.",
+      "categories": {
+        "bark": {
+          "label": "Barque",
+          "description": "Qısa reaktiv ifadə NPC"
+        },
+        "fsm": {
+          "label": "Vəziyyət Bayrağı (FSM)",
+          "description": "Dünya Yaddaş Vəziyyəti/Dəyişən"
+        },
+        "env": {
+          "label": "Ətraf mühitə görə hekayələr",
+          "description": "Mətnsiz məkanda təfərrüat"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Hey! Məşəli kim söndürdü?",
+          "explanation": "Qısa döyüş reaksiyası NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Dünya vəziyyəti dəyişəni və keçid vəziyyəti."
+        },
+        "g3": {
+          "text": "Yarımçıq kubok, aşmış stul və lyukdakı cızıqlar.",
+          "explanation": "Obyektlərin özləri qaçış hekayəsini izah edir."
+        },
+        "g4": {
+          "text": "\"Yenə yağış yağır... növbəyə hələ iki saat var.\"",
+          "explanation": "Atmosfer məişət barque."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Üç qaydasını təmiz zərb xəttinə gətirin",
+      "skillLabel": "Üç qayda",
+      "instruction": "Nümunəni mütləq pozan və nöqtəni vaxtından əvvəl qoyan bir sonluq seçin.",
+      "summaryRule": "Üçüncü bənd qısalığı saxlamaqla və lazımsız izahatlar əlavə etmədən məna müstəvisini dəyişməlidir.",
+      "slots": {
+        "sl1": {
+          "before": "O, komandaya üç şey vəd etdi: qərar azadlığı, maaş artımı və",
+          "options": [
+            "mehriban komandada peşəkar inkişaf imkanı",
+            "daha az faydasız planlaşdırma görüşləri, çünki onlardan bezmişik",
+            "məktubla əvəz edilə bilən zənglərdə iştirak etməmək hüququ."
+          ],
+          "after": "",
+          "explanation": "İki yüksək vəd əlavə quyruq olmadan kəskin, tanınan gündəlik parçalanma ilə başa çatır."
+        },
+        "sl2": {
+          "before": "İdeal bir tətil üçün dənizə, səssizliyə və ona ehtiyac duyur",
+          "options": [
+            "gün batımında xoş dəniz havası",
+            "iş söhbəti deaktiv edilib.",
+            "Həmişə olduğu kimi özünüz üçün bir az boş vaxt"
+          ],
+          "after": "",
+          "explanation": "Qısa, xüsusi \"iş söhbəti\" hiti üçünü mükəmməl şəkildə bağlayır."
+        },
+        "sl3": {
+          "before": "Pişik evdə üç qaydaya hörmət edir: bir qab, isti yorğan və",
+          "options": [
+            "son tarix ərzində klaviaturada sağ yatmaq hüququ.",
+            "sahiblərindən qayğı",
+            "hər kəsin bildiyi öz gündəlik rejimi"
+          ],
+          "after": "",
+          "explanation": "Sevimli vərdişlərdən dəqiq, tanınan təkəbbürə keçid təbəssüm yaradır."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Parafrazı dolayı nitqə çevirin (FID)",
+      "skillLabel": "FID",
+      "instruction": "“Düşündüyü” ifadəsi olmadan personajın canlı səsini 3-cü şəxsin içində ən yaxşı şəkildə çatdıran variantı seçin.",
+      "summaryRule": "FID 3-cü şəxsi saxlayır, lakin \"fikir/hiss\" filtrlərini silərək xarakterin intonasiyasını mətnə ​​daxil edir.",
+      "slots": {
+        "sl1": {
+          "before": "\"O, kostyumun pis oturduğunu və bahalı olduğunu düşündü\" əvəzinə:",
+          "options": [
+            "Fikirləşdi: bu pencək çox bahadır və keyfiyyətsiz tikilib.",
+            "Pencək çiyinlərdə sıx idi və layiqli bir velosiped qədər baha idi. Və bütün sirk bunun üçündür?",
+            "O, narahat, bahalı kostyum geyinmişdi."
+          ],
+          "after": "",
+          "explanation": "Canlı müqayisə və ritorik sual qəhrəmanın səsində tək bir “fikir” olmadan eşidilir."
+        },
+        "sl2": {
+          "before": "\"O, dostunun yenidən özünü göstərdiyini hiss etdi\" əvəzinə:",
+          "options": [
+            "Əlbəttə ki, Lenanın ideal əri var və dəniz mavidir - adi insanlar üçün daha azdır.",
+            "O, dostunun hekayələrindən bir qədər əsəbiləşdi.",
+            "Bir dost onun tətili haqqında çox ətraflı danışdı."
+          ],
+          "after": "",
+          "explanation": "Gizli istehza birbaşa müəllif xəttinə sızır - saf FID."
+        },
+        "sl3": {
+          "before": "“Qatar biletini itirdiyini anladı” əvəzinə:",
+          "options": [
+            "Səyahət sənədinin olmadığını anladı.",
+            "Cib boş idi. Ancaq on dəqiqədən sonra platforma bağlanacaq.",
+            "Fikirləşdi ki, bilet evə düşüb."
+          ],
+          "after": "",
+          "explanation": "Qısa yumruq və daxili sual qəhrəmanın başında ani bir varlıq yaradır."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Daxili nəsri ekran dilinə tərcümə edin",
+      "skillLabel": "Media uyğunlaşması",
+      "instruction": "Eyni emosiyanı yalnız görünən hərəkət və səs vasitəsilə çatdıran bir ssenari seçin.",
+      "summaryRule": "Kamera düşüncələri çəkmir - mücərrəd hiss dəqiq jest, kontrast və ya səslə əvəzlənir.",
+      "slots": {
+        "sl1": {
+          "before": "\"Mark nəhayət atasını bağışladı, amma bir dad qaldı\" əvəzinə:",
+          "options": [
+            "Mark inciklik hələ də davam etsə də, atasını bağışladığını düşünür.",
+            "Mark atasını qucaqlayır, amma çölə çıxanda cibindən çatlamış köhnə açarı çıxarmır.",
+            "Mark qarışıq emosiyalar və kədər hiss edir."
+          ],
+          "after": "",
+          "explanation": "Qucaqlaşma və gizli açar arasındakı kontrast dərhal kamera tərəfindən oxunur."
+        },
+        "sl2": {
+          "before": "\"Evdə heç kim uzun müddətdir xoşbəxt deyil\" əvəzinə:",
+          "options": [
+            "Tozlu ailə fotoşəkilləri divardan asılır; yeganə aydın zolaq ən böyük çərçivənin çıxarıldığı yerdir.",
+            "Səs-küy izah edir ki, ailə illər əvvəl dağılıb.",
+            "Otaq çox kədərli və boş görünür."
+          ],
+          "after": "",
+          "explanation": "Çıxarılan kadrın izi diktordan bir söz demədən fasilədən xəbər verir."
+        },
+        "sl3": {
+          "before": "\"O, tamaşaya gecikməkdən çox qorxurdu\" əvəzinə:",
+          "options": [
+            "O, həddindən artıq narahatlıq və gecikmək qorxusu yaşayır.",
+            "O, üçüncü dəfə qapağı yoxlayır və telefonun ekranındakı saniyəölçənə zərbə vurur.",
+            "O qərara gəlir ki, tələsmək lazımdır."
+          ],
+          "after": "",
+          "explanation": "Təkrarlanan sinir hərəkəti narahatlığı sifətdən daha dəqiq göstərir."
         }
       }
     }

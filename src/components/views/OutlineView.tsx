@@ -33,6 +33,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
+import { getNodeFileExt } from '../../utils/fileTypes';
 import { t } from '../../i18n';
 import { useVirtualWindow } from '../VirtualList';
 
@@ -65,7 +66,7 @@ export function OutlineView() {
 
   useEffect(() => {
     if (!showExportMenu) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as globalThis.Node)) {
         setShowExportMenu(false);
       }
@@ -73,11 +74,11 @@ export function OutlineView() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setShowExportMenu(false);
     };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
     };
   }, [showExportMenu]);
 
@@ -222,6 +223,11 @@ export function OutlineView() {
               placeholder={t(lang, 'Без названия')}
               className="text-sm font-medium bg-transparent border-none outline-none flex-1 min-w-0 focus:text-accent dark:focus:text-dark-accent"
             />
+            {!isFolder && (
+              <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-paper-elevated dark:bg-dark-elevated text-ink-tertiary shrink-0">
+                .{getNodeFileExt(node)}
+              </span>
+            )}
             {!isFolder && (
               <button
                 onClick={() => open(node)}

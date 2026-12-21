@@ -8,7 +8,7 @@ Ketharune là không gian làm việc dành cho máy tính để bàn và thiế
 
 Tất cả các dự án, cài đặt và tệp âm thanh đều nằm hoàn toàn trên máy tính hoặc điện thoại của bạn. Không có đám mây, không có đăng ký và không có phép đo từ xa.
 
-Phiên bản: **v0.1.0** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
+Phiên bản: **v0.1.5** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
 
 ## Có gì bên trong
 
@@ -19,15 +19,18 @@ Phiên bản: **v0.1.0** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
 - **Dòng thời gian** — trình tự thời gian sự kiện và cốt truyện với các mẫu (Cấu trúc ba màn, Hành trình của anh hùng, Kishōtenketsu).
 - **Nghiên cứu** — cơ sở dữ liệu về các ký tự, vị trí, mục, nguồn và ghi chú với định dạng trích dẫn (GOST, APA, MLA, Chicago, BibTeX).
 - **Bản đồ tư duy** — bản đồ ý tưởng liên kết có màu sắc, lịch sử hoàn tác/làm lại và xuất.
-- **Sơ đồ tri thức 2D / 3D** — biểu đồ tốc độ cao cho hàng nghìn nút (lưới băm không gian), bố cục tùy chỉnh theo mặc định duy trì tọa độ đã nhập (`.md` YAML, `.canvas`, JSON), hệ thống đa hành tinh chuyên dụng (các hành tinh và vòng không giới hạn, cài đặt trước, lõi hành tinh thư mục/tài liệu, gán vùng cho mỗi nút), bố cục theo cụm, lực, hướng tâm và phân cấp, lựa chọn hộp marquee (`Shift + Drag`), kéo nhóm bằng hoàn tác/làm lại, mũi tên chỉ hướng, cài đặt trước của máy ảnh 3D, chuyển đổi đảo ngược khi kéo chuột 3D, Xếp hạng trang, số liệu trung tâm, đường đi ngắn nhất và xuất SVG / PNG / JSON.
+- **Tệp phổ thông & tiện ích mở rộng hiển thị** — **tạo tệp ở bất kỳ định dạng và tiện ích mở rộng nào** (20 danh mục định dạng, hơn 320 tiện ích mở rộng tích hợp cộng với tiện ích mở rộng tùy chỉnh tùy ý) với tính năng tự động phát hiện hai chiều (chọn một định dạng tự động chọn tiện ích mở rộng tối ưu để có chất lượng và khả năng tương thích phổ quát; chọn/nhập bất kỳ tiện ích mở rộng nào tự động phát hiện định dạng của nó) và bộ khởi động nhị phân hợp lệ theo thông số kỹ thuật chính hãng (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp4`, `.zip`, `.sqlite`). **Đọc bất kỳ tệp nào ngay bên trong Ketharune**: hình ảnh/SVG (thu phóng và xoay), âm thanh/video (điều khiển tốc độ), PDF, Office & Sách điện tử (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), bảng tính (`.xlsx`/`.ods`), cơ sở dữ liệu SQLite, kho lưu trữ (`.zip`/`.jar`/`.apk`/`.cbz`), phông chữ (xem trước mẫu trực tiếp), mã/JSON/CSV/HTML, cùng với văn bản UTF-8/chữ ký byte ma thuật/kết xuất Hex & ASCII/chuỗi có thể in cho các tệp nhị phân tùy ý không xác định. Các tiện ích mở rộng hiển thị xuất hiện rõ ràng trên Binder, tab, trình chỉnh sửa, Corkboard, Outline và Inspector, với tính năng nhập kéo và thả của hệ điều hành.
+- **Sơ đồ tri thức 2D / 3D** — biểu đồ tốc độ cao cho hàng nghìn nút (lưới băm không gian), **Chế độ Vault so với Chế độ Ketharune đầy đủ** chuyển đổi (giữ nguyên tọa độ và ngữ nghĩa của liên kết Markdown-vault đã nhập), công cụ Hand/Pan (`H`, `Space`, `Alt+Drag` hoặc Kéo phải) để bạn không bao giờ vô tình kéo các nút, bố cục 2D không chồng chéo với các vai trò phân cấp phụ thuộc cấu trúc (`Root / Hub / Bridge / Branch / Leaf / Isolated`) và phông nền vòng/tầng/cụm, hệ thống đa hành tinh chuyên dụng (các hành tinh và vòng không giới hạn, cài đặt trước, lõi hành tinh thư mục/tài liệu, gán vùng trên mỗi nút), bố cục theo cụm, lực, hướng tâm và phân cấp, lựa chọn hộp marquee (`Shift + Drag`), kéo nhóm với hoàn tác/làm lại, mũi tên chỉ hướng, cài đặt trước máy ảnh 3D, chuyển đổi đảo ngược khi kéo chuột 3D, PageRank, số liệu trung tâm, ngắn nhất đường dẫn và xuất SVG/PNG/JSON.
 - **Cơ sở dữ liệu & SQL** — SQLite 3 tích hợp, trình thiết kế lược đồ trực quan, bảng điều khiển truy vấn SQL, bốn chế độ xem (`Table`, `Kanban`, `Cards`, `Summary`), bộ lọc, sắp xếp và xuất CSV.
 - **Phân tích** — điểm khả năng đọc, độ phức tạp của văn bản, tỷ lệ hội thoại, số lần lặp lại, nhịp độ, số liệu thống kê về phiên viết và các đường sọc.
-- **Học viện Viết** — trình xây dựng khóa học được cá nhân hóa (vai trò, định dạng, độ sâu): 30 mô-đun, 138 bài học, 61 thuật ngữ thuật ngữ, 26 câu hỏi và bài kiểm tra với mục tiêu khắc phục và 32 bài tập thực hành với khả năng chấm điểm cục bộ ngay lập tức. Có thể truy cập từ màn hình chính theo mặc định, với tùy chọn chuyển đổi bên trong dự án.
+- **Hướng dẫn ứng dụng tương tác** — hướng dẫn 39 bước tích hợp trên 9 mô-đun với tính năng tìm kiếm TOC trực tiếp bao gồm mọi tính năng của Ketharune.
+- **Học viện Viết** — trình xây dựng khóa học được cá nhân hóa (vai trò, định dạng, độ sâu): 38 mô-đun (định dạng 24 cốt lõi + 14), 170 bài học, 85 thuật ngữ thuật ngữ, 42 câu hỏi kiểm tra tuyển chọn (cộng với các bài kiểm tra thuật ngữ động với biện pháp khắc phục có mục tiêu) và 44 bài tập thực hành với khả năng chấm điểm xác định cục bộ ngay lập tức. Có thể truy cập từ màn hình chính theo mặc định, với tùy chọn chuyển đổi bên trong dự án.
 - **Trình phát nhạc & môi trường xung quanh** — danh sách phát Lofi Hip Hop đi kèm (50 bài hát), ba bản ghi âm môi trường xung quanh dài 10 phút (mưa, quán cà phê, lò sưởi), tiếng ồn tập trung sâu và âm thanh máy đánh chữ. Tải lên nhạc của riêng bạn (MP3, WAV, OGG, FLAC, M4A), mục yêu thích, danh sách phát tùy chỉnh, hàng đợi Tiếp theo, tìm kiếm ±10 giây, cài đặt trước EQ 3 băng tần, hẹn giờ ngủ với độ mờ dần, âm lượng phần trăm và cửa sổ nổi có thể kéo.
 - **Đồng tác giả AI cục bộ (tùy chọn)** — kết nối với Ollama cục bộ (được phát hiện tự động khi khởi động), LM Studio, OpenAI, OpenRouter, Groq hoặc bất kỳ API tương thích với OpenAI nào. Bối cảnh dự án được gửi tới mô hình có thể được xem và chỉnh sửa thủ công.
 
 ## Giao diện & Phông chữ
 
+- **Chế độ giao diện người dùng Kính lỏng hoàn toàn** — giao diện kính mờ quang học tùy chọn trên tất cả 5 thiết kế và 3 chủ đề với độ sâu/mờ có thể điều chỉnh (25–100%), 5 sắc thái khúc xạ (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), viền đặc trưng và điểm nổi bật ăn da phản ứng con trỏ tinh tế.
 - 5 bố cục giao diện người dùng riêng biệt (Cổ điển, Tối giản, Book Studio, Zen Focus, Cyber ​​Cockpit) với các cấu trúc, cửa sổ và thiết kế trình phát khác nhau.
 - 3 chủ đề (sáng, tối, nâu đỏ) và 20 cài đặt trước màu.
 - Cài đặt phông chữ độc lập cho văn bản giao diện người dùng, tiêu đề và số/mã đơn cách — tách biệt với phông chữ viết của bạn.
@@ -44,19 +47,19 @@ Giao diện, thông báo phụ trợ, mẫu và Học viện Viết được d�
 ## Xuất nhập khẩu
 
 - **Xuất:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), kho lưu trữ bản thảo (`.scriv`), cùng với CSV, OPML 2.0, SVG, PNG và JSON cho bản đồ, đồ thị và cơ sở dữ liệu.
-- **Nhập:** Thư mục đánh dấu (`.md` với bảo toàn tọa độ biểu đồ và `.canvas`), kho lưu trữ bản thảo (`.scriv`), `.json`, `.txt`, `.md`.
+- **Nhập:** mọi loại tệp/tiện ích mở rộng thông qua Binder hoặc kéo và thả, thư mục Markdown (bảo toàn tất cả tiện ích mở rộng, nội dung nhị phân, `.canvas` và tọa độ đồ thị), kho lưu trữ bản thảo (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## Cài đặt
 
-Các tệp nhị phân `v0.1.0` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn nằm trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Các tệp nhị phân `v0.1.5` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn có trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Lựa chọn | Tài liệu | Ghi chú |
 |---|---|---|
 | Trình cài đặt (NSIS) | `Ketharune-setup.exe` | Lựa chọn ngôn ngữ và phát hiện phiên bản hiện có |
-| Trình cài đặt (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
-| Cầm tay | `Ketharune portable windows 0.1.0/Ketharune.exe` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
+| Trình cài đặt (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
+| Cầm tay | `Ketharune portable windows 0.1.5/Ketharune.exe` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Các gói được xây dựng bởi [linux-build.yml](../../.github/workflows/l
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, APK phát hành có chữ ký)
 
-- `app-arm64-release-unsigned.apk` (thiết bị hiện đại nhất)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (máy tính bảng và trình mô phỏng x86)
-- `app-universal-release-unsigned.apk` (APK phổ quát)
+- `ketharune-0.1.5-arm64-v8a.apk` (thiết bị hiện đại nhất)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (máy tính bảng và trình mô phỏng x86)
+- `ketharune-0.1.5-universal.apk` (APK phổ quát)
 
 ## Phím tắt
 

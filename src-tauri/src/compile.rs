@@ -93,6 +93,12 @@ fn write_nodes(
             );
             continue;
         }
+        if node.kind == NodeKind::Document
+            && !node.asset_path.is_empty()
+            && node.content.trim().is_empty()
+        {
+            continue;
+        }
         if *last_doc {
             out.push('\n');
             let break_mark = if project.scene_break.trim().is_empty() {
@@ -586,5 +592,28 @@ mod tests {
         );
         assert!(html.contains("5 &lt; 6 &amp;"));
         assert!(!html.contains("5 < 6"));
+    }
+
+    #[test]
+    fn compile_skips_empty_binary_assets_even_if_included() {
+        let mut project = sample();
+        project.binder[0].children.push(Node {
+            title: "cover.png".into(),
+            asset_path: "assets/cover.png".into(),
+            content: String::new(),
+            include: true,
+            ..Node::default()
+        });
+        let text = compile(
+            &project,
+            "md",
+            CompileOptions {
+                include_titles: true,
+                include_synopses: false,
+                include_notes: false,
+                front_matter: false,
+            },
+        );
+        assert!(!text.contains("cover.png"));
     }
 }

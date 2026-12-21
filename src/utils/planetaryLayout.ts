@@ -507,7 +507,7 @@ export function computePlanetarySystem(
 
     const baseR = p.radius > 0
       ? p.radius
-      : Math.max(96, Math.min(340, 82 + Math.sqrt(Math.max(1, surfaceNodes.length + coreNodes.length)) * 18));
+      : Math.max(135, Math.min(460, 90 + Math.sqrt(Math.max(1, surfaceNodes.length + coreNodes.length)) * 34));
     const { rx, ry, rz, twinOffset } = shapeRadii(p.shape, baseR);
 
     // Core nodes at exact planet center (with tiny spiral if multiple)
@@ -531,7 +531,9 @@ export function computePlanetarySystem(
       if (surfaceNodes.length === 1 && coreNodes.length === 0) {
         positions2D[n.id] = { x: center.x, y: center.z };
       } else {
-        const r2 = Math.max(24, baseR * 0.86) * Math.sqrt((i + 0.6) / Math.max(1, surfaceNodes.length));
+        const coreSafeR = coreNodes.length > 0 ? Math.max(58, baseR * 0.34) : 26;
+        const t = (i + 0.6) / Math.max(1, surfaceNodes.length);
+        const r2 = coreSafeR + (Math.max(coreSafeR + 30, baseR * 0.92) - coreSafeR) * Math.sqrt(t);
         const a2 = i * GOLDEN_ANGLE;
         positions2D[n.id] = { x: center.x + Math.cos(a2) * r2, y: center.z + Math.sin(a2) * r2 };
       }
@@ -570,17 +572,17 @@ export function computePlanetarySystem(
     // Satellites
     const satMetas: PlanetSatelliteVisualMeta[] = [];
     let maxBoundRadius = maxRingOuter;
-    const satOrbitStart = maxRingOuter + Math.max(66, baseR * 0.45);
+    const satOrbitStart = maxRingOuter + Math.max(105, baseR * 0.55);
     for (let si = 0; si < satCount; si++) {
       const bucket = satBuckets[si];
-      const sOrbitR = satOrbitStart + si * Math.max(62, baseR * 0.34);
+      const sOrbitR = satOrbitStart + si * Math.max(92, baseR * 0.44);
       const az = (si / Math.max(1, satCount)) * Math.PI * 2 + 0.45;
       const inc = (si % 2 === 0 ? 1 : -1) * (0.22 + (si % 3) * 0.14);
       const lx = Math.cos(az) * sOrbitR;
       const lzBase = Math.sin(az) * sOrbitR;
       const ly = -lzBase * Math.sin(inc);
       const lz = lzBase * Math.cos(inc);
-      const moonR = Math.max(18, Math.min(58, 16 + Math.sqrt(bucket.length) * 8));
+      const moonR = Math.max(30, Math.min(92, 22 + Math.sqrt(bucket.length) * 18));
       const moonCenter: Pt3D = { x: center.x + lx, y: center.y + ly, z: center.z + lz };
       if (sOrbitR + moonR > maxBoundRadius) maxBoundRadius = sOrbitR + moonR;
       satMetas.push({

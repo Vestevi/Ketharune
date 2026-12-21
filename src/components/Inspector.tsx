@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore } from '../store/useStore';
 import { countWords, displayTitle, displayTitleStr, DOC_TYPES, findNodeInTree, flattenDocuments, projectWordCount, uid } from '../utils/nodes';
 import { extractLinks, findUnlinkedMentions, normalizeTitle } from '../utils/graph';
@@ -22,6 +23,7 @@ import {
 import type { DocType, Status, Label, Snapshot } from '../types';
 import { t, formatDateTime } from '../i18n';
 import { showConfirm } from '../utils/dialog';
+import { COMMON_DOC_EXTENSIONS, classifyExtension, formatFileSize, getNodeFileExt } from '../utils/fileTypes';
 
 const DOC_TYPE_LABELS: Record<DocType, string> = {
   prose: 'Проза',
@@ -86,6 +88,15 @@ export function Inspector() {
     saveProjectProperties(projectId, next);
   };
   const [diffModal, setDiffModal] = useState<{ snapA: Snapshot; snapB: Snapshot | null; mode: 'inline' | 'side' } | null>(null);
+
+  useEffect(() => {
+    if (!diffModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDiffModal(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [diffModal]);
   const [snapLabel, setSnapLabel] = useState('');
   const [commentFilter, setCommentFilter] = useState<'all' | 'open'>('all');
   const [newCommentText, setNewCommentText] = useState('');
@@ -328,21 +339,48 @@ export function Inspector() {
           </div>
 
           {currentNode.kind === 'document' && (
-            <div>
-              <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
-                {t(lang, 'Тип')}
-              </label>
-              <select
-                value={currentNode.docType}
-                onChange={(e) => updateNode(currentNode.id, { docType: e.target.value as DocType })}
-                className="input text-sm"
-              >
-                {DOC_TYPES.map((dt) => (
-                  <option key={dt} value={dt}>
-                    {t(lang, DOC_TYPE_LABELS[dt])}
-                  </option>
-                ))}
-              </select>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="flex-1 min-w-0">
+                  <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
+                    {t(lang, 'Тип')}
+                  </label>
+                  <select
+                    value={currentNode.docType}
+                    onChange={(e) => updateNode(currentNode.id, { docType: e.target.value as DocType })}
+                    className="input text-sm"
+                  >
+                    {DOC_TYPES.map((dt) => (
+                      <option key={dt} value={dt}>
+                        {t(lang, DOC_TYPE_LABELS[dt])}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="w-24 shrink-0">
+                  <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
+                    {t(lang, 'Расширение')}
+                  </label>
+                  <select
+                    value={getNodeFileExt(currentNode)}
+                    onChange={(e) => updateNode(currentNode.id, { fileExt: e.target.value })}
+                    className="input text-sm font-mono"
+                  >
+                    {!COMMON_DOC_EXTENSIONS.includes(getNodeFileExt(currentNode) as typeof COMMON_DOC_EXTENSIONS[number]) && getNodeFileExt(currentNode) && (
+                      <option value={getNodeFileExt(currentNode)}>.{getNodeFileExt(currentNode)}</option>
+                    )}
+                    {COMMON_DOC_EXTENSIONS.map((ex) => (
+                      <option key={ex} value={ex}>.{ex}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              {currentNode.assetPath && (
+                <div className="text-[11px] px-2.5 py-1.5 rounded-lg bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border text-ink-tertiary flex items-center justify-between gap-2">
+                  <span className="truncate font-mono">{currentNode.mimeType || classifyExtension(getNodeFileExt(currentNode)).mimeType}</span>
+                  <span className="tabular-nums shrink-0">{formatFileSize(currentNode.fileSize)}</span>
+                </div>
+              )}
             </div>
           )}
 
@@ -1096,9 +1134,10 @@ export function Inspector() {
         const beforeText = diffModal.snapA.content;
         const afterText = diffModal.snapB ? diffModal.snapB.content : currentNode.content;
         const wordDiff = computeWordDiff(beforeText, afterText);
-        return (
+        const modal = (
           <div
-            className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-x-0 bottom-0 z-[10065] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{ top: 'var(--titlebar-h, 0px)' }}
             onMouseDown={(e) => { if (e.target === e.currentTarget) setDiffModal(null); }}
           >
             <div className="bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border rounded-2xl shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
@@ -1179,6 +1218,7 @@ export function Inspector() {
             </div>
           </div>
         );
+        return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal;
       })()}
     </div>
   );

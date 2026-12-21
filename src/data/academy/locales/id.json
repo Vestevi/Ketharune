@@ -91,6 +91,16 @@
       "subtitle": "Konflik dramatis, ritme lisan, arah panggung, kesatuan ruang, dan subteks",
       "title": "Drama Panggung/Drama Teater",
       "typicalVolume": "25 – 80 halaman"
+    },
+    "detective_thriller": {
+      "title": "Detektif / Thriller / Ketegangan",
+      "subtitle": "Permainan yang adil, petunjuk dan petunjuk palsu, jaringan tersangka, interogasi, ketegangan dan pengungkapan",
+      "typicalVolume": "30.000 – 110.000 kata"
+    },
+    "interactive_rpg": {
+      "title": "Cerita interaktif / RPG / Quests",
+      "subtitle": "Percabangan dan kemacetan, mesin negara yang terbatas, penceritaan lingkungan dan tongkang",
+      "typicalVolume": "15.000 – 250.000+ kata"
     }
   },
   "scopes": {
@@ -107,10 +117,10 @@
       "title": "Mulai Ekspres"
     },
     "full_massive": {
-      "title": "Kursus Lengkap",
-      "badge": "Maksimal",
-      "subtitle": "Ensiklopedia kerajinan paling komprehensif: semua 18 modul ditambah kursus khusus format mendalam hingga detail terbaik",
-      "description": "Semua 19 modul, kedalaman maksimum, kuis bagian dan glosarium, perincian yang diperluas, dan praktik langsung."
+      "title": "Tentu saja penuh",
+      "badge": "Maksimum",
+      "subtitle": "Ensiklopedia kerajinan tangan terlengkap: semua 24 modul + format kursus khusus hingga detail terkecil",
+      "description": "Semua 25 modul, kedalaman maksimum, tes berdasarkan bagian dan istilah, analisis dan latihan intensif."
     },
     "partial": {
       "badge": "Modular",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Modul 19. Narratologi, fokalisasi dan diegesis",
+      "subtitle": "Peralatan yang tepat dari Gerard Genette: siapa yang berbicara, siapa yang melihat bagaimana tingkatan cerita diatur, ucapan dan waktu yang tidak tepat",
+      "badge": "Narratologi",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Tingkat diet: ekstra, intra, dan metadiegesis",
+          "summary": "Bagaimana menyusun cerita dengan aman di dalam sebuah cerita (bingkai cerita, buku harian, legenda di dunia) sehingga pembaca tidak kehilangan arah.",
+          "coreIdea": {
+            "idea": "Tingkat penceritaan menentukan apakah narator berada di luar dunia yang sedang dideskripsikan (ekstradiegetik), di dalamnya sebagai tokoh (intradiegetik), atau menceritakan kisah yang melekat (metadiegetik).",
+            "whyThisWay": "Batas level yang jelas memberikan kedalaman dan stereoskopis - pembaca memahami memori atau prisma siapa yang mewarnai setiap lapisan.",
+            "whyNotOther": "Dengan mencampurkan level tanpa penanda masuk dan keluar yang jelas, pembaca dibuat bingung siapa yang berbicara dan peristiwa apa yang nyata dalam plot utama."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Level diegetik mirip dengan boneka bersarang atau jendela browser: ada bingkai penulis eksternal (jendela), di dalamnya pahlawan menceritakan kisah di sekitar api (tab), dan dalam cerita ini legenda lama berbunyi (jendela pop-up).",
+            "stepByStep": [
+              "Perbaiki garis dasar (siapa yang menceritakan cerita utama dan pada titik waktu mana mereka berada).",
+              "Di pintu masuk cerita yang disematkan, berikan transisi yang jelas: isyarat narator, lekukan paragraf, perubahan ritme, atau bentuk kata kerja.",
+              "Perhatikan fungsi sublapisan: menjelaskan masa lalu, merefleksikan tema utama dalam cermin, atau mengacaukan ekspektasi.",
+              "Di pintu keluar, pastikan untuk membawa pembaca kembali ke bingkai luar dengan detail fisik singkat (“batang kayu yang terbakar runtuh menjadi abu”)."
+            ],
+            "selfDiagnostic": "Dalam bab tersebut, tandai dengan garis berwarna setiap transisi ke kenangan, surat, atau cerita orang lain: jika pembaca harus membaca ulang sebuah paragraf untuk memahami siapa yang berbicara, garis tersebut menjadi kabur.",
+            "quickDrill": "Tulis adegan mini dalam 150 kata: dua orang sedang menunggu kereta (bingkai luar), yang satu menceritakan kembali kejadian masa kecil mereka (tingkat bersarang), dan suara peluit stasiun yang tajam membuat mereka kembali."
+          },
+          "sections": [
+            {
+              "heading": "Tiga tingkatan menurut Gerard Genette",
+              "body": [
+                "Konsep diegesis (totalitas dunia sejarah spatio-temporal) memungkinkan kita membedakan secara akurat dari mana suara itu berasal:"
+              ],
+              "bullets": [
+                "Tingkat ekstradiegetik: narator utama di luar kerangka cerita utama (suara atau buku harian penulis klasik yang ditujukan kepada pembaca).",
+                "Tingkat intradiegetik (diegetik): Narator di dalam dunia itu sendiri adalah tokoh yang berbagi cerita dengan tokoh lain.",
+                "Tingkat metadiegetik (hipodiegetik): cerita di dalam cerita (perumpamaan, mimpi, dokumen arsip di dalam cerita pahlawan)."
+              ]
+            },
+            {
+              "heading": "Efek bingkai",
+              "body": [
+                "Sebuah cerita yang bertumpuk seharusnya tidak boleh sekadar menduplikasi eksposisi. Cerita bertingkat yang kuat akan berargumen dengan posisi narator (counterpoint tematik) atau mengubah hubungan antara pendengar tepat di adegan dasar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Transisi kabur vs pengembalian bingkai bersih",
+              "before": "Peter ingat bagaimana kakeknya berbicara tentang penggilingan tua, dan pernah hiduplah seorang pandai besi yang kehilangan putranya, dan kemudian kakek itu terdiam, dan badai salju semakin parah.",
+              "after": "“Kakek tidak datang ke penggilingan,” kata Peter. Dia mengeluarkan korek api dan perlahan-lahan memecahnya menjadi dua. \"Katanya: di musim dingin tahun 1947, anak seorang pandai besi masuk ke dalam es. Roda masih berderit, kata mereka, padahal sungai sudah lama surut. Korek api retak. Di luar jendela kereta, kopling malah berderit.",
+              "why": "Perubahan level ditekankan oleh isyarat, aksi korek api, dan gema suara saat kembali ke kereta - lapisannya tidak saling menempel."
+            }
+          ],
+          "mistakes": [
+            "Sisipkan legenda tiga halaman tanpa reaksi pendengar di bingkai utama.",
+            "Hilangkan bentuk kata kerja saat keluar dari cerita bertingkat."
+          ],
+          "cheatsheet": [
+            "Extradiegesis - cerita eksternal; intradiegesis - pahlawan menceritakan dalam dunia; metadiegesis - sejarah dalam sejarah.",
+            "Setiap transisi level memerlukan sinyal yang jelas pada input dan armature pada output."
+          ],
+          "checklist": [
+            "Saya tahu pada tingkat dietetik apa setiap bagian bab ini muncul",
+            "Masuk dan keluarnya cerita bertingkat ditandai dengan ritme atau detail fisik",
+            "Narasi yang bertumpuk mempengaruhi hubungan karakter dalam adegan dasar"
+          ],
+          "exercise": {
+            "title": "Kisah dasar ganda",
+            "prompt": "Tulislah sebuah adegan (200-300 kata) di mana seorang tokoh menceritakan cerita pendek orang lain untuk menutupi rasa bersalahnya."
+          },
+          "quiz": {
+            "question": "Dalam naratologi, apa nama cerita yang diceritakan oleh seorang tokoh kepada tokoh lain dalam alur utama?",
+            "options": [
+              "Fokalisasi nol",
+              "Tingkat penceritaan metadiegetik (bersarang).",
+              "Paralelisme sintaksis"
+            ],
+            "explanation": "Sebuah cerita yang tertanam dalam cerita karakter yang sedang berlangsung termasuk dalam tingkat metadiegetik (hipodiegetik)."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Fokalisasi: perbedaan antara “siapa yang berbicara” dan “siapa yang melihat”",
+          "summary": "Tiga mode fokus Genette - nol (maha tahu), internal (melalui mata pahlawan) dan eksternal (kamera dari luar) - dan pilihan optik untuk tugas tersebut.",
+          "coreIdea": {
+            "idea": "Suara (yang berbicara: orang pertama atau ketiga) dan fokalisasi (yang memahami dan mengetahui fakta) adalah dua saklar independen.",
+            "whyThisWay": "Dengan memisahkan suara dan sudut pandang, Anda menghindari “melompati kepala” dan secara akurat mengukur berapa banyak rahasia yang diketahui pembaca.",
+            "whyNotOther": "Ketika penulis mengacaukan orang ketiga dengan hak untuk melihat ke dalam pemikiran karakter mana pun di tengah paragraf, ilusi kehadiran runtuh dan ketegangan menghilang."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Suaranya adalah speaker di headphone, dan fokusnya adalah lensa kamera. Penyiar mungkin mengatakan “dia” (orang ke-3), tetapi kamera terpasang erat di bahu salah satu karakter dan hanya melihat apa yang terlihat olehnya.",
+            "stepByStep": [
+              "Tentukan kontrak bab: nol (yang mahatahu mengetahui lebih banyak pahlawan), internal (sama dengan pengetahuan satu pahlawan) atau eksternal (kamera mengetahui lebih sedikit pahlawan).",
+              "Dalam mode fokalisasi internal, pilih subtipe: tetap (satu pahlawan untuk keseluruhan buku), variabel (pahlawan berbeda di seluruh bab) atau banyak (satu peristiwa melalui sudut pandang beberapa pahlawan).",
+              "Coretlah informasi apa pun yang tidak dapat dilihat, didengar, atau diketahui oleh tokoh fokus pada saat itu (misalnya, warna matanya sendiri tanpa cermin).",
+              "Periksa ritme peralihan: dalam fokus variabel, ubah pembawa persepsi hanya pada pemisah yang jelas atau bab baru."
+            ],
+            "selfDiagnostic": "Garis bawahi semua kata kerja pengetahuan dan sensasi (“dipahami”, “merasa”, “berpikir”) dalam satu adegan. Jika dalam satu paragraf mereka termasuk dalam dua karakter yang berbeda, terjadi “lompatan kepala” yang tidak disengaja.",
+            "quickDrill": "Gambarkan momen yang sama - seseorang memasuki kafe dan mengambil payung orang lain - dalam dua versi: fokus eksternal (hanya kamera) dan internal (melalui mata pemilik payung yang kebingungan)."
+          },
+          "sections": [
+            {
+              "heading": "Tiga jenis fokus",
+              "body": [
+                "Pembagian berdasarkan volume pengetahuan narator tentang pahlawan:"
+              ],
+              "bullets": [
+                "Fokalisasi Nol (Narator > Pahlawan): Kemahatahuan klasik; mengetahui motif semua orang, masa lalu dan masa depan.",
+                "Fokalisasi Internal (Narator = Pahlawan): Persepsi terbatas pada kesadaran pahlawan—tetap, bervariasi, atau ganda.",
+                "Fokalisasi eksternal (Narator < Pahlawan): \"kamera\" objektif; hanya mencatat tindakan, postur dan kata-kata tanpa akses ke pikiran."
+              ]
+            },
+            {
+              "heading": "Kapan optik mana yang lebih kuat?",
+              "body": [
+                "Fokalisasi internal menimbulkan empati maksimal dan nyaman bagi seorang detektif misteri (pembaca juga membuat kesalahan bersama detektif). Fokalisasi eksternal ideal untuk prosa dan adegan yang terkendali di mana suatu tindakan harus berbicara sendiri."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Lompatan kepala vs fokus internal murni",
+              "before": "Mark meletakkan kuncinya di atas meja, yakin Alice telah memaafkan segalanya. Tapi Alice diam-diam telah memutuskan untuk pergi saat fajar dan membenci kunci ini.",
+              "after": "Mark meletakkan kunci di atas meja. Alice bahkan tidak melihat ke logamnya - dia hanya dengan hati-hati menutup ritsleting tas travelnya, yang belum pernah dia lihat di lorong sebelumnya.",
+              "why": "Kami tetap memperhatikan Markus, tetapi pembaca membaca kesimpulan yang mengganggu melalui tas dengan lebih akurat daripada melalui penjelasan langsung."
+            }
+          ],
+          "mistakes": [
+            "Lompatan acak dari kepala orang lain ke kepala lawan bicara di tengah dialog.",
+            "Menggambarkan ekspresi wajah tokoh fokus seolah-olah dia melihat dirinya dari luar."
+          ],
+          "cheatsheet": [
+            "Nol: narator tahu lebih banyak. Internal: sama. Eksternal: lebih kecil (hanya kamera).",
+            "Ganti fokus internal pada adegan atau batas bab."
+          ],
+          "checklist": [
+            "Tepat satu mode fokus dipilih dalam setiap pemandangan",
+            "Dalam sebuah paragraf, pemikiran hanya dimiliki oleh satu karakter fokus",
+            "Tidak ada satu detail pun yang mengganggu sudut pandang fisik hero yang dipilih"
+          ],
+          "exercise": {
+            "title": "Tes lensa",
+            "prompt": "Tulis ulang dialog Anda (150–250 kata) dalam fokus eksternal - hapus semua kata kerja pikiran dan perasaan, hanya menyisakan isyarat, jeda, dan komentar."
+          },
+          "quiz": {
+            "question": "Apa yang membedakan fokalisasi eksternal dengan fokus internal?",
+            "options": [
+              "Eksternal selalu ditulis dalam present tense",
+              "Dengan fokus eksternal, narator mendeskripsikan pahlawan secara ketat dari luar, seperti kamera, tanpa akses ke pikirannya",
+              "Eksternal hanya mungkin terjadi sebagai orang pertama"
+            ],
+            "explanation": "Dengan fokalisasi eksternal, narator mengetahui lebih sedikit tentang karakternya: hanya tindakan, pose, suara, dan kata-kata yang terlihat."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Pidato langsung yang tidak tepat (Free Indirect Discourse)",
+          "summary": "Cara memasukkan intonasi, kosa kata, dan emosi karakter secara langsung ke dalam sudut pandang orang ketiga tanpa koneksi \"pikirannya\" yang rumit.",
+          "coreIdea": {
+            "idea": "Ucapan langsung yang tidak tepat (IDS) mempertahankan tata bahasa orang ketiga dan bentuk lampau, tetapi sepenuhnya mengadopsi kosakata, prasangka, dan pertanyaan dari karakter itu sendiri.",
+            "whyThisWay": "NPR menghilangkan tembok antara penulis dan pahlawan: pembaca secara bersamaan melihat pahlawan secara objektif dan mendengar denyut kesadarannya yang hidup.",
+            "whyNotOther": "Penggunaan filter yang berlebihan seperti “dia mengira…”, “dia merasa seperti…” akan memperpanjang frasa dan menciptakan jarak."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Pidato langsung adalah kutipan dalam tanda kutip; tidak langsung - laporan penyelidik kering; NPR adalah momen ketika narator memakai kacamata pahlawan sejenak dan mulai mengomentari dunia melalui kata-katanya.",
+            "stepByStep": [
+              "Carilah pemikiran langsung dalam tanda kutip atau konstruksi “dia berpikir bahwa...” dalam draf Anda.",
+              "Hapus tanda kutip dan kata kerja pengantar (“berpikir”, “merasa”, “dipahami”).",
+              "Terjemahkan kata ganti menjadi orang ke-3 (“Saya” → “dia”), pertahankan pertanyaan, kata seru, dan kata-kata pahlawan.",
+              "Bacalah paragraf dengan lantang: transisi antara frasa penulis dan suara karakter akan terdengar mulus."
+            ],
+            "selfDiagnostic": "Bandingkan dua kalimat yang berdekatan: apakah kalimat penulis berbau karakter pahlawan tertentu - profesinya, usianya, kekesalannya? Jika bunyinya sama untuk semua karakter, berarti CPD belum diaktifkan.",
+            "quickDrill": "Ubah tiga frasa dengan “dia berpikir bahwa…” menjadi ucapan tidak langsung, dengan menambahkan nada profesional atau sehari-hari pada pidato sang pahlawan."
+          },
+          "sections": [
+            {
+              "heading": "Tiga cara untuk menyampaikan pemikiran",
+              "body": [
+                "Bandingkan kepadatan dan jarak setiap opsi:"
+              ],
+              "bullets": [
+                "Pikiran langsung: “Saya tersesat,” pikirnya. “Bagaimana cara membayar utangnya sekarang?” (hapus bingkai, jeda).",
+                "Tuturan tidak langsung: “Dia mengira dirinya tersesat dan tidak tahu bagaimana cara melunasi utangnya” (jarak maksimal, datar).",
+                "Ucapan tidak langsung (IDS): \"Dia menghilang. Dan sekarang, tolong beritahu kami, bagaimana kami bisa membayar utangnya?\" (kedekatan + ritme)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Menceritakan kembali jarak jauh vs CPD",
+              "before": "Anna memandang para tamu dan berpikir bahwa mereka sama sekali tidak menghargai pekerjaannya dan datang terlalu dini.",
+              "after": "Para tamu, tentu saja, tiba empat puluh menit lebih awal. Mereka mungkin mengira kue itu akan matang dengan sendirinya dan taplak meja akan mulus dengan sendirinya.",
+              "why": "Kata-kata “tentu saja”, “diseret” dan celaan yang ironis langsung terjun ke dalam kesadaran Anna yang kesal tanpa satupun “pikirannya”."
+            }
+          ],
+          "mistakes": [
+            "Mencampur ucapan langsung yang tidak tepat dengan kosakata orang lain yang tidak diketahui oleh sang pahlawan.",
+            "Tinggalkan tambahan “dia memahaminya” tepat sebelum usulan CPD."
+          ],
+          "cheatsheet": [
+            "Tata Bahasa: orang ke-3 (dia). Intonasi dan kosakata: orang pertama (suara pahlawan).",
+            "Hapus tanda kutip dan “pikiran/rasa” pengantar pada momen klimaks."
+          ],
+          "checklist": [
+            "Pada poin-poin penting, kata kerja filter yang tidak perlu (“berpikir”, “melihat”) telah dihapus",
+            "Kosakata dalam paragraf sesuai dengan usia dan karakter karakter tersebut",
+            "Tata bahasa tegang dan orangnya tetap konsisten"
+          ],
+          "exercise": {
+            "title": "Beralih ke CPD",
+            "prompt": "Tulislah sebuah paragraf yang terdiri dari 120–180 kata di mana seorang akuntan yang rendah hati dan seorang aktor yang bersemangat bergiliran mengevaluasi rumah tua yang sama—hanya melalui CPD."
+          },
+          "quiz": {
+            "question": "Apa sebenarnya yang menggambarkan ucapan langsung yang tidak tepat?",
+            "options": [
+              "Dialog apa pun tanpa tanda hubung",
+              "Narasi sebagai orang ke-3, yang tanpa kata pengantar dan tanda kutip, mengadopsi kosa kata, intonasi, dan penilaian pahlawan",
+              "Kutipan buku harian kata demi kata dalam huruf miring"
+            ],
+            "explanation": "NPR menghubungkan tata bahasa eksternal narator (orang ke-3, bentuk lampau) dengan ucapan internal karakter yang hidup."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Waktu naratif: urutan, durasi dan frekuensi",
+          "summary": "Kontrol anakroni (analepsis dan prolepsis), kecepatan tampilan (adegan, ringkasan, elipsis, jeda) dan pengulangan peristiwa.",
+          "coreIdea": {
+            "idea": "Waktu alur (plot) dan waktu teks hampir tidak pernah bersamaan - perbedaan di antara keduanyalah yang menciptakan ritme, misteri, dan bobot momen.",
+            "whyThisWay": "Pilihan sadar antara elipsis, ringkasan, adegan, dan jeda memungkinkan Anda menjalani satu tahun dalam 3 halaman, dan memperluas pilihan 10 detik menjadi satu bab.",
+            "whyNotOther": "Jika Anda menceritakan semuanya dengan kecepatan yang sama (“Saya bangun di pagi hari, lalu saya pergi…”), momen-momen penting tenggelam dalam kebisingan sehari-hari."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Penulis memegang konsol pengeditan di tangannya: elips - menempel selama bertahun-tahun; melanjutkan - maju cepat; adegan - waktu nyata; jeda - membekukan bingkai pada satu detail penting.",
+            "stepByStep": [
+              "Periksa urutannya: apakah kilas balik (analepsis) diperlukan saat ini atau dapatkah faktanya dirangkai menjadi satu kalimat? Jika Anda menggunakan petunjuk tentang masa depan (prolepsis), ajukan pertanyaan “bagaimana hal ini bisa terjadi?”",
+              "Cocokkan durasi dengan kepentingannya: kompres rutinitas kosong dengan elipsis atau ringkasan, dan ungkapkan momen konflik dengan adegan penuh.",
+              "Lacak frekuensinya: gambarkan pengulangan kehidupan sehari-hari secara berulang (“setiap hari Jumat dia mengunci toko”), dan soroti penghentian suatu kebiasaan secara tunggal (“hari Jumat itu kuncinya rusak”)."
+            ],
+            "selfDiagnostic": "Labeli paragraf bab dengan huruf S (adegan), P (ringkasan), E (elipsis), P (jeda). Jika dua halaman berturut-turut hanya diberi tanda P, cerita tersebut diceritakan kembali, bukan ditampilkan.",
+            "quickDrill": "Ringkas satu tahun kehidupan pahlawan menjadi 2 kalimat (ringkasan), lompat 5 tahun (elipsis), lalu tampilkan percakapan canggung selama 15 detik dalam 8 kalimat (adegan)."
+          },
+          "sections": [
+            {
+              "heading": "Tiga sumbu waktu menurut Genette",
+              "body": [
+                "Matriks manajemen penuh waktu dalam teks:"
+              ],
+              "bullets": [
+                "Urutannya: analepsis (melihat ke belakang/kilas balik) dan prolepsis (melihat ke depan/antisipasi).",
+                "Durasi: elipsis (melewati), ringkasan (kompresi), adegan (≈1:1 dengan kehidupan), jeda (menghentikan plot demi deskripsi/pemikiran).",
+                "Frekuensi: tunggal (sekali mengenai suatu peristiwa), iteratif (sekali mengenai suatu kebiasaan yang lazim), rehearsal (beberapa kali mengenai satu peristiwa yang menentukan)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ringkasan monoton vs kontras antara iterasi dan adegan",
+              "before": "Selama setahun penuh dia pergi ke dermaga dan memandangi air. Suatu malam seorang wanita mendekatinya dan bertanya siapa yang dia tunggu.",
+              "after": "Setiap hari Minggu, tepat pukul enam, dia duduk di tepi dermaga dan mengupas apel. Kulitnya selalu jatuh ke dalam air secara spiral. Pada hari Minggu pertama bulan November, bilahnya tergelincir: sepatu bot karet seorang wanita berhenti tepat di sebelah sepatu botnya.",
+              "why": "Kebiasaan tersebut ditampilkan dalam satu pukulan berulang, dan satu peristiwa menerobosnya seperti perubahan ritme yang tajam."
+            }
+          ],
+          "mistakes": [
+            "Letakkan flashback di halaman pertama sebelum pembaca tertarik dengan hero di masa sekarang.",
+            "Menghentikan adegan klimaks dengan jeda deskriptif panjang tanpa makna dramatis."
+          ],
+          "cheatsheet": [
+            "Analepsis - kembali; prolepsis - maju.",
+            "Elipsis → Ringkasan → Adegan → Jeda: mempercepat dan memperlambat cerita."
+          ],
+          "checklist": [
+            "Klimaksnya diberikan dalam bentuk sebuah adegan (1:1), dan bukan dalam bentuk penceritaan ulang yang kering",
+            "Kilas balik menjawab pertanyaan yang sudah ditanyakan pembaca.",
+            "Pengulangan sehari-hari dikompres menjadi satu paragraf berulang yang ekspresif"
+          ],
+          "exercise": {
+            "title": "Panel pengeditan",
+            "prompt": "Tulislah potongan 200 kata secara bergantian menggunakan paragraf berulang, jeda tajam (adegan), dan satu prolepsis tepat di kalimat terakhir."
+          },
+          "quiz": {
+            "question": "Teknik apa yang memampatkan suatu tindakan yang diulang berkali-kali menjadi satu deskripsi (“setiap hari Rabu dia datang tepat pada siang hari”)?",
+            "options": [
+              "Prolepsis",
+              "Bercerita berulang-ulang",
+              "Fokalisasi eksternal"
+            ],
+            "explanation": "Mode iteratif menceritakan satu kali tentang suatu tindakan yang diulang secara teratur - ini menghemat volume dan menciptakan latar belakang kegagalan kebiasaan."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Modul 20. Retorika, logika dan persuasi",
+      "subtitle": "Aristoteles (ethos, pathos, logos), entimem, model argumentasi Toulmin dan perlindungan teks dari kesalahan logika",
+      "badge": "Retorik",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Triad Aristoteles: Ethos, Pathos dan Logos",
+          "summary": "Bagaimana mengandalkan kepercayaan pada penulis, emosi yang hidup, dan logika yang kuat secara bersamaan - tanpa manipulasi yang keras.",
+          "coreIdea": {
+            "idea": "Tulisan persuasif yang kuat bertumpu pada tiga pilar: Ethos (mengapa Anda bisa dipercaya), Logos (mengapa argumennya valid), dan Pathos (mengapa pembaca peduli).",
+            "whyThisWay": "Jika salah satu pendukungnya hilang, teksnya akan berantakan: logo yang telanjang membuat Anda tertidur, pathos yang telanjang tampak seperti manipulasi, dan etos tanpa argumen tampak seperti membual.",
+            "whyNotOther": "Penulis sering kali mencoba untuk menyelesaikan tesis hanya dengan menggunakan kata-kata besar atau, sebaliknya, tabel angka yang kering, melupakan pembaca yang masih hidup."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bayangkan sebuah bangku dengan tiga kaki. Logos adalah pohon yang kuat dan berkaki; Etos adalah kestabilan pengrajin yang merakitnya; Pathos adalah alasan mengapa seseorang ingin duduk di bangku ini.",
+            "stepByStep": [
+              "Periksa Etos: Tunjukkan kompetensi, referensi jujur ​​ke sumber, dan pengakuan yang tenang atas keterbatasan posisi Anda.",
+              "Membangun Logos: menghubungkan tesis utama dengan fakta, data, dan jembatan sebab-akibat yang jelas.",
+              "Gabungkan Pathos melalui satu kisah manusia tertentu atau tiang nyata—tanpa seruan histeris."
+            ],
+            "selfDiagnostic": "Evaluasi draf artikel atau esai berdasarkan tiga hal: apakah memuat setidaknya satu fakta terverifikasi (Logos), pengakuan atas argumen orang lain (Ethos), dan gambaran spesifik dari taruhannya (Pathos)?",
+            "quickDrill": "Tulislah 3 paragraf pendek dengan topik “mengapa taman kota dibutuhkan”: pertama murni melalui Logos, kedua melalui Ethos, ketiga melalui Pathos, kemudian digabungkan menjadi satu paragraf."
+          },
+          "sections": [
+            {
+              "heading": "Bagaimana tiga pilar saling menguatkan",
+              "body": [
+                "Pembagian peran yang benar dalam teks pembuktian:"
+              ],
+              "bullets": [
+                "Etos (otoritas dan integritas): sumber transparan, tidak menghina, sintaksis rapi.",
+                "Logos (logika): data yang dapat diverifikasi, analogi murni, hubungan sebab akibat yang benar.",
+                "Pathos (signifikansi): orang tertentu, adegan atau akibat dari tidak adanya tindakan, bukan slogan-slogan abstrak."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Slogan vs keseimbangan triad",
+              "before": "Kemacetan lalu lintas yang parah benar-benar mematikan kota kita yang indah! Setiap orang jujur ​​harus menghentikan ini!",
+              "after": "Menurut laporan transportasi kota, pengemudi menghabiskan sekitar 40 menit sehari terjebak kemacetan pada jam sibuk. Saya telah merancang rute bus selama sepuluh tahun dan saya melihat satu hal: ketika jalur khusus menyelamatkan sebuah keluarga dua malam dalam seminggu dengan anak-anak, perdebatan tentang lebar bahu jalan akan terselesaikan dengan sendirinya.",
+              "why": "Ada data (Logos), dan pengalaman latihan yang tenang (Ethos), dan gambaran hidup suatu malam bersama anak-anak (Paphos)."
+            }
+          ],
+          "mistakes": [
+            "Gantikan Logos dengan julukan yang keras (“bencana”, “jelas bagi semua orang”).",
+            "Merusak Etos dengan meremehkan lawan."
+          ],
+          "cheatsheet": [
+            "Etos adalah kepercayaan. Logo adalah buktinya. Pathos - keterlibatan.",
+            "Kesedihan terbaik dibangun berdasarkan detail spesifik, bukan tanda seru."
+          ],
+          "checklist": [
+            "Jelas mengapa penulis kompeten dan jujur ​​mengenai topik tersebut",
+            "Tesis utama didukung oleh alasan yang dapat diverifikasi",
+            "Penekanan emosional bergantung pada contoh nyata, bukan tekanan"
+          ],
+          "exercise": {
+            "title": "Dukungan berkaki tiga",
+            "prompt": "Tulis pidato atau postingan singkat (180-250 kata) yang membujuk Anda untuk mempertimbangkan kembali satu kebiasaan sehari-hari, yang secara eksplisit melibatkan Ethos, Logos, dan Pathos."
+          },
+          "quiz": {
+            "question": "Pilar retorika klasik manakah yang bertanggung jawab atas integritas, kompetensi, dan kredibilitas penulis?",
+            "options": [
+              "menyedihkan",
+              "Jiwa khas suatu bangsa",
+              "Alegori"
+            ],
+            "explanation": "Etos membangun kepercayaan audiens melalui karakter, transparansi sumber, dan kejujuran presentasi."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Entimeme: kekuatan pesan yang tak terucapkan",
+          "summary": "Mengapa pembaca lebih bersedia untuk menyetujui suatu argumen, hubungan logis yang dia sendiri selesaikan dalam pikirannya.",
+          "coreIdea": {
+            "idea": "Entimem adalah silogisme ringkas yang menghilangkan satu premis umum agar pembaca dapat menyelesaikan pemikirannya sendiri.",
+            "whyThisWay": "Ketika seseorang secara mental menyelesaikan langkah yang jelas, kesimpulannya terasa seperti penemuannya sendiri, dan teksnya menjadi ringkas dan energik.",
+            "whyNotOther": "Meresepkan setiap kebenaran (“semua orang ingin sehat…”) terdengar membosankan, memperlambat langkah, dan terasa berkhotbah."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Silogisme yang lengkap ibarat lelucon yang langsung dikunyah oleh pengarangnya. Entimem meninggalkan jembatan logis kecil - otak pembaca melompatinya dalam hitungan detik dan bersukacita atas kecerdasannya sendiri.",
+            "stepByStep": [
+              "Tuliskan keseluruhan argumen: premis umum + fakta khusus + kesimpulan.",
+              "Periksa apakah penonton sebenarnya sudah setuju dengan keseluruhan premis.",
+              "Jika setuju, hilangkan premis umum, tinggalkan fakta dan kesimpulan yang tajam.",
+              "Jika Anda TIDAK setuju, tinggalkan premis tersebut dan buktikan secara terpisah, jika tidak, Anda akan mengalami kegagalan logis."
+            ],
+            "selfDiagnostic": "Lihatlah frasa paling tajam dalam artikel ini: pulihkan pesan tersembunyi. Akankah orang yang netral dan skeptis akan menyetujuinya tanpa argumen? Jika tidak, maka tidak dapat disembunyikan.",
+            "quickDrill": "Ambil dua silogisme yang membosankan dan padatkan masing-masing menjadi satu entimem yang energik tanpa kehilangan presisi."
+          },
+          "sections": [
+            {
+              "heading": "Waspadalah terhadap kesalahan tersembunyi",
+              "body": [
+                "Sebuah entimem berfungsi dengan jujur ​​hanya jika premis yang dihilangkan itu benar dan dianut oleh pembaca. Dalam propaganda dan esai yang buruk, entimem sering kali menyembunyikan asumsi yang kontroversial atau salah, yang langsung berantakan saat diuji."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Silogisme yang membosankan vs entimem",
+              "before": "Apa pun yang membantu menghindari kelelahan harus diterapkan ke dalam tim. Pertemuan singkat pada hari Jumat membantu menghindari kelelahan. Oleh karena itu, kita perlu memperkenalkan pertemuan singkat pada hari Jumat.",
+              "after": "Kami mengurangi pertemuan pada hari Jumat menjadi lima belas menit - jika tidak, pada musim panas tim hanya akan mengalami kelelahan mata.",
+              "why": "Premis yang hilang (“kelelahan tim tidak dapat diterima”) jelas bagi semua orang, sehingga ungkapan tersebut tepat dan jelas."
+            }
+          ],
+          "mistakes": [
+            "Menyembunyikan tesis kontroversial dalam premis tersembunyi dan menganggapnya sebagai hal yang sudah jelas."
+          ],
+          "cheatsheet": [
+            "Entimem = silogisme tanpa premis umum yang jelas.",
+            "Periksa paket tersembunyi dari sudut pandang orang yang skeptis."
+          ],
+          "checklist": [
+            "Tautan rumit yang terlihat jelas bagi pembaca telah dihapus",
+            "Semua lokasi tersembunyi tetap berlaku selama verifikasi langsung"
+          ],
+          "exercise": {
+            "title": "X-ray dari paket tersembunyi",
+            "prompt": "Tuliskan 3 tesis periklanan atau jurnalistik dan tuliskan pesan yang hilang dari masing-masing tesis di sebelahnya."
+          },
+          "quiz": {
+            "question": "Apa itu entimem?",
+            "options": [
+              "Metafora bertingkat yang kompleks dalam puisi itu",
+              "Silogisme singkat yang salah satu premisnya tersirat tetapi tidak diucapkan dengan lantang",
+              "Mengulangi kata yang sama di awal setiap paragraf"
+            ],
+            "explanation": "Entimem menghilangkan premis yang diterima secara umum, membuat pidato menjadi lebih pendek dan melibatkan pembaca dalam membangun kesimpulan."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Model argumentasi Stephen Toulmin",
+          "summary": "Enam unsur argumen yang tak terkalahkan adalah: tesis, alasan, surat perintah, dukungan, penolakan, dan argumen tandingan.",
+          "coreIdea": {
+            "idea": "Dalam kehidupan nyata, argumen jarang sekali bersifat “hitam dan putih” – model Toulmin memaksa Anda untuk secara eksplisit menyebutkan jembatan logis, batas penerapan, dan pengecualian.",
+            "whyThisWay": "Kualifikasi yang jelas (“dalam banyak kasus,” “tunduk pada”) dan diskusi yang jujur ​​mengenai pengecualian membuat posisi Anda tiga kali lebih meyakinkan bagi pembaca yang bijaksana.",
+            "whyNotOther": "Jika Anda melewatkan jembatan logis dan menanggapi argumen tandingan hanya dengan diam, kritikus akan dengan mudah menghancurkan keseluruhan teks dengan satu pertanyaan yang tepat."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Jika perselisihan biasa melontarkan slogan-slogan, maka model Toulmin adalah gambar jembatan: kedua tepian terlihat (data dan tesis), balok itu sendiri di antara keduanya (dasar), penyangga (support) dan tanda dengan beban maksimum (reservasi dan pengecualian).",
+            "stepByStep": [
+              "Merumuskan Tesis (Klaim) - ide spesifik yang Anda pertahankan.",
+              "Lampirkan Alasan/Data - fakta, angka, pengamatan.",
+              "Tuliskan Jembatan (Surat Perintah) - mengapa fakta-fakta ini mengarah pada tesis; tambahkan Dukungan jika perlu.",
+              "Tambahkan Kualifikasi (Kualifikasi: \"biasanya\", \"mungkin\") dan Pengecualian (Sanggahan: \"kecuali...\")."
+            ],
+            "selfDiagnostic": "Mintalah seorang skeptis khayalan untuk bertanya, “Bagaimana Anda menyimpulkan dari fakta-fakta ini?” Jika tidak ada yang perlu dijawab, maka tidak ada Surat Perintah.",
+            "quickDrill": "Bagilah setiap karya kontroversial atau tesis ilmiah menjadi 6 baris: Tesis / Alasan / Jembatan / Dukungan / Reservasi / Pengecualian."
+          },
+          "sections": [
+            {
+              "heading": "Enam detail desain",
+              "body": [
+                "Daftar periksa untuk esai analitis, artikel, atau presentasi:"
+              ],
+              "bullets": [
+                "Tesis (Klaim): apa yang Anda klaim.",
+                "Alasan: fakta dan data yang mendukung.",
+                "Bridge (Surat Perintah): aturan logis yang menghubungkan alasan dengan tesis.",
+                "Pendukung: Bukti tambahan dari jembatan itu sendiri.",
+                "Kualifikasi: ukuran kepastian (“paling sering”, “dalam kondisi yang setara”).",
+                "Sanggahan / Pengecualian (Rebuttal): kasus ketika tesis berhenti bekerja."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tesis kategoris vs argumen menurut Toulmin",
+              "before": "Pekerjaan jarak jauh selalu meningkatkan produktivitas perusahaan.",
+              "after": "Untuk proyek dengan tujuan yang jelas (disclaimer), peralihan ke format hybrid mengurangi pergantian dan mempertahankan fokus (tesis) karena waktu perjalanan dan pertemuan spontan berkurang (fondasi dan jembatan). Pengecualiannya adalah tim yang sering melakukan eksperimen tatap muka dan pendatang baru pada tahap pembelajaran (pengecualian).",
+              "why": "Tidak mungkin untuk mempertahankan kategori “selalu”, tetapi formula yang tepat dengan syarat dan pengecualian dapat bertahan dalam ujian apa pun."
+            }
+          ],
+          "mistakes": [
+            "Menyalahgunakan kata-kata absolut (“selalu”, “tidak pernah”, “semua”) dalam teks analitis.",
+            "Menyembunyikan tautan lemah dengan mengabaikan pengecualian yang jelas."
+          ],
+          "cheatsheet": [
+            "Tesis + Alasan + Jembatan + Dukungan + Penafian + Pengecualian.",
+            "Dengan menunjukkan batas-batas kebenaran Anda, Anda melucuti kritik terlebih dahulu."
+          ],
+          "checklist": [
+            "Koneksi logis antara data dan output ditunjukkan (Surat Perintah)",
+            "Menghapus generalisasi absolut yang tidak dapat dibenarkan",
+            "Setidaknya satu pengecualian atau batasan nyata disebutkan"
+          ],
+          "exercise": {
+            "title": "Perakitan menurut Toulmin",
+            "prompt": "Tulis satu paragraf padat (120–180 kata) yang membela ide kontroversial apa pun, secara eksplisit menyertakan semua elemen model Toulmin."
+          },
+          "quiz": {
+            "question": "Apa yang disebut “jembatan logis” (Warrant) dalam model Toulmin?",
+            "options": [
+              "Kutipan pengantar yang bagus di awal artikel.",
+              "Sebuah prinsip atau aturan yang menjelaskan mengapa fakta-fakta yang diberikan mengkonfirmasi tesis khusus ini",
+              "Ajakan terakhir untuk bertindak"
+            ],
+            "explanation": "Warrant menghubungkan alasan (data) dengan tesis dan menjawab pertanyaan skeptis “mengapa ini mengarah pada kesimpulan Anda?”"
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Kekeliruan logika dan pertahanan terhadap penyesatan",
+          "summary": "Kita belajar untuk dengan cepat mengenali orang-orang yang tidak bertanggung jawab, dilema-dilema yang salah, kesalahan-kesalahan post hoc, dan penggantian tesis dalam rancangan orang lain dan rancangan kita sendiri.",
+          "coreIdea": {
+            "idea": "Bahkan satu kesalahan logika yang jelas saja akan membatalkan sepuluh halaman fakta kuat karena hal itu menghancurkan kredibilitas (Etos) penulisnya.",
+            "whyThisWay": "Mengetahui jebakan yang umum terjadi, Anda memeriksa argumentasi Anda sendiri untuk kejujuran dan dengan tenang menguraikan keberatan yang lemah.",
+            "whyNotOther": "Perselisihan dengan versi karikatur lawan atau kesimpulan “setelah akibat” mudah dikenali oleh pembaca yang penuh perhatian."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kesalahan logis itu seperti retakan pada fondasi: bagian luar dinding mungkin terpampang dengan indah, tetapi begitu Anda menekan di tempat yang tepat, seluruh argumen akan runtuh.",
+            "stepByStep": [
+              "Periksa deskripsi lawan Anda: apakah Anda berdebat dengan versi terkuat dari ide mereka (“manusia baja”) atau dengan karikatur sederhana (“manusia jerami”)?",
+              "Pantau semua “A atau B” - apakah ada opsi ketiga, kompromi, atau opsi yang lebih akurat?",
+              "Periksa frasa sebab-akibat: jika peristiwa B terjadi setelah A, apakah mekanisme hubungannya sendiri sudah terbukti?"
+            ],
+            "selfDiagnostic": "Baca kembali bagian argumen tandingan: Jika lawan Anda membaca argumennya yang diparafrasekan dan berkata, \"Sebenarnya bukan itu yang saya maksudkan,\" Anda sudah menjadi manusia jerami.",
+            "quickDrill": "Temukan 3 argumen kontroversial di salah satu draf Anda atau dalam diskusi baru-baru ini, sebutkan jenis kesalahan yang mungkin terjadi dan tulis ulang masing-masing dengan jujur."
+          },
+          "sections": [
+            {
+              "heading": "Empat kesalahan paling umum dalam teks",
+              "body": [
+                "Referensi tes mandiri pra-publikasi:"
+              ],
+              "bullets": [
+                "Manusia Jerami: memutarbalikkan pemikiran orang lain ke titik ekstrem yang tidak masuk akal agar lebih mudah dibantah.",
+                "Dilema yang salah: pengurangan semua pilihan secara artifisial menjadi hanya dua (“larangan total atau kekacauan”).",
+                "Post hoc ergo propter hoc: kesimpulan mengenai sebab hanya berdasarkan urutan waktu (“setelah berarti akibat”).",
+                "Ad hominem: menyerang karakter atau latar belakang penulis daripada mengkaji argumentasinya."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Dilema yang salah dan manusia jerami vs suntingan yang jujur",
+              "before": "Para pendukung jam kerja yang lebih pendek hanya ingin tidak ada orang yang bekerja dan perekonomian akan ambruk. Kita harus bekerja sepuluh jam sehari atau menjadi miskin.",
+              "after": "Argumen untuk penggunaan empat hari dalam seminggu didasarkan pada peningkatan konsentrasi, namun untuk industri dengan kerja shift (kedokteran, transportasi), jadwal yang sama memerlukan perekrutan tambahan.",
+              "why": "Kartun tersebut digantikan oleh versi posisi yang kuat dan analisis bisnis tentang keterbatasan sebenarnya."
+            }
+          ],
+          "mistakes": [
+            "Asumsikan bahwa kebetulan dua grafik secara otomatis membuktikan hubungan sebab-akibat."
+          ],
+          "cheatsheet": [
+            "Manusia jerami · Dilema yang salah · Post hoc · Ad hominem.",
+            "Berdebatlah dengan rumusan argumen orang lain yang paling kuat."
+          ],
+          "checklist": [
+            "Tidak ada satu pun posisi lawan yang terdistorsi demi kemenangan mudah.",
+            "Tidak ada pilihan “semua atau tidak sama sekali” yang dibuat-buat dalam teks",
+            "Setiap hubungan sebab akibat dikonfirmasi oleh suatu mekanisme, dan bukan hanya kebetulan tanggal"
+          ],
+          "exercise": {
+            "title": "Menulis ulang menyesatkan",
+            "prompt": "Berikan masing-masing 1 contoh tentang manusia jerami, dilema yang salah, dan kekeliruan post hoc, diikuti dengan rumusan yang jujur ​​dan tepat secara logika."
+          },
+          "quiz": {
+            "question": "Apa nama kesalahan penulis yang menyederhanakan dan memutarbalikkan posisi lawan agar mudah dibantah?",
+            "options": [
+              "Entimem",
+              "Manusia Jerami",
+              "Analepsis"
+            ],
+            "explanation": "“Manusia Jerami” menggantikan argumen yang sangat kuat dengan karikatur yang nyaman dan berdebat dengannya."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Modul 21. Komedi, ironi dan sindiran",
+      "subtitle": "Mekanisme tawa tanpa kepalsuan: teori gangguan jinak, aturan tiga, ironi dramatis, pengaturan waktu dan sindiran",
+      "badge": "Komedi",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Teori Gangguan Jinak (BVT)",
+          "summary": "Ilmu di balik humor Peter McGraw: mengapa lelucon yang sama menyebabkan tawa, kebosanan, atau kejengkelan.",
+          "coreIdea": {
+            "idea": "Humor muncul pada perpotongan dua kondisi sekaligus: ada pelanggaran norma (logika, kesusilaan, ekspektasi), namun dianggap aman (jinak).",
+            "whyThisWay": "Rumus ini membantu mendiagnosis lelucon buruk secara akurat: jika tidak ada tawa, berarti tidak ada pelanggaran (membosankan), atau terlalu menyakitkan dan tidak terasa aman.",
+            "whyNotOther": "“Kepositifan” yang tegang tanpa melanggar norma akan membuat Anda tertidur, dan ketangguhan tanpa jarak dan kebenaran berubah menjadi kekasaran."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Lelucon itu seperti menggelitik: itu adalah simulasi serangan (pelanggaran terhadap batasan pribadi), tetapi dari orang yang tidak akan menimbulkan kerugian (keamanan). Jika tidak ada ancaman, itu membosankan; jika rasa sakitnya nyata, itu menakutkan.",
+            "stepByStep": [
+              "Merumuskan norma yang diharapkan dari situasi tersebut (bagaimana berperilaku “benar” dalam episode ini).",
+              "Carilah pelanggaran spesifik: kejujuran yang tidak terduga, logika konyol, kegagalan status, atau pemahaman literal.",
+              "Periksa keamanan jarak: apakah pembaca menertawakan kelemahan/situasi bersama penulis, dan bukan karena penghinaan kejam terhadap mereka yang tidak berdaya?"
+            ],
+            "selfDiagnostic": "Jika lelucon “melorot”, periksa dua kutub: apakah itu hambar (meningkatkan pelanggaran dan kontras) atau terdengar tidak menyenangkan (menambah jarak atau mengarahkan pukulan lebih tinggi - ke dalam status, kesedihan, birokrasi).",
+            "quickDrill": "Ambil iklan bisnis yang tegas dan buatlah dua versi yang lucu: satu dengan sedikit kesalahan, yang lain dengan pengakuan yang sangat jujur."
+          },
+          "sections": [
+            {
+              "heading": "Tiga hasil dari rumus",
+              "body": [
+                "Periksa adegan komedi apa pun di tiga area berikut:"
+              ],
+              "bullets": [
+                "Hanya keamanan (tidak ada pelanggaran) → banalitas dan kebosanan.",
+                "Hanya gangguan (tidak ada keamanan) → kecanggungan, penolakan atau kemarahan.",
+                "Pelanggaran + Keamanan pada saat yang sama → tawa dan relaksasi yang meriah."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Banalitas vs kelainan jinak",
+              "before": "Rapat pun berlarut-larut, dan seluruh karyawan sangat ingin pulang.",
+              "after": "Pada jam ketiga rapat peningkatan kinerja, direktur menyarankan untuk menjadwalkan ulang makan siang agar ada waktu untuk menyepakati rapat berikutnya.",
+              "why": "Norma birokrasi dilanggar oleh hal-hal yang tidak masuk akal, tetapi situasinya dapat dikenali dan aman - sebuah tawa yang tepat muncul."
+            }
+          ],
+          "mistakes": [
+            "Mencoba menjelaskan lelucon di kalimat berikutnya (mematikan efeknya secara instan)."
+          ],
+          "cheatsheet": [
+            "Tertawa = Melanggar norma + Merasa aman pada saat bersamaan.",
+            "Semakin tinggi status target (pathos, atasan, narator sendiri), semakin aman pukulannya."
+          ],
+          "checklist": [
+            "Jelas norma mana yang dilanggar dalam lelucon tersebut",
+            "Jaraknya tetap aman bagi pembaca",
+            "Tidak ada penjelasan tambahan setelah bagian lucunya"
+          ],
+          "exercise": {
+            "title": "Kalibrasi cekikikan",
+            "prompt": "Tulislah 3 baris komedi pendek tentang situasi sehari-hari atau pekerjaan, dengan masing-masing kalimat didasarkan pada pelanggaran norma yang biasa."
+          },
+          "quiz": {
+            "question": "Menurut Benign Violation Theory (BVT), kapan tertawa terjadi?",
+            "options": [
+              "Ketika teks menggunakan kata-kata lucu sebanyak-banyaknya",
+              "Ketika suatu situasi secara bersamaan melanggar norma/ekspektasi dan dianggap aman",
+              "Hanya ketika hero tersebut terjatuh atau melakukan kesalahan"
+            ],
+            "explanation": "Tanpa pelanggaran maka membosankan, tanpa keamanan tidak menyenangkan; humor lahir tepat pada titik kebetulan yang terjadi secara bersamaan."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Aturan Tiga dan Arsitektur Punchline",
+          "summary": "Pemasangan, konsolidasi, dan kerusakan pola secara tiba-tiba - kami menempatkan kata yang ditekankan secara ketat di akhir frasa.",
+          "coreIdea": {
+            "idea": "Tiga elemen minimum untuk membuat pola ritme dan memecahkannya: langkah 1 menetapkan aturan, langkah 2 menegaskan, langkah 3 mematahkan.",
+            "whyThisWay": "Otak manusia secara otomatis menyelesaikan pola tersebut setelah dua kali pengulangan - perubahan tajam pada elemen ketiga mengejutkannya dan menyebabkan tawa.",
+            "whyNotOther": "Jika Anda meletakkan kata yang tidak terduga di tengah kalimat, diikuti dengan penjelasan, tawa akan hilang bahkan sebelum dimulai."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dua langkah pertama seperti lari ke atas dan lompatan mulus, dan langkah ketiga adalah jebakan di bawah kaki dengan kasur empuk. Penting: kata terlucu selalu muncul di akhir titik, seperti ketukan drum.",
+            "stepByStep": [
+              "Jadikan dua elemen pertama dapat dipercaya, konsisten, dan spesifik.",
+              "Pada unsur ketiga, ubah kategori, skala atau motivasi (dari tinggi menjadi sehari-hari, dari mulia menjadi egois).",
+              "Pindahkan kata kunci kejutan ke posisi paling terakhir sebelum titik."
+            ],
+            "selfDiagnostic": "Tutuplah beberapa kata terakhir dalam lelucon Anda: jika maksudnya masih jelas, lucunya belum berakhir. Susun ulang frasa tersebut.",
+            "quickDrill": "Tulislah 5 angka tiga sesuai dengan skema “layak/layak/konyol atau terlalu jujur”, tempatkan kata balik secara ketat di akhir."
+          },
+          "sections": [
+            {
+              "heading": "Hukum \"kata terakhir\"",
+              "body": [
+                "Dalam sintaksis komedi, posisi menentukan segalanya: koneksi tambahan apa pun setelah bagian lucunya (“... karena saya malas,” “… seperti yang kemudian dia akui sendiri”) akan mengurangi energi. Potong garis segera setelah pemogokan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ekor setelah lelucon vs murni tiga dengan pukulan terakhir",
+              "before": "Dia ingin menjadi seorang dokter, musisi, atau orang yang cukup tidur, yang dengan jujur ​​dia akui kepada semua orang.",
+              "after": "Dalam kuesioner tentang rencana hidupnya, dia menunjukkan tiga tujuan: belajar bahasa Jepang, menaklukkan Elbrus, dan akhirnya tidur.",
+              "why": "Dua poin ambisius membangun sebuah templat, dan “tidur yang cukup” memberikan poin akhir yang tajam tanpa dampak tambahan."
+            }
+          ],
+          "mistakes": [
+            "Letakkan empat atau lima lelucon dengan jenis yang sama dalam satu baris, sehingga mengaburkan ritmenya.",
+            "Tambahkan klarifikasi setelah kata yang ditekankan."
+          ],
+          "cheatsheet": [
+            "1 (pola) → 2 (konfirmasi) → 3 (putus).",
+            "Kata utama lucunya muncul sebelum titik."
+          ],
+          "checklist": [
+            "Dua elemen pertama menciptakan ekspektasi yang jelas",
+            "Elemen ketiga secara dramatis mengubah bidang makna",
+            "Tidak ada ekor tambahan setelah kata yang ditekankan"
+          ],
+          "exercise": {
+            "title": "Lima bersih bertiga",
+            "prompt": "Buatlah 5 frasa ekspresif menggunakan aturan tiga (penyiapan → penjangkaran → penguraian) untuk mendeskripsikan karakter fiksi."
+          },
+          "quiz": {
+            "question": "Di manakah titik balik utama dari bagian lucunya?",
+            "options": [
+              "Di awal kalimat agar pembaca tidak kehilangan ide",
+              "Tepatnya di akhir frasa sebelum titik atau jeda",
+              "Tepatnya di tengah-tengah antara dua partisip panjang"
+            ],
+            "explanation": "Posisi terakhir menciptakan efek pembukaan instan dan mencegah kata-kata selanjutnya mengaburkan tawa."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Ironi yang dramatis dan waktu yang komedi",
+          "summary": "Bagaimana mengatur ritme jeda, pernyataan yang meremehkan dan perbedaan pengetahuan antara pahlawan dan pembaca.",
+          "coreIdea": {
+            "idea": "Ironi bekerja secara kontras: antara kata dan kenyataan (verbal), antara niat dan hasil (situasi), atau antara pengetahuan pembaca dan kebutaan sang pahlawan (dramatis).",
+            "whyThisWay": "Pembaca, yang mengetahui lebih dari karakter percaya diri, mengharapkan konfrontasi yang canggung sebelumnya - setiap detik penundaan menambah senyuman.",
+            "whyNotOther": "Jika karakter segera memahami absurditas dari apa yang terjadi, kontrasnya menghilang, dan dengan itu ketegangan yang ironis."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dalam kehidupan, waktu ditentukan oleh jeda seorang aktor; pada halaman tersebut, jeda dibangun dengan paragraf, kalimat pendek, tindakan dengan gelas, atau titik sebelum komentar.",
+            "stepByStep": [
+              "Pilih jenis ironi: berikan pahlawan kepercayaan diri yang tinggi dengan kebenaran yang tersembunyi (dramatis) atau nada tenang dengan latar belakang absurditas (verbal).",
+              "Tepat sebelum akhir, masukkan jeda mikro - isyarat singkat atau baris baru.",
+              "Hilangkan ekspresi yang tidak perlu: ekspresi datar (“deadpan”) sering kali lebih lucu daripada berteriak."
+            ],
+            "selfDiagnostic": "Periksa intonasi narator dalam adegan ironis: jika dia sendiri mengedipkan mata dan tertawa (“oh, bodoh sekali!”), efeknya hilang. Pertahankan wajah datar.",
+            "quickDrill": "Tulislah dialog 6 baris, di mana sang pahlawan dengan percaya diri membanggakan hadiah baru, dan pembaca mengetahui dari baris pertama bahwa hadiah tersebut telah tertukar."
+          },
+          "sections": [
+            {
+              "heading": "Alat pengaturan waktu di halaman",
+              "body": [
+                "Empat cara untuk menjeda tanpa kamera video:"
+              ],
+              "bullets": [
+                "Istirahat paragraf: Tempatkan frasa yang mencolok pada baris terpisah.",
+                "Isyarat singkat sebelum menjawab (“Dia perlahan-lahan meletakkan sendoknya.”).",
+                "Mengubah panjang frasa: akselerasi panjang → rintisan tajam yang terdiri dari 2–3 kata.",
+                "Keheningan dan reaksi saksi (pandangan diam lebih lucu dari pada tertawa)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Menceritakan kembali langsung vs waktu kering dengan jeda",
+              "before": "Ia sangat bangga telah memperbaiki kerannya, dan segera dengan lantang memanggil istrinya untuk melihat, namun keran itu tiba-tiba putus.",
+              "after": "“Begini,” kata Igor sambil menyingkirkan kunci pasnya. — Ketika ada pekerjaan, tukang ledeng dibiarkan tanpa pekerjaan.\n\nSesuatu mendesah pelan di dapur. Kemudian sebuah lampu jatuh dari langit-langit.",
+              "why": "Jeda sepanjang paragraf dan kata “menghela nafas pelan” yang tenang menjaga ritmenya dengan sempurna."
+            }
+          ],
+          "mistakes": [
+            "Memanjakan ironi dengan tawa dan komentar penulis “sangat lucu.”"
+          ],
+          "cheatsheet": [
+            "Ironi yang dramatis: pembaca mengetahui sesuatu yang tidak dilihat oleh sang pahlawan.",
+            "Paragraf, isyarat, dan frasa pendek mengontrol jeda di atas kertas."
+          ],
+          "checklist": [
+            "Nada narator tetap tenang dalam adegan yang ironis",
+            "Ada jeda berirama sebelum penekanan tombol"
+          ],
+          "exercise": {
+            "title": "Narator datar",
+            "prompt": "Gambarkan sebuah bencana rumah tangga kecil (150-220 kata) dengan nada yang benar-benar seperti bisnis dan datar - dengan nada yang kontras."
+          },
+          "quiz": {
+            "question": "Apa ironi dramatis itu?",
+            "options": [
+              "Pertengkaran antara dua komedian di atas panggung",
+              "Situasi di mana pembaca/penonton mengetahui fakta penting yang belum disadari oleh tokohnya sendiri",
+              "Penggunaan kata-kata usang dalam teks modern"
+            ],
+            "explanation": "Kesenjangan antara pengetahuan pembaca dan kebutaan sang pahlawan menciptakan ketegangan komedi dan ketegangan yang menegangkan."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Satire, aneh dan absurd tanpa moral",
+          "summary": "Bagaimana mengkritik secara akurat keburukan, sistem, dan standar ganda, dengan tetap menjaga kekuatan artistik dan kecerdasan.",
+          "coreIdea": {
+            "idea": "Satire membawa kontradiksi nyata ke batas logisnya - tidak menceramahi, tetapi menunjukkan absurditas dari dalam, membuat pembaca tertawa dan berpikir.",
+            "whyThisWay": "Ketika sebuah ide disajikan melalui absurditas yang tepat, ide tersebut mengabaikan reaksi defensif pembaca dan diingat lebih baik daripada kolom kemarahan mana pun.",
+            "whyNotOther": "Jika sindiran berubah menjadi khotbah langsung dan kemarahan tanpa main-main, sindiran itu kehilangan komedi ringannya dan berubah menjadi ceramah yang membosankan."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Satire adalah cermin pembesar dan memutarbalikkan: ia tidak menggambar wajah orang lain dari awal, tetapi dengan jujur ​​​​menggambarkan ciri yang sebenarnya sehingga tidak mungkin lagi untuk tidak menyadarinya.",
+            "stepByStep": [
+              "Pilihlah sistem atau kebiasaan nyata di mana kata-kata bertemu dengan tindakan.",
+              "Rumuskan aturannya yang tidak terucapkan dan bawa ke titik ekstrim yang tidak masuk akal, tetapi sangat logis.",
+              "Penuhi dunia ini dengan orang-orang yang menganggap serius absurditas."
+            ],
+            "selfDiagnostic": "Hapus semua kata sifat yang menuduh (“serakah”, “munafik”) dari tempat kejadian. Apakah kritik itu sendiri merupakan aturan dan tindakan yang tidak masuk akal?",
+            "quickDrill": "Munculkan 3 baris instruksi yang absurd namun sangat masuk akal dari dunia birokrasi perkantoran."
+          },
+          "sections": [
+            {
+              "heading": "Hukum utama yang aneh",
+              "body": [
+                "Semakin gila aturan dunia dalam sindiran, semakin serius dan keseharian karakter-karakter di dalamnya harus berperilaku. Kontras antara norma liar dan ketenangan bisnislah yang membuat teks ini benar-benar pedih."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Moralitas lurus ke depan vs norma satir",
+              "before": "Kantor yang mengerikan ini hanya menyiksa orang dengan pertanyaan yang tak ada habisnya dan tidak membantu sama sekali.",
+              "after": "Untuk mempercepat penerbitan surat keterangan tidak berhutang pada jendela No. 4, diperlukan surat keterangan pra-sertifikasi yang menyatakan bahwa Anda sudah berdiri di jendela No. 4 pada triwulan ini.",
+              "why": "Tidak ada satu kata makian pun - hanya logika yang dibawa hingga batasnya, yang dikenali semua orang."
+            }
+          ],
+          "mistakes": [
+            "Sela sindiran dengan pesan moral langsung di paragraf terakhir."
+          ],
+          "cheatsheet": [
+            "Ambillah kontradiksi yang nyata ke dalam logika ekstrimnya.",
+            "Karakter dalam absurditas harus tetap serius."
+          ],
+          "checklist": [
+            "Kritik diungkapkan melalui aturan/situasi, bukan melalui label",
+            "Tidak ada moralitas yang dikunyah di bagian akhir"
+          ],
+          "exercise": {
+            "title": "Aturan Absurditas Internal",
+            "prompt": "Tulis miniatur (200 kata) - peraturan resmi atau catatan dari dunia di mana fenomena modern yang dikenal dianggap ekstrem."
+          },
+          "quiz": {
+            "question": "Apa yang membuat adegan satir lebih tajam dan meyakinkan dibandingkan kritik langsung?",
+            "options": [
+              "Menambahkan moral yang panjang di bagian akhir",
+              "Membawa kontradiksi nyata ke batas logisnya, di mana para karakter menganggap serius absurditas tersebut",
+              "Menggunakan kata-kata fiktif secara eksklusif"
+            ],
+            "explanation": "Penerapan serius atas sebuah aturan yang absurd mengungkap kontradiksi tanpa khotbah dan membangkitkan pengakuan."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Modul 22. Detektif, misteri dan permainan adil",
+      "subtitle": "Aturan Ronald Knox, penyamaran bukti dan ikan haring merah, perbedaan antara misteri dan ketegangan Hitchcock serta kumpulan dari akhir",
+      "badge": "Detektif",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) dan Aturan Ronald Knox",
+          "summary": "Kontrak sosial dengan pembaca: mengapa semua bukti kunci harus ada sebelum wahyu akhir.",
+          "coreIdea": {
+            "idea": "Dalam cerita detektif yang jujur, pembaca dan detektif bermain di papan yang sama: semua bukti yang diperlukan untuk penyelesaian disajikan sebelumnya dan tersedia untuk dilihat dengan penuh perhatian.",
+            "whyThisWay": "Ketika sebuah twist berkembang berdasarkan detail yang ditampilkan sebelumnya, pembaca tidak marah, namun mengagumi dan membalik ke belakang dan berkata, “itu benar, itu ada di sana!”",
+            "whyNotOther": "Apakah pembunuhnya ternyata orang asing, saudara kembar rahasia, atau fakta tersembunyi di kepala narator, pembaca merasa tertipu."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Detektif yang jujur ​​ibarat trik sulap berkualitas tinggi atau soal catur: segala sesuatu terjadi di depan mata Anda, perhatian Anda hanya dialihkan ke arah lain. Menyembunyikan bukti di luar layar bukanlah tipuan, melainkan mematikan lampu.",
+            "stepByStep": [
+              "Buatlah tabel berisi semua bukti yang tanpanya mustahil untuk sampai pada suatu kesimpulan secara logis.",
+              "Pastikan setiap petunjuk muncul dalam teks jauh sebelum bagian akhir.",
+              "Periksa semangat aturan Knox: tidak ada racun yang tiba-tiba, mistisisme dalam cerita detektif yang realistis, kebetulan yang acak, dan menyembunyikan pikiran dari pahlawan fokus."
+            ],
+            "selfDiagnostic": "Tanyakan kepada pembaca tes setelah akhir tes untuk menyebutkan 3 petunjuk yang sebenarnya mengarah pada solusi. Jika dia tidak dapat mengingat satu pun, Anda tidak bersikap adil.",
+            "quickDrill": "Ciptakan kejahatan dan tuliskan 3 petunjuk fisik yang jujur, yang masing-masing memungkinkan dua interpretasi yang masuk akal."
+          },
+          "sections": [
+            {
+              "heading": "Prinsip Utama Fair Play (menurut R. Knox, 1928)",
+              "body": [
+                "Esensi modern dari kontrak detektif klasik:"
+              ],
+              "bullets": [
+                "Penjahat harus muncul di bagian pertama cerita (bukan orang yang lewat secara acak di akhir cerita).",
+                "Tidak ada keajaiban dan fiksi yang tidak dapat dijelaskan yang mustahil terjadi dalam dunia sejarah.",
+                "Tidak ada kebetulan misterius yang “acak” atau penyelamatan yang tiba-tiba.",
+                "Detektif tidak menyembunyikan bukti yang dia temukan dari pembaca (kecuali kita melihat langsung melalui mata asistennya)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kejutan yang tidak adil vs bukti yang jujur",
+              "before": "Pada akhirnya, inspektur mengumumkan: \"Tetapi saya tahu dari bab pertama bahwa tukang kebun memiliki kunci cadangan - saya tidak membicarakannya!\"",
+              "after": "Dalam Bab 2, detektif memperhatikan pengarsipan kuningan baru di atas meja, tetapi menghubungkannya dengan perbaikan kunci gudang - di akhir, pengarsipan inilah yang membuktikan pembuatan cetakan.",
+              "why": "Faktanya selalu ada di depan mata pembaca, hanya mendapat penjelasan sehari-hari yang salah sebelum akhir."
+            }
+          ],
+          "mistakes": [
+            "Menyembunyikan fakta yang ditemukan detektif dalam fokus internalnya."
+          ],
+          "cheatsheet": [
+            "Semua bukti deduksi harus ada dalam teks sebelum kesudahan.",
+            "Perubahan yang bagus: tidak terduga pada bacaan pertama dan tidak dapat dihindari pada bacaan kedua."
+          ],
+          "checklist": [
+            "Penjahat diperkenalkan di paruh pertama cerita",
+            "Setiap tautan dalam solusi didasarkan pada bukti yang ditunjukkan sebelumnya.",
+            "Tidak ada “piano di semak-semak” yang tidak masuk akal"
+          ],
+          "exercise": {
+            "title": "Lembar Bukti Wajar",
+            "prompt": "Rancanglah sebuah misteri singkat dan tuliskan 4 unsur: penjahat, motif, 3 petunjuk jujur, dan penjelasan salah yang menutupi inti utama."
+          },
+          "quiz": {
+            "question": "Apa yang melanggar prinsip fair play (Fair Play) dalam cerita detektif klasik?",
+            "options": [
+              "Menyembunyikan bukti kunci dalam argumen emosional",
+              "Perkenalkan penjahat yang sebelumnya tidak disebutkan di bagian paling akhir atau sembunyikan fakta yang sudah ditemukan oleh detektif fokus",
+              "Berikan beberapa tersangka motif yang masuk akal"
+            ],
+            "explanation": "Kontrak fair play mengharuskan pembaca memiliki bukti faktual yang sama dengan investigasi."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Menyamarkan bukti dan jejak palsu yang jujur ​​(Red Herrings)",
+          "summary": "Bagaimana menyembunyikan hal utama di depan mata - di dalam pertengkaran, daftar dan humor - dan membangun jalan palsu tanpa penipuan.",
+          "coreIdea": {
+            "idea": "Bukti tidak perlu disembunyikan di lemari yang gelap - lebih baik diletakkan di tempat yang terang, tetapi dibungkus dengan emosi yang kuat, tawa, atau makna kedua yang masuk akal.",
+            "whyThisWay": "Otak manusia memproses drama sebelum detailnya: saat pembaca menyaksikan pertengkaran tersebut, detail kuncinya diam-diam meresap ke dalam ingatan.",
+            "whyNotOther": "Jika Anda menulis “dia melihat dengan penuh arti ke amplop biru aneh itu,” pembaca mana pun akan langsung memahami gagasan tersebut."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Petunjuk palsu yang sempurna (red herring) adalah petunjuk yang nyata, hanya mengarah pada misteri nyata lainnya: tersangka memang berbohong, bukan tentang pembunuhan, tetapi tentang hutang atau pengkhianatan.",
+            "stepByStep": [
+              "Untuk bukti nyata, pilihlah momen yang “berisik” (perdebatan emosional, kesibukan, lelucon) dan isi detailnya dengan santai.",
+              "Untuk membuat jejak palsu, berikan tersangka rahasianya yang sebenarnya, bukan kriminal.",
+              "Mengungkap jejak yang salah secara logis: hal itu harus memperkaya cerita, dan tidak hanya menjadi tipuan belaka."
+            ],
+            "selfDiagnostic": "Periksa setiap petunjuk yang “mencurigakan”: apakah bagian akhir menjelaskan mengapa karakter ini bertingkah aneh? Ikan haring merah kosong tanpa jawaban memang menjengkelkan.",
+            "quickDrill": "Sembunyikan detail “tali arloji basah” di dalam argumen singkat keluarga sehingga perhatian pembaca terfokus pada argumen tersebut."
+          },
+          "sections": [
+            {
+              "heading": "Tiga teknik untuk menutupi detail",
+              "body": [
+                "Cara menghilangkan penyorotan dari bukti penting:"
+              ],
+              "bullets": [
+                "Kamuflase emosional: menempatkan detail di tengah konflik atau pengakuan.",
+                "Daftar ketiga: sembunyikan bukti utama dengan barang kedua (tengah) di antara dua barang rumah tangga.",
+                "Interpretasi ganda: segera berikan penjelasan yang sederhana dan polos agar otak pembaca menjadi tenang."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bukti yang disorot vs kamuflase di tengah daftar",
+              "before": "Detektif itu melihat syal kuning aneh di gantungan. Sesuatu pada syal ini tampak mencurigakan baginya.",
+              "after": "Lorongnya berbau wol basah: di pengait tergantung mantel tebal ayahnya, syal kasmir kuning, dan sekop anak-anak yang terlupakan. Marina terisak dan menutup pintu kamar.",
+              "why": "Syal itu hilang di tengah-tengah daftar tiga dan langsung ditutupi oleh isak tangis emosional."
+            }
+          ],
+          "mistakes": [
+            "Memberikan petunjuk palsu tanpa penjelasan nyata mengapa karakter tersebut berbohong."
+          ],
+          "cheatsheet": [
+            "Sembunyikan hal penting sebagai item kedua dalam daftar atau di dalam puncak emosi.",
+            "Setiap petunjuk palsu harus menjelaskan rahasia tersangka yang sebenarnya."
+          ],
+          "checklist": [
+            "Bukti kunci tidak ditandai dengan kata-kata palsu \"aneh/mencurigakan\"",
+            "Setiap jejak yang salah memiliki hasil yang logis"
+          ],
+          "exercise": {
+            "title": "Detail kamuflase",
+            "prompt": "Tulis adegan percakapan yang menegangkan (180-250 kata) dan rangkum secara halus satu bukti penting dengan penjelasan yang polos."
+          },
+          "quiz": {
+            "question": "Apa teknik terbaik untuk menyembunyikan bukti nyata di depan mata?",
+            "options": [
+              "Tekankan dengan kata-kata “dia mengintip benda aneh itu dengan curiga”.",
+              "Tuliskan di tengah-tengah daftar harian Anda atau pada saat-saat yang penuh emosi dalam suatu pertengkaran.",
+              "Jangan menyebut dia sama sekali sampai halaman terakhir"
+            ],
+            "explanation": "Intensitas dan posisi emosional dalam daftar mengalihkan perhatian dari detail, namun sejujurnya pertahankan hal itu dalam teks."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Misteri vs Ketegangan: \"bom di bawah meja\" Hitchcock",
+          "summary": "Perbedaan utamanya adalah antara rasa ingin tahu (siapa yang melakukannya?) dan kecemasan (apa yang akan terjadi?)—dan bagaimana menggabungkan kedua faktor tersebut.",
+          "coreIdea": {
+            "idea": "Misteri (kejutan/misteri) berhasil ketika pembaca mengetahui lebih sedikit dibandingkan penulis dan ingin mengungkap masa lalu; Ketegangan terjadi ketika pembaca mengetahui lebih banyak daripada karakternya dan takut akan masa depan.",
+            "whyThisWay": "Menghubungkan pertanyaan intelektual “siapa?” dengan ancaman \"apakah itu akan berhasil?\", Anda membuat pembaca tetap bersemangat dan menegangkan.",
+            "whyNotOther": "Teka-teki murni tanpa ancaman pribadi mungkin tampak dingin, tetapi kecemasan yang terus-menerus tanpa pertanyaan akan membuat Anda cepat lelah."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Rumus Hitchcock: empat orang sedang berbicara di satu meja, dan tiba-tiba terjadi ledakan yang menimbulkan kejutan (kejutan) selama 10 detik. Empat orang yang sama sedang berbicara, tetapi kita melihat bom yang terus berdetak di bawah meja SEJAK AWAL - ini adalah 15 menit ketegangan yang menyiksa.",
+            "stepByStep": [
+              "Tentukan pendorong utama adegan tersebut: pencarian intelektual akan jawaban (misteri) atau antisipasi pukulan (ketegangan).",
+              "Untuk menambah ketegangan, tunjukkan ancaman kepada pembaca di hadapan pahlawan (buka katup informasi).",
+              "Tambahkan pengatur waktu atau biaya kesalahan yang tidak dapat diubah untuk membuat setiap replika tampak lebih panjang."
+            ],
+            "selfDiagnostic": "Periksa adegan kunci dari sebuah film thriller: jika pembaca mengetahui tentang bahaya pada saat yang sama dengan pahlawan di baris terakhir, itu adalah kejutan, bukan ketegangan.",
+            "quickDrill": "Ambil adegan dua orang tetangga sedang minum teh dan tambahkan satu pengetahuan yang hanya bisa dipahami pembaca di paragraf pertama, sehingga percakapan yang tenang menjadi tegang tak tertahankan."
+          },
+          "sections": [
+            {
+              "heading": "Informasi kontrol katup",
+              "body": [
+                "Skema peralihan antar genre:"
+              ],
+              "bullets": [
+                "Pembaca < Pahlawan: misteri (siapa? apa yang terjadi?).",
+                "Pembaca = Pahlawan: pencelupan dan investigasi bersama.",
+                "Pembaca > Pahlawan: ketegangan murni (tidak dapat diperingatkan, waktu hampir habis)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kejutan mendadak vs ketegangan menurut Hitchcock",
+              "before": "Sergei dengan tenang meminum kopi dari temannya, dan tiba-tiba merasakan sakit yang menusuk - kopinya beracun.",
+              "after": "Saat Sergei melepas mantelnya, pemiliknya segera menyembunyikan botol kosong itu di balik mangkuk gula. - Gula? - dia bertanya sambil tersenyum. Sergei sambil berpikir-pikir mengaduk sendok selama tiga putaran panjang.",
+              "why": "Kami melihat ancamannya terlebih dahulu - bahkan pengadukan yang tidak bersalah dengan sendok langsung mengencangkan saraf."
+            }
+          ],
+          "mistakes": [
+            "Terlalu sering menggunakan teriakan palsu alih-alih meningkatkan antisipasi yang nyata."
+          ],
+          "cheatsheet": [
+            "Misteri adalah rasa ingin tahu tentang masa lalu. Suspense adalah kekhawatiran akan masa depan.",
+            "Tunjukkan \"bom di bawah meja\" sebelum ledakan."
+          ],
+          "checklist": [
+            "Jelas apa yang lebih penting dalam adegan itu: misteri atau firasat akan terjadinya pukulan",
+            "Dalam adegan menegangkan, pembaca sadar akan risiko yang dihadapi sang pahlawan"
+          ],
+          "exercise": {
+            "title": "Efek bom di bawah meja",
+            "prompt": "Tulislah dialog damai yang terdiri dari 150–220 kata, yang menunjukkan kepada pembaca terlebih dahulu bahaya yang tidak disadari oleh sang pahlawan."
+          },
+          "quiz": {
+            "question": "Menurut Alfred Hitchcock, apa yang mengubah percakapan biasa menjadi ketegangan yang intens?",
+            "options": [
+              "Ledakan mendadak tanpa peringatan apa pun",
+              "Tunjukkan kepada pembaca/pemirsa ancaman terlebih dahulu (“bom di bawah meja”) yang tidak diketahui oleh karakter di meja",
+              "Tambahkan deskripsi panjang tentang furnitur dan cuaca"
+            ],
+            "explanation": "Keunggulan informasi pembaca mengubah suasana tenang menjadi ketegangan yang menyiksa."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Perakitan investigasi dari akhir dan pengatur waktu",
+          "summary": "Merancang rantai bukti secara terbalik dan meningkatkan taruhannya melalui batas waktu.",
+          "coreIdea": {
+            "idea": "Lebih dapat diandalkan untuk memproyeksikan cerita detektif apa pun dari kebenaran sebenarnya (siapa, bagaimana, mengapa) kembali ke adegan pertama - jika tidak, alur cerita akan berantakan.",
+            "whyThisWay": "Mengetahui setiap langkah kejahatan menit demi menit, Anda melihat dengan tepat di mana penjahat harus meninggalkan jejak dan kesalahan apa yang tidak dapat dia hindari.",
+            "whyNotOther": "Jika Anda menemukan pelakunya di tengah jalan tanpa rencana, bukti awal mulai bertentangan dengan hasilnya."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ini seperti menggambar labirin dari pintu keluar ke pintu masuk: dijamin ada satu rute yang jujur, dan jalan buntu (jalan palsu) sengaja dibangun.",
+            "stepByStep": [
+              "Tuliskan kronologi kejahatan yang sebenarnya (bukan apa yang pembaca akan lihat, tapi apa yang sebenarnya terjadi).",
+              "Pada setiap langkah, catat jejak sampingnya - fisik, digital, atau psikologis.",
+              "Susun urutan penemuan bagi pembaca dari yang kurang jelas hingga yang menentukan dan tambahkan pengatur waktu (mengapa Anda perlu menyelesaikannya SEBELUM pagi hari/kereta api/pemilihan)."
+            ],
+            "selfDiagnostic": "Periksa alibi semua karakter setiap saat: apakah penjahat berakhir secara fisik di dua tempat tanpa penjelasan?",
+            "quickDrill": "Buatlah dua kolom pendek untuk investigasi kecil: “Realitas (per jam)” dan “Urutan temuan detektif”."
+          },
+          "sections": [
+            {
+              "heading": "Mengapa seorang detektif membutuhkan pengatur waktu?",
+              "body": [
+                "Keterbatasan eksternal (hujan akan menghapus jejak, tersangka terbang, pembunuh mengincar korban berikutnya) tidak memungkinkan detektif untuk duduk diam di kursinya dan mengubah misteri menjadi aksi mengemudi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Batas waktu yang tidak masuk akal vs pengatur waktu organik",
+              "before": "Detektif memutuskan bahwa dia pasti akan menangani kasus ini pada hari Jumat.",
+              "after": "Pada Jumat pagi, arsip otopsi disegel, dan saksi terakhir menaiki kapal feri—detektif hanya punya waktu 24 jam lagi.",
+              "why": "Batas waktu ditentukan oleh logika dunia dan memberi tekanan pada setiap keputusan sang pahlawan."
+            }
+          ],
+          "mistakes": [
+            "Tinggalkan ketidakkonsistenan waktu dan jarak antara dua adegan utama."
+          ],
+          "cheatsheet": [
+            "Langkah 1: kebenarannya adalah menit demi menit. Langkah 2: jejak. Langkah 3: perintah pengungkapan. Langkah 4: Pengatur waktu."
+          ],
+          "checklist": [
+            "Kronologi fisik dipertahankan (termasuk perjalanan dan waktu)",
+            "Detektif itu punya alasan kuat untuk bergegas"
+          ],
+          "exercise": {
+            "title": "Dua garis waktu",
+            "prompt": "Bandingkan jalannya peristiwa yang sebenarnya (5 poin) dan urutan pembaca mempelajari bukti (5 poin), dengan indikasi pengatur waktu."
+          },
+          "quiz": {
+            "question": "Apa urutan terbaik untuk merencanakan cerita detektif?",
+            "options": [
+              "Pertama tulis bagian akhir secara acak dan hilangkan buktinya",
+              "Pertama, uraikan kronologi kejahatan yang sebenarnya (siapa, bagaimana, kapan), lalu mundur darinya - jejak dan urutan pengungkapannya",
+              "Ciptakan pembunuh hanya di bab terakhir"
+            ],
+            "explanation": "Memproyeksikan dari kebenaran yang sebenarnya menghilangkan kontradiksi dalam bukti, motif dan alibi."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Modul 23. Puisi, prosodi dan penulisan bunyi",
+      "subtitle": "Meter dan kaki, caesura dan enjambment, aliterasi/asonansi dan kepadatan figuratif yang tepat dalam puisi dan prosa liris",
+      "badge": "Puisi",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Silabo-tonik, tonik, sajak bebas dan 5 kaki utama",
+          "summary": "Bagaimana membedakan iambic, trochee, dactyl, amphibrachium dan anapest - dan mengapa ritme membutuhkan pyrrhic dan spondee.",
+          "coreIdea": {
+            "idea": "Meteran adalah kisi-kisi tekanan yang ideal, dan ritme yang hidup adalah permainan antara kisi-kisi tersebut dan ucapan alami (tekanan yang terlewatkan dan pergeseran intonasi).",
+            "whyThisWay": "Mendengarkan bagaimana meteran sesuai dengan maknanya (langkah iambik yang percaya diri, melodi amfibrachy, anapest yang energik), Anda mengontrol pernapasan pembaca.",
+            "whyNotOther": "Mekanik “boom-boom-boom” dengan aksen yang diatur ulang secara paksa terdengar seperti organ barel dan merusak kealamian frasa."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Meter adalah detak metronom; irama hidup - seorang pianis yang berhenti sebentar dan melunakkan beberapa ketukan sehingga melodinya bernafas.",
+            "stepByStep": [
+              "Bacalah kalimat tersebut dengan lantang secara alami, dengan memberikan penekanan yang nyata.",
+              "Tandai posisi suku kata yang diberi tekanan (2, 4, 6 - iambik; 1, 3, 5 - trochee; 1, 4, 7 - daktil; 2, 5, 8 - amfibrakis; 3, 6, 9 - anapest).",
+              "Carilah suku kata tambahan atau suku kata yang tertelan: pastikan tekanan yang hilang (pyrrhic) terdengar natural dan tidak tersandung."
+            ],
+            "selfDiagnostic": "Ketuk garis dengan pensil: jika demi ukuran Anda ingin mengatur ulang tekanan dalam sebuah kata secara tidak wajar, garis tersebut perlu diatur ulang.",
+            "quickDrill": "Tulislah dua baris tentang hujan dalam iambik (penekanan suku kata ke-2) dan trochee (penekanan suku kata ke-1), bandingkan perbedaan intonasinya."
+          },
+          "sections": [
+            {
+              "heading": "Lima kaki klasik",
+              "body": [
+                "Pola aksen (U - tanpa tekanan, - - ditekankan):"
+              ],
+              "bullets": [
+                "Iambik (U -): dua suku kata, tekanan pada suku kata ke-2 (“Embun beku dan matahari; hari yang indah”).",
+                "Trochee (- U): dua suku kata, penekanan pada suku kata pertama (“Badai menutupi langit dengan kegelapan”).",
+                "Dactyl (— U U): tiga suku kata, penekanan pada suku kata pertama (“Awan surgawi, pengembara abadi”).",
+                "Amphibrachium (U - U): tiga suku kata, tekanan pada suku kata ke-2 (“Bukan angin yang mengamuk di hutan”).",
+                "Anapest (U U -): tiga suku kata, penekanan pada suku kata ke-3 (“Di atas sungai, kabut naik”)."
+              ]
+            },
+            {
+              "heading": "Ayat bebas (ayat bebas)",
+              "body": [
+                "Syair bebas mengabaikan sajak dan meteran yang teratur, tetapi mengandalkan ritme frasa, jeda, pengulangan, dan ketepatan gambar - ini bukan “prosa dalam kolom”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Urutan kata buatan vs iambik alami",
+              "before": "Aku melihat hutan yang sangat gelap ketika tiba-tiba malam tiba.",
+              "after": "Hutan gelap berdesir di dataran rendah,\nDan api padam di luar jendela.",
+              "why": "Opsi kedua mempertahankan urutan kata alami dan denyut perkusi murni tanpa pembalikan paksa."
+            }
+          ],
+          "mistakes": [
+            "Rusak tekanan alami sebuah kata agar sesuai dengan meteran."
+          ],
+          "cheatsheet": [
+            "Iambik (U—), Trochee (—U), Dactyl (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pyrrhic (penghilangan stres) membuat garis menjadi hidup dan fleksibel."
+          ],
+          "checklist": [
+            "Semua kata mempertahankan tekanan alami saat dibacakan",
+            "Pola ritmenya sesuai dengan mood teks"
+          ],
+          "exercise": {
+            "title": "Lima pulsa dari satu tema",
+            "prompt": "Tulis masing-masing 2 baris tentang malam musim dingin dalam iambik, trochee, dan amfibrach, dan kemudian dalam syair bebas (ayat bebas)."
+          },
+          "quiz": {
+            "question": "Kaki tiga suku kata manakah yang tekanannya hanya pada suku kata kedua (U - U)?",
+            "options": [
+              "Daktil",
+              "Amfibrachium",
+              "Anapaest"
+            ],
+            "explanation": "Dactyl: ditekankan ke-1 (—UU); amphibrachium: perkusi ke-2 (U-U); anapaest: stres ke-3 (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Caesura, enjambment dan klausa",
+          "summary": "Kontrol pernapasan, aksen semantik, dan ketegangan pada jeda baris.",
+          "coreIdea": {
+            "idea": "Sebuah garis bukan sekedar satuan kertas, melainkan sebuah irama musik: jeda di dalamnya (caesura) dan perpindahan pemikiran melintasi batas (enjambment) menciptakan ketegangan yang dramatis.",
+            "whyThisWay": "Ketika frasa mengalir ke baris berikutnya tanpa titik, pandangan menjadi lebih cepat, dan kata di awal baris baru mendapat penekanan ganda.",
+            "whyNotOther": "Jika setiap baris diakhiri dengan titik dan selalu bertepatan dengan jeda sintaksis, ayat tersebut dengan cepat mulai meninabobokan."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ujung garis yang diberi titik adalah pemberhentian elevator di setiap lantai. Enjambement adalah lift kaca yang terbang melewati lantai dan tiba-tiba melambat pada kata yang tepat.",
+            "stepByStep": [
+              "Periksa di mana tarikan napas secara alami jatuh dalam garis panjang - ini adalah caesura.",
+              "Pilih satu kata yang bermakna di tengah kalimat dan putuskan baris tepat sebelum kata tersebut (enjambment).",
+              "Pantau akhiran baris (klausa): maskulin (tekanan suku kata terakhir) terdengar tajam dan tegas; betina (tanpa tekanan) - lebih lembut dan lebih panjang."
+            ],
+            "selfDiagnostic": "Lihatlah tepi kanan puisi: jika ada koma atau titik di setiap baris berturut-turut, cobalah satu tanda hubung yang kuat untuk menghilangkan monoton.",
+            "quickDrill": "Ambil bait pendek dan atur ulang jeda baris sehingga kata kuncinya berada di awal baris berikutnya dan terdengar lebih tajam."
+          },
+          "sections": [
+            {
+              "heading": "Tiga tuas pernapasan puitis",
+              "body": [
+                "Alat yang berfungsi baik dalam puisi dan prosa ritmis:"
+              ],
+              "bullets": [
+                "Caesura: jeda yang nyata dalam satu baris puisi (seringkali setelah setengahnya).",
+                "Enjambment (tanda hubung): kelanjutan frasa sintaksis pada baris berikutnya tanpa jeda di akhir baris sebelumnya.",
+                "Klausa: akhir baris yang berirama (maskulin - dengan aksen, feminin - dengan 1 tanpa tekanan, daktil - dengan 2 tanpa tekanan)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bahkan jeda vs enjambment ekspresif",
+              "before": "Dia berdiri di tepian, dan ombak pelan-pelan berdesir di bawah.",
+              "after": "Dia mengambil satu langkah dan membeku\ntepi tempat pecahnya gelombang dari bawah.",
+              "why": "Pemutusan baris membuat pembaca benar-benar bingung sebelum melanjutkan ke baris berikutnya."
+            }
+          ],
+          "mistakes": [
+            "Menempatkan enjambment secara mekanis pada setiap dalih resmi tanpa makna artistik."
+          ],
+          "cheatsheet": [
+            "Caesura adalah jeda dalam satu baris. Enjambment - membungkus akhir garis.",
+            "Klausa laki-laki - akhir yang mengejutkan; betina - ekor lembut (tanpa tekanan)."
+          ],
+          "checklist": [
+            "Jeda baris menekankan makna, bukan hanya panjangnya",
+            "Tanda hubung (enjambments) digunakan secara tepat untuk penekanan"
+          ],
+          "exercise": {
+            "title": "Perpindahan kekuatan",
+            "prompt": "Tulislah syair dengan setidaknya satu enjambment yang bermakna dan tandai klausa pria/wanita."
+          },
+          "quiz": {
+            "question": "Apa nama untuk membawa frase sintaksis yang belum selesai dari satu baris ke baris berikutnya?",
+            "options": [
+              "Aliterasi",
+              "Enjambment",
+              "Penggalan"
+            ],
+            "explanation": "Enjambment memecah jeda sintaksis dan akhir baris, mempercepat pembacaan dan menyorot kata kunci pada tanda hubung."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Penulisan dan instrumentasi bunyi: aliterasi, asonansi, konsonan",
+          "summary": "Cara memilih vokal dan konsonan agar sesuai dengan tekstur gambar - gemerisik, tiupan, senandung, kemerduan - tanpa twister lidah yang tegang.",
+          "coreIdea": {
+            "idea": "Struktur bunyi meningkatkan makna tanpa disadari: pengulangan vokal (asonansi) menentukan melodi dan suasana hati, pengulangan konsonan (alliterasi, konsonan) menentukan tekstur fisik.",
+            "whyThisWay": "Telinga membaca desisan “sh/s/h” sebagai keheningan dan angin, dan ledakan “g/r/k/t” sebagai guntur, batu, dan tiupan - teks tersebut secara harfiah “menyuarakan” gambar.",
+            "whyNotOther": "Jika Anda berlebihan dengan huruf yang sama berturut-turut, baris tersebut berubah menjadi twister lidah parodi dan mengalihkan perhatian dari maknanya."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Jika maknanya adalah nada-nada, maka desain bunyinya adalah pemilihan instrumen: cello untuk “o/u” yang berlarut-larut, drum untuk “k/r/t” yang keras, seruling untuk “i/e/l” yang ringan.",
+            "stepByStep": [
+              "Tentukan sensasi fisik gambar: keheningan, gesekan, percikan, kehangatan, dingin.",
+              "Tandai bunyi-bunyi yang sudah ada pada kata utama baris tersebut.",
+              "Dukung dengan lembut 2-3 kata yang berdekatan dengan vokal atau konsonan serupa tanpa mengorbankan keakuratan makna."
+            ],
+            "selfDiagnostic": "Bacalah baris tersebut dengan lantang dan tanyakan: apakah tulisan suara bekerja secara tidak kentara pada gambar atau apakah ia berteriak “lihat bagaimana saya bisa menulis huruf C”?",
+            "quickDrill": "Tulislah 2 baris (atau 2 kalimat prosa): satu dengan sibilant lembut (gemerisik rumput), yang kedua dengan konsonan tajam (hujan es di atap seng)."
+          },
+          "sections": [
+            {
+              "heading": "Alat perekam utama",
+              "body": [
+                "Perbedaan yang jelas antar istilah:"
+              ],
+              "bullets": [
+                "Aliterasi: pengulangan konsonan yang identik (biasanya di awal kata atau suku kata yang diberi tekanan): “Badai petir menggelegar di kota.”",
+                "Asonansi: pengulangan bunyi vokal untuk merdu atau resonansi: “Kolam gelap, dingin mengantuk.”",
+                "Konsonan: pengulangan konsonan internal atau akhir dengan vokal berbeda."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Suara netral vs instrumentasi",
+              "before": "Hujan deras turun deras di atap dan gelap.",
+              "after": "Sepercik tetesan air deras menghantam kaleng, dan kegelapan basah berdengung di cerobong asap.",
+              "why": "Kata “f/b/d/r/t/k” yang keras menggambarkan dampak hujan es dan deru terompet tanpa satu pun julukan yang tidak perlu."
+            }
+          ],
+          "mistakes": [
+            "Merentangkan kata-kata yang tidak berarti ke dalam satu baris demi mengulang satu huruf."
+          ],
+          "cheatsheet": [
+            "Aliterasi adalah pengulangan konsonan. Asonansi adalah pengulangan vokal.",
+            "Ukurannya penting: suara mendukung maknanya, tetapi tidak menggantikannya."
+          ],
+          "checklist": [
+            "Pemilihan suara sesuai dengan tekstur panggung",
+            "Garis itu tidak berubah menjadi derai yang membosankan"
+          ],
+          "exercise": {
+            "title": "Akting suara dari dua elemen",
+            "prompt": "Tulis dua miniatur yang masing-masing terdiri dari 3-4 baris: satu - \"Salju senyap\" (sonoran lembut dan vokal), yang kedua - \"Forge or Thunder\" (bahan peledak keras)."
+          },
+          "quiz": {
+            "question": "Apa yang disebut asonansi?",
+            "options": [
+              "Mengulangi bunyi vokal yang sama pada kata-kata yang berdekatan",
+              "Ulangi satu kata di akhir semua baris",
+              "Menghilangkan kata kerja dalam sebuah kalimat"
+            ],
+            "explanation": "Asonansi adalah pengulangan bunyi vokal yang ditekankan atau ditutup; pengulangan konsonan disebut aliterasi/konsonan."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metafora, metonimi, sinekdoke, dan kepadatan gambar",
+          "summary": "Apa perbedaan antara perbandingan berdasarkan kesamaan (metafora) dan penggantian berdasarkan kedekatan (metonymy) dan bagian-bagian, bukan keseluruhan (synecdoche).",
+          "coreIdea": {
+            "idea": "Gambaran akurat menghubungkan dua dunia secara tidak terduga, namun jujur ​​- dan menghindari klise yang sudah usang seperti \"es di mata\" atau \"lautan air mata\".",
+            "whyThisWay": "Metonymy (“Saya membaca seluruh Pushkin,” “seluruh aula sunyi”) menyimpan kata-kata dan memberikan ketepatan sinematik, dan metafora segar mengubah sudut pandang.",
+            "whyNotOther": "Klise yang mati dan metafora yang campur aduk (“gelombang api berlayar ke hutan lebat yang penuh masalah”) membangkitkan senyuman yang tidak disengaja alih-alih perasaan yang kuat."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafora membangun jembatan antara dua objek yang berbeda (“waktu adalah sungai”). Metonimi hanya mengacu pada detail yang berdekatan (“kursi diam” dan bukan “sutradara diam”). Synecdoche mengambil bagian secara keseluruhan (“tiga puluh layar” bukannya “tiga puluh kapal”).",
+            "stepByStep": [
+              "Periksa setiap gambar dalam draf: bukankah gambar tersebut ditemukan dalam ratusan teks sebelum Anda?",
+              "Ciptakan koneksi baru melalui detail fisik tertentu dari pengalaman karakter.",
+              "Jaga kesatuan: jangan menyilangkan metafora yang tidak sesuai (kapal + pohon + api) dalam satu paragraf."
+            ],
+            "selfDiagnostic": "Cobalah menggambar metafora Anda dengan pensil. Jika Anda mendapatkan kekacauan yang tidak masuk akal dari dunia yang berbeda, ini adalah metafora campuran, perlu dipisahkan.",
+            "quickDrill": "Gantikan tiga klise (“es di hati”, “tatapan tajam”, “keheningan menyakiti telinga”) dengan gambaran yang segar dan nyata."
+          },
+          "sections": [
+            {
+              "heading": "Peta akurat dari tiga jalur",
+              "body": [
+                "Perbedaan mendasar antara puisi dan prosa:"
+              ],
+              "bullets": [
+                "Metafora (berdasarkan kesamaan): “Baja matahari terbenam”, “kenangan adalah loteng berdebu”.",
+                "Metonymy (berdasarkan kedekatan): “Kota tidak tidur”, “minum dua piring”, “seluruh departemen berdebat.”",
+                "Synecdoche (sebagian bukan keseluruhan atau sebaliknya): “Ada seratus kepala dalam kawanan”, “diperlukan tangan ekstra.”"
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Stempel terhapus vs metonimi persis dan gambar segar",
+              "before": "Ada rasa dingin di matanya, dan hatinya hancur berkeping-keping.",
+              "after": "Dua sarung tangan basah tertinggal di pintu; ruangan itu berbau batu bara yang didinginkan.",
+              "why": "Detail objek yang segar menyampaikan kehilangan dan keterasingan dengan lebih akurat daripada “pecahan hati” yang terhapus."
+            }
+          ],
+          "mistakes": [
+            "Tumpuk tiga metafora dalam satu kalimat sehingga saling mengganggu."
+          ],
+          "cheatsheet": [
+            "Metafora - kesamaan. Metonimi - kedekatan. Sinekdoke - sebagian/keseluruhan.",
+            "Periksa gambar untuk kompatibilitas visual."
+          ],
+          "checklist": [
+            "Menghapus prangko yang terhapus",
+            "Tidak ada metafora yang saling bertentangan (campuran) dalam satu paragraf"
+          ],
+          "exercise": {
+            "title": "Memuat ulang prangko",
+            "prompt": "Tulislah studi mini (100-140 kata) menggunakan tepat 1 metafora baru, 1 metonimi tepat, dan 1 sinekdoke."
+          },
+          "quiz": {
+            "question": "Apa nama kiasan yang menggantikan suatu benda dengan benda lain menurut prinsip kedekatan (“seluruh aula bertepuk tangan”, “Saya membaca Blok”)?",
+            "options": [
+              "Metonimi",
+              "Anapaest",
+              "Hiperbola"
+            ],
+            "explanation": "Metonymy menghubungkan konsep-konsep dengan kedekatan nyata (penulis adalah bukunya, tempatnya adalah orang-orang di dalamnya)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Modul 24. Seri, siklus, terjemahan dan adaptasi",
+      "subtitle": "Jarak jauh: busur lintas sektoral, kitab suci kanon, transfer antar media (prosa ↔ naskah ↔ komik) dan terjemahan sastra",
+      "badge": "Seri dan media",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Arsitektur siklus dan seri: busur volume vs busur tembus",
+          "summary": "Bagaimana memberikan kepuasan seutuhnya kepada pembaca di akhir buku/seri pertama sekaligus dengan jujur ​​mengajaknya ke jilid kedua.",
+          "coreIdea": {
+            "idea": "Setiap buku dalam sebuah seri atau seri harus menutup pertanyaan utamanya sendiri (volume arc) dan pada saat yang sama menggeser cerita yang lebih besar satu langkah lebih jauh (through-arc).",
+            "whyThisWay": "Pembaca merasakan kelengkapan dan nilai dalam setiap pembelian/tampilan, dan cakrawala baru terbentang lebih jauh tanpa perasaan jurang yang murahan.",
+            "whyNotOther": "Jika buku pertama berakhir di tengah kalimat tanpa jawaban sama sekali (“bersambung…”), pembaca akan marah dan meninggalkan seri tersebut."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Siklusnya mirip dengan tangga dengan pendaratan: setiap buku adalah penerbangan penuh ke platform yang stabil (akhirnya sendiri), dari mana Anda dapat melihat penerbangan berikutnya yang lebih tinggi (rahasia besar).",
+            "stepByStep": [
+              "Bagilah plot menjadi dua tabel: pertanyaan lokal tentang volume (tutup sepenuhnya!) dan misteri ujung ke ujung dari rangkaian tersebut (bergerak satu langkah).",
+              "Pastikan akhir Buku 1 memberikan penghargaan yang adil kepada pembaca berupa kemenangan atau kekalahan dalam konflik utama volume tersebut.",
+              "Buka pertanyaan buku 2 sebagai konsekuensi langsung dari keputusan yang diambil, bukan bencana baru yang acak."
+            ],
+            "selfDiagnostic": "Lihat apakah Anda dapat merekomendasikan buku pertama Anda kepada seseorang yang belum siap membaca 5 volume. Jika jawabannya “tidak, tidak ada yang berakhir di sana sama sekali”, maka busur volumenya hilang.",
+            "quickDrill": "Untuk ide rangkaian apa pun, tuliskan dua daftar yang terdiri dari 3 item: “Apa yang secara jujur ​​ditutup di akhir buku 1” dan “Konsekuensi apa yang membuka buku 2.”"
+          },
+          "sections": [
+            {
+              "heading": "Tiga jenis struktur serial",
+              "body": [
+                "Pilih kontrak dengan pembaca terlebih dahulu:"
+              ],
+              "bullets": [
+                "Episodik (kasus otonom): di setiap buku ada kasus baru, hubungan karakter tumbuh perlahan.",
+                "Kisah berkelanjutan: satu cerita besar, dibagi menjadi volume babak besar.",
+                "Hibrida (standar emas): busur volume mandiri + tumbuh melalui garis."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Istirahat tanpa kesimpulan vs volume yang selesai dengan jembatan",
+              "before": "Pahlawan mengangkat tangannya untuk menyerang penjahat... Akhir dari buku pertama.",
+              "after": "Pahlawan mengungkap gubernur dan menyelamatkan kota, tetapi di brankas gubernur dia menemukan kartu dengan catatan bahwa dia melaksanakan perintah ibu kota.",
+              "why": "Konflik volume telah terselesaikan sepenuhnya, dan buku berikutnya lahir dari konsekuensi logis dari kemenangan."
+            }
+          ],
+          "mistakes": [
+            "Menyetel ulang pertumbuhan karakter secara artifisial di awal setiap volume baru."
+          ],
+          "cheatsheet": [
+            "Tutup busur volume, buka konsekuensi seri.",
+            "Masalah besar di buku 2 adalah harga kemenangan di buku 1."
+          ],
+          "checklist": [
+            "Buku pertama memiliki akhir yang lengkap",
+            "Busur seri telah benar-benar bergerak maju"
+          ],
+          "exercise": {
+            "title": "Garis besar trilogi dalam satu halaman",
+            "prompt": "Untuk trilogi, rumuskan dalam 1 kalimat masing-masing tujuan lokal dan konsekuensi utama untuk Jilid 1, Jilid 2, dan Jilid 3."
+          },
+          "quiz": {
+            "question": "Apa yang membedakan akhir yang kuat pada buku pertama suatu seri dengan akhir yang lemah?",
+            "options": [
+              "Ini sepenuhnya menutup pertanyaan utama volume dan membuka langkah selanjutnya sebagai konsekuensi dari akhir",
+              "Itu terputus tepat di tengah pertempuran tanpa jawaban",
+              "Dia membunuh semua karakter sekaligus"
+            ],
+            "explanation": "Pembaca harus memiliki cerita lengkap di jilid pertama sebelum beralih ke konsekuensi di jilid kedua."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Seri Alkitab dan kontrol kontinuitas kanon",
+          "summary": "Bagaimana tidak membingungkan warna mata, tanggal, jarak dan rahasia dalam jarak 500.000 kata dengan bantuan Ketharune.",
+          "coreIdea": {
+            "idea": "Memori manusia tidak dapat menahan detail siklus yang panjang - kanon harus berada dalam database terstruktur (kartu, tabel SQLite, garis waktu).",
+            "whyThisWay": "Satu fakta di kartu karakter atau tabel SQL menyelamatkan Anda dari kesalahan yang memalukan (“bekas luka melompat dari pipi kiri ke kanan”).",
+            "whyNotOther": "Jika Anda mengandalkan \"Sepertinya saya ingat bahwa di buku terakhir, musim dingin berlangsung selama sebulan,\" retakan logis pasti akan muncul."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Alkitab dari seri ini seperti buku catatan kapal: kapten tidak menghafal setiap kedalaman dan kecepatan angin, dia mencatatnya segera setelah kejadian.",
+            "stepByStep": [
+              "Buat folder/database untuk kanon di proyek Anda: tanggal, geografi, hukum sihir/teknologi, kamus istilah.",
+              "Setelah setiap volume selesai, perbarui tabel perubahan (“siapa yang hidup”, “siapa yang tahu apa”, “di mana artefak yang mana”).",
+              "Catat bukan hanya faktanya, tapi juga aturan larangannya (yang TIDAK MUNGKIN di dunia ini)."
+            ],
+            "selfDiagnostic": "Lihat apakah Anda dapat menjawab dalam 30 detik dari dasar proyek Anda berapa usia pahlawan di awal buku 3 dan luka apa yang dia terima di buku 1.",
+            "quickDrill": "Buat tabel “Canon_Characters” di SQLite Studio dengan nama bidang, status, rahasia_yang diketahui, riwayat_cedera."
+          },
+          "sections": [
+            {
+              "heading": "Apa yang harus dicatat dalam kitab siklus",
+              "body": [
+                "Lima lapisan wajib kanon:"
+              ],
+              "bullets": [
+                "Kronologi dan waktu tempuh antar titik peta.",
+                "Matriks Pengetahuan: siapa yang sudah mengetahui rahasia utama di akhir setiap bab.",
+                "Aturan dan batasan dunia (harga kekuasaan, sumber daya, tabu).",
+                "Kamus nama, toponim, dan ejaan umum (tambahkan ke kamus pengecekan pribadi Anda).",
+                "Selembar janji yang tidak tertutup (“senjata” dan pertemuan yang dijanjikan)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Catatan tersebar vs entri kanon tunggal",
+              "before": "Di suatu tempat di draft Bab 3 tertulis bahwa pelabuhan berjarak dua hari berjalan kaki; di chapter 18, para pahlawan berlari dalam tiga jam.",
+              "after": "Kartu rute menyatakan: “Kota - Pelabuhan: 60 km, 2 hari berjalan kaki, 1 hari menunggang kuda.” Saat mengedit Bab 18, ketidaksesuaian langsung terlihat.",
+              "why": "Nomor yang direkam menghilangkan perselisihan dengan ingatan Anda sendiri."
+            }
+          ],
+          "mistakes": [
+            "Catat perubahan kanon secara surut setahun sekali alih-alih memperbarui setiap bab."
+          ],
+          "cheatsheet": [
+            "Kanon disimpan di kartu, timeline dan SQLite - ​​​​bukan di kepala.",
+            "“Matriks pengetahuan” sangatlah penting: siapa yang mempelajari rahasianya dan kapan."
+          ],
+          "checklist": [
+            "Jarak, tenggat waktu dan aturan utama dunia dituliskan",
+            "Daftar janji dan rahasia yang tidak tertutup disimpan"
+          ],
+          "exercise": {
+            "title": "Matriks Pengetahuan",
+            "prompt": "Jelaskan 3 rahasia utama dunia Anda dan untuk masing-masingnya, tunjukkan yang mana dari 3 pahlawan yang mengetahuinya di awal, tengah, dan akhir cerita."
+          },
+          "quiz": {
+            "question": "Apa cara terbaik untuk menghindari kontradiksi (“kekeliruan”) dalam serangkaian buku yang panjang?",
+            "options": [
+              "Andalkan ingatan Anda sendiri dan tulislah tanpa catatan",
+              "Pertahankan Alkitab kanon yang diperbarui (kartu, garis waktu, matriks pengetahuan, dan tabel SQLite)",
+              "Hapus bab lama segera setelah publikasi"
+            ],
+            "explanation": "Kanon terstruktur mencatat tanggal, jarak, luka, dan tingkat pengetahuan masing-masing pahlawan."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Adaptasi antar media (prosa ↔ naskah ↔ komik ↔ audio)",
+          "summary": "Apa yang ditransfer tanpa kehilangan, dan apa yang harus diciptakan kembali agar sesuai dengan sifat media baru.",
+          "coreIdea": {
+            "idea": "Adaptasi yang setia tidak melestarikan setiap kata dan adegan dari aslinya, tetapi saraf utamanya, tema dan efek emosionalnya - melalui media baru.",
+            "whyThisWay": "Pengalihan langsung monolog internal dari novel ke film membuat film menjadi lengket; menerjemahkan pemikiran yang sama ke dalam isyarat dan pengeditan membuat adegan layar menjadi kuat.",
+            "whyNotOther": "Penyalinan buta “halaman demi halaman” mengubah naskah atau komik menjadi ilustrasi membosankan yang membosankan untuk dibaca dan dilihat."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Menerjemahkan buku menjadi film seperti menerjemahkan simfoni untuk piano: Anda tidak bisa hanya memainkan semua suara yang sama sekaligus, Anda perlu menyampaikan melodi dan ketegangan melalui tutsnya.",
+            "stepByStep": [
+              "Tentukan adegan yang “membawa jiwa” (satu emosi dan satu twist).",
+              "Terjemahkan pikiran tak kasat mata ke dalam alat dengan format target: bioskop - gambar dan suara; komik - kontras panel dan jeda pada gilirannya; audio - intonasi dan keheningan.",
+              "Menggabungkan adegan pendukung dan karakter yang berlebihan dengan kejam."
+            ],
+            "selfDiagnostic": "Periksa adegan yang diadaptasi: jika Anda mematikan suara (dalam film) atau menghapus teks keterangan (dalam komik), apakah konflik utama masih dapat dibaca?",
+            "quickDrill": "Ambil satu paragraf pemikiran batin dari prosa dan ubah menjadi 1) 4 baris naskah tanpa kata “berpikir”, 2) deskripsi 3 panel komik strip."
+          },
+          "sections": [
+            {
+              "heading": "Kekuatan utama masing-masing media",
+              "body": [
+                "Perbandingan kemampuan format:"
+              ],
+              "bullets": [
+                "Prosa: kedalaman kehidupan batin, ritme bahasa, ucapan langsung yang tidak tepat.",
+                "Film/serial: subteks visual, pengeditan, musik, kehadiran aktor secara langsung.",
+                "Komik strip: komposisi strip, ritme bingkai, dan penyebaran halaman yang tidak terduga.",
+                "Audio/podcast: nada suara, jarak mikrofon, soundscape, dan keheningan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Prosa internal vs adaptasi visual",
+              "before": "Prosa: “Dia menyadari bahwa ayahnya telah menipunya lagi, dan hatinya tenggelam dalam kepahitan masa kecil yang sama.”",
+              "after": "Naskah: \"INT. DAPUR - MALAM. Ada cek baru yang mahal di atas meja. Anna melihat tanggalnya, lalu melihat jam weker lama yang retak. Perlahan merobek cek itu menjadi dua.\"",
+              "why": "“Kepahitan” yang abstrak diterjemahkan ke dalam kontras visual yang tepat antara dua objek dan tindakan."
+            }
+          ],
+          "mistakes": [
+            "Memasukkan monolog sulih suara yang panjang ke dalam naskah alih-alih mencari aksi visual."
+          ],
+          "cheatsheet": [
+            "Sesuaikan makna dan emosinya, bukan bentuk literalnya.",
+            "Setiap media berbicara dalam bahasa utamanya sendiri."
+          ],
+          "checklist": [
+            "Semua pengalaman internal diterjemahkan ke dalam alat media target",
+            "Muatan emosional dari adegan itu tetap dipertahankan"
+          ],
+          "exercise": {
+            "title": "Terjemahan ke dalam bahasa bingkai",
+            "prompt": "Terjemahkan 1 paragraf internal pendek prosa ke dalam episode bernaskah tanpa satu pun kata kerja pemikiran."
+          },
+          "quiz": {
+            "question": "Hal apa yang paling penting untuk diingat ketika mengadaptasi novel menjadi naskah film?",
+            "options": [
+              "Teks kata demi kata dari semua deskripsi alam",
+              "Konflik utama, tema dan perubahan emosional - menerjemahkannya ke dalam aksi dan suara yang terlihat",
+              "Jumlah karakter minor yang sama persis"
+            ],
+            "explanation": "Adaptasi yang baik menerjemahkan makna inti ke dalam bahasa asli media baru."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Terjemahan sastra dan lokalisasi suara",
+          "summary": "Mentransfer ritme, alur ucapan, idiom dan realitas budaya tanpa “penelusuran klerikal” dan kehilangan karakter.",
+          "coreIdea": {
+            "idea": "Terjemahan yang baik diterjemahkan bukan berdasarkan kamusnya, tetapi berdasarkan efeknya: terjemahan tersebut membangkitkan reaksi, ritme, dan nada percaya diri yang sama pada pembaca bahasa target seperti aslinya.",
+            "whyThisWay": "Dengan menyampaikan idiom yang hidup dengan frasa hidup yang setara dalam intonasi, Anda mempertahankan suara karakter alih-alih bahasa “terjemahan” yang mati.",
+            "whyNotOther": "Penelusuran kata demi kata mematahkan urutan kata, mengubah pidato jalanan menjadi esai sekolah, dan mematahkan pemahaman."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Terjemahan dengan kata-kata - cara mentransfer mosaik tanpa melihat gambarnya. Lokalisasi makna pertama-tama melihat potret itu secara keseluruhan, dan kemudian dengan hati-hati merangkainya dari ubin hidup bahasa ibu.",
+            "stepByStep": [
+              "Tentukan register dan konotasi sosial dari frasa tersebut (resmi, ironis, kasar, puitis).",
+              "Untuk sebuah idiom atau permainan kata-kata, carilah padanan fungsionalnya, bukan terjemahan harafiah dari akar kata tersebut.",
+              "Singkirkan teks asli dan baca terjemahannya dengan lantang sebagai teks independen—bersihkan semua sintaksis asing."
+            ],
+            "selfDiagnostic": "Sorot dalam terjemahan kata-kata yang TIDAK PERNAH Anda ucapkan dengan lantang atau tidak akan Anda temukan di buku bagus dalam bahasa ini - ini adalah kandidat untuk dijiplak.",
+            "quickDrill": "Ambil 3 idiom dari bahasa lain dan berikan dua pilihan terjemahan: yang literal (kikuk) dan analog fungsional yang langsung."
+          },
+          "sections": [
+            {
+              "heading": "Tiga aturan lokalisasi langsung",
+              "body": [
+                "Standar kualitas untuk proyek terjemahan dan multibahasa:"
+              ],
+              "bullets": [
+                "Glosarium istilah, nama, dan nama geografis yang terpadu (tanpa perbedaan bab).",
+                "Kepatuhan dengan register: lelucon harus tetap lucu, dokumen bisnis harus tetap bersifat bisnis.",
+                "Urutan kata alami dan ritme frasa yang hidup saat dibacakan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kertas kalkir vs terjemahan alami",
+              "before": "Dia punya kecenderungan untuk langsung mengambil kesimpulan ketika situasi sedang panas.",
+              "after": "Di saat panas, dia terbiasa memotong dari bahunya.",
+              "why": "Energi, makna, dan gambarannya tetap terjaga, tetapi kertas kalkir yang tebal telah hilang."
+            }
+          ],
+          "mistakes": [
+            "Pertahankan urutan kata bahasa Inggris/asing dan kalimat pasif jika bahasa ibu terdengar berbeda."
+          ],
+          "cheatsheet": [
+            "Terjemahkan dampak, register, dan ritme, bukan kata-kata individual.",
+            "Periksa terjemahan yang sudah selesai dengan suara keras TANPA yang asli di dekatnya."
+          ],
+          "checklist": [
+            "Tidak ada susunan kata yang cacat literal atau asing dalam teks",
+            "Glosarium nama dan istilah terpadu telah dipertahankan"
+          ],
+          "exercise": {
+            "title": "Dari kertas kalkir hingga kata hidup",
+            "prompt": "Tulis ulang 4 frasa “terjemahan” kata demi kata menjadi teks yang hidup dan alami dengan tetap mempertahankan register dan nada."
+          },
+          "quiz": {
+            "question": "Apa yang membedakan terjemahan sastra kuat dengan penelusuran literal?",
+            "options": [
+              "Penyalinan paling akurat dari urutan kata aslinya",
+              "Menyampaikan makna, alur bicara, ritme dan efek emosional dengan menggunakan sarana alami bahasa sasaran",
+              "Penolakan total untuk melestarikan karakter pahlawan"
+            ],
+            "explanation": "Terjemahan langsung mempertahankan maksud dan efek dari aslinya tanpa mengganggu struktur alami bahasa target."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Kursus khusus: Detektif, thriller, dan ketegangan",
+      "subtitle": "Bagaimana menyusun penyelidikan yang tidak dapat ditembus, dengan jujur ​​​​menyembunyikan bukti, mengelola rasa takut, dan menghasilkan pengungkapan yang kuat",
+      "badge": "Detektif",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Arsitektur kejahatan dan plot ganda",
+          "summary": "Kami menghubungkan dua cerita independen - bagaimana kejahatan itu terjadi (di masa lalu) dan bagaimana detektif menyelidikinya (di masa sekarang).",
+          "coreIdea": {
+            "idea": "Dalam setiap cerita detektif terdapat dua alur cerita yang terjadi secara bersamaan: alur kejahatan (kebenaran yang tersembunyi) dan alur penyelidikan (penemuan kebenaran secara bertahap).",
+            "whyThisWay": "Dengan mendefinisikan secara jelas plot pertama sebelum adegan pertama, Anda dapat dengan mudah mendistribusikan bukti ke adegan kedua tanpa kontradiksi.",
+            "whyNotOther": "Jika Anda terus-terusan mengarang motif dan metode, lubang-lubang alibi dan logika akan muncul di tengah-tengahnya."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bayangkan sebuah penggalian arkeologi: pertama ada seluruh kota kuno (kejahatan), kemudian ditutupi dengan tanah, dan sekarang arkeolog (detektif) menghilangkan lapisan-lapisan tersebut dalam urutan terbalik.",
+            "stepByStep": [
+              "Tuliskan kejahatan sebenarnya dalam 6 poin: motif, peluang, senjata, rencana, kegagalan/kecelakaan, menutup-nutupi.",
+              "Perhatikan jejak apa yang tertinggal pada tahap kegagalan - tidak ada kejahatan yang sempurna tanpa jejak.",
+              "Susun temuan detektif sedemikian rupa sehingga setiap bukti baru menyangkal versi lama yang sesuai."
+            ],
+            "selfDiagnostic": "Periksa: apakah bukti yang ditemukan memaksa sang pahlawan untuk benar-benar mengubah arah penyelidikan, atau hanya sekedar mengkonfirmasi apa yang sudah dia ketahui?",
+            "quickDrill": "Tuliskan untuk detektif mini: 1) rencana ideal penjahat; 2) satu-satunya hal kecil rumah tangga yang tidak beres."
+          },
+          "sections": [
+            {
+              "heading": "Tiga pilar kejahatan yang kuat",
+              "body": [
+                "Artinya, Motif, Peluang :"
+              ],
+              "bullets": [
+                "Motif: mengapa orang tersebut bersedia mempertaruhkan segalanya saat ini.",
+                "Berarti: akses aktual terhadap suatu alat, keterampilan, atau informasi.",
+                "Peluang: jangka waktu di mana dia dapat bertindak (termasuk memalsukan alibi)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tebakan acak vs rencana sempurna salah",
+              "before": "Detektif itu hanya merasa kepala pelayan itu bertingkah aneh dan menebak pembunuhnya.",
+              "after": "Penjahat menyetel jam di perapian terlebih dahulu, tetapi lupa bahwa bel otomatis di kamar sebelah akan berbunyi secara real time - jeda 12 menit merusak alibi.",
+              "why": "Petunjuknya bergantung pada kegagalan rencana tertentu dan fakta fisik."
+            }
+          ],
+          "mistakes": [
+            "Bangun solusi berdasarkan intuisi detektif, bukan berdasarkan kontradiksi yang dapat diverifikasi."
+          ],
+          "cheatsheet": [
+            "Pertama rencana kejahatan (100% benar) → kemudian rencana investigasi.",
+            "Motif + Sarana + Peluang + Kegagalan nyata."
+          ],
+          "checklist": [
+            "Kejahatan tersebut dijelaskan secara terpisah setiap menitnya",
+            "Tersangka utama telah membuktikan motif, sarana dan peluang"
+          ],
+          "exercise": {
+            "title": "Rencanakan dan pecahkan",
+            "prompt": "Jelaskan kejahatannya (150–220 kata): rencana yang tampaknya sempurna dan satu kesalahan sehari-hari yang akan menjadi bukti utama."
+          },
+          "quiz": {
+            "question": "Dua plot paralel apa yang terhubung dalam cerita detektif klasik?",
+            "options": [
+              "Dua garis cinta yang tidak berhubungan",
+              "Plot kejahatan yang tersembunyi dan plot investigasi yang terlihat",
+              "Dua deskripsi kota yang identik"
+            ],
+            "explanation": "Pembaca mengikuti penyelidikan di masa kini, secara bertahap merekonstruksi rantai kejahatan nyata di masa lalu."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Jaringan tersangka dan alibi yang kuat",
+          "summary": "Bagaimana membuat setiap tersangka hidup dan dapat dipercaya - dengan rahasianya sendiri dan garis pertahanan yang meyakinkan.",
+          "coreIdea": {
+            "idea": "Lingkaran tersangka yang baik terdiri dari 4-6 orang yang saling bertentangan, yang masing-masing memiliki alasan kuat untuk berbohong terhadap penyelidikan.",
+            "whyThisWay": "Ketika kebohongan tersangka disebabkan oleh rahasianya sendiri, pembaca dengan tulus meragukannya sampai akhir.",
+            "whyNotOther": "Jika salah satu tersangka langsung bertindak seperti penjahat jahat, dan sisanya adalah malaikat yang tidak bersalah, misterinya akan hilang di bab kedua."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ini seperti sebuah meja dengan beberapa kotak terkunci: masing-masing terbuka dengan usaha, tetapi kebenaran sebenarnya hanya terletak pada satu kotak, dan sisanya berisi dosa orang lain.",
+            "stepByStep": [
+              "Untuk setiap tersangka, isi kartu: hubungan dengan korban, motif, alibi, rahasia pribadi (tidak ada hubungannya dengan pembunuhan).",
+              "Bedakanlah watak dan cara bicaranya agar pembaca tidak bingung menyebutkan namanya.",
+              "Pastikan kebohongan setiap tersangka terungkap secara alami selama interogasi."
+            ],
+            "selfDiagnostic": "Evaluasi daftar tersangka: bisakah Anda secara logis menuduh setidaknya tiga orang di antara mereka di tengah-tengah buku ini?",
+            "quickDrill": "Tulis interogasi singkat: saksi sangat berbohong tentang waktu pertemuan, tetapi ternyata dia menyelamatkan reputasinya dan tidak menutupi pembunuhan tersebut."
+          },
+          "sections": [
+            {
+              "heading": "Mengapa “rahasia sekunder” diperlukan?",
+              "body": [
+                "Orang sungguhan jarang sekali terlihat jelas selama interogasi. Rahasia-rahasia kecil (hutang, perselingkuhan, laporan palsu) menciptakan ketegangan organik tanpa pengaturan yang dibuat-buat."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Pahlawan kartun vs jaring hidup",
+              "before": "Semua tetangga sangat baik, dan hanya akuntan murung yang mengerutkan kening di sudut.",
+              "after": "Setiap penyewa mempunyai akunnya sendiri: seorang janda mengubah surat wasiatnya, seorang tetangga menyembunyikan bisnis yang tidak terdaftar, dan seorang dokter yang ramah terlambat berangkat tepat pada jam kuncinya hilang.",
+              "why": "Pembaca sendiri yang menimbang faktanya, tanpa menerima petunjuk siap pakai dari penulis."
+            }
+          ],
+          "mistakes": [
+            "Buat terlalu banyak tersangka serupa (10+ orang tanpa ciri khas)."
+          ],
+          "cheatsheet": [
+            "Inti yang optimal adalah 4–6 tersangka cerdas dengan “rahasia sekunder” mereka sendiri."
+          ],
+          "checklist": [
+            "Di tengah-tengah cerita, setidaknya ada tiga versi yang masuk akal",
+            "Setiap tersangka mempunyai suara dan motifnya masing-masing untuk menyembunyikan kebenaran."
+          ],
+          "exercise": {
+            "title": "Tiga orang dicurigai",
+            "prompt": "Buatlah 3 kartu tersangka: peran publik, motif, alibi dan rahasia pribadi non-kriminal."
+          },
+          "quiz": {
+            "question": "Mengapa tersangka dalam cerita detektif diberikan rahasia pribadi yang tidak ada hubungannya dengan kejahatan utama?",
+            "options": [
+              "Untuk meregangkan volume bab secara artifisial",
+              "Sehingga penghindaran dan kebohongan mereka saat interogasi terlihat vital dan jujur ​​menimbulkan keraguan",
+              "Untuk membingungkan penulis sendiri"
+            ],
+            "explanation": "Misteri nyata memunculkan petunjuk palsu yang meyakinkan dan dijelaskan secara jujur ​​seiring berjalannya penyelidikan."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Adegan interogasi dan versi duel",
+          "summary": "Bagaimana mengubah percakapan di meja menjadi duel dinamis dengan jeda, jebakan, dan pengambilan inisiatif.",
+          "coreIdea": {
+            "idea": "Interogasi yang kuat bukanlah kuesioner tanya jawab, tetapi duel dua tujuan: yang satu ingin mengungkap kebenaran, yang kedua ingin mempertahankan versi dan menyelidiki apa yang diketahui detektif.",
+            "whyThisWay": "Ketika kedua belah pihak mengajukan pertanyaan, menggertak dan menghindari menjawab, percakapan menjadi seperti anggar.",
+            "whyNotOther": "Jika saksi dengan patuh memaparkan semua fakta dari pertanyaan pertama, ketegangan akan hilang."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Interogasi adalah permainan poker: Anda tidak bisa meletakkan semua kartu truf Anda di atas meja pada menit pertama; Pertama Anda menguji reaksi terhadap taruhan kecil.",
+            "stepByStep": [
+              "Berikan penyelidik umpan kecil (detail pribadi) dan pegang kartu truf utama sampai akhir adegan.",
+              "Biarkan tersangka menjawab dengan pertanyaan, mengganti topik pembicaraan, atau terjebak dalam hal-hal sepele.",
+              "Uraikan versi kontradiksi tertentu secara mendetail, bukan dengan berteriak."
+            ],
+            "selfDiagnostic": "Periksa interogasinya: siapa yang berinisiatif di awal adegan dan apakah berpindah tangan di akhir?",
+            "quickDrill": "Tulis duel 8 baris di mana detektif mengajukan pertanyaan polos tentang cuaca atau waktu untuk menangkap ketidaksesuaian lawan bicaranya."
+          },
+          "sections": [
+            {
+              "heading": "Teknik \"perangkap terbalik\".",
+              "body": [
+                "Biarkan tersangka mendominasi (pesona, lelucon, serangan) pada awalnya. Semakin percaya diri dia duduk di kursi, semakin keras fakta yang terdengar, yang mematahkan pembelaannya."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kuesioner vs duel dengan kartu truf",
+              "before": "-Dari mana saja kamu? - Di rumah. - Kamu berbohong! - Oke, aku sedang di taman.",
+              "after": "— Saya menghabiskan sepanjang malam memilah tagihan di rumah. - Malam yang tenang, bukan? - Aku tidak mengeluh. “Sungguh mengejutkan bahwa tidak ada yang memperhatikan bagaimana lampu dimatikan di seluruh blok dari jam delapan menjadi sepuluh.”",
+              "why": "Detail yang tenang tanpa teriakan mematahkan alibi dengan kuat."
+            }
+          ],
+          "mistakes": [
+            "Buatlah teriakan dan ancaman ketika fakta yang tenang dan tepat bekerja sepuluh kali lebih kuat."
+          ],
+          "cheatsheet": [
+            "Pertanyaan + pembelaan + jeda + menyembunyikan fakta.",
+            "Ubah pemilik inisiatif dalam adegan."
+          ],
+          "checklist": [
+            "Tersangka aktif membela diri dan tidak sekadar memberikan informasi",
+            "Titik balik dibangun di atas kontradiksi tertentu"
+          ],
+          "exercise": {
+            "title": "Jebakan dalam dialog",
+            "prompt": "Tulislah interogasi singkat (180–250 kata) di mana detektif mengungkap kebohongan dengan tenang dan detail kecil."
+          },
+          "quiz": {
+            "question": "Apa yang membuat adegan interogasi menjadi tegang?",
+            "options": [
+              "Detektif itu berteriak keras dari baris pertama",
+              "Kedua belah pihak memiliki tujuan tersembunyi, mereka menyelidiki satu sama lain, dan inisiatifnya melewati fakta yang sebenarnya",
+              "Saksi langsung menjawab dengan jujur ​​semua pertanyaan yang ada di daftar"
+            ],
+            "explanation": "Duel psikologis dengan detail yang dirahasiakan menyimpan ketegangan yang jauh lebih kuat dibandingkan kuesioner kering."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Adegan wahyu dan sisa rasa emosional",
+          "summary": "Bagaimana mengumpulkan semua benang merah dalam satu pukulan, menghindari penceritaan kembali ceramah yang berlarut-larut dan meninggalkan akhir yang jujur.",
+          "coreIdea": {
+            "idea": "Pengungkapan ini merupakan momen revolusi emosional dan logis, bukan ceramah panjang lebar mengenai setiap langkah penyelidikan.",
+            "whyThisWay": "Pembaca sendiri mengumpulkan potongan-potongan teka-teki sebesar 80% ketika Anda membawa 3 petunjuk utama ke dalam satu flash - dan segera menetapkan harga tindakan tersebut.",
+            "whyNotOther": "Jika sang detektif menghabiskan 15 halaman secara monoton untuk menceritakan kembali segala sesuatu yang telah dilihat pembaca, ketegangannya akan hilang tepat pada klimaksnya."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Eksposur seperti menekan tombol di ruangan yang familiar: semua objek langsung muncul dalam cahaya baru. Anda tidak perlu menghabiskan waktu 10 menit untuk membuat daftar warna setiap kursi.",
+            "stepByStep": [
+              "Kumpulkan 3 fakta terkuat (buang fakta lemah) dan urutkan dalam urutan menaik.",
+              "Jadikan pelaporan pelanggaran (whistleblowing) sebagai tindakan atau jebakan yang berisiko dibandingkan pidato yang aman di perpustakaan.",
+              "Tinggalkan adegan sisa rasa yang singkat (pengakhiran): berapa harga yang harus dibayar oleh para penyintas?"
+            ],
+            "selfDiagnostic": "Periksa pidato terakhir sang detektif: jika dapat dipotong menjadi dua tanpa kehilangan logika, silakan potong.",
+            "quickDrill": "Kurangi solusi detektif Anda menjadi tiga frase pendek bukti dan satu reaksi pelakunya."
+          },
+          "sections": [
+            {
+              "heading": "Harga kebenaran",
+              "body": [
+                "Cerita detektif dan thriller terkuat tidak hanya berakhir dengan jawaban “siapa?”, tetapi juga dengan pilihan moral: apa yang dilakukan sang pahlawan dengan kebenaran yang terungkap."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ceramah vs 3 fakta dan harga",
+              "before": "Detektif menceritakan secara rinci semua kejadian dari Bab 1 hingga Bab 14, dan kemudian pelakunya dibawa pergi.",
+              "after": "Sebuah tiket, kunci, dan selembar kertas robek tergeletak di atas meja. “Kereta berangkat sepuluh menit lebih awal,” katanya pelan. - Tapi Anda mengetahuinya bahkan sebelum panggilan itu. Wanita itu tidak terburu-buru ke pintu - dia melepas cincin itu dan meletakkannya di sebelah kunci.",
+              "why": "Pukulan singkat dari tiga petunjuk dan gerakan terkendali memberikan akhir emosional yang kuat."
+            }
+          ],
+          "mistakes": [
+            "Membenarkan tindakan penjahat dengan monolog raksasa padahal semuanya sudah jelas."
+          ],
+          "cheatsheet": [
+            "Tidak lebih dari 3 petunjuk kejutan pada klimaks pengungkapannya.",
+            "Tunjukkan harga kebenaran setelah jawaban “siapa?”"
+          ],
+          "checklist": [
+            "Penjelasan terakhirnya ringkas dan dinamis",
+            "Konsekuensi emosional dari kesudahan diperlihatkan"
+          ],
+          "exercise": {
+            "title": "Klik terakhir",
+            "prompt": "Tulis adegan pengungkapan (180–240 kata), masukkan inti logika ke dalam tiga detail."
+          },
+          "quiz": {
+            "question": "Apa yang harus Anda hindari dalam adegan pengungkapan terakhir?",
+            "options": [
+              "Menyatukan Bukti-Bukti Utama",
+              "Gambarkan bagian akhir dengan monolog multi-halaman yang menceritakan kembali adegan-adegan yang sudah diketahui pembaca",
+              "Tunjukkan dampak emosional dari sebuah kebenaran"
+            ],
+            "explanation": "Pukulan tepat dengan 2-3 detail yang menentukan akan memberikan hasil yang jauh lebih kuat dibandingkan ceramah yang panjang."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Kursus khusus: Sejarah interaktif, RPG dan misi",
+      "subtitle": "Bercabang tanpa ledakan kombinatorial, mesin negara dan bendera dunia yang terbatas, penceritaan lingkungan dan tongkang jet",
+      "badge": "Narasi permainan",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Percabangan dan kemacetan (Branch-and-Bottleneck)",
+          "summary": "Bagaimana memberi pemain rasa kebebasan dan konsekuensi nyata tanpa tenggelam dalam pertumbuhan teks eksponensial (2^n).",
+          "coreIdea": {
+            "idea": "Percabangan tidak dibangun seperti kipas hingga tak terhingga, tetapi dalam “manik-manik”: pemain bebas menyimpang dalam pemilihan lokal, tetapi berkumpul di simpul plot utama dengan keadaan yang berubah.",
+            "whyThisWay": "Anda menghemat anggaran dan tenaga, namun tetap menjaga rasa kepemilikan pemain: pilihan masa lalu mengubah nada, sekutu, dan biaya adegan berikutnya.",
+            "whyNotOther": "Jika Anda membagi setiap pilihan ke dalam baris terpisah yang benar-benar baru, setelah 10 pilihan biner Anda harus menulis 1024 akhiran yang berbeda."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bayangkan sebuah delta sungai atau manik-manik di tali: dasar sungai menyimpang ke tepian yang berbeda, berganti perahu dan teman, tetapi semua orang mengalir ke satu danau besar yang berpuncak - dan berenang ke dalamnya dengan cara yang berbeda.",
+            "stepByStep": [
+              "Identifikasi 3-4 titik plot wajib (“hambatan”) yang akan dialami sebagian besar pemain.",
+              "Di antara simpul-simpul tersebut, berikan 2-3 cara bermakna untuk mencapai tujuan (diplomasi, kelicikan, kekuatan).",
+              "Pada titik konvergensi, pastikan untuk mencerminkan pilihan sebelumnya dengan baris reaktif atau perubahan sumber daya (sehingga pilihan tidak tampak kosong)."
+            ],
+            "selfDiagnostic": "Periksa setiap pilihan: apakah setidaknya satu dari tiga pilihan berikutnya berbeda - sikap karakter, harga / sumber daya, atau cara menyelesaikan adegan? Jika tidak, pilihannya salah.",
+            "quickDrill": "Gambarkan misi 5 node: Mulai → 3 pendekatan berbeda → Adegan konvergensi umum, di mana reaksi NPC bergantung pada pendekatan yang dipilih."
+          },
+          "sections": [
+            {
+              "heading": "Pilihan Schrödinger dan konsekuensi lokalnya",
+              "body": [
+                "Kadang-kadang dua respons yang berbeda mengarah pada peristiwa yang sama, namun mengubah sikap, informasi, atau imbalan sekutu. Hal utama adalah jangan menyamarkan garis yang sama sebagai “pilihan” tanpa tanggapan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ilusi pilihan vs cabang dengan refleksi di node",
+              "before": "Pilihan A: “Bantu penjaga.” Pilihan B: Abaikan. Dalam kedua kasus tersebut, penjaga kemudian mengucapkan kalimat yang sama.",
+              "after": "Di titik pertemuan di gerbang: jika Anda membantu, penjaga diam-diam memberikan kunci pintu samping; jika Anda lewat, dia meminta suap atau pemeriksaan reputasi.",
+              "why": "Plotnya umum, tetapi pemain jelas merasakan bobot tindakannya."
+            }
+          ],
+          "mistakes": [
+            "Untuk menghasilkan cabang yang tak ada habisnya di babak pertama, yang tidak memiliki cukup kekuatan hingga akhir.",
+            "Berikan pemain tiga pilihan jawaban yang memberikan jawaban yang benar-benar identik NPC."
+          ],
+          "cheatsheet": [
+            "Arsitektur cabang → kemacetan menyelamatkan 2^n dari ledakan.",
+            "Setiap pilihan pasti akan mengubah nada, pengetahuan, sumber daya, atau hubungan."
+          ],
+          "checklist": [
+            "Garpu-garpu utama menyatu menjadi simpul-simpul plot yang dapat dikelola",
+            "Pilihan masa lalu terlihat jelas tercermin pada titik konvergensi"
+          ],
+          "exercise": {
+            "title": "Manik pencarian",
+            "prompt": "Rancang misi mini (200 kata): permulaan, 3 jalur berbeda, dan 1 hasil keseluruhan dengan 3 opsi reaksi NPC."
+          },
+          "quiz": {
+            "question": "Mengapa model “cabang dan kemacetan” digunakan dalam desain naratif?",
+            "options": [
+              "Untuk sepenuhnya mencegah pemain membuat pilihan apa pun",
+              "Untuk menjaga kebebasan dan konsekuensi pemilu, menghindari pertumbuhan eksponensial dalam jumlah cabang unik (2^n)",
+              "Untuk mempercepat pemuatan tekstur"
+            ],
+            "explanation": "Konvergensi ke titik-titik umum, dengan mempertimbangkan akumulasi bendera, membuat cerita menjadi mendalam dan benar-benar lengkap."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Mesin negara (FSM) dan bendera negara dunia",
+          "summary": "Dialog modular, kondisi variabel, dan reaktivitas: Bagaimana penulis skenario berpikir seperti arsitek sistem.",
+          "coreIdea": {
+            "idea": "Alih-alih replika pohon raksasa yang kaku, narasi permainan modern menyimpan bendera dunia (Mesin Negara) dan menyusun dialog dari blok modular pendek sesuai dengan kondisi.",
+            "whyThisWay": "Satu bendera seperti `FactionTrust >= 5` memungkinkan seluruh kota bereaksi terhadap pemain dengan cara baru tanpa menulis ulang ratusan rangkaian pesan.",
+            "whyNotOther": "Jika Anda menyimpan logika hanya dalam teks linier tanpa variabel, di tengah permainan NPC mulailah menyapa mereka seperti orang asing setelah menyelamatkan kota mereka."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Mesin negara seperti lampu lalu lintas dengan memori: NPC mengetahui keadaannya saat ini (“tenang”, “mencurigakan”, “musuh”, “sekutu”) dan beralih di antara keduanya hanya berdasarkan peristiwa yang jelas.",
+            "stepByStep": [
+              "Buat kamus variabel proyek yang jelas (misalnya, dalam tabel SQLite: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "Jelaskan status valid dari kunci NPC dan peristiwa pemicu transisi.",
+              "Tulis sisipan replika modular pendek untuk setiap negara bagian."
+            ],
+            "selfDiagnostic": "Bayangkan pemain menyelesaikan misi dalam urutan terbalik (pertama menemukan bukti, lalu berbicara dengan pelanggan). Apakah ada thread yang cocok untuk ini?",
+            "quickDrill": "Jelaskan satu pedagang di 3 negara bagian (`neutral`, `trusted`, `hostile`): pemicu transisi + 1 baris ucapan untuk masing-masing negara bagian."
+          },
+          "sections": [
+            {
+              "heading": "Urutan, bukan sekedar pohon",
+              "body": [
+                "Simpan bendera secara ringkas dan bermakna: bukan 200 `flag_42` acak, tetapi status yang dapat dibaca (`BridgeDestroyed = true`, `CompanionTrust = 3`). Ini menyelamatkan Anda dari bug dalam pengujian dan membuat pengeditan menjadi lebih mudah."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Statis NPC vs status mesin",
+              "before": "Penjaganya selalu: “Masuklah, musafir, asal jangan berisik.”",
+              "after": "DEFAULT: “Masuk, jangan berisik” | IF Alarm=true: \"Berhenti! Siapa yang memberi sinyal? | IF SavedCaptain=true: \"Gerbang selalu terbuka untuk Anda.\"",
+              "why": "Dunia terasa hidup karena mengingat tindakan pemainnya."
+            }
+          ],
+          "mistakes": [
+            "Buat variabel yang tidak dicentang di mana pun nanti."
+          ],
+          "cheatsheet": [
+            "FSM = Status + Pemicu Transisi + Balasan Bersyarat.",
+            "Periksa urutan misi yang \"salah\"."
+          ],
+          "checklist": [
+            "Setiap bendera kunci memiliki nama dan tempat yang jelas untuk diperiksa",
+            "Kasus ketika pemain menemukan item sebelum percakapan diperhitungkan"
+          ],
+          "exercise": {
+            "title": "Senapan mesin karakter",
+            "prompt": "Buatlah tabel transisi untuk quest NPC: 3 negara bagian, 2 bendera dan 3 salam singkat."
+          },
+          "quiz": {
+            "question": "Mengapa kita menggunakan mesin negara terbatas (FSM) dan bendera negara dunia dalam skenario permainan?",
+            "options": [
+              "Untuk mengganti semua dialog dengan musik",
+              "Untuk melacak perubahan dunia/hubungan dan secara dinamis memilih replika yang sesuai tanpa pohon raksasa",
+              "Untuk menerjemahkan game secara otomatis ke semua bahasa"
+            ],
+            "explanation": "Keadaan dan variabel membuat dunia menjadi reaktif dan membuat pengelolaan skenario besar menjadi lebih mudah."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Bercerita berdasarkan lingkungan: sebuah cerita tanpa satu kata pun",
+          "summary": "Ruang, cahaya, jejak dan susunan objek sebagai pembawa pengetahuan dan drama yang diam.",
+          "coreIdea": {
+            "idea": "Dalam permainan, cerita terbaik sering kali dibaca tanpa dialog: satu kursi terbalik di samping teh yang belum tersentuh mengungkapkan lebih dari sekadar catatan tiga layar.",
+            "whyThisWay": "Pemain menarik kesimpulannya sendiri dengan menjelajahi ruang angkasa, dan merasa seperti seorang penemu, dan bukan pendengar ceramah.",
+            "whyNotOther": "Jika Anda membuang seluruh latar belakang dunia ke dalam dialog dan gulungan yang panjang dan wajib, banyak pemain cukup mengklik teks tersebut."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Pengisahan cerita lingkungan adalah karya seorang ilmuwan forensik di sebuah ruangan: debu, cahaya, goresan, dan keadaan itu sendiri membentuk sebuah skenario satu menit sebelum bencana.",
+            "stepByStep": [
+              "Rumuskan cerita mikro ruangan dalam satu kalimat (misalnya: “dia buru-buru berangkat, tapi hanya berhasil mengambil satu foto”).",
+              "Pilih 3 petunjuk/detail fisik yang dapat dibaca dengan jelas tanpa teks.",
+              "Tambahkan satu “titik daya tarik” (seberkas cahaya, warna kontras) sehingga mata dapat menemukan cerita itu sendiri."
+            ],
+            "selfDiagnostic": "Jelaskan lokasinya, hapus semua catatan dan NPC: bisakah pembaca luar menebak apa yang terjadi di sini?",
+            "quickDrill": "Buat 3 detail subjek untuk ruangan rumah sakit yang ditinggalkan yang menceritakan kisah evakuasi tergesa-gesa tanpa satu baris teks pun."
+          },
+          "sections": [
+            {
+              "heading": "Tiga aturan ruang",
+              "body": [
+                "Teknik khusus untuk desainer level dan penulis naskah:"
+              ],
+              "bullets": [
+                "Kontras kondisi: mainan anak-anak yang bersih di koridor yang hangus.",
+                "Memimpin mata: cahaya, jejak, kertas berserakan menunjukkan rute tanpa panah.",
+                "Catatan tersebut hanyalah lapisan gula pada kue: ia menambahkan nama atau emosi, namun tidak menduplikasi apa yang sudah terlihat."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ceramah dalam catatan vs adegan tanpa kata-kata",
+              "before": "Catatan: “Musuh menyerang kemarin, semua orang ketakutan, meninggalkan makan malam dan segera lari ke ruang bawah tanah.”",
+              "after": "Di atas meja ada dua piring sup kering dan bangku terbalik. Jejak basah membentang dari meja hingga pintu terbuka di ruang bawah tanah, dengan seberkas syal melingkar.",
+              "why": "Pemain langsung membaca sendiri kecepatan dan arah pelariannya."
+            }
+          ],
+          "mistakes": [
+            "Gandakan adegan visual yang jelas dengan deskripsi panjang dalam kodeks."
+          ],
+          "cheatsheet": [
+            "Pertama, 3 jejak subjek → kemudian (bila perlu) catatan singkat sebanyak 2-3 baris."
+          ],
+          "checklist": [
+            "Ruangan itu menceritakan sebuah cerita mikro bahkan tanpa catatan",
+            "Cahaya dan jejak secara alami memandu mata pemain"
+          ],
+          "exercise": {
+            "title": "Sebuah ruangan tanpa catatan",
+            "prompt": "Gambarkan sebuah ruang bermain (150–200 kata) yang konflik antara dua penghuninya dapat dengan mudah diselesaikan dengan menggunakan 4 benda."
+          },
+          "quiz": {
+            "question": "Apa kekuatan utama dari penceritaan lingkungan?",
+            "options": [
+              "Ini sepenuhnya menggantikan suara dan musik",
+              "Pemain sendiri membaca cerita melalui objek, jejak, cahaya dan ruang - tanpa ceramah wajib",
+              "Ini memungkinkan Anda menulis buku harian sepanjang mungkin"
+            ],
+            "explanation": "Ruang tersebut menyampaikan cerita secara instan dan melibatkan pemain sebagai pengamat dan penjelajah."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (replika jet) dan kode pendek",
+          "summary": "Cara memasukkan karakter maksimal ke dalam 3-6 kata untuk pertarungan berulang/teriakan sehari-hari dan membuat entri pengetahuan dapat dibaca.",
+          "coreIdea": {
+            "idea": "Gonggongannya sering berbunyi, artinya setiap baris harus sangat pendek, berkarakteristik, dan memiliki variasi yang sesuai dengan keadaan dunia.",
+            "whyThisWay": "Gonggongan pendek dan ekspresif menghidupkan karakter AI dan memperkuat suasana tanpa memperlambat gameplay.",
+            "whyNotOther": "Jika seorang penjaga mengucapkan kalimat panjang yang sama setiap 20 detik, pemain akan langsung lelah dan kehilangan kesadaran."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kulit kayu seperti sapuan kuas di latar belakang: Anda tidak perlu mencabut setiap bulu mata, Anda memerlukan satu warna hidup dan tepat yang berubah seiring cuaca dan ancaman.",
+            "stepByStep": [
+              "Buat kisi-kisi pemicu (idle/alert/combat/post_combat/rain/low_health).",
+              "Tulis 3 opsi berbeda untuk setiap pemicu (masing-masing maksimal 6-8 kata) untuk menghindari pengulangan yang membosankan.",
+              "Melakukan tes suara: Dapatkah pembaca membedakan pidato seorang veteran dari pidato seorang rekrutan tanpa nama pembicara?"
+            ],
+            "selfDiagnostic": "Bayangkan Anda mendengar gonggongan Anda 15 kali di malam hari: apakah itu menyebabkan iritasi karena kepura-puraan atau kepanjangan yang berlebihan?",
+            "quickDrill": "Tulis 2 tongkang pendek masing-masing untuk “pergeseran tenang”, “alarm” dan “kembali bertugas” untuk tentara bayaran dan untuk magang penyihir yang gugup."
+          },
+          "sections": [
+            {
+              "heading": "Standar emas kodeks (catatan dalam game)",
+              "body": [
+                "Kode dibaca dengan senang hati ketika setiap kartu memiliki suara penulis yang jelas (pesanan, keluhan, resep, tagihan perbaikan), 2-4 paragraf pendek dan satu detail spesifik, dan bukan paragraf buku teks yang kering."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kulit kayu tak berwajah vs karakter dalam kondisi",
+              "before": "Penjaga: \"Saya mendengar sesuatu. Saya akan memeriksa apa yang terjadi di sana, mungkin itu musuhnya.\"",
+              "after": "IDLE: “Sepatu bot bocor lagi...” | PERINGATAN: “Hei! Siapa yang mematikan obornya? | PASCA PERINGATAN: “Tikus. Sama seperti tikus. Mungkin…\"",
+              "why": "Setiap baris memuat 2–5 kata, tetapi langsung menggambarkan orang yang hidup dan lelah."
+            }
+          ],
+          "mistakes": [
+            "Tulis hanya 1 versi gonggongan untuk pemicu yang sering (kelelahan instan karena pengulangan)."
+          ],
+          "cheatsheet": [
+            "Kulit kayu: 2–7 kata · 3+ variasi · bergantung pada AI/negara dunia.",
+            "Kode: selalu atas nama penulis yang hidup di dunia."
+          ],
+          "checklist": [
+            "Untuk setiap pemicu umum, setidaknya ditulis 3 opsi",
+            "Respons dari arketipe yang berbeda berbeda dalam ritme dan kosa kata"
+          ],
+          "exercise": {
+            "title": "Paket Barque",
+            "prompt": "Tuliskan 2 varian gonggongan untuk 3 keadaan (tenang, cemas, kehilangan jejak) untuk satu karakter cerah."
+          },
+          "quiz": {
+            "question": "Apa yang dimaksud dengan gonggongan dalam narasi game?",
+            "options": [
+              "Video latar belakang panjang selama 10 menit",
+              "Respons reaktif singkat NPC dipicu oleh status atau peristiwa gameplay",
+              "Deskripsi wajib tentang semua karakteristik barang"
+            ],
+            "explanation": "Gonggongan adalah teriakan dan frasa situasional pendek yang menghubungkan keadaan mekanis AI dengan karakter karakter."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Salinan penjualan singkat untuk sampul buku atau halaman toko (100–180 kata) yang memperkenalkan protagonis, konflik, dan pertaruhan TANPA merusak bagian akhir.",
       "whyItMatters": "Memutuskan apakah pembaca membuka halaman pertama—bekerja melalui kaitan dan intrik, bukan ringkasan plot.",
       "example": "Protagonis + gangguan terhadap dunia biasa + ancaman utama + dilema garis akhir yang tajam."
+    },
+    "term-diegesis": {
+      "term": "Diegesis",
+      "definition": "Totalitas ruang, waktu, dan peristiwa dalam dunia fiksi tempat para tokoh hidup.",
+      "whyItMatters": "Membantu membedakan antara suara luar narator dan cerita yang tertanam dalam karakter (komposisi bingkai, legenda, mimpi).",
+      "example": "Kerangka penulis ekstradiegetik → kisah intradiegetik pahlawan di sekitar api."
+    },
+    "term-genette-focalization": {
+      "term": "Fokalisasi (tiga mode Genette)",
+      "definition": "Mode pembatasan informasi: menjawab pertanyaan “siapa yang melihat dan merasakan”, terlepas dari persona tata bahasa narator.",
+      "whyItMatters": "Menghilangkan \"balapan kepala\" yang acak dan memungkinkan Anda mengukur misteri dan empati secara akurat.",
+      "example": "Nol (kemahatahuan), internal (satu karakter) dan eksternal (lensa kamera)."
+    },
+    "term-fid": {
+      "term": "Pidato langsung yang tidak tepat (FID)",
+      "definition": "Narasi sebagai orang ke-3 yang tanpa tanda kutip atau kata pengantar mengadopsi kosakata, intonasi, dan pertanyaan tokoh.",
+      "whyItMatters": "Menghapus jarak dan kata kerja filter yang tidak perlu, menggabungkan gambaran objektif dan kesadaran hidup sang pahlawan.",
+      "example": "“Para tamu tentu saja datang satu jam lebih awal.Dan siapa yang bertanya kepada mereka?"
+    },
+    "term-analepsis": {
+      "term": "Analepsis (kilas balik)",
+      "definition": "Pengembalian sementara narasi ke peristiwa yang terjadi sebelum alur cerita saat ini.",
+      "whyItMatters": "Memungkinkan Anda mengungkap motif atau trauma sang pahlawan tepat ketika pertanyaan pembaca sudah matang: “mengapa dia melakukan itu?”",
+      "example": "Kilas balik singkat tentang kebakaran yang dipicu oleh bau terbakar di lokasi sebenarnya."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsis",
+      "definition": "Sekilas narasi ke depan, mengungkapkan konsekuensi masa depan bahkan sebelum peristiwa terjadi.",
+      "whyItMatters": "Menciptakan pertanyaan yang kuat: “bagaimana hal ini bisa terjadi?” dan memberi pemandangan itu sentuhan yang tak terhindarkan.",
+      "example": "“Saat itu dia tidak tahu bahwa kunci ini akan membuka selnya sendiri.”"
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Etos, Pathos dan Logos",
+      "definition": "Tiga pilar persuasi menurut Aristoteles: kepercayaan pada penulis (ethos), respon emosional (pathos) dan logika fakta (logos).",
+      "whyItMatters": "Teks yang seimbang meyakinkan pikiran, hati nurani dan perasaan pada saat yang bersamaan, tanpa tergelincir ke dalam manipulasi.",
+      "example": "Pengalaman praktis (ethos) + statistik kota (logos) + sejarah satu keluarga (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimem",
+      "definition": "Silogisme yang disingkat dimana premis umum yang jelas dihilangkan dan diselesaikan oleh pembaca secara mandiri.",
+      "whyItMatters": "Membuat argumen menjadi singkat, energik, dan menarik.",
+      "example": "“Kami akan memotong setengah rapat perencanaan, jika tidak, tim akan kehabisan tenaga pada musim panas.”"
+    },
+    "term-toulmin": {
+      "term": "Model Toulmin",
+      "definition": "Garis besar argumen praktis yang terdiri dari 6 bagian: tesis, alasan, surat perintah, dukungan, kualifikasi, dan pengecualian.",
+      "whyItMatters": "Melindungi tesis dari kritik, menunjukkan batas penerapannya.",
+      "example": "“Dalam tugas-tugas dengan spesifikasi teknis yang jelas (reservasi), jadwal hybrid mengurangi pergantian... Pengecualiannya adalah tim shift.”"
+    },
+    "term-strawman": {
+      "term": "Manusia jerami",
+      "definition": "Sebuah kekeliruan logika di mana posisi lawan didistorsi hingga ekstrem yang tidak masuk akal agar lebih mudah dibantah.",
+      "whyItMatters": "Menghancurkan kepercayaan (etos) penulis terhadap pembaca yang berpikir.",
+      "example": "Ubahlah permintaan jam kerja fleksibel menjadi “permintaan untuk tidak bekerja sama sekali.”"
+    },
+    "term-bvt": {
+      "term": "Pelanggaran Jinak (BVT)",
+      "definition": "Mekanisme psikologis humor: situasi sekaligus melanggar norma yang biasa dan dirasakan aman.",
+      "whyItMatters": "Memungkinkan Anda memperbaiki lelucon yang rusak secara akurat - meningkatkan kontras atau menyesuaikan jarak.",
+      "example": "Ironi diri sendiri tentang kecanggungan diri sendiri atau sindiran lembut terhadap birokrasi."
+    },
+    "term-rule-of-three": {
+      "term": "Aturan Tiga (komedi)",
+      "definition": "Irama tiga: dua elemen pertama membangun sebuah pola, elemen ketiga secara tiba-tiba memecahnya.",
+      "whyItMatters": "Struktur minimal cukup untuk menciptakan dan mengakhiri ketegangan secara tidak terduga.",
+      "example": "“Tujuan tahun ini: belajar bahasa Jepang, lari maraton, dan akhirnya tidur.”"
+    },
+    "term-comic-irony-timing": {
+      "term": "Waktu komedi (per halaman)",
+      "definition": "Kontrol ritme jeda sebelum bagian lucunya menggunakan jeda paragraf, isyarat singkat, atau mengubah panjang frasa.",
+      "whyItMatters": "Berfungsi untuk komedi (pertemuan yang canggung) dan kontras yang ironis.",
+      "example": "Garis pendek setelah akselerasi yang panjang menciptakan jeda dan mengintensifkan pukulan."
+    },
+    "term-fair-play": {
+      "term": "Permainan yang adil (Fair Play)",
+      "definition": "Kontrak detektif: semua bukti yang diperlukan untuk memecahkan teka-teki secara logis disajikan kepada pembaca terlebih dahulu.",
+      "whyItMatters": "Memberikan rasa kesenangan intelektual daripada berbuat curang pada akhirnya.",
+      "example": "Temukan pengarsipan kuningan di Bab 2 dan jelaskan sebagai barang rumah tangga sampai akhir."
+    },
+    "term-clue-camouflage": {
+      "term": "Bukti kamuflase",
+      "definition": "Menyembunyikan detail fisik yang penting di tempat yang paling terlihat - di dalam pertengkaran emosional atau di tengah daftar rumah tangga.",
+      "whyItMatters": "Menghapus \"highlight\" yang dibuat-buat pada detailnya, menjaga kejujuran detektif sepenuhnya.",
+      "example": "Syal kuning terdaftar sebagai item kedua di antara mantel dan tulang belikat anak-anak."
+    },
+    "term-info-asymmetry": {
+      "term": "Asimetri informasi",
+      "definition": "Perbedaan jumlah pengetahuan antara pembaca, pengarang, dan tokoh menjadi katup utama antara misteri dan ketegangan.",
+      "whyItMatters": "Pembaca < Pahlawan memberikan teka-teki; Pembaca > Pahlawan memberikan “bom di bawah meja” (ketegangan).",
+      "example": "Tunjukkan racun di gelas kepada pembaca sebelum pahlawan mengambilnya."
+    },
+    "term-syllabo-tonic": {
+      "term": "Silabus-tonik",
+      "definition": "Suatu sistem syair yang menggabungkan sejumlah suku kata tertentu dan pergantian posisi yang diberi tekanan dan tanpa tekanan (berhenti) secara teratur.",
+      "whyItMatters": "Menciptakan denyut ritme syair yang dapat dikenali (iamb, trochee, dactyl, amphibrach, anapest).",
+      "example": "Iambik: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Penggalan",
+      "definition": "Jeda berirama yang stabil dalam baris puisi.",
+      "whyItMatters": "Memecah langkah meteran yang monoton dan memberikan nafas yang ekspresif.",
+      "example": "\"Ini saat yang menyedihkan! || Pesona mata!"
+    },
+    "term-enjambment": {
+      "term": "Enjambement (transfer)",
+      "definition": "Mentransfer frasa sintaksis yang belum selesai dari satu baris puisi ke baris berikutnya.",
+      "whyItMatters": "Menciptakan akselerasi, perasaan putus-putus dan menonjolkan kata di awal baris baru.",
+      "example": "“Dia mengambil satu langkah dan membeku di / tepi tempat ombak pecah.”"
+    },
+    "term-assonance": {
+      "term": "Purwakanti",
+      "definition": "Rekaman bunyi berdasarkan pengulangan bunyi vokal yang identik atau serupa pada kata-kata yang berdekatan.",
+      "whyItMatters": "Mengatur melodi akustik dan suasana baris (panjang, kusam, ringan).",
+      "example": "Pengulangan “o/u” menciptakan timbre malam yang booming."
+    },
+    "term-alliteration": {
+      "term": "Aliterasi",
+      "definition": "Pengulangan bunyi konsonan yang identik atau terkait pada kata yang berdekatan (terutama di awal).",
+      "whyItMatters": "Memberi gambar tekstur fisik - gemerisik, guntur, dering, atau benturan.",
+      "example": "\"Badai petir sedang menggelegar di seluruh kota.\""
+    },
+    "term-metonymy": {
+      "term": "Metonimi",
+      "definition": "Mengganti satu konsep dengan konsep lain berdasarkan kedekatan nyata (penulis ↔ buku, ruang ↔ orang).",
+      "whyItMatters": "Menyimpan kata-kata dan memberikan ketepatan kiasan tanpa klise.",
+      "example": "“Seluruh aula berdiri,” “Saya sedang membaca Chekhov.”"
+    },
+    "term-bottleneck": {
+      "term": "Kemacetan (Cabang dan Kemacetan)",
+      "definition": "Arsitektur plot interaktif, di mana cabang-cabang lokal bebas berkumpul ke simpul-simpul umum, dengan mempertimbangkan tanda-tanda keputusan masa lalu.",
+      "whyItMatters": "Melindungi proyek dari pertumbuhan eksponensial (2^n) dengan tetap menjaga rasa kebebasan.",
+      "example": "Tiga cara untuk memasuki benteng bertemu di ruang singgasana dengan sekutu yang berbeda."
+    },
+    "term-fsm": {
+      "term": "Mesin negara (FSM)",
+      "definition": "Model keadaan dunia atau NPC, dengan transisi antar mode (tenang/alarm/sekutu) ditentukan oleh pemicu dan tanda yang jelas.",
+      "whyItMatters": "Memungkinkan dunia mengingat tindakan pemain secara masuk akal tanpa ratusan cabang duplikat.",
+      "example": "JIKA CityAlert=true → penjaga mengubah salam biasa menjadi pencarian."
+    },
+    "term-bark": {
+      "term": "Kulit pohon",
+      "definition": "Respons reaktif singkat NPC (biasanya 2-7 kata) yang dipicu oleh peristiwa dalam game atau keadaan dunia.",
+      "whyItMatters": "Menghidupkan karakter secara dinamis tanpa menghentikan gameplay.",
+      "example": "\"Hei! Siapa yang mematikan obornya? / “Sepatu bot bocor lagi…”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Sebuah teks menyala di layar ponsel: 'Dia sudah ada di sini.'\""
       ],
       "explanation": "Kamera tidak bisa memotret kenangan internal atau \"penyesalan\" abstrak—dalam sebuah skenario, semuanya harus diterjemahkan ke dalam aksi, suara, dan dialog yang terlihat."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Kemurnian fokus",
+      "question": "Dalam kalimat manakah “lompatan kepala” diperbolehkan dalam satu fokus internal pahlawan A?",
+      "options": [
+        "“A melihat B mengepalkan tangannya dan menoleh ke jendela.”",
+        "“A yakin dia memenangkan argumen tersebut, tapi B diam-diam sudah memutuskan untuk meninggalkan tim besok pagi.”",
+        "“B menjawab dengan datar dan meletakkan kuncinya di atas meja.”",
+        "“Suara A pikir B terdengar terlalu halus.”"
+      ],
+      "explanation": "Fokalisasi internal A melarang komunikasi langsung pemikiran rahasia dengan B - pemikiran tersebut hanya dapat ditebak dengan tanda-tanda eksternal."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Ucapan langsung yang tidak tepat",
+      "question": "Frasa manakah yang merupakan contoh murni dari ucapan tidak langsung (FID)?",
+      "options": [
+        "“Dia berpikir: 'Saya sangat bosan dengan pertemuan ini!'”",
+        "“Dia pikir dia sangat bosan dengan pertemuan itu.”",
+        "\"Pertemuan lagi. Ya, tentu saja, tanpa pembicaraan dua jam tentang warna map, kantor pasti akan runtuh.\"",
+        "“Bos mengumumkan dimulainya rapat.”"
+      ],
+      "explanation": "FID menghilangkan kata pengantar dan tanda kutip, sepenuhnya menyampaikan ironi dan intonasi karakter dalam orang ke-3."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Model Toulmin: reservasi dan pengecualian",
+      "question": "Mengapa mereka menambahkan Kualifikasi dan Sanggahan pada model argumentasi Toulmin?",
+      "options": [
+        "Untuk membuat teks kurang jelas dan panjang",
+        "Secara jujur ​​​​menguraikan batas-batas penerapan tesis dan menutup terlebih dahulu keberatan-keberatan yang jelas dari para kritikus",
+        "Untuk sepenuhnya menolak bukti"
+      ],
+      "explanation": "Penafian dan pengecualian membangun kredibilitas (etos) dan melindungi tesis dari sanggahan mudah dengan contoh tandingan."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Kesalahan post hoc",
+      "question": "“Setelah papan nama diganti, pendapatan toko meningkat, yang berarti papan nama baru tersebut pasti meningkatkan penjualan dua kali lipat.” Kesalahan apa ini?",
+      "options": [
+        "Anapaest",
+        "Post hoc ergo propter hoc (setelah berarti akibat)",
+        "Sinekdoke"
+      ],
+      "explanation": "Urutan waktu tidak dengan sendirinya membuktikan hubungan sebab-akibat - musim, diskon, atau iklan dapat memengaruhinya."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Mengapa lelucon itu tidak berhasil",
+      "question": "Adegan komedinya ternyata hambar banget dan malah nggak bikin senyum-senyum. Apa yang paling mungkin rusak menurut model BVT?",
+      "options": [
+        "Ada beberapa tanda seru dalam teks",
+        "Tidak ada pelanggaran nyata terhadap norma atau pelanggaran ekspektasi - semuanya terlalu benar dan dapat diprediksi",
+        "Deskripsi cuaca tidak cukup panjang"
+      ],
+      "explanation": "Keamanan penuh tanpa melanggar ekspektasi dianggap sebagai pernyataan biasa yang membosankan."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Posisi lucunya",
+      "question": "Versi aturan tiga manakah yang lebih akurat secara sintaksis?",
+      "options": [
+        "“Hal favoritnya adalah tidur sampai makan siang, membaca buku, dan jalan-jalan.”",
+        "“Hal favoritnya adalah bepergian, membaca buku klasik, dan tidur dengan percaya diri hingga jam makan siang.”",
+        "“Dia suka tidur sampai makan siang karena dia lelah, dan dia suka bepergian dan membaca.”"
+      ],
+      "explanation": "Dua poin yang “benar” membentuk sebuah ekspektasi, dan poin ketiga yang tidak terduga ditempatkan di akhir sebelum poin tersebut."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Kontrak Fair Play",
+      "question": "Akhir cerita detektif mana yang setia menganut prinsip Fair Play?",
+      "options": [
+        "Pelaku ternyata adalah saudara laki-laki korban yang tidak pernah disebutkan namanya.",
+        "Solusinya didasarkan pada 3 detail fisik yang muncul sebelumnya dalam adegan sehari-hari dan disalahartikan oleh sang pahlawan",
+        "Detektif menebak pembunuhnya berkat mimpi kenabian"
+      ],
+      "explanation": "Semua fakta yang diperlukan disajikan sebelumnya - pembaca memiliki kesempatan yang sama untuk menyelesaikan teka-teki tersebut."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "rumus Hitchcock",
+      "question": "Apa yang membedakan ketegangan dengan kejutan sesaat?",
+      "options": [
+        "Tidak adanya konflik sama sekali",
+        "Ancaman yang diungkapkan kepada pembaca sebelumnya, yang belum diketahui oleh sang pahlawan.",
+        "Akhir yang tersembunyi tanpa satu petunjuk pun"
+      ],
+      "explanation": "Keunggulan informasi pembaca menjaga ketegangan hingga saat konfrontasi."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Perekat",
+      "question": "Meteran puisi apa yang sesuai dengan pola tekanan U - U - U - (ditekankan setiap suku kata ke-2)?",
+      "options": [
+        "Trochee",
+        "Iambik",
+        "Daktil"
+      ],
+      "explanation": "Iambik adalah kaki dua suku kata dengan tekanan pada suku kata kedua (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Fungsi enjambment",
+      "question": "Efek apa yang paling sering diberikan oleh enjambment yang bermakna (memindahkan frasa ke baris baru)?",
+      "options": [
+        "Menghentikan ritme sepenuhnya dan membuat pembaca tertidur",
+        "Mempercepat gerakan dan memberikan penekanan semantik pada sebuah kata setelah jeda baris",
+        "Menggantikan sajak di seluruh puisi"
+      ],
+      "explanation": "Jeda baris menciptakan jeda singkat dan menambah bobot pada kata yang ditransfer."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Akhir dari volume pertama seri ini",
+      "question": "Apa cara terbaik untuk menyimpulkan volume pertama dari sebuah seri buku?",
+      "options": [
+        "Menghentikan aksi di tengah pertarungan klimaks tanpa hasil",
+        "Tutup sepenuhnya konflik utama jilid dan buka terbitan jilid kedua sebagai konsekuensi langsungnya",
+        "Biarkan semua alur cerita terbuka"
+      ],
+      "explanation": "Pembaca sangat menikmati buku pertama dan termotivasi untuk mengikuti sekuelnya."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Membawa prosa ke layar",
+      "question": "Apa yang harus Anda lakukan dengan paragraf kompleks dari pemikiran batin seorang karakter ketika mengadaptasinya ke dalam naskah film?",
+      "options": [
+        "Masukkan seluruhnya ke dalam pernyataan yang dicetak miring",
+        "Terjemahkan esensi perasaan ke dalam tindakan yang terlihat, jeda, kontras objek atau suara",
+        "Ganti paragraf dengan halaman kosong"
+      ],
+      "explanation": "Sinema mengekspresikan kehidupan batin melalui gambar yang terlihat dan terdengar."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Majelis detektif",
+      "question": "Mengapa dalam cerita detektif Anda harus menjelaskan secara terpisah plot kejahatan yang tersembunyi menit demi menit?",
+      "options": [
+        "Untuk memasukkannya seluruhnya ke dalam bab pertama",
+        "Untuk menghilangkan lubang alibi dan secara akurat menempatkan jejak jujur ​​​​dalam alur penyelidikan",
+        "Untuk menambah panjang naskah"
+      ],
+      "explanation": "Kronologi kejahatan yang solid memastikan bahwa bukti mengikuti jalur yang adil dan konsisten."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Interogasi langsung",
+      "question": "Mengapa adegan interogasi terkesan datar ketika detektif bertanya dan saksi patuh menjawab poin demi poin?",
+      "options": [
+        "Deskripsi panjang tentang dinding kantor tidak cukup",
+        "Tidak ada konflik tujuan: tersangka tidak mempertahankan versinya dan tidak mengambil inisiatif",
+        "Tanda seru di adegan itu terlalu sedikit"
+      ],
+      "explanation": "Interogasi sesungguhnya adalah duel gol dengan detail yang dirahasiakan dan perubahan inisiatif."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Struktur pencarian",
+      "question": "Bagaimana cara memberi pemain perasaan pilihan nyata dalam misi besar RPG tanpa menulis 1000 akhiran?",
+      "options": [
+        "Jadikan semua pilihan jawaban memiliki konsekuensi yang sama",
+        "Gunakan model \"cabang dan kemacetan\", mengingat pilihan masa lalu dengan bendera dan merefleksikannya dalam simpul umum",
+        "Hapus sepenuhnya semua dialog"
+      ],
+      "explanation": "Konvergensi cabang dengan mempertimbangkan keadaan akumulasi mempertahankan reaktivitas dan volume skrip yang dapat dikelola."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Bercerita berdasarkan lingkungan",
+      "question": "Pilihan mana yang paling menggambarkan kisah lingkungan hidup?",
+      "options": [
+        "Ensiklopedia wajib panjang 5 halaman sebelum masuk ruangan",
+        "Dua piring yang belum tersentuh, kursi terbalik, dan jalan basah menuju pintu ruang bawah tanah yang terbuka",
+        "Tanda tangan “Pertempuran yang mengerikan terjadi di sini”"
+      ],
+      "explanation": "Jejak fisik di ruang angkasa seketika membentuk sebuah cerita tanpa satu kata pun."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Detail visual yang rapuh menyampaikan perjalanan waktu tanpa klise."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Tangkap gangguan balap kepala dan fokus",
+      "skillLabel": "Fokalisasi",
+      "instruction": "Tandai semua fragmen yang melanggar fokus internal karakter utama Oleg. Jangan perhatikan pengamatan murni.",
+      "summaryRule": "Dalam satu adegan dengan fokus internal, kita hanya melihat dunia melalui mata satu karakter - pikiran orang lain hanya dapat diakses melalui gerak tubuh dan kata-kata.",
+      "segments": {
+        "s1": {
+          "text": "Oleg menyerahkan folder itu ke seberang meja."
+        },
+        "s2": {
+          "text": "Inspektur diam-diam memutuskan bahwa dia akan memecat Oleg besok.",
+          "reason": "Optik Oleg rusak: dia tidak bisa membaca keputusan rahasia inspektur.",
+          "fix": "Inspektur itu bahkan tidak membuka folder itu dan melihat arlojinya dengan letih."
+        },
+        "s3": {
+          "text": "Trem basah mengeluarkan suara bising di luar jendela."
+        },
+        "s4": {
+          "text": "Pipi Oleg sendiri menjadi pucat dan pupil matanya menyempit.",
+          "reason": "Pahlawan tidak dapat melihat warna pipinya dan ukuran pupilnya tanpa cermin.",
+          "fix": "Ada pukulan di pelipis, dan telapak tangan tanpa sadar meraih kerahnya."
+        },
+        "s5": {
+          "text": "Pegangannya berbunyi klik dua kali, seolah menghitung mundur detik."
+        },
+        "s6": {
+          "text": "Sekretaris di balik pintu berpikir dia seharusnya tidak tinggal hari ini.",
+          "reason": "Lompatan tanpa disengaja ke dalam kesadaran karakter ketiga di balik tembok.",
+          "fix": "Di luar pintu, kursi berderit dan seikat kunci bergemerincing."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Temukan kesalahan logis dan penyesatan dalam catatan",
+      "skillLabel": "Retorika dan Logika",
+      "instruction": "Tandai bagian-bagian yang mengandung kesalahan logika (dilema palsu, manusia jerami, post hoc). Jangan sentuh tesis yang benar.",
+      "summaryRule": "Argumen yang masuk akal menghindari karikatur, kekeliruan semua atau tidak sama sekali, dan kesimpulan sebab-akibat yang hanya didasarkan pada tanggal yang kebetulan.",
+      "segments": {
+        "s1": {
+          "text": "Kuartal terakhir, perusahaan memangkas kelebihan penjadwalan sebesar 30%."
+        },
+        "s2": {
+          "text": "Kritik terhadap rapat yang panjang hanya ingin karyawan tidak berkomunikasi sama sekali dan menggagalkan semua proyek.",
+          "reason": "Manusia Jerami : Proposal yang masuk akal dipelintir menjadi ekstrem yang menggelikan.",
+          "fix": "Pihak yang menentang kebijakan ini khawatir akan hilangnya koordinasi antar departemen."
+        },
+        "s3": {
+          "text": "Entah kita duduk dalam rapat selama tiga jam setiap hari, atau bisnis akan tutup total.",
+          "reason": "Dilema yang salah: semua solusi perantara ditolak secara artifisial.",
+          "fix": "Campuran dapat dilakukan: stand-up singkat dan ringkasan tertulis."
+        },
+        "s4": {
+          "text": "Untuk tugas-tugas kompleks, tim beralih ke format diskusi tertulis."
+        },
+        "s5": {
+          "text": "Kami mengecat dinding dengan warna hijau, dan di bulan yang sama penjualan meningkat - yang berarti warna tersebut menjamin keuntungan.",
+          "reason": "Post hoc error: kejadian B terjadi setelah A, namun mekanisme hubungannya belum terbukti.",
+          "fix": "Pertumbuhan ini bertepatan dengan renovasi dan peluncuran lini baru secara musiman."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Hapus sorotan dari bukti dalam adegan detektif",
+      "skillLabel": "Menyamarkan bukti",
+      "instruction": "Perhatikan frasa yang dengan canggung meneriakkan kepada pembaca “perhatian, ini bukti!” atau melanggar fair play.",
+      "summaryRule": "Petunjuk berfungsi paling baik tanpa kata-kata indikator \"aneh/mencurigakan/menyeramkan\" - sembunyikan petunjuk tersebut dalam alur alami adegan.",
+      "segments": {
+        "s1": {
+          "text": "Lorongnya berbau wol basah dan jarum pinus."
+        },
+        "s2": {
+          "text": "Detektif itu segera menyadari siapa pembunuhnya, namun memutuskan untuk tidak memberi tahu siapa pun.",
+          "reason": "Pelanggaran fair play dalam fokalisasi internal.",
+          "fix": "Detektif itu mengesampingkan tanda terimanya: satu menit belum terpikirkan di kepalanya."
+        },
+        "s3": {
+          "text": "Mantel pemilik dan payung biru digantung di gantungan."
+        },
+        "s4": {
+          "text": "Di pinggir meja tergeletak sebuah tiket kuning yang sangat aneh dan sangat mencurigakan.",
+          "reason": "Pencahayaan buatan mengungkapkan pentingnya bukti sebelumnya.",
+          "fix": "Di samping kacamata itu ada tiket kereta api tua dan kwitansi dari apotek."
+        },
+        "s5": {
+          "text": "Ngomong-ngomong, pembaca harus mengingat tanda basah di ambang pintu ini!",
+          "reason": "Intervensi langsung penulis mematahkan ilusi sejarah.",
+          "fix": "Sepotong tipis air lelehan berkilauan di ambang pintu."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Susun argumen menggunakan model Toulmin",
+      "skillLabel": "Model Toulmin",
+      "instruction": "Tempatkan unsur-unsur dalam urutan yang logis: Tesis → Alasan → Jembatan (Surat Perintah) → Klausa → Pengecualian.",
+      "summaryRule": "Urutan model Toulmin yang jelas memungkinkan pembaca menguji kekuatan argumen selangkah demi selangkah.",
+      "items": {
+        "t1": {
+          "text": "Tesis: Perpustakaan harus memperpanjang jam malam pada hari kerja.",
+          "explanation": "Mari kita mulai dengan pernyataan yang jelas."
+        },
+        "t2": {
+          "text": "Alasan: survei menunjukkan bahwa 4 dari 5 pembaca datang setelah pukul 18:00.",
+          "explanation": "Data tersebut mengkonfirmasi permintaan riil."
+        },
+        "t3": {
+          "text": "Bridge: Jam operasional suatu layanan publik harus sesuai dengan jam audiensinya.",
+          "explanation": "Aturan tersebut menghubungkan data dengan tesis."
+        },
+        "t4": {
+          "text": "Penafian: kita berbicara tentang cabang pusat dengan arus pengunjung yang stabil.",
+          "explanation": "Memperjelas batas penerapannya."
+        },
+        "t5": {
+          "text": "Pengecualian: jika tidak ada transportasi malam di area tersebut, perpanjangan tidak akan membuahkan hasil.",
+          "explanation": "Jujur saja sebutkan kondisi ketika skripsi tidak akan berhasil."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Tata cara merancang detektif yang jujur",
+      "skillLabel": "Plot investigasi",
+      "instruction": "Susunlah tahapan-tahapan perencanaan cerita detektif dari langkah pertama hingga langkah terakhir.",
+      "summaryRule": "Cerita detektif dibangun dari kebenaran pahit masa lalu kembali ke jejak dan baru kemudian ke urutan penemuan pembaca.",
+      "items": {
+        "m1": {
+          "text": "Tuliskan kronologi kejahatan yang sebenarnya (siapa, mengapa, bagaimana, kapan).",
+          "explanation": "Landasan kebenaran menghilangkan lubang logika."
+        },
+        "m2": {
+          "text": "Temukan kesalahan dalam rencana penjahat dan jejak fisik yang diakibatkannya.",
+          "explanation": "Bukti berasal dari tindakan nyata."
+        },
+        "m3": {
+          "text": "Menciptakan rahasia pribadi bagi tersangka untuk menciptakan petunjuk palsu yang jujur.",
+          "explanation": "Versi yang salah menerima kebenaran hidup."
+        },
+        "m4": {
+          "text": "Susunlah urutan temuan detektif dari petunjuk yang lemah hingga fakta yang menentukan.",
+          "explanation": "Membangun ketegangan tanpa spoiler."
+        },
+        "m5": {
+          "text": "Tambahkan pengatur waktu organik dan adegan wahyu dengan harga kebenaran.",
+          "explanation": "Mengisi bagian akhir dengan ketegangan dan makna."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "Kumpulkan misi sesuai dengan skema \"cabang dan kemacetan\".",
+      "skillLabel": "Desain pencarian",
+      "instruction": "Susun node pencarian interaktif dari masukan hingga hasil reaktif.",
+      "summaryRule": "Pertama, tujuan yang jelas → jalur yang jelas → masuknya bendera → titik konvergensi dengan konsekuensi reaktif.",
+      "items": {
+        "q1": {
+          "text": "Pernyataan masalah: pemain mengetahui bahwa dia harus sampai ke arsip balai kota sebelum fajar.",
+          "explanation": "Tujuan awal yang jelas."
+        },
+        "q2": {
+          "text": "Pendekatan yang bercabang: menyuap petugas, bernegosiasi dengan patroli, atau merangkak melintasi atap.",
+          "explanation": "Kebebasan nyata dalam gaya bermain."
+        },
+        "q3": {
+          "text": "Memperbaiki tanda status: tulis `EntryMethod` dan `GuardAlerted`.",
+          "explanation": "Negara disimpan untuk mengenang dunia."
+        },
+        "q4": {
+          "text": "Kemacetan: semua jalur berkumpul di ruang arsip itu sendiri di dekat brankas yang terkunci.",
+          "explanation": "Mencegah jumlah cabang 2^n meledak."
+        },
+        "q5": {
+          "text": "Konsekuensi Reaktif: Penjaga atau sekutu bereaksi sesuai dengan bendera yang disimpan.",
+          "explanation": "Pemain merasakan beban pilihannya."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Urutkan fragmen berdasarkan jenis fokalisasi",
+      "skillLabel": "Narratologi",
+      "instruction": "Tentukan untuk setiap bagian: fokus nol (maha tahu), internal atau eksternal.",
+      "summaryRule": "Zero tahu lebih banyak dari siapa pun; bagian dalam berpegang pada satu kesadaran; yang eksternal berfungsi sebagai kamera yang tidak memihak.",
+      "categories": {
+        "zero": {
+          "label": "Nol (maha tahu)",
+          "description": "Mengetahui rahasia beberapa pahlawan dan masa depan"
+        },
+        "internal": {
+          "label": "Intern",
+          "description": "Terbatas pada persepsi satu karakter"
+        },
+        "external": {
+          "label": "Eksternal (kamera)",
+          "description": "Hanya tindakan, postur dan kata-kata yang terlihat"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Tak satu pun dari tiga orang di meja itu menduga bahwa jembatan itu akan ditutup pada malam hari, dan surat itu sudah terbakar.",
+          "explanation": "Narator tahu lebih banyak daripada semua orang yang hadir."
+        },
+        "i2": {
+          "text": "Dia meletakkan koin itu di meja, memakai topinya, dan berjalan keluar tanpa menoleh ke belakang.",
+          "explanation": "Fiksasi tindakan eksternal yang ketat tanpa akses ke pikiran."
+        },
+        "i3": {
+          "text": "Para tamu, tentu saja, terlambat - dan setidaknya seseorang akan menelepon untuk memperingatkan mereka.",
+          "explanation": "Evaluasi dan kejengkelan dari satu karakter fokus."
+        },
+        "i4": {
+          "text": "Kedua bersaudara itu berbohong: yang lebih tua menyembunyikan utangnya, yang lebih muda - tiket kereta pagi.",
+          "explanation": "Akses langsung ke dua pikiran tersembunyi sekaligus."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Menentukan teknik perekaman suara dan irama",
+      "skillLabel": "Puisi dan penulisan suara",
+      "instruction": "Cocokkan setiap baris dengan perangkat utama: aliterasi, asonansi, atau enjambment.",
+      "summaryRule": "Aliterasi mengulang konsonan, asonansi mengulang vokal, enjambment membawa pikiran sampai akhir baris.",
+      "categories": {
+        "allit": {
+          "label": "Aliterasi",
+          "description": "Mengulangi konsonan"
+        },
+        "asson": {
+          "label": "Purwakanti",
+          "description": "Mengulang bunyi vokal"
+        },
+        "enjamb": {
+          "label": "Enjambement",
+          "description": "Pindahkan frasa ke baris baru"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Badai petir bergemuruh di atas kota kelabu.",
+          "explanation": "Pengulangan konsonan keras “g/r”."
+        },
+        "p2": {
+          "text": "Kolam gelap, dingin ngantuk.",
+          "explanation": "Pengulangan tebal “o” yang diberi tekanan dan tanpa tekanan."
+        },
+        "p3": {
+          "text": "Dia membuka pintu dan hanya melihat daun kuning di ambang pintu.",
+          "explanation": "Preposisi \"on\" membawa sintaksis melintasi jeda baris."
+        },
+        "p4": {
+          "text": "Alang-alang kering berbisik pelan.",
+          "explanation": "Konsonan mendesis “sh/s” meniru gemerisik."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Tentukan Alat Narasi Game",
+      "skillLabel": "Skenario permainan",
+      "instruction": "Bagilah contoh menjadi tiga kategori: Kulit Kayu, Bendera Negara (FSM) dan Bercerita Lingkungan.",
+      "summaryRule": "Game yang bagus mendistribusikan cerita ke seluruh ruang, variabel status, dan isyarat reaktif singkat.",
+      "categories": {
+        "bark": {
+          "label": "Bark",
+          "description": "Frasa reaksi singkat NPC"
+        },
+        "fsm": {
+          "label": "Bendera Status (FSM)",
+          "description": "Kondisi/Variabel Memori Dunia"
+        },
+        "env": {
+          "label": "Bercerita berdasarkan lingkungan",
+          "description": "Detail dalam ruang tanpa teks"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Hei! Siapa yang mematikan obornya?",
+          "explanation": "Reaksi pertarungan singkat NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Variabel keadaan dunia dan kondisi transisi."
+        },
+        "g3": {
+          "text": "Mug yang belum selesai, kursi terbalik, dan palka tergores.",
+          "explanation": "Benda-benda itu sendiri menceritakan kisah pelarian."
+        },
+        "g4": {
+          "text": "“Hujan lagi… masih ada dua jam lagi sampai giliran kerja.”",
+          "explanation": "Barque rumah tangga atmosfer."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Bawa aturan tiga ke lucunya",
+      "skillLabel": "Aturan tiga",
+      "instruction": "Pilih akhir yang benar-benar mematahkan pola dan menempatkan lucunya tepat sebelum titik.",
+      "summaryRule": "Poin ketiga harus mengubah bidang makna, menjaga singkatnya dan tanpa menambahkan penjelasan yang tidak perlu.",
+      "slots": {
+        "sl1": {
+          "before": "Dia menjanjikan tiga hal kepada tim: kebebasan mengambil keputusan, pertumbuhan gaji, dan",
+          "options": [
+            "kesempatan untuk berkembang secara profesional dalam tim yang ramah",
+            "lebih sedikit pertemuan perencanaan yang tidak berguna karena kita bosan dengan itu",
+            "hak untuk tidak menghadiri panggilan, yang dapat diganti dengan surat."
+          ],
+          "after": "",
+          "explanation": "Dua janji besar diakhiri dengan gangguan sehari-hari yang tajam dan dapat dikenali tanpa dampak tambahan."
+        },
+        "sl2": {
+          "before": "Untuk liburan yang ideal dia membutuhkan laut, keheningan dan",
+          "options": [
+            "udara laut yang menyenangkan saat matahari terbenam",
+            "obrolan kerja dinonaktifkan.",
+            "waktu luang untuk diri sendiri, seperti biasa"
+          ],
+          "after": "",
+          "explanation": "Pukulan singkat dan spesifik dari \"obrolan di luar kerja\" menutup ketiganya dengan sempurna."
+        },
+        "sl3": {
+          "before": "Kucing menghormati tiga aturan di rumah: mangkuk, selimut hangat, dan",
+          "options": [
+            "hak untuk tidur tepat di keyboard selama tenggat waktu.",
+            "perhatian dari pemiliknya",
+            "rutinitas hariannya sendiri yang diketahui semua orang"
+          ],
+          "after": "",
+          "explanation": "Peralihan dari kebiasaan lucu ke arogansi yang tepat dan dapat dikenali menciptakan senyuman."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Terjemahkan parafrase ke dalam pidato langsung (FID)",
+      "skillLabel": "NPR (FID)",
+      "instruction": "Pilih opsi yang paling baik menyampaikan suara langsung karakter tersebut tepat di dalam sudut pandang orang ketiga tanpa “pikirannya”.",
+      "summaryRule": "FID mempertahankan orang ke-3, namun menghilangkan filter “pikiran/perasaan”, membiarkan intonasi pahlawan masuk ke dalam teks.",
+      "slots": {
+        "sl1": {
+          "before": "Alih-alih “menurutnya setelan itu tidak pas dan mahal”:",
+          "options": [
+            "Dia berpikir: jaket ini terlalu mahal dan dibuat dengan buruk.",
+            "Jaket itu ketat di bahu dan harganya sama dengan harga sepeda yang layak. Dan untuk apa seluruh sirkus itu?",
+            "Dia mengenakan setelan yang tidak nyaman dan mahal."
+          ],
+          "after": "",
+          "explanation": "Perbandingan hidup dan pertanyaan retoris terdengar dalam suara sang pahlawan tanpa satu pun “pikiran”."
+        },
+        "sl2": {
+          "before": "Daripada “dia merasa temannya sedang pamer lagi”:",
+          "options": [
+            "Tentu saja, Lena memiliki suami yang ideal, dan lautnya berwarna biru - apalagi bagi manusia biasa.",
+            "Dia merasa sedikit kesal dengan cerita temannya.",
+            "Seorang teman menceritakan tentang liburannya dengan sangat rinci."
+          ],
+          "after": "",
+          "explanation": "Ironi yang tersembunyi meresap langsung ke dalam kalimat penulis - FID murni."
+        },
+        "sl3": {
+          "before": "Daripada “dia menyadari bahwa dia telah kehilangan tiket keretanya”:",
+          "options": [
+            "Ia menyadari fakta bahwa ia tidak memiliki dokumen perjalanan.",
+            "Sakunya kosong. Tapi dalam sepuluh menit platform akan ditutup.",
+            "Dia mengira tiketnya pasti jatuh di rumahnya."
+          ],
+          "after": "",
+          "explanation": "Pukulan singkat dan pertanyaan internal langsung muncul di kepala sang pahlawan."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Terjemahkan prosa internal ke dalam bahasa layar",
+      "skillLabel": "Adaptasi media",
+      "instruction": "Pilih naskah yang menyampaikan emosi yang sama hanya melalui tindakan dan suara yang terlihat.",
+      "summaryRule": "Kamera tidak menangkap pikiran—perasaan abstrak digantikan oleh gerakan, kontras, atau suara yang tepat.",
+      "slots": {
+        "sl1": {
+          "before": "Alih-alih “Mark akhirnya memaafkan ayahnya, tapi sisa rasanya tetap ada”:",
+          "options": [
+            "Mark mengira dia memaafkan ayahnya, meski kebenciannya masih ada.",
+            "Mark memeluk ayahnya, tapi saat keluar dia tidak mengeluarkan kunci lama yang retak dari sakunya.",
+            "Mark merasakan emosi dan kesedihan yang campur aduk."
+          ],
+          "after": "",
+          "explanation": "Kontras antara pelukan dan kunci tersembunyi langsung terbaca oleh kamera."
+        },
+        "sl2": {
+          "before": "Daripada mengatakan “Sudah lama tidak ada seorang pun di rumah yang bahagia”:",
+          "options": [
+            "Foto keluarga berdebu tergantung di dinding; satu-satunya garis yang jelas adalah tempat bingkai terbesar dihilangkan.",
+            "Sulih suara menjelaskan bahwa keluarga itu putus beberapa tahun yang lalu.",
+            "Ruangan itu tampak sangat sedih dan kosong."
+          ],
+          "after": "",
+          "explanation": "Jejak frame yang dihapus menceritakan tentang jeda tanpa sepatah kata pun dari penyiar."
+        },
+        "sl3": {
+          "before": "Alih-alih “Dia sangat takut terlambat menghadiri pertunjukan”:",
+          "options": [
+            "Dia mengalami kecemasan yang luar biasa dan takut terlambat.",
+            "Dia memeriksa gespernya untuk ketiga kalinya dan menendang stopwatch di layar ponsel.",
+            "Dia memutuskan bahwa dia harus bergegas."
+          ],
+          "after": "",
+          "explanation": "Tindakan gugup yang berulang menunjukkan kecemasan lebih tepat daripada kata sifat."
         }
       }
     }

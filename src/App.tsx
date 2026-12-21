@@ -85,6 +85,9 @@ function App() {
   const editorPaddingX = useStore((s) => s.editorPaddingX);
   const animationSpeed = useStore((s) => s.animationSpeed);
   const contrastBoost = useStore((s) => s.contrastBoost);
+  const liquidGlass = useStore((s) => s.liquidGlass);
+  const liquidGlassStrength = useStore((s) => s.liquidGlassStrength);
+  const liquidGlassTint = useStore((s) => s.liquidGlassTint);
   const customCss = useStore((s) => s.customCss);
   const [, setLocaleTick] = useState(0);
   const reduceMotion = useStore((s) => s.reduceMotion);
@@ -220,7 +223,8 @@ function App() {
       uiScale, uiFont, headingFont, monoFont, uiRadius,
       uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
       editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
-      editorTextAlign, editorPaddingX, animationSpeed, contrastBoost, customCss,
+      editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
+      liquidGlass, liquidGlassStrength, liquidGlassTint, customCss,
     });
   }, [
     theme, accent, customBg, customFg, customSurface, customBorder,
@@ -229,8 +233,36 @@ function App() {
     uiScale, uiFont, headingFont, monoFont, uiRadius,
     uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
     editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
-    editorTextAlign, editorPaddingX, animationSpeed, contrastBoost, customCss, design,
+    editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
+    liquidGlass, liquidGlassStrength, liquidGlassTint, customCss, design,
   ]);
+
+  // Subtle pointer-reactive caustic specular highlight for Liquid Glass mode (rAF-throttled)
+  useEffect(() => {
+    if (!liquidGlass || reduceMotion) {
+      document.documentElement.style.removeProperty('--lg-mx');
+      document.documentElement.style.removeProperty('--lg-my');
+      return;
+    }
+    let raf = 0;
+    let lastX = 50;
+    let lastY = 20;
+    const onMove = (e: PointerEvent) => {
+      lastX = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+      lastY = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        document.documentElement.style.setProperty('--lg-mx', `${lastX.toFixed(1)}%`);
+        document.documentElement.style.setProperty('--lg-my', `${lastY.toFixed(1)}%`);
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, [liquidGlass, reduceMotion]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);

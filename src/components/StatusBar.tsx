@@ -64,14 +64,24 @@ export function StatusBar() {
 
   useEffect(() => {
     if (!goalOpen && !ambientOpen) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (popRef.current && !popRef.current.contains(e.target as Node)) {
         setGoalOpen(false);
         setAmbientOpen(false);
       }
     };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setGoalOpen(false);
+        setAmbientOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
+    };
   }, [goalOpen, ambientOpen]);
 
   const totalWords = useMemo(
@@ -265,12 +275,12 @@ export function StatusBar() {
 
         <div className="w-px h-4 bg-border-light dark:bg-dark-border mx-1" />
 
-        <span className="text-[11px] opacity-75">v0.1.0</span>
+        <span className="text-[11px] opacity-75">v0.1.5</span>
       </div>
 
       {/* Goal Editor Popover */}
       {goalOpen && currentProject && (
-        <div className="absolute bottom-9 left-3 w-72 p-3.5 rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg shadow-2xl z-50 space-y-3 text-ink dark:text-dark-text">
+        <div className="keth-popover absolute bottom-9 left-3 w-72 max-w-[calc(100vw-16px)] p-3.5 rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg shadow-2xl z-50 space-y-3 text-ink dark:text-dark-text">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 font-semibold text-xs">
               <Target className="w-3.5 h-3.5 text-accent dark:text-dark-accent" />

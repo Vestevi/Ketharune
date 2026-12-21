@@ -91,6 +91,16 @@
       "subtitle": "Conflict dramatic, ritm vorbit, direcții de scenă, unitate de spațiu și subtext",
       "title": "Piesă de teatru / Dramă teatrală",
       "typicalVolume": "25 – 80 pagini"
+    },
+    "detective_thriller": {
+      "title": "Detectiv / Thriller / Suspans",
+      "subtitle": "Fair-play, indicii și piste false, rețea de suspecți, interogatorii, suspans și revelații",
+      "typicalVolume": "30.000 – 110.000 de cuvinte"
+    },
+    "interactive_rpg": {
+      "title": "Povestea interactivă / RPG / Misiuni",
+      "subtitle": "Ramificații și blocaje, mașini cu stări finite, povestiri de mediu și barje",
+      "typicalVolume": "15.000 – 250.000+ cuvinte"
     }
   },
   "scopes": {
@@ -109,8 +119,8 @@
     "full_massive": {
       "title": "Curs complet",
       "badge": "Maxim",
-      "subtitle": "Cea mai cuprinzătoare enciclopedie a meseriei: toate cele 18 module plus un curs de specialitate aprofundat până la cele mai fine detalii",
-      "description": "Toate cele 19 module, chestionare cu adâncime maximă, secțiuni și glosar, defalcări extinse și practică practică."
+      "subtitle": "Cea mai completă enciclopedie de meșteșuguri: toate cele 24 de module + un format special de curs până la cel mai mic detaliu",
+      "description": "Toate cele 25 de module, adâncime maximă, teste pe secțiuni și termeni, analiză și practică intensivă."
     },
     "partial": {
       "badge": "Modular",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Modulul 19. Naratologie, focalizare și diegeza",
+      "subtitle": "Aparatul exact al lui Gerard Genette: cine vorbește, cine vede cum sunt aranjate nivelurile poveștii, direcționează impropriu vorbirea și timpul",
+      "badge": "Naratologia",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Nivele diegetice: extra-, intra- și metadiegeză",
+          "summary": "Cum să cuibărești în siguranță o poveste într-o poveste (poveste cadru, jurnale, legende în lume) pentru ca cititorul să nu-și piardă orientarea.",
+          "coreIdea": {
+            "idea": "Nivelul de povestire determină dacă naratorul se află în afara lumii descrise (extradiegetic), în interiorul acesteia ca personaj (intradiegetic) sau spunând o poveste încorporată (metadiegetic).",
+            "whyThisWay": "O delimitare clară de niveluri oferă profunzime și stereoscopicitate - cititorul înțelege a cui memorie sau prismă colorează fiecare strat.",
+            "whyNotOther": "Prin amestecarea nivelurilor fără marcaje clare de intrare și ieșire, cititorul este confuz despre cine vorbește și ce eveniment este real în intriga principală."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nivelurile diegetice sunt similare cu o păpușă de cuibărit sau cu o fereastră de browser: există un cadru extern al autorului (fereastră), în interiorul acestuia eroul spune o poveste în jurul focului (filă), iar în această poveste sună o veche legendă (fereastra pop-up).",
+            "stepByStep": [
+              "Fixați linia de bază (cine spune povestea principală și în ce moment se află).",
+              "La intrarea în povestea încorporată, dați o tranziție clară: un gest al naratorului, o indentare a unui paragraf, o schimbare a ritmului sau a timpului verbal.",
+              "Observați funcția substratului: explică trecutul, reflectă tema principală într-o oglindă sau încurcă așteptările.",
+              "La ieșire, asigurați-vă că aduceți cititorul înapoi în cadrul exterior cu un scurt detaliu fizic („buștenul ars s-a prăbușit în cenușă”)."
+            ],
+            "selfDiagnostic": "În capitol, marcați cu dungi colorate fiecare tranziție către o amintire, scrisoare sau povestea altcuiva: dacă cititorul trebuie să recitească un paragraf pentru a înțelege cine vorbește, linia este neclară.",
+            "quickDrill": "Scrieți o mini-scenă în 150 de cuvinte: doi oameni așteaptă trenul (cadru extern), unul repovestește o întâmplare din copilărie (nivel cuib), iar sunetul ascuțit al unui fluier de gară îi aduce înapoi."
+          },
+          "sections": [
+            {
+              "heading": "Trei niveluri conform lui Gerard Genette",
+              "body": [
+                "Conceptul de diegeza (totalitatea lumii spațio-temporale a istoriei) ne permite să distingem cu exactitate de unde provine vocea:"
+              ],
+              "bullets": [
+                "Nivel extradiegetic: naratorul primar în afara cadrului povestirii principale (vocea clasică a autorului sau jurnalul adresat cititorului).",
+                "Nivel intradiegetic (diegetic): Naratorul din lumea însăși este un personaj care împărtășește o poveste cu un alt personaj.",
+                "Nivel metadiegetic (hipodiegetic): o poveste în cadrul unei povești (parabolă, vis, document de arhivă în interiorul poveștii eroului)."
+              ]
+            },
+            {
+              "heading": "Efect de cadru",
+              "body": [
+                "O poveste imbricată nu ar trebui aproape niciodată să dubleze expunerea. O poveste puternic imbricată fie argumentează cu poziția naratorului (contrapunct tematic), fie schimbă relația dintre ascultători chiar în scena de bază."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tranziție neclară vs întoarcere curată a cadrului",
+              "before": "Petru și-a amintit cum bunicul său vorbea despre vechea moară și acolo locuia odată un fierar care și-a pierdut fiul, apoi bunicul a tăcut și viscolul s-a intensificat.",
+              "after": "„Bunicul nu a venit la moară”, a spus Peter. A scos un chibrit și l-a rupt încet în jumătate. \"El a spus: în iarna lui 1947, fiul unui fierar a intrat pe sub gheață. Roata încă scârțâie, spun ei, deși râul a dispărut de mult. Chibritul a crăpat. În afara ferestrei trăsurii, cuplajul chiar a scârțâit.",
+              "why": "Schimbarea de nivel este accentuată de tac, acțiunea cu chibritul și ecoul sonor la întoarcerea în cărucior - straturile nu se lipesc între ele."
+            }
+          ],
+          "mistakes": [
+            "Introduceți o legendă de trei pagini fără reacția ascultătorului în cadrul principal.",
+            "Pierdeți timpul verbal când ieșiți dintr-o poveste imbricată."
+          ],
+          "cheatsheet": [
+            "Extradiegeza - poveste externă; intradiegesis - eroul povestește în lume; metadiegeza - istorie în istoria.",
+            "Fiecare tranziție de nivel necesită un semnal clar la intrare și o armătură la ieșire."
+          ],
+          "checklist": [
+            "Știu la ce nivel diegetic are loc fiecare secțiune a capitolului",
+            "Intrarea și ieșirea dintr-o poveste imbricată este marcată cu un ritm sau un detaliu fizic",
+            "Narațiunea imbricată afectează relațiile personajelor din scena de bază"
+          ],
+          "exercise": {
+            "title": "O poveste cu dublu fund",
+            "prompt": "Scrieți o scenă (200-300 de cuvinte) în care un personaj spune nuvela altcuiva pentru a-și acoperi propria vinovăție."
+          },
+          "quiz": {
+            "question": "În naratologie, care este numele pentru povestea pe care un personaj o spune altuia în cadrul complotului principal?",
+            "options": [
+              "Focalizare zero",
+              "Nivel metadiegetic (imbricat) de povestire",
+              "Paralelism sintactic"
+            ],
+            "explanation": "O poveste încorporată în povestea deja în curs a unui personaj aparține nivelului metadiegetic (hipodiegetic)."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Focalizare: diferența dintre „cine vorbește” și „cine vede”",
+          "summary": "Trei moduri de focalizare Genette - zero (omniscient), intern (prin ochii eroului) și extern (camera din exterior) - și alegerea opticii pentru sarcină.",
+          "coreIdea": {
+            "idea": "Vocea (cine vorbește: persoana 1 sau a 3-a) și focalizarea (cine percepe și cunoaște faptele) sunt două comutatoare independente.",
+            "whyThisWay": "Separând vocea și punctul de percepție, eviți „săritul peste cap” și măsori cu precizie câte secrete știe cititorul.",
+            "whyNotOther": "Când autorul confundă persoana a 3-a cu dreptul de a privi gândurile oricărui personaj în mijlocul unui paragraf, iluzia prezenței se prăbușește și tensiunea dispare."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Vocea este difuzorul din căști, iar focalizarea este obiectivul camerei. Crainicul poate spune „el” (persoana a 3-a), dar camera este ferm atașată de umărul unui personaj și vede doar ceea ce este vizibil pentru el.",
+            "stepByStep": [
+              "Stabiliți contractul capitolului: zero (omniscientul cunoaște mai mulți eroi), intern (egal cu cunoștințele unui erou) sau extern (camera cunoaște mai puțini eroi).",
+              "În modul de focalizare internă, selectați un subtip: fix (un erou pentru întreaga carte), variabil (eroi diferiți de-a lungul capitolelor) sau multiplu (un eveniment prin ochii mai multor eroi).",
+              "Tăiați orice informație pe care personajul focal nu le putea vedea, auzi sau cunoaște în acel moment (de exemplu, culoarea propriilor ochi fără oglindă).",
+              "Verificați ritmul de comutare: în focalizare variabilă, schimbați purtătorul de percepție doar pe un separator clar sau un nou capitol."
+            ],
+            "selfDiagnostic": "Subliniați toate verbele de cunoaștere și senzație („înțeles”, „simțit”, „gândit”) într-o singură scenă. Dacă într-un paragraf aparțin a două personaje diferite, a avut loc un „salt de cap” involuntar.",
+            "quickDrill": "Descrieți același moment - o persoană intră într-o cafenea și ia umbrela altcuiva - în două versiuni: focalizare strict externă (numai camera) și internă (prin ochii proprietarului confuz al umbrelei)."
+          },
+          "sections": [
+            {
+              "heading": "Trei tipuri de focalizare",
+              "body": [
+                "Împărțirea după volumul cunoștințelor naratorului cu privire la erou:"
+              ],
+              "bullets": [
+                "Zero Focalization (Narator > Erou): Omnisciență clasică; cunoaște motivele tuturor persoanelor, trecute și viitoare.",
+                "Focalizare internă (Narator = Erou): Percepție limitată la conștiința eroului - fixă, variabilă sau multiplă.",
+                "Focalizare externă (Narator < Erou): obiectiv „camera”; înregistrează doar acțiuni, posturi și cuvinte fără acces la gânduri."
+              ]
+            },
+            {
+              "heading": "Când ce optică este mai puternică?",
+              "body": [
+                "Focalizarea internă dă naștere la empatie maximă și este convenabilă pentru un detectiv mister (cititorul greșește împreună cu detectivul). Focalizarea externă este ideală pentru proza ​​restrânsă și scenele în care o acțiune ar trebui să vorbească de la sine."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Salt de cap vs focalizare internă pură",
+              "before": "Mark puse cheia pe masă, încrezător că Alice iertase totul. Dar Alice se hotărâse deja să plece în zori și ura această cheie.",
+              "after": "Mark puse cheia pe masă. Alice nici măcar nu s-a uitat la metal - doar a închis cu fermoar geanta de voiaj, pe care nu o văzuse pe hol înainte.",
+              "why": "Rămânem strict în ochii lui Mark, dar cititorul citește concluzia tulburătoare prin pungă mai exact decât printr-o explicație directă."
+            }
+          ],
+          "mistakes": [
+            "Salturi aleatorii din capul altcuiva în capul interlocutorului în mijlocul unui dialog.",
+            "Descrieți expresia facială a personajului focal ca și cum s-ar vedea pe sine din exterior."
+          ],
+          "cheatsheet": [
+            "Zero: naratorul știe mai multe. Intern: la fel. Extern: mai mic (numai camera).",
+            "Comutați focalizarea internă la granița scenei sau a capitolului."
+          ],
+          "checklist": [
+            "În fiecare scenă este selectat exact un mod de focalizare",
+            "În cadrul unui paragraf, gândurile aparțin unui singur personaj focal",
+            "Nici un detaliu nu perturbă unghiul fizic de vizualizare al eroului selectat"
+          ],
+          "exercise": {
+            "title": "Testarea lentilelor",
+            "prompt": "Rescrieți oricare dintre dialogurile dvs. (150–250 de cuvinte) în focalizare externă - eliminați toate verbele gândurilor și sentimentelor, lăsând doar gesturi, pauze și remarci."
+          },
+          "quiz": {
+            "question": "Ce diferențiază focalizarea externă de cea internă?",
+            "options": [
+              "Extern se scrie întotdeauna la timpul prezent",
+              "Cu focalizare externă, naratorul descrie eroul strict din exterior, ca un aparat de fotografiat, fără acces la gândurile sale",
+              "Externul este posibil doar la persoana I"
+            ],
+            "explanation": "Cu focalizarea externă, naratorul știe mai puțin despre personaj: doar acțiunile, ipostazele, sunetele și cuvintele sunt vizibile."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Vorbire directă necorespunzătoare (Free Indirect Discourse)",
+          "summary": "Cum să infuzi perfect intonația, vocabularul și emoțiile unui personaj direct la persoana a treia, fără conexiuni greoaie „a crezut el”.",
+          "coreIdea": {
+            "idea": "Discursul direct impropriu (IDS) reține persoana a treia și gramatica timpului trecut, dar adoptă complet vocabularul, prejudecățile și întrebările personajului însuși.",
+            "whyThisWay": "NPR înlătură peretele dintre autor și erou: cititorul vede simultan erou în mod obiectiv și aude pulsul viu al conștiinței sale.",
+            "whyNotOther": "Folosirea excesivă a filtrelor precum „el a crezut că...”, „s-a simțit ca...” prelungește frazele și creează distanță."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Discursul direct este un citat între ghilimele; indirect - un raport sec al anchetatorului; NPR este momentul în care naratorul își pune o secundă ochelarii eroului și începe să comenteze lumea în cuvintele sale.",
+            "stepByStep": [
+              "Căutați un gând direct între ghilimele sau o construcție „ea a crezut că...” în proiectul dvs.",
+              "Eliminați ghilimelele și verbul introductiv („gândit”, „simțit”, „înțeles”).",
+              "Traduceți pronumele la persoana a 3-a („eu” → „el/ea”), păstrând întrebările, interjecțiile și cuvintele eroului.",
+              "Citiți paragraful cu voce tare: trecerea dintre fraza autorului și vocea personajului ar trebui să sune fără întreruperi."
+            ],
+            "selfDiagnostic": "Comparați două propoziții alăturate: versul autorului miroase a personajul acestui erou anume - profesia, vârsta, iritația lui? Dacă sună la fel pentru toate caracterele, CPD nu este încă activat.",
+            "quickDrill": "Transformă trei fraze cu „a crezut că...” în vorbire indirectă, adăugând un ton profesional sau de zi cu zi discursului eroului."
+          },
+          "sections": [
+            {
+              "heading": "Trei moduri de a transmite un gând",
+              "body": [
+                "Comparați densitatea și distanța fiecărei opțiuni:"
+              ],
+              "bullets": [
+                "Gând direct: „Sunt pierdut”, a gândit el. „Cum să rambursăm datoria acum?” (cadru clar, pauză).",
+                "Discurs indirect: „Se credea pierdut și nu știa să plătească datoria” (distanță maximă, sec).",
+                "Discurs impropriu direct (IDS): \"A dispărut. Și acum, vă rog să spuneți, cum putem să rambursăm datoria?\" (apropiere + ritm)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Povestirea la distanță vs CPD",
+              "before": "Anna s-a uitat la oaspeți și s-a gândit că nu îi respectă deloc munca și a venit prea devreme.",
+              "after": "Oaspeții, desigur, au sosit cu patruzeci de minute mai devreme. Probabil s-au gândit că tortul se va coace singur, iar fața de masă se va netezi.",
+              "why": "Cuvintele „desigur”, „târât de-a lungul” și un reproș ironic se cufundă imediat în conștiința iritată a Annei, fără un singur „s-a gândit ea”."
+            }
+          ],
+          "mistakes": [
+            "Amestecați vorbirea directă necorespunzătoare cu vocabularul altcuiva pe care eroul nu îl cunoaște.",
+            "Lăsați în plus „a înțeles asta” chiar înainte de propunerea CPD."
+          ],
+          "cheatsheet": [
+            "Gramatica: persoana a 3-a (el/ea). Intonație și vocabular: persoana 1 (vocea eroului).",
+            "Îndepărtați ghilimelele și „gândul/simțit” introductiv în momentele culminante."
+          ],
+          "checklist": [
+            "În punctele cheie, verbele de filtrare inutile („gândit”, „văzut”) au fost eliminate",
+            "Vocabularul din paragraf corespunde vârstei și caracterului acestui personaj particular",
+            "Timpul gramatical și persoana rămân consistente"
+          ],
+          "exercise": {
+            "title": "Trecerea la CPD",
+            "prompt": "Scrieți un paragraf de 120-180 de cuvinte în care un contabil umil și un actor dornic evaluează pe rând aceeași casă veche – numai prin CPD."
+          },
+          "quiz": {
+            "question": "Ce descrie exact vorbirea directă necorespunzătoare?",
+            "options": [
+              "Orice linie de dialog fără liniuță",
+              "Narațiune la persoana a III-a, care, fără cuvinte introductive și ghilimele, adoptă vocabularul, intonația și evaluarea eroului",
+              "Citat de jurnal textual în cursiv"
+            ],
+            "explanation": "NPR leagă gramatica externă a naratorului (persoana a III-a, timpul trecut) cu vorbirea internă vie a personajului."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Timpul narativ: ordinea, durata și frecvența",
+          "summary": "Controlul anacroniilor (analepsis și prolepsis), viteza de afișare (scenă, rezumat, elipse, pauză) și repetarea evenimentelor.",
+          "coreIdea": {
+            "idea": "Timpul intrigii (intrigă) și timpul textului aproape niciodată nu coincid - diferența dintre ele este cea care creează ritmul, misterul și greutatea momentului.",
+            "whyThisWay": "O alegere conștientă între elipse, rezumat, scenă și pauză vă permite să trăiți un an în 3 pagini și să întindeți 10 secunde de alegere într-un capitol.",
+            "whyNotOther": "Dacă spui totul cu aceeași viteză („M-am trezit dimineața, apoi m-am dus...”), virajele importante sunt înecate în zgomotul cotidian."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Autorul ține în mâini o consolă de editare: elipsă - lipire de-a lungul anilor; CV - înainte rapid; scena - timp real; pauză - un cadru înghețat pe un detaliu important.",
+            "stepByStep": [
+              "Verificați ordinea: este nevoie de un flashback (analepsis) chiar acum sau poate fi împletit într-o singură frază? Dacă folosiți un indiciu de viitor (prolepsis), puneți întrebarea „cum s-a ajuns la asta?”",
+              "Potriviți durata cu importanța: comprimați o rutină goală cu o elipsă sau un rezumat și dezvăluie un moment de conflict cu o scenă plină.",
+              "Urmăriți frecvența: descrieți repetarea vieții de zi cu zi în mod iterativ („în fiecare vineri a încuiat magazinul”) și evidențiați în mod singular ruperea unui obicei („vinerea aceea a rupt cheia”)."
+            ],
+            "selfDiagnostic": "Etichetați paragrafele capitolului cu literele S (scenă), P (rezumat), E (elipse), P (pauză). Dacă două pagini la rând sunt marcate doar cu P, povestea este repovestită, nu este afișată.",
+            "quickDrill": "Condensați un an din viața eroului în 2 propoziții (rezumat), săriți 5 ani (punti suspensii) și apoi afișați 15 secunde de conversație incomodă peste 8 propoziții uriașe (scenă)."
+          },
+          "sections": [
+            {
+              "heading": "Trei axe ale timpului după Genette",
+              "body": [
+                "Matrice de management cu normă întreagă în text:"
+              ],
+              "bullets": [
+                "Ordine: analepsis (privind înapoi/flashback) și prolepsis (privită înainte/anticipare).",
+                "Durată: elipse (sărire), rezumat (compresie), scenă (≈1:1 cu viață), pauză (oprirea intrigii de dragul descrierii/gândirii).",
+                "Frecvență: singular (o dată despre un singur eveniment), iterativ (o dată despre un obicei obișnuit), repetiție (de mai multe ori despre un eveniment decisiv)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Rezumat monoton vs contrast între iterație și scenă",
+              "before": "Un an întreg a mers la debarcader și s-a uitat la apă. Într-o seară, o femeie s-a apropiat de el și l-a întrebat pe cine așteaptă.",
+              "after": "În fiecare duminică, la ora șase fix, stătea pe marginea debarcaderului și decojia un măr. Coaja cădea întotdeauna în apă în spirală. În prima duminică din noiembrie, lama a alunecat: cizmele de cauciuc ale unei femei s-au oprit chiar lângă cizmele lui.",
+              "why": "Obiceiul este arătat într-o singură lovitură iterativă și un singur eveniment îl străbate ca o întrerupere bruscă a ritmului."
+            }
+          ],
+          "mistakes": [
+            "Pune flashback-ul pe prima pagină înainte ca cititorul să devină interesat de eroul din prezent.",
+            "Oprirea unei scene culminante cu o pauză descriptivă lungă fără sens dramatic."
+          ],
+          "cheatsheet": [
+            "Analepsis - spate; prolepsis - înainte.",
+            "Elipse → Rezumat → Scenă → Pauză: accelerarea și încetinirea poveștii."
+          ],
+          "checklist": [
+            "Punctul culminant este dat ca o scenă (1:1), și nu ca o repovestire uscată",
+            "Flashback-ul răspunde la o întrebare pe care cititorul a pus-o deja.",
+            "Repetările de zi cu zi sunt comprimate într-un singur paragraf iterativ expresiv"
+          ],
+          "exercise": {
+            "title": "Panoul de editare",
+            "prompt": "Scrieți o bucată de 200 de cuvinte folosind alternativ un paragraf iterativ, o pauză ascuțită (scenă) și o prolepsie precisă în propoziția finală."
+          },
+          "quiz": {
+            "question": "Ce tehnică comprimă o acțiune repetată de mai multe ori într-o singură descriere („în fiecare miercuri venea exact la prânz”)?",
+            "options": [
+              "Prolepsis",
+              "Povestire iterativă",
+              "Focalizare externă"
+            ],
+            "explanation": "Modul iterativ spune o dată despre o acțiune care a fost repetată în mod regulat - acest lucru economisește volum și creează un fundal pentru eșecul obiceiului."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Modulul 20. Retorică, logică și persuasiune",
+      "subtitle": "Aristotel (ethos, pathos, logos), enthymeme, modelul lui Toulmin de argumentare și protecție a textului de erori logice",
+      "badge": "Retorică",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Triada lui Aristotel: Ethos, Pathos și Logos",
+          "summary": "Cum să te bazezi simultan pe încrederea în autor, emoția vie și logica de fier - fără manipulare puternică.",
+          "coreIdea": {
+            "idea": "Scrierea puternică persuasivă se bazează pe trei piloni: Ethos (de ce poți avea încredere în tine), Logos (de ce argumentul este valid) și Pathos (de ce îi pasă cititorului).",
+            "whyThisWay": "Dacă lipsește unul dintre suporturi, textul se prăbușește: logo-urile goale te adormiți, patosul gol arată ca o manipulare, iar etosul fără argumente arată ca lăudăroșie.",
+            "whyNotOther": "Autorii încearcă adesea să împingă o teză folosind doar cuvinte mari sau, dimpotrivă, un tabel sec de numere, uitând de cititorul viu."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imaginați-vă un taburet cu trei picioare. Logosul este un copac puternic cu picioare; Etosul este stabilitatea meșterului care l-a asamblat; Patosul este motivul pentru care o persoană ar dori chiar să stea pe acest scaun.",
+            "stepByStep": [
+              "Verificați etosul: arătați competență, trimiteri oneste la surse și o recunoaștere calmă a limitărilor poziției dvs.",
+              "Construiți un logo: conectați teza principală cu fapte, date și punți clare cauză-efect.",
+              "Încorporați Pathos printr-o poveste umană specifică sau o miză tangibilă - fără exclamații isterice."
+            ],
+            "selfDiagnostic": "Evaluați schița unui articol sau eseu din trei aspecte: conține cel puțin un fapt verificat (Logos), recunoașterea argumentului altcuiva (Ethos) și o imagine specifică a mizei (Pathos)?",
+            "quickDrill": "Scrieți 3 paragrafe scurte pe tema „de ce sunt necesare parcurile orașului”: primul pur prin Logos, al doilea prin Ethos, al treilea prin Pathos și apoi combinați-le într-un singur paragraf."
+          },
+          "sections": [
+            {
+              "heading": "Cum trei stâlpi se întăresc reciproc",
+              "body": [
+                "Distribuirea corectă a rolurilor în cadrul textului probatoriu:"
+              ],
+              "bullets": [
+                "Ethos (autoritate și integritate): surse transparente, fără insulte, sintaxă îngrijită.",
+                "Logos (logică): date verificabile, analogii pure, relații cauzale corecte.",
+                "Pathos (semnificație): o anumită persoană, scenă sau costul inacțiunii în loc de sloganuri abstracte."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Echilibrul slogan vs triadă",
+              "before": "Blocajele oribile de trafic ucid complet frumosul nostru oraș! Fiecare om cinstit trebuie să oprească asta!",
+              "after": "Potrivit raportului de transport al orașului, șoferii petrec aproximativ 40 de minute pe zi blocați în trafic în orele de vârf. De zece ani proiectez trasee de autobuz și văd un lucru: când o bandă dedicată salvează o familie două seri pe săptămână cu copii, dezbaterea despre lățimea umărului se rezolvă de la sine.",
+              "why": "Există date (Logos) și o experiență calmă de practică (Ethos) și o imagine vie a unei seri cu copii (Paphos)."
+            }
+          ],
+          "mistakes": [
+            "Înlocuiți Logosul cu epitete puternice („catastrofale”, „evident pentru toată lumea”).",
+            "Strica Ethos prin disprețul față de adversari."
+          ],
+          "cheatsheet": [
+            "Etosul este încredere. Logo-ul este dovada. Patos – implicare.",
+            "Cel mai bun patos este construit pe detalii specifice, nu pe puncte de exclamare."
+          ],
+          "checklist": [
+            "Este clar de ce autorul este competent și onest pe subiect",
+            "Teza principală este susținută de temeiuri verificabile",
+            "Accentul emoțional se bazează pe un exemplu concret, nu pe presiune"
+          ],
+          "exercise": {
+            "title": "Suport cu trei picioare",
+            "prompt": "Scrieți un scurt discurs sau o postare (180-250 de cuvinte) care să vă convingă să vă reconsiderați un obicei de zi cu zi, implicând în mod explicit Ethos, Logos și Pathos."
+          },
+          "quiz": {
+            "question": "Care pilon al retoricii clasice este responsabil pentru integritatea, competența și credibilitatea autorului?",
+            "options": [
+              "Patos",
+              "Etosul",
+              "Alegorie"
+            ],
+            "explanation": "Ethos construiește încrederea publicului prin caracter, transparența surselor și onestitatea prezentării."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Enthymeme: puterea unui mesaj nespus",
+          "summary": "De ce cititorul este mai dispus să fie de acord cu un argument, a cărui legătură logică a finalizat-o el însuși în mintea lui.",
+          "coreIdea": {
+            "idea": "O entimemă este un silogism condensat în care o premisă comună este omisă pentru a permite cititorului să completeze singur gândul.",
+            "whyThisWay": "Când o persoană finalizează mental un pas evident, concluzia se simte ca propria sa descoperire, iar textul devine concis și energic.",
+            "whyNotOther": "A prescrie orice adevăr („toți oamenii vor să fie sănătoși...”) sună plictisitor, încetinește ritmul și se simte predicator."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Un silogism complet este ca o glumă, pe care autorul o mestecă imediat. Entimema lasă o mică punte logică - creierul cititorului sare peste el într-o fracțiune de secundă și se bucură de propria sa inteligență.",
+            "stepByStep": [
+              "Notează întregul argument: premisă generală + fapt particular + concluzie.",
+              "Verificați pentru a vedea dacă publicul este deja de acord cu premisa generală.",
+              "Dacă sunteți de acord, eliminați premisa generală, lăsând faptul și concluzia clară.",
+              "Dacă NU ești de acord, părăsește premisa și dovedește-o separat, altfel vei ajunge cu un eșec logic."
+            ],
+            "selfDiagnostic": "Consultați fraza cea mai punctuală a articolului: recuperați mesajul ascuns. Un sceptic neutru ar fi de acord cu ea fără argumente? Dacă nu, nu poate fi ascuns.",
+            "quickDrill": "Luați două silogisme plictisitoare și comprimați fiecare într-o singură entimemă energetică fără pierderea preciziei."
+          },
+          "sections": [
+            {
+              "heading": "Atenție la eroarea ascunsă",
+              "body": [
+                "O enthymeme funcționează cinstit numai atunci când premisa omise este adevărată și împărtășită de cititor. În propagandă și eseuri proaste, entimemele ascund adesea o presupunere controversată sau falsă, care se destramă imediat când este testată."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Silogism plictisitor vs entimem",
+              "before": "Orice lucru care ajută la evitarea epuizării ar trebui implementat în echipă. Întâlnirile scurte de vineri ajută la evitarea epuizării. Prin urmare, trebuie să introducem întâlniri scurte vineri.",
+              "after": "Reducem întâlnirile de vineri la cincisprezece minute - altfel până în vară echipa va avea doar ochii obosiți.",
+              "why": "Premisa lipsă („epuizarea echipei este inacceptabilă”) este evidentă pentru toată lumea, așa că expresia ajunge exact și viu."
+            }
+          ],
+          "mistakes": [
+            "Ascunderea unei teze controversate într-o premisă ascunsă și trecerea ei drept evidentă."
+          ],
+          "cheatsheet": [
+            "Enthymeme = un silogism fără o premisă generală evidentă.",
+            "Verificați pachetul ascuns prin ochii unui sceptic."
+          ],
+          "checklist": [
+            "Au fost eliminate legăturile greoaie care erau evidente pentru cititor",
+            "Toate premisele ascunse rămân adevărate în timpul verificării directe"
+          ],
+          "exercise": {
+            "title": "Radiografia unui pachet ascuns",
+            "prompt": "Notează 3 teze publicitare sau jurnalistice și notează mesajul lipsă al fiecăreia dintre ele alături."
+          },
+          "quiz": {
+            "question": "Ce este o enzimă?",
+            "options": [
+              "Metaforă complexă pe mai multe niveluri în poem",
+              "Un silogism scurt în care una dintre premise este subînțeles, dar nu este rostită cu voce tare",
+              "Repetând același cuvânt la începutul fiecărui paragraf"
+            ],
+            "explanation": "Entimema omite premisa general acceptată, făcând discursul mai scurt și implicând cititorul în construirea concluziei."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Modelul de argumentare al lui Stephen Toulmin",
+          "summary": "Cele șase elemente ale unui argument invincibil sunt: ​​teza, motivele, mandatul, sprijinul, declinarea răspunderii și contraargumentul.",
+          "coreIdea": {
+            "idea": "În viața reală, argumentele sunt rareori complet „alb-negru” - modelul lui Toulmin te obligă să denumești în mod explicit puntea logică, limitele aplicabilității și excepțiile.",
+            "whyThisWay": "Calificările clare („în cele mai multe cazuri”, „sub rezerva”) și o discuție sinceră a excepțiilor fac poziția ta de trei ori mai convingătoare pentru un cititor atent.",
+            "whyNotOther": "Dacă sări peste puntea logică și răspunde la contraargumente doar cu tăcere, criticul va distruge cu ușurință întregul text cu o singură întrebare precisă."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dacă o dispută obișnuită aruncă sloganuri, atunci modelul lui Toulmin este un desen al unui pod: ambele maluri sunt vizibile (date și teză), grinda în sine între ele (bază), suporturi (suport) și un semn cu sarcina maximă (rezerve și excepții).",
+            "stepByStep": [
+              "Formulați o teză (revendicare) - o idee specifică pe care o susțineți.",
+              "Atașați motive/date - fapte, cifre, observații.",
+              "Notează Podul (Mandat) - de ce tocmai aceste fapte duc la teză; adăugați suport dacă este necesar.",
+              "Adăugați un calificativ (calificator: „de obicei”, „probabil”) și o excepție (refutare: „dacă nu...”)."
+            ],
+            "selfDiagnostic": "Rugați un sceptic imaginar să întrebe: „Ei bine, cum trageți concluzia din aceste fapte?” Dacă nu există nimic de răspuns, nu există mandat.",
+            "quickDrill": "Împărțiți orice lucrare controversată sau teză științifică în 6 rânduri: Teză / Motive / Pod / Suport / Rezervare / Excepție."
+          },
+          "sections": [
+            {
+              "heading": "Șase detalii de design",
+              "body": [
+                "Lista de verificare pentru orice eseu analitic, articol sau prezentare:"
+              ],
+              "bullets": [
+                "Teză (Claim): ceea ce pretindeți.",
+                "Motive: fapte și date de susținut.",
+                "Bridge (Mandat): o regulă logică care leagă motivele de teză.",
+                "Suport: dovezi suplimentare ale podului în sine.",
+                "Calificativ: o măsură a certitudinii („cel mai adesea”, „în condiții egale”).",
+                "Refutare / Excepție (Refutare): cazuri în care teza încetează să funcționeze."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Teza categorica vs argument dupa Toulmin",
+              "before": "Munca de la distanță crește întotdeauna productivitatea companiilor.",
+              "after": "Pentru proiectele cu obiective clare (exonerare de răspundere), trecerea la un format hibrid reduce cifra de afaceri și menține concentrarea (teza) deoarece timpul de călătorie și întâlnirile spontane sunt reduse (fundații și punte). Excepție fac echipele cu experimente frecvente față în față și noii veniți în etapa de învățare (excepție).",
+              "why": "Este imposibil să apărăm categoricul „întotdeauna”, dar formula exactă cu rezervă și excepție rezistă oricărui test."
+            }
+          ],
+          "mistakes": [
+            "Abuzați de cuvintele absolute („întotdeauna”, „niciodată”, „toate”) în textele analitice.",
+            "Ascunderea verigii slabe ignorând excepțiile evidente."
+          ],
+          "cheatsheet": [
+            "Teză + Motive + Bridge + Suport + Disclaimer + Excepție.",
+            "Indicând limitele dreptății tale, îl dezarmi pe critic în avans."
+          ],
+          "checklist": [
+            "Este indicată conexiunea logică dintre date și ieșire (Manant)",
+            "S-au eliminat generalizările absolute nejustificate",
+            "Este menționată cel puțin o excepție sau o limitare reală"
+          ],
+          "exercise": {
+            "title": "Asamblare conform lui Toulmin",
+            "prompt": "Scrieți un paragraf dens (120–180 de cuvinte) pentru a apăra orice idee controversată, incluzând în mod explicit toate elementele modelului Toulmin."
+          },
+          "quiz": {
+            "question": "Ce se numește „punte logică” (mandat) în modelul Toulmin?",
+            "options": [
+              "Frumos citat introductiv la începutul articolului.",
+              "Un principiu sau o regulă care explică de ce faptele date confirmă această teză particulară",
+              "Ultimul apel la acțiune"
+            ],
+            "explanation": "Warrant conectează motivele (datele) cu teza și răspunde la întrebarea scepticului „de ce duce asta la concluzia ta?”"
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Eșecuri logice și apărare împotriva sofismului",
+          "summary": "Învățăm să identificăm rapid bărbații de paie, falsele dileme, erorile post-hoc și înlocuirea tezei în proiectele altora și în propriile noastre proiecte.",
+          "coreIdea": {
+            "idea": "Chiar și o eroare logică evidentă invalidează zece pagini de fapte puternice, deoarece distruge credibilitatea (Ethosul) autorului.",
+            "whyThisWay": "Cunoscând capcanele tipice, îți verifici propria argumentare pentru onestitate și analizezi cu calm obiecțiile slabe.",
+            "whyNotOther": "Litigiile cu o versiune caricaturală a unui adversar sau concluzii „după mijloace ca urmare” sunt ușor de recunoscut de cititorii atenți."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Erorile logice sunt ca crăpăturile în fundație: exteriorul peretelui poate fi tencuit frumos, dar de îndată ce apăsați în locul potrivit, întregul argument se prăbușește.",
+            "stepByStep": [
+              "Verificați descrierile adversarilor: vă certați cu cea mai puternică versiune a ideii lor („omul de oțel”) sau cu o caricatură simplistă („omul de paie”)?",
+              "Urmăriți toate „A sau B” - există o a treia opțiune, compromisă sau mai precisă?",
+              "Verificați frazele cauza-efect: dacă evenimentul B a avut loc după A, a fost dovedit mecanismul de conectare în sine?"
+            ],
+            "selfDiagnostic": "Recitește secțiunea contraargumentului: dacă oponentul tău i-a citit argumentul parafrazat și a spus: „Nu la asta am vrut să spun de fapt”, ai făcut un om de paie.",
+            "quickDrill": "Găsiți 3 argumente controversate într-una dintre proiectele dvs. sau într-o discuție recentă, denumiți tipul de eroare posibilă și rescrieți fiecare cu sinceritate."
+          },
+          "sections": [
+            {
+              "heading": "Cele mai frecvente patru greșeli în texte",
+              "body": [
+                "Referință de autotest înainte de publicare:"
+              ],
+              "bullets": [
+                "Omul de paie: denaturarea gândurilor altcuiva până la o extremă absurdă, pentru a fi mai ușor de respins.",
+                "Falsă dilemă: reducerea artificială a tuturor opțiunilor la doar două („fie o interdicție completă, fie haos”).",
+                "Post hoc ergo propter hoc: concluzie despre cauză numai pe baza secvenței în timp („după înseamnă ca urmare a”).",
+                "Ad hominem: atacarea caracterului sau fundalul autorului, mai degrabă decât examinarea argumentului acestuia."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Falsa dilema si omul de paie vs editare sincera",
+              "before": "Susținătorii unei săptămâni de lucru mai scurte vor pur și simplu să nu muncească nimeni și ca economia să se prăbușească. Ori muncim zece ore pe zi, ori devenim săraci.",
+              "after": "Argumentul pentru o săptămână de patru zile se bazează pe concentrare sporită, dar pentru industriile cu lucru în ture (medicină, transport), același program necesită angajări suplimentare.",
+              "why": "Desenul animat este înlocuit cu o versiune puternică a poziției și o analiză de afaceri a limitării reale."
+            }
+          ],
+          "mistakes": [
+            "Să presupunem că coincidența a două grafice dovedește automat cauzalitatea."
+          ],
+          "cheatsheet": [
+            "Om de paie · Falsă dilemă · Post hoc · Ad hominem.",
+            "Argumentați cu cea mai puternică formulare a argumentului altcuiva."
+          ],
+          "checklist": [
+            "Nici o poziție a adversarului nu este distorsionată de dragul unei victorii ușoare.",
+            "Nu există o alegere artificială „totul sau nimic” în text",
+            "Fiecare relație cauzală este confirmată de un mecanism, și nu doar de o coincidență a datelor"
+          ],
+          "exercise": {
+            "title": "Rescrierea sofismului",
+            "prompt": "Dați câte un exemplu de om de paie, o dilemă falsă și o eroare post-hoc, urmate de o formulare onestoasă, riguroasă din punct de vedere logic."
+          },
+          "quiz": {
+            "question": "Cum se numește greșeala în care autorul simplifică și denaturează poziția adversarului pentru a o infirma cu ușurință?",
+            "options": [
+              "Enthymeme",
+              "Omul de paie",
+              "Analepsis"
+            ],
+            "explanation": "„Omul de paie” înlocuiește un argument adevărat puternic cu o caricatură convenabilă și o argumentează."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Modulul 21. Comedie, ironie și satira",
+      "subtitle": "Mecanica râsului fără fals: teoria deficienței benigne, regula de trei, ironia dramatică, sincronizarea și satira",
+      "badge": "Comedie",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Teoria afectării benigne (BVT)",
+          "summary": "Știința din spatele umorului lui Peter McGraw: de ce aceeași glumă provoacă râs, plictiseală sau iritare.",
+          "coreIdea": {
+            "idea": "Umorul apare la intersecția a două condiții simultane: există o încălcare a normei (logică, decență, așteptare), dar este perceput ca sigur (benign).",
+            "whyThisWay": "Această formulă ajută la diagnosticarea cu precizie a unei glume proaste: dacă nu există chicot, fie nu există încălcare (plictisitoare), fie este prea dureroasă și nu se simte în siguranță.",
+            "whyNotOther": "„Pozitivitatea” încordată fără a încălca norma te liniștește la somn, iar duritatea fără distanță și adevăr se transformă în grosolănie."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O glumă este ca și gâdilatul: este un atac simulat (încălcarea unei limite personale), dar de la o persoană care nu va cauza rău (siguranță). Dacă nu există nicio amenințare, este plictisitor; dacă durerea este reală, este înfricoșătoare.",
+            "stepByStep": [
+              "Formulați norma așteptată a situației (cum să vă comportați „corect” în acest episod).",
+              "Căutați o încălcare specifică: onestitate neașteptată, logică ridicolă, eșec de statut sau înțelegere literală.",
+              "Verificați siguranța distanței: râde cititorul de slăbiciune/situație împreună cu autorul, și nu din cauza umilinței crude a celor fără apărare?"
+            ],
+            "selfDiagnostic": "Dacă gluma „se lasă”, verificați doi poli: dacă este fadă (mărește încălcarea și contrastul) sau sună neplăcut (adăugați distanță sau direcționați lovitura mai sus - în statut, patos, birocrație).",
+            "quickDrill": "Luați un anunț de afaceri sever și faceți două versiuni amuzante: una cu o ușoară alunecare a registrului, cealaltă cu o confesiune ridicol de sinceră."
+          },
+          "sections": [
+            {
+              "heading": "Trei rezultate ale formulei",
+              "body": [
+                "Verificați orice scenă de comedie în aceste trei zone:"
+              ],
+              "bullets": [
+                "Doar securitate (fără încălcare) → banalitate și plictiseală.",
+                "Numai tulburare (fără siguranță) → stângăciune, respingere sau furie.",
+                "Încălcare + siguranță în același timp → râsete pline de viață și relaxare."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Banalitate vs tulburare benignă",
+              "before": "Întâlnirea a durat, iar toți angajații își doreau neapărat să meargă acasă.",
+              "after": "În timpul celei de-a treia ore a unei întâlniri de îmbunătățire a performanței, directorul a sugerat reprogramarea prânzului pentru a acorda timp pentru următoarea întâlnire să fie convenită.",
+              "why": "Norma birocratică este încălcată de absurd, dar situația este recunoscută și sigură - se naște un râs precis."
+            }
+          ],
+          "mistakes": [
+            "Încercarea de a explica gluma în următoarea propoziție (elimină efectul instantaneu)."
+          ],
+          "cheatsheet": [
+            "Râsul = Încălcarea normei + Te simți în siguranță în același timp.",
+            "Cu cât este mai mare statutul țintei (pathos, superiori, naratorul însuși), cu atât mai sigură este lovitura."
+          ],
+          "checklist": [
+            "Este clar care normă este încălcată în glumă",
+            "Distanța rămâne sigură pentru cititor",
+            "Nu există nicio explicație suplimentară după punchline"
+          ],
+          "exercise": {
+            "title": "Calibrare chicotită",
+            "prompt": "Scrieți 3 scurte rânduri comice despre o situație de zi cu zi sau de muncă, construind fiecare în jurul unei încălcări a normei obișnuite."
+          },
+          "quiz": {
+            "question": "Conform teoriei încălcării benigne (BVT), când apare râsul?",
+            "options": [
+              "Când textul folosește cât mai multe cuvinte amuzante",
+              "Când o situație încalcă simultan norma/așteptarea și este percepută ca sigură",
+              "Doar atunci când eroul cade sau greșește"
+            ],
+            "explanation": "Fără încălcare este plictisitor, fără securitate este neplăcut; umorul se naște exact în punctul coincidenței lor simultane."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Regula de trei și arhitectura Punchline",
+          "summary": "Instalarea, consolidarea și defalcarea bruscă a modelului - plasăm cuvântul accentuat strict la sfârșitul frazei.",
+          "coreIdea": {
+            "idea": "Trei elemente sunt minime pentru a crea un model ritmic și a-l rupe: pasul 1 stabilește regula, pasul 2 confirmă, pasul 3 întrerupe.",
+            "whyThisWay": "Creierul uman completează automat modelul după două repetări - o întoarcere bruscă la al treilea element îl ia prin surprindere și provoacă râs.",
+            "whyNotOther": "Dacă pui un cuvânt neașteptat în mijlocul unei propoziții, urmat de o coadă de explicații, râsul se estompează chiar înainte de a începe."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Primii doi pași sunt ca o alergare și un salt lin, iar al treilea este o capcană sub picioarele tale cu o saltea moale. Important: cel mai amuzant cuvânt vine întotdeauna cu ultimul punct, ca ritmul unei tobe.",
+            "stepByStep": [
+              "Faceți primele două elemente credibile, consecvente și specifice.",
+              "Pe al treilea element, schimbați categoria, scara sau motivația (de la mare la cotidian, de la nobil la egoist).",
+              "Mutați cuvântul cheie surpriză în ultima poziție înainte de punct."
+            ],
+            "selfDiagnostic": "Închideți ultimele două cuvinte din gluma dvs.: dacă punctul este încă clar, linia de lovitura nu este la sfârșit. Rearanjați fraza.",
+            "quickDrill": "Scrieți 5 trei după schema „decent / demn / ridicol sau prea cinstit”, plasând strict cuvântul de întoarcere în final."
+          },
+          "sections": [
+            {
+              "heading": "Legea „ultimului cuvânt”",
+              "body": [
+                "În sintaxa comediei, poziția decide totul: orice conexiune suplimentară după punchline („... pentru că sunt leneș”, „... așa cum a recunoscut el însuși mai târziu”) dezumflă energia. Tăiați linia imediat după lovitură."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Coada după o glumă vs pur trei cu lovitura finală",
+              "before": "A vrut să devină medic, muzician sau o persoană care doar doarme suficient, ceea ce a recunoscut sincer tuturor.",
+              "after": "În chestionarul despre planurile sale de viață, el a indicat trei obiective: să învețe japoneză, să cucerească Elbrus și, în sfârșit, să doarmă puțin.",
+              "why": "Două puncte ambițioase construiesc un șablon, iar „dormiți suficient” pune un punct final clar, fără o coadă suplimentară."
+            }
+          ],
+          "mistakes": [
+            "Pune patru sau cinci glume de același tip pe un rând, estompând ritmul.",
+            "Adăugați clarificări după cuvântul accentuat."
+          ],
+          "cheatsheet": [
+            "1 (model) → 2 (confirmare) → 3 (pauza).",
+            "Cuvântul principal al punchline-ului vine înaintea perioadei."
+          ],
+          "checklist": [
+            "Primele două elemente creează o așteptare clară",
+            "Al treilea element schimbă dramatic planul sensului",
+            "Nu există o coadă suplimentară după cuvântul accentuat"
+          ],
+          "exercise": {
+            "title": "Cinci trei curate",
+            "prompt": "Vino cu 5 fraze expresive folosind regula de trei (configurare → ancorare → defalcare) pentru a descrie un personaj fictiv."
+          },
+          "quiz": {
+            "question": "Unde ar trebui să fie punctul de cotitură principal al liniei de pumn?",
+            "options": [
+              "Chiar la începutul propoziției pentru ca cititorul să nu piardă ideea",
+              "Strict la sfârșitul unei fraze înainte de un punct sau o pauză",
+              "Exact la jumătatea distanței dintre două participii lungi"
+            ],
+            "explanation": "Poziția finală creează efectul unei deschideri instantanee și împiedică cuvintele ulterioare să estompeze râsul."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Ironie dramatică și sincronizare comică",
+          "summary": "Cum să gestionați ritmul pauzelor, subestimarea și diferența de cunoștințe dintre erou și cititor.",
+          "coreIdea": {
+            "idea": "Ironia funcționează prin contrast: între cuvinte și realitate (verbală), între intenție și rezultat (situațional), sau între cunoștințele cititorului și orbirea eroului (dramatică).",
+            "whyThisWay": "Cititorul, care știe mai mult decât personajul încrezător în sine, se așteaptă în avans la o confruntare incomodă - fiecare secundă de întârziere crește zâmbetul.",
+            "whyNotOther": "Dacă personajul înțelege imediat absurditatea a ceea ce se întâmplă, contrastul dispare, iar odată cu el și tensiunea ironică."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "În viață, sincronizarea este stabilită de pauza unui actor; pe pagină, o pauză este construită cu un paragraf, o propoziție scurtă, o acțiune cu un pahar sau o perioadă înainte de o remarcă.",
+            "stepByStep": [
+              "Alegeți tipul de ironie: dați-i eroului încredere puternică cu un adevăr ascuns (dramatic) sau un ton calm pe fundalul absurdității (verbal).",
+              "Chiar înainte de sfârșit, introduceți o micro-pauză - un gest scurt sau o nouă linie.",
+              "Opriți expresiile inutile: deadpan uscat („deadpan”) este adesea mai amuzant decât țipătul."
+            ],
+            "selfDiagnostic": "Verificați intonația naratorului într-o scenă ironică: dacă el însuși face cu ochiul și râde („o, ce prost!”), efectul dispare. Păstrați o față dreaptă.",
+            "quickDrill": "Scrieți un dialog de 6 rânduri, în care eroul se laudă cu încredere cu un nou dar, iar cititorul știe din prima rând că cadoul a fost amestecat."
+          },
+          "sections": [
+            {
+              "heading": "Instrumente de sincronizare pe pagină",
+              "body": [
+                "Patru moduri de a face pauză fără o cameră video:"
+              ],
+              "bullets": [
+                "Pauza de paragraf: plasați fraza frapantă pe o linie separată.",
+                "Un gest scurt înainte de răspuns („A pus lingura jos încet.”).",
+                "Modificarea lungimii unei fraze: accelerație lungă → un ciot ascuțit de 2–3 cuvinte.",
+                "Tăcerea și reacția martorului (o privire tăcută este mai amuzantă decât râsul)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Povestire directă vs sincronizare uscată cu o pauză",
+              "before": "Era foarte mândru că reparase robinetul și imediat și-a sunat cu voce tare soția să arunce o privire, dar robinetul s-a rupt brusc.",
+              "after": "— Vezi, spuse Igor, punând deoparte cheia. — Când există mâini, instalatorii rămân fără muncă.\n\nCeva oftă încet în bucătărie. Apoi a căzut o lampă de pe tavan.",
+              "why": "Pauza de lungimi de paragraf și imperturbabilul „a oftat încet” păstrează ritmul impecabil."
+            }
+          ],
+          "mistakes": [
+            "A strica ironia cu râsul și comentariile autorului „a fost foarte amuzant”."
+          ],
+          "cheatsheet": [
+            "Ironia dramatică: cititorul știe ceva ce eroul nu vede.",
+            "Un paragraf, un gest și o frază scurtă controlează pauza pe hârtie."
+          ],
+          "checklist": [
+            "Tonul naratorului rămâne impasibil într-o scenă ironică",
+            "Există o pauză ritmică înainte de apăsarea tastei"
+          ],
+          "exercise": {
+            "title": "Narator deadpan",
+            "prompt": "Descrieți un mic dezastru intern (150-220 de cuvinte) într-un ton complet asemănător cu afacerile - printr-un contrast de registru."
+          },
+          "quiz": {
+            "question": "Ce este ironia dramatică?",
+            "options": [
+              "Ceartă între doi comedianți pe scenă",
+              "O situație în care cititorul/spectatorul cunoaște un fapt important de care personajul însuși nu este încă conștient",
+              "Utilizarea cuvintelor învechite în textul modern"
+            ],
+            "explanation": "Decalajul dintre cunoștințele cititorului și orbirea eroului creează atât suspans comic, cât și suspans tensionat."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Satiră, grotesc și absurd fără moralizare",
+          "summary": "Cum să critici cu acuratețe viciile, sistemele și standardele duble, păstrând în același timp forța și inteligența artistică.",
+          "coreIdea": {
+            "idea": "Satira duce o adevărată contradicție până la limita sa logică - nu face prelegeri, ci arată absurdul din interior, făcând cititorul să râdă și să se gândească.",
+            "whyThisWay": "Când o idee este prezentată printr-o absurditate precisă, ocolește reacția defensivă a cititorului și este amintită mai bine decât orice rubrică supărată.",
+            "whyNotOther": "Dacă satira se transformă în predicare directă și furie fără joc, își pierde ușurința comică și se transformă într-o prelegere plictisitoare."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Satira este o oglindă de mărire, deformatoare: nu atrage chipul altcuiva de la zero, ci scoate în evidență o trăsătură reală, astfel încât să nu mai fie posibil să nu o observi.",
+            "stepByStep": [
+              "Alegeți un sistem sau un obicei real în care cuvintele se întâlnesc cu acțiunile.",
+              "Formulează-i regula nerostită și du-o la o extremă absurdă, dar perfect logică.",
+              "Populați această lume cu oameni care iau absurdul în serios."
+            ],
+            "selfDiagnostic": "Eliminați toate adjectivele acuzatoare („lacom”, „ipocrit”) din scenă. Critica în sine echivalează cu reguli și acțiuni absurde?",
+            "quickDrill": "Vino cu 3 rânduri de instrucțiuni absurde, dar teribil de plauzibile din lumea birocrației de birou."
+          },
+          "sections": [
+            {
+              "heading": "Legea principală a grotescului",
+              "body": [
+                "Cu cât stăpânirea lumii este mai nebună în satiră, cu atât mai serioase și mai zilnice ar trebui să se comporte personajele din ea. Contrastul dintre norma sălbatică și calmul de afaceri este cel care face textul cu adevărat povestitor."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Morala directă vs normă satirică",
+              "before": "Acest birou îngrozitor doar chinuia oamenii cu întrebări nesfârșite și nu ajuta deloc.",
+              "after": "Pentru a accelera emiterea unui certificat de lipsă de datorie în fereastra nr. 4, a fost necesar un certificat pre-certificat care să ateste că ați fost deja în fereastra nr. 4 în acest trimestru.",
+              "why": "Nici un singur blestem - doar logica dusă la limită, pe care toată lumea o recunoaște."
+            }
+          ],
+          "mistakes": [
+            "Întrerupeți satira cu moralizare directă în ultimul paragraf."
+          ],
+          "cheatsheet": [
+            "Du o adevărată contradicție la extrema ei logică.",
+            "Personajele din absurd trebuie să rămână absolut serioase."
+          ],
+          "checklist": [
+            "Critica se exprimă prin regulă/situație, nu prin etichete",
+            "Nu există nicio moralitate mestecată în final"
+          ],
+          "exercise": {
+            "title": "Regula internă a absurdului",
+            "prompt": "Scrieți o miniatură (200 de cuvinte) - un regulament oficial sau o notă dintr-o lume în care un fenomen modern recunoscut este dus la extrem."
+          },
+          "quiz": {
+            "question": "Ce face o scenă satirică mai clară și mai convingătoare decât critica directă?",
+            "options": [
+              "Adăugând o morală lungă la sfârșit",
+              "Ducând la limita ei logică o adevărată contradicție, în care personajele iau în serios absurdul",
+              "Folosind cuvinte exclusiv fictive"
+            ],
+            "explanation": "Implementarea serioasă a unei reguli absurde expune contradicția fără predicare și evocă recunoaștere."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Modulul 22. Detectiv, mister și fair play",
+      "subtitle": "Regulile lui Ronald Knox, deghizarea dovezilor și heringii roșii, diferența dintre un mister și suspansul lui Hitchcock și adunarea dintr-un deznodământ",
+      "badge": "Detectiv",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) și regulile Ronald Knox",
+          "summary": "Contractul social cu cititorul: de ce toate dovezile cheie trebuie să fie pe pagina înainte de revelația finală.",
+          "coreIdea": {
+            "idea": "Într-o poveste polițistă sinceră, cititorul și detectivul joacă la aceeași tablă: toate dovezile necesare soluției sunt prezentate în prealabil și sunt la îndemâna unui ochi atent.",
+            "whyThisWay": "Când o întorsătură se bazează pe detaliile prezentate anterior, cititorul nu este supărat, ci admirat și se întoarce și spune: „Așa e, a fost chiar acolo!”",
+            "whyNotOther": "Indiferent dacă ucigașul se dovedește a fi un străin întâmplător, un geamăn secret sau un fapt ascuns în capul naratorului, cititorul se simte înșelat."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Un detectiv cinstit este ca un truc magic de înaltă calitate sau o problemă de șah: totul se întâmplă în fața ochilor tăi, atenția ta este doar distrată în altă direcție. Ascunderea dovezilor în afara ecranului nu este un truc, ci stingerea luminilor.",
+            "stepByStep": [
+              "Faceți un tabel cu toate dovezile fără de care este imposibil să ajungeți logic la o concluzie.",
+              "Asigurați-vă că fiecare indiciu apare în text cu mult înainte de sfârșit.",
+              "Verificați spiritul regulilor lui Knox: fără otrăvuri bruște, misticism într-o poveste polițistă realistă, coincidențe întâmplătoare și gânduri ascunse de eroul focal."
+            ],
+            "selfDiagnostic": "Cereți cititorului de testare după final să numească 3 indicii care au condus de fapt la soluție. Dacă nu își amintește unul, nu ai jucat corect.",
+            "quickDrill": "Inventează o crimă și notează 3 indicii fizice sincere, fiecare dintre ele permitând două interpretări plauzibile."
+          },
+          "sections": [
+            {
+              "heading": "Principiile cheie ale fair-play-ului (după R. Knox, 1928)",
+              "body": [
+                "Esența modernă a contractului clasic de detectiv:"
+              ],
+              "bullets": [
+                "Criminalul trebuie să apară în prima parte a poveștii (nu trecătorul întâmplător de la final).",
+                "Fără miracole și ficțiune neprecizată imposibile în lumea istoriei.",
+                "Fără coincidențe misterioase „aleatoare” sau salvări de nicăieri.",
+                "Detectivul nu ascunde de la cititor dovezile pe care le-a descoperit (cu excepția cazului în care privim strict prin ochii asistentului)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Surpriză nedreaptă vs dovezi oneste",
+              "before": "La sfârșit, inspectorul a anunțat: „Dar știam din primul capitol că grădinarul are o cheie de rezervă - pur și simplu nu am vorbit despre asta!”",
+              "after": "În capitolul 2, detectivul observă pilitură proaspătă de alamă pe masă, dar le desemnează să repare încuietoarea hambarului - în final, această pilitură este cea care dovedește realizarea distribuției.",
+              "why": "Faptul a fost în fața ochilor cititorului tot timpul, a primit doar o explicație zilnică incorectă înainte de deznodământ."
+            }
+          ],
+          "mistakes": [
+            "Ascunde faptele descoperite de detectiv în focusul său intern."
+          ],
+          "cheatsheet": [
+            "Toate dovezile pentru deducere trebuie să fie în text înainte de deznodământ.",
+            "O întorsătură bună: neașteptat la prima lectură și inevitabil la a doua."
+          ],
+          "checklist": [
+            "Criminalul este introdus în prima jumătate a poveștii",
+            "Fiecare link din soluție se bazează pe dovezile prezentate anterior.",
+            "Fără „piane în tufișuri” ilogice"
+          ],
+          "exercise": {
+            "title": "Fișă de dovezi echitabile",
+            "prompt": "Proiectează un scurt mister și notează 4 elemente: un criminal, un motiv, 3 indicii sincere și o explicație falsă care o maschează pe cea principală."
+          },
+          "quiz": {
+            "question": "Ce încalcă principiul fair-play (Fair Play) într-o poveste clasică cu detectivi?",
+            "options": [
+              "Ascunderea dovezilor cheie în interiorul unui argument emoțional",
+              "Introduceți un criminal nemenționat anterior la sfârșit sau ascundeți un fapt deja descoperit de detectivul focal",
+              "Dați mai multor suspecți motive plauzibile"
+            ],
+            "explanation": "Contractul de fair play cere ca cititorul să aibă aceleași dovezi faptice ca și ancheta."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Dovezi deghizatoare și piste false oneste (Red Herrings)",
+          "summary": "Cum să ascunzi principalul lucru chiar la vedere - certuri în interior, liste și umor - și să construiești trasee false fără înșelăciune.",
+          "coreIdea": {
+            "idea": "Dovezile nu trebuie să fie ascunse într-un dulap întunecat - este mai bine să le puneți la lumină, dar să le înfășurați într-o emoție puternică, râs sau un al doilea sens plauzibil.",
+            "whyThisWay": "Creierul uman procesează drama înainte de detalii: în timp ce cititorul urmărește cearta, detaliul cheie se scufundă în liniște în memorie.",
+            "whyNotOther": "Dacă scrieți „s-a uitat cu înțeles la plicul albastru ciudat”, orice cititor va vedea instantaneu ideea."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Indicația falsă perfectă (heringul roșu) este o pistă reală, care duce doar la un alt mister real: suspectul a mințit, nu despre crimă, ci despre datorii sau trădare.",
+            "stepByStep": [
+              "Pentru dovezi reale, alege un moment „zgomotos” (o ceartă emoționantă, o grăbire, o glumă) și completează detaliul cu dezinvoltură.",
+              "Pentru a crea o urmă falsă, oferiți suspectului propriul secret real, dar nu criminal.",
+              "Descoperiți traseul fals în mod logic: ar trebui să îmbogățească povestea și să nu rămână o înșelăciune goală."
+            ],
+            "selfDiagnostic": "Verificați fiecare indiciu „suspect”: a explicat finalul de ce acest personaj se comportă ciudat? Heringurile goale fără răspuns sunt enervante.",
+            "quickDrill": "Ascundeți detaliul „cureaua ceasului este udă” într-un scurt argument de familie, astfel încât atenția cititorului să se concentreze asupra argumentului."
+          },
+          "sections": [
+            {
+              "heading": "Trei tehnici de mascare a detaliilor",
+              "body": [
+                "Cum să eliminați evidențierea din dovezile importante:"
+              ],
+              "bullets": [
+                "Camuflaj emoțional: plasarea unui detaliu în mijlocul unui conflict sau al unei confesiuni.",
+                "Lista de trei: ascundeți dovezile principale cu al doilea element (de mijloc) între două articole de uz casnic.",
+                "Interpretare dublă: dă imediat o explicație simplă, nevinovată, astfel încât creierul cititorului să se liniștească."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Dovezi evidențiate vs camuflaj la mijlocul listei",
+              "before": "Detectivul a observat o eșarfă galbenă ciudată pe un cuier. Ceva despre această eșarfă i s-a părut suspect.",
+              "after": "Pe hol mirosea a lână umedă: de un cârlig atârna haina grea a tatălui său, o eșarfă galbenă de cașmir și o lopată de copil uitată. Marina suspină și închise ușa dormitorului.",
+              "why": "Esarfa se pierde în mijlocul unei liste de trei și este imediat acoperită de un suspine emoționant."
+            }
+          ],
+          "mistakes": [
+            "Aruncarea unei piste false fără nicio explicație reală cu privire la motivul pentru care personajul a mințit."
+          ],
+          "cheatsheet": [
+            "Ascundeți lucrul important ca al doilea element de pe listă sau în interiorul unui vârf emoțional.",
+            "Fiecare indiciu fals trebuie să explice adevăratul secret al suspectului."
+          ],
+          "checklist": [
+            "Dovezi cheie nu sunt evidențiate cu cuvinte artificiale „ciudat/suspect”",
+            "Fiecare urmă falsă are un rezultat logic"
+          ],
+          "exercise": {
+            "title": "Detalii de camuflaj",
+            "prompt": "Scrieți o scenă de conversație tensionată (180-250 de cuvinte) și împletește subtil o singură dovadă critică cu o explicație inocentă."
+          },
+          "quiz": {
+            "question": "Care este cea mai bună tehnică pentru a ascunde dovezile reale la vedere?",
+            "options": [
+              "Subliniați-o cu cuvintele „a privit cu suspiciune obiectul ciudat”.",
+              "Notează-l în mijlocul listei tale de zi cu zi sau într-un moment încărcat emoțional într-o ceartă.",
+              "Nu o menționați deloc până la ultima pagină"
+            ],
+            "explanation": "Intensitatea emoțională și poziția în listă distrag atenția de la detalii, dar le păstrează sincer în text."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Mister vs suspans: „bomba sub masă” a lui Hitchcock",
+          "summary": "Diferența cheie este între curiozitate (cine a făcut-o?) și anxietate (ce urmează să se întâmple?) și cum să combinați ambii șoferi.",
+          "coreIdea": {
+            "idea": "Un mister (surpriză/mister) funcționează atunci când cititorul știe mai puțin decât autorul și vrea să dezlege trecutul; Suspansul funcționează atunci când cititorul știe mai mult decât personajele și se teme de viitor.",
+            "whyThisWay": "Conectând întrebarea intelectuală „cine?” cu amenințarea „va reuși?”, mențineți cititorul atât entuziasmat, cât și suspans.",
+            "whyNotOther": "Un puzzle pur fără o amenințare personală poate părea rece, dar anxietatea continuă fără o întrebare te epuizează rapid."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Formula Hitchcock: patru persoane vorbesc la o masă și dintr-o dată o explozie este de 10 secunde de șoc (surpriză). Aceiași patru vorbesc, dar vedem bombă sub masă DE LA FOARTE ÎNCEPUT - sunt 15 minute de suspans chinuitor.",
+            "stepByStep": [
+              "Determinați motorul principal al scenei: căutarea intelectuală a unui răspuns (mister) sau anticiparea unei lovituri (suspans).",
+              "Pentru a crește suspansul, arătați amenințarea cititorului înaintea eroului (deschideți supapa de informații).",
+              "Adăugați un cronometru sau un cost de eroare ireversibil pentru a face fiecare replică să pară mai lungă."
+            ],
+            "selfDiagnostic": "Verificați scena cheie a unui thriller: dacă cititorul află despre pericol în același timp cu eroul din ultimul rând, este o surpriză, nu suspans.",
+            "quickDrill": "Luați o scenă în care doi vecini iau ceai și adăugați o știință pe care doar cititorul o poate înțelege în primul paragraf, astfel încât o conversație calmă să devină insuportabil de tensionată."
+          },
+          "sections": [
+            {
+              "heading": "Informații despre controlul supapei",
+              "body": [
+                "Schema de comutare între genuri:"
+              ],
+              "bullets": [
+                "Cititor < Erou: mister (cine este? ce s-a întâmplat?).",
+                "Cititor = Erou: imersiune și investigație comună.",
+                "Cititor > Erou: suspans pur (nu poate fi avertizat, timpul se scurge)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Surpriză bruscă vs suspans, potrivit lui Hitchcock",
+              "before": "Serghei a băut calm cafea de la un prieten și a simțit brusc o durere ascuțită - cafeaua a fost otrăvită.",
+              "after": "În timp ce Serghei își scotea haina, proprietarul a ascuns rapid sticla goală în spatele vasului de zahăr. - Zahăr? - a întrebat el zâmbind. Serghei a amestecat gânditor lingura timp de trei ture lungi.",
+              "why": "Vedem amenințarea în avans - chiar și amestecarea nevinovată cu o lingură strânge instantaneu nervii."
+            }
+          ],
+          "mistakes": [
+            "Folosește în exces țipete false în loc de anticipare în creștere reală."
+          ],
+          "cheatsheet": [
+            "Misterul este curiozitatea față de trecut. Suspansul este anxietatea cu privire la viitor.",
+            "Arată „bomba sub masă” înainte de explozie."
+          ],
+          "checklist": [
+            "Este clar ce este mai important în scenă: misterul sau premoniția loviturii",
+            "Într-o scenă de suspans, cititorul este conștient de riscul în fața eroului"
+          ],
+          "exercise": {
+            "title": "Efect de bombă sub masă",
+            "prompt": "Scrieți un dialog pașnic de 150–220 de cuvinte, arătând cititorului în prealabil pericolul pe care eroul nu îl observă."
+          },
+          "quiz": {
+            "question": "Potrivit lui Alfred Hitchcock, ce transformă o conversație obișnuită într-un suspans intens?",
+            "options": [
+              "Explozie bruscă fără niciun avertisment",
+              "Arătați cititorului/spectatorului o amenințare în avans („o bombă sub masă”) despre care personajele de la masă nu o știu",
+              "Adăugați o descriere lungă a mobilierului și a vremii"
+            ],
+            "explanation": "Avantajul informațional al cititorului transformă o scenă calmă într-un suspans agonizant."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Asamblarea anchetei de la deznodământ și cronometru",
+          "summary": "Proiectarea unui lanț de dovezi invers și creșterea mizei printr-o limită de timp.",
+          "coreIdea": {
+            "idea": "Este mai de încredere să proiectați orice poveste polițistă de la adevărul exact (cine, cum, de ce) înapoi la prima scenă - altfel firele se vor destrăma.",
+            "whyThisWay": "Cunoscând fiecare pas al crimei minut cu minut, vezi exact unde trebuie să lase infractorul o urmă și ce greșeală nu poate evita să facă.",
+            "whyNotOther": "Dacă găsiți un vinovat la jumătatea drumului fără un plan, dovezile timpurii încep să contrazică rezultatul."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Este ca și cum ai desenat un labirint de la ieșire la intrare: atunci este garantat să existe un singur traseu cinstit, iar fundături (trasee false) sunt construite în mod deliberat.",
+            "stepByStep": [
+              "Notați cronologia reală a crimei (nu ceea ce va vedea cititorul, ci ceea ce s-a întâmplat de fapt).",
+              "La fiecare pas, observați traseul lateral - fizic, digital sau psihologic.",
+              "Aranjați ordinea descoperirilor pentru cititor de la mai puțin evident la decisiv și adăugați un cronometru (de ce trebuie să o rezolvați ÎNAINTE de dimineață/tren/alegeri)."
+            ],
+            "selfDiagnostic": "Verificați alibiurile tuturor personajelor după ceas: criminalul ajunge fizic în două locuri fără explicații?",
+            "quickDrill": "Compune două coloane scurte pentru o mini-investigație: „Realitate (la oră)” și „Ordinea constatărilor detectivului”."
+          },
+          "sections": [
+            {
+              "heading": "De ce are nevoie un detectiv de un cronometru?",
+              "body": [
+                "O limitare externă (ploaia va spăla urmele, suspectul zboară, ucigașul vizează următoarea victimă) nu îi permite detectivului să stea liniștit pe scaun și transformă misterul într-o acțiune de conducere."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Termen limită nerezonabil vs cronometru organic",
+              "before": "Detectivul a decis că se va ocupa cu siguranță de acest caz până vineri.",
+              "after": "Vineri dimineața, arhiva autopsiei este sigilată, iar ultimul martor se urcă pe feribot – detectivul mai are exact 24 de ore.",
+              "why": "Termenul limită este dictat de logica lumii și pune presiune asupra fiecărei decizii a eroului."
+            }
+          ],
+          "mistakes": [
+            "Lăsați inconsecvențe în timp și distanță între două scene cheie."
+          ],
+          "cheatsheet": [
+            "Pasul 1: adevărul este minut cu minut. Pasul 2: urme. Pasul 3: ordin de divulgare. Pasul 4: Cronometru."
+          ],
+          "checklist": [
+            "Cronologia fizică menținută (inclusiv călătoria și ora zilei)",
+            "Detectivul are un adevărat motiv să se grăbească"
+          ],
+          "exercise": {
+            "title": "Două linii de timp",
+            "prompt": "Comparați cursul real al evenimentului (5 puncte) și ordinea în care cititorul învață dovezile (5 puncte), cu indicația cronometrului."
+          },
+          "quiz": {
+            "question": "Care este cea mai bună ordine pentru a planifica o poveste polițistă?",
+            "options": [
+              "Mai întâi scrieți finalul la întâmplare și tăiați dovezile",
+              "Mai întâi, descrieți cronologia reală a crimei (cine, cum, când), apoi înapoi de la ea - urmele și ordinea dezvăluirii lor",
+              "Inventează un ucigaș doar în ultimul capitol"
+            ],
+            "explanation": "Proiectarea din adevărul real elimină contradicțiile în dovezi, motive și alibiuri."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Modulul 23. Poetică, prozodie și scriere sonoră",
+      "subtitle": "Metri și picioare, cezură și înjambment, aliterație/asonanță și densitate figurativă precisă în poezie și proză lirică",
+      "badge": "Poetică",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Silabotonic, tonic, vers liber și 5 picioare principale",
+          "summary": "Cum se face distincția între iambic, trohee, dactyl, amphibrachium și anapest - și de ce ritmul are nevoie de pyrrhic și spondee.",
+          "coreIdea": {
+            "idea": "Meter este o grilă ideală de stres, iar ritmul viu este un joc între grilă și vorbirea naturală (accentuări ratate și schimbări de intonație).",
+            "whyThisWay": "Ascultând modul în care contorul se potrivește cu sensul (pas iambic încrezător, melodiozitate amfibrahie, anapest energetic), controlați respirația cititorului.",
+            "whyNotOther": "„Boom-boom-boom” mecanic cu accente rearanjate forțat sună ca o orgă de butoi și rupe naturalețea frazei."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Meter este ticăitul unui metronom; ritm live - un pianist care se oprește puțin și atenuează unele bătăi pentru ca melodia să respire.",
+            "stepByStep": [
+              "Citiți rândul cu voce tare în mod natural, punând un accent real.",
+              "Marcați pozițiile silabelor accentuate (2, 4, 6 - iambic; 1, 3, 5 - trohee; 1, 4, 7 - dactil; 2, 5, 8 - amfibrahic; 3, 6, 9 - anapest).",
+              "Căutați o silabă în plus sau înghițită: asigurați-vă că accentul lipsă (pirric) sună natural și nu se poticnește."
+            ],
+            "selfDiagnostic": "Atingeți linia cu un creion: dacă, de dragul mărimii, doriți să rearanjați în mod nefiresc stresul într-un cuvânt, linia trebuie rearanjată.",
+            "quickDrill": "Scrieți două rânduri despre ploaie în iambic (a 2-a silabă accentuată) și în trohee (a 1-a silabă accentuată), comparați diferența de intonație."
+          },
+          "sections": [
+            {
+              "heading": "Cinci picioare clasice",
+              "body": [
+                "Model de accent (U - neaccentuat, - - accentuat):"
+              ],
+              "bullets": [
+                "Iambic (U -): cu două silabe, accentul pe a 2-a silabă („Gheț și soare; zi minunată”).",
+                "Trohee (- U): două silabe, accentul pe prima silabă („Furtuna acoperă cerul de întuneric”).",
+                "Dactil (— U U): trisilabă, accent pe prima silabă („Nori cerești, rătăcitori veșnici”).",
+                "Amphibrachium (U - U): trei silabe, accentul pe a 2-a silabă („Nu vântul bate peste pădure”).",
+                "Anapest (U U -): cu trei silabe, accentul pe silaba a 3-a („Peste râu, se ridică neguri”)."
+              ]
+            },
+            {
+              "heading": "Vers liber (verset liber)",
+              "body": [
+                "Versul liber abandonează rima obișnuită și metrul, dar se bazează pe ritmul frazei, pauze, repetări și precizia imaginii - aceasta nu este „proză într-o coloană”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ordinea artificială a cuvintelor vs iambic natural",
+              "before": "Am văzut o pădure foarte întunecată când a venit brusc noaptea.",
+              "after": "Pădurea întunecată foșnea în zonele joase,\nȘi focul s-a stins pe lângă ferestre.",
+              "why": "A doua opțiune menține ordinea naturală a cuvintelor și pulsul de percuție pur, fără inversiuni forțate."
+            }
+          ],
+          "mistakes": [
+            "Stricați stresul natural al unui cuvânt pentru a se potrivi în metru."
+          ],
+          "cheatsheet": [
+            "Iambic (U—), Trochee (—U), Dactyl (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pyrhic (omiterea stresului) face linia plină de viață și flexibilă."
+          ],
+          "checklist": [
+            "Toate cuvintele păstrează stresul natural atunci când sunt citite cu voce tare",
+            "Modelul ritmic se potrivește cu starea de spirit a textului"
+          ],
+          "exercise": {
+            "title": "Cinci impulsuri dintr-o singură temă",
+            "prompt": "Scrieți câte 2 rânduri despre o seară de iarnă în iambic, trohee și amfibrach, apoi în vers liber (vers liber)."
+          },
+          "quiz": {
+            "question": "Care picior de trei silabe are accentul strict pe a doua silabă (U - U)?",
+            "options": [
+              "Dactil",
+              "Amphibrachium",
+              "Anapest"
+            ],
+            "explanation": "Dactil: accentuat 1 (—UU); amphibrahium: percuție a 2-a (U-U); anapaest: subliniat 3-a (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Cezură, înjambment și clauză",
+          "summary": "Controlul respirației, a accentelor semantice și a tensiunii la rupturile de rând.",
+          "coreIdea": {
+            "idea": "O linie nu este doar o unitate de hârtie, ci o ritm muzical: o pauză în ea (cezură) și transferul de gândire peste graniță (înjambment) creează o tensiune dramatică.",
+            "whyThisWay": "Când fraza curge în următorul rând fără punct, privirea se accelerează, iar cuvântul de la începutul noului rând primește dublu accent.",
+            "whyNotOther": "Dacă fiecare rând se termină cu un punct și coincide întotdeauna cu o pauză sintactică, versetul începe rapid să se liniștească."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Capătul liniei cu un punct este oprirea liftului de la fiecare etaj. Enjambement este un lift de sticlă care zboară pe lângă un etaj și încetinește brusc la cuvântul potrivit.",
+            "stepByStep": [
+              "Verificați unde inhalarea cade în mod natural într-o linie lungă - aceasta este o cezură.",
+              "Alegeți un cuvânt semnificativ în mijlocul propoziției și întrerupeți linia chiar înaintea acestuia (înjambment).",
+              "Păstrați evidența terminațiilor de vers (propoziții): masculin (ultima silabă accentuată) sună ascuțit și ferm; femelă (nestresată) - mai moale și mai lungă."
+            ],
+            "selfDiagnostic": "Uitați-vă la marginea dreaptă a poeziei: dacă există o virgulă sau un punct în fiecare rând la rând, încercați o cratimă puternică pentru a rupe monotonia.",
+            "quickDrill": "Luați un cuplet scurt și rearanjați ruptura de linie astfel încât cuvântul cheie să cadă la începutul rândului următor și să sune mai clar."
+          },
+          "sections": [
+            {
+              "heading": "Trei pârghii ale respirației poetice",
+              "body": [
+                "Instrumente care funcționează atât în ​​poezie, cât și în proză ritmică:"
+              ],
+              "bullets": [
+                "Cezură: o pauză vizibilă într-un rând de poezie (adesea după jumătate).",
+                "Enjambment (silabă): continuarea unei fraze sintactice în rândul următor fără pauză la sfârșitul celei precedente.",
+                "Propoziție: terminație ritmică a unui vers (masculin - cu accent, feminin - cu 1 neaccentuat, dactilic - cu 2 neaccentuat)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Chiar și pauză vs înjambment expresiv",
+              "before": "Stătea chiar la margine, iar fluviul foșnea liniștit dedesubt.",
+              "after": "Făcu un pas și încremeni\nmarginea unde se sparge valul de jos.",
+              "why": "O întrerupere de linie îl lasă pe cititor să atârne literalmente pe margine înainte de a trece la următoarea linie."
+            }
+          ],
+          "mistakes": [
+            "A pune înjambment mecanic pe orice pretext oficial fără sens artistic."
+          ],
+          "cheatsheet": [
+            "O cezură este o pauză într-o linie. Enjambment - înfășurare prin capătul unei linii.",
+            "Clauza masculina - final de soc; femela - coada moale (nestresata)."
+          ],
+          "checklist": [
+            "Rupele de linie subliniază sensul, nu doar lungimea",
+            "Silabele (înjambment) sunt folosite punctual pentru accentuare"
+          ],
+          "exercise": {
+            "title": "Forța de transfer",
+            "prompt": "Scrieți un catren cu cel puțin un enjambment semnificativ și marcați propozițiile masculin/feminin."
+          },
+          "quiz": {
+            "question": "Cum se numește transportul unei fraze sintactice neterminate de la o linie la următoarea linie?",
+            "options": [
+              "Aliteraţie",
+              "Angambament",
+              "Cezură"
+            ],
+            "explanation": "Enjambment rupe pauza sintactică și sfârșitul rândului, accelerând citirea și evidențiind cuvântul cheie la cratima."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Scriere și instrumentare sonoră: aliterație, asonanță, consonanță",
+          "summary": "Cum să selectați vocalele și consoanele pentru a se potrivi cu textura imaginii - foșnet, suflare, zumzet, sonoritate - fără răsucitori de limbi încordate.",
+          "coreIdea": {
+            "idea": "Țesătura sonoră sporește imperceptibil sensul: repetarea vocalelor (asonanța) stabilește melodia și starea de spirit, repetarea consoanelor (aliterație, consonanța) stabilește textura fizică.",
+            "whyThisWay": "Urechea citește șuieratul „sh/s/h” ca tăcere și vânt, iar explozivul „g/r/k/t” ca tunet, piatră și lovitură - textul literalmente „voce” imaginea.",
+            "whyNotOther": "Dacă exagerați cu aceleași litere la rând, linia se transformă într-un șuter de limbă parodică și distrage atenția de la sens."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dacă semnificația sunt notele, atunci designul sonor este alegerea instrumentului: violoncel pentru „o/u” întins, tobe pentru „k/r/t” dur, flaut pentru „i/e/l” luminis.",
+            "stepByStep": [
+              "Determinați senzația fizică a imaginii: liniște, măcinare, stropire, căldură, frig.",
+              "Marcați sunetele care sunt deja în cuvântul principal al rândului.",
+              "Sprijiniți ușor 2-3 cuvinte adiacente cu vocale sau consoane similare, fără a sacrifica acuratețea sensului."
+            ],
+            "selfDiagnostic": "Citiți rândul cu voce tare și întrebați: scrierea sonoră funcționează imperceptibil asupra imaginii sau strigă „uite cum pot scrie litera C”?",
+            "quickDrill": "Scrieți 2 rânduri (sau 2 propoziții de proză): unul cu sibilante moi (foșnetul ierbii), al doilea cu consoane ascuțite (grindină pe un acoperiș de tablă)."
+          },
+          "sections": [
+            {
+              "heading": "Principalele instrumente de înregistrare",
+              "body": [
+                "Distincție clară între termeni:"
+              ],
+              "bullets": [
+                "Aliterație: repetarea consoanelor identice (de obicei la începutul cuvintelor sau al silabelor accentuate): „O furtună tună peste oraș.”",
+                "Asonanță: repetarea sunetelor vocale pentru melodiozitate sau rezonanță: „Bala întunecată, frig somnoros”.",
+                "Consonanta: repetarea consoanelor interne sau finale cu vocale diferite."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sunet neutru vs instrumentație",
+              "before": "Ploaie abundentă cădea pe acoperiș și era întuneric.",
+              "after": "O fracțiune de picături grele băteau pe tigaie, iar întunericul umed zumzea în coș.",
+              "why": "„f/b/d/r/t/k” dur descrie impactul grindinei și vuietul unei trâmbițe fără un singur epitet inutil."
+            }
+          ],
+          "mistakes": [
+            "Întinderea cuvintelor fără sens pe o linie de dragul de a repeta o literă."
+          ],
+          "cheatsheet": [
+            "Aliterația este repetarea consoanelor. Asonanta este repetarea vocalelor.",
+            "Măsura este importantă: sunetul susține sensul, dar nu îl înlocuiește."
+          ],
+          "checklist": [
+            "Selecția sunetului se potrivește cu textura scenei",
+            "Linia nu s-a transformat într-un zgomot puternic"
+          ],
+          "exercise": {
+            "title": "Actorie vocală din două elemente",
+            "prompt": "Scrieți două miniaturi a câte 3-4 rânduri fiecare: una - „Zăpadă tăcută” (sonante și vocale moi), a doua - „Forge sau tunet” (plozive dure)."
+          },
+          "quiz": {
+            "question": "Cum se numește asonanța?",
+            "options": [
+              "Repetarea acelorași sunet vocale în cuvintele alăturate",
+              "Repetați un cuvânt la sfârșitul tuturor rândurilor",
+              "Omiterea unui verb într-o propoziție"
+            ],
+            "explanation": "Asonanța este repetarea sunetelor de vocale accentuate sau apropiate; repetarea consoanelor se numește aliterație/consonanță."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metaforă, metonimie, sinecdocă și densitate de imagine",
+          "summary": "Care este diferența dintre compararea prin similitudine (metaforă) și înlocuirea prin contiguitate (metonimie) și părți în loc de întreg (sinecdocă).",
+          "coreIdea": {
+            "idea": "O imagine exactă conectează două lumi în mod neașteptat, dar cu adevărat - și evită clișeele uzate precum „gheața în ochi” sau „marea de lacrimi”.",
+            "whyThisWay": "Metonimia („Citesc tot Pușkin”, „întreaga sală tace”) salvează cuvintele și oferă precizie cinematografică, iar o metaforă proaspătă schimbă chiar unghiul de vedere.",
+            "whyNotOther": "Clișeele moarte și metaforele amestecate („un val de foc a navigat într-o pădure deasă de probleme”) evocă un zâmbet involuntar în loc de un sentiment puternic."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafora construiește o punte între două obiecte diferite („timpul este un râu”). Metonimia se referă pur și simplu la un detaliu alăturat („scaunul tace” în loc de „directorul tace”). Sinecdoche ia rolul pentru întreg („treizeci de vele” în loc de „treizeci de corăbii”).",
+            "stepByStep": [
+              "Verifică fiecare imagine din schiță: nu a fost găsită în sute de texte înaintea ta?",
+              "Creează o nouă conexiune printr-un detaliu fizic specific din experiența personajului.",
+              "Mențineți unitatea: nu încrucișați metafore incompatibile (navă + copac + foc) într-un singur paragraf."
+            ],
+            "selfDiagnostic": "Încercați să vă desenați literal metafora cu un creion. Dacă primești o mizerie absurdă din lumi diferite, aceasta este o metaforă mixtă, trebuie separată.",
+            "quickDrill": "Înlocuiți trei clișee („gheață în inimă”, „privire dură”, „tăcerea a rănit urechile”) cu imagini proaspete, tangibile."
+          },
+          "sections": [
+            {
+              "heading": "Harta exactă a celor trei trasee",
+              "body": [
+                "Diferența fundamentală pentru poezie și proză:"
+              ],
+              "bullets": [
+                "Metaforă (prin similitudine): „Apus de oțel”, „memoria este o mansardă prăfuită”.",
+                "Metonimie (prin contiguitate): „Orașul nu a dormit”, „a băut două farfurii”, „întregul departament se certa”.",
+                "Sinecdocă (parte în loc de întreg sau invers): „Sunt o sută de capete în turmă”, „este nevoie de mâini suplimentare”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ștampila ștearsă vs metonimie exactă și imagine proaspătă",
+              "before": "Era răceală în ochii lui, iar inima i s-a frânt în o mie de bucăți.",
+              "after": "Două mănuși umede au rămas la uşă; camera mirosea a cărbune răcit.",
+              "why": "Un detaliu proaspăt despre obiect transmite pierderea și alienarea cu mai multă acuratețe decât „cioburi de inimă” șterse."
+            }
+          ],
+          "mistakes": [
+            "Pune trei metafore într-o propoziție, astfel încât să interfereze una cu cealaltă."
+          ],
+          "cheatsheet": [
+            "Metaforă - asemănare. Metonimie - contiguitate. Sinecdocă - parte/întreg.",
+            "Verificați imaginea pentru compatibilitate vizuală."
+          ],
+          "checklist": [
+            "S-au eliminat ștampilele șterse",
+            "Nu există metafore conflictuale (mixte) într-un paragraf"
+          ],
+          "exercise": {
+            "title": "Reîncărcarea timbrelor",
+            "prompt": "Scrieți un mini-studiu (100-140 de cuvinte) folosind exact 1 metaforă proaspătă, 1 metonimie precisă și 1 sinecdocă."
+          },
+          "quiz": {
+            "question": "Cum se numește tropul care înlocuiește un obiect cu altul după principiul contiguității („toată sala a aplaudat”, „Citesc Blok”)?",
+            "options": [
+              "Metonimie",
+              "Anapest",
+              "Hiperbolă"
+            ],
+            "explanation": "Metonimia conectează concepte prin contiguitate reală (autorul sunt cărțile sale, locul sunt oamenii din ea)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Modulul 24. Serii, cicluri, traduceri și adaptări",
+      "subtitle": "Distanță lungă: arcuri transversale, biblie canonică, transfer între medii (proză ↔ scenariu ↔ benzi desenate) și traducere literară",
+      "badge": "Serii și mass-media",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Arhitectura de ciclu și serie: arc de volum vs arc prin arc",
+          "summary": "Cum să oferi cititorului satisfacție deplină la finalul primei cărți/serie și, în același timp, să-l inviti sincer la al doilea volum.",
+          "coreIdea": {
+            "idea": "Fiecare carte dintr-o serie sau serie trebuie să-și închidă propria întrebare principală (arc de volum) și, în același timp, să schimbe povestea mai mare cu un pas mai departe (prin arc).",
+            "whyThisWay": "Cititorul simte completitudine și valoare în fiecare achiziție/vizualizare, iar un nou orizont se întinde mai departe fără senzația unei stânci ieftine.",
+            "whyNotOther": "Dacă prima carte se termină la mijlocul propoziției fără niciun răspuns („de continuat...”), cititorul se înfurie și abandonează seria."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ciclul este asemănător cu o scară cu aterizări: fiecare carte este un zbor complet către o platformă stabilă (propriul final), de unde poți vedea următorul zbor mai sus (un mare secret).",
+            "stepByStep": [
+              "Împărțiți intriga în două tabele: întrebarea locală a volumului (închideți complet!) și misterul de la capăt la capăt al seriei (mutare cu un pas).",
+              "Asigurați-vă că sfârșitul cărții 1 răsplătește în mod corect cititorul cu victorie sau înfrângere în conflictul principal al volumului.",
+              "Deschideți întrebarea din cartea 2 ca o consecință directă a unei decizii luate, mai degrabă decât un nou dezastru întâmplător."
+            ],
+            "selfDiagnostic": "Vezi dacă poți recomanda prima ta carte cuiva care nu este încă pregătit să citească 5 volume. Dacă răspunsul este „nu, nimic nu se termină acolo”, atunci arcul de volum lipsește.",
+            "quickDrill": "Pentru orice idee de serie, notează două liste de 3 articole: „Ce se închide sincer la sfârșitul cărții 1” și „Ce consecințe deschide cartea 2”."
+          },
+          "sections": [
+            {
+              "heading": "Trei tipuri de structuri seriale",
+              "body": [
+                "Alegeți un contract cu cititorul în avans:"
+              ],
+              "bullets": [
+                "Episodic (cazuri autonome): în fiecare carte există un caz nou, relațiile personajelor cresc încet.",
+                "O saga continuă: o poveste uriașă, împărțită în volume mari de acte.",
+                "Hibrid (standard de aur): arc de volum autonom + linie în creștere."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "O pauză fără concluzie vs un volum finalizat cu un pod",
+              "before": "Eroul ridică mâna să-l lovească pe ticălos... Sfârșitul primei cărți.",
+              "after": "Eroul îl dezvăluie pe guvernator și salvează orașul, dar în seiful guvernatorului găsește o carte cu o notă că îndeplinea ordinele capitalei.",
+              "why": "Conflictul volumului este complet rezolvat, iar următoarea carte se naște din consecințele logice ale victoriei."
+            }
+          ],
+          "mistakes": [
+            "Resetați artificial creșterea caracterului la începutul fiecărui volum nou."
+          ],
+          "cheatsheet": [
+            "Închide arcul volumului, deschide consecința pentru serie.",
+            "Marea problemă cu cartea 2 este prețul victoriei în cartea 1."
+          ],
+          "checklist": [
+            "Prima carte are propriul său final",
+            "Arcul seriei a avansat cu adevărat"
+          ],
+          "exercise": {
+            "title": "Schița trilogiei pe o singură pagină",
+            "prompt": "Pentru trilogie, formulați în 1 propoziție fiecare un obiectiv local și o consecință principală pentru Volumul 1, Volumul 2 și Volumul 3."
+          },
+          "quiz": {
+            "question": "Ce diferențiază un final puternic al primei cărți a unei serii de un final slab?",
+            "options": [
+              "Închide complet întrebarea principală a volumului și deschide următorul pas ca o consecință a finalului",
+              "Se întrerupe exact în mijlocul bătăliei fără un răspuns",
+              "El ucide toate personajele deodată"
+            ],
+            "explanation": "Cititorul trebuie să aibă o poveste completă în primul volum înainte de a trece la consecințe în al doilea."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Seria biblică și controlul continuității canonului",
+          "summary": "Cum să nu confundați culoarea ochilor, datele, distanțele și secretele pe o distanță de 500.000 de cuvinte cu ajutorul lui Ketharune.",
+          "coreIdea": {
+            "idea": "Memoria umană nu poate rezista la detaliile unui ciclu lung - canonul trebuie să trăiască într-o bază de date structurată (carduri, tabele SQLite, cronologie).",
+            "whyThisWay": "Un fapt dintr-o carte de caractere sau un tabel SQL te scutește de greșeli jenante („cicatricea a sărit de pe obrazul stâng la dreapta”).",
+            "whyNotOther": "Dacă te bazezi pe „Se pare că îmi amintesc că în ultima carte iarna a durat o lună”, inevitabil apar fisuri logice."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Biblia seriei este ca un jurnal de bord de navă: căpitanul nu memorează fiecare adâncime și viteza vântului, le înregistrează imediat după eveniment.",
+            "stepByStep": [
+              "Creați un folder/bază de date pentru canonul din proiectul dvs.: date, geografie, legile magiei/tehnologiei, dicționar de termeni.",
+              "După fiecare volum finalizat, actualizați tabelul cu modificări („cine este în viață”, „cine știe ce”, „unde este ce artefact”).",
+              "Înregistrați nu numai faptele, ci și regulile interdicțiilor (ceea ce este IMPOSIBIL în această lume)."
+            ],
+            "selfDiagnostic": "Vezi dacă poți răspunde în 30 de secunde de la baza proiectului tău ce vârstă are eroul la începutul cărții 3 și ce răni a primit în cartea 1.",
+            "quickDrill": "Creați un tabel „Canon_Characters” în SQLite Studio cu câmpurile name, status, known_secrets, injury_history."
+          },
+          "sections": [
+            {
+              "heading": "Ce trebuie consemnat în biblia ciclului",
+              "body": [
+                "Cinci straturi obligatorii ale canonului:"
+              ],
+              "bullets": [
+                "Cronologia și timpul de călătorie între punctele hărții.",
+                "Knowledge Matrix: cine știe deja secretul principal la sfârșitul fiecărui capitol.",
+                "Reguli și restricții ale lumii (prețul puterii, resurse, tabuuri).",
+                "Dicționar de nume, toponime și ortografii comune (adăugați-le la dicționarul dvs. personal de verificare).",
+                "O foaie de promisiuni neînchise („tunuri” și întâlniri promise)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Note împrăștiate vs intrare unică de canon",
+              "before": "Undeva în proiectul capitolului 3 scrie că portul este la două zile de mers; în capitolul 18, eroii aleargă în trei ore.",
+              "after": "Pe cardul de traseu scrie: „Oraș - Port: 60 km, 2 zile pe jos, 1 zi călare.” Când editați capitolul 18, discrepanța este imediat evidentă.",
+              "why": "Numerele înregistrate elimină disputele cu propria ta memorie."
+            }
+          ],
+          "mistakes": [
+            "Canonul de înregistrare se modifică retroactiv o dată pe an, în loc să fie actualizat după fiecare capitol."
+          ],
+          "cheatsheet": [
+            "Canonul este stocat în carduri, cronologie și SQLite - ​​​​nu în cap.",
+            "„Matricea cunoașterii” este deosebit de importantă: cine a învățat secretul și când."
+          ],
+          "checklist": [
+            "Distanțele, termenele limită și principalele reguli ale lumii sunt scrise",
+            "Se păstrează o listă de promisiuni și secrete neînchise"
+          ],
+          "exercise": {
+            "title": "Matricea cunoștințelor",
+            "prompt": "Descrie cele 3 secrete principale ale lumii tale și pentru fiecare, indica care dintre cei 3 eroi îl cunoaște la începutul, mijlocul și sfârșitul poveștii."
+          },
+          "quiz": {
+            "question": "Care este cel mai bun mod de a evita contradicțiile („prospeții”) într-o serie lungă de cărți?",
+            "options": [
+              "Bazează-te pe propria ta memorie și scrie fără note",
+              "Mențineți o biblie canon actualizată (cărți, cronologie, matrice de cunoștințe și tabele SQLite)",
+              "Ștergeți capitolele vechi imediat după publicare"
+            ],
+            "explanation": "Un canon structurat înregistrează datele, distanțele, rănile și nivelul de cunoștințe ale fiecărui erou."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Adaptare între medii (proză ↔ scenariu ↔ benzi desenate ↔ audio)",
+          "summary": "Ce se transferă fără pierderi și ce trebuie reinventat pentru a se potrivi naturii noului mediu.",
+          "coreIdea": {
+            "idea": "O adaptare fidelă nu păstrează fiecare cuvânt și scenă a originalului, ci principalul său nerv, tema și efectul emoțional - prin mijloacele noii media.",
+            "whyThisWay": "Transferul direct de monologuri interne din roman în film face filmul lipicios; traducerea aceluiași gând în gest și editare face scena ecranului puternică.",
+            "whyNotOther": "Copierea oarbă „pagină după pagină” transformă un scenariu sau o benzi desenate într-o ilustrație grea, care este plictisitoare de citit și privit."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Traducerea unei cărți într-un film este ca și cum ai traduce o simfonie pentru pian: nu poți doar să cânți aceleași sunete simultan, trebuie să transmiți melodia și tensiunea prin taste.",
+            "stepByStep": [
+              "Determinați scena „purtătoare de suflet” (o emoție și o întorsătură).",
+              "Traduceți gândurile invizibile în instrumente ale formatului țintă: cinema - imagine și sunet; comic - contrast de panouri și pauză la viraj; audio - intonație și tăcere.",
+              "Îmbină fără milă scenele secundare și personajele redundante."
+            ],
+            "selfDiagnostic": "Verificați scena adaptată: dacă opriți sunetul (într-un film) sau eliminați subtitrările textului (într-o benzi desenate), conflictul principal mai poate fi citit?",
+            "quickDrill": "Luați un paragraf de gânduri interioare din proză și transformați-l în 1) 4 rânduri de scenariu fără cuvântul „gândește”, 2) descrierea a 3 panouri ale unei benzi desenate."
+          },
+          "sections": [
+            {
+              "heading": "Forțele principale ale fiecărei mass-media",
+              "body": [
+                "Comparația capacităților de format:"
+              ],
+              "bullets": [
+                "Proză: profunzimea vieții interioare, ritmul limbajului, vorbirea necorespunzătoare.",
+                "Film/serial: subtext vizual, montaj, muzică, prezența live a actorului.",
+                "Bandă desenată: compoziția benzilor, ritmul cadrului și răspândirea neașteptată a paginii.",
+                "Audio/podcast: tonul vocii, distanța microfonului, peisajul sonor și liniștea."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Proză internă vs adaptare vizuală",
+              "before": "Proză: „Și-a dat seama că tatăl ei a înșelat-o din nou, iar inima i s-a scufundat de aceeași amărăciune din copilărie.”",
+              "after": "Scenariul: \"INT. BUCĂTĂRĂ - SEARA. Există un nou cec scump pe masă. Anna se uită la dată, apoi se uită la ceasul deşteptător vechi, crăpat. Rupe încet cecul în jumătate.\"",
+              "why": "„Amărăciunea” abstractă este tradusă în contrast vizual precis între două obiecte și acțiune."
+            }
+          ],
+          "mistakes": [
+            "Introducerea unui monolog lung de voce off în scenariu în loc să cauți acțiune vizuală."
+          ],
+          "cheatsheet": [
+            "Adaptați sensul și emoția, nu forma literală.",
+            "Fiecare mass-media vorbește propria sa limbă principală."
+          ],
+          "checklist": [
+            "Toate experiențele interne sunt traduse în instrumente media țintă",
+            "Încărcarea emoțională a scenei este păstrată"
+          ],
+          "exercise": {
+            "title": "Traducerea în limbajul cadru",
+            "prompt": "Traduceți 1 scurt paragraf intern de proză într-un episod scris fără un singur verb de gândire."
+          },
+          "quiz": {
+            "question": "Care este cel mai important lucru de care trebuie să ții cont atunci când adaptezi un roman într-un scenariu de film?",
+            "options": [
+              "Text literal al tuturor descrierilor naturii",
+              "Conflictul principal, tema și răsucirea emoțională - transpunându-le în acțiune și sunet vizibile",
+              "Exact același număr de personaje minore"
+            ],
+            "explanation": "O adaptare bună traduce sensul de bază în limba maternă a noului mediu."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Traducere literară și localizare vocală",
+          "summary": "Transferul de ritm, registru de vorbire, idiomuri și realități culturale fără „urme clericale” și pierderea caracterului.",
+          "coreIdea": {
+            "idea": "O traducere bună este tradusă nu prin dicționar, ci prin efect: evocă în cititorul limbii țintă aceeași reacție, ritm și ton de încredere ca și originalul.",
+            "whyThisWay": "Prin transmiterea unui idiom viu cu o frază viu echivalentă în intonație, păstrați vocea personajului în loc de limba moartă de „traducere”.",
+            "whyNotOther": "Urmărirea textului rupe ordinea cuvintelor, transformă discursul de stradă într-un eseu școlar și întrerupe imersiunea."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Traducere prin cuvinte - cum să transferați un mozaic fără să vă uitați la desen. Localizarea sensului vede mai întâi portretul ca un întreg, apoi îl asamblează cu atenție din plăcile vii ale limbii materne.",
+            "stepByStep": [
+              "Determinați registrul și conotația socială a frazei (oficial, ironic, nepoliticos, poetic).",
+              "Pentru un limbaj sau un joc de cuvinte, căutați un echivalent funcțional, nu o traducere literală a rădăcinilor.",
+              "Pune originalul deoparte și citește traducerea cu voce tare ca text independent - curățând orice sintaxă străină."
+            ],
+            "selfDiagnostic": "Evidențiați în traducere cuvintele pe care nu le-ați spune NICIODATĂ cu voce tare sau pe care nu le-ați întâlni într-o carte bună în această limbă - aceștia sunt candidați pentru urmărire.",
+            "quickDrill": "Luați 3 idiomuri dintr-o altă limbă și oferiți două opțiuni de traducere: una literală (neîndemânatică) și una analogă funcțională în direct."
+          },
+          "sections": [
+            {
+              "heading": "Trei reguli de localizare live",
+              "body": [
+                "Standarde de calitate pentru traduceri și proiecte multilingve:"
+              ],
+              "bullets": [
+                "Un glosar unificat de termeni, nume și denumiri geografice (fără discrepanțe în capitole).",
+                "Respectarea registrului: o glumă trebuie să rămână amuzantă, un document de afaceri trebuie să rămână business.",
+                "Ordinea naturală a cuvintelor și ritmul plin de viață al frazelor atunci când sunt citite cu voce tare."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hârtie de calc vs traducere naturală",
+              "before": "Avea tendința să tragă concluzii când situația era fierbinte.",
+              "after": "Într-un moment fierbinte, era obișnuit să taie de la umăr.",
+              "why": "Energia, sensul și imaginea sunt păstrate, dar hârtia de calc grea a dispărut."
+            }
+          ],
+          "mistakes": [
+            "Menține ordinea cuvintelor engleze/străine și vocea pasivă în cazul în care limba maternă sună diferit."
+          ],
+          "cheatsheet": [
+            "Traduceți impact, înregistrare și ritm, nu cuvinte individuale.",
+            "Verificați cu voce tare traducerea finalizată FĂRĂ originalul în apropiere."
+          ],
+          "checklist": [
+            "Nu există infirme literale sau ordine străină a cuvintelor în text",
+            "A fost păstrat un glosar unificat de nume și termeni"
+          ],
+          "exercise": {
+            "title": "De la hârtie de calc la cuvântul viu",
+            "prompt": "Rescrieți 4 expresii de „traducere” textuale în text viu, natural, păstrând în același timp registrul și tonul."
+          },
+          "quiz": {
+            "question": "Ce deosebește o traducere literară puternică de o trasare literală?",
+            "options": [
+              "Cea mai exactă copiere a ordinii cuvintelor din original",
+              "Transmiterea sensului, registrului vorbirii, ritmului și efectului emoțional folosind mijloace naturale ale limbii țintă",
+              "Refuz complet de a păstra caracterul eroului"
+            ],
+            "explanation": "O traducere live păstrează intenția și efectul originalului fără a perturba structura naturală a limbii țintă."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Curs special: Detectiv, thriller și suspans",
+      "subtitle": "Cum să organizezi o investigație de nepătruns, să ascunzi sincer dovezi, să gestionezi frica și să conduci la o revelație puternică",
+      "badge": "Detectiv",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Arhitectura crimei și complot dublu",
+          "summary": "Conectăm două povești independente - cum s-a întâmplat crima (în trecut) și cum o investighează detectivul (în prezent).",
+          "coreIdea": {
+            "idea": "În fiecare poveste polițistă există două comploturi care se desfășoară simultan: complotul crimei (adevărul ascuns) și complotul anchetei (descoperirea treptată a adevărului).",
+            "whyThisWay": "Definind clar primul complot înainte de prima scenă, puteți distribui cu ușurință dovezile celei de-a doua fără contradicții.",
+            "whyNotOther": "Dacă inventezi un motiv și o metodă pe măsură ce mergi, găuri în alibi și logica apar în mijloc."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imaginați-vă o săpătură arheologică: mai întâi a existat un întreg oraș antic (crimă), apoi a fost acoperit cu pământ, iar acum arheologul (detectivul) îndepărtează straturile în ordine inversă.",
+            "stepByStep": [
+              "Notează adevărata crimă în 6 puncte: motiv, oportunitate, armă, plan, eșec/accident, mușamalizare.",
+              "Observați ce urme au rămas în stadiul de eșec - nu există crime perfecte fără urmă.",
+              "Aranjați descoperirile detectivului astfel încât fiecare nouă dovadă să infirme versiunea veche și convenabilă."
+            ],
+            "selfDiagnostic": "Verificați: dovezile găsite obligă eroul să schimbe de fapt direcția investigației sau pur și simplu confirmă ceea ce știa deja?",
+            "quickDrill": "Notați pentru mini-detectiv: 1) planul ideal al criminalului; 2) singurul lucru mic de uz casnic care a mers prost."
+          },
+          "sections": [
+            {
+              "heading": "Trei piloni ai unei crime puternice",
+              "body": [
+                "Mijloace, motiv, oportunitate:"
+              ],
+              "bullets": [
+                "Motiv: de ce această persoană este dispusă să riște totul chiar acum.",
+                "Mijloace: acces real la un instrument, abilitate sau informație.",
+                "Oportunitate: fereastra de timp în care ar putea acționa (inclusiv falsificarea unui alibi)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ghicirea aleatorie vs planul perfect a mers prost",
+              "before": "Detectivul a simțit pur și simplu că majordomul se comportă ciudat și l-a ghicit pe ucigaș.",
+              "after": "Criminalul a pus din timp ceasul pe șemineu, dar a uitat că soneria automată din camera alăturată va funcționa în timp real - un interval de 12 minute ruinează alibiul.",
+              "why": "Indiciul se bazează pe un anumit eșec al planului și un fapt fizic."
+            }
+          ],
+          "mistakes": [
+            "Construiește o soluție pe intuiția detectivului în loc de o contradicție verificabilă."
+          ],
+          "cheatsheet": [
+            "Mai întâi complotul crimei (100% adevărat) → apoi complotul anchetei.",
+            "Motiv + Mijloace + Oportunitate + Eșec real."
+          ],
+          "checklist": [
+            "Crima este descrisă separat pe minut",
+            "Principalul suspect a dovedit motivul, mijloacele și oportunitatea"
+          ],
+          "exercise": {
+            "title": "Planificați și spargeți",
+            "prompt": "Descrieți crima (150-220 de cuvinte): un plan aparent impecabil și o greșeală de zi cu zi care va deveni principala dovadă."
+          },
+          "quiz": {
+            "question": "Ce două intrigi paralele sunt conectate într-o poveste polițistă clasică?",
+            "options": [
+              "Două linii de dragoste fără legătură",
+              "Intriga ascunsă a infracțiunii și complotul vizibil al anchetei",
+              "Două descrieri identice ale orașului"
+            ],
+            "explanation": "Cititorul urmărește ancheta în prezent, reconstituind treptat lanțul real al criminalității din trecut."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "O rețea de suspecți și alibiuri puternice",
+          "summary": "Cum să faci fiecare suspect viu și credibil - cu propriul său secret și o linie de apărare convingătoare.",
+          "coreIdea": {
+            "idea": "Un cerc bun de suspecți este format din 4-6 persoane contrastante, fiecare având un motiv întemeiat să mintă ancheta.",
+            "whyThisWay": "Când minciuna suspectului este cauzată de propriul său secret, cititorul se îndoiește sincer până la capăt.",
+            "whyNotOther": "Dacă un suspect se comportă imediat ca un răufăcător sinistru, iar restul sunt îngeri nevinovați, misterul moare în al doilea capitol."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Este ca o masă cu mai multe cutii încuiate: fiecare se deschide cu efort, dar adevărul real stă doar într-una, iar restul conțin păcatele altora.",
+            "stepByStep": [
+              "Pentru fiecare suspect, completați un card: legătură cu victima, motiv, alibi, secret personal (fără legătură cu crima).",
+              "Distingeți-le caracterele și modul de vorbire, astfel încât cititorul să nu confunde numele.",
+              "Asigurați-vă că minciunile fiecărui suspect ies în mod natural în timpul interogatoriului."
+            ],
+            "selfDiagnostic": "Evaluează lista de suspecți: poți logic să acuzi cel puțin trei dintre ei la jumătatea cărții?",
+            "quickDrill": "Scrieți un mini-interogatoriu: martorul minte cu disperare despre ora întâlnirii, dar se dovedește că își salva reputația și nu ascundea crima."
+          },
+          "sections": [
+            {
+              "heading": "De ce este nevoie de un „secret secundar”?",
+              "body": [
+                "Oamenii adevărați sunt rareori clari în timpul interogatoriului. Micile secrete (datorii, o aventură, un raport falsificat) creează tensiune organică fără configurații artificiale."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Eroi din desene animate vs web viu",
+              "before": "Toți vecinii au fost foarte amabili și doar contabilul mohorât s-a încruntat în colț.",
+              "after": "Fiecare chiriaș are propriul său cont: o văduvă și-a schimbat testamentul, o vecină a ascuns o afacere neînregistrată, iar un medic prietenos a întârziat la zborul său la ora exactă la care a dispărut cheia.",
+              "why": "Cititorul cântărește el însuși faptele, fără a primi un indiciu gata făcut de la autor."
+            }
+          ],
+          "mistakes": [
+            "Creați prea mulți suspecți similari (10+ persoane fără caracteristici distinctive)."
+          ],
+          "cheatsheet": [
+            "Miezul optim este de 4-6 suspecți strălucitori cu propriul lor „secret secundar”."
+          ],
+          "checklist": [
+            "La jumătatea poveștii, cel puțin trei versiuni sunt plauzibile",
+            "Fiecare suspect are propria voce și motiv pentru a ascunde adevărul."
+          ],
+          "exercise": {
+            "title": "Trei suspectate",
+            "prompt": "Faceți 3 cărți de suspect: rol public, motiv, alibi și secret personal non-criminal."
+          },
+          "quiz": {
+            "question": "De ce suspecților dintr-o poveste polițistă li se oferă secrete personale care nu au legătură cu crima principală?",
+            "options": [
+              "Pentru a întinde artificial volumul capitolelor",
+              "Astfel încât evaziunile și minciunile lor în timpul interogatoriilor să pară vitale și să creeze sincer îndoială",
+              "Pentru a deruta autorul însuși"
+            ],
+            "explanation": "Adevăratele mistere dau naștere unor piste false convingătoare, care sunt explicate sincer pe măsură ce ancheta progresează."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Scena interogatoriului și versiunea duelului",
+          "summary": "Cum să transformi o conversație la masă într-un duel dinamic cu pauze, capcane și inițiativă.",
+          "coreIdea": {
+            "idea": "Un interogatoriu puternic nu este un chestionar cu întrebări și răspunsuri, ci un duel cu două obiective: unul vrea să scoată la iveală adevărul, al doilea vrea să apere versiunea și să cerceteze ceea ce știe detectivul.",
+            "whyThisWay": "Când ambele părți pun întrebări, blufează și evită să răspundă, conversația devine ca o gardă.",
+            "whyNotOther": "Dacă martorul expune cu respect toate faptele de la prima întrebare, tensiunea dispare."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Interogarea este un joc de poker: nu poți pune toate atuurile pe masă în primul minut; Mai întâi testați reacția la un mic pariu.",
+            "stepByStep": [
+              "Oferă anchetatorului o mică momeală (detaliu privat) și ține atuul principal până la sfârșitul scenei.",
+              "Lăsați suspectul să răspundă cu o întrebare, să schimbe subiectul sau să se lase prins în trivialități.",
+              "Descompune versiunea pe o anumită contradicție în detaliu, nu strigând."
+            ],
+            "selfDiagnostic": "Verificați interogatoriul: cine are inițiativa la începutul scenei și își schimbă mâna la sfârșit?",
+            "quickDrill": "Scrieți un duel pe 8 rânduri în care detectivul pune o întrebare nevinovată despre vreme sau oră pentru a-și prinde interlocutorul într-o discrepanță."
+          },
+          "sections": [
+            {
+              "heading": "Tehnica „capcană inversată”.",
+              "body": [
+                "Lăsați suspectul să domine (farmec, glumă, atac) la început. Cu cât stă mai încrezător pe scaun, cu atât sună mai tare faptul liniștit, ceea ce îi rupe apărarea."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Chestionar vs duel cu atu",
+              "before": "-Unde ai fost? - Acasă. - Minți! - Bine, am fost în parc.",
+              "after": "— Am petrecut toată seara să rezolv facturile acasă. - Seara linistita, nu-i asa? - Nu mă plâng. „Este surprinzător că nimeni nu a observat cum s-au stins luminile în întreg blocul de la opt la zece.”",
+              "why": "Un detaliu calm, fără a striga, rupe strâns alibiul."
+            }
+          ],
+          "mistakes": [
+            "Faceți țipete și amenințări acolo unde un fapt liniștit și precis funcționează de zece ori mai puternic."
+          ],
+          "cheatsheet": [
+            "Întrebare + apărare + pauză + fapt reținut.",
+            "Schimbați proprietarul inițiativei în scenă."
+          ],
+          "checklist": [
+            "Suspectul se apără activ în loc să renunțe pur și simplu la informații",
+            "Un punct de cotitură este construit pe o contradicție specifică"
+          ],
+          "exercise": {
+            "title": "Capcană în dialog",
+            "prompt": "Scrieți un scurt interogatoriu (180–250 de cuvinte) în care detectivul dezvăluie minciuna cu calm, mic detaliu."
+          },
+          "quiz": {
+            "question": "Ce face o scenă de interogatoriu cu adevărat tensionată?",
+            "options": [
+              "Detectivul țipă tare din prima linie",
+              "Ambele părți au un scop ascuns, se sondează reciproc, iar inițiativa trece prin exact faptul",
+              "Martorul răspunde imediat cu sinceritate la toate întrebările de pe listă"
+            ],
+            "explanation": "Un duel psihologic cu un detaliu ascuns menține tensiunea mult mai puternică decât un chestionar sec."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Scena revelației și gust emoțional",
+          "summary": "Cum să strângi toate firele dintr-o lovitură, să eviți o prelegere-repovestire lungă și să lași un final sincer.",
+          "coreIdea": {
+            "idea": "Dezvăluirea este un moment de revoluție emoțională și logică, nu o prelegere lungă despre fiecare pas al investigației.",
+            "whyThisWay": "Cititorul însuși pune cap la cap piesele puzzle-ului cu 80% atunci când aduci cele 3 indicii principale într-o clipită - și stabilește imediat prețul acțiunii.",
+            "whyNotOther": "Dacă detectivul petrece 15 pagini reluând monoton tot ceea ce cititorul a văzut deja, tensiunea este distrusă chiar la punctul culminant."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Expunerea este ca și cum acționați un comutator într-o cameră familiară: toate obiectele apar instantaneu într-o lumină nouă. Nu trebuie să petreceți 10 minute enumerand culoarea fiecărui scaun.",
+            "stepByStep": [
+              "Colectați cele mai puternice 3 fapte (renunțați-le pe cele slabe) și aranjați-le în ordine crescătoare.",
+              "Faceți din denunțare o acțiune sau o capcană riscantă mai degrabă decât un discurs sigur în bibliotecă.",
+              "Lăsați o scurtă scenă postgust (deznodământ): ce preț au plătit supraviețuitorii?"
+            ],
+            "selfDiagnostic": "Verificați discursul final al detectivului: dacă poate fi tăiat în jumătate fără a pierde logica, mergeți mai departe și tăiați-l.",
+            "quickDrill": "Reduceți soluția detectivului dvs. la exact trei fraze scurte de dovezi și o reacție a vinovatului."
+          },
+          "sections": [
+            {
+              "heading": "Prețul adevărului",
+              "body": [
+                "Cele mai puternice povești polițiste și thrillere se termină nu numai cu răspunsul „cine?”, ci și cu o alegere morală: ce face eroul cu adevărul revelat."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Prelegere vs 3 fapte și preț",
+              "before": "Detectivul a povestit în detaliu toate evenimentele de la capitolul 1 până la capitolul 14, iar apoi vinovatul a fost pur și simplu luat.",
+              "after": "Pe masă zăceau un bilet, chei și un cearșaf rupt. — Trenul a plecat cu zece minute mai devreme, spuse el încet. - Dar știai despre asta chiar înainte de apel. Femeia nu s-a repezit spre uşă - a scos inelul şi l-a aşezat lângă chei.",
+              "why": "Lovitura scurtă a trei indicii și gestul reținut oferă un sfârșit emoțional puternic."
+            }
+          ],
+          "mistakes": [
+            "Justificarea acțiunilor ticălosului cu un monolog uriaș după ce totul este deja clar."
+          ],
+          "cheatsheet": [
+            "Nu mai mult de 3 indicii șoc la punctul culminant al dezvăluirii.",
+            "Arată prețul adevărului după răspunsul „cine?”"
+          ],
+          "checklist": [
+            "Explicația finală este concisă și dinamică",
+            "Sunt arătate consecințele emoționale ale deznodământului"
+          ],
+          "exercise": {
+            "title": "Click final",
+            "prompt": "Scrie scena dezvăluire (180-240 de cuvinte), împachetând pumnul logic în exact trei detalii."
+          },
+          "quiz": {
+            "question": "Ce ar trebui să evitați în scena finală a dezvăluirii?",
+            "options": [
+              "Adunarea dovezilor cheie împreună",
+              "Desenați sfârșitul cu un monolog de mai multe pagini-repovestire a scenelor deja cunoscute cititorului",
+              "Arată costul emoțional al adevărului"
+            ],
+            "explanation": "O lovitură precisă cu 2-3 detalii decisive funcționează mult mai puternic decât o prelegere lungă."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Curs special: Istorie interactivă, RPG și misiuni",
+      "subtitle": "Ramificare fără explozie combinatorie, mașini cu stări finite și steagurile lumii, povestiri de mediu și barje cu jet",
+      "badge": "Narațiunea jocului",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Ramuri și gâturi de sticlă",
+          "summary": "Cum să-i oferi jucătorului un sentiment de libertate reală și consecințe fără a se îneca în creșterea exponențială a textului (2^n).",
+          "coreIdea": {
+            "idea": "Ramificarea nu este construită ca un evantai în infinit, ci în „mărgele”: jucătorii diverg liber la alegerile locale, dar converg către nodurile cheie ale complotului cu o stare schimbată.",
+            "whyThisWay": "Economisiți buget și efort, dar mențineți un adevărat sentiment de proprietate al jucătorului: alegerile din trecut schimbă tonul, aliații și costul scenei următoare.",
+            "whyNotOther": "Dacă ați ramificat fiecare opțiune într-o linie separată complet nouă, după 10 opțiuni binare ar trebui să scrieți 1024 de terminații diferite."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imaginați-vă o deltă a unui râu sau mărgele pe o sfoară: albiile râului se desfășoară pe maluri diferite, schimbă bărcile și tovarășii, dar toată lumea se varsă într-un lac mare care culminează - și înoată în el în moduri diferite.",
+            "stepByStep": [
+              "Identificați 3-4 puncte obligatorii ale complotului („gâturile de sticlă”) prin care vor trece majoritatea jucătorilor.",
+              "Între noduri, dați 2-3 modalități semnificative de a atinge scopul (diplomație, viclenie, forță).",
+              "În punctul de convergență, asigurați-vă că reflectați alegerea trecută cu un rând reactiv sau o modificare a resursei (astfel încât alegerea să nu pară goală)."
+            ],
+            "selfDiagnostic": "Verificați fiecare alegere: cel puțin una dintre cele trei este diferită după ea - atitudinea personajului, prețul/resursa sau modalitatea de a rezolva scena? Dacă nu, alegerea este falsă.",
+            "quickDrill": "Desenați o căutare de 5 noduri: Start → 3 abordări diferite → Scena de convergență generală, unde reacția lui NPC depinde de abordarea aleasă."
+          },
+          "sections": [
+            {
+              "heading": "Alegerea lui Schrödinger și consecințele locale",
+              "body": [
+                "Uneori, două răspunsuri diferite duc la același eveniment, dar schimbă atitudinea, informațiile sau recompensa aliatului. Principalul lucru este să nu ascundeți aceeași linie ca o „selecție” fără un răspuns."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Iluzia alegerii vs ramură cu reflectare în nod",
+              "before": "Alegerea A: „Ajută-l pe gardian”. Alegerea B: Ignorați. În ambele cazuri, gardianul spune apoi aceeași frază.",
+              "after": "La punctul de convergență de la poartă: dacă ai ajutat, paznicul dă în tăcere cheia de la intrarea laterală; dacă treci, el cere mită sau verificarea reputației.",
+              "why": "Punctul complot este obișnuit, dar jucătorul simte clar greutatea acțiunii sale."
+            }
+          ],
+          "mistakes": [
+            "Să producă ramuri nesfârșite în primul act, pentru care nu este suficientă forță până la final.",
+            "Oferă jucătorului trei opțiuni de răspuns care oferă un răspuns absolut identic NPC."
+          ],
+          "cheatsheet": [
+            "Arhitectura ramificație → gât de sticlă salvează 2^n de la explozie.",
+            "Fiecare alegere este obligată să schimbe tonul, cunoștințele, resursa sau relația."
+          ],
+          "checklist": [
+            "Furcile majore converg către noduri ale parcelei gestionabile",
+            "Alegerile din trecut se reflectă vizibil în punctul de convergență"
+          ],
+          "exercise": {
+            "title": "mărgele Quest",
+            "prompt": "Proiectați o mini-misiune (200 de cuvinte): un început, 3 căi diferite și 1 rezultat general cu 3 opțiuni de reacție NPC."
+          },
+          "quiz": {
+            "question": "De ce este folosit modelul „ramuri și blocaje” în designul narativ?",
+            "options": [
+              "Pentru a împiedica complet jucătorul să facă alegeri",
+              "Pentru a păstra libertatea și consecințele alegerilor, evitând creșterea exponențială a numărului de filiale unice (2^n)",
+              "Pentru a accelera încărcarea texturii"
+            ],
+            "explanation": "Convergerea către nodurile comune, luând în considerare steagurile acumulate, face povestea profundă și cu adevărat completă."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Mașini de stat finite (FSM) și steaguri de stat mondiale",
+          "summary": "Dialoguri modulare, condiții variabile și reactivitate: cum gândește un scenarist ca un arhitect de sisteme.",
+          "coreIdea": {
+            "idea": "În loc de copaci uriași de replica rigide, o narațiune modernă a jocului stochează steaguri ale lumii (Mașini de stat) și asambla dialogul din blocuri modulare scurte în funcție de condiții.",
+            "whyThisWay": "Un steag precum `FactionTrust >= 5` permite întregului oraș să reacționeze la jucător într-un mod nou, fără a rescrie sute de ramuri.",
+            "whyNotOther": "Dacă păstrați logica doar în text liniar fără variabile, până la mijlocul jocului NPC începeți să-i salutați ca pe un străin după ce le-ați salvat orașul."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O mașină de stat este ca un semafor cu memorie: NPC își cunoaște starea actuală („calm”, „suspect”, „inamic”, „aliat”) și comută între ele doar pe baza unor evenimente clare.",
+            "stepByStep": [
+              "Creați un dicționar clar de variabile ale proiectului (de exemplu, în tabelul SQLite: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "Descrieți stările valide ale cheii NPC și evenimentele de declanșare a tranziției.",
+              "Scrieți replică modulară scurtă pentru fiecare stare."
+            ],
+            "selfDiagnostic": "Imaginați-vă că jucătorul a finalizat misiunea în ordine inversă (mai întâi a găsit dovezile, apoi a vorbit cu clientul). Există un thread potrivit pentru asta?",
+            "quickDrill": "Descrieți un comerciant în 3 stări (`neutru`, `de încredere`, `ostil`): declanșator de tranziție + 1 semnal de salut pentru fiecare."
+          },
+          "sections": [
+            {
+              "heading": "Secvență, nu doar un copac",
+              "body": [
+                "Stocați steaguri compact și semnificativ: nu 200 `flag_42` aleatoriu, ci stări lizibile (`BridgeDestroyed = true`, `CompanionTrust = 3`). Acest lucru vă scutește de erori la testare și face editarea mai ușoară."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Static NPC vs starea mașinii",
+              "before": "Paznicul întotdeauna: „Intră, călător, doar nu face zgomot”.",
+              "after": "IMPLICIT: „Intră, nu face zgomot” | IF Alarmă=adevărat: „Opriți! Cine a dat semnalul? | IF SavedCaptain=adevărat: „Porțile sunt întotdeauna deschise pentru tine.”",
+              "why": "Lumea se simte vie pentru că își amintește acțiunile jucătorului."
+            }
+          ],
+          "mistakes": [
+            "Creați variabile care nu sunt verificate nicăieri ulterior."
+          ],
+          "cheatsheet": [
+            "FSM = State + Tranziție Triggers + Conditional Replicas.",
+            "Verificați ordinea „greșită” a misiunilor."
+          ],
+          "checklist": [
+            "Fiecare steag cheie are un nume clar și un loc de verificat",
+            "Cazul în care jucătorul găsește elementul înainte de conversație este luat în considerare"
+          ],
+          "exercise": {
+            "title": "Mitralieră cu caracter",
+            "prompt": "Faceți un tabel de tranziție pentru misiunea NPC: 3 state, 2 steaguri și 3 scurte salutări."
+          },
+          "quiz": {
+            "question": "De ce folosim mașini cu stări finite (FSM) și steaguri de stat mondial într-un scenariu de joc?",
+            "options": [
+              "Pentru a înlocui toate dialogurile cu muzica",
+              "Pentru a urmări schimbările din lume/relații și pentru a selecta în mod dinamic replicile potrivite fără copaci giganți",
+              "Pentru a traduce automat jocul în toate limbile"
+            ],
+            "explanation": "Statele și variabilele fac lumea reactivă și fac mult mai ușoară menținerea scenariilor mari."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Povestirea în funcție de mediu: o poveste fără un singur cuvânt",
+          "summary": "Spațiul, lumina, urmele și aranjarea obiectelor ca purtători tăcuți de tradiție și dramă.",
+          "coreIdea": {
+            "idea": "În jocuri, cea mai bună poveste este adesea citită fără dialog: un scaun răsturnat lângă ceaiul neatins spune mai mult decât o notă pe trei ecrane.",
+            "whyThisWay": "Jucătorul trage propriile concluzii explorând spațiul și se simte ca un descoperitor și nu un ascultător la o prelegere.",
+            "whyNotOther": "Dacă aruncați întreaga poveste de fundal a lumii în dialoguri și pergamente lungi și obligatorii, mulți jucători pur și simplu dau clic pe text."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Povestirea de mediu este opera unui criminalist într-o cameră: praful, lumina, zgârieturile și starea lucrurilor în sine formează un scenariu cu un minut înainte de dezastru.",
+            "stepByStep": [
+              "Formulați micropovestea camerei într-o singură propoziție (de exemplu: „se grăbea să plece, dar a reușit să facă o singură fotografie”).",
+              "Selectați 3 indicii/detalii fizice care pot fi citite clar fără text.",
+              "Adăugați un „punct de atracție” (o rază de lumină, o culoare contrastantă) astfel încât ochiul să găsească povestea în sine."
+            ],
+            "selfDiagnostic": "Descrieți locația, eliminând toate notele și NPC: poate un cititor extern să ghicească ce s-a întâmplat aici?",
+            "quickDrill": "Creați 3 detalii despre subiect pentru o cameră de spital abandonată care spun povestea unei evacuări pripite fără un singur rând de text."
+          },
+          "sections": [
+            {
+              "heading": "Trei reguli ale spațiului",
+              "body": [
+                "Tehnici specifice pentru designer de nivel și scenarist:"
+              ],
+              "bullets": [
+                "Contrast de stare: o jucărie curată pentru copii într-un coridor ars.",
+                "Conducerea ochiului: lumina, urmele, hârtiile împrăștiate indică traseul fără săgeți.",
+                "Nota este doar cireașa de pe tort: ​​adaugă un nume sau o emoție, dar nu dublează ceea ce este deja vizibil."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Prelegere într-o notă vs scenă fără cuvinte",
+              "before": "Notă: „Inamicii au atacat ieri, toată lumea s-a speriat, a părăsit cina și a fugit rapid la subsol”.",
+              "after": "Pe masă sunt două farfurii cu supă uscată și un scaun răsturnat. O potecă umedă se întinde de la masă până la trapa deschisă a subsolului, cu un smoc de eșarfă în buclă.",
+              "why": "Jucătorul citește instantaneu el însuși graba și direcția de evadare."
+            }
+          ],
+          "mistakes": [
+            "Duplicați o scenă vizuală evidentă cu o descriere lungă în codex."
+          ],
+          "cheatsheet": [
+            "Mai întâi, 3 urme de subiect → apoi (dacă este necesar) o notă scurtă de 2-3 rânduri."
+          ],
+          "checklist": [
+            "Camera spune o micropoveste chiar și fără note",
+            "Lumina și urmele ghidează în mod natural ochiul jucătorului"
+          ],
+          "exercise": {
+            "title": "O cameră fără note",
+            "prompt": "Descrieți o sală de joacă (150–200 de cuvinte) în care conflictul dintre doi rezidenți poate fi rezolvat cu ușurință folosind 4 obiecte."
+          },
+          "quiz": {
+            "question": "Care este principalul punct forte al povestirii de mediu?",
+            "options": [
+              "Înlocuiește complet sunetul și muzica",
+              "Jucătorul însuși citește povestea prin obiecte, urme, lumină și spațiu - fără prelegeri obligatorii",
+              "Vă permite să scrieți jurnale cât mai lungi posibil"
+            ],
+            "explanation": "Spațiul transmite povestea instantaneu și implică jucătorul ca observator și explorator."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (replice cu jet) și cod scurt",
+          "summary": "Cum să puneți un caracter maxim în 3-6 cuvinte pentru luptă repetabilă/strigăte de zi cu zi și să faceți citibile intrările de știri.",
+          "coreIdea": {
+            "idea": "Lătraturile sună frecvent, ceea ce înseamnă că fiecare linie trebuie să fie extrem de scurtă, caracteristică și să aibă variații pentru a se potrivi stării lumii.",
+            "whyThisWay": "Lătratul scurt și expresiv dă viață personajului AI și întărește atmosfera fără a trage în jos jocul.",
+            "whyNotOther": "Dacă un gardian spune aceeași frază lungă la fiecare 20 de secunde, jucătorul va deveni instantaneu obosit și va pierde imersiunea."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Scoarța este ca o lovitură de pensulă în fundal: nu trebuie să scoți fiecare genă, ai nevoie de o culoare vie, precisă, care se schimbă odată cu vremea și amenințarea.",
+            "stepByStep": [
+              "Creați o grilă de declanșatoare (idle / alert / combat / post_combat / rain / low_health).",
+              "Scrieți 3 opțiuni diferite pentru fiecare declanșator (până la 6-8 cuvinte fiecare) pentru a evita repetițiile plictisitoare.",
+              "Efectuați un test de voce: poate un cititor să distingă discursul unui veteran de discursul unui recrut fără numele vorbitorului?"
+            ],
+            "selfDiagnostic": "Imaginați-vă că ți-ai auzit lătratul de 15 ori seara: provoacă iritații din cauza pretenției excesive sau a lungimii?",
+            "quickDrill": "Scrieți câte 2 șlepuri scurte pentru „schimbare calmă”, „alarma” și „întoarcerea la datorie” pentru mercenar și pentru ucenicul magician nervos."
+          },
+          "sections": [
+            {
+              "heading": "Standardul de aur al codexului (note în joc)",
+              "body": [
+                "Codul este citit cu plăcere atunci când fiecare card are o voce clară a autorului (comandă, reclamație, rețetă, factura de reparație), 2-4 paragrafe scurte și un detaliu specific, și nu un paragraf sec de manual."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Lătrat fără chip vs caracter în stare",
+              "before": "Garda: \"Am auzit ceva. Mă duc să verific ce se întâmplă acolo, poate că este inamicul.\"",
+              "after": "IDLE: „Cizmele curg din nou...” | ALERTĂ: „Hei! Cine a stins torța? | POST-ALERTĂ: „Șobolani. La fel ca șobolanii. Pot fi…\"",
+              "why": "Fiecare rând se potrivește în 2-5 cuvinte, dar atrage imediat o persoană vie, obosită."
+            }
+          ],
+          "mistakes": [
+            "Scrieți doar 1 versiune a scoarței pentru un declanșator frecvent (oboseală instantanee de la repetări)."
+          ],
+          "cheatsheet": [
+            "Bark: 2–7 cuvinte · 3+ variații · depinde de AI/starea lumii.",
+            "Cod: întotdeauna în numele unui autor viu în lume."
+          ],
+          "checklist": [
+            "Pentru fiecare declanșator comun sunt scrise cel puțin 3 opțiuni",
+            "Răspunsurile diferitelor arhetipuri diferă în ritm și vocabular"
+          ],
+          "exercise": {
+            "title": "Pachet Barque",
+            "prompt": "Scrieți 2 variante de lătrat pentru 3 stări (calm, anxietate, pierderea urmei) pentru un caracter luminos."
+          },
+          "quiz": {
+            "question": "Ce este un lătrat în narațiunea jocului?",
+            "options": [
+              "Videoclip lung de fundal timp de 10 minute",
+              "Răspuns reactiv scurt NPC declanșat de o stare de joc sau un eveniment",
+              "Descrierea obligatorie a tuturor caracteristicilor articolului"
+            ],
+            "explanation": "Lătraturile sunt scurte strigăte situaționale și fraze care leagă stările mecanice ale AI cu caracterul personajului."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Exemplar scurt de vânzare pentru coperta cărții sau pagina magazinului (100–180 de cuvinte) care prezintă protagonistul, conflictul și mizele FĂRĂ a strica finalul.",
       "whyItMatters": "Decide dacă un cititor deschide prima pagină — lucrând prin cârlig și intrigi, mai degrabă decât prin rezumatul complotului.",
       "example": "Protagonist + perturbarea lumii obișnuite + amenințare centrală + o dilemă ascuțită de finală."
+    },
+    "term-diegesis": {
+      "term": "Diegeza",
+      "definition": "Totalitatea spațiului, timpului și evenimentelor din lumea fictivă în sine în care trăiesc personajele.",
+      "whyItMatters": "Ajută la distingerea între vocea externă a naratorului și poveștile încorporate ale personajelor (compoziții în cadru, legende, vise).",
+      "example": "Cadrul autorului extradiegetic → poveste intradiegetică a eroului în jurul focului."
+    },
+    "term-genette-focalization": {
+      "term": "Focalizare (trei moduri Genette)",
+      "definition": "Modul de limitare a informației: răspunde la întrebarea „cine vede și simte”, indiferent de personajul gramatical al naratorului.",
+      "whyItMatters": "Elimină „cursele capului” aleatoare și vă permite să dozați cu precizie misterul și empatia.",
+      "example": "Zero (omnisciență), intern (un caracter) și extern (camera cu obiectiv)."
+    },
+    "term-fid": {
+      "term": "Vorbire directă necorespunzătoare (FID)",
+      "definition": "Narațiune la persoana a III-a, care, fără ghilimele sau cuvinte introductive, adoptă vocabularul, intonația și întrebările personajului.",
+      "whyItMatters": "Îndepărtează distanța și verbele de filtrare inutile, îmbinând imaginea obiectivă și conștiința vie a eroului.",
+      "example": "„Oaspeții, desigur, au sosit cu o oră mai devreme. Și cine i-a întrebat?"
+    },
+    "term-analepsis": {
+      "term": "Analepsis (flashback)",
+      "definition": "O întoarcere temporară a narațiunii la un eveniment care s-a întâmplat înainte de povestea actuală.",
+      "whyItMatters": "Vă permite să dezvăluiți motivul sau trauma eroului exact atunci când întrebarea cititorului este copt: „De ce a făcut asta?”",
+      "example": "Un scurt flashback la foc, declanșat de mirosul de ars din scena reală."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsis",
+      "definition": "O scurtă privire asupra narațiunii înainte, dezvăluind o consecință viitoare chiar înainte ca evenimentele să fi ajuns la ea.",
+      "whyItMatters": "Creează o întrebare puternică: „Cum s-a ajuns la asta?” și dă scenei o notă de inevitabilitate.",
+      "example": "„Nu știa atunci că această cheie îi va deschide propria celulă.”"
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Ethos, Pathos și Logos",
+      "definition": "Cei trei piloni ai persuasiunii după Aristotel: încrederea în autor (ethos), răspunsul emoțional (pathos) și logica faptelor (logos).",
+      "whyItMatters": "Un text echilibrat convinge mintea, conștiința și sentimentul în același timp, fără a aluneca în manipulare.",
+      "example": "Experiență practică (ethos) + statistici oraș (logo-uri) + istoria unei familii (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Enthymeme",
+      "definition": "Un silogism prescurtat în care premisa generală evidentă este omisă și este completată de către cititor în mod independent.",
+      "whyItMatters": "Face argumentul concis, energic și antrenant.",
+      "example": "„Vom tăia întâlnirile de planificare la jumătate, altfel echipa se va epuiza până în vară.”"
+    },
+    "term-toulmin": {
+      "term": "Modelul Toulmin",
+      "definition": "Schița în 6 părți a unui argument practic: teză, motive, mandat, susținere, calificare și excepție.",
+      "whyItMatters": "Protejează teza de critici, arătând limitele reale ale aplicabilității ei.",
+      "example": "„În sarcinile cu o specificație tehnică clară (exonerare de răspundere), un program hibrid reduce cifra de afaceri... Excepție fac echipele în schimburi.”"
+    },
+    "term-strawman": {
+      "term": "Omul de paie",
+      "definition": "O eroare logică în care poziția unui oponent este distorsionată până la o extremă absurdă pentru a facilita respingerea.",
+      "whyItMatters": "Distruge încrederea (ethosul) în autorul unui cititor gânditor.",
+      "example": "Reformulați cererile de orar flexibil ca „o solicitare de a nu lucra deloc”."
+    },
+    "term-bvt": {
+      "term": "Tulburare benignă (BVT)",
+      "definition": "Mecanismul psihologic al umorului: situația încalcă simultan norma obișnuită și este simțită ca în siguranță.",
+      "whyItMatters": "Vă permite să remediați cu precizie glumele rupte - creșteți contrastul sau reglați distanța.",
+      "example": "Autoironie despre propria stingherie sau satira blândă a birocrației."
+    },
+    "term-rule-of-three": {
+      "term": "Regula din trei (comedie)",
+      "definition": "Ritmic trei: primele două elemente construiesc un model, al treilea îl rupe brusc.",
+      "whyItMatters": "Structură minimă suficientă pentru a crea și a pune capăt în mod neașteptat suspansului.",
+      "example": "„Obiective pentru anul: învață limba japoneză, alergă un maraton și în sfârșit dormi puțin.”"
+    },
+    "term-comic-irony-timing": {
+      "term": "Timpul comediei (pe pagină)",
+      "definition": "Controlați ritmul pauzei înainte de liniuță folosind o pauză de paragraf, un gest scurt sau schimbând lungimea frazei.",
+      "whyItMatters": "Funcționează atât pentru comedie (o întâlnire incomodă), cât și pentru contrast ironic.",
+      "example": "O linie scurtă după o accelerare lungă creează o pauză și intensifică lovitura."
+    },
+    "term-fair-play": {
+      "term": "Fair play (Fair Play)",
+      "definition": "Contract de detectiv: toate dovezile necesare pentru a rezolva logic ghicitoarea sunt prezentate în prealabil cititorului.",
+      "whyItMatters": "Oferă un sentiment de încântare intelectuală mai degrabă decât să înșele în final.",
+      "example": "Găsiți pilitură de alamă în capitolul 2 și explicați-le ca obiecte de uz casnic până la sfârșit."
+    },
+    "term-clue-camouflage": {
+      "term": "Dovezi de camuflaj",
+      "definition": "Ascunderea unui detaliu fizic important în cel mai vizibil loc - în interiorul unui argument emoțional sau în mijlocul unei liste de gospodărie.",
+      "whyItMatters": "Îndepărtează „evidențierea” artificială a detaliului, menținând onestitatea completă a detectivului.",
+      "example": "Eșarfa galbenă este listată ca al doilea articol printre haină și omoplat pentru copii."
+    },
+    "term-info-asymmetry": {
+      "term": "Asimetrie informațională",
+      "definition": "Diferența în cantitatea de cunoștințe dintre cititor, autor și personaj este supapa principală dintre mister și suspans.",
+      "whyItMatters": "Cititorul < Eroul dă o ghicitoare; Cititor > Eroul dă o „bombă sub masă” (suspans).",
+      "example": "Arată cititorului otrava din pahar înainte ca eroul să o ridice."
+    },
+    "term-syllabo-tonic": {
+      "term": "Silabotonic",
+      "definition": "Un sistem de versificare care combină un anumit număr de silabe și o alternanță regulată de poziții accentuate și neaccentuate (stop).",
+      "whyItMatters": "Creează un puls ritmic de versuri recunoscut (iamb, trohee, dactil, amfibrach, anapest).",
+      "example": "Iambic: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Cezură",
+      "definition": "O pauză ritmică stabilă într-o linie poetică.",
+      "whyItMatters": "Rupe pasul monoton al metrului și dă o respirație expresivă.",
+      "example": "„Este o perioadă tristă! || Farmecul ochilor!"
+    },
+    "term-enjambment": {
+      "term": "Enjambement (transfer)",
+      "definition": "Transferarea unei fraze sintactice neterminate de la o linie poetică la alta.",
+      "whyItMatters": "Creează accelerație, o senzație de rupere și evidențiază cuvântul la începutul unei noi linii.",
+      "example": "„A făcut un pas și a încremenit pe / marginea unde se sparge valul.”"
+    },
+    "term-assonance": {
+      "term": "Asonanţă",
+      "definition": "Înregistrare sonoră bazată pe repetarea sunetelor vocale identice sau similare în cuvintele învecinate.",
+      "whyItMatters": "Stabilește melodia acustică și starea de spirit a versului (lungime, tocitură, lumină).",
+      "example": "Repetarea lui „o/u” creează un timbru de seară în plină expansiune."
+    },
+    "term-alliteration": {
+      "term": "Aliteraţie",
+      "definition": "Repetarea sunetelor consoane identice sau înrudite în cuvinte adiacente (mai ales la început).",
+      "whyItMatters": "Oferă imaginii o textură fizică - foșnet, tunete, sunet sau impact.",
+      "example": "„O furtună tună peste oraș”."
+    },
+    "term-metonymy": {
+      "term": "Metonimie",
+      "definition": "Înlocuirea unui concept cu altul pe baza contiguității reale (autor ↔ carte, cameră ↔ oameni).",
+      "whyItMatters": "Salvează cuvintele și oferă precizie figurativă fără clișee.",
+      "example": "„Toată sala s-a ridicat”, „Îl citesc pe Cehov”."
+    },
+    "term-bottleneck": {
+      "term": "Gâtul de sticlă (ramură și gâtul de sticlă)",
+      "definition": "Arhitectura unei parcele interactive, în care ramurile locale libere converg către noduri comune, ținând cont de steagurile deciziilor trecute.",
+      "whyItMatters": "Protejează proiectul de creșterea exponențială (2^n), menținând în același timp un sentiment de libertate.",
+      "example": "Trei moduri de a intra în fortăreață converg în sala tronului cu diferiți aliați."
+    },
+    "term-fsm": {
+      "term": "mașină cu stări finite (FSM)",
+      "definition": "Modelul de stat mondial sau NPC, unde tranzițiile între moduri (calm/alarma/aliat) sunt specificate prin declanșatoare și steaguri clare.",
+      "whyItMatters": "Permite lumii să-și amintească în mod plauzibil acțiunile jucătorului fără sute de ramuri duplicat.",
+      "example": "IF CityAlert=true → gardianul schimbă salutul obișnuit într-o căutare."
+    },
+    "term-bark": {
+      "term": "Scoarta",
+      "definition": "Un răspuns scurt reactiv NPC (de obicei 2-7 cuvinte) declanșat de un eveniment de joc sau de starea lumii.",
+      "whyItMatters": "Aduce personajele la viață în mod dinamic, fără a opri jocul.",
+      "example": "„Hei! Cine a stins torța? / „Cezmele curg din nou...”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "„Un text luminează ecranul telefonului: „El este deja aici”."
       ],
       "explanation": "Un aparat de fotografiat nu poate fotografia amintiri interne sau „regret” abstract – într-un scenariu, totul trebuie tradus în acțiune vizibilă, sunet și dialog."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Puritatea focalizării",
+      "question": "În ce propoziție este permis un „salt cu capul” într-o focalizare internă a eroului A?",
+      "options": [
+        "„A ferăstrăul B și-a strâns pumnii și s-a întors spre fereastră.”",
+        "„A era sigur că a câștigat argumentul, dar B hotărâse deja în secret să părăsească echipa mâine dimineață.”",
+        "„B a răspuns sec și a pus cheile pe masă.”",
+        "„Vocea unui gând B a sunat prea lin.”"
+      ],
+      "explanation": "Focalizarea internă A interzice comunicarea directă a gândurilor secrete către B - acestea pot fi ghicite doar prin semne externe."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Vorbire necorespunzător direcționată",
+      "question": "Care frază este un exemplu pur de vorbire indirectă (FID)?",
+      "options": [
+        "„S-a gândit: „M-am săturat de aceste întâlniri!”",
+        "„S-a gândit că s-a săturat de întâlniri.”",
+        "\"O altă întâlnire. Ei bine, desigur, fără o conversație de două ore despre culoarea dosarelor, biroul se va prăbuși cu siguranță.\"",
+        "„Șeful a anunțat începutul întâlnirii.”"
+      ],
+      "explanation": "FID elimină cuvintele introductive și ghilimelele, transmițând complet ironia și intonația personajului la persoana a 3-a."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Model Toulmin: rezervare și excepție",
+      "question": "De ce adaugă Calificativ și Refutare modelului de argumentare al lui Toulmin?",
+      "options": [
+        "Pentru a face textul mai puțin clar și mai lung",
+        "Să contureze cu onestitate limitele de aplicabilitate ale tezei și să închidă în prealabil obiecțiile evidente ale criticului",
+        "Pentru a respinge complet probele"
+      ],
+      "explanation": "Declinarea răspunderii și excepțiile construiesc credibilitatea (ethosul) și protejează teza de respingerea ușoară prin contraexemplu."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Eroare post-hoc",
+      "question": "„După înlocuirea semnului, veniturile magazinului au crescut, ceea ce înseamnă că noul semn a dublat cu siguranță vânzările.” Ce eroare este aceasta?",
+      "options": [
+        "Anapest",
+        "Post hoc ergo propter hoc (după înseamnă ca rezultat)",
+        "Sinecdocă"
+      ],
+      "explanation": "Secvența în timp nu dovedește în sine o cauzalitate - sezonul, reducerile sau publicitatea ar fi putut să o influențeze."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "De ce nu a funcționat gluma",
+      "question": "Scena de comedie s-a dovedit a fi absolut fadă și nici măcar nu m-a făcut să zâmbesc. Ce este cel mai probabil să fie spart conform modelului BVT?",
+      "options": [
+        "Există puține semne de exclamare în text",
+        "Nu există încălcare tangibilă a normei sau încălcare a așteptărilor - totul este prea corect și previzibil",
+        "Descrierea vremii nu este suficient de lungă"
+      ],
+      "explanation": "Siguranța completă, fără a încălca așteptările, este percepută ca o declarație plictisitoare obișnuită."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Poziția punchline",
+      "question": "Care versiune a regulii de trei este mai precisă din punct de vedere sintactic?",
+      "options": [
+        "„Lucrurile lui preferate de făcut sunt să doarmă până la prânz, să citească cărți și să călătorească.”",
+        "„Lucrurile lui preferate de făcut sunt să călătorească, să citească versurile clasice și să doarmă încrezător până la ora prânzului.”",
+        "„Îi place să doarmă până la prânz pentru că este obosit și îi place să călătorească și să citească.”"
+      ],
+      "explanation": "Două puncte „corecte” formează o așteptare, iar cel de-al treilea neașteptat este plasat chiar la sfârșit înaintea punctului."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Contract de fair-play",
+      "question": "Ce final de detectiv respectă cu fidelitate principiul Fair Play?",
+      "options": [
+        "Făptuitorul se dovedește a fi fratele niciodată menționat al victimei.",
+        "Soluția se bazează pe 3 detalii fizice care au apărut mai devreme în scenele de zi cu zi și au fost interpretate greșit de erou",
+        "Detectivul ghiceste ucigașul datorită unui vis profetic"
+      ],
+      "explanation": "Toate faptele necesare sunt prezentate în avans - cititorul are șanse egale de a finaliza puzzle-ul."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Formula Hitchcock",
+      "question": "Ce diferențiază suspansul de surpriza de moment?",
+      "options": [
+        "Absența totală a conflictului",
+        "O amenințare dezvăluită cititorului în prealabil, despre care eroul nu știe încă.",
+        "Sfârșit ascuns fără niciun indiciu"
+      ],
+      "explanation": "Avantajul informațional al cititorului menține tensiunea până în momentul confruntării."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Dimensiunea",
+      "question": "Ce metru poetic corespunde modelului de accent U - U - U - (accentuat la fiecare a 2-a silabă)?",
+      "options": [
+        "Troheu",
+        "Iambic",
+        "Dactil"
+      ],
+      "explanation": "Iambic este un picior cu două silabe cu accentul pe a doua silabă (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Funcția de înjambment",
+      "question": "Ce efect dă cel mai adesea un enjambment semnificativ (mutarea unei fraze pe o nouă linie)?",
+      "options": [
+        "Oprește complet ritmul și adoarme cititorul",
+        "Accelerează mișcarea și pune accent semantic pe un cuvânt după o întrerupere de linie",
+        "Înlocuiește rima pe tot parcursul poemului"
+      ],
+      "explanation": "O întrerupere de linie creează o scurtă pauză și adaugă greutate cuvântului transferat."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Finalul primului volum al seriei",
+      "question": "Care este cel mai bun mod de a încheia primul volum al unei serii de cărți?",
+      "options": [
+        "Întreruperea acțiunii în mijlocul unei bătălii climatice fără niciun rezultat",
+        "Închideți complet conflictul principal al volumului și deschideți problema celui de-al doilea volum ca o consecință directă a acestuia",
+        "Lăsați toate poveștile deschise"
+      ],
+      "explanation": "Cititorul se bucură din plin de prima carte și este motivat să urmărească continuarea."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Aducerea prozei pe ecran",
+      "question": "Ce ar trebui să faci cu un paragraf complex din gândurile interioare ale unui personaj atunci când îl adaptezi într-un scenariu de film?",
+      "options": [
+        "Introduceți-o în întregime în remarcă cu caractere cursive",
+        "Traduceți esența unui sentiment într-o acțiune vizibilă, pauză, contrast de obiecte sau sunet",
+        "Înlocuiți un paragraf cu o pagină goală"
+      ],
+      "explanation": "Cinematograful exprimă viața interioară prin imagini vizibile și audibile."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Adunare de detectivi",
+      "question": "De ce într-o poveste polițistă ar trebui să descrii separat intriga ascunsă a crimei minut cu minut?",
+      "options": [
+        "Pentru a-l introduce în întregime în primul capitol",
+        "Pentru a elimina găurile din alibi și a plasa cu acuratețe urme sincere în complotul anchetei",
+        "Pentru a mări lungimea manuscrisului"
+      ],
+      "explanation": "O cronologie solidă a crimei asigură că probele urmează o cale corectă și consecventă."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Interogatoriu în direct",
+      "question": "De ce o scenă de interogatoriu pare netedă când detectivul întreabă și martorul răspunde ascultător punct cu punct?",
+      "options": [
+        "Nu există o descriere suficientă lungă a pereților biroului",
+        "Nu există conflict de obiective: suspectul nu își apără versiunea și nu preia inițiativa",
+        "Sunt prea puține semne de exclamare în scenă"
+      ],
+      "explanation": "Un adevărat interogatoriu este un duel de goluri cu detalii ascunse și o schimbare de inițiativă."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Structura căutării",
+      "question": "Cum să-i oferi jucătorului senzația de alegere reală într-o misiune mare RPG fără a scrie 1000 de finaluri?",
+      "options": [
+        "Faceți ca toate opțiunile de răspuns să fie aceleași în consecințe",
+        "Utilizați modelul „ramuri și blocaje”, amintindu-vă alegerile din trecut cu steaguri și reflectându-le în noduri comune",
+        "Eliminați complet toate casetele de dialog"
+      ],
+      "explanation": "Convergența ramurilor ținând cont de starea acumulată menține reactivitatea și volumul gestionabil al scriptului."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Povestirea în funcție de mediu",
+      "question": "Care opțiune ilustrează cel mai bine povestirea de mediu?",
+      "options": [
+        "Enciclopedie lungă obligatorie de 5 pagini înainte de a intra în cameră",
+        "Două farfurii neatinse, un scaun răsturnat și o potecă udă către o trapă deschisă de la subsol",
+        "Semnul „Aici a avut loc o luptă teribilă”"
+      ],
+      "explanation": "Urmele fizice din spațiu formează instantaneu o poveste fără un singur cuvânt."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Un detaliu vizual fragil transmite trecerea timpului fără clișee."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Prindeți cursa capului și tulburările de focalizare",
+      "skillLabel": "Focalizare",
+      "instruction": "Marcați toate fragmentele care încalcă focalizarea internă a personajului principal Oleg. Nu observați observații pure.",
+      "summaryRule": "În cadrul unei scene cu focalizare internă, vedem lumea doar prin ochii unui personaj - gândurile altor oameni sunt accesibile doar prin gesturi și cuvinte.",
+      "segments": {
+        "s1": {
+          "text": "Oleg întinse dosarul peste masă."
+        },
+        "s2": {
+          "text": "Inspectorul a hotărât în ​​secret că mâine îl va concedia pe Oleg.",
+          "reason": "Optica lui Oleg este deteriorată: nu poate citi deciziile secrete ale inspectorului.",
+          "fix": "Inspectorul nici măcar nu desfăcu dosarul și se uită obosit la ceas."
+        },
+        "s3": {
+          "text": "Un tramvai umed făcea zgomot în afara ferestrei."
+        },
+        "s4": {
+          "text": "Obrajii lui Oleg au devenit palizi și pupilele lui s-au îngustat.",
+          "reason": "Eroul nu poate vedea culoarea obrajilor și dimensiunea pupilelor fără o oglindă.",
+          "fix": "Se auzi o lovitură în tâmple, iar palma se întinse involuntar spre guler."
+        },
+        "s5": {
+          "text": "Mânerul a făcut clic de două ori, ca și cum ar fi numărat secundele."
+        },
+        "s6": {
+          "text": "Secretara din spatele ușii s-a gândit că nu ar fi trebuit să rămână astăzi.",
+          "reason": "Salt involuntar în conștiința celui de-al treilea personaj din spatele peretelui.",
+          "fix": "În afara ușii, un scaun scârțâi și o grămadă de chei zgâiau."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Găsiți erori logice și sofisme în notă",
+      "skillLabel": "Retorică și logică",
+      "instruction": "Marcați pasajele care conțin o eroare logică (falsă dilemă, paie, post-hoc). Nu atingeți tezele corecte.",
+      "summaryRule": "Un argument sănătos evită caricaturile, erorile „totul sau nimic” și deducerile legate de cauzalitate bazate exclusiv pe date coincidente.",
+      "segments": {
+        "s1": {
+          "text": "În ultimul trimestru, compania a redus programările în exces cu 30%."
+        },
+        "s2": {
+          "text": "Criticii întâlnirilor lungi vor pur și simplu ca angajații să nu comunice deloc și să deraieze toate proiectele.",
+          "reason": "Straw Man: O propunere rezonabilă, răsucită la o extremă ridicolă.",
+          "fix": "Oponenții se tem de o pierdere a coordonării între departamente."
+        },
+        "s3": {
+          "text": "Fie stăm la întâlniri timp de trei ore în fiecare zi, fie afacerea se va închide complet.",
+          "reason": "Falsă dilemă: toate soluțiile intermediare sunt respinse artificial.",
+          "fix": "Un hibrid este posibil: stand-up-uri scurte și rezumate scrise."
+        },
+        "s4": {
+          "text": "Pentru sarcini complexe, echipa a trecut la un format de discuție scrisă."
+        },
+        "s5": {
+          "text": "Am vopsit pereții în verde, iar în aceeași lună au crescut vânzările - ceea ce înseamnă că culoarea garantează profit.",
+          "reason": "Eroare post-hoc: evenimentul B a avut loc după A, dar mecanismul conexiunii nu a fost dovedit.",
+          "fix": "Creșterea a coincis cu renovările și lansarea sezonieră a unei noi linii."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Eliminați evidențierea din dovezi într-o scenă de detectiv",
+      "skillLabel": "Dovezi deghizatoare",
+      "instruction": "Notați fraze care strigă stângace cititorului „atenție, aceasta este o dovadă!” sau încalcă fair-play-ul.",
+      "summaryRule": "Indiciile funcționează cel mai bine fără cuvintele indicator „ciudat/suspicios/sinistru” - ascunde-le în fluxul natural al scenei.",
+      "segments": {
+        "s1": {
+          "text": "Pe hol mirosea a lână umedă și a ace de pin."
+        },
+        "s2": {
+          "text": "Detectivul și-a dat seama imediat cine era ucigașul, dar a decis să nu spună încă nimănui.",
+          "reason": "Încălcarea fair-play-ului în cadrul focalizării interne.",
+          "fix": "Detectivul a lăsat chitanța deoparte: un minut încă nu se adunase în capul lui."
+        },
+        "s3": {
+          "text": "Pe un cuier atârnau haina proprietarului și o umbrelă albastră."
+        },
+        "s4": {
+          "text": "Pe marginea mesei zăcea un bilet galben foarte ciudat și extrem de suspect.",
+          "reason": "Iluminatul artificial dezvăluie importanța dovezilor din timp.",
+          "fix": "Lângă ochelari erau un bilet de tren vechi și o chitanță de la farmacie."
+        },
+        "s5": {
+          "text": "Apropo, cititorul ar trebui să-și amintească acest semn umed pe prag!",
+          "reason": "Intervenția directă a autorului sparge iluzia istoriei.",
+          "fix": "O fâșie subțire de apă topită strălucea în prag."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Asamblați un argument folosind modelul Toulmin",
+      "skillLabel": "Modelul Toulmin",
+      "instruction": "Plasați elementele într-o ordine logică: Teză → Teme → Pod (Mandament) → Clauză → Excepție.",
+      "summaryRule": "Secvența clară a modelului lui Toulmin permite cititorului să testeze puterea argumentului pas cu pas.",
+      "items": {
+        "t1": {
+          "text": "Teză: Biblioteca ar trebui să extindă programul de seară în zilele lucrătoare.",
+          "explanation": "Să începem cu o declarație clară."
+        },
+        "t2": {
+          "text": "Motive: un sondaj a arătat că 4 din 5 cititori ajung după ora 18:00.",
+          "explanation": "Datele confirmă cererea reală."
+        },
+        "t3": {
+          "text": "Pod: Orele de funcționare ale unui serviciu public trebuie să coincidă cu orele de audiență.",
+          "explanation": "Regula leagă datele de teză."
+        },
+        "t4": {
+          "text": "Disclaimer: vorbim de ramuri centrale cu un flux constant de vizitatori.",
+          "explanation": "Clarifică limitele de aplicabilitate."
+        },
+        "t5": {
+          "text": "Excepție: dacă nu există transport de seară în zonă, prelungirea nu va achita.",
+          "explanation": "Denumește sincer condiția când teza nu va funcționa."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Procedura de proiectare a unui detectiv onest",
+      "skillLabel": "Complotul anchetei",
+      "instruction": "Aranjează etapele planificării unei povești polițiste de la primul pas până la cel final.",
+      "summaryRule": "Povestea polițistă se construiește de la adevărul dur al trecutului înapoi la urme și abia apoi la ordinea descoperirilor cititorului.",
+      "items": {
+        "m1": {
+          "text": "Notați cronologia reală a crimei (cine, de ce, cum, când).",
+          "explanation": "Fundamentul adevărului elimină găurile logice."
+        },
+        "m2": {
+          "text": "Găsiți o eroare în planul criminalului și urmele fizice rezultate.",
+          "explanation": "Dovezile provin din acțiuni reale."
+        },
+        "m3": {
+          "text": "Inventează secrete personale pentru suspecți pentru a crea piste false sincere.",
+          "explanation": "Versiunile false primesc adevărul vieții."
+        },
+        "m4": {
+          "text": "Organizați ordinea constatărilor detectivului de la un indiciu slab la un fapt decisiv.",
+          "explanation": "Crește suspansul fără spoilere."
+        },
+        "m5": {
+          "text": "Adaugă un cronometru organic și o scenă de revelație cu prețul adevărului.",
+          "explanation": "Încarcă finalul cu tensiune și sens."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "Asamblați o căutare conform schemei „ramuri și blocaj”.",
+      "skillLabel": "Design Quest",
+      "instruction": "Aranjați nodurile de misiuni interactive de la intrare la rezultatul reactiv.",
+      "summaryRule": "În primul rând, un obiectiv clar → căi clare → intrarea steagului → punct de convergență cu consecință reactivă.",
+      "items": {
+        "q1": {
+          "text": "Declarația problemei: jucătorul află că trebuie să ajungă la arhiva primăriei înainte de zori.",
+          "explanation": "Un obiectiv de început clar."
+        },
+        "q2": {
+          "text": "O bifurcație în abordări: mituiește funcționarul, negociază cu patrula sau târăște-te pe acoperișuri.",
+          "explanation": "Libertate reală a stilului de joc."
+        },
+        "q3": {
+          "text": "Remedierea indicatorului de stare: scrieți `EntryMethod` și `GuardAlerted`.",
+          "explanation": "Statul este salvat pentru memoria lumii."
+        },
+        "q4": {
+          "text": "Gâtul de sticlă: toate căile converg în camera de arhivă, lângă seiful încuiat.",
+          "explanation": "Previne explozia numărului de ramuri la 2^n."
+        },
+        "q5": {
+          "text": "Consecință reactivă: gardianul sau aliatul reacționează în funcție de steagurile stocate.",
+          "explanation": "Jucătorul simte greutatea alegerii sale."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Sortați fragmentele după tipul de focalizare",
+      "skillLabel": "Naratologia",
+      "instruction": "Determinați pentru fiecare pasaj: focalizare zero (omniscient), internă sau externă.",
+      "summaryRule": "Zero știe mai mult decât oricine; cel interior se ține de o singură conștiință; cel extern funcționează ca o cameră imparțială.",
+      "categories": {
+        "zero": {
+          "label": "Zero (omniscient)",
+          "description": "Cunoaște secretele mai multor eroi și viitorul"
+        },
+        "internal": {
+          "label": "Intern",
+          "description": "Limitat la percepția unui personaj"
+        },
+        "external": {
+          "label": "Extern (camera)",
+          "description": "Doar acțiuni vizibile, posturi și cuvinte"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Niciunul dintre cei trei de la masă nu bănuia că podul va fi închis până seara, iar scrisoarea arsese deja.",
+          "explanation": "Naratorul știe mai mult decât toți ceilalți prezenți."
+        },
+        "i2": {
+          "text": "A pus moneda pe tejghea, și-a pus pălăria și a ieșit fără să se uite înapoi.",
+          "explanation": "Fixarea strict externă a acțiunilor fără acces la gânduri."
+        },
+        "i3": {
+          "text": "Oaspeții, desigur, au întârziat – și măcar ar fi sunat cineva să-i avertizeze.",
+          "explanation": "Evaluarea și iritarea unui personaj focal."
+        },
+        "i4": {
+          "text": "Ambii frați au mințit: cel mai mare a ascuns datoria, cel mai mic - un bilet pentru trenul de dimineață.",
+          "explanation": "Acces direct la două minți ascunse simultan."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Determinați tehnica de înregistrare a sunetului și ritmul",
+      "skillLabel": "Poetică și scriere sonoră",
+      "instruction": "Potriviți fiecare linie cu dispozitivul principal: aliterație, asonanță sau înjambment.",
+      "summaryRule": "Aliterația repetă consoanele, asonanța repetă vocalele, înjambmentul poartă gândul până la sfârșitul liniei.",
+      "categories": {
+        "allit": {
+          "label": "Aliteraţie",
+          "description": "Consoane repetate"
+        },
+        "asson": {
+          "label": "Asonanţă",
+          "description": "Sunete vocale repetate"
+        },
+        "enjamb": {
+          "label": "Enjambement",
+          "description": "Mutați o frază pe o nouă linie"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "O furtună tună peste orașul gri.",
+          "explanation": "Repetarea consoanelor dure „g/r”."
+        },
+        "p2": {
+          "text": "Piscina întunecată, frig somnoros.",
+          "explanation": "Repetarea groasă a „o” stresat și neaccentuat."
+        },
+        "p3": {
+          "text": "Deschide ușa și vede doar o frunză galbenă în prag.",
+          "explanation": "Prepoziția „on” poartă sintaxă peste o întrerupere de linie."
+        },
+        "p4": {
+          "text": "Stufurile uscate șoptesc în liniște.",
+          "explanation": "Consoanele șuierătoare „sh/s” imită foșnetul."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Definiți un instrument de narațiune a jocului",
+      "skillLabel": "Scenariul jocului",
+      "instruction": "Împărțiți exemplele în trei categorii: Bark, State Flag (FSM) și Environment Storytelling.",
+      "summaryRule": "Un joc bun distribuie povestea în spațiu, variabile de stare și indicii reactive scurte.",
+      "categories": {
+        "bark": {
+          "label": "Barca",
+          "description": "Scurtă frază reactivă NPC"
+        },
+        "fsm": {
+          "label": "Steagul de stare (FSM)",
+          "description": "Stare/variabilă de memorie mondială"
+        },
+        "env": {
+          "label": "Povestirea în funcție de mediu",
+          "description": "Detaliu în spațiu fără text"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "„Hei! Cine a stins torța?",
+          "explanation": "Reacție scurtă de luptă NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Variabila de stat mondial și starea de tranziție."
+        },
+        "g3": {
+          "text": "O cană neterminată, un scaun răsturnat și zgârieturi pe trapă.",
+          "explanation": "Obiectele în sine spun povestea evadării."
+        },
+        "g4": {
+          "text": "„Plouă din nou... mai sunt două ore până la tură.”",
+          "explanation": "Barca de uz casnic atmosferic."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Aduceți regula de trei la o linie curată",
+      "skillLabel": "Regula de trei",
+      "instruction": "Alegeți un final care rupe cu siguranță tiparul și pune punctul exact înaintea perioadei.",
+      "summaryRule": "Al treilea punct ar trebui să schimbe planul sensului, păstrând concizia și fără a adăuga explicații inutile.",
+      "slots": {
+        "sl1": {
+          "before": "El a promis echipei trei lucruri: libertatea de decizie, creșterea salariului și",
+          "options": [
+            "oportunitatea de a te dezvolta profesional într-o echipă prietenoasă",
+            "mai puține întâlniri inutile de planificare pentru că ne-am săturat de ele",
+            "dreptul de a nu participa la apeluri, care poate fi înlocuit cu o scrisoare."
+          ],
+          "after": "",
+          "explanation": "Două promisiuni zgomotoase se încheie cu o defecțiune cotidiană ascuțită, recunoscută, fără o coadă suplimentară."
+        },
+        "sl2": {
+          "before": "Pentru o vacanta ideala are nevoie de mare, liniste si",
+          "options": [
+            "aer plăcut de mare la apus",
+            "chat de serviciu dezactivat.",
+            "ceva timp liber pentru tine, ca de obicei"
+          ],
+          "after": "",
+          "explanation": "O lovitură scurtă și specifică de „chat în afara serviciului” le închide perfect pe cele trei."
+        },
+        "sl3": {
+          "before": "Pisica respectă trei reguli în casă: un castron, o pătură caldă și",
+          "options": [
+            "dreptul de a dormi chiar pe tastatură în timpul unui termen limită.",
+            "grija de la proprietarii lor",
+            "propria rutină zilnică pe care toată lumea o cunoaște"
+          ],
+          "after": "",
+          "explanation": "Trecerea de la obiceiurile drăguțe la aroganța precisă și recunoscută creează un zâmbet."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Convertiți parafraza în vorbire indirectă (FID)",
+      "skillLabel": "NPR (FID)",
+      "instruction": "Alegeți opțiunea care transmite cel mai bine vocea live a personajului chiar în interiorul persoanei a treia, fără „a gândit el”.",
+      "summaryRule": "FID reține persoana a 3-a, dar elimină filtrele „gând/simțit”, lăsând intonația personajului să intre în text.",
+      "slots": {
+        "sl1": {
+          "before": "În loc de „a crezut că costumul i se potrivește prost și era scump”:",
+          "options": [
+            "S-a gândit: această jachetă este prea scumpă și prost făcută.",
+            "Jacheta era strânsă pe umeri și costa cât o bicicletă decentă. Și pentru asta este tot circul?",
+            "Purta un costum inconfortabil, scump."
+          ],
+          "after": "",
+          "explanation": "O comparație vie și o întrebare retorică se aud în vocea eroului fără un singur „gând”."
+        },
+        "sl2": {
+          "before": "În loc de „a simțit că prietena ei se arăta din nou”:",
+          "options": [
+            "Desigur, Lena are un soț ideal, iar marea este albastră - cu atât mai puțin pentru simplii muritori.",
+            "Se simțea ușor iritată de poveștile prietenei ei.",
+            "O prietenă a vorbit despre vacanța ei în detaliu."
+          ],
+          "after": "",
+          "explanation": "Ironia ascunsă se infiltrează chiar în rândul autorului - pur FID."
+        },
+        "sl3": {
+          "before": "În loc de „și-a dat seama că și-a pierdut biletul de tren”:",
+          "options": [
+            "Și-a dat seama că nu deține document de călătorie.",
+            "Buzunarul era gol. Dar în zece minute platforma se va închide.",
+            "A crezut că biletul trebuie să fi căzut acasă."
+          ],
+          "after": "",
+          "explanation": "Un pumn scurt și o întrebare internă creează o prezență instantanee în capul eroului."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Traduceți proza ​​internă în limbajul ecranului",
+      "skillLabel": "Adaptare media",
+      "instruction": "Alegeți un scenariu care să transmită aceeași emoție doar prin acțiune vizibilă și sunet.",
+      "summaryRule": "Aparatul foto nu captează gândurile – sentimentul abstract este înlocuit de un gest precis, contrast sau sunet.",
+      "slots": {
+        "sl1": {
+          "before": "În loc de „Mark și-a iertat în sfârșit tatăl, dar a rămas un postgust”:",
+          "options": [
+            "Mark crede că își iartă tatăl, deși resentimentul este încă viu.",
+            "Mark își îmbrățișează tatăl, dar la ieșire nu scoate vechea cheie cu o crăpătură din buzunar.",
+            "Mark simte emoții amestecate și tristețe."
+          ],
+          "after": "",
+          "explanation": "Contrastul dintre îmbrățișare și cheia ascunsă este citit instantaneu de cameră."
+        },
+        "sl2": {
+          "before": "În loc de „Nimeni din casă nu a fost fericit de mult timp”:",
+          "options": [
+            "Fotografii de familie prăfuite atârnă pe perete; singura bandă clară este locul unde a fost îndepărtat cel mai mare cadru.",
+            "Vocea off explică că familia s-a despărțit cu mulți ani în urmă.",
+            "Camera pare foarte tristă și goală."
+          ],
+          "after": "",
+          "explanation": "Urma cadrului eliminat spune despre pauză fără un singur cuvânt din partea crainicului."
+        },
+        "sl3": {
+          "before": "În loc de „Îi era groaznic de frică să nu întârzie la spectacol”:",
+          "options": [
+            "Ea experimentează o anxietate extremă și teamă de a întârzia.",
+            "Ea verifică clema pentru a treia oară și lovește cronometrul de pe ecranul telefonului.",
+            "Ea decide că trebuie să se grăbească."
+          ],
+          "after": "",
+          "explanation": "Acțiunea nervoasă repetitivă arată anxietatea mai precis decât un adjectiv."
         }
       }
     }

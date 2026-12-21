@@ -1,6 +1,12 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { open } from '@tauri-apps/plugin-dialog';
 import { useStore } from '../store/useStore';
-import { ChevronRight, ChevronDown, FileText, Folder, Plus, Trash2, FilePlus, FolderPlus, Download, Pin, Copy, ChevronsUpDown, CheckSquare, Merge, X, CalendarPlus, BookmarkPlus } from 'lucide-react';
+import {
+  ChevronRight, ChevronDown, FileText, Folder, Plus, Trash2, FilePlus, FolderPlus, Download, Pin, Copy, ChevronsUpDown, CheckSquare, Merge, X, CalendarPlus, BookmarkPlus,
+  Upload, FileImage, FileAudio, FileVideo, FileCode, FileSpreadsheet, FileArchive, File, Sparkles,
+} from 'lucide-react';
+import { CreateFileModal } from './CreateFileModal';
 import {
   BUILTIN_COLLECTIONS,
   loadSmartCollections,
@@ -10,6 +16,16 @@ import {
 } from '../utils/customProperties';
 import type { Label, Node, Status } from '../types';
 import { nodeOwnWordCount, labelColor, projectWordCount, safeDocType, safeStatus, displayTitle, markDefaultTitle, uid, flattenDocuments } from '../utils/nodes';
+import {
+  ARCHIVE_EXTS,
+  SPREADSHEET_EXTS,
+  classifyExtension,
+  displayFileName,
+  getNodeFileExt,
+  getNodeMediaKind,
+  splitDisplayFileNameParts,
+  splitTitleAndExt,
+} from '../utils/fileTypes';
 import { formatNumber, t } from '../i18n';
 import { showConfirm } from '../utils/dialog';
 import { useVirtualWindow } from './VirtualList';
@@ -35,12 +51,87 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
   const moveNode = useStore((s) => s.moveNode);
   const reparent = useStore((s) => s.reparent);
   const moveToRoot = useStore((s) => s.moveToRoot);
+  const importFilesToBinder = useStore((s) => s.importFilesToBinder);
   const openOrCreateDailyNote = useStore((s) => s.openOrCreateDailyNote);
   const defaultDocType = useStore((s) => s.defaultDocType);
   const defaultStatus = useStore((s) => s.defaultStatus);
   const lang = useStore((s) => s.language);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const addMenuWrapRef = useRef<HTMLDivElement>(null);
+  const addMenuElRef = useRef<HTMLDivElement>(null);
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
   const [showAddMenu, setShowAddMenu] = useState(false);
+  const [addMenuPos, setAddMenuPos] = useState<{ top: number; left: number; maxHeight: number } | null>(null);
+  const [showCreateFileModal, setShowCreateFileModal] = useState(false);
+
+  const updateAddMenuPosition = useCallback(() => {
+    const wrap = addMenuWrapRef.current;
+    if (!wrap) return;
+    const btnRect = wrap.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rawTb = getComputedStyle(document.documentElement).getPropertyValue('--titlebar-h');
+    const titlebarH = Number.isFinite(parseFloat(rawTb)) ? parseFloat(rawTb) : 0;
+    const menuEl = addMenuElRef.current;
+    const menuW = Math.min(menuEl?.offsetWidth || 232, vw - 16);
+    const menuH = menuEl?.offsetHeight || 196;
+    const maxHeight = Math.max(120, vh - titlebarH - 16);
+    const effectiveH = Math.min(menuH, maxHeight);
+
+    const desiredLeft = btnRect.right - menuW;
+    const left = Math.max(8, Math.min(desiredLeft, vw - menuW - 8));
+
+    const spaceBelow = vh - btnRect.bottom - 14;
+    const spaceAbove = btnRect.top - titlebarH - 14;
+    let top = btnRect.bottom + 6;
+    if (effectiveH > spaceBelow && spaceAbove > spaceBelow) {
+      top = btnRect.top - effectiveH - 6;
+    }
+    top = Math.max(titlebarH + 8, Math.min(top, vh - effectiveH - 8));
+
+    setAddMenuPos({ top, left, maxHeight });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!showAddMenu) {
+      setAddMenuPos(null);
+      return;
+    }
+    updateAddMenuPosition();
+    const raf = requestAnimationFrame(updateAddMenuPosition);
+    window.addEventListener('resize', updateAddMenuPosition);
+    window.addEventListener('scroll', updateAddMenuPosition, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateAddMenuPosition);
+      window.removeEventListener('scroll', updateAddMenuPosition, true);
+    };
+  }, [showAddMenu, updateAddMenuPosition]);
+
+  // Close the "+" menu when clicking anywhere outside (including editor textarea, tabs, inspector, titlebar), pressing Escape, or losing window focus.
+  useEffect(() => {
+    if (!showAddMenu) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as globalThis.Node;
+      const inWrap = addMenuWrapRef.current?.contains(target) ?? false;
+      const inMenu = addMenuElRef.current?.contains(target) ?? false;
+      if (!inWrap && !inMenu) {
+        setShowAddMenu(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowAddMenu(false);
+    };
+    const onBlur = () => setShowAddMenu(false);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, [showAddMenu]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<Status | 'all'>('all');
   const [activeCollectionId, setActiveCollectionId] = useState<string>('all');
@@ -195,6 +286,37 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
     if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
   };
 
+  const handleImportFiles = async () => {
+    setShowAddMenu(false);
+    try {
+      const picked = await open({ multiple: true, directory: false });
+      if (Array.isArray(picked) && picked.length > 0) {
+        await importFilesToBinder(parentForNew, picked);
+        if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+      } else if (typeof picked === 'string' && picked) {
+        await importFilesToBinder(parentForNew, [picked]);
+        if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+      }
+    } catch {
+      fileInputRef.current?.click();
+    }
+  };
+
+  const renderNodeIcon = (n: Node, sizeClass = 'w-4 h-4') => {
+    if (n.kind === 'folder') return <Folder className={`${sizeClass} text-accent dark:text-dark-accent flex-shrink-0`} />;
+    const mk = getNodeMediaKind(n);
+    const ext = getNodeFileExt(n);
+    if (mk === 'image') return <FileImage className={`${sizeClass} flex-shrink-0 text-emerald-600 dark:text-emerald-400`} />;
+    if (mk === 'audio') return <FileAudio className={`${sizeClass} flex-shrink-0 text-violet-600 dark:text-violet-400`} />;
+    if (mk === 'video') return <FileVideo className={`${sizeClass} flex-shrink-0 text-rose-600 dark:text-rose-400`} />;
+    if (mk === 'pdf') return <FileText className={`${sizeClass} flex-shrink-0 text-red-600 dark:text-red-400`} />;
+    if (SPREADSHEET_EXTS.has(ext)) return <FileSpreadsheet className={`${sizeClass} flex-shrink-0 text-teal-600 dark:text-teal-400`} />;
+    if (ARCHIVE_EXTS.has(ext)) return <FileArchive className={`${sizeClass} flex-shrink-0 text-amber-600 dark:text-amber-400`} />;
+    if (mk === 'code') return <FileCode className={`${sizeClass} flex-shrink-0 text-sky-600 dark:text-sky-400`} />;
+    if (mk === 'binary') return <File className={`${sizeClass} flex-shrink-0 text-ink-tertiary dark:text-dark-text-tertiary`} />;
+    return <FileText className={`${sizeClass} flex-shrink-0 text-ink-secondary dark:text-dark-text-secondary`} />;
+  };
+
   const deleteNode = async (nodeId: string) => {
     if (!(await showConfirm(t(lang, 'Удалить элемент? Он будет перемещён в корзину проекта.'), undefined, { danger: true, confirmLabel: t(lang, 'Подтвердить') }))) return;
     deleteNodeFromStore(nodeId);
@@ -253,7 +375,37 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
 
   const commitRename = () => {
     if (renamingId && renameText.trim()) {
-      updateNode(renamingId, { title: renameText.trim() });
+      const target = currentProject ? (() => {
+        const find = (list: Node[]): Node | null => {
+          for (const item of list) {
+            if (item.id === renamingId) return item;
+            const r = find(item.children);
+            if (r) return r;
+          }
+          return null;
+        };
+        return find(currentProject.binder);
+      })() : null;
+      if (target && target.kind === 'document') {
+        const parsed = splitTitleAndExt(renameText, getNodeFileExt(target));
+        const info = classifyExtension(parsed.fileExt);
+        if (!target.assetPath) {
+          updateNode(renamingId, {
+            title: parsed.title,
+            fileExt: parsed.fileExt,
+            mimeType: info.mimeType,
+            mediaKind: info.mediaKind,
+          });
+        } else {
+          updateNode(renamingId, {
+            title: parsed.title,
+            fileExt: parsed.fileExt,
+            mimeType: info.mimeType,
+          });
+        }
+      } else {
+        updateNode(renamingId, { title: renameText.trim() });
+      }
     }
     setRenamingId(null);
   };
@@ -276,6 +428,13 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         onDragLeave={() => setDropTarget((t) => (t === node.id ? null : t))}
         onDrop={(e) => {
           e.preventDefault(); e.stopPropagation();
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0 && !dragId) {
+            const targetFolder = node.kind === 'folder' ? node.id : parentForNew;
+            void importFilesToBinder(targetFolder, Array.from(e.dataTransfer.files));
+            if (targetFolder) setExpandedNodes((s) => new Set(s).add(targetFolder));
+            setDropTarget(null);
+            return;
+          }
           if (dragId && dragId !== node.id) {
             const nest = node.kind === 'folder';
             if (nest) reparent(dragId, node.id);
@@ -298,7 +457,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         onDoubleClick={(e) => {
           e.stopPropagation();
           setRenamingId(node.id);
-          setRenameText(displayTitle(node, lang));
+          setRenameText(displayFileName(node, lang));
         }}
       >
         {batchMode && (
@@ -319,11 +478,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           </button>
         ) : <div className="w-4" />}
 
-        {isFolder ? (
-          <Folder className="w-4 h-4 text-accent dark:text-dark-accent flex-shrink-0" />
-        ) : (
-          <FileText className="w-4 h-4 flex-shrink-0 text-ink-secondary dark:text-dark-text-secondary" />
-        )}
+        {renderNodeIcon(node)}
 
         {renamingId === node.id ? (
           <input
@@ -339,7 +494,19 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
             className="flex-1 text-sm bg-paper dark:bg-dark-bg border border-accent rounded px-1.5 py-0.5 outline-none min-w-0"
           />
         ) : (
-          <span className="flex-1 text-sm truncate" data-i18n-ignore>{displayTitle(node, lang) || t(lang, 'Без названия')}</span>
+          <span className="flex-1 text-sm truncate" data-i18n-ignore title={displayFileName(node, lang)}>
+            {(() => {
+              const parts = splitDisplayFileNameParts(node, lang);
+              return (
+                <>
+                  <span>{parts.stem || t(lang, 'Без названия')}</span>
+                  {parts.ext && (
+                    <span className="text-[11px] font-mono text-ink-tertiary/85 dark:text-dark-text-tertiary/85">.{parts.ext}</span>
+                  )}
+                </>
+              );
+            })()}
+          </span>
         )}
 
         {!isFolder && <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`} title={node.status} />}
@@ -389,7 +556,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         if (e.key === 'F2' && currentNode && !renamingId) {
           e.preventDefault();
           setRenamingId(currentNode.id);
-          setRenameText(displayTitle(currentNode, lang));
+          setRenameText(displayFileName(currentNode, lang));
         }
       }}
     >
@@ -418,19 +585,66 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
             >
               <CheckSquare className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => setShowAddMenu(!showAddMenu)} className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated transition-colors" title={t(lang, 'Добавить')}>
-              <Plus className="w-4 h-4" />
+            <button
+              onClick={handleImportFiles}
+              className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary hover:text-accent dark:hover:text-dark-accent"
+              title={t(lang, 'Добавить файлы...')}
+            >
+              <Upload className="w-3.5 h-3.5" />
             </button>
-            {showAddMenu && (
-              <div className="absolute right-0 top-8 w-48 bg-paper dark:bg-dark-bg rounded-lg shadow-lg border border-border-light dark:border-dark-border z-20">
-                <button onClick={createNewDocument} className="w-full px-4 py-2 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2 rounded-t-lg">
-                  <FilePlus className="w-4 h-4" /><span className="text-sm">{t(lang, 'Новый документ')}</span>
-                </button>
-                <button onClick={createNewFolder} className="w-full px-4 py-2 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2 rounded-b-lg">
-                  <FolderPlus className="w-4 h-4" /><span className="text-sm">{t(lang, 'Новая папка')}</span>
-                </button>
-              </div>
-            )}
+            <div ref={addMenuWrapRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setShowAddMenu((v) => !v)}
+                className={`p-1.5 rounded-lg transition-colors ${showAddMenu ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
+                title={t(lang, 'Добавить')}
+                aria-expanded={showAddMenu}
+                aria-haspopup="menu"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+              {showAddMenu && addMenuPos && typeof document !== 'undefined' && createPortal(
+                <div
+                  ref={addMenuElRef}
+                  role="menu"
+                  style={{ top: addMenuPos.top, left: addMenuPos.left, maxHeight: addMenuPos.maxHeight }}
+                  className="keth-popover fixed w-[232px] max-w-[calc(100vw-16px)] bg-paper dark:bg-dark-bg rounded-xl shadow-xl border border-border-light dark:border-dark-border z-[10060] overflow-y-auto overflow-x-hidden custom-scrollbar"
+                >
+                  <button type="button" onClick={createNewDocument} className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors">
+                    <FilePlus className="w-4 h-4 shrink-0" /><span className="text-sm leading-snug">{t(lang, 'Новый документ')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setShowAddMenu(false); setShowCreateFileModal(true); }}
+                    className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors"
+                  >
+                    <Sparkles className="w-4 h-4 shrink-0 text-accent dark:text-dark-accent" />
+                    <span className="text-sm leading-snug">{t(lang, 'Создать файл (любой формат)...')}</span>
+                  </button>
+                  <button type="button" onClick={createNewFolder} className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors">
+                    <FolderPlus className="w-4 h-4 shrink-0" /><span className="text-sm leading-snug">{t(lang, 'Новая папка')}</span>
+                  </button>
+                  <button type="button" onClick={handleImportFiles} className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 border-t border-border-light dark:border-dark-border transition-colors">
+                    <Upload className="w-4 h-4 shrink-0 text-accent dark:text-dark-accent" /><span className="text-sm leading-snug">{t(lang, 'Добавить файлы...')}</span>
+                  </button>
+                </div>,
+                document.body,
+              )}
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                const list = e.target.files ? Array.from(e.target.files) : [];
+                if (list.length > 0) {
+                  void importFilesToBinder(parentForNew, list);
+                  if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+                }
+                e.target.value = '';
+              }}
+            />
           </div>
         </div>
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, 'Поиск по рукописи...')} className="input text-xs py-1.5" />
@@ -553,7 +767,17 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         onScroll={onListScroll}
         className="flex-1 overflow-y-auto custom-scrollbar py-1"
         onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { e.preventDefault(); if (dragId) moveToRoot(dragId); setDragId(null); setDropTarget(null); }}
+        onDrop={(e) => {
+          e.preventDefault();
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0 && !dragId) {
+            void importFilesToBinder(null, Array.from(e.dataTransfer.files));
+            setDropTarget(null);
+            return;
+          }
+          if (dragId) moveToRoot(dragId);
+          setDragId(null);
+          setDropTarget(null);
+        }}
       >
         {pinnedNodes.length > 0 && !query.trim() && (
           <div className="mb-2 pb-2 border-b border-border-light/70 dark:border-dark-border/70">
@@ -569,8 +793,8 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                   onClick={() => selectNode(pn)}
                   className={`flex items-center gap-2 px-3 py-1.5 cursor-pointer text-xs group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSel ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}
                 >
-                  {pn.kind === 'folder' ? <Folder className="w-3.5 h-3.5 text-accent dark:text-dark-accent flex-shrink-0" /> : <FileText className="w-3.5 h-3.5 flex-shrink-0 text-ink-secondary dark:text-dark-text-secondary" />}
-                  <span className="flex-1 truncate" data-i18n-ignore>{displayTitle(pn, lang) || t(lang, 'Без названия')}</span>
+                  {renderNodeIcon(pn, 'w-3.5 h-3.5')}
+                  <span className="flex-1 truncate" data-i18n-ignore>{displayFileName(pn, lang) || t(lang, 'Без названия')}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); togglePin(pn.id); }}
                     className="opacity-0 group-hover:opacity-100 text-ink-tertiary hover:text-red-500"
@@ -615,7 +839,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                 <div className="max-h-40 overflow-auto custom-scrollbar space-y-1">
                   {currentProject.trash.map((item) => (
                     <div key={item.id} className="flex items-center gap-1 px-2 py-1 rounded bg-paper dark:bg-dark-bg">
-                      <span className="flex-1 truncate" data-i18n-ignore>{displayTitle(item, lang) || t(lang, 'Без названия')}</span>
+                      <span className="flex-1 truncate" data-i18n-ignore>{displayFileName(item, lang) || t(lang, 'Без названия')}</span>
                       <button
                         onClick={() => {
                           const trash = currentProject.trash.filter((x) => x.id !== item.id);
@@ -653,7 +877,15 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         )}
       </div>
 
-      {showAddMenu && <div className="fixed inset-0 z-0" onClick={() => setShowAddMenu(false)} />}
+      {showCreateFileModal && (
+        <CreateFileModal
+          parentId={parentForNew}
+          onClose={() => setShowCreateFileModal(false)}
+          onCreated={() => {
+            if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+          }}
+        />
+      )}
     </div>
   );
 }

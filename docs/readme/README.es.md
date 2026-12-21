@@ -8,7 +8,7 @@ Ketharune es un espacio de trabajo móvil y de escritorio local para escritores,
 
 Todos los proyectos, configuraciones y archivos de audio permanecen estrictamente en su computadora o teléfono. Sin nube, sin suscripciones y sin telemetría.
 
-Versión: **v0.1.0** | Licencia: **GPL-3.0** | Autor: **Vestevi**
+Versión: **v0.1.5** | Licencia: **GPL-3.0** | Autor: **Vestevi**
 
 ## ¿Qué hay dentro?
 
@@ -19,15 +19,18 @@ Versión: **v0.1.0** | Licencia: **GPL-3.0** | Autor: **Vestevi**
 - **Línea de tiempo**: cronología de eventos y arcos argumentales con plantillas (estructura de tres actos, viaje del héroe, Kishōtenketsu).
 - **Investigación**: base de datos de personajes, ubicaciones, elementos, fuentes y notas con formato de citas (GOST, APA, MLA, Chicago, BibTeX).
 - **Mapa mental**: mapas de ideas asociativos con colores, historial de deshacer/rehacer y exportar.
-- **Gráfico de conocimiento 2D/3D**: gráfico de alta velocidad para miles de nodos (cuadrícula hash espacial), diseño personalizado de forma predeterminada que conserva las coordenadas importadas (`.md` YAML, `.canvas`, JSON), sistema multiplanetario dedicado (planetas y anillos ilimitados, ajustes preestablecidos, núcleos de planetas para carpetas/documentos, asignación de zonas por nodo), diseños agrupados, de fuerza, radiales y jerárquicos, selección de cuadro de marquesina (`Shift + Drag`), arrastre de grupo con deshacer/rehacer, flechas direccionales, ajustes preestablecidos de cámara 3D, alternancia de inversión de arrastre del mouse 3D, PageRank, métricas de centralidad, ruta más corta y exportación SVG/PNG/JSON.
+- **Archivos universales y extensiones visibles**: **crea archivos de cualquier formato y extensión** (20 categorías de formato, más de 320 extensiones integradas más extensiones personalizadas arbitrarias) con detección automática bidireccional (al seleccionar un formato, se selecciona automáticamente su extensión óptima para calidad y compatibilidad universal; al seleccionar/escribir cualquier extensión se detecta automáticamente su formato) e iniciadores binarios genuinos y válidos para especificaciones (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp4`, `.zip`, `.sqlite`). **Lea cualquier archivo directamente dentro de Ketharune**: imágenes/SVG (zoom y rotación), audio/video (control de velocidad), PDF, Office y libros electrónicos (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), hojas de cálculo (`.xlsx`/`.ods`), bases de datos SQLite, archivos (`.zip`/`.jar`/`.apk`/`.cbz`), fuentes (vista previa de muestra en vivo), código/JSON/CSV/HTML, además de texto UTF-8/firma de bytes mágicos/volcado hexadecimal y ASCII/cadenas imprimibles para binarios desconocidos arbitrarios. Las extensiones visibles aparecen claramente en Binder, pestañas, editor, Corkboard, Outline e Inspector, con importación de arrastrar y soltar del sistema operativo.
+- **Gráfico de conocimiento 2D/3D**: gráfico de alta velocidad para miles de nodos (cuadrícula hash espacial), alternancia entre **Modo Vault vs Modo Ketharune completo** (preservando la semántica y las coordenadas del vínculo Markdown-vault importado), herramienta Manual/Pan (`H`, `Space`, `Alt+Drag` o arrastre derecho) para que nunca arrastre accidentalmente nodos, diseños 2D sin superposición con roles de jerarquía de dependencia estructural (`Root / Hub / Bridge / Branch / Leaf / Isolated`) y fondos de anillo/nivel/clúster, sistema multiplanetario dedicado (planetas y anillos ilimitados, ajustes preestablecidos, núcleos de planetas de carpetas/documentos, asignación de zonas por nodo), diseños agrupados, forzados, radiales y jerárquicos, selección de cuadro de marquesina (`Shift + Drag`), arrastre de grupo con deshacer/rehacer, flechas direccionales, ajustes preestablecidos de cámara 3D, alternancia de inversión con arrastre del mouse 3D, PageRank, centralidad métricas, ruta más corta y exportación SVG/PNG/JSON.
 - **Base de datos y SQL**: SQLite 3 integrado, diseñador de esquemas visuales, consola de consultas SQL, cuatro vistas (`Table`, `Kanban`, `Cards`, `Summary`), filtros, clasificación y exportación CSV.
 - **Análisis**: puntuaciones de legibilidad, complejidad del texto, proporción de diálogos, repeticiones, ritmo, estadísticas de sesiones de escritura y rachas.
-- **Writing Academy**: creador de cursos personalizados (rol, formato, profundidad): 30 módulos, 138 lecciones, 61 términos de glosario, 26 pruebas y exámenes con corrección específica y 32 ejercicios prácticos con calificación local instantánea. Accesible desde la pantalla de inicio de forma predeterminada, con un interruptor opcional dentro de los proyectos.
+- **Tutorial interactivo de la aplicación**: guía integrada de 39 pasos en 9 módulos con búsqueda TOC en vivo que cubre todas las funciones de Ketharune.
+- **Writing Academy**: creador de cursos personalizados (función, formato, profundidad): 38 módulos (24 básicos + 14 formatos), 170 lecciones, 85 términos de glosario, 42 preguntas de prueba seleccionadas (más exámenes de terminología dinámica con corrección específica) y 44 ejercicios prácticos con calificación determinista local instantánea. Accesible desde la pantalla de inicio de forma predeterminada, con un interruptor opcional dentro de los proyectos.
 - **Reproductor de música y ambiente**: lista de reproducción Lofi Hip Hop incluida (50 pistas), tres grabaciones ambientales de 10 minutos (lluvia, café, chimenea), ruido de enfoque profundo y sonidos de máquina de escribir. Cargue su propia música (MP3, WAV, OGG, FLAC, M4A), favoritos, listas de reproducción personalizadas, cola A continuación, búsqueda de ±10 s, ajustes preestablecidos de ecualizador de 3 bandas, temporizador de apagado con desvanecimiento, porcentaje de volumen y una ventana flotante que se puede arrastrar.
 - **Coautor de IA local (opcional)**: se conecta a Ollama local (detectado automáticamente al inicio), LM Studio, OpenAI, OpenRouter, Groq o cualquier API compatible con OpenAI. El contexto del proyecto enviado al modelo se puede ver y editar manualmente.
 
 ## Apariencia y fuentes
 
+- **Modo UI de vidrio líquido completo**: interfaz óptica de vidrio esmerilado opcional en los 5 diseños y 3 temas con profundidad/desenfoque ajustable (25–100%), 5 tintes de refracción (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), bordes especulares y sutiles reflejos cáusticos reactivos con el puntero.
 - 5 diseños de interfaz de usuario distintos (Clásico, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) con diferentes estructuras, ventanas y diseños de reproductor.
 - 3 temas (claro, oscuro, sepia) y 20 ajustes preestablecidos de color.
 - Configuraciones de fuente independientes para texto de interfaz de usuario, encabezados y números/códigos monoespaciados, separadas de la fuente de escritura.
@@ -44,19 +47,19 @@ La interfaz, los mensajes de backend, las plantillas y la Academia de Escritura 
 ## Exportar e importar
 
 - **Exportar:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), archivo de manuscritos (`.scriv`), además de CSV, OPML 2.0, SVG, PNG y JSON para mapas, gráficos y bases de datos.
-- **Importar:** Carpetas de Markdown (`.md` con preservación de coordenadas gráficas y `.canvas`), archivos de manuscritos (`.scriv`), `.json`, `.txt`, `.md`.
+- **Importar:** cualquier tipo/extensión de archivo a través de Binder o arrastrar y soltar, carpetas Markdown (conservando todas las extensiones, activos binarios, `.canvas` y coordenadas de gráficos), archivos de manuscritos (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## Instalación
 
-Los archivos binarios `v0.1.0` prediseñados se publican en [Versiones de GitHub](https://github.com/Vestevi/Ketharune/releases). Las sumas de verificación de integridad se encuentran en [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Los archivos binarios `v0.1.5` prediseñados se publican en [Versiones de GitHub](https://github.com/Vestevi/Ketharune/releases). Las sumas de verificación de integridad se encuentran en [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Ventanas (10/11, x64)
 
 | Opción | Archivo | Notas |
 |---|---|---|
 | Instalador (NSIS) | `Ketharune-setup.exe` | Selección de idioma y detección de versión existente |
-| Instalador (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Paquete estándar de Windows Installer |
-| Portátil | `Ketharune portable windows 0.1.0/Ketharune.exe` | No se requiere instalación; `portable.txt` almacena datos en `KetharuneData` al lado del exe |
+| Instalador (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Paquete estándar de Windows Installer |
+| Portátil | `Ketharune portable windows 0.1.5/Ketharune.exe` | No se requiere instalación; `portable.txt` almacena datos en `KetharuneData` al lado del exe |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Los paquetes son creados por [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, APK de lanzamiento firmado)
 
-- `app-arm64-release-unsigned.apk` (la mayoría de los dispositivos modernos)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (tabletas y emuladores x86)
-- `app-universal-release-unsigned.apk` (APK universal)
+- `ketharune-0.1.5-arm64-v8a.apk` (la mayoría de los dispositivos modernos)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tabletas y emuladores x86)
+- `ketharune-0.1.5-universal.apk` (APK universal)
 
 ## Atajos de teclado
 

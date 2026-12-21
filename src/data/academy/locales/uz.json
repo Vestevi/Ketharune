@@ -91,6 +91,16 @@
       "subtitle": "Dramatik konflikt, og'zaki ritm, sahna yo'nalishlari, makon birligi va subtekst",
       "title": "Sahna o'yinlari / Teatr dramasi",
       "typicalVolume": "25-80 sahifalar"
+    },
+    "detective_thriller": {
+      "title": "Detektiv / Triller / Shovqin",
+      "subtitle": "Fair o'yin, maslahatlar va yolg'on ma'lumotlar, gumonlanuvchilar tarmog'i, so'roqlar, shubha va vahiy",
+      "typicalVolume": "30 000 - 110 000 so'z"
+    },
+    "interactive_rpg": {
+      "title": "Interaktiv hikoya / RPG / Kvestlar",
+      "subtitle": "Tarmoqlar va to'siqlar, cheklangan holat mashinalari, atrof-muhit haqida hikoya qilish va barjalar",
+      "typicalVolume": "15 000 - 250 000+ so'zlar"
     }
   },
   "scopes": {
@@ -109,8 +119,8 @@
     "full_massive": {
       "title": "To'liq kurs",
       "badge": "Maksimal",
-      "subtitle": "Hunarmandchilikning eng keng qamrovli ensiklopediyasi: barcha 18 modul va eng nozik tafsilotlarigacha chuqurlashtirilgan formatdagi mutaxassislik kursi",
-      "description": "Barcha 19 modul, maksimal chuqurlik, bo'lim va lug'at viktorinalari, kengaytirilgan taqsimotlar va amaliy mashg'ulotlar."
+      "subtitle": "Hunarmandchilikning eng to'liq ensiklopediyasi: barcha 24 modul + eng kichik tafsilotlargacha maxsus kurs formati",
+      "description": "Barcha 25 modul, maksimal chuqurlik, bo'limlar va atamalar bo'yicha testlar, intensiv tahlil va amaliyot."
     },
     "partial": {
       "badge": "Modulli",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Modul 19. Narratologiya, fokalizatsiya va diegesis",
+      "subtitle": "Jerar Genettening aniq apparati: kim gapiradi, kim hikoyaning darajalari qanday tartibga solinganini ko'radi, noto'g'ri nutq va vaqt",
+      "badge": "Narratologiya",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Diegetik darajalar: ekstra-, intra- va metadiegez",
+          "summary": "O'quvchi o'z nuqtai nazarini yo'qotmasligi uchun hikoyani qanday qilib xavfsiz tarzda hikoya ichiga joylashtirish kerak (ramka hikoyasi, kundaliklar, dunyodagi afsonalar).",
+          "coreIdea": {
+            "idea": "Hikoya darajasi hikoya qiluvchining tasvirlanayotgan dunyodan tashqarida (ekstradiegetik), uning ichida qahramon (intradiegetik) yoki o'rnatilgan hikoyani (metadiegetik) aytib berishini belgilaydi.",
+            "whyThisWay": "Darajalarning aniq chegarasi chuqurlik va stereoskopiklikni beradi - o'quvchi har bir qatlam kimning xotirasi yoki prizmasi rang berishini tushunadi.",
+            "whyNotOther": "Aniq kirish va chiqish belgilarisiz darajalarni aralashtirish orqali o'quvchi asosiy syujetda kim gapirayotgani va qaysi voqea haqiqat ekanligi haqida chalkashib ketadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Diegetic darajalar uyali qo'g'irchoq yoki brauzer oynasiga o'xshaydi: tashqi muallifning ramkasi (oynasi) mavjud, uning ichida qahramon olov atrofida hikoya qiladi (tab) va bu hikoyada eski afsona yangraydi (qalqib chiquvchi oyna).",
+            "stepByStep": [
+              "Asosiy chiziqni tuzating (asosiy voqeani kim aytib beradi va ular qaysi vaqtda joylashgan).",
+              "O'rnatilgan hikoyaga kiraverishda aniq o'tishni bering: hikoya qiluvchining ishorasi, paragrafning chegarasi, ritm yoki fe'l zamonining o'zgarishi.",
+              "Pastki qatlamning funktsiyasiga e'tibor bering: o'tmishni tushuntiradi, oynada asosiy mavzuni aks ettiradi yoki umidlarni chalkashtirib yuboradi.",
+              "Chiqishda o'quvchini qisqa jismoniy tafsilot bilan tashqi ramkaga qaytarishni unutmang (\"kuygan jurnal kulga qulab tushdi\")."
+            ],
+            "selfDiagnostic": "Bobda har bir xotiraga, xatga yoki boshqa birovning hikoyasiga o'tishni rangli chiziqlar bilan belgilang: agar o'quvchi kim gapirayotganini tushunish uchun xatboshini qayta o'qishi kerak bo'lsa, chiziq xiralashgan.",
+            "quickDrill": "150 so'zdan iborat mini-sahnani yozing: ikki kishi poezdni kutmoqda (tashqi kadr), biri bolaligidagi voqeani (uyalangan daraja) va stansiya hushtagining o'tkir ovozi ularni qaytarib beradi."
+          },
+          "sections": [
+            {
+              "heading": "Jerar Genettega ko'ra uch daraja",
+              "body": [
+                "Digesis kontseptsiyasi (tarixning fazoviy-vaqt olamining yig'indisi) ovozning qayerdan kelganini aniq ajratishga imkon beradi:"
+              ],
+              "bullets": [
+                "Ekstradiegetik daraja: asosiy hikoya doirasidan tashqaridagi asosiy hikoyachi (klassik muallifning ovozi yoki o'quvchiga qaratilgan kundalik).",
+                "Intradiegetik (diegetik) daraja: Dunyodagi hikoya qiluvchining o'zi hikoyani boshqa qahramon bilan baham ko'radigan qahramondir.",
+                "Metadiegetik (gipodiegetik) daraja: hikoya ichidagi hikoya (masal, tush, qahramon hikoyasi ichidagi arxiv hujjati)."
+              ]
+            },
+            {
+              "heading": "Ramka effekti",
+              "body": [
+                "O'rnatilgan hikoya deyarli hech qachon ekspozitsiyani takrorlamasligi kerak. Kuchli ichki hikoya yoki hikoyachining pozitsiyasi (tematik qarama-qarshilik) bilan bahslashadi yoki asosiy sahnada tinglovchilar o'rtasidagi munosabatlarni o'zgartiradi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Xira o'tish va toza ramka qaytishi",
+              "before": "Butrus bobosi eski tegirmon haqida gapirganini esladi va u erda bir marta o'g'lini yo'qotgan temirchi yashagan, keyin bobo jim bo'lib qoldi va bo'ron kuchayib ketdi.",
+              "after": "\"Bobom tegirmonga kelmagan\", dedi Piter. U gugurtni olib, asta-sekin yarmini sindirdi. \"U aytdi: 1947 yilning qishida temirchining o'g'li muz ostiga tushib qoldi. G'ildiragi haliyam g'ijirlayapti, deyishadi, daryo yo'qolganiga ko'p bo'lsa ham. Gugurt yorilib ketdi. Vagon oynasidan tashqarida mufta xirillab ketdi.",
+              "why": "Darajaning o'zgarishi ishora, gugurt bilan harakat va vagonga qaytib kelganda ovozning aks-sadosi bilan ta'kidlanadi - qatlamlar bir-biriga yopishmaydi."
+            }
+          ],
+          "mistakes": [
+            "Asosiy kadrga tinglovchining reaktsiyasisiz uch sahifali afsonani kiriting.",
+            "Ichki hikoyadan chiqishda fe'l zamonini yo'qoting."
+          ],
+          "cheatsheet": [
+            "Ekstradiegez - tashqi hikoya; intradiegez - qahramon dunyo ichida aytadi; metadiegez - tarix ichidagi tarix.",
+            "Har bir darajadagi o'tish uchun kirishda aniq signal va chiqishda armatura kerak bo'ladi."
+          ],
+          "checklist": [
+            "Men bobning har bir bo'limi qanday dietik darajada sodir bo'lishini bilaman",
+            "Ichki hikoyaga kirish va chiqish ritm yoki jismoniy tafsilot bilan belgilanadi",
+            "O'rnatilgan hikoya qahramonlarning asosiy sahnadagi munosabatlariga ta'sir qiladi"
+          ],
+          "exercise": {
+            "title": "Ikki pastki hikoya",
+            "prompt": "Qahramon o'z aybini yashirish uchun birovning qisqa hikoyasini aytib beradigan sahna (200-300 so'z) yozing."
+          },
+          "quiz": {
+            "question": "Narratologiyada asosiy syujet doirasida bir qahramon ikkinchisiga aytib beradigan voqea qanday nomlanadi?",
+            "options": [
+              "Nolinchi fokalizatsiya",
+              "Hikoyaning metadiegetik (ichiga joylashtirilgan) darajasi",
+              "Sintaktik parallelizm"
+            ],
+            "explanation": "Qahramonning allaqachon davom etayotgan hikoyasiga kiritilgan hikoya metadiegetik (gipodiegetik) darajaga tegishli."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Fokalizatsiya: \"kim gapiradi\" va \"kim ko'radi\" o'rtasidagi farq",
+          "summary": "Genette fokalizatsiyasining uchta rejimi - nol (hamma narsani biluvchi), ichki (qahramonning ko'zi bilan) va tashqi (tashqaridan kamera) - va vazifa uchun optikani tanlash.",
+          "coreIdea": {
+            "idea": "Ovoz (gapiruvchi: 1 yoki 3-shaxs) va fokalizatsiya (faktlarni idrok etadigan va biladigan) ikkita mustaqil kalitdir.",
+            "whyThisWay": "Ovoz va idrok nuqtasini ajratib, siz \"boshdan sakrash\" dan qochasiz va o'quvchi qancha sirlarni bilishini aniq o'lchaysiz.",
+            "whyNotOther": "Muallif 3-shaxsni xatboshi o'rtasida istalgan personajning fikrlariga qarash huquqi bilan chalkashtirib yuborsa, mavjudlik illyuziyasi qulab tushadi va keskinlik yo'qoladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ovoz naushniklardagi karnay, fokalizatsiya esa kamera linzalaridir. Diktor \"u\" (3-shahs) deyishi mumkin, ammo kamera bitta qahramonning yelkasiga mahkam bog'langan va faqat unga ko'rinadigan narsalarni ko'radi.",
+            "stepByStep": [
+              "Bobning shartnomasini aniqlang: nol (hamma narsani biluvchi ko'proq qahramonlarni biladi), ichki (bitta qahramonning bilimiga teng) yoki tashqi (kamera kamroq qahramonlarni biladi).",
+              "Ichki fokalizatsiya rejimida pastki turni tanlang: sobit (butun kitob uchun bitta qahramon), o'zgaruvchan (bo'limlar bo'ylab turli qahramonlar) yoki ko'p (bir nechta qahramonlar ko'zi bilan bir voqea).",
+              "Fokal qahramon o'sha paytda ko'ra olmagan, eshitmagan yoki bilmagan har qanday ma'lumotni kesib tashlang (masalan, ko'zgusiz o'z ko'zining rangi).",
+              "Kommutatsiya ritmini tekshiring: o'zgaruvchan fokalizatsiyada idrok tashuvchini faqat aniq ajratuvchi yoki yangi bobda o'zgartiring."
+            ],
+            "selfDiagnostic": "Bir sahnada barcha bilim va sezgi fe'llarining (\"tushunilgan\", \"hissi\", \"o'ylagan\") tagini chizing. Agar bitta xatboshida ular ikki xil belgiga tegishli bo'lsa, beixtiyor \"bosh sakrash\" sodir bo'ldi.",
+            "quickDrill": "Xuddi shu lahzani tasvirlab bering - odam kafega kiradi va boshqa birovning soyabonini oladi - ikkita versiyada: qat'iy tashqi fokalizatsiya (faqat kamera) va ichki (soyabonning chalkashib ketgan egasining ko'zi bilan)."
+          },
+          "sections": [
+            {
+              "heading": "Fokalizatsiyaning uch turi",
+              "body": [
+                "Hikoyachining qahramon haqidagi bilimlari hajmi bo'yicha bo'linish:"
+              ],
+              "bullets": [
+                "Nolinchi fokalizatsiya (Hikoyachi > Qahramon): Klassik hamma narsani bilish; o'tmish va kelajak barcha odamlarning motivlarini biladi.",
+                "Ichki fokalizatsiya (Hikoyachi = Qahramon): Qahramonning ongiga cheklangan idrok - qat'iy, o'zgaruvchan yoki ko'p.",
+                "Tashqi fokalizatsiya (Narrator < Qahramon): ob'ektiv \"kamera\"; faqat fikrlarga kirish imkoni bo'lmagan harakatlar, pozitsiyalar va so'zlarni yozib oladi."
+              ]
+            },
+            {
+              "heading": "Qaysi optika qachon kuchliroq?",
+              "body": [
+                "Ichki fokalizatsiya maksimal empatiyani keltirib chiqaradi va sirli detektiv uchun qulaydir (o'quvchi detektiv bilan birga xato qiladi). Tashqi fokalizatsiya cheklangan nasr va harakat o'zi uchun gapirishi kerak bo'lgan sahnalar uchun idealdir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bosh sakrash va sof ichki fokalizatsiya",
+              "before": "Mark Elis hamma narsani kechirganiga ishonib, kalitni stolga qo'ydi. Ammo Elis allaqachon yashirincha tongda ketishga qaror qilgan va bu kalitdan nafratlangan edi.",
+              "after": "Mark kalitni stolga qo'ydi. Elis metallga ham qaramadi - u koridorda ilgari ko'rmagan sayohat sumkasini ehtiyotkorlik bilan yopib qo'ydi.",
+              "why": "Biz qat'iy Markning ko'z o'ngida qolamiz, lekin o'quvchi bezovta qiluvchi xulosani to'g'ridan-to'g'ri tushuntirishdan ko'ra sumka orqali aniqroq o'qiydi."
+            }
+          ],
+          "mistakes": [
+            "Tasodifiy suhbat o'rtasida birovning boshidan suhbatdoshning boshiga sakrab tushadi.",
+            "Fokal qahramonning yuz ifodasini, go'yo u o'zini tashqaridan ko'rgandek tasvirlang."
+          ],
+          "cheatsheet": [
+            "Nol: hikoya qiluvchi ko'proq narsani biladi. Ichki: xuddi shunday. Tashqi: kichikroq (faqat kamera uchun).",
+            "Voqea joyida yoki bo'lim chegarasida ichki fokalizatsiyani o'zgartiring."
+          ],
+          "checklist": [
+            "Har bir sahnada aynan bitta fokalizatsiya rejimi tanlangan",
+            "Bir paragrafda fikrlar faqat bitta fokusli xarakterga tegishli",
+            "Hech bir tafsilot tanlangan qahramonning jismoniy ko'rish burchagini buzmaydi"
+          ],
+          "exercise": {
+            "title": "Ob'ektiv sinovi",
+            "prompt": "Har qanday dialogingizni (150-250 so'z) tashqi fokalizatsiyada qayta yozing - faqat imo-ishoralar, pauzalar va mulohazalarni qoldirib, fikrlar va his-tuyg'ularning barcha fe'llarini olib tashlang."
+          },
+          "quiz": {
+            "question": "Tashqi fokalizatsiya ichki fokalizatsiyadan nimasi bilan farq qiladi?",
+            "options": [
+              "Tashqi har doim hozirgi zamonda yoziladi",
+              "Tashqi fokalizatsiya bilan hikoyachi qahramonni tashqi tomondan, kamera kabi, uning fikrlariga kirish imkonisiz tasvirlaydi.",
+              "Tashqi faqat birinchi shaxsda mumkin"
+            ],
+            "explanation": "Tashqi fokalizatsiya bilan hikoyachi xarakterni kamroq biladi: faqat harakatlar, pozalar, tovushlar va so'zlar ko'rinadi."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Bepul bilvosita nutq",
+          "summary": "Qahramonning intonatsiyasi, so'z boyligi va his-tuyg'ularini uchinchi shaxsga \"u o'ylagan\" og'ir bog'lanishlarsiz qanday qilib muammosiz kiritish mumkin.",
+          "coreIdea": {
+            "idea": "Noto'g'ri to'g'ridan-to'g'ri nutq (IDS) uchinchi shaxs va o'tgan zamon grammatikasini saqlab qoladi, lekin xarakterning lug'atini, noto'g'ri qarashlarini va savollarini butunlay o'zlashtiradi.",
+            "whyThisWay": "NPR muallif va qahramon o'rtasidagi devorni olib tashlaydi: o'quvchi bir vaqtning o'zida qahramonni ob'ektiv ko'radi va uning ongining tirik zarbasini eshitadi.",
+            "whyNotOther": "\"U shunday deb o'ylagan ...\", \"u his qildi ...\" kabi filtrlardan ortiqcha foydalanish iboralarni uzaytiradi va masofani yaratadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "To'g'ridan-to'g'ri nutq - tirnoq ichidagi tirnoq; bilvosita - quruq tergovchi hisoboti; NPR - bu hikoyachi bir soniya qahramonning ko'zoynagini kiyib, o'z so'zlari bilan dunyoni sharhlay boshlaydi.",
+            "stepByStep": [
+              "Qo'shtirnoq ichida to'g'ridan-to'g'ri fikrni yoki qoralamangizda \"u shunday deb o'ylagan ...\" konstruktsiyasini qidiring.",
+              "Qo'shtirnoq va kirish fe'lini olib tashlang (\"fikr\", \"his qildim\", \"tushundim\").",
+              "Olmoshlarni 3-shaxsga (“I” → “u/she”) tarjima qiling, qahramonning savollari, so‘zlari va so‘zlarini saqlang.",
+              "Paragrafni ovoz chiqarib o'qing: muallifning iborasi va qahramonning ovozi o'rtasidagi o'tish muammosiz bo'lishi kerak."
+            ],
+            "selfDiagnostic": "Ikki qo'shni jumlani solishtiring: muallifning satrida ushbu qahramonning xarakteri - uning kasbi, yoshi, g'azabi hidlanadimi? Agar u barcha belgilar uchun bir xil bo'lsa, CPD hali yoqilmagan.",
+            "quickDrill": "\"U shunday deb o'ylagan ...\" bilan uchta iborani bilvosita nutqqa aylantiring, qahramonning nutqiga professional yoki kundalik ohang qo'shing."
+          },
+          "sections": [
+            {
+              "heading": "Fikrni etkazishning uchta usuli",
+              "body": [
+                "Har bir variantning zichligi va masofasini solishtiring:"
+              ],
+              "bullets": [
+                "To'g'ridan-to'g'ri fikr: \"Men yo'qoldim\", deb o'yladi u. \"Qarzni endi qanday to'lash kerak?\" (ramkani tozalash, pauza).",
+                "Bilvosita nutq: \"U yo'qolgan deb o'yladi va qarzni qanday qaytarishni bilmadi\" (maksimal masofa, quruq).",
+                "Noto'g'ri so'zlash (IDS): \"U g'oyib bo'ldi. Va endi ayting-chi, qarzni qanday to'lashimiz mumkin?\" (yaqinlik + ritm)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Masofaviy takrorlash va CPD",
+              "before": "Anna mehmonlarga qaradi va ular uning ishini umuman hurmat qilmasliklarini va juda erta kelishlarini o'yladi.",
+              "after": "Mehmonlar, albatta, qirq daqiqa oldin yetib kelishdi. Ehtimol, ular kek o'z-o'zidan pishadi va dasturxon o'zini silliq qiladi deb o'ylashgan.",
+              "why": "\"Albatta\", \"tortib ketdi\" so'zlari va istehzoli haqorat Annaning g'azablangan ongiga \"u o'ylamasdan\" darhol kirib boradi."
+            }
+          ],
+          "mistakes": [
+            "Noto'g'ri nutqni qahramon bilmagan boshqa birovning lug'ati bilan aralashtiramiz.",
+            "CPD taklifidan oldin \"u buni tushundi\" qo'shimchasini qoldiring."
+          ],
+          "cheatsheet": [
+            "Grammatika: 3-shaxs (u). Intonatsiya va lug'at: 1-shaxs (qahramon ovozi).",
+            "Iqtisodiy daqiqalarda qo'shtirnoq va kirish \"fikr / his\" ni olib tashlang."
+          ],
+          "checklist": [
+            "Asosiy nuqtalarda keraksiz filtr fe'llari (\"fikr\", \"ko'rdim\") olib tashlandi",
+            "Paragrafdagi lug'at ushbu belgining yoshi va xarakteriga mos keladi",
+            "Grammatik zamon va shaxs izchilligicha qoladi"
+          ],
+          "exercise": {
+            "title": "CPD ga o'tish",
+            "prompt": "120–180 so'zdan iborat xatboshini yozing, unda kamtarin buxgalter va ishtiyoqli aktyor bir xil eski uyni faqat CPD orqali baholaydilar."
+          },
+          "quiz": {
+            "question": "Noto'g'ri to'g'ridan-to'g'ri nutqni nima tasvirlaydi?",
+            "options": [
+              "Chiziqsiz har qanday dialog qatori",
+              "Kirish so'zlari va qo'shtirnoqsiz qahramonning lug'ati, intonatsiyasi va bahosini qabul qiladigan 3-shaxsdagi hikoya.",
+              "Kursivdagi so'zma-so'z kundalik iqtibos"
+            ],
+            "explanation": "NPR hikoya qiluvchining tashqi grammatikasini (3-shaxs, o'tgan zamon) xarakterning tirik ichki nutqi bilan bog'laydi."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Hikoya vaqti: tartib, davomiylik va chastota",
+          "summary": "Anaxroniyalarni (analepsis va prolepsis), namoyish qilish tezligini (sahna, xulosa, ellips, pauza) va hodisalarni takrorlashni nazorat qilish.",
+          "coreIdea": {
+            "idea": "Syujet (syujet) vaqti va matn vaqti deyarli hech qachon bir-biriga to‘g‘ri kelmaydi – ular orasidagi farq lahzaning ritmini, sirini va vaznini yaratadi.",
+            "whyThisWay": "Ellips, xulosa, sahna va pauza o'rtasidagi ongli tanlov sizga bir yilni 3 sahifada yashashga va tanlovning 10 soniyasini bobga cho'zishga imkon beradi.",
+            "whyNotOther": "Agar siz hamma narsani bir xil tezlikda aytsangiz (\"ertalab uyg'ondim, keyin ketdim ...\"), muhim burilishlar kundalik shovqinga botib ketadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Muallif qo'lida tahrirlash konsolini ushlab turibdi: ellips - yillar davomida yopishtirish; rezyume - oldinga tez; sahna - real vaqt; pauza - bitta muhim tafsilotda ramkani muzlatish.",
+            "stepByStep": [
+              "Buyurtmani tekshiring: fleshbek (analepsis) hozir kerakmi yoki faktni bitta iborada to'qish mumkinmi? Agar siz kelajakka ishora (prolepsis) ishlatsangiz, \"bu qanday qilib paydo bo'ldi?\" Degan savolni bering.",
+              "Davomiylikni ahamiyatiga moslang: bo'sh ish tartibini ellips yoki xulosa bilan siqib chiqaring va to'liq sahna bilan ziddiyat lahzasini ko'rsating.",
+              "Chastotani kuzatib boring: kundalik hayotni takroriy takrorlashni tasvirlab bering (\"har juma kuni u do'konni yopdi\") va odatning buzilishini alohida ta'kidlang (o'sha juma kuni kalit buzildi\")."
+            ],
+            "selfDiagnostic": "Bob paragraflarini S (sahna), P (xulosa), E (ellips), P (pauza) harflari bilan belgilang. Agar ketma-ket ikkita sahifa faqat P bilan belgilangan bo'lsa, hikoya ko'rsatilmaydi, qayta hikoya qilinadi.",
+            "quickDrill": "Qahramon hayotining bir yilini 2 jumlaga (xulosa), 5 yilga sakrab (ellips) va keyin 8 ta jumla (sahna) ustida 15 soniya noqulay suhbatni ko'rsating."
+          },
+          "sections": [
+            {
+              "heading": "Genettega ko'ra uch vaqt o'qi",
+              "body": [
+                "Matndagi to'liq vaqtni boshqarish matritsasi:"
+              ],
+              "bullets": [
+                "Buyurtma: analepsis (orqaga qarash / orqaga qaytish) va prolepsis (oldinga qarash / kutish).",
+                "Davomiyligi: ellips (o'tkazib yuborish), xulosa (siqilish), sahna (≈1:1 hayot bilan), pauza (tasvir/fikr uchun syujetni to'xtatish).",
+                "Chastotasi: yakkalik (bitta voqea haqida bir marta), iterativ (bir marta muntazam odat haqida), repetisiya (bitta hal qiluvchi voqea haqida bir necha marta)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Monoton xulosa va takrorlash va sahna o'rtasidagi kontrast",
+              "before": "Bir yil davomida u iskala tomon borib, suvga qaradi. Bir kuni kechqurun bir ayol unga yaqinlashib, kimni kutayotganini so'radi.",
+              "after": "Har yakshanba kuni soat oltilarda u iskala chetiga o'tirib, olma tozalardi. Peel har doim spiralda suvga tushdi. Noyabr oyining birinchi yakshanbasida pichoq sirg'alib ketdi: ayolning rezina etiklari uning etiklari yonida to'xtadi.",
+              "why": "Odat bir iterativ zarbada namoyon bo'ladi va bitta hodisa ritmning keskin buzilishi kabi uni buzadi."
+            }
+          ],
+          "mistakes": [
+            "O'quvchi hozirgi qahramonga qiziqish uyg'otmasdan oldin birinchi sahifaga fleshbekni qo'ying.",
+            "Dramatik ma'nosiz uzoq tavsiflovchi pauza bilan klimatik sahnani to'xtatish."
+          ],
+          "cheatsheet": [
+            "Analepsis - orqaga; prolepsis - oldinga.",
+            "Ellipsis → Xulosa → Sahna → Pauza: hikoyani tezlashtirish va sekinlashtirish."
+          ],
+          "checklist": [
+            "Klimaks quruq hikoya sifatida emas, balki sahna (1:1) sifatida berilgan",
+            "Flashback o'quvchi allaqachon bergan savolga javob beradi.",
+            "Kundalik takrorlashlar bitta ekspressiv iterativ paragrafga siqiladi"
+          ],
+          "exercise": {
+            "title": "Tahrirlash paneli",
+            "prompt": "Yakuniy jumlada navbatma-navbat takrorlanuvchi paragraf, keskin tanaffus (sahna) va bitta aniq prolepsisdan foydalanib, 200 so'zli asar yozing."
+          },
+          "quiz": {
+            "question": "Qaysi usul ko'p marta takrorlangan harakatni bitta ta'rifga siqib chiqaradi (\"har chorshanba kuni u tushda keldi\")?",
+            "options": [
+              "Prolepsis",
+              "Iterativ hikoya qilish",
+              "Tashqi fokalizatsiya"
+            ],
+            "explanation": "Iterativ rejim muntazam ravishda takrorlanadigan harakat haqida bir marta aytib beradi - bu tovushni tejaydi va odat tusiga kirmasligi uchun fon yaratadi."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Modul 20. Ritorika, mantiq va ishontirish",
+      "subtitle": "Aristotel (ethos, pathos, logos), entimema, Tulminning argumentatsiya modeli va matnni mantiqiy xatolardan himoya qilish.",
+      "badge": "Ritorika",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Aristotel triadasi: Etos, Patos va Logos",
+          "summary": "Qanday qilib bir vaqtning o'zida muallifga bo'lgan ishonchga, jonli tuyg'uga va temir mantiqqa tayanish - baland ovozda manipulyatsiyasiz.",
+          "coreIdea": {
+            "idea": "Kuchli ishonarli yozuv uchta ustunga tayanadi: Ethos (nima uchun sizga ishonish mumkin), Logos (nima uchun dalillar asosli) va Patos (o'quvchi nima uchun g'amxo'rlik qiladi).",
+            "whyThisWay": "Agar tayanchlardan biri etishmayotgan bo'lsa, matn parchalanadi: yalang'och logotiplar sizni uyquga olib keladi, yalang'och patos manipulyatsiyaga o'xshaydi va argumentsiz axloq maqtanishga o'xshaydi.",
+            "whyNotOther": "Mualliflar tezisni faqat katta so'zlardan yoki aksincha, tirik o'quvchini unutib, quruq raqamlar jadvalidan foydalanib ko'rishga harakat qilishadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Uch oyoqli tabureni tasavvur qiling. Logos - oyoqli kuchli daraxt; Etos - uni yig'gan ustaning barqarorligi; Patos - bu odam hatto bu kursida o'tirishni xohlashining sababi.",
+            "stepByStep": [
+              "Ethosni tekshiring: Qobiliyatni ko'rsating, manbalarga halol murojaat qiling va o'z pozitsiyangizning cheklovlarini xotirjam tan oling.",
+              "Logotip yarating: asosiy tezisni faktlar, ma'lumotlar va aniq sabab-ta'sir ko'prigi bilan bog'lang.",
+              "Patosni ma'lum bir inson hikoyasi yoki aniq qoziq orqali - histerik undovlarsiz qo'shing."
+            ],
+            "selfDiagnostic": "Maqola yoki insho loyihasini uchta omil bo'yicha baholang: unda kamida bitta tasdiqlangan fakt (Logos), boshqa birovning argumentini tan olish (Ethos) va qoziqning o'ziga xos tasviri (Pathos) mavjudmi?",
+            "quickDrill": "\"Shahar parklari nima uchun kerak\" mavzusida 3 ta qisqa paragraf yozing: birinchisi faqat Logos orqali, ikkinchisi Ethos orqali, uchinchisi Patos orqali va keyin ularni bitta paragrafga birlashtiring."
+          },
+          "sections": [
+            {
+              "heading": "Qanday qilib uchta ustun bir-birini mustahkamlaydi",
+              "body": [
+                "Dalil matnidagi rollarni to'g'ri taqsimlash:"
+              ],
+              "bullets": [
+                "Ethos (hokimiyat va yaxlitlik): shaffof manbalar, haqoratlar yo'q, toza sintaksis.",
+                "Logotiplar (mantiq): tekshirilishi mumkin bo'lgan ma'lumotlar, sof analogiyalar, to'g'ri sabab-oqibat munosabatlari.",
+                "Patos (ahamiyati): mavhum shiorlar o'rniga ma'lum bir shaxs, sahna yoki harakatsizlik qiymati."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Shior va triada balansi",
+              "before": "Dahshatli tirbandliklar go'zal shahrimizni butunlay o'ldiradi! Har bir halol odam buni to'xtatishi kerak!",
+              "after": "Shahar transport hisobotiga ko'ra, haydovchilar kuniga 40 daqiqaga yaqin vaqtini tirbandlik vaqtida tirbandlikda o'tkazishadi. Men o'n yil davomida avtobus yo'nalishlarini loyihalashtiraman va men bir narsani ko'rmoqdaman: ajratilgan yo'lak oilani haftada ikki oqshom bolalar bilan qutqarganda, elkaning kengligi haqidagi bahs o'z-o'zidan hal qilinadi.",
+              "why": "Ma'lumotlar (Logos) va amaliyotning tinch tajribasi (Ethos) va bolalar bilan kechki jonli tasvir (Pafos) mavjud."
+            }
+          ],
+          "mistakes": [
+            "Logotiplarni baland ovozli epitetlar bilan almashtiring (\"halokatli\", \"hamma uchun ravshan\").",
+            "Raqiblarni mensimaslik bilan Etosni buzing."
+          ],
+          "cheatsheet": [
+            "Etos - bu ishonch. Logotip buning isbotidir. Patos - ishtirok etish.",
+            "Eng yaxshi patos undov belgilariga emas, balki aniq tafsilotlarga asoslanadi."
+          ],
+          "checklist": [
+            "Muallif nima uchun mavzu bo'yicha malakali va halol ekanligi aniq",
+            "Asosiy tezis tasdiqlanadigan asoslar bilan tasdiqlangan",
+            "Hissiy urg'u bosimga emas, balki aniq misolga tayanadi"
+          ],
+          "exercise": {
+            "title": "Uch oyoqli tayanch",
+            "prompt": "Qisqa nutq yoki post (180-250 so'z) yozing, bu sizni kundalik odatlardan birini qayta ko'rib chiqishga undaydi, bu aniq Ethos, Logos va Pathosni o'z ichiga oladi."
+          },
+          "quiz": {
+            "question": "Klassik ritorikaning qaysi ustuni muallifning halolligi, malakasi va ishonchliligi uchun javobgardir?",
+            "options": [
+              "Patos",
+              "Etos",
+              "Allegoriya"
+            ],
+            "explanation": "Ethos xarakter, manbalarning shaffofligi va taqdimotning halolligi orqali tomoshabinlar ishonchini mustahkamlaydi."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Entimema: aytilmagan xabarning kuchi",
+          "summary": "Nima uchun o'quvchi mantiqiy aloqani o'zi ongida tugatgan dalil bilan rozi bo'lishga ko'proq tayyor.",
+          "coreIdea": {
+            "idea": "Entimema - siqilgan sillogizm bo'lib, unda o'quvchi o'z fikrini o'zi yakunlashiga imkon berish uchun bitta umumiy asos tushiriladi.",
+            "whyThisWay": "Inson aniq bir qadamni aqlan yakunlasa, xulosa o'zining kashfiyoti kabi his qiladi va matn ixcham va shijoatli bo'ladi.",
+            "whyNotOther": "Har bir haqiqatni (\"barcha odamlar sog'lom bo'lishni xohlaydi ...\") yozish zerikarli tuyuladi, sur'atni sekinlashtiradi va va'z qilishni his qiladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "To'liq sillogizm hazilga o'xshaydi, uni muallif darhol chaynadi. Entimema kichik mantiqiy ko'prikni qoldiradi - o'quvchining miyasi bir soniya ichida uning ustidan sakrab o'tadi va o'z aql-zakovatidan quvonadi.",
+            "stepByStep": [
+              "To'liq dalilni yozing: umumiy asos + alohida fakt + xulosa.",
+              "Tomoshabinlar haqiqatan ham umumiy fikrga rozi ekanligini tekshiring.",
+              "Agar rozi bo'lsangiz, o'tkir fakt va xulosani qoldirib, umumiy asosni olib tashlang.",
+              "Agar siz rozi EMAS bo'lsangiz, binoni tark eting va uni alohida isbotlang, aks holda siz mantiqiy muvaffaqiyatsizlikka uchraysiz."
+            ],
+            "selfDiagnostic": "Maqolaning eng aniq iborasini ko'rib chiqing: yashirin xabarni tiklash. Neytral skeptik u bilan argumentsiz rozi bo'ladimi? Agar yo'q bo'lsa, uni yashirib bo'lmaydi.",
+            "quickDrill": "Ikkita zerikarli sillogizmni oling va aniqlikni yo'qotmasdan har birini bitta baquvvat entimemaga siqib chiqing."
+          },
+          "sections": [
+            {
+              "heading": "Yashirin xatodan ehtiyot bo'ling",
+              "body": [
+                "Entimema faqat o'tkazib yuborilgan asos to'g'ri bo'lsa va o'quvchi tomonidan baham ko'rilganda halol ishlaydi. Targ'ibot va yomon insholarda entimemlar ko'pincha munozarali yoki noto'g'ri taxminni yashirishadi, ular sinovdan o'tganda darhol parchalanadi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Zerikarli sillogizm va entimema",
+              "before": "Kuchlanishning oldini olishga yordam beradigan har qanday narsa jamoaga kiritilishi kerak. Juma kunlari qisqa uchrashuvlar charchashning oldini olishga yordam beradi. Shuning uchun biz juma kunlari qisqa uchrashuvlarni joriy qilishimiz kerak.",
+              "after": "Biz juma kunlari yig'ilishlarni o'n besh daqiqaga qisqartiramiz - aks holda yozga kelib jamoaning ko'zlari charchab qoladi.",
+              "why": "Yo'qolgan asos (\"jamoaning charchashi qabul qilinishi mumkin emas\") hamma uchun ravshan, shuning uchun bu ibora uyga aniq va ravshan tushadi."
+            }
+          ],
+          "mistakes": [
+            "Bahsli tezisni yashirin asosda yashirish va uni o'z-o'zidan ravshan deb o'tkazish."
+          ],
+          "cheatsheet": [
+            "Entimema = aniq umumiy asossiz sillogizm.",
+            "Yashirin paketni skeptikning ko'zi bilan tekshiring."
+          ],
+          "checklist": [
+            "O'quvchiga tushunarli bo'lgan noqulay havolalar olib tashlandi",
+            "To'g'ridan-to'g'ri tekshirish paytida barcha yashirin binolar haqiqiy bo'lib qoladi"
+          ],
+          "exercise": {
+            "title": "Yashirin paketning rentgenogrammasi",
+            "prompt": "3 ta reklama yoki jurnalistik tezislarni yozing va ularning har birining etishmayotgan xabarini yoniga yozing."
+          },
+          "quiz": {
+            "question": "Entimema nima?",
+            "options": [
+              "She’rdagi murakkab ko‘p bosqichli metafora",
+              "Qisqartirilgan sillogizm, unda binolardan biri nazarda tutiladi, lekin baland ovozda aytilmaydi.",
+              "Har bir paragrafning boshida bir xil so'zni takrorlash"
+            ],
+            "explanation": "Entimema umumiy qabul qilingan asosni o'tkazib yuboradi, nutqni qisqartiradi va o'quvchini xulosani tuzishga jalb qiladi."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Stiven Tulminning argumentatsiya modeli",
+          "summary": "Yengilmas argumentning oltita elementi quyidagilardan iborat: tezis, sabablar, kafolat, qo'llab-quvvatlash, rad etish va qarshi argument.",
+          "coreIdea": {
+            "idea": "Haqiqiy hayotda argumentlar kamdan-kam hollarda butunlay \"oq va qora\" bo'ladi - Tulmin modeli sizni mantiqiy ko'prikni, qo'llanilishi chegaralarini va istisnolarni aniq nomlashga majbur qiladi.",
+            "whyThisWay": "Aniq malakalar (\"ko'p hollarda\", \"bo'ysunadi\") va istisnolarni halol muhokama qilish sizning pozitsiyangizni o'ylangan o'quvchi uchun uch baravar ishonchli qiladi.",
+            "whyNotOther": "Agar siz mantiqiy ko'prikni o'tkazib yuborsangiz va qarshi dalillarga faqat sukut bilan javob bersangiz, tanqidchi bitta aniq savol bilan butun matnni osongina yo'q qiladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Agar oddiy nizo atrofida shiorlarni tashlayotgan bo'lsa, u holda Toulmin modeli ko'prikning chizilgan rasmidir: ikkala bank ham ko'rinadi (ma'lumotlar va tezis), ular orasidagi nurning o'zi (tayanch), tayanchlar (qo'llab-quvvatlash) va maksimal yuk (rezervasyonlar va istisnolar) bilan belgi.",
+            "stepByStep": [
+              "Tezisni shakllantirish (da'vo) - siz himoya qilayotgan aniq g'oya.",
+              "Asoslar/ma'lumotlar - faktlar, raqamlar, kuzatuvlarni ilova qiling.",
+              "Ko'prikni yozing (Varrant) - nima uchun aynan shu faktlar tezisga olib keladi; agar kerak bo'lsa, zaxira qo'shing.",
+              "Kvalifikatsiyani qo'shing (Saralash: \"odatda\", \"ehtimol\") va istisno (rad etish: \"agar...\")."
+            ],
+            "selfDiagnostic": "Xayoliy skeptikdan so'rashini so'rang: \"Xo'sh, bu faktlardan qanday xulosa chiqarasiz?\" Agar javob beradigan hech narsa bo'lmasa, kafolat yo'q.",
+            "quickDrill": "Har qanday bahsli ishni yoki ilmiy tezisni 6 qatorga ajrating: Tezis / Sabablar / Ko'prik / Yordam / Rezervasyon / Istisno."
+          },
+          "sections": [
+            {
+              "heading": "Oltita dizayn tafsilotlari",
+              "body": [
+                "Har qanday tahliliy insho, maqola yoki taqdimot uchun nazorat roʻyxati:"
+              ],
+              "bullets": [
+                "Tezis (da'vo): siz da'vo qilayotgan narsa.",
+                "Asoslar: qo'llab-quvvatlash uchun faktlar va ma'lumotlar.",
+                "Ko'prik (Varrant): sabablarni tezis bilan bog'laydigan mantiqiy qoida.",
+                "Qo'llab-quvvatlash: ko'prikning o'zi haqida qo'shimcha dalillar.",
+                "Sifatlovchi: aniqlik o'lchovi (\"ko'pincha\", \"teng sharoitlarda\").",
+                "Rad etish / istisno (rad etish): tezis ishlashni to'xtatgan holatlar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Toulminga ko'ra kategorik tezis va argument",
+              "before": "Masofaviy ish har doim kompaniyalarning samaradorligini oshiradi.",
+              "after": "Aniq maqsadlarga ega bo'lgan loyihalar uchun (ogohlantirish), gibrid formatga o'tish aylanmani kamaytiradi va diqqatni (tezisni) saqlaydi, chunki sayohat vaqti va spontan uchrashuvlar qisqaradi (poydevorlar va ko'prik). Istisno - tez-tez yuzma-yuz tajribalar o'tkazadigan jamoalar va o'rganish bosqichida yangi kelganlar (istisno).",
+              "why": "Kategorik \"har doim\" ni himoya qilishning iloji yo'q, ammo shartli va istisnoli aniq formula har qanday sinovga bardosh beradi."
+            }
+          ],
+          "mistakes": [
+            "Analitik matnlarda mutlaq so'zlarni (\"har doim\", \"hech qachon\", \"barchasi\") suiiste'mol qiling.",
+            "Aniq istisnolarni e'tiborsiz qoldirib, zaif aloqani yashirish."
+          ],
+          "cheatsheet": [
+            "Tezis + Sabablar + Ko'prik + Yordam + Rad etish + Istisno.",
+            "To'g'riligingiz chegaralarini ko'rsatib, siz tanqidchini oldindan qurolsizlantirasiz."
+          ],
+          "checklist": [
+            "Ma'lumotlar va chiqish o'rtasidagi mantiqiy aloqa ko'rsatilgan (Kafolat)",
+            "Asossiz mutlaq umumlashtirishlar olib tashlandi",
+            "Kamida bitta haqiqiy istisno yoki cheklov qayd etilgan"
+          ],
+          "exercise": {
+            "title": "Toulmin bo'yicha yig'ilish",
+            "prompt": "Toulmin modelining barcha elementlarini aniq o'z ichiga olgan har qanday bahsli g'oyani himoya qiluvchi bitta zich paragraf (120–180 so'z) yozing."
+          },
+          "quiz": {
+            "question": "Tulmin modelida \"mantiqiy ko'prik\" (Varrant) nima deb ataladi?",
+            "options": [
+              "Maqolaning boshida chiroyli kirish iqtibos.",
+              "Berilgan faktlar nima uchun ushbu tezisni tasdiqlaganligini tushuntiruvchi printsip yoki qoida",
+              "Harakatga yakuniy chaqiruv"
+            ],
+            "explanation": "Varrant sabablarni (ma'lumotlarni) tezis bilan bog'laydi va skeptikning \"nega bu sizning xulosangizga olib keladi?\" Degan savoliga javob beradi."
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Mantiqiy xatolar va sofizmga qarshi himoya",
+          "summary": "Biz somon odamlarni, noto'g'ri dilemmalarni, post hoc xatolarni va tezisni boshqalarning va o'z qoralamalarimizda tezda aniqlashni o'rganamiz.",
+          "coreIdea": {
+            "idea": "Hatto bitta aniq mantiqiy xato o'n sahifalik kuchli faktlarni bekor qiladi, chunki u muallifning ishonchini (Ethos) yo'q qiladi.",
+            "whyThisWay": "Oddiy tuzoqlarni bilib, siz halollik uchun o'z dalillaringizni tekshirasiz va zaif e'tirozlarni xotirjamlik bilan tahlil qilasiz.",
+            "whyNotOther": "Raqibning karikatura versiyasi bilan bahslar yoki \"natijadan keyin\" xulosalari diqqatli o'quvchilar tomonidan osongina tan olinadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Mantiqiy xatolar poydevordagi yoriqlarga o'xshaydi: devorning tashqi tomoni chiroyli tarzda gipslangan bo'lishi mumkin, lekin siz to'g'ri joyga bosishingiz bilanoq, butun argument parchalanadi.",
+            "stepByStep": [
+              "Raqiblaringizning tavsiflarini tekshiring: siz ularning g'oyasining eng kuchli versiyasi (\"po'lat odam\") bilan bahslashyapsizmi yoki soddalashtirilgan karikatura (\"somon odam\") bilanmi?",
+              "Barcha \"A yoki B\" ni kuzatib boring - uchinchi, murosasiz yoki aniqroq variant bormi?",
+              "Sabab-oqibat iboralarini tekshiring: agar B hodisasi A dan keyin sodir bo'lsa, ulanish mexanizmining o'zi isbotlanganmi?"
+            ],
+            "selfDiagnostic": "Qarshi bahs bo'limini qayta o'qing: Agar sizning raqibingiz o'zining so'zlab berilgan argumentini o'qib, \"Men aslida buni nazarda tutmaganman\" desa, siz somon odamga aylangansiz.",
+            "quickDrill": "Loyihalaringizdan birida yoki yaqinda bo'lib o'tgan muhokamada 3 ta bahsli dalillarni toping, mumkin bo'lgan xato turini nomlang va har birini halollik bilan qayta yozing."
+          },
+          "sections": [
+            {
+              "heading": "Matnlarda eng ko'p uchraydigan to'rtta xato",
+              "body": [
+                "Nashrdan oldin o'z-o'zini sinab ko'rish uchun ma'lumotnoma:"
+              ],
+              "bullets": [
+                "Somon odam: rad etishni osonlashtirish uchun birovning fikrlarini absurd haddan tashqari buzib ko'rsatish.",
+                "Noto'g'ri dilemma: barcha variantlarni faqat ikkitasiga sun'iy ravishda qisqartirish (yoki to'liq taqiqlash yoki tartibsizlik).",
+                "Post hoc ergo propter hoc: sabab to'g'risida faqat vaqt ketma-ketligi asosida xulosa qilish (\"tufayli deganidan keyin\").",
+                "Ad hominem: muallifning argumentini o'rganishdan ko'ra, uning xarakteriga yoki kelib chiqishiga hujum qilish."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Soxta dilemma va somon odam va halol tahrir",
+              "before": "Qisqaroq ish haftasi tarafdorlari shunchaki hech kim ishlamasligini va iqtisodiyotning qulashini xohlashadi. Biz yo kuniga o'n soat ishlaymiz yoki kambag'al bo'lamiz.",
+              "after": "To'rt kunlik haftaning argumenti kontsentratsiyaning ortishiga asoslanadi, ammo smenada ishlaydigan tarmoqlar (tibbiyot, transport) uchun xuddi shu jadval qo'shimcha yollashni talab qiladi.",
+              "why": "Multfilm pozitsiyaning kuchli versiyasi va haqiqiy cheklovning ishbilarmon tahlili bilan almashtiriladi."
+            }
+          ],
+          "mistakes": [
+            "Faraz qilaylik, ikkita grafikning mos kelishi avtomatik ravishda sabab bog‘liqligini isbotlaydi."
+          ],
+          "cheatsheet": [
+            "Somon odam · Soxta dilemma · Post hoc · Ad hominem.",
+            "Boshqa birovning argumentining eng kuchli formulasi bilan bahslashing."
+          ],
+          "checklist": [
+            "Oson g'alaba uchun birorta ham raqibning pozitsiyasi buzilmaydi.",
+            "Matnda sun'iy \"hammasi yoki hech narsa\" tanlovi yo'q",
+            "Har bir sabab-oqibat munosabatlari faqat sanalarning tasodifi emas, balki mexanizm bilan tasdiqlangan"
+          ],
+          "exercise": {
+            "title": "Sofizmni qayta yozish",
+            "prompt": "Somon odam, soxta dilemma va post hoc xatosiga 1 tadan misol keltiring, so'ngra halol, mantiqiy jihatdan qat'iy formulani keltiring."
+          },
+          "quiz": {
+            "question": "Muallif raqib pozitsiyasini osonlikcha inkor etish uchun soddalashtirgan va buzib ko‘rsatgan xato qanday nomlanadi?",
+            "options": [
+              "Entimema",
+              "Somon odam",
+              "Analepsi"
+            ],
+            "explanation": "\"Somon odam\" haqiqiy kuchli argumentni qulay karikatura bilan almashtiradi va u bilan bahslashadi."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Modul 21. Komediya, kinoya va satira",
+      "subtitle": "Yolg'onsiz kulish mexanikasi: yaxshi buzuqlik nazariyasi, uchlik qoidasi, dramatik istehzo, vaqt va satira.",
+      "badge": "Komediya",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Yaxshi buzilish nazariyasi (BVT)",
+          "summary": "Piter MakGrou hazilining orqasidagi fan: nima uchun xuddi shu hazil kulgi, zerikish yoki g'azabga sabab bo'ladi.",
+          "coreIdea": {
+            "idea": "Hazil bir vaqtning o'zida ikkita shartning kesishmasida paydo bo'ladi: me'yorning buzilishi (mantiq, odob, kutish), ammo u xavfsiz (yaxshi) sifatida qabul qilinadi.",
+            "whyThisWay": "Ushbu formula yomon hazilni aniq tashxislashda yordam beradi: agar kulgi bo'lmasa, yoki buzilish (zerikarli) yo'q yoki juda og'riqli va o'zini xavfsiz his qilmaydi.",
+            "whyNotOther": "Me'yorni buzmasdan zo'rlangan \"pozitivlik\" sizni uxlab qoldiradi, masofa va haqiqatsiz qattiqqo'llik qo'pollikka aylanadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hazil xuddi qitiqlashga o'xshaydi: bu taqlid qilingan hujum (shaxsiy chegarani buzish), lekin zarar keltirmaydigan (xavfsizlik). Hech qanday tahdid bo'lmasa, bu zerikarli; agar og'riq haqiqiy bo'lsa, bu qo'rqinchli.",
+            "stepByStep": [
+              "Vaziyatning kutilayotgan normasini shakllantirish (ushbu epizodda o'zini qanday qilib \"to'g'ri\" tutish kerak).",
+              "Muayyan qoidabuzarlikni qidiring: kutilmagan halollik, kulgili mantiq, maqomdagi muvaffaqiyatsizlik yoki tom ma'noda tushunish.",
+              "Masofaning xavfsizligini tekshiring: o'quvchi himoyasizning shafqatsiz xo'rlanishi uchun emas, balki muallif bilan birga zaiflik / vaziyat ustidan kuladimi?"
+            ],
+            "selfDiagnostic": "Agar hazil \"sag'sa\" bo'lsa, ikkita qutbni tekshiring: u yumshoqmi (buzilish va kontrastni oshiring) yoki yoqimsiz eshitiladi (masofani qo'shing yoki zarbani balandroq yo'naltiring - maqomga, pafosga, byurokratiyaga).",
+            "quickDrill": "Qattiq ishbilarmonlik reklamasini oling va ikkita kulgili versiyani yarating: biri ro'yxatga olish kitobining ozgina siljishi bilan, ikkinchisi kulgili halol e'tirof bilan."
+          },
+          "sections": [
+            {
+              "heading": "Formulaning uchta natijasi",
+              "body": [
+                "Ushbu uchta sohada har qanday komediya sahnasini tekshiring:"
+              ],
+              "bullets": [
+                "Faqat xavfsizlik (buzilish yo'q) → banallik va zerikish.",
+                "Faqat bezovtalik (xavfsizlik yo'q) → noqulaylik, rad etish yoki g'azab.",
+                "Buzilish + Xavfsizlik bir vaqtning o'zida → jonli kulgi va dam olish."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Banallik va yaxshi buzuqlik",
+              "before": "Uchrashuv cho'zilib ketdi va barcha xodimlar uyga qaytishni xohlashdi.",
+              "after": "Ish faoliyatini yaxshilash bo'yicha yig'ilishning uchinchi soatida direktor keyingi uchrashuvga kelishish uchun vaqt ajratish uchun tushlik vaqtini o'zgartirishni taklif qildi.",
+              "why": "Byurokratik me'yor absurd tomonidan buziladi, ammo vaziyat taniqli va xavfsizdir - aniq kulgi tug'iladi."
+            }
+          ],
+          "mistakes": [
+            "Keyingi jumladagi hazilni tushuntirishga harakat qilish (effektni bir zumda o'ldiradi)."
+          ],
+          "cheatsheet": [
+            "Kulgi = Me'yorni buzish + Bir vaqtning o'zida o'zini xavfsiz his qilish.",
+            "Maqsadning maqomi qanchalik baland bo'lsa (pafos, ustunlar, hikoya qiluvchining o'zi), zarba shunchalik xavfsizroq bo'ladi."
+          ],
+          "checklist": [
+            "Hazilda qaysi me'yor buzilganligi aniq",
+            "Masofa o'quvchi uchun xavfsiz bo'lib qoladi",
+            "Tegishli chiziqdan keyin hech qanday qo'shimcha tushuntirish yo'q"
+          ],
+          "exercise": {
+            "title": "Giggle kalibrlash",
+            "prompt": "Kundalik yoki ish vaziyati haqida 3 ta qisqa komediya satrlarini yozing, har birini odatiy me'yorni buzish atrofida quring."
+          },
+          "quiz": {
+            "question": "Yaxshi buzuqlik nazariyasiga ko'ra (BVT), kulgi qachon paydo bo'ladi?",
+            "options": [
+              "Matn iloji boricha ko'proq kulgili so'zlarni ishlatganda",
+              "Vaziyat bir vaqtning o'zida me'yorni / kutishni buzsa va xavfsiz deb qabul qilinadi",
+              "Faqat qahramon yiqilganda yoki xatoga yo'l qo'yganda"
+            ],
+            "explanation": "Buzilishsiz bu zerikarli, xavfsizliksiz bu yoqimsiz; hazil aynan ularning bir vaqtning o'zida tasodif nuqtasida tug'iladi."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Uchlik qoidasi va punchline arxitekturasi",
+          "summary": "Naqshni o'rnatish, birlashtirish va to'satdan buzilishi - biz urg'ulangan so'zni iboraning eng oxiriga qo'yamiz.",
+          "coreIdea": {
+            "idea": "Ritmik naqsh yaratish va uni buzish uchun uchta element minimaldir: 1-bosqich qoidani o'rnatadi, 2-bosqich tasdiqlaydi, 3-bosqich tanaffuslar.",
+            "whyThisWay": "Inson miyasi naqshni ikki marta takrorlashdan keyin avtomatik ravishda yakunlaydi - uchinchi elementning keskin burilishi uni hayratda qoldiradi va kulgiga sabab bo'ladi.",
+            "whyNotOther": "Agar siz jumla o'rtasiga kutilmagan so'zni qo'ysangiz, uning ortidan tushuntirishlar qo'ysangiz, kulgi hali boshlanishidan oldin so'nib ketadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dastlabki ikki qadam yugurish va silliq sakrashga o'xshaydi, uchinchisi - yumshoq to'shak bilan oyoqlaringiz ostidagi tuzoq. Muhim: eng kulgili so'z har doim baraban urishi kabi oxirgi nuqta bilan keladi.",
+            "stepByStep": [
+              "Birinchi ikkita elementni ishonchli, izchil va o'ziga xos qiling.",
+              "Uchinchi elementda toifani, o'lchovni yoki motivatsiyani o'zgartiring (yuqoridan kundalik, olijanoblikdan xudbinlikka).",
+              "Ajablanadigan kalit so'zni davr oldidagi eng oxirgi joyga ko'chiring."
+            ],
+            "selfDiagnostic": "Hazilingizdagi so'nggi ikki so'zni yoping: agar nuqta hali ham aniq bo'lsa, unda zarba chizig'i oxirida emas. Gapni qayta tartiblang.",
+            "quickDrill": "O'giruvchi so'zni qat'iy ravishda finalga qo'yib, \"munosib / munosib / kulgili yoki juda halol\" sxemasi bo'yicha 5 ta uchlik yozing."
+          },
+          "sections": [
+            {
+              "heading": "\"oxirgi so'z\" qonuni",
+              "body": [
+                "Komediya sintaksisida pozitsiya hamma narsani hal qiladi: zarba chizig'idan keyingi har qanday qo'shimcha ulanish (\"... chunki men dangasaman\", \"... o'zi keyinroq tan olganidek\") energiyani yo'qotadi. Ish tashlashdan so'ng darhol chiziqni kesib oling."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yakuniy zarba bilan sof uchtaga qarshi hazildan keyin quyruq",
+              "before": "U shifokor, musiqachi yoki shunchaki uxlaydigan odam bo'lishni xohladi, buni hammaga halol tan oldi.",
+              "after": "Hayotiy rejalari haqidagi so'rovnomada u uchta maqsadni ko'rsatdi: yapon tilini o'rganish, Elbrusni zabt etish va nihoyat uxlash.",
+              "why": "Ikki shuhratparast nuqta shablonni yaratadi va \"etarlicha uxlash\" qo'shimcha quyruqsiz keskin yakuniy nuqtani qo'yadi."
+            }
+          ],
+          "mistakes": [
+            "Bir xil turdagi to'rt yoki beshta hazilni bir qatorga qo'ying, ritmni xiralashtiring.",
+            "Ta'kidlangan so'zdan keyin tushuntirishlar qo'shing."
+          ],
+          "cheatsheet": [
+            "1 (naqsh) → 2 (tasdiqlash) → 3 (tanaffus).",
+            "Punchlinening asosiy so'zi davrdan oldin keladi."
+          ],
+          "checklist": [
+            "Birinchi ikkita element aniq kutishni yaratadi",
+            "Uchinchi element ma'no tekisligini keskin o'zgartiradi",
+            "Ta'kidlangan so'zdan keyin qo'shimcha quyruq yo'q"
+          ],
+          "exercise": {
+            "title": "Beshta toza uchlik",
+            "prompt": "Xayoliy qahramonni tasvirlash uchun uchta (o'rnatish → mahkamlash → parchalanish) qoidasidan foydalangan holda 5 ta ifodali iborani o'ylab toping."
+          },
+          "quiz": {
+            "question": "Punchlinening asosiy burilish nuqtasi qayerda bo'lishi kerak?",
+            "options": [
+              "O'quvchi fikrni yo'qotmasligi uchun jumlaning boshida",
+              "Nuqta yoki pauza oldidan qat'iy ibora oxirida",
+              "Ikki uzun bo‘lakning aynan yarmi"
+            ],
+            "explanation": "Yakuniy pozitsiya bir zumda ochilish effektini yaratadi va keyingi so'zlarning kulgini xiralashishiga yo'l qo'ymaydi."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Dramatik ironiya va komediya vaqti",
+          "summary": "Qahramon va o'quvchi o'rtasidagi pauza ritmini, past baho va bilimdagi farqni qanday boshqarish kerak.",
+          "coreIdea": {
+            "idea": "Ironiya qarama-qarshilik bilan ishlaydi: so'z va haqiqat o'rtasida (og'zaki), niyat va natija o'rtasida (vaziyatli) yoki o'quvchi bilimi va qahramonning ko'rligi (dramatik).",
+            "whyThisWay": "O'ziga ishongan xarakterdan ko'ra ko'proq narsani biladigan o'quvchi oldindan noqulay qarama-qarshilikni kutadi - kechikishning har bir soniyasi tabassumni oshiradi.",
+            "whyNotOther": "Agar xarakter darhol sodir bo'layotgan narsaning bema'niligini tushunsa, kontrast yo'qoladi va u bilan istehzoli keskinlik."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hayotda vaqt aktyorning pauzasi bilan belgilanadi; sahifada pauza paragraf, qisqa jumla, stakan bilan harakat yoki eslatma oldidan nuqta bilan qurilgan.",
+            "stepByStep": [
+              "Ironiya turini tanlang: qahramonga yashirin haqiqat (dramatik) yoki bema'nilik (og'zaki) fonida xotirjam ohang bilan baland ovozda ishonch bering.",
+              "Tugashdan oldin, mikro pauza - qisqa imo-ishora yoki yangi qatorni qo'ying.",
+              "Keraksiz iborani kesib tashlang: quruq o'lik (\"deadpan\") ko'pincha qichqiriqdan ko'ra kulgiliroqdir."
+            ],
+            "selfDiagnostic": "Istehzoli sahnada hikoyachining intonatsiyasini tekshiring: agar uning o'zi ko'z qisib kulsa (\"oh, qanday ahmoq!\"), effekt yo'qoladi. To'g'ri yuz tuting.",
+            "quickDrill": "6 qatordan iborat dialog yozing, unda qahramon ishonch bilan yangi sovg'a bilan maqtanadi va o'quvchi birinchi qatordan sovg'a aralashganligini biladi."
+          },
+          "sections": [
+            {
+              "heading": "Sahifadagi vaqtni belgilash vositalari",
+              "body": [
+                "Videokamerasiz pauza qilishning to'rtta usuli:"
+              ],
+              "bullets": [
+                "Abzats uzilishi: diqqatga sazovor iborani alohida qatorga joylashtiring.",
+                "Javob oldidan qisqa imo (“U qoshiqni sekin qo‘ydi.”).",
+                "Bir ibora uzunligini o'zgartirish: uzoq tezlashtirish → 2-3 so'zdan iborat keskin stub.",
+                "Sukunat va guvohning munosabati (jimgina qarash kulishdan ko'ra kulgiliroq)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "To'g'ridan-to'g'ri takrorlash va pauza bilan quruq vaqt",
+              "before": "U jo‘mrakni tuzatganidan juda g‘ururlanib, darrov xotinini ko‘rishga chaqirdi, birdan kran uzilib qoldi.",
+              "after": "- Ko'rdingizmi, - dedi Igor kalitni qo'yib. — Qo‘l bo‘lsa, chilangarlar ishsiz qoladi.\n\nOshxonada nimadir ohista xo'rsindi. Shunda shiftdan chiroq tushib ketdi.",
+              "why": "Paragrafgacha bo'lgan pauza va to'xtovsiz \"sekin xo'rsindi\" ritmni benuqson saqlaydi."
+            }
+          ],
+          "mistakes": [
+            "Muallifning kulgisi va sharhlari bilan istehzoni buzish \"juda kulgili edi\"."
+          ],
+          "cheatsheet": [
+            "Dramatik istehzo: o'quvchi qahramon ko'rmaydigan narsani biladi.",
+            "Paragraf, imo-ishora va qisqa ibora qog'ozdagi pauzani boshqaradi."
+          ],
+          "checklist": [
+            "Kinoiy sahnada hikoyachining ohangi ta'sirsiz bo'lib qoladi",
+            "Klaviatura zarbasidan oldin ritmik pauza mavjud"
+          ],
+          "exercise": {
+            "title": "Deadpan hikoyachisi",
+            "prompt": "Kichik maishiy falokatni (150-220 so'z) butunlay ishbilarmon, o'lik ohangda - registrning kontrasti orqali tasvirlang."
+          },
+          "quiz": {
+            "question": "Dramatik ironiya nima?",
+            "options": [
+              "Sahnada ikki komediyachi o'rtasidagi tortishuv",
+              "O'quvchi/tomoshabin qahramonning o'zi hali bilmagan muhim haqiqatni biladigan vaziyat",
+              "Zamonaviy matnda eskirgan so'zlardan foydalanish"
+            ],
+            "explanation": "O‘quvchi bilimi bilan qahramonning ko‘rligi o‘rtasidagi tafovut ham komediya, ham tarang taranglikni yuzaga keltiradi."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Satira, grotesk va axloqsiz absurdlik",
+          "summary": "Badiiy kuch va aql-idrokni saqlab, illatlarni, tizimlarni va ikki tomonlama standartlarni qanday aniq tanqid qilish kerak.",
+          "coreIdea": {
+            "idea": "Satira haqiqiy ziddiyatni o‘zining mantiqiy chegarasiga olib boradi – u ma’ruza o‘qimaydi, balki ichkaridagi absurdlikni ko‘rsatib, o‘quvchini kuldiradi, o‘ylantiradi.",
+            "whyThisWay": "G'oya aniq absurdlik orqali taqdim etilganda, u o'quvchining himoya reaktsiyasini chetlab o'tadi va har qanday g'azablangan ustundan ko'ra yaxshiroq eslab qoladi.",
+            "whyNotOther": "Agar satira o'yinsiz to'g'ridan-to'g'ri va'z va g'azabga aylansa, u o'zining komediya yengilligini yo'qotadi va zerikarli ma'ruzaga aylanadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Satira - bu kattalashtiruvchi, buzuvchi oyna: u boshqa birovning yuzini noldan tortib o'tkazmaydi, balki uni sezmaslikning iloji bo'lmasligi uchun haqiqiy xususiyatni halol ravishda chizadi.",
+            "stepByStep": [
+              "So'zlar harakatlar bilan uchrashadigan haqiqiy tizim yoki odatni tanlang.",
+              "Uning aytilmagan qoidasini shakllantiring va uni bema'ni, ammo juda mantiqiy ekstremalga olib boring.",
+              "Bu dunyoni bema'nilikni jiddiy qabul qiladigan odamlar bilan to'ldiring."
+            ],
+            "selfDiagnostic": "Voqea joyidan barcha ayblovchi sifatlarni (\"ochko'z\", \"ikkiyuzlamachi\") olib tashlang. Tanqidning o'zi bema'ni qoidalar va harakatlarni anglatadimi?",
+            "quickDrill": "Ofis byurokratiyasi olamidan 3 qator bema'ni, ammo dahshatli ko'rsatmalarni o'ylab toping."
+          },
+          "sections": [
+            {
+              "heading": "Groteskning asosiy qonuni",
+              "body": [
+                "Satirada dunyo hukmronligi qanchalik aqldan ozgan bo'lsa, undagi personajlar o'zini shunchalik jiddiy va kundalik tutishi kerak. Yovvoyi me'yor va ishbilarmonlik osoyishtaligi o'rtasidagi ziddiyat matnni chinakam ta'sirchan qiladi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Axloq to'g'ridan-to'g'ri satirik normaga qarshi",
+              "before": "Bu dahshatli idora odamlarni cheksiz so'rovlar bilan qiynagan va hech qanday yordam bermagan.",
+              "after": "4-sonli oynada qarzning yo'qligi to'g'risidagi guvohnomani berishni tezlashtirish uchun siz ushbu chorakda 4-sonli oynada allaqachon turganligingiz haqida oldindan tasdiqlangan sertifikat talab qilingan.",
+              "why": "Bitta la'nat so'zi yo'q - faqat mantiq chegaraga olib borilgan, buni hamma biladi."
+            }
+          ],
+          "mistakes": [
+            "Oxirgi xatboshida to'g'ridan-to'g'ri axloqsizlik bilan satirani to'xtating."
+          ],
+          "cheatsheet": [
+            "Haqiqiy qarama-qarshilikni uning mantiqiy chegarasiga olib boring.",
+            "Absurd ichidagi belgilar mutlaqo jiddiy bo'lib qolishi kerak."
+          ],
+          "checklist": [
+            "Tanqid yorliqlar orqali emas, qoida/vaziyat orqali ifodalanadi",
+            "Finalda chaynalgan axloq yo'q"
+          ],
+          "exercise": {
+            "title": "Absurdlikning ichki qoidasi",
+            "prompt": "Miniatyurani yozing (200 so'z) - rasmiy tartibga solish yoki taniqli zamonaviy hodisa haddan tashqari ko'tarilgan dunyodan eslatma."
+          },
+          "quiz": {
+            "question": "Nima satirik sahnani to'g'ridan-to'g'ri tanqiddan ko'ra keskinroq va ishonchliroq qiladi?",
+            "options": [
+              "Oxirida uzoq axloqni qo'shish",
+              "O'zining mantiqiy chegarasiga haqiqiy ziddiyatni qabul qilish, unda belgilar absurdlikni jiddiy qabul qiladi",
+              "Faqat xayoliy so'zlardan foydalanish"
+            ],
+            "explanation": "Absurd qoidaning jiddiy tarzda amalga oshirilishi ziddiyatni va'z qilmasdan fosh qiladi va e'tirofga sabab bo'ladi."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Modul 22. Detektiv, sir va halol o'yin",
+      "subtitle": "Ronald Noksning qoidalari, dalillarni yashirish va qizil seldlar, sir va Xitkokning shubhasi va yig'ilish o'rtasidagi farq.",
+      "badge": "Detektiv",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) va Ronald Noks qoidalari",
+          "summary": "O'quvchi bilan ijtimoiy shartnoma: nima uchun barcha asosiy dalillar oxirgi vahiydan oldin sahifada bo'lishi kerak.",
+          "coreIdea": {
+            "idea": "Halol detektiv hikoyada o'quvchi va detektiv bir taxtada o'ynaydi: yechim uchun zarur bo'lgan barcha dalillar oldindan taqdim etiladi va diqqatli ko'z oldida mavjud.",
+            "whyThisWay": "Oldin ko'rsatilgan tafsilotlarga asos bo'lsa, o'quvchi g'azablanmaydi, balki hayratda qoladi va orqaga o'girilib: \"To'g'ri, o'sha erda edi!\"",
+            "whyNotOther": "Qotil tasodifiy notanish odam bo‘lib chiqadimi, yashirin egizakmi yoki hikoyachining boshida yashiringan fakt bo‘ladimi, o‘quvchi o‘zini aldangandek his qiladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Halol detektiv yuqori sifatli sehr yoki shaxmat muammosiga o'xshaydi: hamma narsa sizning ko'z o'ngingizda sodir bo'ladi, sizning e'tiboringiz faqat boshqa tomonga buriladi. Dalillarni ekrandan tashqarida yashirish - bu hiyla emas, balki chiroqlarni o'chirish.",
+            "stepByStep": [
+              "Barcha dalillar jadvalini tuzing, ularsiz mantiqiy xulosaga kelish mumkin emas.",
+              "Har bir maslahat matnda tugashdan ancha oldin paydo bo'lishiga ishonch hosil qiling.",
+              "Noks qoidalarining ruhini tekshiring: to'satdan zaharlar yo'q, real detektiv hikoyada tasavvuf, tasodifiy tasodiflar va asosiy qahramondan yashirin fikrlar."
+            ],
+            "selfDiagnostic": "Tugatgandan so'ng test o'quvchisidan yechimga olib kelgan 3 ta maslahatni aytib berishini so'rang. Agar u bittasini eslay olmasa, siz adolatli o'ynamadingiz.",
+            "quickDrill": "Jinoyat ixtiro qiling va 3 ta halol jismoniy maslahatni yozing, ularning har biri ikkita mantiqiy talqin qilish imkonini beradi."
+          },
+          "sections": [
+            {
+              "heading": "Halol o'yinning asosiy tamoyillari (R. Noks bo'yicha, 1928 yil)",
+              "body": [
+                "Klassik detektiv shartnomasining zamonaviy mohiyati:"
+              ],
+              "bullets": [
+                "Jinoyatchi hikoyaning birinchi qismida paydo bo'lishi kerak (oxirgidan tasodifiy yo'lovchi emas).",
+                "Tarix olamida hech qanday mo''jiza va aniqlanmagan fantastika mumkin emas.",
+                "Hech qanday \"tasodifiy\" sirli tasodiflar yoki hech qanday joydan qutqarish yo'q.",
+                "Tergovchi o'zi topgan dalillarni o'quvchidan yashirmaydi (agar biz yordamchining ko'zi bilan qaramasak)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Adolatsiz ajablanish va halol dalillar",
+              "before": "Oxirida inspektor e'lon qildi: \"Ammo men birinchi bobdan boshlab bog'bonning zaxira kaliti borligini bilardim - men bu haqda gapirmadim!\"",
+              "after": "2-bobda detektiv stol ustidagi yangi guruch parchalarini payqaydi, lekin ularni ombordagi qulfni ta'mirlash uchun bo'r qiladi - finalda aynan mana shu deklaratsiya aktyorning tayyorlanishini isbotlaydi.",
+              "why": "Haqiqat har doim o'quvchining ko'z o'ngida edi, u e'tirozdan oldin noto'g'ri kundalik tushuntirishni oldi."
+            }
+          ],
+          "mistakes": [
+            "Detektiv tomonidan aniqlangan faktlarni uning ichki diqqat markazida yashiring."
+          ],
+          "cheatsheet": [
+            "Chegirma uchun barcha dalillar bekor qilishdan oldingi matnda bo'lishi kerak.",
+            "Yaxshi burilish: birinchi o'qishda kutilmagan va ikkinchisida muqarrar."
+          ],
+          "checklist": [
+            "Hikoyaning birinchi yarmida jinoyatchi tanishtiriladi",
+            "Yechimdagi har bir havola ilgari ko'rsatilgan dalillarga asoslanadi.",
+            "Mantiqsiz \"butalarda pianinolar\" yo'q"
+          ],
+          "exercise": {
+            "title": "Adolatli dalillar varaqasi",
+            "prompt": "Qisqa sirni tuzing va 4 ta elementni yozing: jinoyatchi, motiv, 3 ta halol maslahat va asosiysini yashiradigan yolg'on tushuntirish."
+          },
+          "quiz": {
+            "question": "Klassik detektiv hikoyada halol o'yin tamoyilini (Fair Play) nima buzadi?",
+            "options": [
+              "Hissiy bahsda asosiy dalillarni yashirish",
+              "Oxirida ilgari aytilmagan jinoyatchini tanishtiring yoki fokal detektiv tomonidan allaqachon topilgan faktni yashiring",
+              "Bir nechta shubhali odamlarga asosli sabablarni keltiring"
+            ],
+            "explanation": "Faol o'yin shartnomasi o'quvchidan tergov bilan bir xil faktik dalillarga ega bo'lishini talab qiladi."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Yashirin dalillar va halol yolg'on xabarlar (Qizil seldlar)",
+          "summary": "Qanday qilib asosiy narsani oddiy ko'rinishda yashirish kerak - janjal, ro'yxat va hazil ichidagi - va yolg'on yo'llarni aldamasdan qurish.",
+          "coreIdea": {
+            "idea": "Dalillarni qorong'i shkafga yashirish kerak emas - uni yorug'likka qo'yish yaxshidir, lekin uni kuchli his-tuyg'u, kulgi yoki ikkinchi ishonchli ma'no bilan o'rash.",
+            "whyThisWay": "Inson miyasi dramani tafsilotlardan oldin qayta ishlaydi: o'quvchi janjalni tomosha qilayotganda, asosiy tafsilot jimgina xotiraga tushadi.",
+            "whyNotOther": "Agar siz \"u g'alati ko'k konvertga mazmunli qaradi\" deb yozsangiz, har qanday o'quvchi bir zumda g'oyani ko'radi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Mukammal soxta qo'rg'oshin (qizil seld) haqiqiy qo'rg'oshin bo'lib, boshqa haqiqiy sirga olib keladi: gumonlanuvchi yolg'on gapirgan, qotillik haqida emas, balki qarz yoki xiyonat haqida.",
+            "stepByStep": [
+              "Haqiqiy dalillar uchun \"shovqinli\" lahzani tanlang (hissiy janjal, shoshqaloqlik, hazil) va tafsilotlarni tasodifiy to'ldiring.",
+              "Noto'g'ri iz yaratish uchun gumonlanuvchiga o'zining haqiqiy, ammo jinoiy sirini bering.",
+              "Yolg'on izni mantiqiy ravishda oching: u hikoyani boyitishi kerak va bo'sh yolg'on bo'lib qolmasligi kerak."
+            ],
+            "selfDiagnostic": "Har bir \"shubhali\" maslahatni tekshiring: oxiri nima uchun bu qahramon g'alati harakat qilganini tushuntirdimi? Javobsiz bo'sh qizil seldlar bezovta qiladi.",
+            "quickDrill": "O'quvchining e'tibori bahsga qaratilishi uchun qisqa oilaviy janjal ichida \"soat kamari ho'l\" tafsilotini yashiring."
+          },
+          "sections": [
+            {
+              "heading": "Tafsilotlarni maskalashning uchta usuli",
+              "body": [
+                "Muhim dalillardan ta'kidlashni qanday olib tashlash mumkin:"
+              ],
+              "bullets": [
+                "Hissiy kamuflyaj: tafsilotni mojaro yoki e'tirof o'rtasida joylashtirish.",
+                "Uchta ro'yxat: asosiy dalillarni ikkinchi (o'rta) narsa bilan ikkita uy-ro'zg'or buyumlari orasiga yashiring.",
+                "Ikki tomonlama talqin: o'quvchining miyasi tinchlanishi uchun darhol oddiy, begunoh tushuntirish bering."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ro'yxatning o'rtasida ta'kidlangan dalillar va kamuflyaj",
+              "before": "Tergovchi ilgichda g'alati sariq sharfga e'tibor berdi. Bu sharfda nimadir unga shubhali tuyuldi.",
+              "after": "Koridordan nam jun hidi kelardi: ilgakda otasining og'ir paltosi, sariq kashmir sharf va unutilgan bolaning belkurak osilgan edi. Marina yig'lab yotoqxona eshigini yopdi.",
+              "why": "Sharf uchta ro'yxatning o'rtasida yo'qoladi va darhol hissiy yig'lash bilan qoplanadi."
+            }
+          ],
+          "mistakes": [
+            "Qahramonning nima uchun yolg'on gapirgani haqida hech qanday aniq tushuntirishsiz yolg'on qo'rg'oshinni tashlash."
+          ],
+          "cheatsheet": [
+            "Muhim narsani ro'yxatdagi ikkinchi element sifatida yoki hissiy cho'qqi ichida yashiring.",
+            "Har bir yolg'on xabar gumonlanuvchining haqiqiy sirini tushuntirishi kerak."
+          ],
+          "checklist": [
+            "Asosiy dalillar \"g'alati/shubhali\" sun'iy so'zlari bilan ta'kidlanmagan",
+            "Har bir yolg'on izning mantiqiy natijasi bor"
+          ],
+          "exercise": {
+            "title": "Kamuflyaj tafsilotlari",
+            "prompt": "Tarang suhbat sahnasini (180-250 so'z) yozing va begunoh tushuntirish bilan bitta tanqidiy dalilni nozik tarzda to'qing."
+          },
+          "quiz": {
+            "question": "Haqiqiy dalillarni ko'z oldida yashirishning eng yaxshi usuli qanday?",
+            "options": [
+              "Buni \"u g'alati narsaga shubha bilan qaradi\" so'zlari bilan ta'kidlang.",
+              "Buni kundalik ro'yxatingizning o'rtasiga yoki janjalning hissiy jihatdan zaryadlangan bir lahzasida yozing.",
+              "Oxirgi sahifagacha uni umuman eslamang"
+            ],
+            "explanation": "Ro'yxatdagi hissiy intensivlik va pozitsiya diqqatni tafsilotlardan chalg'itadi, lekin uni matnda halol saqlang."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Mystery vs Suspense: Xitkokning \"stol ostidagi bomba\"",
+          "summary": "Asosiy farq qiziquvchanlik (kim qildi?) va tashvish (nima bo'ladi?) va ikkala haydovchini qanday birlashtirish.",
+          "coreIdea": {
+            "idea": "Sir (syurpriz/sir) o‘quvchi muallifdan kam bilsa va o‘tmishni ochishni xohlasa ishlaydi; O'quvchi qahramonlardan ko'ra ko'proq narsani bilsa va kelajakdan qo'rqsa, shubha ishlaydi.",
+            "whyThisWay": "Intellektual savolni bog'lash \"kim?\" “Bu uddasidan chiqadimi?” degan tahdid bilan siz o'quvchini ham hayajonli, ham shubhali qilib qo'yasiz.",
+            "whyNotOther": "Shaxsiy tahdidsiz sof jumboq sovuq bo'lib tuyulishi mumkin, ammo savolsiz doimiy tashvish sizni tezda charchatadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hitchcock formulasi: to'rt kishi stolda gaplashmoqda va to'satdan portlash - 10 soniya zarba (syurpriz). Xuddi shu to'rtta gaplashmoqda, lekin biz stol ostidagi tiqilinchli bombani BOSHLADAN ko'ramiz - bu 15 daqiqalik chidab bo'lmas shubha.",
+            "stepByStep": [
+              "Voqea joyining asosiy haydovchisini aniqlang: javobni intellektual izlash (sirli) yoki zarbani kutish (shubha).",
+              "Shovqinni kuchaytirish uchun qahramondan oldin o'quvchiga tahdidni ko'rsating (ma'lumot valfini oching).",
+              "Har bir nusxa uzoqroq ko'rinishi uchun taymer yoki qaytarilmas xato narxini qo'shing."
+            ],
+            "selfDiagnostic": "Trillerning asosiy sahnasini tekshiring: agar o'quvchi xavf haqida oxirgi satrdagi qahramon bilan bir vaqtda bilsa, bu shubha emas, balki ajablanib.",
+            "quickDrill": "Ikki qo'shnining choy ichayotganini suratga oling va birinchi xatboshida faqat o'quvchi tushuna oladigan bilimlarni qo'shing, shunda xotirjam suhbat chidab bo'lmas darajada keskinlashadi."
+          },
+          "sections": [
+            {
+              "heading": "Valf nazorati haqida ma'lumot",
+              "body": [
+                "Janrlar o'rtasida almashish sxemasi:"
+              ],
+              "bullets": [
+                "O'quvchi < Qahramon: sir (kim bu? nima bo'ldi?).",
+                "O'quvchi = Qahramon: suvga cho'mish va qo'shma tergov.",
+                "O'quvchi > Qahramon: sof shubha (ogohlantirish mumkin emas, vaqt tugayapti)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Xitkokning so'zlariga ko'ra, to'satdan hayrat va shubha",
+              "before": "Sergey bamaylixotir do‘stidan qahva ichdi va to‘satdan o‘tkir og‘riqni his qildi – qahva zaharlandi.",
+              "after": "Sergey paltosini yechayotganda egasi tezda bo‘sh shishani qand kosasi orqasiga yashirdi. - Shakar? – so‘radi u jilmayib. Sergey qoshiqni o'ylab, uchta uzun burilish uchun aralashtirdi.",
+              "why": "Biz tahdidni oldindan ko'ramiz - hatto begunoh qoshiq bilan aralashish ham asabni bir zumda tortadi."
+            }
+          ],
+          "mistakes": [
+            "Haqiqiy o'sib borayotgan kutish o'rniga yolg'on qichqiriqlardan ortiqcha foydalaning."
+          ],
+          "cheatsheet": [
+            "Sir - bu o'tmishga qiziqish. Kutish - kelajak haqidagi tashvish.",
+            "Portlashdan oldin \"stol ostidagi bomba\" ni ko'rsating."
+          ],
+          "checklist": [
+            "Sahnada nima muhimroq ekanligi aniq: sir yoki zarbani oldindan sezish",
+            "Shovqinli sahnada o'quvchi qahramon oldidagi xavfni biladi"
+          ],
+          "exercise": {
+            "title": "Stol ostidagi bomba effekti",
+            "prompt": "O'quvchiga qahramon sezmaydigan xavfni oldindan ko'rsatib, 150-220 so'zdan iborat tinch suhbatni yozing."
+          },
+          "quiz": {
+            "question": "Alfred Xitkokning so'zlariga ko'ra, oddiy suhbatni shiddatli shubhaga nima aylantiradi?",
+            "options": [
+              "Hech qanday ogohlantirishsiz to'satdan portlash",
+              "O'quvchiga/tomoshabinga stoldagi qahramonlar bilmagan tahdidni (“stol ostidagi bomba”) oldindan ko'rsating.",
+              "Mebel va ob-havoning uzoq tavsifini qo'shing"
+            ],
+            "explanation": "O'quvchining ma'lumot ustunligi tinch sahnani azobli shubhaga aylantiradi."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Denoment va taymerdan tergov yig'ilishi",
+          "summary": "Dalillar zanjirini orqaga qarab loyihalash va vaqt chegarasi orqali ulushlarni oshirish.",
+          "coreIdea": {
+            "idea": "Har qanday detektiv hikoyani aniq haqiqatdan (kim, qanday, nima uchun) birinchi sahnaga qaytarish ishonchliroq - aks holda iplar parchalanib ketadi.",
+            "whyThisWay": "Jinoyatning har bir qadamini daqiqa sayin bilib turib, jinoyatchi qayerda iz qoldirishi va qanday xatoga yo‘l qo‘ymasligini aniq ko‘rasiz.",
+            "whyNotOther": "Agar rejasiz yarim yo'lda aybdorni topsangiz, dastlabki dalillar natijaga zid kela boshlaydi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu chiqishdan kirishgacha labirint chizishga o'xshaydi: u holda bitta halol marshrut bo'lishi kafolatlanadi va o'lik yo'llar (yolg'on yo'llar) ataylab quriladi.",
+            "stepByStep": [
+              "Jinoyatning haqiqiy xronologiyasini yozing (o'quvchi nimani ko'rishini emas, balki aslida nima sodir bo'lganini).",
+              "Har bir qadamda yon izga e'tibor bering - jismoniy, raqamli yoki psixologik.",
+              "O'quvchi uchun kashfiyotlar tartibini unchalik aniq bo'lmagandan hal qiluvchigacha tartibga soling va taymer qo'shing (nima uchun uni ertalab/poezd/saylovdan oldin hal qilishingiz kerak)."
+            ],
+            "selfDiagnostic": "Barcha belgilarning alibisini soat bo'yicha tekshiring: jinoyatchi tushuntirishsiz jismonan ikki joyda qoladimi?",
+            "quickDrill": "Mini-tekshiruv uchun ikkita qisqa ustunni tuzing: \"Haqiqat (soat bo'yicha)\" va \"Detektivning topilmalari tartibi\"."
+          },
+          "sections": [
+            {
+              "heading": "Nega detektivga taymer kerak?",
+              "body": [
+                "Tashqi cheklov (yomg'ir izlarni yuvadi, gumonlanuvchi uchib ketadi, qotil keyingi qurbonni nishonga oladi) tergovchiga o'z kursisida jim o'tirishga imkon bermaydi va sirni haydash harakatiga aylantiradi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Organik taymerga qarshi asossiz muddat",
+              "before": "Tergovchi juma kunigacha bu ish bilan albatta shug'ullanishga qaror qildi.",
+              "after": "Juma kuni ertalab otopsiya arxivi muhrlanadi va oxirgi guvoh paromga o'tiradi - tergovchiga roppa-rosa 24 soat vaqt qoldi.",
+              "why": "Muddat dunyo mantig'i bilan belgilanadi va qahramonning har bir qaroriga bosim o'tkazadi."
+            }
+          ],
+          "mistakes": [
+            "Ikki asosiy sahna orasidagi vaqt va masofadagi nomuvofiqliklarni qoldiring."
+          ],
+          "cheatsheet": [
+            "1-qadam: haqiqat daqiqadan daqiqaga. 2-qadam: izlar. 3-qadam: oshkor qilish tartibi. 4-qadam: Taymer."
+          ],
+          "checklist": [
+            "Jismoniy xronologiya saqlanadi (shu jumladan sayohat va kun vaqti)",
+            "Tergovchining shoshilish uchun haqiqiy sababi bor"
+          ],
+          "exercise": {
+            "title": "Ikki vaqt chizig'i",
+            "prompt": "Hodisaning haqiqiy borishini (5 ball) va o'quvchi dalillarni o'rganish tartibini (5 ball), taymerni ko'rsatgan holda solishtiring."
+          },
+          "quiz": {
+            "question": "Detektiv hikoyasini rejalashtirishning eng yaxshi tartibi qanday?",
+            "options": [
+              "Avval tasodifiy tugatishni yozing va dalillarni kesib tashlang",
+              "Birinchidan, jinoyatning haqiqiy xronologiyasini (kim, qanday, qachon), keyin undan orqaga - izlari va ularni ochish tartibini tavsiflang.",
+              "Qotilni faqat oxirgi bobda ixtiro qiling"
+            ],
+            "explanation": "Haqiqiy haqiqatdan loyihalashtirish dalillar, motivlar va alibisdagi qarama-qarshiliklarni yo'q qiladi."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Modul 23. Poetika, prosodiya va ovoz yozish",
+      "subtitle": "She'riyat va lirik nasrda metr va fut, sezura va enjambment, alliteratsiya/assonans va aniq obrazli zichlik.",
+      "badge": "Poetika",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Syllabo-tonik, tonik, erkin she'r va 5 asosiy oyoq",
+          "summary": "Iambik, troxey, daktil, amfibraxium va anapestni qanday ajratish mumkin - va nima uchun ritmga pirrik va spondi kerak.",
+          "coreIdea": {
+            "idea": "Metr - bu stresslarning ideal tarmog'i va jonli ritm - bu tarmoq va tabiiy nutq (o'tkazib yuborilgan stresslar va intonatsiya siljishi) o'rtasidagi o'yin.",
+            "whyThisWay": "Hisoblagich ma'noga qanday mos kelishini tinglab (ishonchli iambik qadam, amfibraxiya ohangdorligi, baquvvat anapest), siz o'quvchining nafasini boshqarasiz.",
+            "whyNotOther": "Majburiy ravishda o'zgartirilgan aksanlar bilan mexanik \"bom-bom-bom\" barrel organiga o'xshaydi va iboraning tabiiyligini buzadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metr - bu metronomning tiqilishi; jonli ritm - ohang nafas olishi uchun bir oz to'xtab, ba'zi zarbalarni yumshatgan pianinochi.",
+            "stepByStep": [
+              "Chiziqni tabiiy ravishda baland ovozda o'qing, haqiqiy urg'uni qo'ying.",
+              "Urgʻuli boʻgʻinlarning oʻrnini belgilang (2, 4, 6 - iambik; 1, 3, 5 - trochee; 1, 4, 7 - daktil; 2, 5, 8 - amfibraxik; 3, 6, 9 - anapest).",
+              "Qo'shimcha yoki yutilgan bo'g'inni qidiring: etishmayotgan stress (pirrik) tabiiy va qoqilib ketmasligiga ishonch hosil qiling."
+            ],
+            "selfDiagnostic": "Chiziqni qalam bilan bosing: agar siz o'lcham uchun bir so'z bilan stressni g'ayritabiiy tarzda o'zgartirmoqchi bo'lsangiz, chiziqni qayta tartibga solish kerak.",
+            "quickDrill": "Yomg'ir haqida ikki qatorni iambik (urg'uli 2-bo'g'in) va trochee (urg'uli 1-bo'g'in) bilan yozing, intonatsiyadagi farqni solishtiring."
+          },
+          "sections": [
+            {
+              "heading": "Besh klassik oyoq",
+              "body": [
+                "Urg'u naqsh (U - urg'usiz, - - urg'uli):"
+              ],
+              "bullets": [
+                "Iambik (U -): ikki bo'g'inli, 2-bo'g'indagi urg'u (\"Ayoz va quyosh; ajoyib kun\").",
+                "Trochee (- U): ikki bo'g'inli, 1-bo'g'indagi urg'u (\"Bo'ron osmonni zulmat bilan qoplaydi\").",
+                "Daktil (— U U): uch boʻgʻinli, 1-boʻgʻinga urgʻu (“Samoviy bulutlar, abadiy sargardonlar”).",
+                "Amphibrachium (U - U): uch bo'g'inli, 2-bo'g'indagi urg'u (\"O'rmon ustidan g'azablangan shamol emas\").",
+                "Anapest (U U -): uch bo'g'inli, 3-bo'g'indagi urg'u (\"Daryo bo'ylab tumanlar ko'tariladi\")."
+              ]
+            },
+            {
+              "heading": "Erkin she'r (erkin she'r)",
+              "body": [
+                "Erkin she'r oddiy qofiya va metrdan voz kechadi, lekin iboraning ritmiga, pauzalarga, takrorlashlarga va tasvirning aniqligiga tayanadi - bu \"ustundagi nasr\" emas."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sun'iy so'z tartibi va tabiiy iambik",
+              "before": "To'satdan tun kirdi, men juda qorong'i o'rmonni ko'rdim.",
+              "after": "Pasttekislikda qorong'u o'rmon shitirladi,\nVa olov derazadan tashqariga chiqdi.",
+              "why": "Ikkinchi variant so'zning tabiiy tartibini va sof zarba zarbasini majburiy inversiyasiz saqlaydi."
+            }
+          ],
+          "mistakes": [
+            "Hisoblagichga moslashish uchun so'zning tabiiy stressini buzing."
+          ],
+          "cheatsheet": [
+            "Iambik (U—), Trochee (—U), Daktil (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pyrrhic (stressni yo'qotish) chiziqni jonli va moslashuvchan qiladi."
+          ],
+          "checklist": [
+            "Barcha so'zlar ovoz chiqarib o'qilganda tabiiy stressni saqlaydi",
+            "Ritmik naqsh matnning kayfiyatiga mos keladi"
+          ],
+          "exercise": {
+            "title": "Bir mavzuning besh zarbasi",
+            "prompt": "Qish oqshomi haqida har biri iambic, trochee va amphibrachda, keyin esa erkin she'rda (erkin she'r) 2 qator yozing."
+          },
+          "quiz": {
+            "question": "Qaysi uch bo'g'inli oyoqda urg'u ikkinchi bo'g'inga (U - U) qat'iy ravishda tushadi?",
+            "options": [
+              "Daktil",
+              "Amfibraxium",
+              "Anapaest"
+            ],
+            "explanation": "Daktil: ta'kidlangan 1-chi (—UU); amphibrachium: perkussiya 2-chi (U-U); anapaest: ta'kidlangan 3-chi (UU-)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Caesura, enjambment va band",
+          "summary": "Nafas olishni, semantik urg'uni va chiziq uzilishlarida kuchlanishni nazorat qilish.",
+          "coreIdea": {
+            "idea": "Chiziq shunchaki qog'oz birligi emas, balki musiqiy zarba: uning ichidagi pauza (kesura) va fikrni chegaradan o'tkazish (enjambment) dramatik keskinlikni keltirib chiqaradi.",
+            "whyThisWay": "Agar ibora nuqtasiz keyingi qatorga kirsa, nigoh tezlashadi va yangi satr boshidagi so‘z ikki tomonlama urg‘u oladi.",
+            "whyNotOther": "Agar har bir satr nuqta bilan tugasa va har doim sintaktik pauza bilan mos tushsa, misra tezda susa boshlaydi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nuqta bilan chiziqning oxiri har bir qavatdagi lift to'xtash joyidir. Enjambement - bu qavatdan uchib o'tadigan va to'g'ri so'z bilan to'satdan sekinlashadigan shisha lift.",
+            "stepByStep": [
+              "Nafas olish tabiiy ravishda uzun chiziqqa qaerga tushishini tekshiring - bu sezura.",
+              "Jumla o'rtasidan bitta ma'noli so'zni tanlang va undan oldingi qatorni buzing (enjambment).",
+              "Satr oxirlarini (bandlarini) kuzatib boring: erkak (urg'uli oxirgi bo'g'in) o'tkir va qat'iy tovushlar; ayol (stresssiz) - yumshoqroq va uzunroq."
+            ],
+            "selfDiagnostic": "She'rning o'ng chetiga qarang: agar ketma-ket har bir satrda vergul yoki nuqta bo'lsa, monotonlikni buzish uchun bitta kuchli chiziqcha qo'ying.",
+            "quickDrill": "Qisqa kupletni oling va satr oralig'ini shunday o'zgartiringki, kalit so'z keyingi qatorning boshiga tushadi va aniqroq eshitiladi."
+          },
+          "sections": [
+            {
+              "heading": "She'riy nafas olishning uchta tutqichi",
+              "body": [
+                "She'riyatda ham, ritmik nasrda ham ishlaydigan vositalar:"
+              ],
+              "bullets": [
+                "Caesura: she'r satrida sezilarli pauza (ko'pincha yarmidan keyin).",
+                "Enjambment (defis): keyingi qatordagi sintaktik iboraning oldingi gap oxirida pauzasiz davom etishi.",
+                "Gap: satrning ritmik oxiri (erkak - urg'u bilan, ayol - 1 urg'usiz, daktil - 2 urg'usiz)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hatto pauza va ifodali enjamb",
+              "before": "U eng chekkasida turdi va pastda bemaqsad jimgina shitirladi.",
+              "after": "U bir qadam tashladi va qotib qoldi\nto'lqin pastdan parchalanadigan chekka.",
+              "why": "Satr uzilishi keyingi qatorga o'tishdan oldin o'quvchini tom ma'noda chetida osilib qoldiradi."
+            }
+          ],
+          "mistakes": [
+            "Badiiy ma'nosiz har qanday rasmiy bahonaga mexanik ravishda enjembling qo'yish."
+          ],
+          "cheatsheet": [
+            "Caesura - chiziq ichidagi pauza. Enjambment - chiziq oxirigacha o'rash.",
+            "Erkak bandi - zarba bilan tugash; ayol - yumshoq (stresssiz) quyruq."
+          ],
+          "checklist": [
+            "Chiziq uzilishlari faqat uzunlikni emas, balki ma'noni ta'kidlaydi",
+            "Defislar (anjablar) urg'u uchun nuqta bo'yicha ishlatiladi"
+          ],
+          "exercise": {
+            "title": "O'tkazish kuchi",
+            "prompt": "Hech bo'lmaganda bitta mazmunli enjambling bilan to'rtlik yozing va erkak/ayol bandlarini belgilang."
+          },
+          "quiz": {
+            "question": "Tugallanmagan sintaktik iborani qatordan keyingi qatorga olib borish qanday nomlanadi?",
+            "options": [
+              "Alliteratsiya",
+              "O'rnatish",
+              "Kaysura"
+            ],
+            "explanation": "Enjambment sintaktik pauzani va satr oxirini buzadi, o'qishni tezlashtiradi va defisdagi kalit so'zni ajratib ko'rsatadi."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Ovoz yozish va asboblar: alliteratsiya, assonans, konsonans",
+          "summary": "Tasvirning teksturasiga mos keladigan unli va undoshlarni qanday tanlash mumkin - shitirlash, puflash, g'o'ng'irlash, tovushlilik - tilni burishtirmasdan.",
+          "coreIdea": {
+            "idea": "Tovush matosi ma'noni sezilmas darajada kuchaytiradi: unlilarning takrorlanishi (assonans) ohang va kayfiyatni, undoshlarning takrorlanishi (alliteratsiya, konsonans) jismoniy to'qimalarni o'rnatadi.",
+            "whyThisWay": "Quloq xirillagan “sh/s/h”ni sukunat va shamol, portlovchi “g/r/k/t” esa momaqaldiroq, tosh va zarba sifatida o‘qiydi – matn tom ma’noda rasmni “ovozlaydi”.",
+            "whyNotOther": "Agar siz ketma-ket bir xil harflar bilan haddan oshib ketsangiz, chiziq parodiya tiliga aylanadi va ma'nodan chalg'itadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Agar ma'no notalar bo'lsa, unda tovush dizayni asbobni tanlashdir: chizilgan \"o/u\" uchun violonchel, qattiq \"k/r/t\" uchun barabanlar, \"i/e/l\" yorug'lik uchun nay.",
+            "stepByStep": [
+              "Tasvirning jismoniy hissiyotini aniqlang: sukunat, silliqlash, chayqalish, issiqlik, sovuqlik.",
+              "Satrning asosiy so'zida allaqachon mavjud bo'lgan tovushlarni belgilang.",
+              "Ma'no aniqligini yo'qotmasdan, o'xshash unlilar yoki undoshlar bilan 2-3 qo'shni so'zlarni yumshoq tarzda qo'llab-quvvatlang."
+            ],
+            "selfDiagnostic": "Chiziqni baland ovoz bilan o'qing va so'rang: tovush yozuvi tasvirga sezilmaydimi yoki u \"qanaqa qilib C harfini yozishim mumkin\" deb qichqiradimi?",
+            "quickDrill": "2 qatorni (yoki 2 ta nasr jumlasini) yozing: biri yumshoq sibilantlar bilan (o't shitirlashi), ikkinchisi o'tkir undoshlar bilan (qalay tomga do'l)."
+          },
+          "sections": [
+            {
+              "heading": "Asosiy yozish asboblari",
+              "body": [
+                "Shartlar orasidagi aniq farq:"
+              ],
+              "bullets": [
+                "Alliteratsiya: bir xil undoshlarni takrorlash (odatda so'zlar yoki urg'uli bo'g'inlar boshida): \"Shaharda momaqaldiroq momaqaldiroq.\"",
+                "Assonans: ohangdorlik yoki rezonans uchun unli tovushlarni takrorlash: \"Qorong'u hovuz, uyqusirab sovuq\".",
+                "Konsonans: ichki yoki oxirgi undoshlarni turli unlilar bilan takrorlash."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Neytral tovush va asboblar",
+              "before": "Shiddatli yomg'ir tomga qattiq yog'ib, qorong'i tushdi.",
+              "after": "Og'ir tomchilarning bir qismi qalayga urildi va mo'rida ho'l qorong'ilik g'uvulladi.",
+              "why": "Qattiq \"f/b/d/r/t/k\" do'lning ta'sirini va karnayning shovqinini bitta keraksiz epitetsiz tasvirlaydi."
+            }
+          ],
+          "mistakes": [
+            "Bitta harfni takrorlash uchun ma'nosiz so'zlarni chiziqqa cho'zish."
+          ],
+          "cheatsheet": [
+            "Alliteratsiya - undosh tovushlarning takrorlanishi. Assonans - unli tovushlarning takrorlanishi.",
+            "O'lchov muhim: tovush ma'noni qo'llab-quvvatlaydi, lekin uning o'rnini bosmaydi."
+          ],
+          "checklist": [
+            "Ovozni tanlash sahnaning tuzilishiga mos keladi",
+            "Chiziq og'ir patterga aylanmadi"
+          ],
+          "exercise": {
+            "title": "Ikki elementning ovozli harakati",
+            "prompt": "Har biri 3-4 qatorli ikkita miniatyura yozing: biri - \"Jim qor\" (yumshoq sonorantlar va unlilar), ikkinchisi - \"Soxta yoki momaqaldiroq\" (qattiq portlovchilar)."
+          },
+          "quiz": {
+            "question": "Assonans nima deyiladi?",
+            "options": [
+              "Qo'shni so'zlarda bir xil unli tovushlarni takrorlash",
+              "Barcha satrlarning oxirida bitta so'zni takrorlang",
+              "Gapdagi fe'lni tashlab yuborish"
+            ],
+            "explanation": "Assonans - urg'uli yoki yaqin unli tovushlarning takrorlanishi; undoshlarning takrorlanishi alliteratsiya/undoshlik deyiladi."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metafora, metonimiya, sinekdoxa va tasvir zichligi",
+          "summary": "O'xshashlik (metafora) bo'yicha taqqoslash va qo'shnilik (metonimiya) va butun o'rniga qismlar (sinekdoxa) bilan almashtirish o'rtasidagi farq nima.",
+          "coreIdea": {
+            "idea": "To'g'ri tasvir ikki dunyoni kutilmaganda, lekin haqiqatda bog'laydi va \"ko'zlardagi muz\" yoki \"ko'z yoshlari dengizi\" kabi eskirgan klişelardan qochadi.",
+            "whyThisWay": "Metonimiya (\"Men Pushkinni o'qiyman\", \"butun zal jim\") so'zlarni saqlaydi va kino aniqligini beradi va yangi metafora nuqtai nazarni o'zgartiradi.",
+            "whyNotOther": "O'lik klişelar va aralash metaforalar (\"olov to'lqini muammolar o'rmoniga suzib ketdi\") kuchli tuyg'u o'rniga beixtiyor tabassumni uyg'otadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafora ikki o'xshash bo'lmagan ob'ektlar o'rtasida ko'prik quradi (\"vaqt - daryo\"). Metonimiya shunchaki qo'shni tafsilotga ishora qiladi (\"direktor jim\" o'rniga stul jim\"). Sinekdox butun qismni oladi (“o‘ttizta yelkan” o‘rniga).",
+            "stepByStep": [
+              "Qoralamadagi har bir rasmni tekshiring: u sizdan oldingi yuzlab matnlarda topilmaganmi?",
+              "Qahramonning tajribasidan ma'lum bir jismoniy tafsilot orqali yangi aloqani yarating.",
+              "Birlikni saqlang: bir paragraf ichida mos kelmaydigan metaforalarni (kema + daraxt + olov) kesib o'tmang."
+            ],
+            "selfDiagnostic": "O'zingizning metaforangizni qalam bilan chizishga harakat qiling. Agar siz turli dunyolardan bema'ni tartibsizliklarni olsangiz, bu aralash metafora, uni ajratish kerak.",
+            "quickDrill": "Uchta klişeni (“yurakdagi muz”, “qattiq nigoh”, “jimjitlik quloqqa zarar yetkazadi”) yangi, aniq tasvirlar bilan almashtiring."
+          },
+          "sections": [
+            {
+              "heading": "Uchta yo'lning aniq xaritasi",
+              "body": [
+                "Nazm va nasrning asosiy farqi:"
+              ],
+              "bullets": [
+                "Metafora (o'xshashlik bo'yicha): \"Po'lat quyosh botishi\", \"xotira - changli chodir\".",
+                "Metonimiya (qo'shnilik bo'yicha): \"Shahar uxlamadi\", \"ikki tarelka ichdi\", \"butun bo'lim bahslashdi\".",
+                "Sinekdoxa (butun o'rniga qism yoki aksincha): \"Podada yuzta bosh bor\", \"qo'shimcha qo'llar kerak\"."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Oʻchirilgan shtamp va aniq metonimiya va yangi tasvir",
+              "before": "Ko‘zlarida sovuqlik sezilib, yuragi ming bo‘lakka bo‘lindi.",
+              "after": "Eshik oldida ikkita ho'l qo'lqop qoldi; xonadan sovutilgan ko'mir hidi kelardi.",
+              "why": "Ob'ektning yangi tafsiloti o'chirilgan \"yurak parchalari\" dan ko'ra yo'qotish va begonalashishni aniqroq ifodalaydi."
+            }
+          ],
+          "mistakes": [
+            "Bitta jumlaga uchta metafora to'plang, shunda ular bir-biriga aralashadi."
+          ],
+          "cheatsheet": [
+            "Metafora - o'xshashlik. Metonimiya – qo‘shnilik. Sinekdoxa - qism/butun.",
+            "Vizual muvofiqlik uchun rasmni tekshiring."
+          ],
+          "checklist": [
+            "O'chirilgan shtamplar olib tashlandi",
+            "Bitta paragrafda qarama-qarshi (aralash) metafora mavjud emas"
+          ],
+          "exercise": {
+            "title": "Markalarni qayta yuklash",
+            "prompt": "Aynan 1 ta yangi metafora, 1 ta aniq metonimiya va 1 ta sinekdoxadan foydalanib, mini-tadqiqot (100-140 soʻz) yozing."
+          },
+          "quiz": {
+            "question": "Tugashlik tamoyiliga ko‘ra predmetni boshqasi bilan almashtiruvchi tropiya qanday nomlanadi (“butun zal olqishladi”, “Blokni o‘qiyapman”)?",
+            "options": [
+              "Metonimiya",
+              "Anapaest",
+              "Giperbola"
+            ],
+            "explanation": "Metonimiya tushunchalarni real uzviylik orqali bog‘laydi (muallif uning kitoblari, o‘rni undagi odamlardir)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Modul 24. Seriyalar, sikllar, tarjimalar va moslashtirishlar",
+      "subtitle": "Uzoq masofa: kesma yoylar, kanon Injil, ommaviy axborot vositalari (nasr ↔ skript ↔ komikslar) va adabiy tarjima o'rtasidagi uzatish",
+      "badge": "Seriallar va ommaviy axborot vositalari",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Tsikl va ketma-ket arxitektura: tovush yoyi va yoy bo'ylab",
+          "summary": "Qanday qilib birinchi kitob / seriya oxirida o'quvchini to'liq qondirish va shu bilan birga uni ikkinchi jildga halollik bilan taklif qilish kerak.",
+          "coreIdea": {
+            "idea": "Seriya yoki seriyadagi har bir kitob o'zining asosiy savolini (tovush yoyi) yopishi va shu bilan birga kattaroq hikoyani bir qadam oldinga (yoy orqali) siljitishi kerak.",
+            "whyThisWay": "O'quvchi har bir xarid/ko'rinishda to'liqlik va qadr-qimmatni his qiladi va yangi ufq arzon jarlikni his qilmasdan yanada cho'ziladi.",
+            "whyNotOther": "Agar birinchi kitob jumlaning o'rtasida hech qanday javobsiz tugasa (\"davomi bor ...\"), o'quvchi g'azablanadi va seriyani tark etadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Tsikl qo'nishli zinapoyaga o'xshaydi: har bir kitob barqaror platformaga to'liq parvoz (o'zining oxiri), u erdan keyingi parvozni balandroq ko'rishingiz mumkin (katta sir).",
+            "stepByStep": [
+              "Syujetni ikkita jadvalga bo'ling: hajmning mahalliy savoli (to'liq yoping!) va seriyaning oxirigacha sir (bir qadam siljiting).",
+              "1-kitobning oxiri o'quvchini jildning asosiy ziddiyatida g'alaba yoki mag'lubiyat bilan taqdirlashiga ishonch hosil qiling.",
+              "Tasodifiy yangi falokat emas, balki qabul qilingan qarorning bevosita natijasi sifatida kitob 2 savolini oching."
+            ],
+            "selfDiagnostic": "5 jildni o'qishga hali tayyor bo'lmagan kishiga birinchi kitobingizni tavsiya qila olasizmi, bilib oling. Agar javob \"yo'q, u erda hech narsa tugamaydi\" bo'lsa, unda ovoz balandligi yo'qoladi.",
+            "quickDrill": "Har qanday seriya g'oyasi uchun 3 ta elementdan iborat ikkita ro'yxatni yozing: \"1-kitob oxirida halollik bilan yopiladigan narsa\" va \"2-kitobni qanday oqibatlarga olib keladi\"."
+          },
+          "sections": [
+            {
+              "heading": "Uch turdagi ketma-ket tuzilmalar",
+              "body": [
+                "O'quvchi bilan oldindan shartnomani tanlang:"
+              ],
+              "bullets": [
+                "Epizodik (avtonom holatlar): har bir kitobda yangi holat mavjud, qahramonlarning munosabatlari sekin o'sib boradi.",
+                "Uzluksiz doston: katta jildlarga bo'lingan ulkan hikoya.",
+                "Gibrid (oltin standart): mustaqil hajmli yoy + chiziq bo'ylab o'sadigan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Xulosasiz tanaffus va ko'prik bilan yakunlangan jild",
+              "before": "Qahramon yovuz odamni urish uchun qo‘lini ko‘taradi... Birinchi kitobning oxiri.",
+              "after": "Qahramon gubernatorni fosh qiladi va shaharni qutqaradi, lekin gubernatorning seyfida u poytaxtning buyruqlarini bajarayotgani haqida yozuv bilan kartani topadi.",
+              "why": "Jildimdagi ziddiyat butunlay hal bo'lib, keyingi kitob g'alabaning mantiqiy oqibatlaridan tug'iladi."
+            }
+          ],
+          "mistakes": [
+            "Har bir yangi jildning boshida belgilar o'sishini sun'iy ravishda tiklang."
+          ],
+          "cheatsheet": [
+            "Ovoz yoyini yoping, seriya uchun natijani oching.",
+            "2-kitob bilan bog'liq katta muammo - bu 1-kitobdagi g'alabaning narxi."
+          ],
+          "checklist": [
+            "Birinchi kitobning o'ziga xos yakuni bor",
+            "Seriya yoyi haqiqatan ham oldinga siljidi"
+          ],
+          "exercise": {
+            "title": "Bir sahifada trilogiya konturi",
+            "prompt": "Trilogiya uchun 1-jild, 2-jild va 3-jild uchun har bir mahalliy maqsad va asosiy natijani 1 ta jumlada ifodalang."
+          },
+          "quiz": {
+            "question": "Seriyaning birinchi kitobining kuchli yakuni zaif yakundan nimasi bilan farq qiladi?",
+            "options": [
+              "U jildning asosiy savolini to'liq yopadi va tugatish natijasida keyingi bosqichni ochadi",
+              "U javobsiz jangning o'rtasida to'xtaydi",
+              "U bir vaqtning o'zida barcha qahramonlarni o'ldiradi"
+            ],
+            "explanation": "O'quvchi ikkinchi jilddagi oqibatlarga o'tishdan oldin birinchi jildida to'liq hikoyaga ega bo'lishi kerak."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Injil seriyalari va kanonning uzluksizligini nazorat qilish",
+          "summary": "Ketharune yordamida 500 000 so'zli masofada ko'z rangi, sana, masofa va sirlarni qanday chalkashtirmaslik kerak.",
+          "coreIdea": {
+            "idea": "Inson xotirasi uzoq tsiklning tafsilotlariga bardosh bera olmaydi - kanon tuzilgan ma'lumotlar bazasida (kartalar, SQLite jadvallari, vaqt jadvali) yashashi kerak.",
+            "whyThisWay": "Belgilar kartasi yoki SQL jadvalidagi bitta fakt sizni sharmandali xatolardan qutqaradi (\"chandiq chap yonoqdan o'ngga otildi\").",
+            "whyNotOther": "Agar siz \"Oxirgi kitobda qish bir oy davom etganini eslayotganga o'xshayman\" deb tayansangiz, muqarrar ravishda mantiqiy yoriqlar paydo bo'ladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Seriyaning Injil kitobi kema jurnaliga o'xshaydi: kapitan har bir chuqurlik va shamol tezligini yod olmaydi, ularni voqeadan so'ng darhol qayd etadi.",
+            "stepByStep": [
+              "Loyihangizda kanon uchun papka/ma'lumotlar bazasi yarating: sanalar, geografiya, sehr/texnologiya qonunlari, atamalar lug'ati.",
+              "Har bir tugallangan jilddan so'ng o'zgarishlar jadvalini yangilang (\"kim tirik\", \"kim nima biladi\", \"qaysi artefakt qayerda\").",
+              "Faqat faktlarni emas, balki taqiqlar qoidalarini ham yozib oling (bu dunyoda MUMKIN MUMKIN)."
+            ],
+            "selfDiagnostic": "Loyihangiz asosida 30 soniya ichida javob bera olasizmi yoki yo'qmi, 3-kitob boshida qahramon necha yoshda ekanligini va 1-kitobda qanday jarohatlar olganligini bilib oling.",
+            "quickDrill": "SQLite Studio da maydonlar nomi, holati, ma'lum_sirlari, jarohatlar tarixi bilan \"Canon_Characters\" jadvalini yarating."
+          },
+          "sections": [
+            {
+              "heading": "Tsikl Bibliyasida nima qayd etilishi kerak",
+              "body": [
+                "Kanonning beshta majburiy qatlami:"
+              ],
+              "bullets": [
+                "Xronologiya va xarita nuqtalari orasidagi sayohat vaqti.",
+                "Bilim matritsasi: har bir bobning oxiridagi asosiy sirni kim allaqachon biladi.",
+                "Dunyoning qoidalari va cheklovlari (kuchning narxi, resurslar, tabular).",
+                "Ismlar, toponimlar va umumiy imlolar lug'ati (ularni shaxsiy tekshirish lug'atingizga qo'shing).",
+                "Yopilmagan va'dalar varag'i (\"qurollar\" va va'da qilingan uchrashuvlar)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tarqalgan eslatmalar va bitta kanon yozuvi",
+              "before": "3-bob loyihasining bir joyida port ikki kunlik piyoda deb yozilgan; 18-bobda qahramonlar uch soat ichida yugurishadi.",
+              "after": "Yo'nalish kartasida: \"Shahar - Port: 60 km, 2 kun piyoda, 1 kun otda\" deb ko'rsatilgan. 18-bobni tahrir qilganda, nomuvofiqlik darhol ko'rinadi.",
+              "why": "Yozilgan raqamlar o'z xotirangiz bilan nizolarni bartaraf qiladi."
+            }
+          ],
+          "mistakes": [
+            "Har bir bobdan keyin yangilash o'rniga, kanon o'zgarishlarini yiliga bir marta orqaga qarab yozib oling."
+          ],
+          "cheatsheet": [
+            "Kanon kartalarda, vaqt jadvalida va SQLite da saqlanadi - boshida emas.",
+            "\"Bilim matritsasi\" ayniqsa muhim: sirni kim va qachon o'rgangan."
+          ],
+          "checklist": [
+            "Dunyoning masofalari, muddatlari va asosiy qoidalari yozilgan",
+            "Yopilmagan va'dalar va sirlar ro'yxati saqlanadi"
+          ],
+          "exercise": {
+            "title": "Bilim matritsasi",
+            "prompt": "O'z dunyongizning 3 ta asosiy sirini tasvirlab bering va har biri uchun hikoyaning boshida, o'rtasida va oxirida 3 qahramondan qaysi biri buni bilishini ko'rsating."
+          },
+          "quiz": {
+            "question": "Uzoq kitoblar turkumidagi qarama-qarshiliklardan (\"ahmoqlar\") qochishning eng yaxshi usuli qanday?",
+            "options": [
+              "O'z xotirangizga ishoning va eslatmalarsiz yozing",
+              "Yangilangan kanon Injilini saqlang (kartalar, xronologiya, bilim matritsasi va jadvallar SQLite)",
+              "Eski boblarni nashrdan keyin darhol o'chirib tashlang"
+            ],
+            "explanation": "Tuzilgan kanon har bir qahramonning sanalari, masofalari, jarohatlari va bilim darajasini qayd etadi."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Media o'rtasidagi moslashuv (nasr ↔ ssenariy ↔ komikslar ↔ audio)",
+          "summary": "Yo'qotmasdan uzatiladigan narsa va yangi vositaning tabiatiga mos keladigan narsalarni qayta ixtiro qilish kerak.",
+          "coreIdea": {
+            "idea": "Sodiq moslashuv asl nusxadagi har bir so'z va sahnani saqlamaydi, balki uning asosiy asabini, mavzusini va hissiy ta'sirini - yangi media vositalari orqali saqlaydi.",
+            "whyThisWay": "Romandan filmga ichki monologlarning to'g'ridan-to'g'ri ko'chirilishi filmni yopishqoq qiladi; xuddi shu fikrni imo-ishoraga aylantirish va tahrirlash ekran sahnasini kuchli qiladi.",
+            "whyNotOther": "“Sahifadan sahifaga” ko‘r-ko‘rona nusxa ko‘chirish stsenariy yoki komiksni o‘qish va ko‘rish zerikarli illyustratsiyaga aylantiradi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kitobni kinoga tarjima qilish pianino uchun simfoniyani tarjima qilishga o'xshaydi: siz bir vaqtning o'zida bir xil tovushlarni ijro eta olmaysiz, siz ohang va taranglikni tugmachalar orqali etkazishingiz kerak.",
+            "stepByStep": [
+              "\"Ruhni ko'taruvchi\" sahnani aniqlang (bitta tuyg'u va bitta burilish).",
+              "Ko'rinmas fikrlarni maqsadli formatdagi vositalarga tarjima qiling: kino - tasvir va ovoz; kulgili - panellarning kontrasti va burilishda pauza; audio - intonatsiya va sukunat.",
+              "Qo'llab-quvvatlovchi sahnalar va keraksiz belgilarni shafqatsiz birlashtiring."
+            ],
+            "selfDiagnostic": "Moslashtirilgan sahnani tekshiring: agar siz ovozni o'chirsangiz (filmda) yoki matn sarlavhalarini olib tashlasangiz (hajviy filmda), asosiy ziddiyat hali ham o'qilishi mumkinmi?",
+            "quickDrill": "Nasrdan ichki fikrlarning bir paragrafini oling va uni 1) \"o'ylaydi\" so'zisiz 4 qatorli stsenariyga aylantiring, 2) komiksning 3 ta paneli tavsifi."
+          },
+          "sections": [
+            {
+              "heading": "Har bir ommaviy axborot vositalarining asosiy kuchlari",
+              "body": [
+                "Format imkoniyatlarini taqqoslash:"
+              ],
+              "bullets": [
+                "Proza: ichki hayotning chuqurligi, til ritmi, noto'g'ri to'g'ridan-to'g'ri nutq.",
+                "Film/serial: vizual subtekst, montaj, musiqa, aktyorning jonli ishtiroki.",
+                "Komiks: tasma kompozitsiyasi, kadrlar ritmi va sahifaning kutilmagan tarqalishi.",
+                "Audio/podkast: ovoz ohangi, mikrofon masofasi, tovush manzarasi va sukunat."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ichki nasr va vizual moslashuv",
+              "before": "Nasr: \"U otasi uni yana aldaganini angladi va yuragi o'sha bolalik achchig'ini his qildi.\"",
+              "after": "Ssenariy: \"INT. KITCHEN - KECHIM. Stolda yangi qimmatbaho chek bor. Anna sanaga qaraydi, keyin eski, yorilib ketgan uyg'otuvchi soatga qaraydi. Chekni sekin ikkiga bo'ladi.\"",
+              "why": "Mavhum \"achchiqlik\" ikki ob'ekt va harakat o'rtasidagi aniq vizual kontrastga tarjima qilinadi."
+            }
+          ],
+          "mistakes": [
+            "Vizual harakatni izlash o'rniga skriptga uzun ovozli monolog qo'yish."
+          ],
+          "cheatsheet": [
+            "To'g'ridan-to'g'ri shaklni emas, balki ma'no va hissiyotni moslashtiring.",
+            "Har bir ommaviy axborot vositasi o'zining asosiy tilida gapiradi."
+          ],
+          "checklist": [
+            "Barcha ichki tajribalar maqsadli media vositalariga tarjima qilinadi",
+            "Sahnaning hissiy zaryadi saqlanib qolgan"
+          ],
+          "exercise": {
+            "title": "Ramka tiliga tarjima",
+            "prompt": "Nasrning 1 ta qisqa ichki paragrafini bitta fikr fe’lisiz stsenariy epizodga tarjima qiling."
+          },
+          "quiz": {
+            "question": "Romanni kino stsenariysiga moslashtirishda nimani yodda tutish kerak?",
+            "options": [
+              "Tabiatning barcha tavsiflarining so'zma-so'z matni",
+              "Asosiy ziddiyat, mavzu va hissiy burilish - ularni ko'rinadigan harakat va ovozga aylantirish",
+              "Aynan bir xil miqdordagi kichik belgilar"
+            ],
+            "explanation": "Yaxshi moslashish asosiy ma'noni yangi vositaning ona tiliga tarjima qiladi."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Badiiy tarjima va ovozni mahalliylashtirish",
+          "summary": "Ritmni, nutq registrini, idiomalarni va madaniy voqelikni “klerikal kuzatuv”siz va xarakterni yo'qotmasdan uzatish.",
+          "coreIdea": {
+            "idea": "Yaxshi tarjima lug'at orqali emas, balki ta'sir orqali tarjima qilinadi: u o'rganilayotgan til o'quvchisida asl nusxadagidek reaktsiya, ritm va ishonch ohangini uyg'otadi.",
+            "whyThisWay": "Jonli idiomani intonatsiyaga mos keladigan jonli ibora bilan etkazish orqali siz o'lik \"tarjima\" tili o'rniga qahramonning ovozini saqlab qolasiz.",
+            "whyNotOther": "So'zma-so'z kuzatish so'zlarning tartibini buzadi, ko'cha nutqini maktab inshosiga aylantiradi va suvga cho'mishni buzadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "So'z bilan tarjima qilish - chizmaga qaramasdan mozaikani qanday o'tkazish kerak. Ma'noning lokalizatsiyasi birinchi navbatda portretni bir butun sifatida ko'radi, keyin esa uni ona tilining jonli koshinlaridan ehtiyotkorlik bilan yig'adi.",
+            "stepByStep": [
+              "Bu iboraning registrini va ijtimoiy ma'nosini aniqlang (rasmiy, istehzoli, qo'pol, she'riy).",
+              "Idioma yoki so'z birikmasi uchun ildizlarning so'zma-so'z tarjimasini emas, balki funktsional ekvivalentini qidiring.",
+              "Asl nusxani chetga surib qo'ying va tarjimani mustaqil matn sifatida ovoz chiqarib o'qing - har qanday xorijiy sintaksisni tozalang."
+            ],
+            "selfDiagnostic": "Tarjimada siz HECH QACHON baland ovozda aytmaydigan yoki bu tildagi yaxshi kitobda uchratmaydigan so‘zlarni ajratib ko‘rsating - bular izlanish uchun nomzodlar.",
+            "quickDrill": "Boshqa tildan 3 ta idiomani oling va ikkita tarjima variantini bering: so'zma-so'z (qo'pol) va jonli funktsional analog."
+          },
+          "sections": [
+            {
+              "heading": "Jonli mahalliylashtirishning uchta qoidasi",
+              "body": [
+                "Tarjima va ko'p tilli loyihalar uchun sifat standartlari:"
+              ],
+              "bullets": [
+                "Terminlar, nomlar va geografik nomlarning yagona lug'ati (boblarda tafovutlarsiz).",
+                "Registrga rioya qilish: hazil kulgili bo'lib qolishi kerak, biznes hujjati ishbilarmon bo'lib qolishi kerak.",
+                "Ovozli o'qilganda tabiiy so'z tartibi va iboralarning jonli ritmi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kuzatuv qog'ozi va tabiiy tarjima",
+              "before": "U vaziyat qizib ketganda shoshilinch xulosa chiqarishga moyil edi.",
+              "after": "Issiq lahzalarda yelkasidan kesishga odatlangan edi.",
+              "why": "Energiya, ma'no va tasvir saqlanib qolgan, ammo og'ir iz qog'ozi yo'qolgan."
+            }
+          ],
+          "mistakes": [
+            "Inglizcha/xorijiy so'zlar tartibini va ona tili boshqacha eshitiladigan passiv ovozni saqlang."
+          ],
+          "cheatsheet": [
+            "Shaxsiy so'zlarni emas, balki ta'sirni, registrni va ritmni tarjima qiling.",
+            "Tugallangan tarjimani yaqin atrofdagi asl nusxasi BO'LMASA ovoz chiqarib tekshiring."
+          ],
+          "checklist": [
+            "Matnda tom ma'noda nogironlar yoki begona so'z tartibi mavjud emas",
+            "Ismlar va atamalarning yagona lug'ati saqlanib qolgan"
+          ],
+          "exercise": {
+            "title": "Kaliz qog‘ozidan tirik so‘zgacha",
+            "prompt": "4 ta so'zma-so'z \"tarjima\" iboralarini registr va ohangni saqlab, jonli, tabiiy matnga qayta yozing."
+          },
+          "quiz": {
+            "question": "Kuchli adabiy tarjimani so'zma-so'z izidan nimasi bilan farq qiladi?",
+            "options": [
+              "Asl nusxaning so'z tartibini eng aniq nusxalash",
+              "Tilning tabiiy vositalaridan foydalangan holda ma'noni, nutq registrini, ritm va hissiy ta'sirni etkazish",
+              "Qahramonning xarakterini saqlab qolishdan butunlay voz kechish"
+            ],
+            "explanation": "Jonli tarjimada maqsadli tilning tabiiy tuzilishini buzmasdan asl nusxaning maqsadi va ta'siri saqlanib qoladi."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Maxsus kurs: detektiv, triller va taranglik",
+      "subtitle": "Qanday qilib o'tib bo'lmaydigan tergovni birlashtirish, dalillarni halol yashirish, qo'rquvni boshqarish va kuchli vahiyga olib borish",
+      "badge": "Detektiv",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Jinoyat me'morchiligi va qo'sh syujet",
+          "summary": "Biz ikkita mustaqil voqeani bog'laymiz - jinoyat qanday sodir bo'lgan (o'tmishda) va tergovchi uni qanday tekshiradi (hozirda).",
+          "coreIdea": {
+            "idea": "Har bir detektiv hikoyada bir vaqtning o'zida ikkita syujet mavjud: jinoyat syujeti (yashirin haqiqat) va tergov syujeti (haqiqatning asta-sekin ochilishi).",
+            "whyThisWay": "Birinchi sahna oldidan birinchi syujetni aniq belgilab, siz dalillarni ikkinchisiga qarama-qarshiliksiz osongina tarqatishingiz mumkin.",
+            "whyNotOther": "Agar yo‘l-yo‘lakay motiv va usul tuzsangiz, o‘rtada alibi va mantiqdagi teshiklar paydo bo‘ladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Arxeologik qazishni tasavvur qiling: birinchi navbatda butun qadimiy shahar (jinoyat) bor edi, keyin u yer bilan qoplangan va endi arxeolog (detektiv) qatlamlarni teskari tartibda olib tashlaydi.",
+            "stepByStep": [
+              "Haqiqiy jinoyatni 6 nuqtada yozing: motiv, imkoniyat, qurol, reja, muvaffaqiyatsizlik / baxtsiz hodisa, yashirish.",
+              "Muvaffaqiyatsizlik bosqichida qanday izlar qolganiga e'tibor bering - izsiz mukammal jinoyatlar yo'q.",
+              "Detektivning topilmalarini shunday tartibga solingki, har bir yangi dalil eski, qulay versiyani inkor etadi."
+            ],
+            "selfDiagnostic": "Tekshiring: topilgan dalillar qahramonni haqiqatda tergov yo'nalishini o'zgartirishga majbur qiladimi yoki u allaqachon bilganini tasdiqlaydimi?",
+            "quickDrill": "Mini-detektivga yozing: 1) jinoyatchining ideal rejasi; 2) noto'g'ri bo'lgan yagona uy xo'jaligi."
+          },
+          "sections": [
+            {
+              "heading": "Kuchli jinoyatning uchta ustuni",
+              "body": [
+                "Vositalar, motivlar, imkoniyat:"
+              ],
+              "bullets": [
+                "Motiv: nima uchun bu odam hozir hamma narsani xavf ostiga qo'yishga tayyor.",
+                "Ma'nosi: vosita, mahorat yoki ma'lumotga haqiqiy kirish.",
+                "Imkoniyat: u harakat qilishi mumkin bo'lgan vaqt oynasi (shu jumladan alibini soxtalashtirish)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tasodifiy taxmin va mukammal reja noto'g'ri ketdi",
+              "before": "Tergovchi shunchaki butler g'alati harakat qilayotganini sezdi va qotilni taxmin qildi.",
+              "after": "Jinoyatchi soatni kaminga oldindan o‘rnatgan, biroq qo‘shni xonadagi avtomatik qo‘ng‘iroq real vaqtda ishlashini unutgan – 12 daqiqalik bo‘shliq alibini buzadi.",
+              "why": "Maslahat ma'lum bir rejadagi muvaffaqiyatsizlikka va jismoniy faktga tayanadi."
+            }
+          ],
+          "mistakes": [
+            "Tekshirish mumkin bo'lgan qarama-qarshilik o'rniga detektivning intuitivligi asosida yechim yarating."
+          ],
+          "cheatsheet": [
+            "Avval jinoyat rejasi (100% haqiqat) → keyin tergov syujeti.",
+            "Motiv + Vositalar + Imkoniyat + Haqiqiy muvaffaqiyatsizlik."
+          ],
+          "checklist": [
+            "Jinoyat daqiqalar bo'yicha alohida tavsiflanadi",
+            "Bosh gumonlanuvchining maqsadi, vositasi va imkoniyati isbotlangan"
+          ],
+          "exercise": {
+            "title": "Rejalashtirish va sindirish",
+            "prompt": "Jinoyatni tasvirlab bering (150-220 so'z): beg'ubor ko'rinadigan reja va asosiy dalil bo'ladigan kundalik xato."
+          },
+          "quiz": {
+            "question": "Klassik detektiv hikoyada qanday ikkita parallel syujetlar bog'langan?",
+            "options": [
+              "Ikki bog'liq bo'lmagan sevgi chizig'i",
+              "Jinoyatning yashirin rejasi va tergovning ko'rinadigan syujeti",
+              "Shaharning ikkita bir xil tavsifi"
+            ],
+            "explanation": "O'quvchi hozirgi tergovni kuzatib boradi, o'tmishdagi jinoyatlarning haqiqiy zanjirini asta-sekin qayta tiklaydi."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Gumonlanuvchilar tarmog'i va kuchli alibi",
+          "summary": "Qanday qilib har bir gumonlanuvchini tirik va ishonchli qilish mumkin - o'ziga xos sir va ishonchli himoya chizig'i bilan.",
+          "coreIdea": {
+            "idea": "Gumonlanuvchilarning yaxshi doirasi bir-biriga qarama-qarshi bo'lgan 4-6 kishidan iborat bo'lib, ularning har biri tergovga yolg'on gapirish uchun yaxshi sababga ega.",
+            "whyThisWay": "Gumonlanuvchining yolg'oniga o'z siri sabab bo'lsa, o'quvchi oxirigacha chin dildan shubhalanadi.",
+            "whyNotOther": "Agar bir gumondor darhol yovuz odam kabi harakat qilsa, qolganlari esa begunoh farishtalar bo'lsa, ikkinchi bobda sir o'ladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu bir nechta qulflangan qutilarga ega stolga o'xshaydi: har biri harakat bilan ochiladi, lekin haqiqiy haqiqat faqat bittasida yotadi, qolganlari esa boshqa odamlarning gunohlarini o'z ichiga oladi.",
+            "stepByStep": [
+              "Har bir gumon qilinuvchi uchun kartani to'ldiring: jabrlanuvchiga aloqasi, motivi, alibi, shaxsiy sir (qotillik bilan bog'liq emas).",
+              "O'quvchi ismlarni chalkashtirib yubormasligi uchun ularning xarakterini va nutq uslubini ajrating.",
+              "So'roq paytida har bir gumonlanuvchining yolg'onlari tabiiy ravishda chiqishiga ishonch hosil qiling."
+            ],
+            "selfDiagnostic": "Gumonlanuvchilar ro'yxatini baholang: kitobning yarmida ulardan kamida uchtasini mantiqan ayblay olasizmi?",
+            "quickDrill": "Mini-so'roq yozing: guvoh uchrashuv vaqti haqida juda yolg'on gapiradi, lekin u o'z obro'sini saqlab qolgan va qotillikni yashirmagani ma'lum bo'ldi."
+          },
+          "sections": [
+            {
+              "heading": "Nima uchun \"ikkilamchi sir\" kerak?",
+              "body": [
+                "Haqiqiy odamlar kamdan-kam hollarda so'roq paytida aniq bo'ladi. Kichik sirlar (qarzlar, ish, soxta hisobot) sun'iy tuzilmalarsiz organik keskinlikni keltirib chiqaradi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Multfilm qahramonlari tirik internetga qarshi",
+              "before": "Hamma qo‘shnilar juda mehribon edilar, burchakda faqat ma’yus hisobchi qovog‘ini chimirdi.",
+              "after": "Har bir ijarachining o'z hisob qaydnomasi bor: beva ayol o'z vasiyatini o'zgartirdi, qo'shnisi ro'yxatdan o'tmagan biznesini yashirdi va do'stona shifokor kalit yo'qolgan soatda parvozga kechikdi.",
+              "why": "Muallifdan tayyor ishorani olmagan holda, o‘quvchi faktlarni o‘zi tortadi."
+            }
+          ],
+          "mistakes": [
+            "Juda ko'p shunga o'xshash gumondorlarni yarating (10 dan ortiq odamlar hech qanday farq qilmaydi)."
+          ],
+          "cheatsheet": [
+            "Optimal yadro - o'zlarining \"ikkinchi darajali sirlari\" bo'lgan 4-6 yorqin gumondorlar."
+          ],
+          "checklist": [
+            "Hikoyaning yarmigacha kamida uchta versiya ishonchli",
+            "Har bir gumonlanuvchining haqiqatni yashirish uchun o'z ovozi va maqsadi bor."
+          ],
+          "exercise": {
+            "title": "Uchtasi shubha ostida",
+            "prompt": "3 ta shubhali kartani yarating: jamoat roli, motiv, alibi va shaxsiy jinoiy bo'lmagan sir."
+          },
+          "quiz": {
+            "question": "Nima uchun detektivlikda gumon qilinayotgan shaxslarga asosiy jinoyatga aloqador bo‘lmagan shaxsiy sirlar beriladi?",
+            "options": [
+              "Bo'limlar hajmini sun'iy ravishda kengaytirish uchun",
+              "Shunday qilib, ularning so'roq paytidagi yolg'onlari va yolg'onlari hayotiy ko'rinadi va halol shubha uyg'otadi",
+              "Muallifning o'zini chalkashtirib yuborish uchun"
+            ],
+            "explanation": "Haqiqiy sirlar tergov davom etar ekan, halollik bilan tushuntiriladigan ishonchli yolg'on ma'lumotlarni keltirib chiqaradi."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "So'roq sahnasi va duel versiyasi",
+          "summary": "Stoldagi suhbatni pauza, tuzoq va tashabbus bilan dinamik duelga qanday aylantirish mumkin.",
+          "coreIdea": {
+            "idea": "Kuchli so'roq - bu savol-javob so'rovi emas, balki ikkita maqsadning dueli: biri haqiqatni ochishni xohlaydi, ikkinchisi versiyani himoya qilishni va tergovchi bilgan narsalarni tekshirishni xohlaydi.",
+            "whyThisWay": "Ikkala tomon savol berishsa, blöf qilish va javob berishdan qochganda, suhbat qilichbozlik kabi bo'ladi.",
+            "whyNotOther": "Agar guvoh birinchi savoldan barcha faktlarni o'z vaqtida aytib bersa, keskinlik yo'qoladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "So'roq - bu poker o'yini: siz birinchi daqiqada barcha ko'zlaringizni stolga qo'ya olmaysiz; Avval siz kichik tikish uchun reaktsiyani sinab ko'ring.",
+            "stepByStep": [
+              "Tergovchiga kichik hiyla-nayrang (shaxsiy ma'lumot) bering va voqea oxirigacha asosiy ko'zni ushlab turing.",
+              "Gumonlanuvchiga savol bilan javob berishga, mavzuni o'zgartirishga yoki arzimas narsalarga berilib ketishga ruxsat bering.",
+              "Baqirish bilan emas, balki batafsil ma'lum bir qarama-qarshilik bo'yicha versiyani ajrating."
+            ],
+            "selfDiagnostic": "So'roqni tekshirib ko'ring: voqea boshida kim tashabbusga ega va oxirida qo'l o'zgaradimi?",
+            "quickDrill": "8 qatorli duel yozing, unda tergovchi suhbatdoshini kelishmovchilikda ushlab turish uchun ob-havo yoki vaqt haqida begunoh savol beradi."
+          },
+          "sections": [
+            {
+              "heading": "\"Inverted tuzoq\" texnikasi",
+              "body": [
+                "Avvaliga shubhali shaxs hukmronlik qilsin (jozibali, hazil, hujum). U stulda qanchalik ishonchli o'tirsa, uning himoyasini buzadigan sokin haqiqat shunchalik balandroq eshitiladi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Anketa va kozoz bilan duel",
+              "before": "-Qayerlarda eding? - Uyda. - Siz yolg'on gapiryapsiz! - Mayli, men parkda edim.",
+              "after": "— Kechqurun uyda hisob-kitoblarni saralash bilan o‘tkazdim. - Tinch oqshom, shunday emasmi? - Men shikoyat qilmayman. \"Ajablanarlisi shundaki, sakkizdan o'ngacha bo'lgan blokda chiroqlar qanday o'chirilganini hech kim payqamadi.\"",
+              "why": "Baqiriqsiz xotirjam tafsilot alibini qattiq buzadi."
+            }
+          ],
+          "mistakes": [
+            "Sokin, aniq fakt o'n barobar kuchliroq ishlaydigan joyda qichqiriqlar va tahdidlar qiling."
+          ],
+          "cheatsheet": [
+            "Savol + himoya + pauza + yashirilgan fakt.",
+            "Sahna ichida tashabbus egasini o'zgartiring."
+          ],
+          "checklist": [
+            "Gumonlanuvchi shunchaki ma'lumot berishdan ko'ra o'zini faol himoya qiladi",
+            "Burilish nuqtasi ma'lum bir qarama-qarshilik asosida qurilgan"
+          ],
+          "exercise": {
+            "title": "Dialogda tuzoqqa tushish",
+            "prompt": "Qisqa so'roq yozing (180-250 so'z), unda tergovchi yolg'onni xotirjam, mayda tafsilotlar bilan ochib beradi."
+          },
+          "quiz": {
+            "question": "So'roq sahnasini chinakam tarang qiladigan narsa nima?",
+            "options": [
+              "Tergovchi birinchi qatordan baland ovozda qichqiradi",
+              "Ikkala tomonning ham yashirin maqsadi bor, ular bir-birlarini tekshiradilar va tashabbus aniq fakt orqali o'tadi",
+              "Guvoh ro'yxatdagi barcha savollarga darhol halol javob beradi"
+            ],
+            "explanation": "Tushirilgan tafsilotga ega bo'lgan psixologik duel quruq so'rovga qaraganda ancha kuchliroqdir."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Vahiy sahnasi va hissiy ta'm",
+          "summary": "Qanday qilib barcha iplarni bir zarbada to'plash kerak, ma'ruzalarni takrorlashdan qochish va halol yakunni qoldirish.",
+          "coreIdea": {
+            "idea": "Oshkora - bu hissiy va mantiqiy inqilob lahzasi, tergovning har bir bosqichi bo'yicha uzoq ma'ruza emas.",
+            "whyThisWay": "O'quvchining o'zi 3 ta asosiy maslahatni bitta chaqmoqqa keltirganingizda jumboq qismlarini 80% ga jamlaydi - va darhol harakat narxini belgilang.",
+            "whyNotOther": "Agar detektiv o'quvchi ko'rgan hamma narsani bir xilda takrorlash uchun 15 sahifani sarflasa, keskinlik eng yuqori cho'qqiga kelib ketadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ta'sir qilish tanish xonada kalitni aylantirishga o'xshaydi: barcha ob'ektlar bir zumda yangi yorug'likda paydo bo'ladi. Har bir stulning rangini sanab o'tish uchun 10 daqiqa vaqt sarflashingiz shart emas.",
+            "stepByStep": [
+              "3 ta eng kuchli faktni to'plang (zaiflarini tashlang) va ularni o'sish tartibida joylashtiring.",
+              "Hushtakbozlikni kutubxonadagi xavfsiz nutqdan ko'ra, harakat yoki xavfli tuzoqqa aylantiring.",
+              "Qisqa ta'mli sahnani qoldiring (denouement): omon qolganlar qanday narxni to'lashdi?"
+            ],
+            "selfDiagnostic": "Detektivning yakuniy nutqini tekshiring: agar uni mantiqni yo'qotmasdan yarmiga bo'lish mumkin bo'lsa, davom eting va uni kesib tashlang.",
+            "quickDrill": "Detektivingizning yechimini uchta qisqa dalil iborasi va aybdorning bitta reaktsiyasiga qisqartiring."
+          },
+          "sections": [
+            {
+              "heading": "Haqiqatning narxi",
+              "body": [
+                "Eng kuchli detektiv hikoyalar va trillerlar nafaqat \"kim?\" Degan javob bilan, balki axloqiy tanlov bilan ham tugaydi: qahramon ochilgan haqiqat bilan nima qiladi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ma'ruza 3 ta fakt va narx",
+              "before": "Tergovchi 1-bobdan 14-bobgacha bo‘lgan barcha voqealarni batafsil aytib berdi, keyin esa jinoyatchi shunchaki olib ketildi.",
+              "after": "Stolda chipta, kalitlar va yirtilgan choyshab yotardi. \"Poyezd o'n daqiqa erta jo'nadi\", dedi u jimgina. - Lekin siz bu haqda qo'ng'iroqdan oldin ham bilgansiz. Ayol eshik tomon shoshilmadi - uzukni yechib, kalitlar yoniga qo'ydi.",
+              "why": "Uchta maslahatning qisqa zarbasi va o'zini tutgan imo-ishora kuchli hissiy yakunni ta'minlaydi."
+            }
+          ],
+          "mistakes": [
+            "Hamma narsadan keyin yovuz odamning harakatlarini ulkan monolog bilan oqlash allaqachon aniq."
+          ],
+          "cheatsheet": [
+            "Oshkoraning eng yuqori cho'qqisida 3 tadan ko'p zarba yo'q.",
+            "“Kim?” degan javobdan keyin haqiqatning narxini ko'rsating."
+          ],
+          "checklist": [
+            "Yakuniy tushuntirish qisqa va dinamikdir",
+            "Denomentning hissiy oqibatlari ko'rsatilgan"
+          ],
+          "exercise": {
+            "title": "Yakuniy bosish",
+            "prompt": "Ochiq sahnani yozing (180–240 so'z), mantiqiy zarbani uchta tafsilotga to'plang."
+          },
+          "quiz": {
+            "question": "Yakuniy sahnada nimadan qochish kerak?",
+            "options": [
+              "Asosiy dalillarni birlashtirish",
+              "O'quvchiga allaqachon ma'lum bo'lgan sahnalarni ko'p sahifali monolog bilan yakunlang",
+              "Haqiqatning hissiy narxini ko'rsating"
+            ],
+            "explanation": "2-3 ta hal qiluvchi tafsilotga ega bo'lgan aniq zarba uzoq ma'ruzaga qaraganda ancha kuchliroq ishlaydi."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Maxsus kurs: Interaktiv tarix, RPG va kvestlar",
+      "subtitle": "Kombinatsion portlashsiz tarmoqlanish, cheklangan holat mashinalari va dunyo bayroqlari, atrof-muhit haqida hikoya qilish va reaktiv barjalar",
+      "badge": "O'yin hikoyasi",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Filial va darboğazlar",
+          "summary": "Eksponensial matn o'sishiga cho'kib ketmasdan o'yinchiga haqiqiy erkinlik va oqibatlar hissini qanday berish kerak (2 ^ n).",
+          "coreIdea": {
+            "idea": "Tarmoqlanish fanat kabi cheksizlikka qurilgan emas, balki \"munchoqlar\" da: o'yinchilar mahalliy saylovlarda erkin ajralib turishadi, lekin o'zgargan holatga ega asosiy uchastka tugunlarida birlashadilar.",
+            "whyThisWay": "Siz byudjet va kuchingizni tejaysiz, lekin o'yinchiga haqiqiy egalik hissini saqlab qolasiz: o'tmishdagi tanlovlar keyingi sahnaning ohangini, ittifoqchilarini va narxini o'zgartiradi.",
+            "whyNotOther": "Agar siz har bir tanlovni alohida butunlay yangi qatorga ajratsangiz, 10 ta ikkilik tanlovdan so'ng 1024 ta turli xil tugatish yozishingiz kerak bo'ladi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Daryo deltasini yoki ipdagi munchoqlarni tasavvur qiling: daryo o'zanlari turli qirg'oqlarga tarqaladi, qayiqlar va hamrohlarni o'zgartiradi, lekin hamma bitta katta kulminatsion ko'lga oqib tushadi - va unga turli yo'llar bilan suzadi.",
+            "stepByStep": [
+              "Aksariyat o'yinchilar boshdan kechiradigan 3-4 ta majburiy syujet nuqtalarini (\"to'siqlar\") aniqlang.",
+              "Tugunlar o'rtasida maqsadga erishishning 2-3 mazmunli usulini bering (diplomatiya, ayyorlik, kuch).",
+              "Konvergentsiya nuqtasida o'tgan tanlovni reaktiv qator yoki resurs o'zgarishi bilan aks ettirishni unutmang (shuning uchun tanlov bo'sh ko'rinmaydi)."
+            ],
+            "selfDiagnostic": "Har bir tanlovni tekshiring: undan keyin uchtadan kamida bittasi farq qiladimi - qahramonning munosabati, narxi / resursi yoki sahnani hal qilish usuli? Agar yo'q bo'lsa, tanlov noto'g'ri.",
+            "quickDrill": "5 ta tugundan iborat kvestni chizing: Boshlash → 3 xil yondashuv → Umumiy konvergentsiya sahnasi, bu erda NPC reaktsiyasi tanlangan yondashuvga bog'liq."
+          },
+          "sections": [
+            {
+              "heading": "Shredingerning tanlovi va mahalliy oqibatlari",
+              "body": [
+                "Ba'zan ikki xil javob bir xil hodisaga olib keladi, lekin ittifoqchining munosabatini, ma'lumotlarini yoki mukofotini o'zgartiradi. Asosiysi, javobsiz \"tanlov\" bilan bir xil chiziqni yashirmaslikdir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tugunda aks ettirilgan filialga qarshi tanlov illyuziyasi",
+              "before": "A tanlovi: \"Qo'riqchiga yordam bering.\" B varianti: E'tibor bermang. Ikkala holatda ham qo'riqchi bir xil iborani aytadi.",
+              "after": "Darvozadagi yaqinlashuv nuqtasida: agar siz yordam bergan bo'lsangiz, qo'riqchi indamay yon kirishning kalitini beradi; Agar o'tib ketsangiz, u pora yoki obro'sini tekshirishni talab qiladi.",
+              "why": "Syujet nuqtasi umumiydir, lekin o'yinchi o'z harakatining og'irligini aniq his qiladi."
+            }
+          ],
+          "mistakes": [
+            "Birinchi harakatda cheksiz novdalarni ishlab chiqarish, buning uchun finalgacha etarli kuch yo'q.",
+            "O'yinchiga NPC mutlaqo bir xil javob beradigan uchta javob variantini bering."
+          ],
+          "cheatsheet": [
+            "Filial → darboğaz arxitekturasi 2^n ni portlashdan saqlaydi.",
+            "Har bir tanlov ohang, bilim, manba yoki munosabatlarni o'zgartirishi shart."
+          ],
+          "checklist": [
+            "Asosiy vilkalar boshqariladigan uchastka tugunlariga yaqinlashadi",
+            "O'tgan tanlovlar konvergentsiya nuqtasida sezilarli darajada aks etadi"
+          ],
+          "exercise": {
+            "title": "Quest boncuk",
+            "prompt": "Mini-kvestni (200 so'z) loyihalashtiring: boshlang'ich, 3 xil yo'l va 3 ta reaktsiya varianti bilan 1 umumiy natija NPC."
+          },
+          "quiz": {
+            "question": "Nima uchun \"tarmoqlar va to'siqlar\" modeli hikoya dizaynida qo'llaniladi?",
+            "options": [
+              "O'yinchining biron bir tanlov qilishiga to'liq yo'l qo'ymaslik",
+              "Noyob filiallar sonining eksponentsial o'sishiga yo'l qo'ymasdan, saylov erkinligi va oqibatlarini saqlab qolish (2^n)",
+              "Teksturani yuklashni tezlashtirish uchun"
+            ],
+            "explanation": "To'plangan bayroqlarni hisobga olgan holda umumiy tugunlarga yaqinlashish, hikoyani chuqur va chinakam to'liq qiladi."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Cheklangan holat mashinalari (FSM) va dunyo davlat bayroqlari",
+          "summary": "Modulli dialoglar, o'zgaruvchan sharoitlar va reaktivlik: Ssenariy muallifi tizim arxitektori kabi qanday fikrlaydi.",
+          "coreIdea": {
+            "idea": "Gigant qattiq replika daraxtlari o'rniga zamonaviy o'yin hikoyasi dunyo bayroqlarini (davlat mashinalari) saqlaydi va shartlarga ko'ra qisqa modulli bloklardan dialoglarni yig'adi.",
+            "whyThisWay": "\"FactionTrust >= 5\" kabi bitta bayroq butun shaharga yuzlab filiallarni qayta yozmasdan o'yinchiga yangicha munosabatda bo'lishga imkon beradi.",
+            "whyNotOther": "Agar siz mantiqni faqat chiziqli matnda o'zgaruvchilarsiz saqlasangiz, o'yin o'rtalarida NPC o'z shaharlarini saqlaganingizdan so'ng, ular bilan begonalar kabi salomlashishni boshlang."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Shtat mashinasi xotiraga ega svetoforga o'xshaydi: NPC o'zining hozirgi holatini (\"xotirjam\", \"shubhali\", \"dushman\", \"ittifoqchi\") biladi va ular o'rtasida faqat aniq voqealarga qarab almashadi.",
+            "stepByStep": [
+              "Loyiha o'zgaruvchilarining aniq lug'atini yarating (masalan, SQLite jadvalida: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "NPC kaliti va oʻtish trigger hodisalarining haqiqiy holatini tavsiflang.",
+              "Har bir holat uchun qisqa modulli replika qo'shimchalarini yozing."
+            ],
+            "selfDiagnostic": "Tasavvur qiling-a, o'yinchi topshiriqni teskari tartibda bajardi (avval dalillarni topdi, keyin mijoz bilan gaplashdi). Buning uchun mos keladigan ip bormi?",
+            "quickDrill": "3 ta shtatdagi bitta sotuvchini tavsiflang (`neytral`, `ishonchli`, `dushman`): o`tish triggeri + har biri uchun 1 ta salomlashish belgisi."
+          },
+          "sections": [
+            {
+              "heading": "Faqat daraxt emas, ketma-ketlik",
+              "body": [
+                "Bayroqlarni ixcham va mazmunli saqlang: 200 ta tasodifiy `flag_42` emas, balki o'qilishi mumkin bo'lgan holatlar (`BridgeDestroyed = true`, `CompanionTrust = 3`). Bu sizni sinovdagi xatolardan qutqaradi va tahrirlashni osonlashtiradi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Statik NPC va mashina holati",
+              "before": "Qo'riqchi har doim: \"Kiring, sayohatchi, hech qanday shovqin qilmang.\"",
+              "after": "SUNUM: “Kiring, shovqin qilmang” | AGAR Signal=to'g'ri: \"To'xtang! Kim signal berdi? | SavedCaptain=true: \"Eshiklar siz uchun doim ochiq.\"",
+              "why": "Dunyo o'zini tirik his qiladi, chunki u o'yinchining harakatlarini eslaydi."
+            }
+          ],
+          "mistakes": [
+            "Keyinchalik hech qanday joyda tekshirilmaydigan o'zgaruvchilar yarating."
+          ],
+          "cheatsheet": [
+            "FSM = holatlar + o'tish triggerlari + shartli replikalar.",
+            "Kvestlarning \"noto'g'ri\" tartibini tekshiring."
+          ],
+          "checklist": [
+            "Har bir kalit bayroqda aniq nom va tekshirish joyi bor",
+            "Suhbatdan oldin o'yinchi elementni topishi hisobga olinadi"
+          ],
+          "exercise": {
+            "title": "Xarakterli pulemyot",
+            "prompt": "NPC kvesti uchun oʻtish jadvalini tuzing: 3 ta holat, 2 ta bayroq va 3 ta qisqa tabrik."
+          },
+          "quiz": {
+            "question": "Nima uchun biz o'yin stsenariysida cheklangan holat mashinalari (FSM) va dunyo davlat bayroqlaridan foydalanamiz?",
+            "options": [
+              "Barcha dialoglarni musiqa bilan almashtirish",
+              "Dunyo/munosabatlar o'zgarishini kuzatish va ulkan daraxtlarsiz mos nusxalarni dinamik ravishda tanlash",
+              "O'yinni avtomatik ravishda barcha tillarga tarjima qilish uchun"
+            ],
+            "explanation": "Davlatlar va o'zgaruvchilar dunyoni reaktiv qiladi va katta stsenariylarni saqlashni ancha osonlashtiradi."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Atrof-muhit bo'yicha hikoya qilish: bitta so'zsiz hikoya",
+          "summary": "Kosmos, yorug'lik, izlar va narsalarning joylashishi irfan va dramaning jim tashuvchisi sifatida.",
+          "coreIdea": {
+            "idea": "O'yinlarda eng yaxshi hikoya ko'pincha dialogsiz o'qiladi: tegilmagan choy yonidagi bitta ag'darilgan stul uchta ekranli yozuvdan ko'proq narsani aytadi.",
+            "whyThisWay": "O'yinchi makonni o'rganish orqali o'z xulosalarini chiqaradi va o'zini ma'ruza tinglovchisi emas, balki kashfiyotchi kabi his qiladi.",
+            "whyNotOther": "Agar siz butun dunyo tarixini uzoq, majburiy dialoglar va varaqlarga tashlasangiz, ko'p o'yinchilar shunchaki matnni bosadilar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Atrof-muhit haqida hikoya qilish - bu xonada sud-tibbiyot olimining ishi: chang, yorug'lik, tirnalgan narsalar va narsalarning holati falokatdan bir daqiqa oldin stsenariyni tashkil qiladi.",
+            "stepByStep": [
+              "Xonaning mikro-hikoyasini bitta jumlada tuzing (masalan: \"u ketishga shoshildi, lekin faqat bitta suratga olishga muvaffaq bo'ldi\").",
+              "Matnsiz aniq o'qilishi mumkin bo'lgan 3 ta jismoniy maslahat/tafsilotni tanlang.",
+              "Ko'z hikoyaning o'zini topishi uchun bitta \"jozibali nuqta\" (yorug'lik nuri, kontrast rang) qo'shing."
+            ],
+            "selfDiagnostic": "Barcha qaydlarni olib tashlagan holda joylashuvni tavsiflang va NPC: tashqi oʻquvchi bu yerda nima boʻlganini taxmin qila oladimi?",
+            "quickDrill": "Bir qator matnsiz shoshilinch evakuatsiya haqida hikoya qiluvchi tashlab ketilgan shifoxona xonasi uchun 3 ta mavzu tafsilotlarini yarating."
+          },
+          "sections": [
+            {
+              "heading": "Kosmosning uchta qoidasi",
+              "body": [
+                "Darajali dizayner va ssenariy muallifi uchun maxsus texnikalar:"
+              ],
+              "bullets": [
+                "Vaziyatning kontrasti: kuygan koridorda toza bolalar o'yinchog'i.",
+                "Ko'zni yo'naltirish: yorug'lik, izlar, tarqoq qog'ozlar o'qlarsiz marshrutni ko'rsatadi.",
+                "Eslatma shunchaki tort ustidagi krem: u ism yoki his-tuyg'ularni qo'shadi, lekin allaqachon ko'rinadigan narsani takrorlamaydi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Eslatmada ma'ruza va so'zsiz sahna",
+              "before": "Eslatma: \"Kecha dushmanlar hujum qilishdi, hamma qo'rqib ketdi, kechki ovqatni qoldirdi va tezda podvalga yugurdi.\"",
+              "after": "Stolda ikkita tovoq quritilgan sho'rva va ag'darilgan kursi bor. Stoldan yerto‘laning ochiq lyukiga qadar ho‘l iz cho‘zilgan, ilmoq ustida bir tutam sharf bor.",
+              "why": "O'yinchi bir zumda qochish va qochish yo'nalishini o'qiydi."
+            }
+          ],
+          "mistakes": [
+            "Kodeksda uzoq tavsifi bilan aniq vizual sahnani takrorlang."
+          ],
+          "cheatsheet": [
+            "Birinchidan, 3 ta mavzu izi → keyin (agar kerak bo'lsa) 2-3 qatordan iborat qisqa eslatma."
+          ],
+          "checklist": [
+            "Xona hatto yozuvlarsiz ham mikro-hikoyani aytib beradi",
+            "Yorug'lik va izlar o'yinchining ko'zini tabiiy ravishda boshqaradi"
+          ],
+          "exercise": {
+            "title": "Eslatmalarsiz xona",
+            "prompt": "Ikki aholi o'rtasidagi ziddiyatni 4 ta ob'ekt yordamida osongina hal qilish mumkin bo'lgan o'yin xonasini (150-200 so'z) tasvirlab bering."
+          },
+          "quiz": {
+            "question": "Atrof-muhit haqida hikoya qilishning asosiy kuchi nimada?",
+            "options": [
+              "U butunlay ovoz va musiqa o'rnini bosadi",
+              "O'yinchining o'zi hikoyani ob'ektlar, izlar, yorug'lik va makon orqali o'qiydi - majburiy ma'ruzalarsiz",
+              "Bu sizga iloji boricha uzoqroq kundalik yozish imkonini beradi"
+            ],
+            "explanation": "Kosmos voqeani bir zumda etkazadi va o'yinchini kuzatuvchi va tadqiqotchi sifatida jalb qiladi."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (jet replikalari) va qisqa kod",
+          "summary": "Qanday qilib takrorlanadigan jangovar/kundalik qichqiriqlar uchun maksimal belgini 3-6 so'zdan iborat qilib qo'yish va ilm-fan yozuvlarini o'qilishi mumkin qilish.",
+          "coreIdea": {
+            "idea": "Poʻstloqlar tez-tez yangraydi, demak, har bir satr nihoyatda qisqa, xarakterli va dunyoning holatiga mos keladigan oʻzgarishlarga ega boʻlishi kerak.",
+            "whyThisWay": "Qisqa, ifodali qobig'i AI xarakterini jonlantiradi va o'yinni pastga tortmasdan atmosferani mustahkamlaydi.",
+            "whyNotOther": "Agar qo'riqchi har 20 soniyada bir xil uzun iborani aytsa, o'yinchi bir zumda charchaydi va suvga cho'mish qobiliyatini yo'qotadi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Po'stloq fonda cho'tkasi urishiga o'xshaydi: har bir kirpikni chizishingiz shart emas, sizga ob-havo va tahdid bilan o'zgarib turadigan bitta jonli, aniq rang kerak.",
+            "stepByStep": [
+              "Triggerlar tarmog'ini yarating (bo'sh / ogohlantirish / jangovar / post_jang / yomg'ir / past_salomatlik).",
+              "Zerikarli takrorlashni oldini olish uchun har bir tetik uchun 3 xil variantni (har biri 6-8 so'zgacha) yozing.",
+              "Ovoz testini o'tkazing: O'quvchi ma'ruzachining ismisiz faxriyning nutqini chaqiruv nutqidan ajrata oladimi?"
+            ],
+            "selfDiagnostic": "Tasavvur qiling-a, siz kechqurun po'stlog'ingizni 15 marta eshitgansiz: bu haddan tashqari dag'allik yoki uzunlik tufayli tirnash xususiyati keltirib chiqaradimi?",
+            "quickDrill": "Yollanma askar va asabiy sehrgarning shogirdi uchun \"tinch o'tish\", \"signalizatsiya\" va \"vazifaga qaytish\" uchun har biri 2 ta qisqa barja yozing."
+          },
+          "sections": [
+            {
+              "heading": "Kodeksning oltin standarti (o'yin ichidagi eslatmalar)",
+              "body": [
+                "Kod har bir kartada aniq muallifning ovozi (buyurtma, shikoyat, retsept, ta'mirlash hisobi), 2-4 qisqa paragraf va quruq darslik paragrafi emas, balki bitta aniq tafsilot bo'lsa, zavq bilan o'qiladi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yuzsiz poʻstloq va shart ostidagi xarakter",
+              "before": "Qo'riqchi: \"Men bir narsa eshitdim. Men borib, u erda nima bo'layotganini tekshiraman, ehtimol bu dushmandir.\"",
+              "after": "IDLE: “Botinkalar yana oqmoqda...” | OGOHLANTIRISH: \"Hey! mash'alni kim o'chirdi? | Ogohlantirishdan keyingi: \"Kalamushlar. Xuddi kalamushlar kabi. Balki…”",
+              "why": "Har bir satr 2-5 so'zga to'g'ri keladi, lekin darhol tirik, charchagan odamni tortadi."
+            }
+          ],
+          "mistakes": [
+            "Tez-tez tetiklash uchun qobiqning faqat 1 versiyasini yozing (takrorlashdan tez charchash)."
+          ],
+          "cheatsheet": [
+            "Qobiq: 2–7 soʻz · 3+ oʻzgarishlar · AI/dunyo holatiga bogʻliq.",
+            "Kod: har doim dunyodagi tirik muallif nomidan."
+          ],
+          "checklist": [
+            "Har bir umumiy tetik uchun kamida 3 ta variant yoziladi",
+            "Turli arxetiplarning javoblari ritm va lug'atda farqlanadi"
+          ],
+          "exercise": {
+            "title": "Barque to'plami",
+            "prompt": "Bir yorqin belgi uchun 3 ta holat (xotirjamlik, tashvish, iz yo'qotish) uchun qobiqlarning 2 variantini yozing."
+          },
+          "quiz": {
+            "question": "O'yin hikoyasida qobiq nima?",
+            "options": [
+              "10 daqiqa uchun uzoq fon video",
+              "Qisqa reaktiv javob NPC oʻyin holati yoki hodisa tufayli",
+              "Ob'ektning barcha xususiyatlarining majburiy tavsifi"
+            ],
+            "explanation": "Barks - bu AIning mexanik holatini xarakter xarakteri bilan bog'laydigan qisqa vaziyatli qichqiriqlar va iboralar."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Kitob muqovasi yoki do'kon sahifasi (100–180 so'z) uchun qisqa savdo nusxasi, unda bosh qahramon, ziddiyat va garovlar yakunini buzmagan holda tanishtiriladi.",
       "whyItMatters": "O'quvchi birinchi sahifani ochadimi yoki yo'qmi - syujet xulosasidan ko'ra ilgak va intriga bilan ishlashni hal qiladi.",
       "example": "Qahramon + oddiy dunyoning buzilishi + markaziy tahdid + keskin yakuniy dilemma."
+    },
+    "term-diegesis": {
+      "term": "Diegez",
+      "definition": "Qahramonlar yashaydigan xayoliy dunyoning o'zida makon, vaqt va voqealar yig'indisi.",
+      "whyItMatters": "Hikoyachining tashqi ovozi va qahramonlarning o'rnatilgan hikoyalari (ramka kompozitsiyalari, afsonalar, orzular) o'rtasidagi farqni aniqlashga yordam beradi.",
+      "example": "Ekstradiegetik muallifning ramkasi → olov atrofidagi qahramonning intradiegetik hikoyasi."
+    },
+    "term-genette-focalization": {
+      "term": "Fokalizatsiya (uchta Genette rejimi)",
+      "definition": "Axborotni cheklash rejimi: hikoya qiluvchining grammatik shaxsidan qat'i nazar, \"kim ko'radi va his qiladi\" degan savolga javob beradi.",
+      "whyItMatters": "Tasodifiy \"bosh poygasi\" ni yo'q qiladi va sizga sir va empatiyani aniq dozalash imkonini beradi.",
+      "example": "Nol (hamma narsani bilish), ichki (bitta belgi) va tashqi (ob'ektivli kamera)."
+    },
+    "term-fid": {
+      "term": "Bilvosita nutq (FID)",
+      "definition": "Qo‘shtirnoqsiz yoki kirish so‘zsiz xarakterning lug‘atini, intonatsiyasini va savollarini o‘zlashtirgan 3-shaxsdagi hikoya.",
+      "whyItMatters": "Qahramonning ob'ektiv tasviri va tirik ongini birlashtirgan holda masofa va keraksiz filtr fe'llarini olib tashlaydi.",
+      "example": "“Mehmonlar, albatta, bir soat oldin yetib kelishdi, ulardan kim so‘radi?"
+    },
+    "term-analepsis": {
+      "term": "Analepsis (yangilanish)",
+      "definition": "Hozirgi syujet chizig'idan oldin sodir bo'lgan voqeaga hikoyaning vaqtinchalik qaytishi.",
+      "whyItMatters": "O'quvchining savoli tug'ilganda, qahramonning maqsadi yoki jarohatini aniqlashga imkon beradi: \"nega u bunday qildi?\"",
+      "example": "Haqiqiy sahnada yonish hididan kelib chiqqan olovga qisqacha eslash."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsis",
+      "definition": "Voqea sodir bo'lishidan oldin kelajakdagi oqibatni ochib beradigan hikoyaning qisqacha ko'rinishi.",
+      "whyItMatters": "Kuchli savol tug'diradi: \"Bu qanday qilib paydo bo'ldi?\" va sahnaga muqarrarlik hissini beradi.",
+      "example": "\"U o'shanda bu kalit o'z kamerasini ochishini bilmas edi.\""
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Etos, Patos va logotiplar",
+      "definition": "Aristotelga ko'ra ishontirishning uchta ustuni: muallifga ishonish (ethos), hissiy munosabat (patos) va faktlar mantig'i (logos).",
+      "whyItMatters": "Muvozanatli matn aqlni, vijdonni va his-tuyg'ularni bir vaqtning o'zida manipulyatsiyaga tushmasdan ishontiradi.",
+      "example": "Amaliy tajriba (etos) + shahar statistikasi (logotiplar) + bir oilaning tarixi (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimema",
+      "definition": "Qisqartirilgan sillogizm, bunda aniq umumiy asos tushirilgan va o'quvchi mustaqil ravishda to'ldiradi.",
+      "whyItMatters": "Bahsni qisqa, baquvvat va qiziqarli qiladi.",
+      "example": "\"Biz rejalashtirish uchrashuvlarini yarmiga qisqartiramiz, aks holda jamoa yozgacha yonib ketadi.\""
+    },
+    "term-toulmin": {
+      "term": "Toulmin modeli",
+      "definition": "6 qismdan iborat amaliy dalil: tezis, sabablar, kafolat, qo'llab-quvvatlash, malaka va istisno.",
+      "whyItMatters": "Tezisni tanqiddan himoya qiladi, uning qo'llanilishining haqiqiy chegaralarini ko'rsatadi.",
+      "example": "\"Aniq texnik tavsifga ega bo'lgan vazifalarda (rad qilish), gibrid jadval aylanmani kamaytiradi ... Istisno - smenali guruhlar.\""
+    },
+    "term-strawman": {
+      "term": "Somon odam",
+      "definition": "Raqibning pozitsiyasini rad etishni osonlashtirish uchun absurd haddan tashqari buziladigan mantiqiy xato.",
+      "whyItMatters": "Fikrlovchi o‘quvchining muallifga bo‘lgan ishonchini (etos) yo‘q qiladi.",
+      "example": "Moslashuvchan soatlar bo'yicha so'rovlarni \"umuman ishlamaslik so'rovi\" sifatida qayta belgilang."
+    },
+    "term-bvt": {
+      "term": "Xavfli buzilish (BVT)",
+      "definition": "Hazilning psixologik mexanizmi: vaziyat bir vaqtning o'zida odatiy me'yorni buzadi va o'zini xavfsiz his qiladi.",
+      "whyItMatters": "Buzilgan hazillarni aniq tuzatishga imkon beradi - kontrastni oshirish yoki masofani sozlash.",
+      "example": "O'zining noqulayligi yoki byurokratiyaning yumshoq satirasi haqida o'zini-o'zi istehzo."
+    },
+    "term-rule-of-three": {
+      "term": "Uchlik qoidasi (komediya)",
+      "definition": "Ritmik uchta: birinchi ikkita element naqsh yaratadi, uchinchisi uni keskin ravishda buzadi.",
+      "whyItMatters": "Tashvish yaratish va kutilmaganda tugatish uchun etarli bo'lgan minimal tuzilma.",
+      "example": "\"Yil uchun maqsadlar: yapon tilini o'rganish, marafonda yugurish va nihoyat uxlash.\""
+    },
+    "term-comic-irony-timing": {
+      "term": "Komediya vaqti (har bir sahifa uchun)",
+      "definition": "Paragraf uzilishi, qisqa imo-ishora yoki iboraning uzunligini o'zgartirish yordamida punchline oldin pauza ritmini boshqaring.",
+      "whyItMatters": "Ham komediya (noqulay uchrashuv), ham istehzoli kontrast uchun ishlaydi.",
+      "example": "Uzoq tezlashuvdan keyin qisqa chiziq pauza hosil qiladi va zarbani kuchaytiradi."
+    },
+    "term-fair-play": {
+      "term": "Fair play (Fair Play)",
+      "definition": "Detektiv shartnoma: topishmoqni mantiqiy hal qilish uchun zarur bo'lgan barcha dalillar o'quvchiga oldindan taqdim etiladi.",
+      "whyItMatters": "Oxirida aldashdan ko'ra intellektual zavq tuyg'usini beradi.",
+      "example": "2-bobdagi guruch qo'shimchalarini toping va oxirigacha ularni uy-ro'zg'or buyumlari sifatida tushuntiring."
+    },
+    "term-clue-camouflage": {
+      "term": "Kamuflyaj dalillari",
+      "definition": "Muhim jismoniy tafsilotni eng ko'zga ko'ringan joyda - hissiy janjal ichida yoki uy ro'yxatining o'rtasida yashirish.",
+      "whyItMatters": "Detektivning to'liq halolligini saqlab, tafsilotlarni sun'iy \"ta'kidlash\" ni olib tashlaydi.",
+      "example": "Sariq sharf palto va bolalar yelkalari orasida ikkinchi o'rinda turadi."
+    },
+    "term-info-asymmetry": {
+      "term": "Axborot assimetriyasi",
+      "definition": "O'quvchi, muallif va qahramon o'rtasidagi bilim miqdoridagi farq sir va shubha o'rtasidagi asosiy qopqoqdir.",
+      "whyItMatters": "O'quvchi < Qahramon topishmoq beradi; O'quvchi > Qahramon \"stol ostidagi bomba\" beradi (shubha).",
+      "example": "Qahramon uni olishdan oldin stakandagi zaharni o'quvchiga ko'rsating."
+    },
+    "term-syllabo-tonic": {
+      "term": "Syllabo-tonik",
+      "definition": "Muayyan sonli bo'g'inlarni va urg'uli va urg'usiz pozitsiyalarni (to'xtashlarni) muntazam ravishda almashtirishni birlashtirgan versifikatsiya tizimi.",
+      "whyItMatters": "Oyatning taniqli ritmik zarbasini yaratadi (iamb, trochee, dactyl, amphibrach, anapest).",
+      "example": "Iambik: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Kaysura",
+      "definition": "She'riy chiziq ichidagi barqaror ritmik pauza.",
+      "whyItMatters": "Hisoblagichning monoton qadamini buzadi va ifodali nafas beradi.",
+      "example": "\"Bu qayg'uli vaqt! || Ko'zlarning jozibasi!"
+    },
+    "term-enjambment": {
+      "term": "O'rnatish (o'tkazish)",
+      "definition": "Tugallanmagan sintaktik iborani bir she’riy satrdan ikkinchi misraga o‘tkazish.",
+      "whyItMatters": "Tezlashtirish, buzilish hissi yaratadi va yangi satr boshida so'zni ta'kidlaydi.",
+      "example": "\"U bir qadam tashladi va to'lqin parchalanadigan chekkada qotib qoldi.\""
+    },
+    "term-assonance": {
+      "term": "Assonans",
+      "definition": "Qo'shni so'zlardagi bir xil yoki o'xshash unli tovushlarning takrorlanishiga asoslangan ovoz yozish.",
+      "whyItMatters": "Chiziqning akustik ohangini va kayfiyatini o'rnatadi (uzunlik, xiralik, yorug'lik).",
+      "example": "\"O / u\" ning takrorlanishi gullab-yashnagan oqshom tembrini yaratadi."
+    },
+    "term-alliteration": {
+      "term": "Alliteratsiya",
+      "definition": "Qo'shni so'zlarda bir xil yoki turdosh undosh tovushlarni takrorlash (ayniqsa, boshida).",
+      "whyItMatters": "Tasvirga jismoniy to'qimalarni beradi - shitirlash, momaqaldiroq, qo'ng'iroq yoki zarba.",
+      "example": "— Shahar uzra momaqaldiroq momaqaldiroq."
+    },
+    "term-metonymy": {
+      "term": "Metonimiya",
+      "definition": "Haqiqiy yaqinlik asosida bir kontseptsiyani boshqasi bilan almashtirish (muallif ↔ kitob, xona ↔ odamlar).",
+      "whyItMatters": "So'zlarni saqlaydi va klişesiz majoziy aniqlikni beradi.",
+      "example": "\"Butun zal o'rnidan turdi\", \"Men Chexovni o'qiyman\"."
+    },
+    "term-bottleneck": {
+      "term": "Darboğaz (filial va darboğaz)",
+      "definition": "O'tgan qarorlarning bayroqlarini hisobga olgan holda bepul mahalliy filiallar umumiy tugunlarga birlashtirilgan interaktiv uchastkaning arxitekturasi.",
+      "whyItMatters": "Erkinlik tuyg'usini saqlab, loyihani eksponensial o'sishdan (2 ^ n) himoya qiladi.",
+      "example": "Qal'aga kirishning uchta usuli taxt xonasida turli ittifoqchilar bilan birlashadi."
+    },
+    "term-fsm": {
+      "term": "Cheklangan holat mashinasi (FSM)",
+      "definition": "Jahon holati modeli yoki NPC, bu erda rejimlar orasidagi o'tishlar (tinch/signal/ittifoqchi) aniq triggerlar va bayroqlar bilan belgilanadi.",
+      "whyItMatters": "Dunyoga o'yinchining harakatlarini yuzlab takroriy novdalarsiz ishonchli tarzda eslab qolish imkonini beradi.",
+      "example": "IF CityAlert=true → qo'riqchi odatdagi salomlashishni qidiruvga o'zgartiradi."
+    },
+    "term-bark": {
+      "term": "Qobiq",
+      "definition": "Qisqa reaktiv javob NPC (odatda 2-7 so'z) o'yin hodisasi yoki dunyo holati.",
+      "whyItMatters": "O'yinni to'xtatmasdan, qahramonlarni dinamik ravishda jonlantiradi.",
+      "example": "\"Hey! mash'alni kim o'chirdi? / \"Botinkalar yana oqmoqda...\""
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Telefon ekranini yoritadi: \"U allaqachon shu yerda\".\""
       ],
       "explanation": "Kamera ichki xotiralarni yoki mavhum \"afsuslanishni\" suratga ololmaydi - ssenariyda hamma narsa ko'rinadigan harakatga, ovozga va dialogga tarjima qilinishi kerak."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Fokalizatsiya tozaligi",
+      "question": "Qaysi jumlada A qahramonining bir ichki markazlashuvida “bosh sakrash”ga ruxsat berilgan?",
+      "options": [
+        "\"A arra B mushtlarini qisib, derazaga o'girildi.\"",
+        "\"A u bahsda g'alaba qozonganiga amin edi, ammo B ertaga ertalab yashirincha jamoani tark etishga qaror qilgan edi.\"",
+        "\"B quruq javob berdi va kalitlarni stolga qo'ydi.\"",
+        "\"Bir fikr B ning ovozi juda yumshoq eshitildi.\""
+      ],
+      "explanation": "Ichki fokalizatsiya A maxfiy fikrlarni B ga to'g'ridan-to'g'ri etkazishni taqiqlaydi - ularni faqat tashqi belgilar bilan taxmin qilish mumkin."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Noto'g'ri nutq",
+      "question": "Qaysi ibora bilvosita nutqning (FID) sof namunasidir?",
+      "options": [
+        "\"U o'yladi:\" Men bu uchrashuvlardan juda charchadim!\"",
+        "\"U uchrashuvlardan juda charchagan deb o'yladi.\"",
+        "\"Yana bir uchrashuv. Albatta, papkalarning rangi haqida ikki soatlik suhbat bo'lmasa, ofis albatta qulab tushadi.\"",
+        "\"Boshliq yig'ilish boshlanganini e'lon qildi.\""
+      ],
+      "explanation": "FID kirish so'zlari va qo'shtirnoqlarni olib tashlaydi, xarakterning istehzosi va intonatsiyasini 3-shaxs ichida to'liq etkazadi."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Toulmin modeli: rezervlash va istisno",
+      "question": "Nima uchun ular Tulminning argumentatsiya modeliga kvalifikatsiya va raddiya qo'shadilar?",
+      "options": [
+        "Matnni kamroq va uzoqroq qilish uchun",
+        "Tezisni qo'llash chegaralarini halollik bilan belgilash va tanqidchining aniq e'tirozlarini oldindan yopish",
+        "Dalillarni butunlay rad etish"
+      ],
+      "explanation": "Rad etish va istisnolar ishonchlilikni (etos) oshiradi va tezisni qarshi misol orqali oson rad etishdan himoya qiladi."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Post hoc xatosi",
+      "question": "\"Belgi almashtirilgandan so'ng, do'konning daromadi oshdi, ya'ni yangi belgi savdolarni ikki baravar oshirdi.\" Bu qanday xato?",
+      "options": [
+        "Anapaest",
+        "Post hoc ergo propter hoc (natijadagi ma'nodan keyin)",
+        "Sinekdox"
+      ],
+      "explanation": "Vaqt ketma-ketligi o'z-o'zidan sababni isbotlamaydi - mavsum, chegirmalar yoki reklama bunga ta'sir qilishi mumkin edi."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Nega hazil ish bermadi",
+      "question": "Komediya sahnasi mutlaqo yumshoq bo'lib chiqdi va hatto meni tabassum qilmadi. BVT modeliga ko'ra, nima eng ko'p buzilgan?",
+      "options": [
+        "Matnda undov belgilari kam",
+        "Normning sezilarli darajada buzilishi yoki umidlarning buzilishi yo'q - hamma narsa juda to'g'ri va bashorat qilinadi",
+        "Ob-havo tavsifi yetarlicha uzun emas"
+      ],
+      "explanation": "Kutishlarni buzmasdan to'liq xavfsizlik oddiy zerikarli bayonot sifatida qabul qilinadi."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Punchline pozitsiyasi",
+      "question": "Uchlik qoidasining qaysi versiyasi sintaktik jihatdan aniqroq?",
+      "options": [
+        "\"Uning sevimli mashg'ulotlari - tushlikgacha uxlash, kitob o'qish va sayohat qilish.\"",
+        "\"Uning sevimli mashg'ulotlari sayohat qilish, klassikalarni o'qish va tushlikgacha ishonch bilan uxlashdir.\"",
+        "\"U tushlikgacha uxlashni yaxshi ko'radi, chunki u charchagan va sayohat qilishni va o'qishni yaxshi ko'radi.\""
+      ],
+      "explanation": "Ikkita \"to'g'ri\" nuqta kutishni tashkil qiladi va kutilmagan uchinchi nuqta nuqtadan oldin eng oxirida joylashtiriladi."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Fair Play shartnomasi",
+      "question": "Qaysi detektiv yakuni Fair Play tamoyiliga sodiqlik bilan amal qiladi?",
+      "options": [
+        "Jinoyatchi jabrlanuvchining hech qachon tilga olinmagan akasi bo‘lib chiqadi.",
+        "Yechim kundalik sahnalarda ilgari paydo bo'lgan va qahramon tomonidan noto'g'ri talqin qilingan 3 ta jismoniy tafsilotlarga asoslangan.",
+        "Detektiv bashoratli tush tufayli qotilni taxmin qiladi"
+      ],
+      "explanation": "Barcha kerakli faktlar oldindan taqdim etiladi - o'quvchi jumboqni bajarish uchun teng imkoniyatga ega."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Hitchcock formulasi",
+      "question": "Shovqinni bir lahzalik hayratdan nimasi bilan ajratib turadi?",
+      "options": [
+        "Mojaroning to'liq yo'qligi",
+        "Qahramon hali bilmaydigan tahdid o'quvchiga oldindan ma'lum bo'lgan.",
+        "Bitta maslahatsiz yashirin yakun"
+      ],
+      "explanation": "O'quvchining axborot ustunligi qarama-qarshilik paytigacha keskinlikni saqlaydi."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Hajmi",
+      "question": "U - U - U - (har 2-bo'g'inda urg'u beriladi) urg'u qolipiga qanday she'riy o'lchagich mos keladi?",
+      "options": [
+        "Trochee",
+        "Iambik",
+        "Daktil"
+      ],
+      "explanation": "Iambik ikki bo'g'inli oyoq bo'lib, ikkinchi bo'g'inga urg'u beradi (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "O'rnatish funktsiyasi",
+      "question": "Ko'pincha qanday ta'sir mazmunli blokirovkani beradi (iborani yangi qatorga o'tkazish)?",
+      "options": [
+        "Ritmni butunlay to'xtatib, o'quvchini uyquga qo'yadi",
+        "Harakatni tezlashtiradi va satr uzilishidan keyin so'zga semantik urg'u beradi",
+        "She’r davomida qofiya o‘rnini egallaydi"
+      ],
+      "explanation": "Satr uzilishi qisqa pauza yaratadi va uzatilgan so'zga og'irlik qo'shadi."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Serialning birinchi jildining finali",
+      "question": "Kitob seriyasining birinchi jildini yakunlashning eng yaxshi usuli qanday?",
+      "options": [
+        "Natijasiz keskin jang o'rtasida harakatni kesib tashlash",
+        "Jildning asosiy ziddiyatini to'liq yoping va uning bevosita natijasi sifatida ikkinchi jildning sonini oching",
+        "Barcha hikoyalarni ochiq qoldiring"
+      ],
+      "explanation": "O'quvchi birinchi kitobdan to'liq zavq oladi va davomini kuzatishga undaydi."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Nasrni ekranga olib chiqish",
+      "question": "Kino stsenariysiga moslashtirganda qahramonning ichki fikrlarining murakkab paragrafi bilan nima qilish kerak?",
+      "options": [
+        "Uni kursiv bilan izohga to'liq kiriting",
+        "Tuyg'uning mohiyatini ko'rinadigan harakatga, pauzaga, ob'ektlarning kontrastiga yoki tovushga tarjima qiling",
+        "Paragrafni bo'sh sahifa bilan almashtiring"
+      ],
+      "explanation": "Kino ko'rinadigan va eshitiladigan tasvirlar orqali ichki hayotni ifodalaydi."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Detektiv yig'ilishi",
+      "question": "Nega detektivda jinoyatning yashirin syujetini daqiqama-daqiqa alohida tasvirlab berish kerak?",
+      "options": [
+        "Uni to'liq birinchi bobga kiritish uchun",
+        "Alibidagi teshiklarni yo'q qilish va tergov uchastkasida halol izlarni aniq joylashtirish",
+        "Qo'lyozmaning uzunligini oshirish uchun"
+      ],
+      "explanation": "Jinoyatning aniq xronologiyasi dalillarning adolatli va izchil yo'ldan borishini ta'minlaydi."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Jonli so'roq",
+      "question": "Nega tergovchi so'rasa va guvoh itoatkorlik bilan nuqtama-nuqta javob bersa, so'roq joyi tekis ko'rinadi?",
+      "options": [
+        "Ofis devorlarining uzoq tavsifi etarli emas",
+        "Maqsadlar to'qnashuvi yo'q: gumonlanuvchi o'z versiyasini himoya qilmaydi va tashabbusni qo'lga olmaydi",
+        "Sahnada undov belgilari juda kam"
+      ],
+      "explanation": "Haqiqiy so'roq - bu yashirin tafsilotlar va tashabbusni o'zgartirish bilan maqsadlar dueli."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Kvest tuzilishi",
+      "question": "1000 ta yakun yozmasdan katta RPG-kvestda o'yinchiga haqiqiy tanlov hissini qanday berish mumkin?",
+      "options": [
+        "Natijalarda barcha javob variantlarini bir xil qilib qo'ying",
+        "O'tgan tanlovlarni bayroqlar bilan eslab, ularni umumiy tugunlarda aks ettirgan holda \"filiallar va to'siqlar\" modelidan foydalaning.",
+        "Barcha dialog oynalarini butunlay olib tashlang"
+      ],
+      "explanation": "To'plangan holatni hisobga olgan holda filiallarning yaqinlashishi skriptning reaktivligi va boshqariladigan hajmini saqlaydi."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Atrof-muhit bo'yicha hikoya qilish",
+      "question": "Qaysi variant atrof-muhit haqidagi hikoyani eng yaxshi tasvirlaydi?",
+      "options": [
+        "Xonaga kirishdan oldin uzoq majburiy 5 sahifali ensiklopediya",
+        "Ikki tegmagan plastinka, ag'darilgan stul va ochiq podval lyukiga ho'l iz",
+        "\"Bu erda dahshatli jang bo'ldi\" belgisi"
+      ],
+      "explanation": "Kosmosdagi jismoniy izlar bir zumda bitta so'zsiz hikoyani tashkil qiladi."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Nozik vizual tafsilot vaqt o'tishini klishelarsiz aks ettiradi."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Bosh poygasi va fokalizatsiya buzilishlarini ushlang",
+      "skillLabel": "Fokalizatsiya",
+      "instruction": "Bosh qahramon Olegning ichki fokalizatsiyasini buzadigan barcha qismlarni belgilang. Sof kuzatuvlarga e'tibor bermang.",
+      "summaryRule": "Ichki fokalizatsiya bilan bitta sahnada biz dunyoni faqat bitta qahramonning ko'zlari bilan ko'ramiz - boshqa odamlarning fikrlariga faqat imo-ishoralar va so'zlar orqali erishish mumkin.",
+      "segments": {
+        "s1": {
+          "text": "Oleg papkani stol bo'ylab uzatdi."
+        },
+        "s2": {
+          "text": "Inspektor yashirincha ertaga Olegni ishdan bo'shatishga qaror qildi.",
+          "reason": "Olegning optikasi shikastlangan: u inspektorning maxfiy qarorlarini o'qiy olmaydi.",
+          "fix": "Tekshiruvchi papkani ham yechmadi va charchagan holda soatiga qaradi."
+        },
+        "s3": {
+          "text": "Derazadan tashqarida nam tramvay shovqin qildi."
+        },
+        "s4": {
+          "text": "Olegning yonoqlari oqarib ketdi va ko'z qorachig'i toraydi.",
+          "reason": "Qahramon ko‘zgusiz yonoqlarining rangini va ko‘z qorachig‘ining o‘lchamini ko‘ra olmaydi.",
+          "fix": "Ma'badlarda zarba bo'ldi va xurmo beixtiyor yoqaga yetdi."
+        },
+        "s5": {
+          "text": "Tutqich soniyalarni sanayotgandek ikki marta bosdi."
+        },
+        "s6": {
+          "text": "Eshik ortidagi kotiba bugun qolmasa kerak, deb o'yladi.",
+          "reason": "Devor ortidagi uchinchi belgining ongiga beixtiyor sakrash.",
+          "fix": "Eshik tashqarisida stul g'ijirladi va bir dasta kalit jiringladi."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Eslatmada mantiqiy xatolar va sofizmni toping",
+      "skillLabel": "Ritorika va mantiq",
+      "instruction": "Mantiqiy xato bo'lgan parchalarni belgilang (yolg'on dilemma, somon odam, post hoc). To'g'ri tezislarga tegmang.",
+      "summaryRule": "Sog'lom argument karikaturalardan, \"hammasi yoki hech narsa\" degan noto'g'ri fikrlardan va faqat tasodifiy sanalarga asoslangan sabablar haqidagi xulosalardan qochadi.",
+      "segments": {
+        "s1": {
+          "text": "O'tgan chorakda kompaniya ortiqcha rejalashtirishni 30 foizga qisqartirdi."
+        },
+        "s2": {
+          "text": "Uzoq uchrashuvlarning tanqidchilari xodimlarning umuman aloqa qilmasliklarini va barcha loyihalarni izdan chiqarishlarini xohlashadi.",
+          "reason": "Somon odam: O'rinli taklif kulgili ekstremalga aylandi.",
+          "fix": "Raqiblar bo'limlar o'rtasidagi muvofiqlashtirish yo'qolishidan qo'rqishadi."
+        },
+        "s3": {
+          "text": "Yoki har kuni uch soat yig‘ilishlarda o‘tiramiz, yoki biznes butunlay yopiladi.",
+          "reason": "Noto'g'ri dilemma: barcha oraliq echimlar sun'iy ravishda rad etiladi.",
+          "fix": "Gibrid mumkin: qisqa stendlar va yozma xulosalar."
+        },
+        "s4": {
+          "text": "Murakkab vazifalar uchun jamoa yozma muhokama formatiga o'tdi."
+        },
+        "s5": {
+          "text": "Biz devorlarni yashil rangga bo'yadik va o'sha oyda sotuvlar ko'paydi - bu rang daromadni kafolatlaydi.",
+          "reason": "Post hoc xatosi: B hodisasi A dan keyin sodir bo'ldi, lekin ulanish mexanizmi isbotlanmagan.",
+          "fix": "O'sish ta'mirlash va yangi liniyaning mavsumiy ishga tushirilishiga to'g'ri keldi."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Detektiv sahnasida dalillardan diqqatni olib tashlang",
+      "skillLabel": "Dalillarni yashirish",
+      "instruction": "O'quvchiga \"diqqat, bu dalil!\" Deb baqiradigan iboralarga e'tibor bering. yoki halol o'yinni buzadi.",
+      "summaryRule": "Ishoralar \"g'alati/shubhali/mash'um\" ko'rsatkich so'zlarisiz yaxshi ishlaydi - ularni sahnaning tabiiy oqimida yashiring.",
+      "segments": {
+        "s1": {
+          "text": "Yo‘lakdan ho‘l jun va qarag‘ay ignalari hidi kelardi."
+        },
+        "s2": {
+          "text": "Tergovchi qotil kimligini darrov tushundi, ammo hozircha hech kimga aytmaslikka qaror qildi.",
+          "reason": "Ichki fokalizatsiya doirasida halol o'yinning buzilishi.",
+          "fix": "Tergov kvitansiyani chetga surib qo'ydi: uning boshida bir daqiqa hali yig'ilmagan edi."
+        },
+        "s3": {
+          "text": "Egasining paltosi va ko‘k soyabon ilgichda osilib turardi."
+        },
+        "s4": {
+          "text": "Stol chetida juda g'alati va nihoyatda shubhali sariq chipta yotardi.",
+          "reason": "Sun'iy yorug'lik dalillarning muhimligini muddatidan oldin ochib beradi.",
+          "fix": "Ko‘zoynak yonida eski poyezd chiptasi va dorixonadan olingan kvitansiya bor edi."
+        },
+        "s5": {
+          "text": "Aytgancha, o'quvchi ostonadagi bu nam belgini eslashi kerak!",
+          "reason": "Muallifning bevosita aralashuvi tarix illyuziyasini buzadi.",
+          "fix": "Ostonada erigan suvning yupqa bo‘lagi yaltirab turardi."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Toulmin modelidan foydalanib argument yig'ing",
+      "skillLabel": "Toulmin modeli",
+      "instruction": "Elementlarni mantiqiy tartibda joylashtiring: Tezis → Asoslar → Ko'prik (Varrant) → Bo'lim → Istisno.",
+      "summaryRule": "Toulmin modelining aniq ketma-ketligi o'quvchiga argumentning kuchini bosqichma-bosqich sinab ko'rish imkonini beradi.",
+      "items": {
+        "t1": {
+          "text": "Tezis: kutubxona ish kunlarida kechki soatlarni uzaytirishi kerak.",
+          "explanation": "Keling, aniq bayonot bilan boshlaylik."
+        },
+        "t2": {
+          "text": "Sabablari: so'rov shuni ko'rsatdiki, 5 o'quvchidan 4 tasi soat 18:00 dan keyin keladi.",
+          "explanation": "Ma'lumotlar real talabni tasdiqlaydi."
+        },
+        "t3": {
+          "text": "Ko'prik: Davlat xizmatining ish vaqti uning auditoriyasi soatiga to'g'ri kelishi kerak.",
+          "explanation": "Qoida ma'lumotlarni tezis bilan bog'laydi."
+        },
+        "t4": {
+          "text": "Rad etish: biz doimiy tashrif buyuruvchilar oqimi bo'lgan markaziy filiallar haqida gapiramiz.",
+          "explanation": "Qo'llash chegaralarini aniqlaydi."
+        },
+        "t5": {
+          "text": "Istisno: agar hududda kechki transport bo'lmasa, kengaytma to'lamaydi.",
+          "explanation": "Tezis ishlamaydigan holatni halol nomlaydi."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Halol detektivni loyihalash tartibi",
+      "skillLabel": "Tergov syujeti",
+      "instruction": "Detektiv hikoyasini birinchi bosqichdan yakuniygacha rejalashtirish bosqichlarini tartibga soling.",
+      "summaryRule": "Detektiv hikoya o'tmishdagi qattiq haqiqatdan izlarga va shundan keyingina o'quvchi kashfiyotlari tartibiga asoslanadi.",
+      "items": {
+        "m1": {
+          "text": "Jinoyatning haqiqiy xronologiyasini yozing (kim, nima uchun, qanday, qachon).",
+          "explanation": "Haqiqatning asosi mantiqiy teshiklarni yo'q qiladi."
+        },
+        "m2": {
+          "text": "Jinoyatchining rejasidagi nosozlikni va natijada paydo bo'lgan jismoniy izlarni toping.",
+          "explanation": "Dalillar haqiqiy harakatlardan kelib chiqadi."
+        },
+        "m3": {
+          "text": "Gumonlanuvchilar uchun shaxsiy sirlarni o'ylab toping, ular halol yolg'on xabarlarni yaratishadi.",
+          "explanation": "Soxta versiyalar hayotiy haqiqatni qabul qiladi."
+        },
+        "m4": {
+          "text": "Detektivning topilmalari tartibini zaif maslahatdan hal qiluvchi faktgacha tartibga soling.",
+          "explanation": "Spoylerlarsiz shubhani kuchaytiradi."
+        },
+        "m5": {
+          "text": "Haqiqat bahosi bilan organik taymer va vahiy sahnasini qo'shing.",
+          "explanation": "Oxirini keskinlik va ma'no bilan to'ldiradi."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "Kvestni \"filiallar va to'siqlar\" sxemasiga muvofiq yig'ing",
+      "skillLabel": "Kvest dizayni",
+      "instruction": "Kirishdan reaktiv natijagacha bo'lgan interaktiv kvest tugunlarini tartibga soling.",
+      "summaryRule": "Birinchidan, aniq maqsad → aniq yo'llar → bayroqchaga kirish → reaktiv natijaga ega bo'lgan konvergentsiya nuqtasi.",
+      "items": {
+        "q1": {
+          "text": "Muammo bayoni: o'yinchi tong otguncha shahar hokimiyati arxiviga borish kerakligini bilib oladi.",
+          "explanation": "Aniq boshlang'ich maqsad."
+        },
+        "q2": {
+          "text": "Yondashuvlardagi vilkalar: kotibga pora berish, patrul bilan muzokara qilish yoki tomlar bo'ylab sudralib yurish.",
+          "explanation": "Haqiqiy o'yin uslubi erkinligi."
+        },
+        "q3": {
+          "text": "Holat belgisini tuzatish: `EntryMethod` va `GuardAlerted` yozing.",
+          "explanation": "Davlat dunyo xotirasi uchun saqlangan."
+        },
+        "q4": {
+          "text": "Darboğaz: barcha yo'llar arxiv xonasining o'zida qulflangan seyf yaqinida birlashadi.",
+          "explanation": "Filiallar sonini 2^n gacha portlashdan saqlaydi."
+        },
+        "q5": {
+          "text": "Reaktiv natija: qo'riqchi yoki ittifoqchi saqlangan bayroqlarga ko'ra reaksiyaga kirishadi.",
+          "explanation": "O'yinchi o'zi tanlagan vaznni his qiladi."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Fragmentlarni fokalizatsiya turi bo'yicha tartiblang",
+      "skillLabel": "Narratologiya",
+      "instruction": "Har bir o'tish uchun aniqlang: nol (hamma narsani biluvchi), ichki yoki tashqi fokalizatsiya.",
+      "summaryRule": "Nol hammadan ko'proq biladi; ichki bir ongni ushlab turadi; tashqi kamera xolis kamera sifatida ishlaydi.",
+      "categories": {
+        "zero": {
+          "label": "Nol (hamma narsani biluvchi)",
+          "description": "Bir qancha qahramonlar va kelajak sirlarini biladi"
+        },
+        "internal": {
+          "label": "Ichki",
+          "description": "Bitta belgini idrok etish bilan chegaralangan"
+        },
+        "external": {
+          "label": "Tashqi (kamera)",
+          "description": "Faqat ko'rinadigan harakatlar, pozitsiyalar va so'zlar"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Stolda o‘tirgan uchovlonning hech biri ko‘prik kechgacha yopilishidan shubhalanmadi va xat allaqachon yonib ketgan edi.",
+          "explanation": "Hikoyachi barcha ishtirokchilardan ko'ra ko'proq narsani biladi."
+        },
+        "i2": {
+          "text": "U tangani peshtaxtaga qo‘yib, shlyapasini kiydi-da, orqasiga qaramay chiqib ketdi.",
+          "explanation": "Fikrlarga kirish imkoni bo'lmagan harakatlarni qat'iy tashqi aniqlash."
+        },
+        "i3": {
+          "text": "Mehmonlar, albatta, kechikishdi - va hech bo'lmaganda kimdir ularni ogohlantirish uchun qo'ng'iroq qilgan bo'lardi.",
+          "explanation": "Bir fokal xarakterni baholash va tirnash xususiyati."
+        },
+        "i4": {
+          "text": "Ikkala aka-uka ham yolg'on gapirishdi: oqsoqol qarzni yashirdi, kichigi - ertalabki poezdga chipta.",
+          "explanation": "Bir vaqtning o'zida ikkita yashirin aqlga to'g'ridan-to'g'ri kirish."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Ovoz yozish texnikasi va ritmini aniqlang",
+      "skillLabel": "Poetika va ovozli yozuv",
+      "instruction": "Har bir qatorni asosiy qurilma bilan moslang: alliteratsiya, assonans yoki enjambment.",
+      "summaryRule": "Alliteratsiya undosh tovushlarni takrorlaydi, assonans unlilarni takrorlaydi, enjambment fikrni satr oxirigacha olib boradi.",
+      "categories": {
+        "allit": {
+          "label": "Alliteratsiya",
+          "description": "Undosh tovushlarni takrorlash"
+        },
+        "asson": {
+          "label": "Assonans",
+          "description": "Unli tovushlarni takrorlash"
+        },
+        "enjamb": {
+          "label": "O'rnatish",
+          "description": "Bir iborani yangi qatorga o'tkazing"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Kulrang shaharda momaqaldiroq momaqaldiroq.",
+          "explanation": "“g/r” qattiq undoshlarni takrorlash."
+        },
+        "p2": {
+          "text": "Qorong'i hovuz, uyqusirab sovuq.",
+          "explanation": "Stressli va ta'kidlanmagan \"o\" ning qalin takrorlanishi."
+        },
+        "p3": {
+          "text": "Eshikni ochsa, ostonada faqat sariq bargni ko‘radi.",
+          "explanation": "“On” predlogi sintaksisni qator uzilishi bo‘ylab olib yuradi."
+        },
+        "p4": {
+          "text": "Quruq qamishlar jimgina shivirlaydi.",
+          "explanation": "“sh/s” xirillagan undosh tovushlar shitirlashga taqlid qiladi."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "O'yinni hikoya qilish vositasini aniqlang",
+      "skillLabel": "O'yin stsenariysi",
+      "instruction": "Misollarni uchta toifaga ajrating: Bark, Davlat bayrog'i (FSM) va atrof-muhit haqida hikoya qilish.",
+      "summaryRule": "Yaxshi o'yin hikoyani makon, holat o'zgaruvchilari va qisqa reaktiv signallar bo'ylab tarqatadi.",
+      "categories": {
+        "bark": {
+          "label": "Barka",
+          "description": "Qisqa reaktiv ibora NPC"
+        },
+        "fsm": {
+          "label": "Holat belgisi (FSM)",
+          "description": "Jahon xotirasi holati/o‘zgaruvchisi"
+        },
+        "env": {
+          "label": "Atrof-muhit bo'yicha hikoya qilish",
+          "description": "Kosmosdagi tafsilotlar matnsiz"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "“Hoy, mash’alni kim o‘chirdi?",
+          "explanation": "Qisqa jangovar reaktsiya NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Jahon holati o'zgaruvchisi va o'tish holati."
+        },
+        "g3": {
+          "text": "Tugallanmagan krujka, ag'darilgan stul va lyukdagi tirnalgan joylar.",
+          "explanation": "Ob'ektlarning o'zi qochish haqida hikoya qiladi."
+        },
+        "g4": {
+          "text": "\"Yana yomg'ir yog'ayapti... smenaga hali ikki soat bor.\"",
+          "explanation": "Atmosfera maishiy barka."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Uchlik qoidasini toza chiziqqa keltiring",
+      "skillLabel": "Uch qoida",
+      "instruction": "Naqshni aniq buzadigan va nuqta chizig'ini davrdan oldin qo'yadigan tugatishni tanlang.",
+      "summaryRule": "Uchinchi nuqta qisqalikni saqlab, keraksiz tushuntirishlarni qo'shmasdan, ma'no tekisligini o'zgartirishi kerak.",
+      "slots": {
+        "sl1": {
+          "before": "U jamoaga uchta narsani va'da qildi: qaror erkinligi, maoshning o'sishi va",
+          "options": [
+            "do'stona jamoada professional rivojlanish imkoniyati",
+            "kamroq foydasiz rejalashtirish uchrashuvlari, chunki biz ulardan charchadik",
+            "xat bilan almashtirilishi mumkin bo'lgan qo'ng'iroqlarga bormaslik huquqi."
+          ],
+          "after": "",
+          "explanation": "Ikkita baland va'dalar qo'shimcha quyruqsiz keskin, taniqli kundalik buzilish bilan yakunlanadi."
+        },
+        "sl2": {
+          "before": "Ideal dam olish uchun unga dengiz, sukunat va kerak",
+          "options": [
+            "quyosh botganda yoqimli dengiz havosi",
+            "ish suhbati o'chirilgan.",
+            "odatdagidek o'zingiz uchun bo'sh vaqt"
+          ],
+          "after": "",
+          "explanation": "\"Ishdan tashqari suhbat\" ning qisqa, o'ziga xos zarbasi uchtasini mukammal tarzda yopadi."
+        },
+        "sl3": {
+          "before": "Mushuk uyda uchta qoidani hurmat qiladi: piyola, issiq adyol va",
+          "options": [
+            "belgilangan muddatda klaviaturada to'g'ri uxlash huquqi.",
+            "egalarining g'amxo'rligi",
+            "har kimga ma'lum bo'lgan o'z kun tartibi"
+          ],
+          "after": "",
+          "explanation": "Yoqimli odatlardan aniq, taniqli takabburlikka o'tish tabassumni yaratadi."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Parafrazni to'g'ridan-to'g'ri nutqqa tarjima qiling (FID)",
+      "skillLabel": "NPR (FID)",
+      "instruction": "Qahramonning jonli ovozini 3-shaxs ichida “u o‘ylagan” so‘zisiz eng yaxshi yetkazadigan variantni tanlang.",
+      "summaryRule": "FID 3-shaxsni saqlab qoladi, lekin \"fikr/his\" filtrlarini olib tashlaydi, bu esa xarakterning intonatsiyasini matnga kiritadi.",
+      "slots": {
+        "sl1": {
+          "before": "\"U kostyumni yomon va qimmat deb o'yladi\" o'rniga:",
+          "options": [
+            "U o'yladi: bu ko'ylagi juda qimmat va yomon tikilgan.",
+            "Ko'ylagi yelkaga mahkam bog'langan va uning narxi yaxshi velosiped kabi edi. Va butun sirk nima uchun?",
+            "U noqulay, qimmat kostyum kiygan edi."
+          ],
+          "after": "",
+          "explanation": "Qahramonning ovozida jonli taqqoslash va ritorik savol bitta \"o'y\"siz eshitiladi."
+        },
+        "sl2": {
+          "before": "\"U do'sti yana o'zini ko'rsatayotganini his qildi\" o'rniga:",
+          "options": [
+            "Albatta, Lenaning ideal eri bor va dengiz ko'k - oddiy odamlar uchun bundan ham kam.",
+            "U dugonasining hikoyalaridan biroz jahli chiqdi.",
+            "Bir do'stim uning ta'tili haqida batafsil gapirib berdi."
+          ],
+          "after": "",
+          "explanation": "Yashirin kinoya muallifning satrlariga singib ketadi - sof FID."
+        },
+        "sl3": {
+          "before": "\"U poezd chiptasini yo'qotganini tushundi\" o'rniga:",
+          "options": [
+            "U yo‘l hujjati yo‘qligini tushundi.",
+            "Cho'ntak bo'sh edi. Ammo o'n daqiqadan so'ng platforma yopiladi.",
+            "U chipta uyga tushib qolgan bo'lsa kerak, deb o'yladi."
+          ],
+          "after": "",
+          "explanation": "Qisqa zarba va ichki savol qahramonning boshida darhol paydo bo'ladi."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Ichki nasrni ekran tiliga tarjima qiling",
+      "skillLabel": "Media moslashuvi",
+      "instruction": "Xuddi shu his-tuyg'uni faqat ko'rinadigan harakat va tovush orqali etkazadigan skriptni tanlang.",
+      "summaryRule": "Kamera fikrlarni ushlamaydi - mavhum tuyg'u aniq imo-ishora, kontrast yoki tovush bilan almashtiriladi.",
+      "slots": {
+        "sl1": {
+          "before": "\"Mark nihoyat otasini kechirdi, ammo ta'mi qoldi\" o'rniga:",
+          "options": [
+            "Mark otasini kechiradi deb o'ylaydi, garchi xafagarchilik hali ham tirik.",
+            "Mark otasini quchoqlaydi, lekin chiqib ketayotib, cho'ntagidan tirqish bilan eski kalitni olib tashlamaydi.",
+            "Mark aralash his-tuyg'ularni va qayg'uni his qiladi."
+          ],
+          "after": "",
+          "explanation": "Quchoqlash va yashirin kalit o'rtasidagi kontrast bir zumda kamera tomonidan o'qiladi."
+        },
+        "sl2": {
+          "before": "\"Uyda hech kim uzoq vaqtdan beri baxtli emas\" o'rniga:",
+          "options": [
+            "Devorga chang bosgan oilaviy fotosuratlar osilgan; yagona aniq chiziq - eng katta ramka olib tashlangan joy.",
+            "Ovoz ko'p yillar oldin oila buzilganligini tushuntiradi.",
+            "Xona juda g'amgin va bo'sh ko'rinadi."
+          ],
+          "after": "",
+          "explanation": "Olib tashlangan kadrning izi diktorning bir so'zisiz tanaffus haqida gapiradi."
+        },
+        "sl3": {
+          "before": "\"U spektaklga kechikishdan juda qo'rqardi\" o'rniga:",
+          "options": [
+            "U haddan tashqari tashvish va kechikish qo'rquvini boshdan kechiradi.",
+            "U uchinchi marta qisqichni tekshiradi va telefon ekranidagi sekundomerni tepadi.",
+            "U shoshilish kerak deb qaror qildi."
+          ],
+          "after": "",
+          "explanation": "Takroriy asabiy harakatlar tashvishni sifatdan ko'ra aniqroq ko'rsatadi."
         }
       }
     }

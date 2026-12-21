@@ -48,7 +48,7 @@ describe('Writing Academy 26-Language Localization', () => {
 
   for (const lang of ALL_NON_RU_LANGS) {
     const isCyrillicLang = CYRILLIC_CIS_LANGS.has(lang);
-    it(`has 100% translated Writing Academy bundle (incl. 32 practices) for "${lang}"`, () => {
+    it(`has 100% translated Writing Academy bundle (incl. ${ACADEMY_PRACTICES.length} practices) for "${lang}"`, () => {
       const fp = path.join(LOCALES_DIR, `${lang}.json`);
       assert.ok(fs.existsSync(fp), `Missing locale file: ${fp}`);
       const bundle = JSON.parse(fs.readFileSync(fp, 'utf8')) as AcademyLocaleBundle;

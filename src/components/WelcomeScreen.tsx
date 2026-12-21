@@ -366,7 +366,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{studioTemplates}{studioProjects}</> : <>{studioProjects}{studioTemplates}</>}
           <div className="text-center pt-4 text-xs" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.1.0 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
           </div>
         </div>
         {modals}
@@ -514,7 +514,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{zenTemplates}{zenProjects}</> : <>{zenProjects}{zenTemplates}</>}
           <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.1.0 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
           </div>
         </div>
         {modals}
@@ -998,7 +998,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 : <>{ndProjectsSection}{ndTemplatesSection}</>
             )}
             <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-              {tr(lang, 'Версия 0.1.0 · Open Source · Бесплатно · Данные хранятся локально')}
+              {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
             </div>
           </div>
         </main>
@@ -1281,7 +1281,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
         {homeBlockOrder === 'templates-first' ? <>{templatesBlock}{projectsBlock}</> : <>{projectsBlock}{templatesBlock}</>}
 
         <div className="text-center mt-10 text-xs text-ink-tertiary dark:text-dark-text-tertiary">
-          {tr(lang, 'Версия 0.1.0 · Open Source · Бесплатно · Данные хранятся локально')}
+          {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
         </div>
       </div>
       {modals}

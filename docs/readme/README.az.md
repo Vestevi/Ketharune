@@ -8,7 +8,7 @@ Ketharune yazıçılar, ssenaristlər, tədqiqatçılar və dünya qurucuları �
 
 Bütün layihələr, parametrlər və audio faylları ciddi şəkildə kompüterinizdə və ya telefonunuzda qalır. Bulud yoxdur, abunə yoxdur və telemetriya yoxdur.
 
-Versiya: **v0.1.0** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
+Versiya: **v0.1.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 
 ## İçində nə var
 
@@ -19,15 +19,18 @@ Versiya: **v0.1.0** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 - **Timeline** — hadisə xronologiyası və şablonlarla hekayə qövsləri (Üç Aktlı Struktur, Qəhrəmanın Səyahəti, Kişōtenketsu).
 - **Araşdırma** — simvolların, yerlərin, elementlərin, mənbələrin və sitat formatlı qeydlərin verilənlər bazası (GOST, APA, MLA, Chicago, BibTeX).
 - **Mind Map** — rənglərlə assosiativ ideya xəritələri, tarixçəni geri alma/təkrar etmə və ixrac.
-- **2D / 3D Bilik Qrafiki** — minlərlə qovşaq üçün yüksək sürətli qrafik (məkan hash şəbəkəsi), standart olaraq idxal edilmiş koordinatları qoruyan xüsusi tərtibat (`.md` YAML, `.canvas`, JSON), ayrılmış çox planetli sistem (məhdudiyyətsiz planetlər və üzüklər, hafızalar, qovluqlar, qovluqlar, planlar, hər hansı bir plana təyinat). güc, radial və iyerarxik düzümlər, çadır qutusu seçimi (`Shift + Drag`), geri qaytarma/yenidən alma ilə qrup sürükləmə, istiqamətləndirici oxlar, 3D kamera əvvəlcədən təyinetmələri, 3D siçan ilə tərs çevirmə keçidi, PageRank, mərkəzlik ölçüləri, ən qısa yol və SVG / PNG / JSON ixracı.
+- **Universal Fayllar və Görünən Genişləndirmələr** — **İstənilən format və genişlənmə faylları yaradın** (20 format kateqoriyası, 320+ daxili genişləndirmə və ixtiyari fərdi genişləndirmələr) iki istiqamətli avtomatik aşkarlama ilə (formatın seçilməsi keyfiyyət və universal uyğunluq üçün onun optimal uzantısını avtomatik seçir; istənilən genişləndirmənin seçilməsi/yazılması onun formatının avtomatik müəyyənləşdirilməsinə və binaların təyin edilməsinə başlamaq) (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp3`, @@ `.zip`, `.sqlite`). **İstənilən faylı Ketharune** daxilində oxuyun: şəkillər/SVG (zoom və fırladın), audio/video (sürətə nəzarət), PDF, Ofis və E-Kitablar (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`@), cədvəllər SQLite verilənlər bazası, arxivlər (`.zip`/`.jar`/`.apk`/@`.cbz`), şriftlər (canlı nümunəyə baxış), kod/JSON/CSV/HTML, üstəgəl UTF-8 mətn / sehrli bayt imza / Hex və ASCII dump / naməlum bit üçün çap edilə bilən sətirlər. Görünən genişləndirmələr ƏS-in sürüklə-buraxıb idxalı ilə Binder, tablar, redaktor, Corkboard, Outline və Inspector üzərində təmiz görünür.
+- **2D / 3D Bilik Qrafiki** — minlərlə qovşaq üçün yüksək sürətli qrafik (məkan hash şəbəkəsi), **Vault Mode vs Full Ketharune Mode** keçidi (import edilmiş Markdown-vault link semantikasını və koordinatlarını qorumaqla), Hand/Pan aləti (`H`, `Space`, heç vaxt qəzasız `Space`) sürükləmə qovşaqları, struktur asılılıq iyerarxiyası rolları (`Root / Hub / Bridge / Branch / Leaf / Isolated`) və halqa/səviyyə/klaster fonları ilə sıfır üst-üstə düşən 2D layouts, ayrılmış çox planetli sistem (məhdudsuz planetlər və halqalar, əvvəlcədən təyinlər, qovluq/sənəd planet nüvələri, hər düyün zonası təyinatı, güc, radial, radiasiyalı, klasterli) marquee qutusu seçimi (`Shift + Drag`), geri qaytarma/yenidən alma ilə qrup sürükləmə, istiqamətli oxlar, 3D kamera ön ayarları, 3D siçan ilə tərs çevirmə keçidi, PageRank, mərkəzlik ölçüləri, ən qısa yol və SVG / PNG / JSON ixracı.
 - **Database & SQL** — daxili SQLite 3, vizual sxem dizayneri, SQL sorğu konsolu, dörd baxış (`Table`, `Kanban`, `Cards`, `Summary`), filtrlər, çeşidləmə və CSV ixracı.
 - **Analytics** — oxunaqlılıq xalları, mətn mürəkkəbliyi, dialoq nisbəti, təkrarlar, temp, yazma sessiyası statistikası və xətlər.
-- **Writing Academy** — fərdiləşdirilmiş kurs qurucusu (rol, format, dərinlik): 30 modul, 138 dərs, 61 lüğət termini, məqsədyönlü düzəlişlə 26 viktorina və imtahan və ani yerli qiymətləndirmə ilə 32 praktik məşq. Layihə daxilində isteğe bağlı keçid ilə defolt olaraq əsas ekrandan əlçatandır.
+- **İnteraktiv Tətbiq Təlimatı** — Ketharune-in hər bir xüsusiyyətini əhatə edən canlı TOC axtarışı ilə 9 modul üzrə daxili 39-addımlı bələdçi.
+- **Writing Academy** — fərdiləşdirilmiş kurs qurucusu (rol, format, dərinlik): 38 modul (24 əsas + 14 format), 170 dərs, 85 lüğət termini, 42 seçilmiş viktorina sualı (əlavə olaraq məqsədyönlü düzəlişlə dinamik terminologiya imtahanları) və ani yerli determinist xarakterli 44 praktik məşq. Layihə daxilində isteğe bağlı keçid ilə defolt olaraq əsas ekrandan əlçatandır.
 - **Musiqi və Ambient Pleyeri** — yığılmış Lofi Hip Hop pleylist (50 trek), üç 10 dəqiqəlik mühit yazısı (yağış, kafe, kamin), dərin fokus səsi və yazı makinası səsləri. Öz musiqinizi (MP3, WAV, OGG, FLAC, M4A), favoritlərinizi, fərdi çalğı siyahılarınızı, Növbəti növbəyə qədər, ±10 saniyə axtarış, 3 diapazonlu EQ hafızası, sönən yuxu taymerini, faiz həcmini və sürüklənən üzən pəncərəni yükləyin.
 - **Yerli AI həmmüəllifi (istəyə görə)** — yerli Ollama (başlanğıcda avtomatik aşkarlanır), LM Studio, OpenAI, OpenRouter, Groq və ya hər hansı OpenAI-a uyğun API-yə qoşulur. Modelə göndərilən layihə konteksti əl ilə baxıla və redaktə edilə bilər.
 
 ## Görünüş və Şriftlər
 
+- **Full Liquid Glass UI rejimi** — tənzimlənən dərinlik/bulanıqlıq (25-100%), 5 refraksiya çalarları (`Auto`, `Crystal`, `Aurora`, @@T3@activ, sub-point@), bütün 5 dizayn və 3 mövzu üzrə isteğe bağlı optik buzlu şüşə interfeysi vurğulayır.
 - Fərqli strukturlar, pəncərələr və oyunçu dizaynları ilə 5 fərqli UI tərtibatı (Klassik, Minimal, Kitab Studio, Zen Fokus, Kiber Kokpit).
 - 3 mövzu (açıq, tünd, sepiya) və 20 rəng hazırlığı.
 - UI mətni, başlıqlar və monospace nömrələr/kod üçün müstəqil şrift parametrləri — yazı şriftinizdən ayrı.
@@ -44,19 +47,19 @@ Versiya: **v0.1.0** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 ## İxrac və İdxal
 
 - **İxrac:** DOCX, PDF, EPUB, HTML, Markdown, Fəvvarələr, ODT, RTF, LaTeX, FDX (`.fdx`), əlyazma arxivi (`.scriv`), üstəgəl xəritələr, qrafiklər və verilənlər bazası üçün CSV, OPML 2.0, SVG, PNG və JSON.
-- **İdxal:** Markdown qovluqları (`.md` qrafik koordinatlarının qorunması və `.canvas`), əlyazma arxivləri (`.scriv`), `.json`, `.txt`, `.md`.
+- **İdxal:** Binder və ya sürüklə və burax, Markdown qovluqları (bütün genişləndirmələri, ikili aktivləri, `.canvas` və qrafik koordinatları qorumaqla), əlyazma arxivləri (`.scriv`), `.json`, `.txt`, `.md` vasitəsilə istənilən fayl növü/uzantısı.
 
 ## Quraşdırma
 
-Əvvəlcədən qurulmuş `v0.1.0` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
+Əvvəlcədən qurulmuş `v0.1.5` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
 
 ### Windows (10/11, x64)
 
 | Seçim | Fayl | Qeydlər |
 |---|---|---|
 | Quraşdırıcı (NSIS) | `Ketharune-setup.exe` | Dil seçimi və mövcud versiyanın aşkarlanması |
-| Quraşdırıcı (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
-| Portativ | `Ketharune portable windows 0.1.0/Ketharune.exe` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
+| Quraşdırıcı (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
+| Portativ | `Ketharune portable windows 0.1.5/Ketharune.exe` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Paketlər [linux-build.yml](../../.github/workflows/linux-build.yml) tərəfind�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, imzalanmış buraxılış APK)
 
-- `app-arm64-release-unsigned.apk` (ən müasir cihazlar)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 planşet və emulyatorlar)
-- `app-universal-release-unsigned.apk` (universal APK)
+- `ketharune-0.1.5-arm64-v8a.apk` (ən müasir cihazlar)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planşet və emulyatorlar)
+- `ketharune-0.1.5-universal.apk` (universal APK)
 
 ## Klaviatura Qısayolları
 

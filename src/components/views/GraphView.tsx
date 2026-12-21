@@ -6,13 +6,13 @@ import {
   Search, ZoomIn, ZoomOut, Maximize, Map as MapIcon, X,
   ExternalLink, Link2, Crosshair, Filter, RotateCcw, MousePointerClick,
   Download, Bookmark, GitBranch, Trash2, Expand, Shrink, LocateFixed, FilePlus2, Unlink, Copy, Upload,
-  Eye, EyeOff, ImageDown, Pin, PinOff, Box, Globe2, Orbit, Plus, Command, FileJson,
+  Eye, EyeOff, ImageDown, Pin, PinOff, Box, Globe2, Orbit, Plus, Command, FileJson, Hand,
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 import { HelpTip } from '../HelpTip';
 import type { Node } from '../../types';
-import { buildGraph, localGraph, localDepths, neighbors, detectCommunities, shortestPath, analyze, computeLayout, degreeStats, betweennessAdaptive, harmonicCloseness, commonNeighbors, normalizeTitle, diagnose } from '../../utils/graph';
-import type { GNode, GEdge, GraphModel, LayoutKind } from '../../utils/graph';
+import { buildGraph, localGraph, localDepths, neighbors, detectCommunities, shortestPath, analyze, computeLayout, computeLayoutWithMeta, computeGraphStructure, degreeStats, betweennessAdaptive, harmonicCloseness, commonNeighbors, normalizeTitle, diagnose } from '../../utils/graph';
+import type { GNode, GEdge, GraphModel, LayoutKind, GraphLayoutMeta, NodeStructuralRole } from '../../utils/graph';
 import { stepForceSimulation } from '../../utils/quadtree';
 import { SpatialHashGrid } from '../../utils/graphSpatial';
 import { createGraphPhysicsWorker } from '../../utils/graphWorker';
@@ -286,15 +286,37 @@ export function GraphView() {
   const [layout, setLayout] = useState<LayoutKind>('custom');
   const [customSubLayout, setCustomSubLayout] = useState<LayoutKind>('clustered');
   const [renderMode, setRenderMode] = useState<RenderMode>('auto');
+  const [graphLinkMode, setGraphLinkMode] = useState<'vault' | 'full'>(() =>
+    currentProject?.graphLinkMode === 'vault' ? 'vault' : 'full',
+  );
+  const [panTool, setPanTool] = useState(false);
+  const spacePanRef = useRef(false);
+  const panToolRef = useRef(false);
+  useEffect(() => { panToolRef.current = panTool; }, [panTool]);
+  const layoutMetaRef = useRef<GraphLayoutMeta | null>(null);
+  const rightPanRef = useRef<{ moved: boolean }>({ moved: false });
   const [pinnedNodes, setPinnedNodes] = useState<Set<string>>(() => new Set());
   const pinnedRef = useRef<Set<string>>(pinnedNodes);
   useEffect(() => { pinnedRef.current = pinnedNodes; }, [pinnedNodes]);
   const [rankBy, setRankBy] = useState<'pagerank' | 'degree' | 'betweenness' | 'closeness'>('pagerank');
   const [multi, setMulti] = useState<Set<string>>(new Set());
 
+  useEffect(() => {
+    const nextMode: 'vault' | 'full' = currentProject?.graphLinkMode === 'vault' ? 'vault' : 'full';
+    setGraphLinkMode(nextMode);
+    if (nextMode === 'vault') {
+      setFilters((f) => ({ ...f, showFolders: false, showTags: false }));
+    }
+  }, [projectId, currentProject?.graphLinkMode]);
+
   const model: GraphModel = useMemo(
-    () => buildGraph(currentProject?.binder || [], { includeTags: true, includeGhosts: true }),
-    [currentProject?.binder],
+    () => buildGraph(currentProject?.binder || [], {
+      includeTags: graphLinkMode === 'full',
+      includeGhosts: true,
+      includeFolders: graphLinkMode === 'full',
+      includeNesting: graphLinkMode === 'full',
+    }),
+    [currentProject?.binder, graphLinkMode],
   );
 
   // Lazy heavy graph analytics: only compute when required for display/layout/settings!
@@ -308,6 +330,43 @@ export function GraphView() {
     () => (needsCommunities ? detectCommunities(model) : new Map<string, number>()),
     [model, needsCommunities],
   );
+  const structureMap = useMemo(
+    () => computeGraphStructure(model, selected || localCenter || null, communities.size > 0 ? communities : undefined),
+    [model, selected, localCenter, communities],
+  );
+  const roleLabel = useCallback((role: NodeStructuralRole): string => {
+    switch (role) {
+      case 'root': return t(lang, 'Корень / Центр');
+      case 'hub': return t(lang, 'Хаб');
+      case 'bridge': return t(lang, 'Связующий мост');
+      case 'branch': return t(lang, 'Ветвь');
+      case 'leaf': return t(lang, 'Лист (конец цепи)');
+      default: return t(lang, 'Изолированный');
+    }
+  }, [lang]);
+  const roleReason = useCallback((nodeId: string): string => {
+    const info = structureMap.get(nodeId);
+    if (!info) return '';
+    const parentTitle = info.parentId ? model.byId.get(info.parentId)?.title : null;
+    switch (info.role) {
+      case 'root':
+        return t(lang, 'Уровень 0 · центр компонента ({in} вх, {out} исх)', { in: info.inDegree, out: info.outDegree });
+      case 'hub':
+        return t(lang, 'Уровень {t} · опорный узел ({deg} связей)', { t: info.tier, deg: info.totalDegree });
+      case 'bridge':
+        return t(lang, 'Уровень {t} · соединяет разные кластеры', { t: info.tier });
+      case 'branch':
+        return parentTitle
+          ? t(lang, 'Уровень {t} · от «{p}» → {c} далее', { t: info.tier, p: parentTitle, c: info.childCount })
+          : t(lang, 'Уровень {t} · промежуточное звено', { t: info.tier });
+      case 'leaf':
+        return parentTitle
+          ? t(lang, 'Уровень {t} · конец ветки от «{p}»', { t: info.tier, p: parentTitle })
+          : t(lang, 'Уровень {t} · нет исходящих зависимостей', { t: info.tier });
+      default:
+        return t(lang, 'Нет связей с другими заметками');
+    }
+  }, [structureMap, model.byId, lang]);
   const analysis = useMemo(
     () => (showSettings ? analyze(model, communities) : { components: [] as string[][], isolated: [] as GNode[], pagerank: new Map<string, number>(), top: [] as GNode[], connectors: [] as GNode[], communitiesCount: 0 }),
     [model, communities, showSettings],
@@ -902,15 +961,20 @@ export function GraphView() {
         planetaryMetaRef.current = ps.meta;
         res = ps.positions2D;
       } else if (layout === 'clustered') {
-        res = computeLayout(model, 'clustered', size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+        const lm = computeLayoutWithMeta(model, 'clustered', size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+        res = lm.positions;
+        layoutMetaRef.current = lm.meta;
       } else if (layout === 'custom') {
         const sub = customSubLayout === 'custom' ? 'clustered' : customSubLayout;
         if (sub === 'planet') {
           const ps = computePlanetarySystem(model, communities, planetarySystemRef.current);
           planetaryMetaRef.current = ps.meta;
+          layoutMetaRef.current = null;
           res = ps.positions2D;
         } else {
-          res = computeLayout(model, sub === 'force' ? 'clustered' : sub, size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+          const lm = computeLayoutWithMeta(model, sub === 'force' ? 'clustered' : sub, size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+          res = lm.positions;
+          layoutMetaRef.current = lm.meta;
         }
         customPositionsRef.current = { ...res };
       }
@@ -919,7 +983,7 @@ export function GraphView() {
         spatialDirtyRef.current = true;
         alphaRef.current = 0;
         setRunning(false);
-        if (model.nodes.length > 80) fitBounds2D(res);
+        fitBounds2D(res);
         force();
       }
     }
@@ -1504,14 +1568,25 @@ export function GraphView() {
     const el = containerRef.current;
     if (!el || visibleNodes.length === 0) return null;
     const rect = el.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
     const cam = cameraRef.current;
-    const wx = (clientX - rect.left - cam.x) / cam.k;
-    const wy = (clientY - rect.top - cam.y) / cam.k;
-    const pad = 5 / Math.max(0.2, cam.k);
+    const wx = (mx - cam.x) / cam.k;
+    const wy = (my - cam.y) / cam.k;
+    // Strict screen-space hit-test radius so zooming out NEVER inflates node hitboxes and blocks panning!
+    const screenPad = 2.5;
+    const worldSearchPad = Math.min(26, Math.max(4, (14 + screenPad) / Math.max(0.25, cam.k)));
     ensureSpatialGrid();
-    const idx = spatialGridRef.current.hitTest(wx, wy, pad);
-    return idx >= 0 ? visibleNodes[idx] : null;
-  }, [visibleNodes, ensureSpatialGrid, hitTestNode3D]);
+    const idx = spatialGridRef.current.hitTest(wx, wy, worldSearchPad);
+    if (idx < 0) return null;
+    const candidate = visibleNodes[idx];
+    const p = posRef.current[candidate.id];
+    if (!p) return null;
+    const sx = p.x * cam.k + cam.x;
+    const sy = p.y * cam.k + cam.y;
+    const sr = Math.max(5, radiusOf(candidate, filters.sizeByDegree) * cam.k) + screenPad;
+    return Math.hypot(sx - mx, sy - my) <= sr ? candidate : null;
+  }, [visibleNodes, ensureSpatialGrid, hitTestNode3D, filters.sizeByDegree]);
 
   const hitTestEdge = useCallback((clientX: number, clientY: number): GEdge | null => {
     if (dimModeRef.current === '3d') return null;
@@ -1589,8 +1664,84 @@ export function GraphView() {
     ctx.translate(cam.x, cam.y);
     ctx.scale(cam.k, cam.k);
 
-    // Draw 2D planetary backdrop (atmospheres, unlimited rings, satellite orbits, planet names)
     const isPlanetary2D = layout === 'planet' || (layout === 'custom' && customSubLayout === 'planet');
+
+    // Draw 2D structural guides (rings / tiers / clusters) so hierarchy & dependencies are unmistakable
+    const activeMeta = layoutMetaRef.current;
+    const showMetaBackdrop = !isPlanetary2D && activeMeta && activeMeta.kind === (layout === 'custom' ? customSubLayout : layout);
+    if (showMetaBackdrop && activeMeta) {
+      const isDark = theme === 'dark';
+      ctx.save();
+      const labelFs = Math.max(10, Math.min(18, 12 / Math.max(0.32, cam.k)));
+      if (activeMeta.kind === 'radial' && activeMeta.rings) {
+        for (const ring of activeMeta.rings) {
+          ctx.setLineDash(ring.isolated ? [2, 6] : [6, 6]);
+          ctx.strokeStyle = ring.isolated
+            ? (isDark ? 'rgba(148,163,184,0.18)' : 'rgba(100,116,139,0.22)')
+            : (isDark ? 'rgba(217,119,6,0.22)' : 'rgba(217,119,6,0.28)');
+          ctx.lineWidth = Math.max(0.8, 1.1 / Math.max(0.25, cam.k));
+          ctx.beginPath();
+          ctx.arc(activeMeta.centerX, activeMeta.centerY, ring.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = `600 ${labelFs}px system-ui, -apple-system, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isDark ? 'rgba(226,232,240,0.52)' : 'rgba(71,85,105,0.62)';
+          const cap = ring.isolated
+            ? t(lang, 'Изолированные ({n})', { n: ring.count })
+            : ring.tier === 0
+              ? t(lang, 'Уровень 0 · Ядро')
+              : t(lang, 'Уровень {t} ({n})', { t: ring.tier, n: ring.count });
+          ctx.fillText(cap, activeMeta.centerX, activeMeta.centerY - ring.radius - 8);
+        }
+      } else if (activeMeta.kind === 'hierarchical' && activeMeta.tiers) {
+        for (let ti = 0; ti < activeMeta.tiers.length; ti++) {
+          const tier = activeMeta.tiers[ti];
+          const bandW = Math.max(260, tier.maxX - tier.minX);
+          ctx.fillStyle = tier.isolated
+            ? (isDark ? 'rgba(100,116,139,0.06)' : 'rgba(100,116,139,0.05)')
+            : (ti % 2 === 0 ? (isDark ? 'rgba(217,119,6,0.05)' : 'rgba(217,119,6,0.04)') : 'rgba(0,0,0,0)');
+          ctx.beginPath();
+          ctx.roundRect(tier.minX, tier.y - 46, bandW, 92, 14);
+          ctx.fill();
+          ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(100,116,139,0.18)';
+          ctx.lineWidth = Math.max(0.7, 1 / Math.max(0.25, cam.k));
+          ctx.stroke();
+          ctx.font = `600 ${labelFs}px system-ui, -apple-system, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = isDark ? 'rgba(226,232,240,0.58)' : 'rgba(71,85,105,0.68)';
+          const cap = tier.isolated
+            ? t(lang, 'Изолированные ({n})', { n: tier.count })
+            : tier.tier === 0
+              ? t(lang, 'Уровень 0 · Корни')
+              : ti === activeMeta.tiers.length - 1
+                ? t(lang, 'Уровень {t} · Листья ({n})', { t: tier.tier, n: tier.count })
+                : t(lang, 'Уровень {t} ({n})', { t: tier.tier, n: tier.count });
+          ctx.fillText(cap, tier.minX + 10, tier.y - 26);
+        }
+      } else if (activeMeta.kind === 'clustered' && activeMeta.clusters) {
+        for (let ci = 0; ci < activeMeta.clusters.length; ci++) {
+          const cl = activeMeta.clusters[ci];
+          if (cl.count <= 1) continue;
+          const baseHex = PALETTE[cl.colorIndex % PALETTE.length];
+          ctx.fillStyle = isDark ? `${baseHex}12` : `${baseHex}0d`;
+          ctx.strokeStyle = isDark ? `${baseHex}44` : `${baseHex}3d`;
+          ctx.lineWidth = Math.max(0.8, 1.2 / Math.max(0.25, cam.k));
+          ctx.beginPath();
+          ctx.arc(cl.cx, cl.cy, cl.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = `600 ${labelFs}px system-ui, -apple-system, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isDark ? 'rgba(226,232,240,0.65)' : 'rgba(51,65,85,0.72)';
+          const cTitle = cl.label.length > 22 ? `${cl.label.slice(0, 21)}…` : cl.label;
+          ctx.fillText(`${cTitle} (${cl.count})`, cl.cx, cl.cy - cl.radius - 8);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Draw 2D planetary backdrop (atmospheres, unlimited rings, satellite orbits, planet names)
     if (isPlanetary2D && planetaryMetaRef.current && planetaryMetaRef.current.planets.length > 0) {
       const pMeta = planetaryMetaRef.current;
       const isDark = theme === 'dark';
@@ -2203,10 +2354,25 @@ export function GraphView() {
       };
       return;
     }
+    if (e.button === 1 || e.button === 2) {
+      e.preventDefault();
+      cancelAnimationFrame(animRef.current);
+      setMenu(null);
+      setCanvasMenu(null);
+      rightPanRef.current = { moved: false };
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      panRef.current = { sx: e.clientX, sy: e.clientY, ox: cameraRef.current.x, oy: cameraRef.current.y };
+      return;
+    }
     if (e.button !== 0) return;
     cancelAnimationFrame(animRef.current);
     setMenu(null);
     setCanvasMenu(null);
+    if (panToolRef.current || spacePanRef.current || e.altKey) {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      panRef.current = { sx: e.clientX, sy: e.clientY, ox: cameraRef.current.x, oy: cameraRef.current.y };
+      return;
+    }
     if (e.shiftKey) {
       const rect = containerRef.current?.getBoundingClientRect();
       if (rect) {
@@ -2415,6 +2581,9 @@ export function GraphView() {
       }
     } else if (panRef.current) {
       const p = panRef.current;
+      if (Math.abs(e.clientX - p.sx) + Math.abs(e.clientY - p.sy) > 5) {
+        rightPanRef.current.moved = true;
+      }
       const c = { ...cameraRef.current, x: p.ox + (e.clientX - p.sx), y: p.oy + (e.clientY - p.sy) };
       queueCamera(c);
     }
@@ -2561,6 +2730,11 @@ export function GraphView() {
         setRunning(true);
       }
     }
+    if (panRef.current && rightPanRef.current.moved) {
+      suppressNextContextMenuRef.current = true;
+      setTimeout(() => { suppressNextContextMenuRef.current = false; }, 120);
+    }
+    rightPanRef.current.moved = false;
     dragRef.current = null;
     panRef.current = null;
   };
@@ -2856,11 +3030,13 @@ export function GraphView() {
       return;
     }
     planetaryMetaRef.current = null;
-    const res = computeLayout(model, kind, size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
-    posRef.current = { ...posRef.current, ...res };
+    const lm = computeLayoutWithMeta(model, kind, size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+    layoutMetaRef.current = lm.meta;
+    posRef.current = { ...posRef.current, ...lm.positions };
     spatialDirtyRef.current = true;
     alphaRef.current = 0;
     setRunning(false);
+    fitBounds2D(posRef.current);
     force();
   };
 
@@ -3472,6 +3648,12 @@ export function GraphView() {
           setDimMode('3d');
         }
       }
+      else if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && dimModeRef.current === '2d') {
+        setPanTool((v) => !v);
+      }
+      else if (e.code === 'Space' && !e.repeat && dimModeRef.current === '2d') {
+        spacePanRef.current = true;
+      }
       else if (e.code === 'KeyM' && !e.ctrlKey && !e.metaKey && dimModeRef.current === '2d') {
         setShowMinimap((v) => !v);
       }
@@ -3496,8 +3678,15 @@ export function GraphView() {
       else if (e.key === '0') { e.preventDefault(); fit(); }
       else if (e.key === '/') { e.preventDefault(); searchInputRef.current?.focus(); }
     };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space') spacePanRef.current = false;
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+    };
   }, [fit, zoomAt, size.w, size.h, paletteOpen, visibleNodes, mode, selected, currentNode?.id, multi, layout3D, planetConfig, persist3DNow, queueCamera, queueCamera3D]);
 
   useEffect(() => {
@@ -3903,6 +4092,41 @@ export function GraphView() {
             <button onClick={() => { setMode('global'); setLocalCenter(null); }} title={t(lang, 'Общий граф')} className={`p-1.5 ${mode === 'global' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><MapIcon className="w-4 h-4" /></button>
             <button onClick={() => { const c = selected || currentNode?.id || null; setLocalCenter(c); setMode('local'); }} title={t(lang, 'Локальный граф выбранной заметки')} className={`p-1.5 ${mode === 'local' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><Crosshair className="w-4 h-4" /></button>
           </div>
+          <div className="flex items-center rounded overflow-hidden border border-border-light dark:border-dark-border text-[11px] font-medium">
+            <button
+              onClick={() => {
+                setGraphLinkMode('vault');
+                setFilters((f) => ({ ...f, showFolders: false, showTags: false }));
+                if (currentProject) updateProject({ graphLinkMode: 'vault' });
+                setToast(t(lang, 'Режим заметок: только реальные связи [[...]]'));
+              }}
+              title={t(lang, 'Только заметки и вики-ссылки (без узлов папок и тегов)')}
+              className={`px-2 py-1 transition-colors ${graphLinkMode === 'vault' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+            >
+              {t(lang, 'Заметки и ссылки')}
+            </button>
+            <button
+              onClick={() => {
+                setGraphLinkMode('full');
+                setFilters((f) => ({ ...f, showFolders: true, showTags: true }));
+                if (currentProject) updateProject({ graphLinkMode: 'full' });
+                setToast(t(lang, 'Полный граф: заметки, папки и теги'));
+              }}
+              title={t(lang, 'Полный режим: папки, теги, иерархия и планеты')}
+              className={`px-2 py-1 transition-colors ${graphLinkMode === 'full' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+            >
+              {t(lang, 'Полный Ketharune')}
+            </button>
+          </div>
+          {dimMode === '2d' && (
+            <button
+              onClick={() => setPanTool((v) => !v)}
+              title={t(lang, 'Инструмент «Рука» — перемещать граф не задевая узлы (H или Пробел)')}
+              className={`p-1.5 rounded border ${panTool ? 'bg-accent text-white border-accent' : 'border-border-light dark:border-dark-border hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
+            >
+              <Hand className="w-4 h-4" />
+            </button>
+          )}
           <div className="flex items-center rounded overflow-hidden border border-border-light dark:border-dark-border text-[11px] font-semibold">
             <button
               onClick={() => {
@@ -4171,7 +4395,7 @@ export function GraphView() {
                   backgroundImage: 'radial-gradient(circle, rgba(150,140,120,0.22) 1px, transparent 1px)',
                   backgroundSize: `${24 * camera.k}px ${24 * camera.k}px`,
                   backgroundPosition: `${camera.x}px ${camera.y}px`,
-                  cursor: panRef.current ? 'grabbing' : hover ? 'pointer' : hoverEdge ? 'help' : 'default',
+                  cursor: panRef.current ? 'grabbing' : panTool || spacePanRef.current ? 'grab' : hover ? 'pointer' : hoverEdge ? 'help' : 'grab',
                 }
           }
         >
@@ -4358,6 +4582,16 @@ export function GraphView() {
                   {' · '}{hoverNode.degree} {t(lang, 'Связей')}
                   {docMeta ? ` · ${docMeta.words} ${t(lang, 'слов')}` : ''}
                 </div>
+                {(() => {
+                  const sInfo = structureMap.get(hoverNode.id);
+                  if (!sInfo) return null;
+                  return (
+                    <div className="mb-1 px-1.5 py-1 rounded bg-paper-elevated/80 dark:bg-dark-elevated/80 border border-border-light/60 dark:border-dark-border/60 text-[10px]">
+                      <div className="font-semibold text-accent dark:text-dark-accent">{roleLabel(sInfo.role)}</div>
+                      <div className="text-ink-secondary dark:text-dark-text-secondary leading-snug">{roleReason(hoverNode.id)}</div>
+                    </div>
+                  );
+                })()}
                 {pObj && (layout === 'planet' || layout3D === 'planet' || (layout === 'custom' && customSubLayout === 'planet') || (layout3D === 'custom3d' && customSubLayout3D === 'planet')) && (
                   <div className="text-[10px] text-accent dark:text-dark-accent mb-1 truncate">
                     {pObj.name} · {pAssign.zone}
@@ -4384,8 +4618,10 @@ export function GraphView() {
             const left = Math.max(8, Math.min(pointer.x + 14, size.w - 228));
             const top = Math.max(8, Math.min(pointer.y + 14, size.h - 60));
             return (
-              <div className="absolute z-30 rounded-md border border-border-light dark:border-dark-border bg-paper-surface/95 dark:bg-dark-surface/95 backdrop-blur shadow-lg px-2 py-1 text-[11px] pointer-events-none max-w-[220px]" style={{ left, top }}>
-                <span className="text-ink-tertiary">{e.kind === 'tag' ? t(lang, 'тег') : t(lang, 'ссылка')}</span>
+              <div className="absolute z-30 rounded-md border border-border-light dark:border-dark-border bg-paper-surface/95 dark:bg-dark-surface/95 backdrop-blur shadow-lg px-2 py-1 text-[11px] pointer-events-none max-w-[260px]" style={{ left, top }}>
+                <span className="text-ink-tertiary">
+                  {e.kind === 'tag' ? t(lang, 'общий тег') : e.kind === 'folder' ? t(lang, 'входит в папку') : e.kind === 'nest' ? t(lang, 'вложен в документ') : t(lang, 'вики-ссылка')}
+                </span>
                 {' '}<span className="font-medium">{s?.title}</span>
                 <span className="text-ink-tertiary"> → </span>
                 <span className="font-medium">{target?.title}</span>
@@ -4834,6 +5070,16 @@ export function GraphView() {
                   <button onClick={() => setShapeById((prev) => { const next = { ...prev }; delete next[selNode.id]; return next; })} className="text-[11px] text-ink-tertiary hover:text-accent">{t(lang, 'Сбросить к базовой форме')}</button>
                 )}
                 {selNode.kind === 'doc' && <div className="text-ink-tertiary text-[11px]">{t(lang, 'Связей: {in} вх · {out} исх', { in: degree.get(selNode.id)?.in || 0, out: degree.get(selNode.id)?.out || 0 })}</div>}
+                {(() => {
+                  const sInfo = structureMap.get(selNode.id);
+                  if (!sInfo) return null;
+                  return (
+                    <div className="p-2 rounded-lg bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border text-[11px]">
+                      <div className="font-semibold text-accent dark:text-dark-accent">{roleLabel(sInfo.role)}</div>
+                      <div className="text-ink-secondary dark:text-dark-text-secondary mt-0.5 leading-snug">{roleReason(selNode.id)}</div>
+                    </div>
+                  );
+                })()}
                 {selNode.kind === 'doc' && (
                   <>
                     <div>

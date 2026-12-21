@@ -91,6 +91,16 @@
       "subtitle": "Xung đột kịch tính, nhịp điệu nói, hướng sân khấu, sự thống nhất về không gian và ẩn ý",
       "title": "Vở kịch sân khấu/Kịch kịch",
       "typicalVolume": "25 – 80 trang"
+    },
+    "detective_thriller": {
+      "title": "Trinh thám / Kinh dị / Hồi hộp",
+      "subtitle": "Chơi công bằng, manh mối và dẫn dắt sai lầm, mạng lưới nghi phạm, thẩm vấn, hồi hộp và tiết lộ",
+      "typicalVolume": "30.000 – 110.000 từ"
+    },
+    "interactive_rpg": {
+      "title": "Câu chuyện tương tác / RPG / Nhiệm vụ",
+      "subtitle": "Phân nhánh và tắc nghẽn, máy trạng thái hữu hạn, kể chuyện về môi trường và sà lan",
+      "typicalVolume": "15.000 – 250.000+ từ"
     }
   },
   "scopes": {
@@ -109,8 +119,8 @@
     "full_massive": {
       "title": "Khóa học đầy đủ",
       "badge": "Tối đa",
-      "subtitle": "Bộ bách khoa toàn thư toàn diện nhất về nghề thủ công: tất cả 18 mô-đun cộng với khóa học chuyên sâu có định dạng chuyên sâu đến từng chi tiết nhỏ nhất",
-      "description": "Tất cả 19 mô-đun, độ sâu tối đa, các câu hỏi theo phần và bảng thuật ngữ, phân tích mở rộng và thực hành thực hành."
+      "subtitle": "Bách khoa toàn thư đầy đủ nhất về thủ công: tất cả 24 mô-đun + định dạng khóa học đặc biệt đến từng chi tiết nhỏ nhất",
+      "description": "Tất cả 25 mô-đun, độ sâu tối đa, kiểm tra theo từng phần và thuật ngữ, phân tích và thực hành chuyên sâu."
     },
     "partial": {
       "badge": "Mô-đun",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Học phần 19. Tự sự, tiêu điểm hóa và diegesis",
+      "subtitle": "Bộ máy chính xác của Gerard Genette: người nói, người xem cách sắp xếp các cấp độ của câu chuyện, lời nói và thời gian trực tiếp không phù hợp",
+      "badge": "Tự sự học",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Mức độ diegetic: ngoại, nội và metadiegesis",
+          "summary": "Làm thế nào để lồng câu chuyện vào trong một câu chuyện một cách an toàn (truyện khung, nhật ký, truyền thuyết trên thế giới) để người đọc không bị lạc hướng.",
+          "coreIdea": {
+            "idea": "Mức độ kể chuyện quyết định liệu người kể chuyện ở bên ngoài thế giới được mô tả (ngoại truyện), bên trong thế giới đó với tư cách là một nhân vật (nội tâm) hay đang kể một câu chuyện gắn liền (siêu hình).",
+            "whyThisWay": "Một ranh giới rõ ràng về các cấp độ mang lại chiều sâu và tính lập thể - người đọc hiểu bộ nhớ hoặc lăng kính của ai tô màu cho mỗi lớp.",
+            "whyNotOther": "Bằng cách trộn lẫn các cấp độ mà không có dấu hiệu ra vào rõ ràng, người đọc sẽ bối rối không biết ai đang nói và sự kiện nào là có thật trong cốt truyện chính."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Các cấp độ diegetic tương tự như một con búp bê làm tổ hoặc cửa sổ trình duyệt: có khung tác giả bên ngoài (cửa sổ), bên trong đó, người anh hùng kể một câu chuyện xung quanh ngọn lửa (tab) và trong câu chuyện này, một truyền thuyết cũ vang lên (cửa sổ bật lên).",
+            "stepByStep": [
+              "Cố định đường cơ sở (ai đang kể câu chuyện chính và họ ở thời điểm nào).",
+              "Ở phần mở đầu của câu chuyện được lồng ghép, hãy đưa ra một chuyển tiếp rõ ràng: cử chỉ của người kể chuyện, thụt lề đoạn văn, thay đổi nhịp điệu hoặc thì của động từ.",
+              "Lưu ý chức năng của lớp con: giải thích quá khứ, phản ánh chủ đề chính trong gương hoặc làm xáo trộn những kỳ vọng.",
+              "Ở lối ra, hãy nhớ đưa người đọc quay trở lại khung bên ngoài bằng một chi tiết vật lý ngắn gọn (“khúc gỗ bị đốt cháy thành tro”)."
+            ],
+            "selfDiagnostic": "Trong chương, đánh dấu bằng các sọc màu mỗi đoạn chuyển tiếp sang một ký ức, một lá thư hoặc câu chuyện của người khác: nếu người đọc phải đọc lại một đoạn văn để hiểu ai đang nói thì dòng đó sẽ bị mờ.",
+            "quickDrill": "Viết một cảnh nhỏ khoảng 150 từ: hai người đang đợi tàu (khung ngoài), một người kể lại một sự việc thời thơ ấu của họ (tầng lồng nhau) và tiếng còi nhà ga chói tai đưa họ trở lại."
+          },
+          "sections": [
+            {
+              "heading": "Ba cấp độ theo Gerard Genette",
+              "body": [
+                "Khái niệm diegesis (tổng thể thế giới không gian-thời gian của lịch sử) cho phép chúng ta phân biệt chính xác giọng nói đến từ đâu:"
+              ],
+              "bullets": [
+                "Cấp độ ngoại truyện: người kể chuyện chính nằm ngoài khuôn khổ của câu chuyện chính (giọng nói hoặc nhật ký của tác giả cổ điển gửi đến người đọc).",
+                "Cấp độ nội tâm (diegetic): Người kể chuyện trong thế giới là một nhân vật chia sẻ câu chuyện với một nhân vật khác.",
+                "Cấp độ metadiegetic (hypodiegetic): truyện trong truyện (dụ ngôn, giấc mơ, tài liệu lưu trữ bên trong truyện anh hùng)."
+              ]
+            },
+            {
+              "heading": "Hiệu ứng khung",
+              "body": [
+                "Một câu chuyện lồng nhau hầu như không bao giờ chỉ đơn giản là lặp lại phần trình bày. Một câu chuyện lồng ghép chặt chẽ hoặc tranh luận với lập trường của người kể chuyện (đối trọng theo chủ đề) hoặc làm thay đổi mối quan hệ giữa người nghe ngay trong cảnh cơ bản."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Chuyển tiếp bị mờ so với trả về khung hình rõ ràng",
+              "before": "Peter nhớ lại ông nội đã kể về nhà máy cũ, và từng có một người thợ rèn mất con trai, rồi ông nội im lặng, và trận bão tuyết ngày càng dữ dội.",
+              "after": "Peter nói: “Ông nội không đến nhà máy. Anh ta lấy ra một que diêm và từ từ bẻ nó ra làm đôi. “Ông kể: Mùa đông năm 1947, con trai người thợ rèn đi dưới lớp băng. Người ta nói, bánh xe vẫn kêu cót két, dù dòng sông đã cạn từ lâu. Que diêm bị nứt. Bên ngoài cửa sổ toa xe, khớp nối thực sự kêu cót két.",
+              "why": "Sự thay đổi về cấp độ được nhấn mạnh bởi tín hiệu, hành động khớp và âm thanh vang vọng khi quay trở lại xe ngựa - các lớp không dính vào nhau."
+            }
+          ],
+          "mistakes": [
+            "Chèn chú giải ba trang mà không có phản ứng của người nghe vào khung chính.",
+            "Mất thì động từ khi thoát khỏi một câu chuyện lồng nhau."
+          ],
+          "cheatsheet": [
+            "Extradiegesis - câu chuyện bên ngoài; indiegesis - người anh hùng kể chuyện trong thế giới; metadiegesis - lịch sử trong lịch sử.",
+            "Mọi chuyển đổi cấp độ đều yêu cầu tín hiệu rõ ràng ở đầu vào và phần ứng ở đầu ra."
+          ],
+          "checklist": [
+            "Tôi biết mỗi phần của chương này diễn ra ở cấp độ dinh dưỡng nào",
+            "Việc vào và ra một câu chuyện lồng nhau được đánh dấu bằng nhịp điệu hoặc chi tiết vật lý",
+            "Câu chuyện lồng nhau ảnh hưởng đến mối quan hệ của các nhân vật trong cảnh cơ bản"
+          ],
+          "exercise": {
+            "title": "Câu chuyện đáy đôi",
+            "prompt": "Viết một cảnh (200-300 từ) trong đó một nhân vật kể truyện ngắn của người khác để che đậy tội lỗi của mình."
+          },
+          "quiz": {
+            "question": "Trong trần thuật học, câu chuyện mà một nhân vật kể cho nhân vật khác trong cốt truyện chính có tên là gì?",
+            "options": [
+              "Không tập trung",
+              "Mức độ kể chuyện metadiegetic (lồng nhau)",
+              "Cú pháp song song"
+            ],
+            "explanation": "Một câu chuyện được lồng trong câu chuyện đang diễn ra của một nhân vật thuộc về cấp độ metadiegetic (hypodiegetic)."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Tập trung hóa: sự khác biệt giữa “ai nói” và “ai nhìn thấy”",
+          "summary": "Ba chế độ lấy nét Genette - không (toàn trí), bên trong (qua con mắt của anh hùng) và bên ngoài (máy ảnh từ bên ngoài) - và lựa chọn quang học cho nhiệm vụ.",
+          "coreIdea": {
+            "idea": "Giọng nói (người nói: ngôi thứ nhất hoặc thứ ba) và sự tập trung (người nhận thức và biết sự thật) là hai công tắc độc lập.",
+            "whyThisWay": "Bằng cách tách biệt giọng nói và quan điểm nhận thức, bạn tránh được tình trạng “nhảy qua đầu” và đo lường chính xác xem người đọc biết bao nhiêu bí mật.",
+            "whyNotOther": "Khi tác giả nhầm lẫn giữa người thứ 3 với quyền nhìn vào suy nghĩ của bất kỳ nhân vật nào ở giữa đoạn văn, ảo giác về sự hiện diện sẽ sụp đổ và sự căng thẳng biến mất."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Giọng nói là loa trong tai nghe và tiêu điểm là ống kính máy ảnh. Người thông báo có thể nói “anh ấy” (người thứ 3), nhưng camera được gắn chặt vào vai của một nhân vật và chỉ nhìn thấy những gì anh ta nhìn thấy.",
+            "stepByStep": [
+              "Xác định hợp đồng của chương: không (người toàn trí biết nhiều anh hùng hơn), nội bộ (bằng kiến ​​​​thức của một anh hùng) hoặc bên ngoài (máy ảnh biết ít anh hùng hơn).",
+              "Trong chế độ tập trung bên trong, hãy chọn một loại phụ: cố định (một anh hùng cho toàn bộ cuốn sách), biến (các anh hùng khác nhau trong các chương) hoặc nhiều (một sự kiện qua con mắt của một số anh hùng).",
+              "Gạch bỏ bất kỳ thông tin nào mà nhân vật tiêu điểm không thể nhìn, nghe hoặc biết tại thời điểm đó (ví dụ: màu mắt của chính anh ta khi không có gương).",
+              "Kiểm tra nhịp điệu chuyển đổi: trong tiêu điểm có thể thay đổi, chỉ thay đổi vật mang nhận thức trên một dấu phân cách rõ ràng hoặc một chương mới."
+            ],
+            "selfDiagnostic": "Gạch dưới tất cả các động từ chỉ kiến ​​thức và cảm giác (“hiểu”, “cảm thấy”, “suy nghĩ”) trong một cảnh. Nếu trong một đoạn văn chúng thuộc về hai nhân vật khác nhau thì sẽ xảy ra hiện tượng “nhảy đầu” không chủ ý.",
+            "quickDrill": "Mô tả cùng một khoảnh khắc - một người bước vào quán cà phê và lấy ô của người khác - theo hai phiên bản: tiêu điểm hoàn toàn bên ngoài (chỉ máy ảnh) và bên trong (qua con mắt của người sở hữu chiếc ô đang bối rối)."
+          },
+          "sections": [
+            {
+              "heading": "Ba loại tiêu điểm",
+              "body": [
+                "Phân chia theo khối lượng kiến ​​​​thức của người kể chuyện về người anh hùng:"
+              ],
+              "bullets": [
+                "Không tập trung (Người kể chuyện > Anh hùng): Thông thái cổ điển; biết động cơ của tất cả mọi người, quá khứ và tương lai.",
+                "Tập trung vào bên trong (Người kể chuyện = Anh hùng): Nhận thức giới hạn ở ý thức của anh hùng—cố định, biến đổi hoặc đa dạng.",
+                "Tiêu điểm bên ngoài (Người kể chuyện < Anh hùng): \"máy ảnh\" khách quan; chỉ ghi lại hành động, tư thế và lời nói mà không tiếp cận được suy nghĩ."
+              ]
+            },
+            {
+              "heading": "Khi quang học nào mạnh hơn?",
+              "body": [
+                "Sự tập trung vào bên trong mang lại sự đồng cảm tối đa và thuận tiện cho một thám tử bí ẩn (người đọc cùng mắc lỗi với thám tử). Tiêu điểm bên ngoài là lý tưởng cho văn xuôi hạn chế và những cảnh mà hành động phải tự nói lên điều đó."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Nhảy vọt so với tiêu điểm nội bộ thuần túy",
+              "before": "Mark đặt chìa khóa lên bàn, tin chắc rằng Alice đã tha thứ cho mọi chuyện. Nhưng Alice đã âm thầm quyết định rời đi vào lúc bình minh và ghét chiếc chìa khóa này.",
+              "after": "Mark đặt chìa khóa lên bàn. Alice thậm chí còn không nhìn vào kim loại - cô ấy chỉ cẩn thận kéo khóa chiếc túi du lịch mà trước đây anh chưa từng thấy ở hành lang.",
+              "why": "Chúng tôi vẫn nghiêm khắc trong mắt Mark, nhưng người đọc đọc được kết luận đáng lo ngại qua chiếc túi một cách chính xác hơn là qua lời giải thích trực tiếp."
+            }
+          ],
+          "mistakes": [
+            "Nhảy ngẫu nhiên từ đầu người khác sang đầu người đối thoại ở giữa cuộc đối thoại.",
+            "Mô tả nét mặt của nhân vật tiêu điểm như thể anh ta nhìn thấy chính mình từ bên ngoài."
+          ],
+          "cheatsheet": [
+            "Zero: người kể chuyện biết nhiều hơn. Nội bộ: giống nhau. Bên ngoài: nhỏ hơn (chỉ máy ảnh).",
+            "Chuyển đổi tiêu điểm bên trong tại cảnh hoặc ranh giới chương."
+          ],
+          "checklist": [
+            "Chính xác một chế độ lấy nét được chọn trong mỗi cảnh",
+            "Trong một đoạn văn, suy nghĩ chỉ thuộc về một nhân vật tiêu điểm",
+            "Không một chi tiết nào làm ảnh hưởng đến góc nhìn vật lý của anh hùng được chọn"
+          ],
+          "exercise": {
+            "title": "Kiểm tra ống kính",
+            "prompt": "Viết lại bất kỳ đoạn hội thoại nào của bạn (150–250 từ) theo hướng bên ngoài - loại bỏ tất cả các động từ chỉ suy nghĩ và cảm xúc, chỉ để lại cử chỉ, tạm dừng và nhận xét."
+          },
+          "quiz": {
+            "question": "Điều gì phân biệt sự tập trung bên ngoài với sự tập trung bên trong?",
+            "options": [
+              "Bên ngoài luôn được viết ở thì hiện tại",
+              "Với sự tập trung bên ngoài, người kể chuyện mô tả người anh hùng từ bên ngoài, giống như một chiếc máy ảnh, không thể tiếp cận được suy nghĩ của anh ta.",
+              "Bên ngoài chỉ có thể ở ngôi thứ nhất"
+            ],
+            "explanation": "Với sự tập trung bên ngoài, người kể chuyện ít biết về nhân vật hơn: chỉ có thể nhìn thấy hành động, tư thế, âm thanh và lời nói."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Lời nói trực tiếp không đúng cách (Free Indirect Discourse)",
+          "summary": "Làm thế nào để truyền tải liền mạch ngữ điệu, từ vựng và cảm xúc của nhân vật trực tiếp vào ngôi thứ ba mà không cần những liên kết “anh ấy nghĩ” rườm rà.",
+          "coreIdea": {
+            "idea": "Lời nói trực tiếp không đúng cách (IDS) vẫn giữ nguyên ngữ pháp ở ngôi thứ ba và thì quá khứ, nhưng hoàn toàn sử dụng từ vựng, định kiến ​​và câu hỏi của chính nhân vật.",
+            "whyThisWay": "NPR xóa bỏ bức tường giữa tác giả và nhân vật: người đọc đồng thời nhìn nhân vật một cách khách quan và nghe thấy nhịp đập sống động của ý thức anh ta.",
+            "whyNotOther": "Việc lạm dụng các bộ lọc như “anh ấy nghĩ rằng…”, “cô ấy cảm thấy như…” sẽ kéo dài các cụm từ và tạo ra khoảng cách."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Lời nói trực tiếp là một câu trích dẫn trong dấu ngoặc kép; gián tiếp - báo cáo của điều tra viên khô khan; NPR là khoảnh khắc người kể chuyện đeo kính của nhân vật chính trong một giây và bắt đầu bình luận về thế giới bằng lời nói của mình.",
+            "stepByStep": [
+              "Hãy tìm ý nghĩ trực tiếp trong dấu ngoặc kép hoặc cấu trúc “cô ấy nghĩ rằng…” trong bản nháp của bạn.",
+              "Bỏ dấu ngoặc kép và động từ giới thiệu (“suy nghĩ”, “cảm thấy”, “hiểu”).",
+              "Dịch đại từ sang ngôi thứ 3 (“I” → “he/she”), giữ nguyên câu hỏi, thán từ và lời nói của nhân vật chính.",
+              "Đọc to đoạn văn: đoạn chuyển tiếp giữa cụm từ của tác giả và giọng nói của nhân vật phải liền mạch."
+            ],
+            "selfDiagnostic": "So sánh hai câu liền kề: dòng tác giả có ngửi thấy tính cách của người anh hùng đặc biệt này - nghề nghiệp, tuổi tác, sự cáu kỉnh không? Nếu tất cả các ký tự đều giống nhau thì CPD chưa được bật.",
+            "quickDrill": "Chuyển ba cụm từ có “anh ấy nghĩ rằng…” thành lời nói gián tiếp, thêm giọng điệu chuyên nghiệp hoặc hàng ngày vào bài phát biểu của nhân vật chính."
+          },
+          "sections": [
+            {
+              "heading": "Ba cách để truyền đạt một ý nghĩ",
+              "body": [
+                "So sánh mật độ và khoảng cách của từng phương án:"
+              ],
+              "bullets": [
+                "Ý nghĩ trực tiếp: “Tôi lạc rồi,” anh nghĩ. “Làm sao trả nợ bây giờ?” (xóa khung hình, tạm dừng).",
+                "Lời nói gián tiếp: “Anh tưởng mình bị lạc, không biết làm sao để trả nợ” (khoảng cách tối đa, khô khan).",
+                "Lời nói trực tiếp không đúng cách (IDS): \"Anh ấy biến mất. Và bây giờ, hãy nói xem, làm thế nào chúng ta có thể trả nợ?\" (sự gần gũi + nhịp điệu)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kể lại khoảng cách so với CPD",
+              "before": "Anna nhìn các vị khách và nghĩ rằng họ không tôn trọng công việc của cô chút nào và đến quá sớm.",
+              "after": "Tất nhiên là khách đã đến sớm hơn bốn mươi phút. Có lẽ họ nghĩ rằng chiếc bánh sẽ tự nướng và khăn trải bàn sẽ tự phẳng.",
+              "why": "Những từ “tất nhiên”, “kéo theo” và một lời trách móc mỉa mai ngay lập tức lao vào ý thức cáu kỉnh của Anna mà không có một “cô nghĩ” nào."
+            }
+          ],
+          "mistakes": [
+            "Trộn lời nói trực tiếp không đúng cách với từ vựng của người khác mà anh hùng không biết.",
+            "Hãy để thêm câu “anh ấy hiểu điều đó” ngay trước đề xuất CPD."
+          ],
+          "cheatsheet": [
+            "Ngữ pháp: ngôi thứ 3 (he/she). Ngữ điệu và từ vựng: ngôi thứ nhất (giọng anh hùng).",
+            "Bỏ dấu ngoặc kép và phần giới thiệu “suy nghĩ/cảm nhận” trong những khoảnh khắc cao trào."
+          ],
+          "checklist": [
+            "Ở những điểm quan trọng, các động từ lọc không cần thiết (“suy nghĩ”, “cưa”) đã bị loại bỏ",
+            "Từ vựng trong đoạn văn tương ứng với độ tuổi và tính cách của nhân vật đặc biệt này",
+            "Căng thẳng ngữ pháp và con người vẫn nhất quán"
+          ],
+          "exercise": {
+            "title": "Chuyển sang CPD",
+            "prompt": "Viết một đoạn văn khoảng 120–180 từ trong đó một nhân viên kế toán khiêm tốn và một diễn viên háo hức thay phiên nhau đánh giá cùng một ngôi nhà cũ—chỉ thông qua CPD."
+          },
+          "quiz": {
+            "question": "Điều gì mô tả chính xác lời nói trực tiếp không đúng cách?",
+            "options": [
+              "Bất kỳ câu thoại nào không có dấu gạch ngang",
+              "Lời kể ở ngôi thứ 3, không có lời mở đầu và dấu ngoặc kép, sử dụng từ vựng, ngữ điệu và đánh giá về người anh hùng",
+              "Trích nguyên văn nhật ký in nghiêng"
+            ],
+            "explanation": "NPR kết nối ngữ pháp bên ngoài của người kể chuyện (ngôi thứ 3, thì quá khứ) với lời nói sống động bên trong của nhân vật."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Thời gian tường thuật: trình tự, thời lượng và tần suất",
+          "summary": "Kiểm soát lỗi thời (analepsis và prolepsis), tốc độ hiển thị (cảnh, tóm tắt, dấu chấm lửng, tạm dừng) và sự lặp lại của các sự kiện.",
+          "coreIdea": {
+            "idea": "Thời gian của cốt truyện (plot) và thời gian của văn bản hầu như không bao giờ trùng nhau - chính sự khác biệt giữa chúng đã tạo nên nhịp điệu, sự huyền bí và sức nặng của khoảnh khắc.",
+            "whyThisWay": "Sự lựa chọn có ý thức giữa dấu chấm lửng, tóm tắt, cảnh và tạm dừng cho phép bạn sống một năm trong 3 trang và kéo dài 10 giây lựa chọn thành một chương.",
+            "whyNotOther": "Nếu bạn kể mọi thứ với tốc độ như nhau (“Tôi thức dậy vào buổi sáng, sau đó tôi đi ...”), những ngã rẽ quan trọng sẽ chìm trong tiếng ồn hàng ngày."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Tác giả đang cầm trên tay một bảng điều khiển chỉnh sửa: hình elip - dán qua năm tháng; sơ yếu lý lịch - chuyển tiếp nhanh; cảnh - thời gian thực; tạm dừng - khung cố định trên một chi tiết quan trọng.",
+            "stepByStep": [
+              "Kiểm tra thứ tự: bây giờ có cần một đoạn hồi tưởng (phân tích) hay sự thật có thể được dệt thành một cụm từ? Nếu bạn sử dụng gợi ý về tương lai (prolepsis), hãy đặt câu hỏi “làm thế nào mà nó lại thành ra thế này?”",
+              "Hãy kết hợp thời lượng với tầm quan trọng: nén một quy trình trống bằng dấu ba chấm hoặc tóm tắt và tiết lộ khoảnh khắc xung đột với một cảnh đầy đủ.",
+              "Theo dõi tần suất: mô tả cuộc sống hàng ngày lặp đi lặp lại (“thứ Sáu hàng tuần anh ấy khóa cửa hàng”) và nêu bật việc phá bỏ một thói quen một cách kỳ lạ (“thứ Sáu đó, chìa khóa bị hỏng”)."
+            ],
+            "selfDiagnostic": "Dán nhãn các đoạn chương bằng các chữ cái S (cảnh), P (tóm tắt), E (dấu chấm lửng), P (tạm dừng). Nếu hai trang liên tiếp chỉ được đánh dấu bằng P thì câu chuyện sẽ được kể lại chứ không hiển thị.",
+            "quickDrill": "Rút gọn một năm cuộc đời của người anh hùng thành 2 câu (tóm tắt), nhảy 5 năm (dấu chấm lửng) và sau đó chiếu 15 giây cuộc trò chuyện vụng về trong 8 câu (cảnh)."
+          },
+          "sections": [
+            {
+              "heading": "Ba trục thời gian theo Genette",
+              "body": [
+                "Ma trận quản lý toàn thời gian trong văn bản:"
+              ],
+              "bullets": [
+                "Thứ tự: Anaepsis (nhìn lại/hồi tưởng) và prolepsis (nhìn về phía trước/dự đoán).",
+                "Thời lượng: dấu ba chấm (bỏ qua), tóm tắt (nén), cảnh (≈1:1 với cuộc sống), tạm dừng (dừng cốt truyện để mô tả/suy nghĩ).",
+                "Tần suất: số ít (một lần về một sự kiện), lặp lại (một lần về một thói quen thường xuyên), diễn tập (nhiều lần về một sự kiện quyết định)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tóm tắt đơn điệu so với sự tương phản giữa sự lặp lại và cảnh",
+              "before": "Suốt một năm trời anh đến bến tàu nhìn ra mặt nước. Một buổi tối, một người phụ nữ đến gần anh và hỏi anh đang đợi ai.",
+              "after": "Chủ nhật hàng tuần, đúng sáu giờ, anh ngồi ở rìa bến tàu và gọt một quả táo. Vỏ luôn rơi xuống nước theo hình xoắn ốc. Vào Chủ nhật đầu tiên của tháng 11, lưỡi dao trượt: đôi ủng cao su của một người phụ nữ dừng lại ngay cạnh đôi ủng của anh ta.",
+              "why": "Thói quen này được thể hiện bằng một hành động lặp đi lặp lại, và một sự kiện duy nhất sẽ phá vỡ nó giống như một nhịp điệu đột ngột bị đứt quãng."
+            }
+          ],
+          "mistakes": [
+            "Đưa đoạn hồi tưởng lên trang đầu tiên trước khi người đọc quan tâm đến người anh hùng ở hiện tại.",
+            "Dừng lại một cảnh cao trào bằng một khoảng dừng mô tả dài dòng không có ý nghĩa kịch tính."
+          ],
+          "cheatsheet": [
+            "Phân tích - quay lại; tiên tri - về phía trước.",
+            "Dấu chấm lửng → Tóm tắt → Cảnh → Tạm dừng: tăng tốc và làm chậm câu chuyện."
+          ],
+          "checklist": [
+            "Đoạn cao trào được đưa ra dưới dạng một cảnh (1:1) chứ không phải dưới dạng kể lại khô khan",
+            "Đoạn hồi tưởng trả lời một câu hỏi mà người đọc đã hỏi.",
+            "Sự lặp lại hàng ngày được nén thành một đoạn lặp lại đầy biểu cảm"
+          ],
+          "exercise": {
+            "title": "Bảng chỉnh sửa",
+            "prompt": "Viết một đoạn văn dài 200 từ sử dụng xen kẽ một đoạn lặp lại, một dấu ngắt (cảnh) và một đoạn mở đầu chính xác trong câu cuối cùng."
+          },
+          "quiz": {
+            "question": "Kỹ thuật nào nén một hành động lặp đi lặp lại nhiều lần thành một mô tả (“thứ Tư hàng tuần anh ấy đến đúng vào buổi trưa”)?",
+            "options": [
+              "tiên tri",
+              "Kể chuyện lặp đi lặp lại",
+              "Tiêu điểm bên ngoài"
+            ],
+            "explanation": "Chế độ lặp lại cho biết một lần về một hành động được lặp lại thường xuyên - điều này giúp tiết kiệm khối lượng và tạo nền tảng cho thói quen thất bại."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Học phần 20. Hùng biện, logic và thuyết phục",
+      "subtitle": "Aristotle (ethos, pathos, logos), enthymeme, mô hình lập luận và bảo vệ văn bản của Toulmin khỏi các lỗi logic",
+      "badge": "Hùng biện",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Bộ ba của Aristotle: Ethos, Pathos và Logos",
+          "summary": "Làm thế nào để đồng thời dựa vào niềm tin vào tác giả, cảm xúc sống động và logic sắt đá - không cần thao túng ồn ào.",
+          "coreIdea": {
+            "idea": "Bài viết có sức thuyết phục mạnh mẽ dựa trên ba trụ cột: Ethos (tại sao bạn có thể tin cậy), Logos (tại sao lập luận đó hợp lệ) và Pathos (tại sao người đọc quan tâm).",
+            "whyThisWay": "Nếu thiếu một trong những yếu tố hỗ trợ, văn bản sẽ bị rời rạc: logo trần sẽ ru bạn vào giấc ngủ, biểu tượng trần trụi trông giống như thao túng và đặc tính không có lý lẽ trông giống như khoe khoang.",
+            "whyNotOther": "Các tác giả thường cố gắng hoàn thành một luận điểm chỉ bằng những từ ngữ hoa mỹ hoặc ngược lại, một bảng số khô khan mà quên mất người đọc đang sống."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hãy tưởng tượng một chiếc ghế đẩu có ba chân. Logos là một cái cây vững chắc có chân; Ethos là sự ổn định của người thợ lắp ráp nó; Pathos là lý do tại sao một người thậm chí còn muốn ngồi trên chiếc ghế này.",
+            "stepByStep": [
+              "Kiểm tra đặc tính: Thể hiện năng lực, tham chiếu trung thực đến các nguồn và bình tĩnh thừa nhận những hạn chế trong vị trí của bạn.",
+              "Xây dựng Logo: kết nối luận điểm chính với các sự kiện, dữ liệu và cầu nối nhân quả rõ ràng.",
+              "Kết hợp Pathos thông qua một câu chuyện cụ thể của con người hoặc cổ phần hữu hình—không có những câu cảm thán cuồng loạn."
+            ],
+            "selfDiagnostic": "Đánh giá bản thảo của một bài báo hoặc bài luận dựa trên ba điểm: nó có chứa ít nhất một sự kiện đã được xác minh (Logos), công nhận lập luận của người khác (Ethos) và một hình ảnh cụ thể về cổ phần (Pathos) không?",
+            "quickDrill": "Viết 3 đoạn văn ngắn về chủ đề “tại sao cần có công viên thành phố”: đoạn đầu thông qua Logos, đoạn thứ hai thông qua Ethos, đoạn thứ ba thông qua Pathos, sau đó kết hợp chúng thành một đoạn."
+          },
+          "sections": [
+            {
+              "heading": "Ba trụ cột củng cố lẫn nhau như thế nào",
+              "body": [
+                "Phân bổ chính xác các vai trò trong văn bản chứng cứ:"
+              ],
+              "bullets": [
+                "Ethos (quyền lực và tính chính trực): nguồn minh bạch, không lăng mạ, cú pháp gọn gàng.",
+                "Logos (logic): dữ liệu có thể kiểm chứng, sự tương tự thuần túy, mối quan hệ nhân quả chính xác.",
+                "Pathos (ý nghĩa): một người cụ thể, một khung cảnh hoặc cái giá phải trả cho việc không hành động thay vì những khẩu hiệu trừu tượng."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Khẩu hiệu và sự cân bằng bộ ba",
+              "before": "Ùn tắc giao thông khủng khiếp đang giết chết hoàn toàn thành phố xinh đẹp của chúng ta! Mọi người lương thiện đều phải ngăn chặn điều này!",
+              "after": "Theo báo cáo giao thông của thành phố, các tài xế mất khoảng 40 phút mỗi ngày khi kẹt xe trong giờ cao điểm. Tôi đã thiết kế các tuyến xe buýt trong mười năm và tôi thấy một điều: khi làn đường dành riêng cứu một gia đình hai buổi tối một tuần có trẻ em, cuộc tranh luận về chiều rộng của vai sẽ tự nó được giải quyết.",
+              "why": "Có dữ liệu (Logos), trải nghiệm luyện tập yên tĩnh (Ethos) và hình ảnh sống động về một buổi tối với trẻ em (Paphos)."
+            }
+          ],
+          "mistakes": [
+            "Thay thế Logo bằng các biểu tượng lớn (“thảm họa”, “rõ ràng với mọi người”).",
+            "Làm hỏng Ethos bằng cách coi thường đối thủ."
+          ],
+          "cheatsheet": [
+            "Ethos là sự tin tưởng. Logo là bằng chứng. Pathos - sự tham gia.",
+            "Những cảm xúc tốt nhất được xây dựng trên những chi tiết cụ thể chứ không phải những dấu chấm than."
+          ],
+          "checklist": [
+            "Rõ ràng tại sao tác giả có năng lực và trung thực về chủ đề này",
+            "Luận điểm chính được hỗ trợ bởi các căn cứ có thể kiểm chứng được",
+            "Nhấn mạnh cảm xúc dựa vào ví dụ cụ thể, không phải áp lực"
+          ],
+          "exercise": {
+            "title": "Hỗ trợ ba chân",
+            "prompt": "Viết một bài phát biểu hoặc bài đăng ngắn (180-250 từ) thuyết phục bạn xem xét lại một thói quen hàng ngày, liên quan rõ ràng đến Ethos, Logos và Pathos."
+          },
+          "quiz": {
+            "question": "Trụ cột nào của thuật hùng biện cổ điển chịu trách nhiệm về tính chính trực, năng lực và độ tin cậy của tác giả?",
+            "options": [
+              "mầm bệnh",
+              "đặc tính",
+              "Truyện ngụ ngôn"
+            ],
+            "explanation": "Ethos xây dựng niềm tin của khán giả thông qua tính cách, tính minh bạch của nguồn và sự trung thực trong cách trình bày."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Enthymeme: sức mạnh của một tin nhắn chưa được nói",
+          "summary": "Tại sao người đọc lại sẵn sàng đồng ý hơn với một lập luận, mối liên hệ logic mà chính anh ta đã hoàn thiện trong đầu.",
+          "coreIdea": {
+            "idea": "Enthymeme là một tam đoạn luận cô đọng trong đó một tiền đề chung được lược bỏ để cho phép người đọc tự mình hoàn thành suy nghĩ.",
+            "whyThisWay": "Khi một người hoàn thành một bước rõ ràng trong đầu, phần kết luận giống như sự khám phá của chính anh ta và văn bản trở nên ngắn gọn và tràn đầy năng lượng.",
+            "whyNotOther": "Việc đưa ra mọi sự thật (“tất cả mọi người đều muốn được khỏe mạnh…”) nghe có vẻ nhàm chán, tốc độ chậm lại và có cảm giác thuyết giáo."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Một tam đoạn luận hoàn chỉnh giống như một trò đùa mà tác giả ngay lập tức nhai lại. Enthymeme để lại một cây cầu logic nhỏ - bộ não của người đọc nhảy qua nó trong tích tắc và vui mừng với trí thông minh của chính mình.",
+            "stepByStep": [
+              "Viết ra toàn bộ lập luận: tiền đề chung + sự kiện cụ thể + kết luận.",
+              "Kiểm tra xem liệu khán giả có thực sự đồng ý với tiền đề tổng thể hay không.",
+              "Nếu bạn đồng ý, hãy loại bỏ tiền đề chung, để lại sự kiện và kết luận rõ ràng.",
+              "Nếu bạn KHÔNG đồng ý, hãy để lại tiền đề và chứng minh nó một cách riêng biệt, nếu không bạn sẽ thất bại về mặt logic."
+            ],
+            "selfDiagnostic": "Hãy xem cụm từ nhọn nhất của bài viết: khôi phục tin nhắn ẩn. Liệu một người hoài nghi trung lập có đồng ý với cô ấy mà không cần tranh cãi? Nếu không thì không thể giấu được.",
+            "quickDrill": "Lấy hai tam đoạn luận nhàm chán và nén mỗi tam đoạn thành một enthymeme tràn đầy năng lượng mà không làm mất đi độ chính xác."
+          },
+          "sections": [
+            {
+              "heading": "Cẩn thận với lỗi ẩn",
+              "body": [
+                "Enthymeme chỉ hoạt động trung thực khi tiền đề bị bỏ qua là đúng và được người đọc chia sẻ. Trong các bài luận tuyên truyền và viết dở, enthymemes thường che giấu một giả định gây tranh cãi hoặc sai lầm, những giả định này sẽ ngay lập tức sụp đổ khi được kiểm tra."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tam đoạn luận nhàm chán vs enthymeme",
+              "before": "Bất cứ điều gì giúp tránh tình trạng kiệt sức đều nên được triển khai trong nhóm. Những cuộc họp ngắn vào thứ Sáu giúp tránh tình trạng kiệt sức. Vì vậy, chúng ta cần giới thiệu những cuộc họp ngắn vào thứ Sáu.",
+              "after": "Chúng tôi giảm các cuộc họp vào thứ Sáu xuống còn mười lăm phút - nếu không thì đến mùa hè, cả đội sẽ chỉ mỏi mắt.",
+              "why": "Tiền đề còn thiếu (“sự kiệt sức của cả nhóm là không thể chấp nhận được”) là hiển nhiên đối với mọi người, vì vậy cụm từ này xuất hiện một cách chính xác và sống động."
+            }
+          ],
+          "mistakes": [
+            "Giấu một luận điểm gây tranh cãi trong một tiền đề ẩn giấu và coi đó là điều hiển nhiên."
+          ],
+          "cheatsheet": [
+            "Enthymeme = một tam đoạn luận không có tiền đề chung rõ ràng.",
+            "Kiểm tra gói hàng ẩn qua con mắt của một người hoài nghi."
+          ],
+          "checklist": [
+            "Các liên kết rườm rà mà người đọc thấy rõ đã bị xóa",
+            "Tất cả các cơ sở ẩn vẫn đúng trong quá trình xác minh trực tiếp"
+          ],
+          "exercise": {
+            "title": "Chụp X-quang gói hàng giấu kín",
+            "prompt": "Viết ra 3 luận văn quảng cáo hoặc báo chí và viết thông điệp còn thiếu của mỗi luận văn đó bên cạnh."
+          },
+          "quiz": {
+            "question": "Enthymeme là gì?",
+            "options": [
+              "Ẩn dụ đa cấp phức tạp trong bài thơ",
+              "Một tam đoạn luận rút gọn trong đó một trong các tiền đề được ngụ ý nhưng không được nói ra",
+              "Lặp lại cùng một từ ở đầu mỗi đoạn"
+            ],
+            "explanation": "Enthymeme bỏ qua tiền đề được chấp nhận chung, làm cho bài phát biểu ngắn hơn và thu hút người đọc xây dựng kết luận."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Mô hình lập luận của Stephen Toulmin",
+          "summary": "Sáu yếu tố của một lập luận bất khả chiến bại là: luận điểm, lý do, bảo đảm, hỗ trợ, từ chối trách nhiệm và phản biện.",
+          "coreIdea": {
+            "idea": "Trong cuộc sống thực, các lập luận hiếm khi hoàn toàn “đen trắng” - Mô hình của Toulmin buộc bạn phải đặt tên rõ ràng cho cầu nối logic, giới hạn khả năng áp dụng và ngoại lệ.",
+            "whyThisWay": "Trình độ chuyên môn rõ ràng (“trong hầu hết các trường hợp”, “tùy thuộc vào”) và việc thảo luận trung thực về các trường hợp ngoại lệ khiến quan điểm của bạn có sức thuyết phục gấp ba lần đối với người đọc chu đáo.",
+            "whyNotOther": "Nếu bạn bỏ qua cầu nối logic và chỉ đáp lại những lập luận phản biện bằng sự im lặng, nhà phê bình sẽ dễ dàng phá hủy toàn bộ văn bản chỉ bằng một câu hỏi chính xác."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nếu một tranh chấp thông thường là ném các khẩu hiệu xung quanh, thì mô hình của Toulmin là một bản vẽ của một cây cầu: cả hai bờ đều có thể nhìn thấy được (dữ liệu và luận điểm), chính chùm tia giữa chúng (cơ sở), giá đỡ (hỗ trợ) và một biển báo có tải trọng tối đa (dự trữ và ngoại lệ).",
+            "stepByStep": [
+              "Xây dựng một Luận án (Yêu cầu) - một ý tưởng cụ thể mà bạn đang bảo vệ.",
+              "Đính kèm Căn cứ/Dữ liệu - sự kiện, số liệu, quan sát.",
+              "Viết ra Cây cầu (Trứng) - tại sao chính xác những sự thật này lại dẫn đến luận điểm; thêm Sao lưu nếu cần thiết.",
+              "Thêm Bộ định tính (Bộ định tính: \"thường\", \"có thể\") và Ngoại lệ (Bác bỏ: \"trừ khi...\")."
+            ],
+            "selfDiagnostic": "Hãy yêu cầu một người hoài nghi tưởng tượng hỏi, \"Chà, bạn kết luận như thế nào từ những sự thật này?\" Nếu không có gì để trả lời thì không có Lệnh.",
+            "quickDrill": "Hãy chia bất kỳ công trình hay luận điểm khoa học nào gây tranh cãi thành 6 dòng: Luận văn/Lý do/Cầu nối/Hỗ trợ/Bảo lưu/Ngoại lệ."
+          },
+          "sections": [
+            {
+              "heading": "Sáu chi tiết thiết kế",
+              "body": [
+                "Danh sách kiểm tra cho bất kỳ bài luận, bài báo hoặc bài thuyết trình phân tích nào:"
+              ],
+              "bullets": [
+                "Luận văn (Yêu cầu): những gì bạn yêu cầu.",
+                "Căn cứ: sự kiện và dữ liệu để hỗ trợ.",
+                "Cầu nối (Đảm bảo): một quy tắc logic kết nối các lý do với luận điểm.",
+                "Sao lưu: Bằng chứng bổ sung về chính cây cầu.",
+                "Vòng loại: thước đo về sự chắc chắn (“thường xuyên nhất”, “trong các điều kiện bình đẳng”).",
+                "Bác bỏ/Ngoại lệ (Rebuttal): các trường hợp luận điểm không còn tác dụng."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Luận điểm phân loại và lập luận theo Toulmin",
+              "before": "Làm việc từ xa luôn làm tăng năng suất của các công ty.",
+              "after": "Đối với các dự án có mục tiêu rõ ràng (tuyên bố từ chối trách nhiệm), việc chuyển sang hình thức kết hợp sẽ làm giảm doanh thu và duy trì trọng tâm (luận văn) vì thời gian đi lại và các cuộc họp tự phát (nền móng và cầu nối) giảm đi. Ngoại lệ là các nhóm thường xuyên trải nghiệm trực tiếp và những người mới ở giai đoạn học tập (ngoại lệ).",
+              "why": "Không thể bảo vệ sự phân loại “luôn luôn”, nhưng công thức chính xác với sự bảo lưu và ngoại lệ có thể chịu được bất kỳ thử nghiệm nào."
+            }
+          ],
+          "mistakes": [
+            "Lạm dụng từ ngữ tuyệt đối (“luôn luôn”, “không bao giờ”, “tất cả”) trong văn bản phân tích.",
+            "Ẩn liên kết yếu bằng cách bỏ qua các ngoại lệ rõ ràng."
+          ],
+          "cheatsheet": [
+            "Luận án + Lý do + Cầu nối + Hỗ trợ + Tuyên bố từ chối trách nhiệm + Ngoại lệ.",
+            "Bằng cách chỉ ra ranh giới về sự đúng đắn của mình, bạn sẽ loại bỏ được sự chỉ trích trước."
+          ],
+          "checklist": [
+            "Kết nối logic giữa dữ liệu và đầu ra được chỉ định (Bảo hành)",
+            "Đã loại bỏ những khái quát tuyệt đối không hợp lý",
+            "Ít nhất một ngoại lệ hoặc hạn chế thực sự được đề cập"
+          ],
+          "exercise": {
+            "title": "Lắp ráp theo Toulmin",
+            "prompt": "Viết một đoạn văn dày đặc (120–180 từ) bảo vệ bất kỳ ý tưởng gây tranh cãi nào, bao gồm rõ ràng tất cả các yếu tố của mô hình Toulmin."
+          },
+          "quiz": {
+            "question": "Cái gì được gọi là “cầu nối logic” (Chứng quyền) trong mô hình Toulmin?",
+            "options": [
+              "Trích dẫn giới thiệu hay ở đầu bài viết.",
+              "Một nguyên tắc hoặc quy tắc giải thích tại sao các sự kiện đã cho lại xác nhận luận điểm cụ thể này",
+              "Lời kêu gọi hành động cuối cùng"
+            ],
+            "explanation": "Lệnh kết nối các lý do (dữ liệu) với luận điểm và trả lời câu hỏi của người hoài nghi “tại sao điều này lại dẫn đến kết luận của bạn?”"
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Những sai lầm logic và cách phòng chống sự ngụy biện",
+          "summary": "Chúng ta học cách nhanh chóng phát hiện ra những người rơm, những tình huống khó xử sai lầm, những lỗi hậu nghiệm và việc thay thế luận điểm trong bản nháp của người khác và của chính chúng ta.",
+          "coreIdea": {
+            "idea": "Ngay cả một lỗi logic rõ ràng cũng làm mất hiệu lực của mười trang dữ kiện chắc chắn vì nó phá hủy uy tín (Ethos) của tác giả.",
+            "whyThisWay": "Biết được những cạm bẫy điển hình, bạn kiểm tra tính trung thực trong lập luận của mình và bình tĩnh phân tích những phản đối yếu kém.",
+            "whyNotOther": "Những tranh chấp với phiên bản biếm họa của đối thủ hoặc kết luận “sau đó là kết quả” được những độc giả chú ý dễ dàng nhận ra."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Những lỗi logic giống như những vết nứt trên nền móng: bên ngoài bức tường có thể được trát đẹp đẽ, nhưng ngay khi bạn nhấn đúng chỗ, toàn bộ lập luận sẽ sụp đổ.",
+            "stepByStep": [
+              "Kiểm tra mô tả của đối thủ: bạn đang tranh luận với phiên bản mạnh mẽ nhất về ý tưởng của họ (\"người đàn ông thép\") hay với một bức tranh biếm họa đơn giản (\"người rơm\")?",
+              "Theo dõi tất cả “A hoặc B” - có lựa chọn thứ ba, thỏa hiệp hoặc chính xác hơn không?",
+              "Kiểm tra các cụm từ nhân quả: nếu sự kiện B xảy ra sau A thì bản thân cơ chế kết nối đã được chứng minh chưa?"
+            ],
+            "selfDiagnostic": "Đọc lại phần phản biện: Nếu đối thủ của bạn đọc lập luận được diễn giải của anh ta và nói, “Đó không phải là điều tôi thực sự muốn nói,” thì bạn đã trở thành một người rơm.",
+            "quickDrill": "Tìm 3 lập luận gây tranh cãi trong một trong các bản nháp của bạn hoặc trong một cuộc thảo luận gần đây, nêu tên loại lỗi có thể xảy ra và viết lại từng lỗi một cách trung thực."
+          },
+          "sections": [
+            {
+              "heading": "Bốn lỗi thường gặp nhất trong văn bản",
+              "body": [
+                "Tài liệu tham khảo tự kiểm tra trước khi xuất bản:"
+              ],
+              "bullets": [
+                "Người Rơm: bóp méo suy nghĩ của người khác đến mức vô lý để dễ dàng bác bỏ hơn.",
+                "Tình thế tiến thoái lưỡng nan sai lầm: giảm thiểu một cách giả tạo tất cả các lựa chọn xuống chỉ còn hai (“cấm hoàn toàn hoặc hỗn loạn”).",
+                "Post hoc ergo propter hoc: kết luận về nguyên nhân chỉ dựa trên trình tự thời gian (“sau có nghĩa là do”).",
+                "Ad hominem: tấn công nhân vật hoặc bối cảnh của tác giả hơn là xem xét lập luận của anh ta."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tình thế tiến thoái lưỡng nan và người rơm vs bản chỉnh sửa trung thực",
+              "before": "Những người ủng hộ tuần làm việc ngắn hơn chỉ muốn không có ai làm việc và nền kinh tế sụp đổ. Chúng ta hoặc làm việc mười giờ một ngày hoặc trở nên nghèo khó.",
+              "after": "Lập luận về tuần làm việc bốn ngày dựa trên sự tập trung ngày càng tăng, nhưng đối với các ngành có công việc theo ca (y học, vận tải), lịch trình tương tự đòi hỏi phải tuyển dụng thêm.",
+              "why": "Phim hoạt hình được thay thế bằng một phiên bản mạnh mẽ của quan điểm và một phân tích mang tính kinh doanh về giới hạn thực sự."
+            }
+          ],
+          "mistakes": [
+            "Giả sử rằng sự trùng hợp của hai đồ thị tự động chứng minh quan hệ nhân quả."
+          ],
+          "cheatsheet": [
+            "Người rơm · Tình thế tiến thoái lưỡng nan · Post hoc · Ad hominem.",
+            "Lập luận bằng cách lập luận mạnh mẽ nhất của người khác."
+          ],
+          "checklist": [
+            "Không một vị trí nào của đối thủ bị bóp méo vì một chiến thắng dễ dàng.",
+            "Không có sự lựa chọn giả tạo “tất cả hoặc không có gì” trong văn bản",
+            "Mỗi mối quan hệ nhân quả đều được xác nhận bởi một cơ chế chứ không chỉ là sự trùng hợp về ngày tháng"
+          ],
+          "exercise": {
+            "title": "Viết lại lời ngụy biện",
+            "prompt": "Cho 1 ví dụ về người rơm, một tình huống tiến thoái lưỡng nan sai lầm và một ngụy biện hậu hoc, theo sau là một công thức trung thực, chặt chẽ về mặt logic."
+          },
+          "quiz": {
+            "question": "Tên sai lầm mà tác giả đơn giản hóa và bóp méo quan điểm của đối phương để dễ dàng bác bỏ là gì?",
+            "options": [
+              "Enthymeme",
+              "Người Rơm",
+              "phân tích"
+            ],
+            "explanation": "“Người rơm” thay thế một lập luận thực sự mạnh mẽ bằng một bức tranh biếm họa thuận tiện và tranh luận với nó."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Học phần 21. Hài kịch, châm biếm và châm biếm",
+      "subtitle": "Cơ chế của tiếng cười không giả dối: lý thuyết về sự suy yếu lành tính, quy tắc ba, sự mỉa mai kịch tính, thời điểm và sự châm biếm",
+      "badge": "Hài kịch",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Lý thuyết vi phạm lành tính (BVT)",
+          "summary": "Khoa học đằng sau sự hài hước của Peter McGraw: tại sao cùng một trò đùa lại gây ra tiếng cười, sự nhàm chán hoặc khó chịu.",
+          "coreIdea": {
+            "idea": "Sự hài hước nảy sinh ở sự giao thoa của hai điều kiện đồng thời: có sự vi phạm chuẩn mực (logic, lễ phép, kỳ vọng) nhưng được coi là an toàn (lành tính).",
+            "whyThisWay": "Công thức này giúp chẩn đoán chính xác một trò đùa dở khóc dở cười: nếu không có tiếng cười khúc khích thì hoặc là không có sự vi phạm (nhàm chán), hoặc quá đau đớn và không có cảm giác an toàn.",
+            "whyNotOther": "Sự “tích cực” căng thẳng mà không vi phạm chuẩn mực sẽ ru bạn vào giấc ngủ, và sự cứng rắn không có khoảng cách và sự thật sẽ biến thành sự thô lỗ."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Một trò đùa giống như cù lét: đó là một cuộc tấn công mô phỏng (vi phạm ranh giới cá nhân), nhưng từ một người sẽ không gây hại (an toàn). Nếu không có mối đe dọa thì thật nhàm chán; nếu nỗi đau là có thật thì thật đáng sợ.",
+            "stepByStep": [
+              "Xây dựng chuẩn mực mong đợi của tình huống (cách cư xử “đúng” trong tập này).",
+              "Hãy tìm một vi phạm cụ thể: sự trung thực bất ngờ, logic lố bịch, lỗi trạng thái hoặc hiểu biết theo nghĩa đen.",
+              "Kiểm tra sự an toàn của khoảng cách: người đọc có cười nhạo sự yếu đuối/hoàn cảnh cùng với tác giả chứ không phải vì sự sỉ nhục tàn nhẫn của kẻ không có khả năng tự vệ?"
+            ],
+            "selfDiagnostic": "Nếu trò đùa “chệch”, hãy kiểm tra hai cực: liệu nó có nhạt nhẽo (tăng mức độ vi phạm và độ tương phản) hay nghe có vẻ khó chịu (thêm khoảng cách hoặc hướng đòn cao hơn - vào địa vị, bệnh hoạn, quan liêu).",
+            "quickDrill": "Lấy một quảng cáo kinh doanh nghiêm khắc và tạo ra hai phiên bản hài hước: một phiên bản có một chút sai sót trong sổ đăng ký, phiên bản còn lại là một lời thú nhận trung thực đến nực cười."
+          },
+          "sections": [
+            {
+              "heading": "Ba kết quả của công thức",
+              "body": [
+                "Kiểm tra bất kỳ cảnh hài nào trong ba lĩnh vực sau:"
+              ],
+              "bullets": [
+                "Chỉ có bảo mật (không vi phạm) → tầm thường và nhàm chán.",
+                "Chỉ làm phiền (không an toàn) → lúng túng, bị từ chối hoặc tức giận.",
+                "Vi phạm + An toàn đồng thời → cười sảng khoái, thư giãn."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Rối loạn tầm thường và lành tính",
+              "before": "Cuộc họp kéo dài và tất cả nhân viên đều muốn về nhà.",
+              "after": "Trong giờ thứ ba của cuộc họp cải tiến hiệu suất, giám đốc đề nghị sắp xếp lại bữa trưa để có thời gian thống nhất cho cuộc họp tiếp theo.",
+              "why": "Quy tắc quan liêu bị vi phạm bởi sự vô lý, nhưng tình hình có thể nhận biết và an toàn - một tiếng cười chính xác được sinh ra."
+            }
+          ],
+          "mistakes": [
+            "Cố gắng giải thích câu nói đùa trong câu tiếp theo (làm mất tác dụng ngay lập tức)."
+          ],
+          "cheatsheet": [
+            "Tiếng cười = Phá vỡ chuẩn mực + Đồng thời cảm thấy an toàn.",
+            "Địa vị của mục tiêu càng cao (kẻ bệnh hoạn, cấp trên, bản thân người kể chuyện) thì đòn đánh càng an toàn."
+          ],
+          "checklist": [
+            "Rõ ràng quy tắc nào bị vi phạm trong trò đùa",
+            "Khoảng cách vẫn an toàn cho người đọc",
+            "Không có lời giải thích thêm sau câu kết"
+          ],
+          "exercise": {
+            "title": "Hiệu chỉnh cười khúc khích",
+            "prompt": "Viết 3 dòng hài ngắn về một tình huống hàng ngày hoặc công việc, xây dựng mỗi tình huống xung quanh sự vi phạm chuẩn mực thông thường."
+          },
+          "quiz": {
+            "question": "Theo Lý thuyết Vi phạm lành tính (BVT), tiếng cười xảy ra khi nào?",
+            "options": [
+              "Khi văn bản sử dụng càng nhiều từ hài hước càng tốt",
+              "Khi một tình huống đồng thời vi phạm chuẩn mực/kỳ vọng và được coi là an toàn",
+              "Chỉ khi anh hùng ngã xuống hoặc mắc sai lầm"
+            ],
+            "explanation": "Không vi phạm thì chán, không an toàn thì khó chịu; sự hài hước được sinh ra chính xác vào thời điểm họ trùng hợp ngẫu nhiên."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Quy tắc số ba và kiến ​​trúc Punchline",
+          "summary": "Cài đặt, hợp nhất và phá vỡ mẫu đột ngột - chúng tôi đặt từ được nhấn mạnh ở cuối cụm từ.",
+          "coreIdea": {
+            "idea": "Ba yếu tố tối thiểu để tạo và phá vỡ một mẫu nhịp điệu: bước 1 đặt ra quy tắc, bước 2 xác nhận, bước 3 ngắt.",
+            "whyThisWay": "Bộ não con người tự động hoàn thành mô hình sau hai lần lặp lại - một cú bật mạnh ở yếu tố thứ ba khiến nó bất ngờ và gây ra tiếng cười.",
+            "whyNotOther": "Nếu bạn đặt một từ bất ngờ vào giữa câu, theo sau là một đoạn giải thích, tiếng cười sẽ biến mất trước khi nó bắt đầu."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hai bước đầu tiên giống như một bước chạy và nhảy mượt mà, còn bước thứ ba là một cái bẫy dưới chân bạn bằng một tấm nệm mềm. Quan trọng: từ hài hước nhất luôn đi kèm dấu chấm cuối cùng, giống như nhịp trống.",
+            "stepByStep": [
+              "Làm cho hai yếu tố đầu tiên trở nên đáng tin cậy, nhất quán và cụ thể.",
+              "Ở yếu tố thứ ba, thay đổi phạm trù, quy mô hoặc động lực (từ cao sang đời thường, từ cao thượng sang ích kỷ).",
+              "Di chuyển từ khóa bất ngờ đến vị trí cuối cùng trước dấu chấm."
+            ],
+            "selfDiagnostic": "Kết thúc vài từ cuối cùng trong câu chuyện cười của bạn: nếu luận điểm vẫn rõ ràng thì điểm kết thúc chưa ở cuối. Sắp xếp lại cụm từ.",
+            "quickDrill": "Viết 5 chữ ba theo sơ đồ “đàng hoàng / xứng đáng / lố bịch hoặc quá trung thực”, đặt từ quay ngoắt vào cuối cùng một cách nghiêm ngặt."
+          },
+          "sections": [
+            {
+              "heading": "Luật “lời cuối cùng”",
+              "body": [
+                "Trong cú pháp hài kịch, vị trí quyết định mọi thứ: bất kỳ kết nối bổ sung nào sau câu kết (“... bởi vì tôi lười biếng,” “... như chính anh ấy sau này thừa nhận”) sẽ làm giảm năng lượng. Cắt dây ngay sau cuộc đình công."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Đuôi sau một trò đùa vs thuần ba với đòn cuối cùng",
+              "before": "Anh ấy muốn trở thành một bác sĩ, một nhạc sĩ hoặc một người chỉ cần ngủ đủ giấc, điều này anh ấy đã thành thật thừa nhận với mọi người.",
+              "after": "Trong bảng câu hỏi về kế hoạch cuộc đời của mình, anh chỉ ra ba mục tiêu: học tiếng Nhật, chinh phục Elbrus và cuối cùng là ngủ một giấc.",
+              "why": "Hai điểm đầy tham vọng xây dựng một khuôn mẫu và “ngủ đủ giấc” đặt một điểm cuối cùng rõ ràng mà không cần thêm đuôi."
+            }
+          ],
+          "mistakes": [
+            "Đặt bốn hoặc năm câu chuyện cười cùng loại thành một hàng, làm mờ nhịp điệu.",
+            "Thêm phần làm rõ sau từ được nhấn mạnh."
+          ],
+          "cheatsheet": [
+            "1 (mẫu) → 2 (xác nhận) → 3 (ngắt).",
+            "Từ chính của câu kết xuất hiện trước dấu chấm."
+          ],
+          "checklist": [
+            "Hai yếu tố đầu tiên tạo nên kỳ vọng rõ ràng",
+            "Yếu tố thứ ba làm thay đổi đáng kể bình diện ý nghĩa",
+            "Không có đuôi thừa sau từ được nhấn mạnh"
+          ],
+          "exercise": {
+            "title": "Năm ba sạch",
+            "prompt": "Nghĩ ra 5 cụm từ biểu cảm sử dụng quy tắc ba (thiết lập → neo → phân tích) để mô tả một nhân vật hư cấu."
+          },
+          "quiz": {
+            "question": "Bước ngoặt chính của câu kết nên ở đâu?",
+            "options": [
+              "Ngay đầu câu để người đọc không bị mất ý",
+              "Nghiêm túc ở cuối cụm từ trước dấu chấm hoặc tạm dừng",
+              "Chính xác là ở giữa hai phân từ dài"
+            ],
+            "explanation": "Vị trí cuối cùng tạo ra hiệu ứng mở đầu ngay lập tức và ngăn những từ tiếp theo làm mờ tiếng cười."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Sự trớ trêu đầy kịch tính và thời điểm hài hước",
+          "summary": "Làm thế nào để quản lý nhịp điệu ngắt quãng, cách diễn đạt nhẹ nhàng và sự khác biệt về kiến ​​thức giữa nhân vật chính và người đọc.",
+          "coreIdea": {
+            "idea": "Sự mỉa mai có tác dụng tương phản: giữa lời nói và hiện thực (bằng lời nói), giữa ý định và kết quả (tình huống), hoặc giữa kiến ​​thức của người đọc và sự mù quáng của nhân vật (kịch tính).",
+            "whyThisWay": "Người đọc, những người biết nhiều hơn nhân vật tự tin, mong đợi trước một cuộc đối đầu khó xử - mỗi giây chậm trễ đều làm tăng thêm nụ cười.",
+            "whyNotOther": "Nếu nhân vật ngay lập tức hiểu được sự vô lý của những gì đang xảy ra, thì sự tương phản sẽ biến mất, kéo theo đó là sự căng thẳng mỉa mai."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Trong cuộc sống, thời gian được ấn định bởi sự tạm dừng của diễn viên; trên trang, khoảng dừng được xây dựng bằng một đoạn văn, một câu ngắn, một hành động bằng một cái ly hoặc một dấu chấm trước một nhận xét.",
+            "stepByStep": [
+              "Chọn kiểu mỉa mai: tạo cho anh hùng sự tự tin lớn tiếng bằng một sự thật ẩn giấu (kịch tính) hoặc giọng điệu bình tĩnh trước bối cảnh phi lý (bằng lời nói).",
+              "Ngay trước khi kết thúc, hãy chèn một khoảng dừng nhỏ - một cử chỉ ngắn hoặc một dòng mới.",
+              "Cắt bỏ những biểu hiện không cần thiết: sự chết lặng khô khan (“deadpan”) thường buồn cười hơn việc la hét."
+            ],
+            "selfDiagnostic": "Kiểm tra ngữ điệu của người kể chuyện trong một cảnh mỉa mai: nếu chính anh ta nháy mắt và cười (“ôi, thật là ngu ngốc!”), hiệu ứng sẽ biến mất. Giữ một khuôn mặt thẳng thắn.",
+            "quickDrill": "Viết một đoạn hội thoại dài 6 dòng, trong đó người anh hùng tự tin khoe về một món quà mới, người đọc ngay từ dòng đầu tiên đã biết rằng món quà đã bị nhầm lẫn."
+          },
+          "sections": [
+            {
+              "heading": "Công cụ tính thời gian trên trang",
+              "body": [
+                "Bốn cách để tạm dừng mà không cần máy quay video:"
+              ],
+              "bullets": [
+                "Ngắt đoạn: Đặt cụm từ nổi bật trên một dòng riêng.",
+                "Một cử chỉ ngắn trước câu trả lời (“Anh ấy từ từ đặt thìa xuống.”).",
+                "Thay đổi độ dài của cụm từ: tăng tốc dài → một đoạn sắc nét gồm 2–3 từ.",
+                "Sự im lặng và phản ứng của người chứng kiến ​​(cái nhìn im lặng còn buồn cười hơn cả tiếng cười)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kể lại trực tiếp so với thời gian khô khan có tạm dừng",
+              "before": "Anh rất tự hào vì đã sửa được vòi nước, lập tức lớn tiếng gọi vợ đến xem nhưng vòi nước đột ngột vỡ ra.",
+              "after": "“Bạn thấy đấy,” Igor nói và cất chiếc cờ lê đi. — Khi có bàn tay, thợ sửa ống nước sẽ không có việc làm.\n\nCó thứ gì đó thở dài khe khẽ trong bếp. Sau đó, một chiếc đèn rơi từ trần nhà xuống.",
+              "why": "Khoảng dừng dài theo đoạn văn và câu “thở dài nhẹ nhàng” điềm tĩnh giữ nhịp điệu một cách hoàn hảo."
+            }
+          ],
+          "mistakes": [
+            "Làm hỏng sự trớ trêu bằng tiếng cười và nhận xét của tác giả “thật là buồn cười”."
+          ],
+          "cheatsheet": [
+            "Sự trớ trêu đầy kịch tính: người đọc biết điều gì đó mà người anh hùng không nhìn thấy.",
+            "Một đoạn văn, một cử chỉ và một cụm từ ngắn sẽ điều khiển việc tạm dừng trên giấy."
+          ],
+          "checklist": [
+            "Giọng điệu của người kể chuyện vẫn bình thản trong một cảnh mỉa mai",
+            "Có một khoảng dừng nhịp nhàng trước khi nhấn phím"
+          ],
+          "exercise": {
+            "title": "Người kể chuyện chết lặng",
+            "prompt": "Mô tả một thảm họa nhỏ trong nước (150-220 từ) bằng giọng điệu hoàn toàn giống công việc kinh doanh, cụ thể - thông qua sự tương phản của giọng điệu."
+          },
+          "quiz": {
+            "question": "Trớ trêu kịch tính là gì?",
+            "options": [
+              "Cuộc tranh cãi giữa hai nghệ sĩ hài trên sân khấu",
+              "Tình huống trong đó người đọc/người xem biết được một sự thật quan trọng mà bản thân nhân vật vẫn chưa nhận thức được.",
+              "Sử dụng các từ lỗi thời trong văn bản hiện đại"
+            ],
+            "explanation": "Khoảng cách giữa kiến ​​thức của người đọc và sự mù quáng của nhân vật chính tạo ra cảm giác hồi hộp vừa hài hước vừa căng thẳng."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Châm biếm, lố bịch và phi lý mà không có tính đạo đức",
+          "summary": "Làm thế nào để phê bình chính xác những tệ nạn, hệ thống và tiêu chuẩn kép mà vẫn giữ được sức mạnh nghệ thuật và sự hóm hỉnh.",
+          "coreIdea": {
+            "idea": "Châm biếm thực sự mâu thuẫn với giới hạn logic của nó - nó không thuyết giảng mà thể hiện sự phi lý từ bên trong, khiến người đọc vừa cười vừa suy ngẫm.",
+            "whyThisWay": "Khi một ý tưởng được trình bày một cách hoàn toàn vô lý, nó sẽ vượt qua phản ứng phòng thủ của người đọc và được ghi nhớ tốt hơn bất kỳ chuyên mục tức giận nào.",
+            "whyNotOther": "Nếu sự châm biếm chuyển thành lời rao giảng thẳng thắn và sự giận dữ không đùa giỡn, nó sẽ mất đi tính hài hước nhẹ nhàng và biến thành một bài giảng nhàm chán."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Châm biếm là một tấm gương phóng đại, bóp méo: nó không vẽ khuôn mặt của người khác từ đầu mà vẽ ra một cách trung thực một đặc điểm thực tế để không thể không chú ý đến nó nữa.",
+            "stepByStep": [
+              "Chọn một hệ thống hoặc thói quen thực tế nơi lời nói kết hợp với hành động.",
+              "Hãy hình thành quy tắc bất thành văn của cô ấy và đưa nó đến mức vô lý nhưng hoàn toàn hợp lý.",
+              "Hãy tạo ra thế giới này những người hoàn toàn coi trọng sự vô lý."
+            ],
+            "selfDiagnostic": "Loại bỏ tất cả các tính từ buộc tội (“tham lam”, “đạo đức giả”) khỏi hiện trường. Liệu bản thân sự chỉ trích có phải là những quy tắc và hành động vô lý không?",
+            "quickDrill": "Hãy nghĩ ra 3 dòng hướng dẫn vô lý nhưng cực kỳ hợp lý từ thế giới quan liêu công sở."
+          },
+          "sections": [
+            {
+              "heading": "Quy luật cơ bản của nghịch dị",
+              "body": [
+                "Sự thống trị của thế giới trong châm biếm càng điên rồ thì các nhân vật trong đó càng phải cư xử nghiêm túc và đời thường hơn. Chính sự tương phản giữa quy chuẩn hoang dã và sự bình lặng trong kinh doanh đã khiến văn bản thực sự thấm thía."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Đạo đức thẳng thắn và chuẩn mực châm biếm",
+              "before": "Văn phòng khủng khiếp này chỉ hành hạ mọi người với vô số câu hỏi và chẳng giúp ích được gì cả.",
+              "after": "Để đẩy nhanh việc cấp giấy chứng nhận không có nợ ở cửa sổ số 4, cần phải có chứng chỉ được chứng nhận trước cho biết rằng bạn đã đứng ở cửa sổ số 4 trong quý này.",
+              "why": "Không một lời nguyền rủa nào - chỉ có logic được đưa đến giới hạn, điều mà mọi người đều công nhận."
+            }
+          ],
+          "mistakes": [
+            "Ngắt đoạn châm biếm bằng cách trực tiếp đạo đức hóa ở đoạn cuối."
+          ],
+          "cheatsheet": [
+            "Hãy xem một mâu thuẫn thực sự đến mức cực đoan logic của nó.",
+            "Những nhân vật trong sự phi lý phải tuyệt đối nghiêm túc."
+          ],
+          "checklist": [
+            "Sự chỉ trích được thể hiện thông qua quy tắc/tình huống chứ không phải qua nhãn hiệu",
+            "Không có đạo đức nhai nát trong đêm chung kết"
+          ],
+          "exercise": {
+            "title": "Quy tắc nội tại của sự phi lý",
+            "prompt": "Viết một bản thu nhỏ (200 từ) - một quy định chính thức hoặc một ghi chú từ một thế giới nơi một hiện tượng hiện đại dễ nhận biết được coi là cực đoan."
+          },
+          "quiz": {
+            "question": "Điều gì khiến một cảnh châm biếm trở nên sắc nét và thuyết phục hơn những lời chỉ trích trực tiếp?",
+            "options": [
+              "Thêm một bài đạo đức dài vào cuối",
+              "Đưa sự mâu thuẫn thực sự đến giới hạn logic của nó, trong đó các nhân vật coi trọng sự phi lý",
+              "Chỉ sử dụng những từ hư cấu"
+            ],
+            "explanation": "Việc thực hiện nghiêm túc một quy tắc phi lý sẽ phơi bày sự mâu thuẫn mà không cần rao giảng và gợi lên sự công nhận."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Mô-đun 22. Trinh thám, bí ẩn và chơi công bằng",
+      "subtitle": "Các quy tắc của Ronald Knox, việc ngụy trang bằng chứng và những lời buộc tội, sự khác biệt giữa một bí ẩn và sự hồi hộp của Hitchcock và cuộc gặp gỡ với một biểu tượng",
+      "badge": "Thám tử",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) và luật Ronald Knox",
+          "summary": "Khế ước xã hội với người đọc: tại sao tất cả bằng chứng quan trọng phải có trên trang giấy trước khi được tiết lộ cuối cùng.",
+          "coreIdea": {
+            "idea": "Trong một câu chuyện trinh thám trung thực, người đọc và thám tử chơi trên cùng một bàn cờ: tất cả các bằng chứng cần thiết để giải quyết vấn đề đều được trình bày trước và có sẵn cho con mắt chăm chú.",
+            "whyThisWay": "Khi một khúc mắc được xây dựng dựa trên các chi tiết được trình chiếu trước đó, người đọc không tức giận mà ngưỡng mộ và lật lại và nói, “đúng rồi, nó ở ngay đó!”",
+            "whyNotOther": "Cho dù kẻ giết người hóa ra là một người lạ ngẫu nhiên, một cặp song sinh bí mật hay một sự thật ẩn giấu trong đầu người kể chuyện, người đọc đều cảm thấy bị lừa dối."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Một thám tử trung thực giống như một trò ảo thuật cao cấp hoặc một ván cờ: mọi thứ diễn ra trước mắt bạn, sự chú ý của bạn chỉ bị chuyển hướng sang hướng khác. Giấu bằng chứng ngoài màn hình không phải là thủ thuật mà là tắt đèn.",
+            "stepByStep": [
+              "Lập một bảng gồm tất cả các bằng chứng mà không có bằng chứng nào thì không thể đưa ra kết luận một cách hợp lý.",
+              "Đảm bảo rằng mọi manh mối đều xuất hiện trong văn bản rất lâu trước khi kết thúc.",
+              "Kiểm tra tinh thần của các quy tắc của Knox: không có chất độc bất ngờ, sự huyền bí trong một câu chuyện trinh thám thực tế, sự trùng hợp ngẫu nhiên và che giấu suy nghĩ của nhân vật chính."
+            ],
+            "selfDiagnostic": "Yêu cầu người đọc bài kiểm tra sau phần kết nêu tên 3 manh mối thực sự dẫn đến giải pháp. Nếu anh ta không nhớ được một điều thì bạn đã chơi không công bằng.",
+            "quickDrill": "Bịa ra một tội ác và viết ra 3 manh mối vật lý trung thực, mỗi manh mối cho phép có hai cách giải thích hợp lý."
+          },
+          "sections": [
+            {
+              "heading": "Các nguyên tắc cơ bản của Fair Play (theo R. Knox, 1928)",
+              "body": [
+                "Bản chất hiện đại của hợp đồng thám tử cổ điển:"
+              ],
+              "bullets": [
+                "Tên tội phạm phải xuất hiện trong phần đầu tiên của câu chuyện (không phải người qua đường ngẫu nhiên ở phần cuối).",
+                "Không có phép lạ và hư cấu không xác định nào là không thể có trong thế giới lịch sử.",
+                "Không có sự trùng hợp bí ẩn “ngẫu nhiên” hoặc những cuộc giải cứu đột ngột.",
+                "Thám tử không che giấu những bằng chứng mà anh ta phát hiện được với người đọc (trừ khi chúng ta nhìn kỹ qua con mắt của người trợ lý)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bất ngờ không công bằng và bằng chứng trung thực",
+              "before": "Cuối cùng, thanh tra tuyên bố: “Nhưng ngay từ chương đầu tiên tôi đã biết người làm vườn có chìa khóa dự phòng - tôi chỉ không nói về chuyện đó thôi!”",
+              "after": "Trong Chương 2, thám tử nhận thấy những tờ hồ sơ bằng đồng mới trên bàn, nhưng lại đánh phấn chúng để sửa ổ khóa trên nhà kho - trong phần cuối, chính hồ sơ này đã chứng minh việc chế tạo khuôn đúc.",
+              "why": "Sự thật luôn ở trước mắt người đọc, nó chỉ nhận được một lời giải thích không chính xác hàng ngày trước khi kết thúc."
+            }
+          ],
+          "mistakes": [
+            "Che giấu sự thật được thám tử phát hiện trong nội tâm của anh ta."
+          ],
+          "cheatsheet": [
+            "Mọi bằng chứng để suy luận phải có trong văn bản trước phần kết.",
+            "Một bước ngoặt hay: bất ngờ ở lần đọc đầu tiên và không thể tránh khỏi ở lần đọc thứ hai."
+          ],
+          "checklist": [
+            "Tên tội phạm được giới thiệu ở nửa đầu câu chuyện",
+            "Mỗi liên kết trong giải pháp đều dựa trên bằng chứng được hiển thị trước đó.",
+            "Không có “cây đàn piano trong bụi rậm” phi logic"
+          ],
+          "exercise": {
+            "title": "Bảng bằng chứng công bằng",
+            "prompt": "Thiết kế một bí ẩn ngắn và viết ra 4 yếu tố: tội phạm, động cơ, 3 manh mối trung thực và một lời giải thích sai lầm che đậy yếu tố chính."
+          },
+          "quiz": {
+            "question": "Điều gì vi phạm nguyên tắc công bằng (Fair Play) trong truyện trinh thám kinh điển?",
+            "options": [
+              "Giấu bằng chứng quan trọng bên trong một cuộc tranh cãi đầy cảm xúc",
+              "Cuối cùng giới thiệu một tên tội phạm chưa được đề cập trước đó hoặc che giấu một sự thật đã được thám tử đầu mối tìm thấy",
+              "Cung cấp cho nhiều nghi phạm động cơ chính đáng"
+            ],
+            "explanation": "Hợp đồng chơi công bằng yêu cầu người đọc phải có bằng chứng thực tế giống như cuộc điều tra."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Ngụy trang bằng chứng và dẫn dắt sai sự thật (Red Herrings)",
+          "summary": "Làm thế nào để che giấu điều chính ngay trước mắt - những cuộc cãi vã, danh sách và sự hài hước bên trong - và tạo ra những dấu vết sai lầm mà không lừa dối.",
+          "coreIdea": {
+            "idea": "Bằng chứng không cần phải giấu trong tủ tối - tốt hơn là đặt nó ra ánh sáng, nhưng hãy gói nó trong một cảm xúc mạnh mẽ, tiếng cười hoặc ý nghĩa chính đáng thứ hai.",
+            "whyThisWay": "Bộ não con người xử lý kịch tính trước các chi tiết: trong khi người đọc đang theo dõi cuộc cãi vã, chi tiết quan trọng đó lặng lẽ chìm vào trí nhớ.",
+            "whyNotOther": "Nếu bạn viết “anh ấy nhìn chiếc phong bì màu xanh kỳ lạ một cách đầy ẩn ý”, thì bất kỳ người đọc nào cũng sẽ ngay lập tức hiểu được ý tưởng đó."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Lời dẫn sai hoàn hảo (red herring) là một lời dẫn có thật, chỉ dẫn đến một bí ẩn thực sự khác: nghi phạm đã nói dối, không phải về tội giết người mà về nợ nần hoặc tội phản quốc.",
+            "stepByStep": [
+              "Để có bằng chứng xác thực, hãy chọn một khoảnh khắc “ồn ào” (một cuộc tranh cãi đầy cảm xúc, một sự vội vàng, một trò đùa) và điền vào chi tiết một cách ngẫu nhiên.",
+              "Để tạo ra dấu vết giả, hãy cung cấp cho nghi phạm bí mật thực sự nhưng không phải tội phạm.",
+              "Khám phá dấu vết sai lầm một cách hợp lý: nó sẽ làm phong phú thêm câu chuyện và không còn là một sự lừa dối trống rỗng."
+            ],
+            "selfDiagnostic": "Kiểm tra mọi gợi ý “đáng ngờ”: đoạn kết có giải thích được tại sao nhân vật này lại hành động kỳ lạ không? Những câu hỏi trống rỗng mà không có câu trả lời thật khó chịu.",
+            "quickDrill": "Giấu chi tiết “dây đồng hồ bị ướt” bên trong một lập luận ngắn gọn của gia đình để người đọc tập trung chú ý vào lập luận đó."
+          },
+          "sections": [
+            {
+              "heading": "Ba kỹ thuật che giấu chi tiết",
+              "body": [
+                "Cách xóa phần đánh dấu khỏi bằng chứng quan trọng:"
+              ],
+              "bullets": [
+                "Ngụy trang cảm xúc: đặt một chi tiết vào giữa cuộc xung đột hoặc lời thú nhận.",
+                "Danh sách ba: giấu vật chứng chính bằng vật thứ hai (ở giữa) giữa hai vật dụng trong nhà.",
+                "Giải thích kép: đưa ra lời giải thích đơn giản, hồn nhiên ngay để đầu óc người đọc bình tĩnh lại."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bằng chứng nổi bật và ngụy trang ở giữa danh sách",
+              "before": "Thám tử nhận thấy một chiếc khăn màu vàng kỳ lạ trên móc áo. Có điều gì đó ở chiếc khăn này khiến anh thấy nghi ngờ.",
+              "after": "Hành lang sặc mùi len ướt: chiếc áo khoác nặng nề của cha anh treo trên móc, chiếc khăn len cashmere màu vàng và chiếc xẻng của một đứa trẻ bị bỏ quên. Marina nức nở và đóng cửa phòng ngủ lại.",
+              "why": "Chiếc khăn bị lạc giữa danh sách ba chiếc và ngay lập tức bị bao phủ bởi một tiếng nức nở đầy xúc động."
+            }
+          ],
+          "mistakes": [
+            "Đưa ra một lời dẫn sai mà không có bất kỳ lời giải thích thực sự nào về lý do tại sao nhân vật lại nói dối."
+          ],
+          "cheatsheet": [
+            "Giấu điều quan trọng ở mục thứ hai trong danh sách hoặc bên trong đỉnh điểm cảm xúc.",
+            "Mọi manh mối sai lầm đều phải giải thích bí mật thực sự của nghi phạm."
+          ],
+          "checklist": [
+            "Bằng chứng quan trọng không được nhấn mạnh bằng những từ giả tạo “lạ/đáng ngờ”",
+            "Mỗi dấu vết sai đều có một kết quả hợp lý"
+          ],
+          "exercise": {
+            "title": "Chi tiết ngụy trang",
+            "prompt": "Viết một cảnh trò chuyện căng thẳng (180-250 từ) và khéo léo lồng ghép một bằng chứng quan trọng kèm theo lời giải thích vô hại."
+          },
+          "quiz": {
+            "question": "Kỹ thuật tốt nhất để che giấu bằng chứng thực sự trong tầm nhìn rõ ràng là gì?",
+            "options": [
+              "Nhấn mạnh điều đó bằng dòng chữ “anh ấy nhìn chằm chằm vào vật thể lạ một cách nghi ngờ”.",
+              "Hãy viết nó vào giữa danh sách hàng ngày của bạn hoặc vào thời điểm đầy cảm xúc trong một cuộc tranh cãi.",
+              "Đừng nhắc đến cô ấy cho đến trang cuối cùng"
+            ],
+            "explanation": "Cường độ cảm xúc và vị trí trong danh sách làm phân tán sự chú ý khỏi chi tiết nhưng vẫn giữ nó một cách trung thực trong văn bản."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Bí ẩn vs Hồi hộp: “Quả bom dưới gầm bàn” của Hitchcock",
+          "summary": "Sự khác biệt chính là giữa sự tò mò (ai đã làm vậy?) và sự lo lắng (điều gì sắp xảy ra?)—và cách kết hợp cả hai động lực đó.",
+          "coreIdea": {
+            "idea": "Bí ẩn (bất ngờ/bí ẩn) phát huy tác dụng khi người đọc biết ít hơn tác giả và muốn vén màn quá khứ; Hồi hộp phát huy tác dụng khi người đọc biết nhiều hơn các nhân vật và lo sợ về tương lai.",
+            "whyThisWay": "Kết nối câu hỏi trí tuệ “ai?” với lời đe dọa tích tắc “liệu ​​nó có thành công không?”, bạn khiến người đọc vừa phấn khích vừa hồi hộp.",
+            "whyNotOther": "Một câu đố đơn thuần không có lời đe dọa cá nhân có vẻ lạnh lùng, nhưng sự lo lắng liên tục mà không có câu hỏi sẽ nhanh chóng khiến bạn kiệt sức."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Công thức Hitchcock: 4 người đang nói chuyện tại một bàn thì bất ngờ một tiếng nổ gây sốc 10 giây (bất ngờ). Bốn người giống nhau đang nói chuyện, nhưng chúng tôi nhìn thấy quả bom tích tắc dưới bàn NGAY từ đầu - đó là 15 phút hồi hộp tột độ.",
+            "stepByStep": [
+              "Xác định động lực chính của cảnh: tìm kiếm câu trả lời (bí ẩn) hoặc dự đoán về một cú đánh (hồi hộp).",
+              "Để tăng tính hồi hộp, hãy thể hiện mối đe dọa cho người đọc trước nhân vật chính (mở van thông tin).",
+              "Thêm bộ hẹn giờ hoặc chi phí lỗi không thể khắc phục để làm cho mỗi bản sao có vẻ dài hơn."
+            ],
+            "selfDiagnostic": "Kiểm tra cảnh quan trọng của một bộ phim kinh dị: nếu người đọc biết về mối nguy hiểm cùng lúc với người anh hùng ở dòng cuối thì đó là sự bất ngờ chứ không phải hồi hộp.",
+            "quickDrill": "Lấy cảnh hai người hàng xóm đang uống trà và thêm vào một đoạn kiến ​​thức mà chỉ người đọc mới hiểu được ở đoạn đầu, khiến cuộc trò chuyện đang êm đềm trở nên căng thẳng đến mức không chịu nổi."
+          },
+          "sections": [
+            {
+              "heading": "Thông tin điều khiển van",
+              "body": [
+                "Sơ đồ chuyển đổi giữa các thể loại:"
+              ],
+              "bullets": [
+                "Độc giả < Anh hùng: bí ẩn (là ai? Chuyện gì đã xảy ra?).",
+                "Reader = Hero: đắm chìm và điều tra chung.",
+                "Độc giả > Anh hùng: thuần túy hồi hộp (không thể báo trước, thời gian không còn nhiều)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bất ngờ và hồi hộp theo Hitchcock",
+              "before": "Sergei bình tĩnh uống cà phê từ một người bạn và đột nhiên cảm thấy đau nhói - cà phê đã bị nhiễm độc.",
+              "after": "Trong lúc Sergei cởi áo khoác, người chủ nhanh chóng giấu chiếc chai rỗng đằng sau bát đường. - Đường? - anh mỉm cười hỏi. Sergei trầm tư khuấy chiếc thìa trong ba lượt dài.",
+              "why": "Chúng tôi nhìn thấy trước mối đe dọa - ngay cả việc khuấy động vô tội bằng thìa cũng ngay lập tức khiến dây thần kinh căng thẳng."
+            }
+          ],
+          "mistakes": [
+            "Lạm dụng những lời la hét giả tạo thay vì sự mong chờ ngày càng tăng thực sự."
+          ],
+          "cheatsheet": [
+            "Bí ẩn là sự tò mò về quá khứ. Hồi hộp là lo lắng về tương lai.",
+            "Đưa \"quả bom dưới gầm bàn\" ra trước vụ nổ."
+          ],
+          "checklist": [
+            "Rõ ràng điều gì quan trọng hơn trong cảnh phim: bí ẩn hay điềm báo về đòn đánh",
+            "Trong một cảnh hồi hộp, người đọc nhận thức được mối nguy hiểm trước mắt người anh hùng"
+          ],
+          "exercise": {
+            "title": "Hiệu ứng bom dưới bàn",
+            "prompt": "Viết một đoạn hội thoại ôn hòa khoảng 150–220 từ, cho người đọc thấy trước mối nguy hiểm mà người anh hùng không nhận thấy."
+          },
+          "quiz": {
+            "question": "Theo Alfred Hitchcock, điều gì có thể biến một cuộc trò chuyện bình thường trở nên hồi hộp tột độ?",
+            "options": [
+              "Vụ nổ bất ngờ không báo trước",
+              "Cho người đọc/người xem thấy trước mối đe dọa (“quả bom dưới bàn”) mà các nhân vật trong bàn không biết",
+              "Thêm mô tả dài về đồ nội thất và thời tiết"
+            ],
+            "explanation": "Lợi thế về thông tin của người đọc biến một khung cảnh yên bình thành hồi hộp đau đớn."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Lắp ráp cuộc điều tra từ biểu tượng và bộ đếm thời gian",
+          "summary": "Thiết kế ngược chuỗi bằng chứng và tăng mức độ đóng góp trong một khoảng thời gian nhất định.",
+          "coreIdea": {
+            "idea": "Sẽ đáng tin cậy hơn nếu chiếu bất kỳ câu chuyện trinh thám nào từ sự thật chính xác (ai, như thế nào, tại sao) trở lại cảnh đầu tiên - nếu không các chủ đề sẽ tan rã.",
+            "whyThisWay": "Biết rõ từng bước của tội ác từng phút một, bạn sẽ biết chính xác tên tội phạm phải để lại dấu vết ở đâu và hắn không thể tránh mắc phải sai lầm gì.",
+            "whyNotOther": "Nếu bạn tìm ra thủ phạm giữa chừng mà không có kế hoạch, bằng chứng ban đầu sẽ bắt đầu mâu thuẫn với kết quả."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nó giống như vẽ một mê cung từ lối ra này đến lối vào khác: khi đó đảm bảo sẽ có một con đường trung thực, và những ngõ cụt (những lối đi giả) được cố tình xây dựng.",
+            "stepByStep": [
+              "Viết ra trình tự thời gian thực sự của vụ án (không phải những gì người đọc sẽ thấy mà là những gì thực sự đã xảy ra).",
+              "Ở mỗi bước, hãy ghi lại dấu vết bên cạnh - vật lý, kỹ thuật số hoặc tâm lý.",
+              "Sắp xếp thứ tự khám phá cho người đọc từ ít rõ ràng hơn đến dứt khoát và thêm bộ đếm thời gian (tại sao bạn cần giải quyết nó TRƯỚC buổi sáng/chuyến tàu/bầu cử)."
+            ],
+            "selfDiagnostic": "Kiểm tra bằng chứng ngoại phạm của tất cả các nhân vật theo đồng hồ: liệu tên tội phạm có đến hai nơi mà không có lời giải thích không?",
+            "quickDrill": "Soạn hai cột ngắn cho một cuộc điều tra nhỏ: “Thực tế (theo giờ)” và “Thứ tự phát hiện của thám tử”."
+          },
+          "sections": [
+            {
+              "heading": "Tại sao một thám tử cần một bộ đếm thời gian?",
+              "body": [
+                "Một hạn chế bên ngoài (mưa sẽ rửa sạch dấu vết, nghi phạm bay đi, kẻ giết người đang nhắm đến nạn nhân tiếp theo) không cho phép thám tử ngồi yên trên ghế và biến bí ẩn thành hành động lái xe."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Thời hạn không hợp lý so với bộ đếm thời gian tự nhiên",
+              "before": "Thám tử quyết định rằng anh ta chắc chắn sẽ giải quyết vụ án này vào thứ Sáu.",
+              "after": "Vào sáng thứ Sáu, kho lưu trữ khám nghiệm tử thi được niêm phong và nhân chứng cuối cùng lên phà - thám tử chỉ còn đúng 24 giờ.",
+              "why": "Thời hạn được quy định bởi logic của thế giới và gây áp lực lên mọi quyết định của người anh hùng."
+            }
+          ],
+          "mistakes": [
+            "Để lại sự mâu thuẫn về thời gian và khoảng cách giữa hai cảnh chính."
+          ],
+          "cheatsheet": [
+            "Bước 1: sự thật đến từng phút một. Bước 2: dấu vết. Bước 3: Lệnh tiết lộ. Bước 4: Hẹn giờ."
+          ],
+          "checklist": [
+            "Trình tự thời gian vật lý được duy trì (bao gồm cả việc đi lại và thời gian trong ngày)",
+            "Thám tử có lý do thực sự để vội vàng"
+          ],
+          "exercise": {
+            "title": "Hai dòng thời gian",
+            "prompt": "So sánh diễn biến thực tế của sự kiện (5 điểm) và thứ tự mà người đọc tìm hiểu bằng chứng (5 điểm), với chỉ báo về thời gian."
+          },
+          "quiz": {
+            "question": "Thứ tự tốt nhất để lên kế hoạch cho một câu chuyện trinh thám là gì?",
+            "options": [
+              "Đầu tiên viết đoạn kết một cách ngẫu nhiên và cắt bỏ bằng chứng",
+              "Đầu tiên, mô tả trình tự thời gian thực sự của tội phạm (ai, như thế nào, khi nào), sau đó quay lại - dấu vết và trình tự tiết lộ của chúng",
+              "Phát minh ra kẻ giết người chỉ trong chương cuối"
+            ],
+            "explanation": "Chiếu từ sự thật có thật sẽ loại bỏ những mâu thuẫn về bằng chứng, động cơ và bằng chứng ngoại phạm."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Học phần 23. Thơ, văn xuôi và sáng tác âm thanh",
+      "subtitle": "Mét và chân, caesura và enjambment, điệp âm/đồng âm và mật độ tượng hình chính xác trong thơ và văn xuôi trữ tình",
+      "badge": "Thơ",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Âm tiết, chủ âm, thơ tự do và 5 chân chính",
+          "summary": "Làm thế nào để phân biệt giữa iambic, trochee, dactyl, amphibrachium và anapest - và tại sao nhịp điệu lại cần pyrrhic và spondee.",
+          "coreIdea": {
+            "idea": "Đồng hồ đo là một mạng lưới các trọng âm lý tưởng và nhịp sống sống động là sự chơi đùa giữa mạng lưới và lời nói tự nhiên (các trọng âm bị bỏ sót và sự thay đổi ngữ điệu).",
+            "whyThisWay": "Lắng nghe nhịp điệu phù hợp với ý nghĩa như thế nào (bước iambic tự tin, giai điệu du dương, nhịp điệu tràn đầy năng lượng), bạn sẽ kiểm soát được hơi thở của người đọc.",
+            "whyNotOther": "Tiếng “boom-boom-boom” cơ học với các điểm nhấn được sắp xếp lại một cách cưỡng bức nghe giống như đàn organ thùng và phá vỡ tính tự nhiên của cụm từ."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Máy đo là tiếng tích tắc của máy đếm nhịp; nhịp điệu trực tiếp - một nghệ sĩ piano tạm dừng một chút và làm dịu một số nhịp để giai điệu có hơi thở.",
+            "stepByStep": [
+              "Đọc to dòng này một cách tự nhiên, nhấn mạnh thực sự.",
+              "Đánh dấu vị trí của các âm tiết được nhấn mạnh (2, 4, 6 - iambic; 1, 3, 5 - trochee; 1, 4, 7 - dactyl; 2, 5, 8 - amphibrachic; 3, 6, 9 - anapest).",
+              "Tìm âm tiết thừa hoặc âm tiết bị nuốt: đảm bảo rằng trọng âm còn thiếu (pyrrhic) nghe tự nhiên và không bị vấp."
+            ],
+            "selfDiagnostic": "Nhấn vào dòng bằng bút chì: nếu vì kích thước mà bạn muốn sắp xếp lại trọng âm trong một từ một cách không tự nhiên, thì dòng đó cần phải được sắp xếp lại.",
+            "quickDrill": "Viết hai dòng về mưa bằng iambic (nhấn âm tiết thứ 2) và bằng trochee (nhấn âm tiết thứ nhất), so sánh sự khác biệt về ngữ điệu."
+          },
+          "sections": [
+            {
+              "heading": "Năm chân cổ điển",
+              "body": [
+                "Mẫu dấu (U - không nhấn, - - nhấn mạnh):"
+              ],
+              "bullets": [
+                "Iambic (U -): hai âm tiết, trọng âm ở âm tiết thứ 2 (“Sương giá và mặt trời; ngày tuyệt vời”).",
+                "Trochee (- U): hai âm tiết, nhấn vào âm tiết thứ 1 (“Giông tố che phủ bầu trời bằng bóng tối”).",
+                "Dactyl (- U U): ba âm tiết, nhấn mạnh vào âm tiết thứ nhất (“Mây trời, kẻ lang thang vĩnh cửu”).",
+                "Amphibrachium (U - U): ba âm tiết, nhấn vào âm tiết thứ 2 (“Không phải gió thổi qua rừng”).",
+                "Anapest (U U -): ba âm tiết, nhấn vào âm tiết thứ 3 (“Trên sông, sương mù nổi lên”)."
+              ]
+            },
+            {
+              "heading": "Thơ tự do (thơ tự do)",
+              "body": [
+                "Thơ tự do loại bỏ vần và nhịp thông thường mà dựa vào nhịp điệu của cụm từ, ngắt nghỉ, lặp lại và độ chính xác của hình ảnh - đây không phải là “văn xuôi trong một cột”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Thứ tự từ nhân tạo so với iambic tự nhiên",
+              "before": "Tôi nhìn thấy một khu rừng rất tối thì đột nhiên màn đêm buông xuống.",
+              "after": "Rừng tối xào xạc ở vùng đất thấp,\nVà lửa đã tắt ngoài cửa sổ.",
+              "why": "Tùy chọn thứ hai duy trì trật tự từ tự nhiên và nhịp gõ thuần túy mà không bị đảo ngược cưỡng bức."
+            }
+          ],
+          "mistakes": [
+            "Làm hỏng trọng âm tự nhiên của một từ để phù hợp với đồng hồ đo."
+          ],
+          "cheatsheet": [
+            "Iambic (U—), Trochee (—U), Dactyl (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pyrrhic (bỏ bớt căng thẳng) làm cho đường nét trở nên sống động và linh hoạt."
+          ],
+          "checklist": [
+            "Tất cả các từ đều giữ được trọng âm tự nhiên khi đọc to",
+            "Mẫu nhịp điệu phù hợp với tâm trạng của văn bản"
+          ],
+          "exercise": {
+            "title": "Năm xung của một chủ đề",
+            "prompt": "Viết 2 dòng mỗi dòng về một buổi tối mùa đông bằng iambic, trochee và amphibrach, sau đó viết bằng thơ tự do (thơ tự do)."
+          },
+          "quiz": {
+            "question": "Chân ba âm tiết nào có trọng âm rơi đúng vào âm tiết thứ hai (U - U)?",
+            "options": [
+              "Dactyl",
+              "amphibrachium",
+              "Anapaest"
+            ],
+            "explanation": "Dactyl: nhấn mạnh thứ 1 (—UU); amphibrachium: bộ gõ thứ 2 (U-U); anapaest: nhấn mạnh thứ 3 (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Caesura, enjambment và mệnh đề",
+          "summary": "Kiểm soát nhịp thở, ngữ nghĩa và độ căng khi ngắt dòng.",
+          "coreIdea": {
+            "idea": "Một dòng không chỉ là một tờ giấy mà còn là một nhịp điệu âm nhạc: một khoảng dừng bên trong nó (caesura) và sự chuyển tải suy nghĩ xuyên biên giới (enjambment) tạo ra sự căng thẳng kịch tính.",
+            "whyThisWay": "Khi cụm từ chuyển sang dòng tiếp theo mà không có dấu chấm, cái nhìn sẽ nhanh hơn và từ ở đầu dòng mới nhận được sự nhấn mạnh gấp đôi.",
+            "whyNotOther": "Nếu mỗi dòng kết thúc bằng một dấu chấm và luôn trùng với một khoảng dừng cú pháp thì câu thơ sẽ nhanh chóng bắt đầu lắng xuống."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Cuối vạch có dấu chấm là điểm dừng thang máy ở mỗi tầng. Enjambement là một chiếc thang máy bằng kính bay ngang qua một tầng và đột ngột giảm tốc độ khi đúng từ.",
+            "stepByStep": [
+              "Kiểm tra nơi hít vào tự nhiên rơi thành một hàng dài - đây là caesura.",
+              "Chọn một từ có nghĩa ở giữa câu và ngắt dòng ngay trước nó (enjambment).",
+              "Theo dõi các kết thúc dòng (mệnh đề): âm thanh nam tính (được nhấn mạnh vào âm tiết cuối) sắc nét và chắc chắn; nữ (không bị căng thẳng) - mềm hơn và dài hơn."
+            ],
+            "selfDiagnostic": "Nhìn vào mép phải của bài thơ: nếu có dấu phẩy hoặc dấu chấm ở mỗi dòng liên tiếp, hãy thử dùng một dấu gạch nối mạnh để phá vỡ sự đơn điệu.",
+            "quickDrill": "Lấy một câu đối ngắn và sắp xếp lại dấu ngắt dòng sao cho từ khóa rơi vào đầu dòng tiếp theo và nghe sắc nét hơn."
+          },
+          "sections": [
+            {
+              "heading": "Ba đòn thở thơ",
+              "body": [
+                "Các công cụ hoạt động trong cả thơ và văn xuôi có nhịp điệu:"
+              ],
+              "bullets": [
+                "Caesura: một khoảng dừng đáng chú ý trong một dòng thơ (thường sau một nửa).",
+                "Enjambment (gạch nối): tiếp tục một cụm từ cú pháp ở dòng tiếp theo mà không tạm dừng ở cuối dòng trước.",
+                "Mệnh đề: nhịp điệu kết thúc một dòng (nam tính - có trọng âm, nữ tính - với 1 không nhấn, dactylic - với 2 không nhấn)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Thậm chí tạm dừng và ngắt lời biểu cảm",
+              "before": "Anh đứng ở rìa, và sóng lặng lẽ xào xạc bên dưới.",
+              "after": "Anh bước một bước và sững người\nrìa nơi sóng vỡ từ bên dưới.",
+              "why": "Việc ngắt dòng khiến người đọc bị choáng ngợp trước khi chuyển sang dòng tiếp theo."
+            }
+          ],
+          "mistakes": [
+            "Đặt sự chèn ép một cách máy móc vào mọi lý do chính thức mà không có ý nghĩa nghệ thuật."
+          ],
+          "cheatsheet": [
+            "Caesura là sự tạm dừng trong một dòng. Enjambment - gói qua cuối dòng.",
+            "Mệnh đề nam - kết thúc sốc; cái - đuôi mềm (không bị căng)."
+          ],
+          "checklist": [
+            "Ngắt dòng nhấn mạnh ý nghĩa, không chỉ độ dài",
+            "Dấu gạch nối (enjambments) được sử dụng theo từng điểm để nhấn mạnh"
+          ],
+          "exercise": {
+            "title": "Lực chuyển",
+            "prompt": "Viết một câu thơ bốn câu với ít nhất một câu ngắt dòng có ý nghĩa và đánh dấu các mệnh đề nam/nữ."
+          },
+          "quiz": {
+            "question": "Tên của việc mang một cụm từ cú pháp chưa hoàn thành từ dòng này sang dòng tiếp theo là gì?",
+            "options": [
+              "điệp âm",
+              "sự chèn ép",
+              "Caesura"
+            ],
+            "explanation": "Enjambment phá vỡ khoảng dừng cú pháp và cuối dòng, tăng tốc độ đọc và đánh dấu từ khóa ở dấu gạch nối."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Viết âm thanh và thiết bị đo đạc: ám âm, đồng âm, phụ âm",
+          "summary": "Cách chọn nguyên âm và phụ âm sao cho phù hợp với kết cấu của hình ảnh - xào xạc, thổi, vo ve, âm vang - mà không phải căng lưỡi uốn éo.",
+          "coreIdea": {
+            "idea": "Cấu trúc âm thanh nâng cao ý nghĩa một cách không thể nhận thấy: sự lặp lại các nguyên âm (phụ âm) tạo nên giai điệu và tâm trạng, sự lặp lại của các phụ âm (sự ám âm, phụ âm) tạo nên kết cấu vật lý.",
+            "whyThisWay": "Tai đọc tiếng rít “sh/s/h” là sự im lặng và gió, và tiếng “g/r/k/t” bùng nổ là sấm, đá và thổi - văn bản theo nghĩa đen là “lồng tiếng” cho bức tranh.",
+            "whyNotOther": "Nếu bạn lạm dụng nó với các chữ cái giống nhau liên tiếp, dòng này sẽ biến thành một câu nói nhại lại và làm mất đi ý nghĩa."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nếu ý nghĩa là các nốt nhạc thì thiết kế âm thanh là việc lựa chọn nhạc cụ: cello cho âm “o/u” kéo dài, trống cho âm “k/r/t cứng”, sáo cho âm “i/e/l” nhẹ.",
+            "stepByStep": [
+              "Xác định cảm giác vật lý của hình ảnh: im lặng, mài mòn, bắn tung tóe, ấm áp, lạnh lẽo.",
+              "Đánh dấu các âm đã có trong từ chính của dòng.",
+              "Nhẹ nhàng hỗ trợ 2-3 từ liền kề có nguyên âm hoặc phụ âm tương tự mà không làm mất đi tính chính xác của ý nghĩa."
+            ],
+            "selfDiagnostic": "Đọc to dòng này và hỏi: âm thanh viết có tác dụng lên hình ảnh một cách khó nhận thấy hay nó hét lên “xem làm thế nào tôi có thể viết chữ C”?",
+            "quickDrill": "Viết 2 dòng (hoặc 2 câu văn xuôi): dòng thứ hai có âm xuýt nhẹ nhàng (tiếng cỏ xào xạc), dòng thứ hai có phụ âm sắc nhọn (mưa đá trên mái tôn)."
+          },
+          "sections": [
+            {
+              "heading": "Dụng cụ ghi âm chính",
+              "body": [
+                "Phân biệt rõ ràng giữa các điều khoản:"
+              ],
+              "bullets": [
+                "Sự ám chỉ: sự lặp lại của các phụ âm giống hệt nhau (thường ở đầu từ hoặc âm tiết được nhấn mạnh): “Một cơn giông đang sấm sét trên thành phố.”",
+                "Sự đồng âm: sự lặp lại các nguyên âm để tạo ra sự du dương hoặc cộng hưởng: “Vũng tối, lạnh buồn ngủ.”",
+                "Phụ âm: lặp lại các phụ âm trong hoặc cuối với các nguyên âm khác nhau."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Âm thanh trung tính so với nhạc cụ",
+              "before": "Mưa lớn trút xuống mái nhà, trời tối đen.",
+              "after": "Một phần nhỏ giọt nặng đập vào hộp thiếc, và bóng tối ẩm ướt vo ve trong ống khói.",
+              "why": "“f/b/d/r/t/k” cứng mô tả tác động của mưa đá và tiếng gầm của kèn mà không có một biểu tượng không cần thiết nào."
+            }
+          ],
+          "mistakes": [
+            "Kéo dài những từ vô nghĩa thành một dòng để lặp lại một chữ cái."
+          ],
+          "cheatsheet": [
+            "Sự ám chỉ là sự lặp lại của phụ âm. Phụ âm là sự lặp lại của các nguyên âm.",
+            "Biện pháp này rất quan trọng: âm thanh hỗ trợ ý nghĩa nhưng không thay thế nó."
+          ],
+          "checklist": [
+            "Lựa chọn âm thanh phù hợp với kết cấu của sân khấu",
+            "Dòng chữ không biến thành một mẫu suy ngẫm"
+          ],
+          "exercise": {
+            "title": "Diễn xuất bằng giọng nói của hai yếu tố",
+            "prompt": "Viết hai bức tranh thu nhỏ, mỗi dòng 3-4 dòng: một - “Tuyết im lặng” (các âm thanh và nguyên âm mềm), bức thứ hai - “Rèn hoặc sấm sét” (các âm trầm cứng)."
+          },
+          "quiz": {
+            "question": "Sự đồng âm được gọi là gì?",
+            "options": [
+              "Lặp lại các nguyên âm giống nhau trong các từ liền kề",
+              "Lặp lại một từ ở cuối tất cả các dòng",
+              "Bỏ sót động từ trong câu"
+            ],
+            "explanation": "Đồng âm là sự lặp lại của các nguyên âm được nhấn mạnh hoặc gần; sự lặp lại của các phụ âm được gọi là điệp âm/phụ âm."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Ẩn dụ, hoán dụ, cải dung và mật độ hình ảnh",
+          "summary": "Sự khác biệt giữa so sánh bằng sự tương đồng (ẩn dụ) và thay thế bằng sự liền kề (ẩn dụ) và các bộ phận thay vì toàn bộ (synecdoche).",
+          "coreIdea": {
+            "idea": "Một hình ảnh chính xác kết nối hai thế giới một cách bất ngờ nhưng chân thực - và tránh những khuôn sáo quen thuộc như “băng trong mắt” hay “biển nước mắt”.",
+            "whyThisWay": "Hoán dụ (“Tôi đang đọc hết Pushkin”, “cả hội trường im lặng”) giúp tiết kiệm từ ngữ và mang lại độ chính xác mang tính điện ảnh, đồng thời một phép ẩn dụ mới mẻ sẽ thay đổi chính góc nhìn.",
+            "whyNotOther": "Những câu nói sáo rỗng và ẩn dụ hỗn hợp (“một làn sóng lửa lao vào khu rừng rậm rạp của những vấn đề”) gợi lên một nụ cười vô tình thay vì một cảm giác mạnh mẽ."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ẩn dụ xây dựng một cầu nối giữa hai đối tượng khác nhau (“thời gian là một dòng sông”). Hoán dụ chỉ đơn giản đề cập đến một chi tiết liền kề (“chiếc ghế im lặng” thay vì “giám đốc im lặng”). Synecdoche đảm nhiệm toàn bộ (“ba mươi cánh buồm” thay vì “ba mươi con tàu”).",
+            "stepByStep": [
+              "Kiểm tra từng hình ảnh trong bản nháp: nó chưa được tìm thấy trong hàng trăm văn bản trước bạn phải không?",
+              "Tạo một kết nối mới thông qua một chi tiết vật lý cụ thể từ trải nghiệm của nhân vật.",
+              "Duy trì sự thống nhất: không vượt qua các ẩn dụ không tương thích (tàu + cây + lửa) trong một đoạn văn."
+            ],
+            "selfDiagnostic": "Hãy thử vẽ ẩn dụ của bạn bằng bút chì theo đúng nghĩa đen. Nếu bạn gặp phải một mớ hỗn độn vô lý từ các thế giới khác nhau thì đây là một ẩn dụ hỗn hợp, nó cần phải được tách ra.",
+            "quickDrill": "Thay thế ba câu nói sáo rỗng (“đá trong tim”, “ánh mắt cứng rắn”, “im lặng làm đau tai”) bằng những hình ảnh mới mẻ, hữu hình."
+          },
+          "sections": [
+            {
+              "heading": "Bản đồ chính xác của ba con đường mòn",
+              "body": [
+                "Sự khác biệt cơ bản giữa thơ và văn xuôi:"
+              ],
+              "bullets": [
+                "Ẩn dụ (tương tự): “Hoàng hôn thép”, “ký ức là căn gác bụi bặm”.",
+                "Ẩn dụ (theo tiếp giáp): “Thành phố không ngủ”, “uống hai đĩa”, “cả sở tranh cãi”.",
+                "Synecdoche (một phần thay vì toàn bộ hoặc ngược lại): “Trong đàn có trăm đầu”, “cần thêm bàn tay”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tem đã xóa so với hoán dụ chính xác và hình ảnh mới",
+              "before": "Trong mắt anh hiện lên sự lạnh lùng, trái tim anh vỡ ra thành ngàn mảnh.",
+              "after": "Hai chiếc găng tay ướt bị bỏ lại ở cửa; căn phòng có mùi than nguội.",
+              "why": "Một chi tiết đồ vật mới mẻ truyền tải sự mất mát và xa lánh một cách chính xác hơn những “mảnh vỡ trái tim” đã bị xóa bỏ."
+            }
+          ],
+          "mistakes": [
+            "Xếp ba ẩn dụ trong một câu sao cho chúng giao thoa với nhau."
+          ],
+          "cheatsheet": [
+            "Ẩn dụ - sự tương đồng. Ẩn dụ - sự tiếp giáp. Synecdoche - một phần/toàn bộ.",
+            "Kiểm tra hình ảnh để tương thích trực quan."
+          ],
+          "checklist": [
+            "Đã xóa tem bị xóa",
+            "Không có ẩn dụ mâu thuẫn (hỗn hợp) trong một đoạn văn"
+          ],
+          "exercise": {
+            "title": "Đang tải lại tem",
+            "prompt": "Viết một nghiên cứu nhỏ (100-140 từ) sử dụng chính xác 1 phép ẩn dụ mới, 1 phép hoán dụ chính xác và 1 phép đổi nghĩa."
+          },
+          "quiz": {
+            "question": "Tên của câu nói thay thế đồ vật này bằng đồ vật khác theo nguyên tắc liền kề (“cả hội trường vỗ tay”, “Tôi đang đọc Blok”)?",
+            "options": [
+              "ẩn dụ",
+              "Anapaest",
+              "Hyperbol"
+            ],
+            "explanation": "Hoán dụ kết nối các khái niệm bằng sự liền kề thực sự (tác giả là những cuốn sách của anh ta, địa điểm là những con người trong đó)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Mô-đun 24. Bộ truyện, chu kỳ, bản dịch và chuyển thể",
+      "subtitle": "Khoảng cách xa: các cung cắt ngang, kinh thánh, chuyển giao giữa các phương tiện truyền thông (văn xuôi ↔ kịch bản ↔ truyện tranh) và dịch thuật văn học",
+      "badge": "Chuỗi và phương tiện truyền thông",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Cấu trúc chu trình và chuỗi: cung khối và cung xuyên suốt",
+          "summary": "Làm thế nào để mang lại cho người đọc sự hài lòng hoàn toàn khi kết thúc cuốn sách/bộ đầu tiên, đồng thời thành thật mời họ đến với tập thứ hai.",
+          "coreIdea": {
+            "idea": "Mỗi cuốn sách trong một bộ hoặc bộ sách phải khép lại câu hỏi chính của riêng nó (phần tập) và đồng thời chuyển câu chuyện lớn hơn thêm một bước nữa (qua phần).",
+            "whyThisWay": "Người đọc cảm nhận được sự trọn vẹn và giá trị trong mỗi lần mua/xem, đồng thời một chân trời mới trải dài hơn nữa mà không có cảm giác như một vách đá rẻ tiền.",
+            "whyNotOther": "Nếu cuốn đầu tiên kết thúc ở giữa câu mà không có câu trả lời nào (“còn tiếp…”), người đọc sẽ tức giận và bỏ dở bộ truyện."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Chu trình này tương tự như một cầu thang có điểm dừng: mỗi cuốn sách là một chuyến bay đầy đủ đến một nền tảng ổn định (kết thúc của chính nó), từ đó bạn có thể thấy chuyến bay tiếp theo cao hơn (một bí mật lớn).",
+            "stepByStep": [
+              "Chia cốt truyện thành hai bảng: câu hỏi cục bộ của tập (đóng hoàn toàn!) và bí ẩn từ đầu đến cuối của bộ truyện (di chuyển một bước).",
+              "Hãy đảm bảo rằng phần kết của Quyển 1 mang lại cho người đọc sự chiến thắng hay thất bại một cách công bằng trong cuộc xung đột chính của tập.",
+              "Câu hỏi mở cuốn 2 là hệ quả trực tiếp của một quyết định được đưa ra, chứ không phải là một thảm họa mới ngẫu nhiên."
+            ],
+            "selfDiagnostic": "Hãy xem liệu bạn có thể giới thiệu cuốn sách đầu tiên của mình cho người chưa sẵn sàng đọc 5 tập không. Nếu câu trả lời là “không, chẳng có gì kết thúc ở đó cả”, thì cung âm lượng bị thiếu.",
+            "quickDrill": "Đối với bất kỳ ý tưởng nào về bộ truyện, hãy viết ra hai danh sách gồm 3 mục: “Điều gì kết thúc một cách trung thực ở cuối cuốn 1” và “Hậu quả nào sẽ mở ra cuốn 2”."
+          },
+          "sections": [
+            {
+              "heading": "Ba loại cấu trúc nối tiếp",
+              "body": [
+                "Chọn trước một hợp đồng với người đọc:"
+              ],
+              "bullets": [
+                "Tình tiết (các vụ án tự trị): trong mỗi cuốn đều có một vụ án mới, mối quan hệ của các nhân vật phát triển chậm rãi.",
+                "Một câu chuyện liên tục: một câu chuyện lớn, được chia thành nhiều tập hành động.",
+                "Lai (tiêu chuẩn vàng): cung thể tích khép kín + phát triển theo đường dây."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Một đoạn nghỉ không có hồi kết so với một tập đã hoàn thành có cầu nối",
+              "before": "Người anh hùng giơ tay đánh kẻ ác... Kết thúc cuốn đầu tiên.",
+              "after": "Người anh hùng vạch mặt thống đốc và cứu thành phố, nhưng trong két sắt của thống đốc, anh ta tìm thấy một tấm thẻ có ghi rằng anh ta đang thực hiện mệnh lệnh của thủ đô.",
+              "why": "Xung đột trong tập sách được giải quyết hoàn toàn, và cuốn sách tiếp theo ra đời từ hậu quả logic của chiến thắng."
+            }
+          ],
+          "mistakes": [
+            "Đặt lại sự phát triển của nhân vật một cách giả tạo ở đầu mỗi tập mới."
+          ],
+          "cheatsheet": [
+            "Đóng vòng cung của tập, mở hậu quả cho bộ truyện.",
+            "Vấn đề lớn của cuốn 2 chính là cái giá của chiến thắng ở cuốn 1."
+          ],
+          "checklist": [
+            "Cuốn sách đầu tiên có kết thúc hoàn chỉnh của riêng nó",
+            "Phần truyện đã thực sự tiến về phía trước"
+          ],
+          "exercise": {
+            "title": "Đề cương bộ ba trên một trang",
+            "prompt": "Đối với bộ ba, hãy xây dựng trong 1 câu một mục tiêu cục bộ và hệ quả chính cho Tập 1, Tập 2 và Tập 3."
+          },
+          "quiz": {
+            "question": "Điều gì phân biệt một kết thúc mạnh mẽ của cuốn đầu tiên của bộ truyện với một kết thúc yếu ớt?",
+            "options": [
+              "Nó đóng hoàn toàn câu hỏi chính của tập và mở ra bước tiếp theo do phần kết",
+              "Nó ngắt lời ngay giữa trận chiến mà không có câu trả lời",
+              "Anh ta giết tất cả các nhân vật cùng một lúc"
+            ],
+            "explanation": "Người đọc phải đọc hết câu chuyện ở tập đầu tiên trước khi chuyển sang phần hậu quả ở tập thứ hai."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Loạt Kinh Thánh và kiểm soát tính liên tục của kinh điển",
+          "summary": "Làm thế nào để không nhầm lẫn màu mắt, ngày tháng, khoảng cách và bí mật trong khoảng cách 500.000 từ với sự trợ giúp của Ketharune.",
+          "coreIdea": {
+            "idea": "Bộ nhớ con người không thể chịu được các chi tiết của một chu kỳ dài - canon phải tồn tại trong cơ sở dữ liệu có cấu trúc (thẻ, bảng SQLite, dòng thời gian).",
+            "whyThisWay": "Một dữ kiện trong thẻ ký tự hoặc bảng SQL giúp bạn tránh khỏi những sai lầm đáng xấu hổ (“vết sẹo nhảy từ má trái sang má phải”).",
+            "whyNotOther": "Nếu bạn dựa vào câu “Hình như tôi nhớ rằng trong cuốn sách trước, mùa đông kéo dài một tháng,” những vết nứt logic chắc chắn sẽ xuất hiện."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kinh thánh của bộ truyện giống như nhật ký của một con tàu: thuyền trưởng không ghi nhớ từng độ sâu và tốc độ gió, ông ghi lại chúng ngay sau sự kiện.",
+            "stepByStep": [
+              "Tạo một thư mục/cơ sở dữ liệu cho kinh điển trong dự án của bạn: ngày tháng, địa lý, luật ma thuật/công nghệ, từ điển thuật ngữ.",
+              "Sau mỗi tập hoàn thành, hãy cập nhật bảng thay đổi (“ai còn sống”, “ai biết cái gì”, “hiện vật nào ở đâu”).",
+              "Ghi lại không chỉ sự thật mà còn cả những quy định cấm đoán (điều KHÔNG THỂ xảy ra trên thế giới này)."
+            ],
+            "selfDiagnostic": "Hãy xem liệu bạn có thể trả lời trong 30 giây từ cơ sở dự án của mình rằng người anh hùng ở đầu cuốn 3 bao nhiêu tuổi và anh ta đã nhận những vết thương gì trong cuốn 1 hay không.",
+            "quickDrill": "Tạo bảng “Canon_Characters” trong SQLite Studio với các trường tên, trạng thái, known_secrets, chấn thương_history."
+          },
+          "sections": [
+            {
+              "heading": "Những gì phải được ghi lại trong kinh thánh chu kỳ",
+              "body": [
+                "Năm lớp bắt buộc của kinh điển:"
+              ],
+              "bullets": [
+                "Trình tự thời gian và thời gian di chuyển giữa các điểm trên bản đồ.",
+                "Ma trận tri thức: người đã biết bí mật chính ở cuối mỗi chương.",
+                "Các quy tắc và hạn chế của thế giới (giá quyền lực, tài nguyên, những điều cấm kỵ).",
+                "Từ điển tên, địa danh và cách viết thông dụng (thêm chúng vào từ điển kiểm tra cá nhân của bạn).",
+                "Một tờ giấy hứa hẹn chưa được tiết lộ (“súng” và những cuộc gặp đã hứa)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ghi chú rải rác so với mục nhập canon duy nhất",
+              "before": "Ở đâu đó trong bản dự thảo của Chương 3 có viết rằng cảng cách đó hai ngày đi bộ; trong chương 18, các anh hùng chạy trong ba giờ.",
+              "after": "Thẻ lộ trình ghi: “Thành phố - Cảng: 60 km, 2 ngày đi bộ, 1 ngày cưỡi ngựa”. Khi chỉnh sửa Chương 18, sự khác biệt hiện rõ ngay lập tức.",
+              "why": "Những con số được ghi lại sẽ loại bỏ những tranh chấp bằng trí nhớ của chính bạn."
+            }
+          ],
+          "mistakes": [
+            "Record canon thay đổi hồi tố mỗi năm một lần thay vì cập nhật sau mỗi chương."
+          ],
+          "cheatsheet": [
+            "Canon được lưu trữ trong thẻ, dòng thời gian và SQLite - ​​​​không phải trong đầu.",
+            "“Ma trận kiến ​​thức” đặc biệt quan trọng: ai biết được bí mật và khi nào."
+          ],
+          "checklist": [
+            "Khoảng cách, thời hạn và các quy tắc chính của thế giới được viết ra",
+            "Một danh sách những lời hứa và bí mật chưa được tiết lộ được lưu giữ"
+          ],
+          "exercise": {
+            "title": "Ma trận kiến ​​thức",
+            "prompt": "Mô tả 3 bí mật chính trong thế giới của bạn và với mỗi bí mật, hãy cho biết ai trong số 3 anh hùng biết điều đó ở đầu, giữa và cuối câu chuyện."
+          },
+          "quiz": {
+            "question": "Cách tốt nhất để tránh những mâu thuẫn (“ngớ ngẩn”) trong một bộ sách dài là gì?",
+            "options": [
+              "Dựa vào trí nhớ của chính bạn và viết mà không cần ghi chú",
+              "Duy trì một cuốn kinh thánh được cập nhật (thẻ, dòng thời gian, ma trận kiến ​​thức và các bảng SQLite)",
+              "Xóa các chương cũ ngay sau khi xuất bản"
+            ],
+            "explanation": "Một cuốn kinh điển có cấu trúc ghi lại ngày tháng, khoảng cách, vết thương và mức độ hiểu biết của mỗi anh hùng."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Chuyển thể giữa các phương tiện truyền thông (văn xuôi ↔ kịch bản ↔ truyện tranh ↔ âm thanh)",
+          "summary": "Những gì được chuyển giao mà không bị mất mát và những gì phải được phát minh lại cho phù hợp với bản chất của phương tiện mới.",
+          "coreIdea": {
+            "idea": "Một bản chuyển thể trung thực không bảo tồn từng từ và cảnh của bản gốc, mà bảo tồn thần kinh, chủ đề và hiệu ứng cảm xúc chính của nó - thông qua các phương tiện truyền thông mới.",
+            "whyThisWay": "Việc chuyển trực tiếp những đoạn độc thoại nội tâm từ tiểu thuyết sang phim khiến bộ phim trở nên hấp dẫn; chuyển cùng một suy nghĩ thành cử chỉ và chỉnh sửa làm cho cảnh trên màn ảnh trở nên mạnh mẽ.",
+            "whyNotOther": "Sao chép mù quáng “trang này sang trang khác” biến một kịch bản hoặc truyện tranh thành một hình minh họa nặng nề, gây nhàm chán khi đọc và nhìn vào."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dịch một cuốn sách thành phim cũng giống như dịch một bản giao hưởng cho piano: bạn không thể chơi tất cả các âm thanh giống nhau cùng một lúc, bạn cần truyền tải giai điệu và độ căng qua các phím đàn.",
+            "stepByStep": [
+              "Xác định cảnh “có hồn” (một cảm xúc, một khúc quanh).",
+              "Chuyển những suy nghĩ vô hình thành các công cụ có định dạng đích: rạp chiếu phim - hình ảnh và âm thanh; truyện tranh - độ tương phản của các bảng và tạm dừng ở lượt; âm thanh - ngữ điệu và sự im lặng.",
+              "Hợp nhất một cách tàn nhẫn các cảnh hỗ trợ và nhân vật dư thừa."
+            ],
+            "selfDiagnostic": "Kiểm tra cảnh đã chuyển thể: nếu bạn tắt âm thanh (trong phim) hoặc xóa chú thích văn bản (trong truyện tranh), liệu xung đột chính có còn đọc được không?",
+            "quickDrill": "Lấy một đoạn văn xuôi chứa đựng những suy nghĩ nội tâm và biến nó thành 1) 4 dòng kịch bản không có từ “suy nghĩ”, 2) mô tả 3 tấm của một bộ truyện tranh."
+          },
+          "sections": [
+            {
+              "heading": "Lực lượng chính của mỗi phương tiện truyền thông",
+              "body": [
+                "So sánh khả năng định dạng:"
+              ],
+              "bullets": [
+                "Văn xuôi: chiều sâu đời sống nội tâm, nhịp điệu ngôn ngữ, lời nói trực tiếp không đúng mực.",
+                "Phim/sê-ri: nội dung trực quan, biên tập, âm nhạc, sự hiện diện trực tiếp của diễn viên.",
+                "Truyện tranh: bố cục truyện, nhịp điệu khung hình và độ lan truyền trang bất ngờ.",
+                "Âm thanh/podcast: âm sắc giọng nói, khoảng cách micrô, khung cảnh âm thanh và sự im lặng."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Văn xuôi nội bộ và chuyển thể hình ảnh",
+              "before": "Văn xuôi: “Cô nhận ra cha mình lại lừa dối mình, trái tim cô thắt lại với nỗi cay đắng thuở nhỏ”.",
+              "after": "Kịch bản: \"INT. BẾP - BUỔI TỐI. Trên bàn có một tờ séc mới đắt tiền. Anna nhìn ngày tháng, rồi nhìn chiếc đồng hồ báo thức cũ kỹ, nứt nẻ. Từ từ xé tờ séc làm đôi.\"",
+              "why": "“Sự cay đắng” trừu tượng được chuyển thành sự tương phản trực quan chính xác giữa hai đối tượng và hành động."
+            }
+          ],
+          "mistakes": [
+            "Đưa đoạn độc thoại lồng tiếng dài vào kịch bản thay vì tìm kiếm hành động trực quan."
+          ],
+          "cheatsheet": [
+            "Thích ứng với ý nghĩa và cảm xúc, không phải dạng chữ.",
+            "Mỗi phương tiện truyền thông nói ngôn ngữ chính của nó."
+          ],
+          "checklist": [
+            "Tất cả trải nghiệm nội bộ được chuyển thành các công cụ truyền thông mục tiêu",
+            "Cảm xúc của cảnh được bảo tồn"
+          ],
+          "exercise": {
+            "title": "Dịch sang ngôn ngữ khung",
+            "prompt": "Dịch 1 đoạn văn xuôi nội bộ ngắn thành một đoạn có kịch bản mà không có một động từ suy nghĩ nào."
+          },
+          "quiz": {
+            "question": "Điều quan trọng nhất cần lưu ý khi chuyển thể tiểu thuyết thành kịch bản phim là gì?",
+            "options": [
+              "Văn bản nguyên văn của tất cả các mô tả về thiên nhiên",
+              "Xung đột, chủ đề và cảm xúc chính - chuyển chúng thành hành động và âm thanh rõ ràng",
+              "Chính xác là có cùng số lượng ký tự phụ"
+            ],
+            "explanation": "Một bản chuyển thể tốt sẽ dịch ý nghĩa cốt lõi sang ngôn ngữ mẹ đẻ của phương tiện mới."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Dịch văn học và bản địa hóa giọng nói",
+          "summary": "Chuyển nhịp điệu, đăng ký lời nói, thành ngữ và thực tế văn hóa mà không cần “dấu vết giáo sĩ” và mất đi tính cách.",
+          "coreIdea": {
+            "idea": "Một bản dịch tốt không phải được dịch bởi từ điển mà bởi hiệu ứng: nó gợi lên ở người đọc ngôn ngữ đích phản ứng, nhịp điệu và giọng điệu tự tin giống như bản gốc.",
+            "whyThisWay": "Bằng cách truyền tải một thành ngữ sống động với một cụm từ sống động có ngữ điệu tương đương, bạn sẽ giữ được giọng nói của nhân vật thay vì ngôn ngữ “dịch” chết chóc.",
+            "whyNotOther": "Việc theo dõi nguyên văn phá vỡ trật tự của các từ, biến bài phát biểu trên đường phố thành một bài luận ở trường và phá vỡ sự đắm chìm."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dịch bằng lời - cách chuyển một bức tranh khảm mà không cần nhìn vào bản vẽ. Bản địa hóa ý nghĩa trước tiên nhìn thấy bức chân dung một cách tổng thể, sau đó cẩn thận lắp ráp nó từ những mảnh ghép sống động của ngôn ngữ bản địa.",
+            "stepByStep": [
+              "Xác định đăng ký và ý nghĩa xã hội của cụm từ (chính thức, mỉa mai, thô lỗ, thơ mộng).",
+              "Đối với một thành ngữ hoặc cách chơi chữ, hãy tìm từ có chức năng tương đương chứ không phải bản dịch theo nghĩa đen của từ gốc.",
+              "Đặt bản gốc sang một bên và đọc to bản dịch như một văn bản độc lập—làm rõ mọi cú pháp nước ngoài."
+            ],
+            "selfDiagnostic": "Đánh dấu trong các từ dịch mà bạn KHÔNG BAO GIỜ nói thành tiếng hoặc sẽ không bắt gặp trong một cuốn sách hay bằng ngôn ngữ này - đây là những ứng cử viên để truy tìm.",
+            "quickDrill": "Lấy 3 thành ngữ từ một ngôn ngữ khác và đưa ra hai phương án dịch: một dịch theo nghĩa đen (vụng về) và một dịch tương tự có chức năng trực tiếp."
+          },
+          "sections": [
+            {
+              "heading": "Ba quy tắc bản địa hóa trực tiếp",
+              "body": [
+                "Tiêu chuẩn chất lượng cho các dự án dịch thuật và đa ngôn ngữ:"
+              ],
+              "bullets": [
+                "Một bảng chú giải thống nhất về các thuật ngữ, tên và tên địa lý (không có sự khác biệt giữa các chương).",
+                "Tuân thủ sổ đăng ký: một trò đùa phải hài hước, một tài liệu kinh doanh phải mang tính kinh doanh.",
+                "Thứ tự từ tự nhiên và nhịp điệu sống động của các cụm từ khi đọc to."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Giấy truy tìm và bản dịch tự nhiên",
+              "before": "Anh ta có xu hướng kết luận ngay khi tình hình trở nên căng thẳng.",
+              "after": "Trong lúc nóng nảy, anh đã quen với việc cắt từ vai.",
+              "why": "Năng lượng, ý nghĩa và hình ảnh vẫn được bảo tồn nhưng tờ giấy can nặng nề đã biến mất."
+            }
+          ],
+          "mistakes": [
+            "Duy trì trật tự tiếng Anh/từ nước ngoài và giọng nói thụ động khi tiếng mẹ đẻ có âm thanh khác."
+          ],
+          "cheatsheet": [
+            "Dịch tác động, đăng ký và nhịp điệu, không phải từng từ riêng lẻ.",
+            "Kiểm tra bản dịch đã hoàn thành mà KHÔNG CÓ bản gốc ở gần."
+          ],
+          "checklist": [
+            "Không có sự tê liệt theo nghĩa đen hoặc trật tự từ xa lạ trong văn bản",
+            "Một bảng chú giải thuật ngữ thống nhất về tên và thuật ngữ đã được bảo tồn"
+          ],
+          "exercise": {
+            "title": "Từ giấy truy tìm đến chữ sống",
+            "prompt": "Viết lại 4 cụm từ “dịch” nguyên văn thành văn bản trực tiếp, tự nhiên trong khi vẫn giữ nguyên âm vực và giọng điệu."
+          },
+          "quiz": {
+            "question": "Điều gì phân biệt một bản dịch văn học mạnh mẽ với một bản dịch theo nghĩa đen?",
+            "options": [
+              "Sao chép chính xác nhất trật tự từ của bản gốc",
+              "Truyền tải ý nghĩa, ghi lại lời nói, nhịp điệu và hiệu ứng cảm xúc bằng các phương tiện tự nhiên của ngôn ngữ đích",
+              "Hoàn toàn từ chối giữ gìn bản sắc của người anh hùng"
+            ],
+            "explanation": "Bản dịch trực tiếp bảo tồn mục đích và tác dụng của bản gốc mà không làm gián đoạn cấu trúc tự nhiên của ngôn ngữ đích."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Khóa học đặc biệt: Trinh thám, ly kỳ và hồi hộp",
+      "subtitle": "Làm thế nào để kết hợp một cuộc điều tra không thể xuyên thủng, che giấu bằng chứng một cách trung thực, quản lý nỗi sợ hãi và dẫn đến một tiết lộ mạnh mẽ",
+      "badge": "Thám tử",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Kiến trúc tội phạm và cốt truyện kép",
+          "summary": "Chúng tôi kết nối hai câu chuyện độc lập - tội ác đã xảy ra như thế nào (trong quá khứ) và cách thám tử điều tra nó (ở hiện tại).",
+          "coreIdea": {
+            "idea": "Trong mỗi truyện trinh thám đều có hai tình tiết diễn ra đồng thời: cốt truyện phạm tội (sự thật bị che giấu) và cốt truyện điều tra (sự khám phá dần dần sự thật).",
+            "whyThisWay": "Bằng cách xác định rõ ràng tình tiết đầu tiên trước cảnh đầu tiên, bạn có thể dễ dàng phân bổ bằng chứng cho tình tiết thứ hai mà không có mâu thuẫn.",
+            "whyNotOther": "Nếu bạn bịa ra một động cơ và một phương pháp trong quá trình thực hiện, những lỗ hổng trong bằng chứng ngoại phạm và logic sẽ xuất hiện ở giữa."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hãy tưởng tượng một cuộc khai quật khảo cổ: đầu tiên có cả một thành phố cổ (tội ác), sau đó nó được bao phủ bởi trái đất, và bây giờ nhà khảo cổ học (thám tử) loại bỏ các lớp theo thứ tự ngược lại.",
+            "stepByStep": [
+              "Viết tội ác thực sự vào 6 điểm: động cơ, cơ hội, vũ khí, kế hoạch, thất bại/tai nạn, che đậy.",
+              "Hãy lưu ý những dấu vết nào còn sót lại ở giai đoạn thất bại - không có tội ác nào hoàn hảo mà không có dấu vết.",
+              "Sắp xếp các phát hiện của thám tử sao cho mỗi bằng chứng mới bác bỏ phiên bản cũ, thuận tiện."
+            ],
+            "selfDiagnostic": "Kiểm tra: bằng chứng được tìm thấy có buộc anh hùng thực sự thay đổi hướng điều tra hay nó chỉ đơn giản xác nhận những gì anh ta đã biết?",
+            "quickDrill": "Viết ra cho thám tử nhỏ: 1) kế hoạch lý tưởng của tên tội phạm; 2) điều nhỏ nhặt duy nhất trong gia đình đã xảy ra sai sót."
+          },
+          "sections": [
+            {
+              "heading": "Ba trụ cột của một tội ác mạnh mẽ",
+              "body": [
+                "Phương tiện, động cơ, cơ hội:"
+              ],
+              "bullets": [
+                "Động cơ: tại sao người cụ thể này lại sẵn sàng mạo hiểm mọi thứ vào lúc này.",
+                "Phương tiện: quyền truy cập thực tế vào một công cụ, kỹ năng hoặc thông tin.",
+                "Cơ hội: khoảng thời gian mà anh ta có thể hành động (bao gồm cả việc giả mạo bằng chứng ngoại phạm)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Đoán ngẫu nhiên và kế hoạch hoàn hảo đã sai",
+              "before": "Vị thám tử chỉ đơn giản cảm thấy người quản gia đang hành động kỳ lạ và đoán được kẻ giết người.",
+              "after": "Tên tội phạm đã đặt trước đồng hồ trên lò sưởi nhưng quên rằng chuông tự động ở phòng bên cạnh sẽ hoạt động theo thời gian thực - khoảng cách 12 phút sẽ làm hỏng chứng cứ ngoại phạm.",
+              "why": "Manh mối dựa trên sự thất bại của kế hoạch cụ thể và thực tế vật lý."
+            }
+          ],
+          "mistakes": [
+            "Xây dựng giải pháp dựa trên trực giác của thám tử thay vì mâu thuẫn có thể kiểm chứng được."
+          ],
+          "cheatsheet": [
+            "Đầu tiên là âm mưu phạm tội (100% có thật) → sau đó là âm mưu điều tra.",
+            "Động cơ + Phương tiện + Cơ hội + Thất bại thực sự."
+          ],
+          "checklist": [
+            "Tội ác được mô tả riêng từng phút",
+            "Nghi phạm chính đã chứng minh được động cơ, phương tiện và cơ hội"
+          ],
+          "exercise": {
+            "title": "Lập kế hoạch và crack",
+            "prompt": "Mô tả tội ác (150–220 từ): một kế hoạch dường như hoàn hảo và một sai lầm hàng ngày sẽ trở thành bằng chứng chính."
+          },
+          "quiz": {
+            "question": "Hai cốt truyện song song nào được kết nối trong một câu chuyện trinh thám cổ điển?",
+            "options": [
+              "Hai đường tình không liên quan",
+              "Âm mưu ẩn giấu của tội ác và âm mưu điều tra rõ ràng",
+              "Hai mô tả giống hệt nhau về thành phố"
+            ],
+            "explanation": "Người đọc theo dõi cuộc điều tra ở hiện tại, dần dần dựng lại chuỗi tội ác có thật từ xưa."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Một mạng lưới các nghi phạm và bằng chứng ngoại phạm mạnh mẽ",
+          "summary": "Làm thế nào để khiến mỗi nghi phạm còn sống và đáng tin cậy - với bí mật riêng và tuyến phòng thủ thuyết phục.",
+          "coreIdea": {
+            "idea": "Một nhóm nghi phạm tốt bao gồm 4-6 người tương phản nhau, mỗi người đều có lý do chính đáng để nói dối cuộc điều tra.",
+            "whyThisWay": "Khi lời nói dối của nghi phạm là do bí mật của chính anh ta gây ra, người đọc thực sự nghi ngờ cho đến phút cuối cùng.",
+            "whyNotOther": "Nếu một nghi phạm ngay lập tức hành động như một kẻ hung ác độc ác, còn những người còn lại là những thiên thần vô tội, thì bí ẩn sẽ chết ở chương thứ hai."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nó giống như một cái bàn với nhiều chiếc hộp bị khóa: mỗi chiếc đều phải nỗ lực mở ra, nhưng sự thật thực sự chỉ nằm trong một chiếc, còn những chiếc còn lại chứa đựng tội lỗi của người khác.",
+            "stepByStep": [
+              "Đối với mỗi nghi phạm, hãy điền vào một thẻ: mối liên hệ với nạn nhân, động cơ, bằng chứng ngoại phạm, bí mật cá nhân (không liên quan đến vụ giết người).",
+              "Phân biệt tính cách và cách nói của họ để người đọc không nhầm lẫn tên.",
+              "Đảm bảo rằng lời nói dối của mỗi nghi phạm được đưa ra một cách tự nhiên trong quá trình thẩm vấn."
+            ],
+            "selfDiagnostic": "Đánh giá danh sách các nghi phạm: bạn có thể buộc tội ít nhất ba người trong số họ một cách hợp lý ở nửa cuốn sách không?",
+            "quickDrill": "Viết một cuộc thẩm vấn nhỏ: nhân chứng nói dối một cách tuyệt vọng về thời gian gặp mặt, nhưng hóa ra anh ta đang cứu lấy danh tiếng của mình và không che đậy vụ giết người."
+          },
+          "sections": [
+            {
+              "heading": "Tại sao cần có “bí mật thứ cấp”?",
+              "body": [
+                "Người thật hiếm khi sáng suốt trong quá trình thẩm vấn. Những bí mật nhỏ (nợ nần, ngoại tình, báo cáo giả mạo) tạo ra căng thẳng hữu cơ mà không cần sự dàn dựng giả tạo."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Anh hùng hoạt hình vs web sống",
+              "before": "Hàng xóm đều rất tốt bụng, chỉ có anh kế toán u ám ở trong góc cau mày.",
+              "after": "Mỗi người thuê nhà có tài khoản riêng: một góa phụ thay đổi di chúc, một người hàng xóm giấu một doanh nghiệp chưa đăng ký và một bác sĩ thân thiện bị trễ chuyến bay vào đúng giờ mà chìa khóa bị mất.",
+              "why": "Người đọc tự mình cân nhắc sự việc mà không nhận được lời gợi ý có sẵn từ tác giả."
+            }
+          ],
+          "mistakes": [
+            "Tạo ra quá nhiều nghi phạm giống nhau (hơn 10 người không có đặc điểm gì khác biệt)."
+          ],
+          "cheatsheet": [
+            "Cốt lõi tối ưu là 4–6 nghi phạm sáng giá có “bí mật phụ” của riêng họ."
+          ],
+          "checklist": [
+            "Nửa chừng câu chuyện, có ít nhất ba phiên bản hợp lý",
+            "Mỗi nghi phạm đều có tiếng nói và động cơ riêng để che giấu sự thật."
+          ],
+          "exercise": {
+            "title": "Ba người bị nghi ngờ",
+            "prompt": "Làm 3 thẻ nghi phạm: vai trò công cộng, động cơ, bằng chứng ngoại phạm và bí mật cá nhân phi hình sự."
+          },
+          "quiz": {
+            "question": "Tại sao những kẻ tình nghi trong truyện trinh thám lại được cung cấp những bí mật cá nhân không liên quan đến tội ác chính?",
+            "options": [
+              "Để kéo dài khối lượng các chương một cách giả tạo",
+              "Vì vậy, việc trốn tránh và nói dối của họ trong các cuộc thẩm vấn có vẻ quan trọng và thực sự tạo ra sự nghi ngờ",
+              "Để gây nhầm lẫn cho chính tác giả"
+            ],
+            "explanation": "Những bí ẩn thực sự làm nảy sinh những manh mối sai lầm thuyết phục được giải thích một cách trung thực khi cuộc điều tra tiến triển."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Cảnh thẩm vấn và phiên bản đấu tay đôi",
+          "summary": "Làm thế nào để biến cuộc trò chuyện tại bàn thành một cuộc đấu tay đôi năng động với những khoảng dừng, bẫy và chiếm thế chủ động.",
+          "coreIdea": {
+            "idea": "Một cuộc thẩm vấn mạnh mẽ không phải là một câu hỏi hỏi đáp mà là cuộc đấu tay đôi của hai mục tiêu: một muốn tìm ra sự thật, hai muốn bảo vệ phiên bản và thăm dò những gì thám tử biết.",
+            "whyThisWay": "Khi cả hai bên đặt câu hỏi, lừa gạt và tránh trả lời, cuộc trò chuyện sẽ giống như đấu kiếm.",
+            "whyNotOther": "Nếu nhân chứng nghiêm túc trình bày tất cả sự thật từ câu hỏi đầu tiên thì sự căng thẳng sẽ biến mất."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Thẩm vấn là một trò chơi poker: bạn không thể đặt tất cả các quân bài tẩy của mình lên bàn ngay phút đầu tiên; Đầu tiên bạn kiểm tra phản ứng với một vụ cá cược nhỏ.",
+            "stepByStep": [
+              "Đưa cho điều tra viên một mồi nhử nhỏ (chi tiết riêng tư) và giữ con át chủ bài chính cho đến hết cảnh.",
+              "Hãy để nghi phạm trả lời bằng một câu hỏi, thay đổi chủ đề hoặc bị cuốn vào những chuyện vặt vãnh.",
+              "Hãy chia nhỏ phiên bản về một mâu thuẫn cụ thể một cách chi tiết chứ không phải bằng cách la hét."
+            ],
+            "selfDiagnostic": "Kiểm tra thẩm vấn: đầu cảnh ai chủ động, cuối cảnh có đổi chủ không?",
+            "quickDrill": "Viết một cuộc đấu tay đôi dài 8 dòng trong đó thám tử hỏi một câu hỏi ngây thơ về thời tiết hoặc thời gian để bắt người đối thoại của anh ta có sự khác biệt."
+          },
+          "sections": [
+            {
+              "heading": "Kỹ thuật \"bẫy ngược\"",
+              "body": [
+                "Lúc đầu hãy để nghi phạm chiếm ưu thế (quyến rũ, đùa giỡn, tấn công). Anh ta càng ngồi vào ghế một cách tự tin thì sự thật thầm lặng càng vang lên, điều này phá vỡ sự phòng thủ của anh ta."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bảng câu hỏi vs cuộc đấu tay đôi với con át chủ bài",
+              "before": "-Anh đã ở đâu thế? - Ở nhà. - Anh đang nói dối! - Được rồi, tôi đang ở công viên.",
+              "after": "- Tôi đã dành cả buổi tối để sắp xếp các hóa đơn ở nhà. - Buổi tối yên tĩnh phải không? - Tôi không phàn nàn. “Thật ngạc nhiên là không ai để ý rằng toàn bộ khu nhà đã tắt đèn từ 8 đến 10 giờ.”",
+              "why": "Một chi tiết bình tĩnh không la hét phá vỡ bằng chứng ngoại phạm chặt chẽ."
+            }
+          ],
+          "mistakes": [
+            "Hãy la hét và đe dọa khi một sự thật lặng lẽ, chính xác có tác dụng mạnh mẽ hơn gấp mười lần."
+          ],
+          "cheatsheet": [
+            "Câu hỏi + bào chữa + tạm dừng + sự thật bị giấu kín.",
+            "Thay đổi chủ sở hữu sáng kiến ​​trong hiện trường."
+          ],
+          "checklist": [
+            "Nghi phạm tích cực bảo vệ mình thay vì chỉ đơn giản là cung cấp thông tin",
+            "Bước ngoặt được xây dựng trên một mâu thuẫn cụ thể"
+          ],
+          "exercise": {
+            "title": "Bẫy trong cuộc đối thoại",
+            "prompt": "Viết một cuộc thẩm vấn ngắn (180–250 từ) trong đó thám tử tiết lộ lời nói dối một cách bình tĩnh, chi tiết nhỏ."
+          },
+          "quiz": {
+            "question": "Điều gì khiến cảnh thẩm vấn thực sự căng thẳng?",
+            "options": [
+              "Thám tử hét to ngay từ dòng đầu tiên",
+              "Hai bên đều có mục tiêu ẩn giấu, thăm dò lẫn nhau, chủ động xuyên suốt sự thật",
+              "Nhân chứng ngay lập tức trả lời trung thực tất cả các câu hỏi trong danh sách"
+            ],
+            "explanation": "Một cuộc đấu tay đôi tâm lý với nhiều chi tiết bị che giấu sẽ gây căng thẳng hơn nhiều so với một bảng câu hỏi khô khan."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Cảnh tượng bộc lộ và dư vị đầy cảm xúc",
+          "summary": "Làm thế nào để thu thập tất cả các chủ đề trong một đòn, tránh việc kể lại một bài giảng dài dòng và để lại một cái kết chân thực.",
+          "coreIdea": {
+            "idea": "Tiết lộ này là một khoảnh khắc của cuộc cách mạng về mặt cảm xúc và logic, chứ không phải một bài giảng dài dòng về từng bước điều tra.",
+            "whyThisWay": "Người đọc tự ghép các mảnh ghép lại với nhau đạt 80% khi bạn tập hợp 3 manh mối chính vào một lúc - và ngay lập tức đặt giá cho hành động.",
+            "whyNotOther": "Nếu thám tử dành 15 trang kể lại một cách đơn điệu tất cả những gì người đọc đã thấy thì sự căng thẳng sẽ bị thổi bay ngay ở cao trào."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sự phơi sáng giống như bật công tắc trong một căn phòng quen thuộc: tất cả đồ vật ngay lập tức xuất hiện dưới một ánh sáng mới. Bạn không cần phải mất 10 phút để liệt kê màu sắc của từng chiếc ghế.",
+            "stepByStep": [
+              "Thu thập 3 thông tin mạnh nhất (loại bỏ những thông tin yếu) và sắp xếp chúng theo thứ tự tăng dần.",
+              "Hãy coi việc tố cáo là một hành động hoặc một cái bẫy nguy hiểm hơn là một bài phát biểu an toàn trong thư viện.",
+              "Để lại một cảnh dư vị ngắn ngủi (đoạn kết): những người sống sót đã phải trả cái giá nào?"
+            ],
+            "selfDiagnostic": "Kiểm tra lời nói cuối cùng của thám tử: nếu có thể cắt làm đôi mà không mất logic thì hãy cắt nó đi.",
+            "quickDrill": "Hãy rút gọn giải pháp của thám tử xuống còn đúng ba cụm bằng chứng ngắn gọn và một phản ứng của thủ phạm."
+          },
+          "sections": [
+            {
+              "heading": "Cái giá của sự thật",
+              "body": [
+                "Những câu chuyện trinh thám và ly kỳ hay nhất không chỉ kết thúc bằng câu trả lời “ai?”, mà còn bằng một lựa chọn đạo đức: người anh hùng làm gì với sự thật được tiết lộ."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bài giảng vs 3 sự thật và giá cả",
+              "before": "Thám tử kể lại chi tiết tất cả các sự việc từ Chương 1 đến Chương 14, sau đó thủ phạm bị bắt đi một cách đơn giản.",
+              "after": "Một tấm vé, chìa khóa và một tờ giấy rách nằm trên bàn. “Tàu khởi hành sớm mười phút,” anh lặng lẽ nói. - Nhưng anh đã biết chuyện đó trước cả cuộc gọi. Người phụ nữ không lao ra cửa - cô tháo chiếc nhẫn ra và đặt cạnh chùm chìa khóa.",
+              "why": "Cú đấm ngắn ba manh mối và cử chỉ kiềm chế mang đến một cái kết đầy cảm xúc mạnh mẽ."
+            }
+          ],
+          "mistakes": [
+            "Biện minh cho hành động của nhân vật phản diện bằng một đoạn độc thoại khổng lồ sau khi mọi chuyện đã rõ ràng."
+          ],
+          "cheatsheet": [
+            "Không quá 3 manh mối sốc ở cao trào lộ diện.",
+            "Hiển thị giá của sự thật sau câu trả lời “ai?”"
+          ],
+          "checklist": [
+            "Lời giải thích cuối cùng ngắn gọn và năng động",
+            "Những hậu quả về mặt cảm xúc của đoạn kết được thể hiện"
+          ],
+          "exercise": {
+            "title": "Nhấp chuột cuối cùng",
+            "prompt": "Viết cảnh tiết lộ (180–240 từ), gói gọn cú đấm hợp lý vào chính xác ba chi tiết."
+          },
+          "quiz": {
+            "question": "Bạn nên tránh điều gì trong cảnh tiết lộ cuối cùng?",
+            "options": [
+              "Đưa bằng chứng quan trọng lại với nhau",
+              "Vẽ ra đoạn kết bằng đoạn độc thoại dài nhiều trang kể lại những cảnh mà người đọc đã biết",
+              "Cho thấy cái giá phải trả về mặt cảm xúc của sự thật"
+            ],
+            "explanation": "Một đòn tấn công chính xác với 2-3 chi tiết mang tính quyết định sẽ có tác dụng mạnh mẽ hơn nhiều so với một bài giảng dài."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Khóa học đặc biệt: Lịch sử tương tác, RPG và nhiệm vụ",
+      "subtitle": "Phân nhánh mà không có vụ nổ tổ hợp, máy trạng thái hữu hạn và cờ thế giới, kể chuyện về môi trường và sà lan phản lực",
+      "badge": "Tường thuật trò chơi",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Phân nhánh và tắc nghẽn (Branch-and-Bottleneck)",
+          "summary": "Làm thế nào để mang lại cho người chơi cảm giác tự do thực sự và hậu quả mà không bị chìm đắm trong sự phát triển theo cấp số nhân của văn bản (2^n).",
+          "coreIdea": {
+            "idea": "Sự phân nhánh không được xây dựng giống như một cái quạt thành vô tận, mà theo “các hạt”: người chơi tự do phân kỳ trong các cuộc bầu cử địa phương, nhưng hội tụ về các nút cốt truyện quan trọng có trạng thái đã thay đổi.",
+            "whyThisWay": "Bạn tiết kiệm ngân sách và công sức nhưng vẫn duy trì ý thức thực sự về quyền sở hữu của người chơi: các lựa chọn trong quá khứ sẽ thay đổi giọng điệu, đồng minh và chi phí của cảnh tiếp theo.",
+            "whyNotOther": "Nếu bạn phân nhánh mỗi lựa chọn thành một dòng hoàn toàn mới, sau 10 lựa chọn nhị phân, bạn sẽ phải viết 1024 kết thúc khác nhau."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hãy tưởng tượng một vùng đồng bằng sông hoặc các hạt trên một sợi dây: lòng sông phân chia thành các bờ khác nhau, đổi thuyền và bạn đồng hành, nhưng mọi người đều chảy vào một hồ lớn nhất - và bơi vào đó theo những cách khác nhau.",
+            "stepByStep": [
+              "Xác định 3-4 điểm cốt truyện bắt buộc (“nút cổ chai”) mà hầu hết người chơi sẽ trải qua.",
+              "Giữa các nút, đưa ra 2-3 cách có ý nghĩa để đạt được mục tiêu (ngoại giao, xảo quyệt, vũ lực).",
+              "Tại điểm hội tụ, hãy đảm bảo phản ánh lựa chọn trong quá khứ bằng hàng phản ứng hoặc thay đổi tài nguyên (để lựa chọn không bị trống)."
+            ],
+            "selfDiagnostic": "Kiểm tra từng lựa chọn: có ít nhất một trong ba lựa chọn khác nhau sau lựa chọn đó - thái độ, giá cả / tài nguyên hoặc cách giải quyết cảnh của nhân vật? Nếu không, sự lựa chọn là sai.",
+            "quickDrill": "Vẽ một nhiệm vụ gồm 5 nút: Bắt đầu → 3 cách tiếp cận khác nhau → Cảnh hội tụ chung, trong đó phản ứng của NPC phụ thuộc vào cách tiếp cận đã chọn."
+          },
+          "sections": [
+            {
+              "heading": "Sự lựa chọn của Schrödinger và những hệ quả cục bộ",
+              "body": [
+                "Đôi khi hai phản ứng khác nhau dẫn đến cùng một sự kiện nhưng lại làm thay đổi thái độ, thông tin hoặc phần thưởng của đồng minh. Điều chính là không ngụy trang cùng một dòng thành một \"lựa chọn\" mà không có phản hồi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ảo tưởng về sự lựa chọn và nhánh với sự phản ánh trong nút",
+              "before": "Lựa chọn A: “Giúp người bảo vệ.” Lựa chọn B: Bỏ qua. Trong cả hai trường hợp, người bảo vệ đều nói cùng một cụm từ.",
+              "after": "Tại điểm tập trung ở cổng: nếu bạn giúp đỡ, người bảo vệ sẽ im lặng đưa chìa khóa cổng phụ; nếu bạn đi ngang qua, anh ta sẽ đòi hối lộ hoặc kiểm tra danh tiếng.",
+              "why": "Điểm cốt truyện là phổ biến, nhưng người chơi cảm nhận rõ ràng sức nặng của hành động của mình."
+            }
+          ],
+          "mistakes": [
+            "Để tạo ra những nhánh vô tận trong màn đầu tiên, không có đủ sức cho đến màn cuối cùng.",
+            "Cung cấp cho người chơi ba tùy chọn trả lời có câu trả lời hoàn toàn giống nhau NPC."
+          ],
+          "cheatsheet": [
+            "Kiến trúc nhánh → nút cổ chai giúp tiết kiệm 2^n khỏi phát nổ.",
+            "Mỗi lựa chọn chắc chắn sẽ thay đổi giọng điệu, kiến ​​thức, nguồn lực hoặc mối quan hệ."
+          ],
+          "checklist": [
+            "Các nhánh chính hội tụ đến các nút cốt truyện có thể quản lý được",
+            "Những lựa chọn trong quá khứ được phản ánh rõ ràng tại điểm hội tụ"
+          ],
+          "exercise": {
+            "title": "Hạt nhiệm vụ",
+            "prompt": "Thiết kế một nhiệm vụ nhỏ (200 từ): một khởi đầu, 3 con đường khác nhau và 1 kết quả chung với 3 lựa chọn phản ứng NPC."
+          },
+          "quiz": {
+            "question": "Tại sao mô hình “nhánh và nút cổ chai” được sử dụng trong thiết kế tường thuật?",
+            "options": [
+              "Để ngăn chặn hoàn toàn người chơi thực hiện bất kỳ lựa chọn nào",
+              "Để bảo vệ quyền tự do và hậu quả của các cuộc bầu cử, tránh sự tăng trưởng theo cấp số nhân của số lượng các nhánh duy nhất (2^n)",
+              "Để tăng tốc độ tải kết cấu"
+            ],
+            "explanation": "Việc hội tụ về các nút chung, tính đến các cờ tích lũy được, khiến câu chuyện trở nên sâu sắc và thực sự trọn vẹn."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Máy trạng thái (FSM) và cờ trạng thái thế giới",
+          "summary": "Đối thoại mô-đun, điều kiện thay đổi và khả năng phản ứng: Cách một nhà biên kịch suy nghĩ như một kiến ​​trúc sư hệ thống.",
+          "coreIdea": {
+            "idea": "Thay vì những cây bản sao cứng nhắc khổng lồ, câu chuyện trò chơi hiện đại lưu trữ các lá cờ thế giới (State Machines) và tập hợp đoạn hội thoại từ các khối mô-đun ngắn tùy theo điều kiện.",
+            "whyThisWay": "Một lá cờ như `FactionTrust >= 5` cho phép toàn bộ thành phố phản ứng với người chơi theo một cách mới mà không cần phải viết lại hàng trăm nhánh.",
+            "whyNotOther": "Nếu bạn chỉ giữ logic trong văn bản tuyến tính không có biến, thì đến giữa trò chơi NPC hãy bắt đầu chào họ như một người lạ sau khi cứu thành phố của họ."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Máy trạng thái giống như đèn giao thông có bộ nhớ: NPC biết trạng thái hiện tại của nó (“bình tĩnh”, “nghi ngờ”, “kẻ thù”, “đồng minh”) và chỉ chuyển đổi giữa chúng dựa trên các sự kiện rõ ràng.",
+            "stepByStep": [
+              "Tạo một từ điển rõ ràng về các biến của dự án (ví dụ: trong bảng SQLite: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "Mô tả trạng thái hợp lệ của khóa NPC và các sự kiện kích hoạt chuyển đổi.",
+              "Viết các phần chèn bản sao mô-đun ngắn cho mỗi trạng thái."
+            ],
+            "selfDiagnostic": "Hãy tưởng tượng người chơi hoàn thành nhiệm vụ theo thứ tự ngược lại (đầu tiên tìm thấy bằng chứng, sau đó nói chuyện với khách hàng). Có một chủ đề phù hợp cho việc này?",
+            "quickDrill": "Mô tả một người bán ở 3 tiểu bang (`trung lập`, `đáng tin cậy`, `thù địch`): trình kích hoạt chuyển tiếp + 1 lời chào cho mỗi tiểu bang."
+          },
+          "sections": [
+            {
+              "heading": "Trình tự, không chỉ là một cái cây",
+              "body": [
+                "Lưu trữ cờ một cách gọn gàng và có ý nghĩa: không phải 200 ngẫu nhiên `flag_42` mà là các trạng thái có thể đọc được (`BridgeDestroyed = true`, `CompanionTrust = 3`). Điều này giúp bạn tránh khỏi các lỗi khi kiểm tra và giúp việc chỉnh sửa dễ dàng hơn."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Trạng thái tĩnh NPC so với trạng thái máy",
+              "before": "Người bảo vệ luôn: “Vào đi, du khách, đừng gây ồn ào.”",
+              "after": "MẶC ĐỊNH: “Vào đi, đừng làm ồn” | IF Alarm=true: \"Dừng lại! Ai đã ra hiệu? | IF SavedCaptain=true: \"Cánh cổng luôn mở cho bạn.\"",
+              "why": "Thế giới có cảm giác sống động vì nó ghi nhớ hành động của người chơi."
+            }
+          ],
+          "mistakes": [
+            "Tạo các biến không được kiểm tra ở bất kỳ đâu sau này."
+          ],
+          "cheatsheet": [
+            "FSM = Trạng thái + Trình kích hoạt chuyển tiếp + Trả lời có điều kiện.",
+            "Kiểm tra thứ tự nhiệm vụ \"sai\"."
+          ],
+          "checklist": [
+            "Mỗi key flag đều có tên và địa điểm kiểm tra rõ ràng",
+            "Trường hợp người chơi tìm thấy vật phẩm trước khi cuộc trò chuyện được tính đến"
+          ],
+          "exercise": {
+            "title": "Súng máy nhân vật",
+            "prompt": "Lập bảng chuyển tiếp cho nhiệm vụ NPC: 3 trạng thái, 2 lá cờ và 3 lời chào ngắn."
+          },
+          "quiz": {
+            "question": "Tại sao chúng ta sử dụng máy trạng thái hữu hạn (FSM) và cờ trạng thái thế giới trong kịch bản trò chơi?",
+            "options": [
+              "Để thay thế tất cả các cuộc đối thoại bằng âm nhạc",
+              "Để theo dõi những thay đổi về thế giới/mối quan hệ và tự động chọn các bản sao phù hợp không có cây khổng lồ",
+              "Để tự động dịch trò chơi sang tất cả các ngôn ngữ"
+            ],
+            "explanation": "Các trạng thái và biến số khiến thế giới phản ứng và khiến việc duy trì các kịch bản lớn trở nên dễ dàng hơn nhiều."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Kể chuyện theo môi trường: một câu chuyện không lời",
+          "summary": "Không gian, ánh sáng, dấu vết và sự sắp xếp của các đồ vật như những vật mang truyền thuyết và kịch tính thầm lặng.",
+          "coreIdea": {
+            "idea": "Trong trò chơi, câu chuyện hay nhất thường được đọc mà không có lời thoại: một chiếc ghế lật bên cạnh tách trà chưa được chạm tới nói lên nhiều điều hơn là một ghi chú trên ba màn hình.",
+            "whyThisWay": "Người chơi tự rút ra kết luận bằng cách khám phá không gian và cảm thấy mình như một người khám phá chứ không phải một người nghe một bài giảng.",
+            "whyNotOther": "Nếu bạn chuyển toàn bộ cốt truyện của thế giới vào các đoạn hội thoại và cuộn giấy dài bắt buộc, nhiều người chơi chỉ cần nhấp qua văn bản."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kể chuyện về môi trường là công việc của một nhà khoa học pháp y trong một căn phòng: bụi, ánh sáng, vết xước và bản thân trạng thái của sự vật tạo thành một kịch bản một phút trước thảm họa.",
+            "stepByStep": [
+              "Xây dựng câu chuyện vi mô về căn phòng trong một câu (ví dụ: “anh ấy vội vã rời đi nhưng chỉ chụp được một bức ảnh”).",
+              "Chọn 3 manh mối/chi tiết vật lý có thể đọc được rõ ràng mà không cần văn bản.",
+              "Thêm một “điểm thu hút” (một tia sáng, màu sắc tương phản) để mắt tìm thấy chính câu chuyện."
+            ],
+            "selfDiagnostic": "Mô tả địa điểm, xóa tất cả ghi chú và NPC: người đọc bên ngoài có thể đoán được chuyện gì đã xảy ra ở đây không?",
+            "quickDrill": "Tạo 3 chi tiết chủ đề cho một căn phòng bệnh viện bị bỏ hoang kể câu chuyện về một cuộc sơ tán vội vã mà không có một dòng văn bản nào."
+          },
+          "sections": [
+            {
+              "heading": "Ba quy luật của không gian",
+              "body": [
+                "Các kỹ thuật cụ thể dành cho người thiết kế cấp độ và người viết kịch bản:"
+              ],
+              "bullets": [
+                "Sự tương phản của tình trạng: một món đồ chơi trẻ em sạch sẽ trong hành lang cháy sém.",
+                "Dẫn mắt: ánh sáng, dấu vết, giấy tờ rải rác chỉ đường không có mũi tên.",
+                "Ghi chú chỉ là lớp phủ trên chiếc bánh: nó thêm tên hoặc cảm xúc, nhưng không lặp lại những gì đã nhìn thấy được."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bài giảng trong một nốt nhạc vs cảnh không lời",
+              "before": "Lưu ý: “Hôm qua địch tấn công, ai cũng sợ hãi, bỏ bữa tối và chạy nhanh xuống tầng hầm.”",
+              "after": "Trên bàn có hai đĩa canh khô và một chiếc ghế đẩu úp ngược. Một vệt ướt trải dài từ bàn đến cửa hầm mở, với một búi khăn quàng cổ.",
+              "why": "Người chơi ngay lập tức tự mình đọc được tốc độ và hướng chạy trốn."
+            }
+          ],
+          "mistakes": [
+            "Sao chép một cảnh trực quan rõ ràng với một mô tả dài trong codex."
+          ],
+          "cheatsheet": [
+            "Đầu tiên, 3 dấu chủ đề → sau đó (nếu cần) một đoạn ghi chú ngắn 2-3 dòng."
+          ],
+          "checklist": [
+            "Căn phòng kể một câu chuyện vi mô thậm chí không cần ghi chú",
+            "Ánh sáng và vệt sáng hướng dẫn mắt người chơi một cách tự nhiên"
+          ],
+          "exercise": {
+            "title": "Một căn phòng không có ghi chú",
+            "prompt": "Hãy mô tả một phòng chơi (150–200 từ) trong đó xung đột giữa hai cư dân có thể dễ dàng được giải quyết bằng cách sử dụng 4 đồ vật."
+          },
+          "quiz": {
+            "question": "Điểm mạnh chính của việc kể chuyện về môi trường là gì?",
+            "options": [
+              "Nó hoàn toàn thay thế âm thanh và âm nhạc",
+              "Người chơi tự đọc câu chuyện thông qua đồ vật, dấu vết, ánh sáng và không gian - không cần giảng bài bắt buộc",
+              "Nó cho phép bạn viết nhật ký dài nhất có thể"
+            ],
+            "explanation": "Không gian truyền tải câu chuyện ngay lập tức và thu hút người chơi với tư cách là người quan sát và khám phá."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (bản sao máy bay phản lực) và mã ngắn",
+          "summary": "Cách đặt ký tự tối đa trong 3-6 từ để chiến đấu lặp lại/tiếng la hét hàng ngày và làm cho các mục truyền thuyết có thể đọc được.",
+          "coreIdea": {
+            "idea": "Tiếng sủa thường xuyên, có nghĩa là mỗi dòng phải cực kỳ ngắn, đặc trưng và có những biến thể để phù hợp với trạng thái của thế giới.",
+            "whyThisWay": "Tiếng sủa ngắn, đầy biểu cảm giúp nhân vật AI trở nên sống động và củng cố bầu không khí mà không làm kéo dài lối chơi.",
+            "whyNotOther": "Nếu một người bảo vệ nói cùng một cụm từ dài cứ sau 20 giây, người chơi sẽ ngay lập tức mệt mỏi và mất hứng thú."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bark giống như một nét vẽ ở phần nền: bạn không cần phải vẽ từng sợi lông mi, bạn cần một màu sống động, chính xác, thay đổi theo thời tiết và mối đe dọa.",
+            "stepByStep": [
+              "Tạo một mạng lưới các yếu tố kích hoạt (nhàn rỗi / cảnh báo / chiến đấu / post_combat / mưa / low_health).",
+              "Viết 3 tùy chọn khác nhau cho mỗi bộ kích hoạt (mỗi bộ tối đa 6-8 từ) để tránh lặp lại nhàm chán.",
+              "Tiến hành kiểm tra giọng nói: Người đọc có thể phân biệt bài phát biểu của một cựu chiến binh với bài phát biểu của một tân binh mà không cần tên của người nói không?"
+            ],
+            "selfDiagnostic": "Hãy tưởng tượng rằng bạn nghe thấy tiếng sủa của mình 15 lần vào buổi tối: nó có gây khó chịu do kiêu ngạo hoặc kéo dài quá mức không?",
+            "quickDrill": "Mỗi sà lan viết 2 sà lan ngắn để “chuyển đổi bình tĩnh”, “báo động” và “trở lại làm nhiệm vụ” cho lính đánh thuê và cho người học việc của pháp sư đang lo lắng."
+          },
+          "sections": [
+            {
+              "heading": "Tiêu chuẩn vàng của codex (ghi chú trong trò chơi)",
+              "body": [
+                "Bộ luật được đọc một cách thích thú khi mỗi thẻ có giọng nói rõ ràng của tác giả (lệnh, khiếu nại, công thức, hóa đơn sửa chữa), 2-4 đoạn văn ngắn và một chi tiết cụ thể chứ không phải một đoạn sách giáo khoa khô khan."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Vỏ cây vô diện so với nhân vật trong điều kiện",
+              "before": "Lính canh: \"Tôi nghe thấy gì đó. Tôi đi kiểm tra xem bên đó có chuyện gì, có lẽ là địch.\"",
+              "after": "IDLE: “Giày lại bị rò rỉ rồi…” | CẢNH BÁO: “Này! Ai đã dập tắt ngọn đuốc? | POST-ALERT: “Chuột. Cũng giống như chuột. Có lẽ…\"",
+              "why": "Mỗi dòng có từ 2–5 từ nhưng ngay lập tức thu hút một con người sống động, mệt mỏi."
+            }
+          ],
+          "mistakes": [
+            "Chỉ viết 1 phiên bản vỏ cây để kích hoạt thường xuyên (mệt mỏi tức thì do lặp đi lặp lại)."
+          ],
+          "cheatsheet": [
+            "Vỏ cây: 2–7 từ · Hơn 3 biến thể · tùy thuộc vào AI/trạng thái thế giới.",
+            "Mã: luôn thay mặt cho một tác giả còn sống trên thế giới."
+          ],
+          "checklist": [
+            "Đối với mỗi trình kích hoạt chung, ít nhất 3 tùy chọn được viết",
+            "Phản ứng của các nguyên mẫu khác nhau có nhịp điệu và từ vựng khác nhau"
+          ],
+          "exercise": {
+            "title": "Gói Barque",
+            "prompt": "Viết 2 biến thể của tiếng sủa cho 3 trạng thái (bình tĩnh, lo lắng, mất dấu vết) cho một nhân vật tươi sáng."
+          },
+          "quiz": {
+            "question": "Tiếng sủa trong tường thuật trò chơi là gì?",
+            "options": [
+              "Video nền dài 10 phút",
+              "Phản hồi phản ứng ngắn NPC được kích hoạt bởi trạng thái hoặc sự kiện trong trò chơi",
+              "Mô tả bắt buộc về tất cả các đặc điểm của mặt hàng"
+            ],
+            "explanation": "Barks là những tiếng hét và cụm từ tình huống ngắn liên kết trạng thái máy móc của AI với tính cách của nhân vật."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Bản sao bán hàng ngắn cho bìa sách hoặc trang cửa hàng (100–180 từ) giới thiệu nhân vật chính, xung đột và cổ phần mà KHÔNG làm hỏng phần kết.",
       "whyItMatters": "Quyết định xem người đọc có mở trang một hay không—đọc qua câu chuyện hấp dẫn và tình tiết hơn là tóm tắt cốt truyện.",
       "example": "Nhân vật chính + sự gián đoạn của thế giới bình thường + mối đe dọa trung tâm + tình thế tiến thoái lưỡng nan ở tuyến cuối."
+    },
+    "term-diegesis": {
+      "term": "Diegesis",
+      "definition": "Tổng thể không gian, thời gian và các sự kiện trong chính thế giới hư cấu nơi các nhân vật sống.",
+      "whyItMatters": "Giúp phân biệt giữa giọng nói bên ngoài của người kể chuyện và những câu chuyện lồng ghép của các nhân vật (cố cấu khung hình, truyền thuyết, giấc mơ).",
+      "example": "Khung tác giả ngoại truyện → truyện nội tâm người anh hùng quanh đống lửa."
+    },
+    "term-genette-focalization": {
+      "term": "Tập trung (ba chế độ Genette)",
+      "definition": "Chế độ giới hạn thông tin: trả lời câu hỏi “ai nhìn và cảm nhận”, bất kể tính cách ngữ pháp của người kể chuyện.",
+      "whyItMatters": "Loại bỏ tình trạng “đua đầu” ngẫu nhiên và cho phép bạn định lượng chính xác sự bí ẩn và sự đồng cảm.",
+      "example": "Zero (toàn tri), bên trong (một ký tự) và bên ngoài (máy ảnh ống kính)."
+    },
+    "term-fid": {
+      "term": "Lời nói trực tiếp không đúng cách (FID)",
+      "definition": "Lời kể ở ngôi thứ 3, không có dấu ngoặc kép hoặc lời giới thiệu, sử dụng từ vựng, ngữ điệu và câu hỏi của nhân vật.",
+      "whyItMatters": "Loại bỏ khoảng cách và các động từ lọc không cần thiết, kết hợp hình ảnh khách quan và ý thức sống động của người anh hùng.",
+      "example": "“Tất nhiên là khách đến sớm hơn một tiếng. Và ai đã mời họ?"
+    },
+    "term-analepsis": {
+      "term": "Phân tích (hồi tưởng)",
+      "definition": "Sự trở lại tạm thời của câu chuyện về một sự kiện đã xảy ra trước cốt truyện hiện tại.",
+      "whyItMatters": "Cho phép bạn bộc lộ chính xác động cơ hoặc tổn thương của nhân vật khi câu hỏi của người đọc đã chín muồi: “tại sao anh ta lại làm vậy?”",
+      "example": "Một đoạn hồi tưởng ngắn về vụ cháy, được kích hoạt bởi mùi cháy trong hiện trường thực tế."
+    },
+    "term-prolepsis": {
+      "term": "tiên tri",
+      "definition": "Một cái nhìn thoáng qua về câu chuyện phía trước, tiết lộ một hậu quả trong tương lai ngay cả trước khi các sự kiện xảy ra.",
+      "whyItMatters": "Tạo ra một câu hỏi mạnh mẽ: “làm thế nào mà nó lại thành ra thế này?” và tạo cho khung cảnh một cảm giác không thể tránh khỏi.",
+      "example": "“Lúc đó anh ấy không biết rằng chiếc chìa khóa này sẽ mở được phòng giam của chính mình.”"
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Đặc tính, Pathos và Logo",
+      "definition": "Ba trụ cột của sự thuyết phục theo Aristotle: tin tưởng vào tác giả (đặc tính), phản ứng cảm xúc (pathos) và logic của sự kiện (logo).",
+      "whyItMatters": "Một văn bản cân bằng thuyết phục được tâm trí, lương tâm và cảm giác cùng một lúc mà không bị thao túng.",
+      "example": "Kinh nghiệm thực tế (đặc tính) + số liệu thống kê thành phố (logos) + lịch sử của một gia đình (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Enthymeme",
+      "definition": "Một tam đoạn luận viết tắt trong đó tiền đề chung hiển nhiên được bỏ qua và được người đọc hoàn thành một cách độc lập.",
+      "whyItMatters": "Làm cho lập luận ngắn gọn, tràn đầy năng lượng và hấp dẫn.",
+      "example": "“Chúng tôi sẽ cắt giảm một nửa các cuộc họp lập kế hoạch, nếu không nhóm sẽ kiệt sức vào mùa hè.”"
+    },
+    "term-toulmin": {
+      "term": "mô hình toulmin",
+      "definition": "Đề cương gồm 6 phần của một lập luận thực tế: luận điểm, lý do, bảo đảm, hỗ trợ, trình độ chuyên môn và ngoại lệ.",
+      "whyItMatters": "Bảo vệ luận điểm khỏi những lời chỉ trích, cho thấy những giới hạn thực sự của khả năng ứng dụng của nó.",
+      "example": "“Trong các nhiệm vụ có thông số kỹ thuật rõ ràng (tuyên bố từ chối trách nhiệm), lịch trình kết hợp sẽ làm giảm doanh thu… Ngoại lệ là các nhóm làm ca.”"
+    },
+    "term-strawman": {
+      "term": "Người rơm",
+      "definition": "Một ngụy biện logic trong đó quan điểm của đối phương bị bóp méo đến mức vô lý để dễ dàng bác bỏ hơn.",
+      "whyItMatters": "Phá hủy niềm tin (đặc tính) ở tác giả của một độc giả có tư duy.",
+      "example": "Điều chỉnh lại các yêu cầu về giờ làm việc linh hoạt thành “một yêu cầu hoàn toàn không có tác dụng”."
+    },
+    "term-bvt": {
+      "term": "Vi phạm lành tính (BVT)",
+      "definition": "Cơ chế tâm lý của sự hài hước: tình huống đồng thời vi phạm chuẩn mực thông thường và được cho là an toàn.",
+      "whyItMatters": "Cho phép bạn sửa một cách chính xác những câu đùa bị hỏng - tăng độ tương phản hoặc điều chỉnh khoảng cách.",
+      "example": "Tự mỉa mai về sự lúng túng của bản thân hoặc châm biếm nhẹ nhàng về bộ máy quan liêu."
+    },
+    "term-rule-of-three": {
+      "term": "Quy tắc số ba (hài)",
+      "definition": "Nhịp điệu thứ ba: hai yếu tố đầu tiên xây dựng một khuôn mẫu, yếu tố thứ ba đột ngột phá vỡ nó.",
+      "whyItMatters": "Cấu trúc tối thiểu đủ để tạo và kết thúc hồi hộp một cách bất ngờ.",
+      "example": "“Mục tiêu trong năm: học tiếng Nhật, chạy marathon và cuối cùng là ngủ một giấc.”"
+    },
+    "term-comic-irony-timing": {
+      "term": "Thời gian hài kịch (mỗi trang)",
+      "definition": "Kiểm soát nhịp độ tạm dừng trước dòng kết thúc bằng cách ngắt đoạn, cử chỉ ngắn hoặc thay đổi độ dài của cụm từ.",
+      "whyItMatters": "Phù hợp cho cả hài kịch (một cuộc gặp gỡ khó xử) và sự tương phản mỉa mai.",
+      "example": "Một đường ngắn sau một khoảng thời gian tăng tốc dài sẽ tạo ra sự tạm dừng và tăng cường sức mạnh cho cú đánh."
+    },
+    "term-fair-play": {
+      "term": "Chơi công bằng (Fair Play)",
+      "definition": "Hợp đồng thám tử: tất cả bằng chứng cần thiết để giải câu đố một cách hợp lý đều được trình bày trước cho người đọc.",
+      "whyItMatters": "Mang lại cảm giác thích thú về mặt trí tuệ hơn là gian lận ở đoạn kết.",
+      "example": "Tìm các mảnh vụn bằng đồng ở Chương 2 và giải thích chúng là đồ gia dụng cho đến hết."
+    },
+    "term-clue-camouflage": {
+      "term": "Bằng chứng ngụy trang",
+      "definition": "Giấu một chi tiết vật chất quan trọng ở nơi dễ thấy nhất - bên trong một cuộc tranh cãi đầy cảm xúc hoặc ở giữa danh sách hộ gia đình.",
+      "whyItMatters": "Loại bỏ chi tiết “làm nổi bật” nhân tạo, duy trì tính trung thực hoàn toàn của thám tử.",
+      "example": "Chiếc khăn màu vàng được xếp vào danh sách món đồ thứ hai trong số áo khoác và bả vai của trẻ em."
+    },
+    "term-info-asymmetry": {
+      "term": "Thông tin bất cân xứng",
+      "definition": "Sự khác biệt về lượng kiến ​​thức giữa người đọc, tác giả và nhân vật chính là yếu tố quyết định giữa bí ẩn và hồi hộp.",
+      "whyItMatters": "Người đọc < Người anh hùng đưa ra một câu đố; Độc giả > Anh hùng ném “quả bom dưới gầm bàn” (hồi hộp).",
+      "example": "Đưa chất độc trong ly cho người đọc trước khi anh hùng nhặt nó lên."
+    },
+    "term-syllabo-tonic": {
+      "term": "Giáo trình bổ trợ",
+      "definition": "Một hệ thống chuyển ngữ kết hợp một số lượng âm tiết nhất định và sự luân phiên thường xuyên của các vị trí được nhấn mạnh và không bị nhấn mạnh (dừng).",
+      "whyItMatters": "Tạo nhịp điệu dễ nhận biết của câu thơ (iamb, trochee, dactyl, amphibrach, anapest).",
+      "example": "Tiếng Iambic: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Caesura",
+      "definition": "Một khoảng dừng nhịp nhàng ổn định trong một dòng thơ.",
+      "whyItMatters": "Phá vỡ bước đơn điệu của đồng hồ và mang lại hơi thở biểu cảm.",
+      "example": "“Thật là lúc buồn! || Sự quyến rũ của ánh mắt!"
+    },
+    "term-enjambment": {
+      "term": "Sự chèn ép (chuyển giao)",
+      "definition": "Chuyển một cụm từ cú pháp chưa hoàn chỉnh từ dòng thơ này sang dòng thơ tiếp theo.",
+      "whyItMatters": "Tạo cảm giác tăng tốc, đứt quãng và làm nổi bật chữ ở đầu dòng mới.",
+      "example": "“Anh ấy bước một bước và dừng lại ở mép nơi sóng vỡ.”"
+    },
+    "term-assonance": {
+      "term": "Phụ âm",
+      "definition": "Ghi âm dựa trên sự lặp lại các nguyên âm giống hoặc tương tự trong các từ lân cận.",
+      "whyItMatters": "Đặt giai điệu âm thanh và tâm trạng của dòng (độ dài, độ chói, ánh sáng).",
+      "example": "Sự lặp lại của “o/u” tạo nên âm sắc buổi tối bùng nổ."
+    },
+    "term-alliteration": {
+      "term": "điệp âm",
+      "definition": "Sự lặp lại các phụ âm giống nhau hoặc có liên quan trong các từ liền kề (đặc biệt là ở đầu).",
+      "whyItMatters": "Tạo cho hình ảnh một kết cấu vật lý - tiếng xào xạc, tiếng sấm, tiếng chuông hoặc tác động.",
+      "example": "\"Một cơn giông đang sấm sét trên thành phố.\""
+    },
+    "term-metonymy": {
+      "term": "ẩn dụ",
+      "definition": "Thay thế khái niệm này bằng khái niệm khác dựa trên sự tiếp giáp thực tế (tác giả ↔ sách, phòng ↔ con người).",
+      "whyItMatters": "Lưu từ và mang lại độ chính xác theo nghĩa bóng mà không sáo rỗng.",
+      "example": "“Cả hội trường đứng dậy,” “Tôi đang đọc Chekhov.”"
+    },
+    "term-bottleneck": {
+      "term": "Nút cổ chai (Chi nhánh và nút cổ chai)",
+      "definition": "Kiến trúc của một sơ đồ tương tác, trong đó các nhánh cục bộ tự do hội tụ về các nút chung, có tính đến các cờ của các quyết định trong quá khứ.",
+      "whyItMatters": "Bảo vệ dự án khỏi sự tăng trưởng theo cấp số nhân (2^n) trong khi vẫn duy trì cảm giác tự do.",
+      "example": "Ba cách để vào pháo đài hội tụ trong phòng ngai vàng với các đồng minh khác nhau."
+    },
+    "term-fsm": {
+      "term": "Máy trạng thái (FSM)",
+      "definition": "Mô hình trạng thái thế giới hoặc NPC, trong đó quá trình chuyển đổi giữa các chế độ (bình tĩnh/báo động/đồng minh) được chỉ định bằng các cờ và trình kích hoạt rõ ràng.",
+      "whyItMatters": "Cho phép thế giới ghi nhớ hành động của người chơi một cách chính xác mà không cần hàng trăm nhánh trùng lặp.",
+      "example": "NẾU CityAlert=true → người bảo vệ thay đổi lời chào thông thường thành tìm kiếm."
+    },
+    "term-bark": {
+      "term": "Vỏ cây",
+      "definition": "Một phản hồi phản ứng ngắn NPC (thường từ 2-7 từ) được kích hoạt bởi một sự kiện trong trò chơi hoặc trạng thái thế giới.",
+      "whyItMatters": "Làm cho các nhân vật trở nên sống động một cách năng động mà không cần dừng quá trình chơi.",
+      "example": "\"Này! Ai đã dập tắt ngọn đuốc? / “Giày lại rỉ nước rồi…”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Màn hình điện thoại sáng lên một dòng chữ: 'Anh ấy đã ở đây rồi.'\""
       ],
       "explanation": "Máy ảnh không thể chụp lại những ký ức bên trong hay \"sự hối tiếc\" trừu tượng — trong kịch bản phim, mọi thứ phải được chuyển thành hành động, âm thanh và lời thoại trực quan."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Độ tinh khiết tập trung",
+      "question": "Trong câu nào được phép “nhảy đầu” trong một lần tập trung vào nội tâm của anh hùng A?",
+      "options": [
+        "“A nhìn thấy B nắm chặt tay quay về phía cửa sổ.”",
+        "“A chắc chắn rằng mình đã thắng trong cuộc tranh luận, nhưng B đã bí mật quyết định rời đội vào sáng mai.”",
+        "“B trả lời khô khan rồi đặt chìa khóa xuống bàn.”",
+        "“Giọng của A nghĩ B nghe mượt quá.”"
+      ],
+      "explanation": "Sự tập trung bên trong A cấm truyền đạt trực tiếp những suy nghĩ bí mật đến B - chúng chỉ có thể đoán được bằng các dấu hiệu bên ngoài."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Lời nói trực tiếp không đúng cách",
+      "question": "Cụm từ nào là ví dụ thuần túy về lời nói trực tiếp không đúng cách (@P0@@)?",
+      "options": [
+        "“Anh ấy nghĩ: ‘Tôi quá mệt mỏi với những cuộc họp này!’”",
+        "“Anh ấy nghĩ rằng anh ấy thực sự mệt mỏi với các cuộc họp.”",
+        "\"Một cuộc họp khác. Tất nhiên, nếu không có cuộc trò chuyện kéo dài hai tiếng đồng hồ về màu sắc của tập hồ sơ, văn phòng chắc chắn sẽ sụp đổ.\"",
+        "“Ông chủ tuyên bố bắt đầu cuộc họp.”"
+      ],
+      "explanation": "FID bỏ đi những lời mở đầu và dấu ngoặc kép, truyền tải trọn vẹn sự mỉa mai và ngữ điệu của nhân vật bên trong ngôi thứ 3."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Mô hình Toulmin: đặt trước và ngoại lệ",
+      "question": "Tại sao họ thêm Định tính và Phản bác vào mô hình lập luận của Toulmin?",
+      "options": [
+        "Để làm cho văn bản ít rõ ràng và dài hơn",
+        "Phác thảo một cách trung thực ranh giới khả năng áp dụng của luận án và kết thúc trước những phản đối rõ ràng của nhà phê bình",
+        "Để bác bỏ hoàn toàn bằng chứng"
+      ],
+      "explanation": "Tuyên bố từ chối trách nhiệm và các ngoại lệ xây dựng độ tin cậy (đặc tính) và bảo vệ luận điểm khỏi bị bác bỏ dễ dàng bằng phản ví dụ."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Lỗi đăng bài",
+      "question": "“Sau khi thay bảng hiệu, doanh thu của cửa hàng tăng lên, đồng nghĩa với việc bảng hiệu mới chắc chắn sẽ tăng gấp đôi doanh số bán hàng”. Đây là lỗi gì?",
+      "options": [
+        "Anapaest",
+        "Post hoc ergo propter hoc (kết quả là sau)",
+        "cải nghĩa"
+      ],
+      "explanation": "Trình tự thời gian tự nó không chứng minh được quan hệ nhân quả - mùa vụ, đợt giảm giá hoặc quảng cáo có thể đã ảnh hưởng đến nó."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Tại sao trò đùa không thành công",
+      "question": "Cảnh hài hóa ra hoàn toàn nhạt nhẽo và thậm chí không khiến tôi mỉm cười. Điều gì dễ bị hỏng nhất theo mô hình BVT?",
+      "options": [
+        "Có một vài dấu chấm than trong văn bản",
+        "Không có vi phạm rõ ràng nào về tiêu chuẩn hoặc phá vỡ kỳ vọng - mọi thứ đều quá chính xác và có thể dự đoán được",
+        "Mô tả thời tiết không đủ dài"
+      ],
+      "explanation": "Sự an toàn hoàn toàn mà không vi phạm những kỳ vọng được coi là một tuyên bố nhàm chán thông thường."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Vị trí đường đột",
+      "question": "Phiên bản nào của quy tắc số ba chính xác hơn về mặt cú pháp?",
+      "options": [
+        "“Việc yêu thích của anh ấy là ngủ cho đến bữa trưa, đọc sách và đi du lịch.”",
+        "“Việc yêu thích của anh ấy là đi du lịch, đọc các tác phẩm kinh điển và tự tin ngủ cho đến giờ ăn trưa.”",
+        "“Anh ấy thích ngủ cho đến bữa trưa vì mệt, anh ấy thích đi du lịch và đọc sách.”"
+      ],
+      "explanation": "Hai điểm “đúng” tạo thành một kỳ vọng, và điểm thứ ba bất ngờ được đặt ở cuối trước điểm đó."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Hợp đồng chơi công bằng",
+      "question": "Cái kết trinh thám nào tuân thủ nguyên tắc Fair Play một cách trung thực?",
+      "options": [
+        "Hung thủ hóa ra là người anh trai không bao giờ được nhắc đến của nạn nhân.",
+        "Giải pháp dựa trên 3 chi tiết vật lý xuất hiện trước đó trong các cảnh đời thường và bị anh hùng hiểu sai",
+        "Thám tử đoán được hung thủ nhờ giấc mơ tiên tri"
+      ],
+      "explanation": "Tất cả các sự kiện cần thiết đều được trình bày trước - người đọc có cơ hội bình đẳng để hoàn thành câu đố."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Công thức Hitchcock",
+      "question": "Điều gì phân biệt sự hồi hộp với sự ngạc nhiên nhất thời?",
+      "options": [
+        "Hoàn toàn không có xung đột",
+        "Một mối đe dọa đã được tiết lộ trước cho người đọc mà người anh hùng vẫn chưa biết đến.",
+        "Cái kết ẩn giấu không một manh mối"
+      ],
+      "explanation": "Lợi thế thông tin của người đọc duy trì được sự căng thẳng cho đến thời điểm đối đầu."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Định cỡ",
+      "question": "Nhịp thơ nào tương ứng với kiểu nhấn âm U - U - U - (nhấn vào mỗi âm tiết thứ 2)?",
+      "options": [
+        "trochee",
+        "tiếng Iambic",
+        "Dactyl"
+      ],
+      "explanation": "Iambic là một chân có hai âm tiết với trọng âm ở âm tiết thứ hai (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Chức năng ép xung",
+      "question": "Hiệu ứng nào thường mang lại sự ngắt dòng có ý nghĩa nhất (chuyển một cụm từ sang một dòng mới)?",
+      "options": [
+        "Dừng nhịp hoàn toàn và khiến người đọc buồn ngủ",
+        "Tăng tốc độ di chuyển và nhấn mạnh ngữ nghĩa vào một từ sau khi ngắt dòng",
+        "Thay thế vần suốt bài thơ"
+      ],
+      "explanation": "Việc ngắt dòng tạo ra một khoảng dừng ngắn và tăng thêm trọng lượng cho từ được chuyển."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Phần cuối của tập đầu tiên của bộ truyện",
+      "question": "Cách tốt nhất để kết thúc tập đầu tiên của một bộ sách là gì?",
+      "options": [
+        "Cắt đứt hành động giữa trận chiến đỉnh cao không có kết quả",
+        "Đóng hoàn toàn xung đột chính của tập và mở vấn đề của tập thứ hai là hệ quả trực tiếp của nó",
+        "Để ngỏ tất cả các cốt truyện"
+      ],
+      "explanation": "Người đọc hoàn toàn thích thú với cuốn sách đầu tiên và có động lực theo dõi phần tiếp theo."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Đưa văn xuôi lên màn ảnh",
+      "question": "Bạn nên làm gì với một đoạn văn phức tạp chứa đựng suy nghĩ nội tâm của nhân vật khi chuyển thể thành kịch bản phim?",
+      "options": [
+        "Chèn nó hoàn toàn vào nhận xét in nghiêng",
+        "Chuyển bản chất của cảm giác thành hành động hữu hình, tạm dừng, độ tương phản của đồ vật hoặc âm thanh",
+        "Thay thế một đoạn văn bằng một trang trống"
+      ],
+      "explanation": "Điện ảnh thể hiện đời sống nội tâm thông qua những hình ảnh nhìn thấy được và nghe được."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Hội thám tử",
+      "question": "Tại sao trong truyện trinh thám lại phải miêu tả riêng biệt từng chi tiết ẩn giấu của vụ án?",
+      "options": [
+        "Để chèn nó hoàn toàn vào chương đầu tiên",
+        "Để loại bỏ các lỗ hổng trong bằng chứng ngoại phạm và đặt chính xác các dấu vết trung thực vào âm mưu điều tra",
+        "Để tăng độ dài của bản thảo"
+      ],
+      "explanation": "Một niên đại vững chắc của tội phạm đảm bảo rằng bằng chứng đi theo một con đường công bằng và nhất quán."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Thẩm vấn trực tiếp",
+      "question": "Tại sao cảnh thẩm vấn có vẻ nhạt nhẽo khi thám tử hỏi và nhân chứng ngoan ngoãn trả lời từng điểm một?",
+      "options": [
+        "Không có đủ mô tả dài về các bức tường văn phòng",
+        "Không có xung đột về mục tiêu: nghi phạm không bảo vệ quan điểm của mình và không giành thế chủ động",
+        "Cảnh phim có quá ít dấu chấm than"
+      ],
+      "explanation": "Một cuộc thẩm vấn thực sự là một cuộc đọ sức giữa các mục tiêu với những chi tiết được giữ kín và sự thay đổi thế chủ động."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Cấu trúc nhiệm vụ",
+      "question": "Làm cách nào để mang lại cho người chơi cảm giác được lựa chọn thực sự trong một nhiệm vụ RPG- lớn mà không cần viết 1000 kết thúc?",
+      "options": [
+        "Làm cho tất cả các lựa chọn trả lời giống nhau về hậu quả",
+        "Sử dụng mô hình \"nhánh và nút cổ chai\", ghi nhớ các lựa chọn trong quá khứ bằng cờ và phản ánh chúng trong các nút chung",
+        "Loại bỏ hoàn toàn tất cả các hộp thoại"
+      ],
+      "explanation": "Sự hội tụ của các nhánh có tính đến trạng thái tích lũy sẽ duy trì khả năng phản ứng và khối lượng có thể quản lý được của tập lệnh."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Kể chuyện theo môi trường",
+      "question": "Lựa chọn nào minh họa tốt nhất cách kể chuyện về môi trường?",
+      "options": [
+        "Bộ bách khoa toàn thư dài 5 trang bắt buộc trước khi vào phòng",
+        "Hai chiếc đĩa còn nguyên, một chiếc ghế bị lật và một con đường ướt dẫn đến một tầng hầm mở",
+        "Biển báo “Một trận chiến khủng khiếp đã diễn ra ở đây”"
+      ],
+      "explanation": "Dấu vết vật lý trong không gian ngay lập tức tạo thành một câu chuyện không một lời."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Một chi tiết hình ảnh mong manh truyền tải thời gian trôi qua mà không hề sáo rỗng."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Bắt hiện tượng rối loạn tiêu điểm và đua đầu",
+      "skillLabel": "Tập trung",
+      "instruction": "Đánh dấu tất cả những mảnh vỡ vi phạm tiêu điểm bên trong của nhân vật chính Oleg. Đừng ghi nhận những quan sát thuần túy.",
+      "summaryRule": "Trong một cảnh với sự tập trung vào nội tâm, chúng ta chỉ nhìn thế giới qua con mắt của một nhân vật - suy nghĩ của người khác chỉ có thể tiếp cận được thông qua cử chỉ và lời nói.",
+      "segments": {
+        "s1": {
+          "text": "Oleg đưa tập tài liệu qua bàn."
+        },
+        "s2": {
+          "text": "Thanh tra bí mật quyết định rằng ông sẽ sa thải Oleg vào ngày mai.",
+          "reason": "Quang học của Oleg bị hỏng: anh ta không thể đọc được các quyết định bí mật của thanh tra.",
+          "fix": "Viên thanh tra thậm chí còn không mở tập tài liệu ra và nhìn đồng hồ một cách mệt mỏi."
+        },
+        "s3": {
+          "text": "Một chiếc xe điện ướt kêu ầm ĩ ngoài cửa sổ."
+        },
+        "s4": {
+          "text": "Má của Oleg tái nhợt và đồng tử nheo lại.",
+          "reason": "Người anh hùng không thể nhìn thấy màu má và kích thước đồng tử của mình nếu không có gương.",
+          "fix": "Thái dương bị đánh một cái, lòng bàn tay vô tình đưa tay nắm lấy cổ áo."
+        },
+        "s5": {
+          "text": "Tay cầm bấm hai lần, như thể đang đếm ngược từng giây."
+        },
+        "s6": {
+          "text": "Cô thư ký đằng sau cánh cửa nghĩ rằng lẽ ra hôm nay cô không nên ở lại.",
+          "reason": "Vô tình nhảy vào ý thức của nhân vật thứ ba đằng sau bức tường.",
+          "fix": "Ngoài cửa, tiếng ghế cọt kẹt và chùm chìa khóa kêu leng keng."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Tìm lỗi logic và ngụy biện trong ghi chú",
+      "skillLabel": "Hùng biện và logic",
+      "instruction": "Đánh dấu những đoạn văn có lỗi logic (tình huống khó xử sai, người rơm, post hoc). Đừng chạm vào luận văn chính xác.",
+      "summaryRule": "Một lập luận đúng đắn sẽ tránh được những bức tranh biếm họa, những ngụy biện được tất cả hoặc không có gì và những suy luận về quan hệ nhân quả chỉ dựa trên những ngày tháng trùng hợp.",
+      "segments": {
+        "s1": {
+          "text": "Quý trước, công ty đã cắt giảm 30% lịch trình vượt mức."
+        },
+        "s2": {
+          "text": "Những người chỉ trích các cuộc họp kéo dài chỉ muốn nhân viên không giao tiếp chút nào và làm hỏng mọi dự án.",
+          "reason": "Người Rơm: Một lời đề nghị hợp lý bị bóp méo đến mức lố bịch.",
+          "fix": "Những người phản đối lo ngại sự mất phối hợp giữa các bộ phận."
+        },
+        "s3": {
+          "text": "Hoặc là chúng ta họp ba tiếng mỗi ngày, hoặc công việc kinh doanh sẽ đóng cửa hoàn toàn.",
+          "reason": "Thế tiến thoái lưỡng nan giả: tất cả các giải pháp trung gian đều bị từ chối một cách giả tạo.",
+          "fix": "Có thể kết hợp: những bài viết ngắn và những bản tóm tắt bằng văn bản."
+        },
+        "s4": {
+          "text": "Đối với những nhiệm vụ phức tạp, nhóm chuyển sang hình thức thảo luận bằng văn bản."
+        },
+        "s5": {
+          "text": "Chúng tôi sơn tường màu xanh lá cây và trong cùng tháng đó, doanh số bán hàng tăng lên - điều đó có nghĩa là màu sắc đảm bảo lợi nhuận.",
+          "reason": "Lỗi post hoc: sự kiện B xảy ra sau A, nhưng cơ chế kết nối chưa được chứng minh.",
+          "fix": "Sự tăng trưởng này trùng hợp với việc cải tạo và ra mắt một dòng sản phẩm mới theo mùa."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Xóa điểm nổi bật khỏi bằng chứng trong cảnh thám tử",
+      "skillLabel": "Ngụy trang bằng chứng",
+      "instruction": "Lưu ý những cụm từ kêu lên một cách vụng về với người đọc “chú ý, đây là bằng chứng!” hoặc vi phạm luật chơi công bằng.",
+      "summaryRule": "Các manh mối hoạt động hiệu quả nhất khi không có các từ chỉ báo \"kỳ lạ/nghi ngờ/nham hiểm\" - hãy giấu chúng theo dòng chảy tự nhiên của hiện trường.",
+      "segments": {
+        "s1": {
+          "text": "Hành lang có mùi len ướt và lá thông."
+        },
+        "s2": {
+          "text": "Thám tử ngay lập tức nhận ra kẻ giết người là ai, nhưng quyết định chưa nói cho ai biết.",
+          "reason": "Vi phạm luật chơi công bằng trong phạm vi tập trung nội bộ.",
+          "fix": "Viên thám tử đặt tờ biên lai sang một bên: trong đầu anh ta vẫn chưa đến một phút."
+        },
+        "s3": {
+          "text": "Áo khoác và chiếc ô màu xanh của chủ nhân được treo trên mắc áo."
+        },
+        "s4": {
+          "text": "Trên mép bàn có một tấm vé màu vàng rất lạ và cực kỳ đáng nghi.",
+          "reason": "Ánh sáng nhân tạo cho thấy tầm quan trọng của bằng chứng trước thời hạn",
+          "fix": "Bên cạnh cặp kính là một tấm vé tàu cũ và biên lai của hiệu thuốc."
+        },
+        "s5": {
+          "text": "Nhân tiện, người đọc nên nhớ vết ướt này trên ngưỡng cửa!",
+          "reason": "Sự can thiệp trực tiếp của tác giả phá vỡ ảo tưởng về lịch sử.",
+          "fix": "Một dải nước mỏng lấp lánh ở ngưỡng cửa."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Tập hợp một lập luận bằng mô hình Toulmin",
+      "skillLabel": "mô hình toulmin",
+      "instruction": "Sắp xếp các phần tử theo thứ tự hợp lý: Luận án → Căn cứ → Cầu nối (Chứng quyền) → Điều khoản → Ngoại lệ.",
+      "summaryRule": "Trình tự rõ ràng trong mô hình của Toulmin cho phép người đọc từng bước kiểm tra sức mạnh của lập luận.",
+      "items": {
+        "t1": {
+          "text": "Luận điểm: Thư viện nên kéo dài thời gian buổi tối các ngày trong tuần.",
+          "explanation": "Hãy bắt đầu với một tuyên bố rõ ràng."
+        },
+        "t2": {
+          "text": "Lý do: một cuộc khảo sát cho thấy cứ 5 độc giả thì có 4 người đến sau 18h.",
+          "explanation": "Dữ liệu xác nhận nhu cầu thực sự."
+        },
+        "t3": {
+          "text": "Cầu: Giờ hoạt động của một dịch vụ công phải trùng với giờ phục vụ của khán giả.",
+          "explanation": "Quy tắc kết nối dữ liệu với luận án."
+        },
+        "t4": {
+          "text": "Tuyên bố miễn trừ trách nhiệm: chúng ta đang nói về các chi nhánh trung tâm với lượng khách truy cập ổn định.",
+          "explanation": "Làm rõ các giới hạn của khả năng áp dụng."
+        },
+        "t5": {
+          "text": "Ngoại lệ: nếu không có phương tiện di chuyển buổi tối trong khu vực, việc gia hạn sẽ không được đền đáp.",
+          "explanation": "Thành thật nêu tên các điều kiện khi luận án sẽ không hoạt động."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Quy trình thiết kế một thám tử trung thực",
+      "skillLabel": "Cốt truyện của cuộc điều tra",
+      "instruction": "Sắp xếp các giai đoạn lập kế hoạch truyện trinh thám từ bước đầu tiên đến bước cuối cùng.",
+      "summaryRule": "Truyện trinh thám xây dựng từ sự thật phũ phàng của quá khứ trở về dấu vết rồi mới đến trình tự khám phá của người đọc.",
+      "items": {
+        "m1": {
+          "text": "Viết ra trình tự thời gian thực sự của tội phạm (ai, tại sao, như thế nào, khi nào).",
+          "explanation": "Nền tảng của sự thật loại bỏ những lỗ hổng logic."
+        },
+        "m2": {
+          "text": "Tìm một trục trặc trong kế hoạch của tên tội phạm và các dấu vết vật lý dẫn đến.",
+          "explanation": "Bằng chứng đến từ hành động thực tế."
+        },
+        "m3": {
+          "text": "Phát minh ra bí mật cá nhân cho các nghi phạm để tạo ra những đầu mối sai sự thật.",
+          "explanation": "Phiên bản sai nhận được sự thật cuộc sống."
+        },
+        "m4": {
+          "text": "Sắp xếp thứ tự các phát hiện của thám tử từ đầu mối yếu đến sự kiện mang tính quyết định.",
+          "explanation": "Xây dựng sự hồi hộp mà không có spoiler."
+        },
+        "m5": {
+          "text": "Thêm đồng hồ bấm giờ hữu cơ và cảnh tiết lộ với cái giá phải trả là sự thật.",
+          "explanation": "Kết thúc bằng sự căng thẳng và ý nghĩa."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "Lắp ráp nhiệm vụ theo sơ đồ “nhánh và nút cổ chai”",
+      "skillLabel": "Thiết kế nhiệm vụ",
+      "instruction": "Sắp xếp các nút nhiệm vụ tương tác từ đầu vào đến kết quả phản ứng.",
+      "summaryRule": "Đầu tiên, một mục tiêu rõ ràng → đường đi rõ ràng → gắn cờ đầu vào → điểm hội tụ với hậu quả phản ứng.",
+      "items": {
+        "q1": {
+          "text": "Tuyên bố vấn đề: người chơi biết rằng anh ta cần đến kho lưu trữ của tòa thị chính trước bình minh.",
+          "explanation": "Một mục tiêu khởi đầu rõ ràng."
+        },
+        "q2": {
+          "text": "Một ngã ba đang đến gần: hối lộ nhân viên bán hàng, thương lượng với đội tuần tra hoặc bò qua các mái nhà.",
+          "explanation": "Phong cách chơi tự do thực sự."
+        },
+        "q3": {
+          "text": "Sửa cờ trạng thái: viết `EntryMethod` và `GuardAlerted`.",
+          "explanation": "Nhà nước được lưu lại để làm ký ức của thế giới."
+        },
+        "q4": {
+          "text": "Nút thắt cổ chai: tất cả các con đường đều hội tụ trong phòng lưu trữ gần két sắt bị khóa.",
+          "explanation": "Ngăn chặn số nhánh phát nổ đến 2^n."
+        },
+        "q5": {
+          "text": "Hậu quả phản ứng: Người bảo vệ hoặc đồng minh phản ứng theo các cờ được lưu trữ.",
+          "explanation": "Người chơi cảm nhận được sức nặng của sự lựa chọn của mình."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Sắp xếp các mảnh theo loại tiêu điểm",
+      "skillLabel": "Tự sự học",
+      "instruction": "Xác định cho mỗi đoạn văn: số không (toàn trí), tập trung bên trong hoặc bên ngoài.",
+      "summaryRule": "Zero biết nhiều hơn bất cứ ai; cái bên trong bám vào một ý thức; cái bên ngoài hoạt động như một camera khách quan.",
+      "categories": {
+        "zero": {
+          "label": "Không (toàn trí)",
+          "description": "Biết bí mật của một số anh hùng và tương lai"
+        },
+        "internal": {
+          "label": "Nội bộ",
+          "description": "Giới hạn trong nhận thức về một nhân vật"
+        },
+        "external": {
+          "label": "Bên ngoài (máy ảnh)",
+          "description": "Chỉ những hành động, tư thế và lời nói có thể nhìn thấy được"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Không ai trong số ba người tại bàn nghi ngờ rằng cây cầu sẽ đóng cửa vào buổi tối, và lá thư đã cháy rồi.",
+          "explanation": "Người kể chuyện biết nhiều hơn những người khác có mặt."
+        },
+        "i2": {
+          "text": "Anh ta đặt đồng xu lên quầy, đội mũ và bước ra ngoài mà không ngoảnh lại.",
+          "explanation": "Sự cố định nghiêm ngặt bên ngoài của các hành động mà không tiếp cận được suy nghĩ."
+        },
+        "i3": {
+          "text": "Tất nhiên, những vị khách đến muộn - và ít nhất sẽ có người gọi điện để cảnh báo họ.",
+          "explanation": "Đánh giá và kích thích một nhân vật tiêu điểm."
+        },
+        "i4": {
+          "text": "Cả hai anh em đều nói dối: người lớn giấu nợ, người em - một tấm vé đi chuyến tàu buổi sáng.",
+          "explanation": "Truy cập trực tiếp vào hai tâm trí ẩn giấu cùng một lúc."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Xác định kỹ thuật ghi âm và nhịp điệu",
+      "skillLabel": "Thơ và văn viết âm thanh",
+      "instruction": "Nối mỗi dòng với thiết bị chính: điệp âm, phụ âm hoặc ngắt âm.",
+      "summaryRule": "điệp âm lặp lại phụ âm, phụ âm lặp lại nguyên âm, ngắt dòng mang ý nghĩ đến cuối dòng.",
+      "categories": {
+        "allit": {
+          "label": "điệp âm",
+          "description": "Phụ âm lặp lại"
+        },
+        "asson": {
+          "label": "Phụ âm",
+          "description": "Lặp lại các nguyên âm"
+        },
+        "enjamb": {
+          "label": "sự chèn ép",
+          "description": "Di chuyển một cụm từ sang một dòng mới"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Một cơn giông sấm sét trên thành phố xám xịt.",
+          "explanation": "Lặp lại các phụ âm cứng “g/r”."
+        },
+        "p2": {
+          "text": "Hồ tối, buồn ngủ lạnh.",
+          "explanation": "Sự lặp lại dày đặc của chữ “o” được nhấn mạnh và không bị nhấn mạnh."
+        },
+        "p3": {
+          "text": "Anh mở cửa và chỉ thấy một chiếc lá vàng trên ngưỡng cửa.",
+          "explanation": "Giới từ \"on\" mang cú pháp xuyên qua dấu ngắt dòng."
+        },
+        "p4": {
+          "text": "Cây sậy khô thì thầm lặng lẽ.",
+          "explanation": "Phụ âm rít “sh/s” bắt chước tiếng xào xạc."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Xác định công cụ tường thuật trò chơi",
+      "skillLabel": "Kịch bản trò chơi",
+      "instruction": "Chia các ví dụ thành ba loại: Vỏ cây, Cờ bang (FSM) và Kể chuyện về môi trường.",
+      "summaryRule": "Một trò chơi hay sẽ phân bổ câu chuyện xuyên suốt không gian, các biến trạng thái và các tín hiệu phản ứng ngắn.",
+      "categories": {
+        "bark": {
+          "label": "Barque",
+          "description": "Cụm từ phản ứng ngắn NPC"
+        },
+        "fsm": {
+          "label": "Cờ trạng thái (FSM)",
+          "description": "Điều kiện/Biến bộ nhớ thế giới"
+        },
+        "env": {
+          "label": "Kể chuyện theo môi trường",
+          "description": "Chi tiết trong không gian không có văn bản"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Này! Ai đã dập tắt ngọn đuốc?",
+          "explanation": "Phản ứng chiến đấu ngắn NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Biến trạng thái thế giới và điều kiện chuyển tiếp."
+        },
+        "g3": {
+          "text": "Một chiếc cốc chưa hoàn thiện, một chiếc ghế bị lật và những vết xước trên cửa sập.",
+          "explanation": "Bản thân các đồ vật kể lại câu chuyện trốn thoát."
+        },
+        "g4": {
+          "text": "“Trời lại mưa nữa… Còn hai tiếng nữa mới đến ca làm việc.”",
+          "explanation": "Quán bar trong không khí gia đình."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Đưa quy tắc số ba thành một câu kết rõ ràng",
+      "skillLabel": "Quy tắc ba",
+      "instruction": "Chọn một đoạn kết chắc chắn phá vỡ khuôn mẫu và đặt câu kết ngay trước dấu chấm.",
+      "summaryRule": "Điểm thứ ba nên thay đổi bình diện ý nghĩa, duy trì sự ngắn gọn và không thêm vào những giải thích không cần thiết.",
+      "slots": {
+        "sl1": {
+          "before": "Ông đã hứa với nhóm ba điều: quyền tự do quyết định, tăng lương và",
+          "options": [
+            "cơ hội phát triển chuyên nghiệp trong một đội ngũ thân thiện",
+            "bớt đi những cuộc họp lập kế hoạch vô ích vì chúng ta đã chán chúng",
+            "quyền không tham gia các cuộc gọi, có thể được thay thế bằng một lá thư."
+          ],
+          "after": "",
+          "explanation": "Hai lời hứa ồn ào kết thúc bằng một sự đổ vỡ hàng ngày sắc nét, dễ nhận biết mà không cần thêm đuôi."
+        },
+        "sl2": {
+          "before": "Để có một kỳ nghỉ lý tưởng, cô ấy cần biển, sự im lặng và",
+          "options": [
+            "không khí biển dễ chịu lúc hoàng hôn",
+            "trò chuyện công việc bị vô hiệu hóa.",
+            "một chút thời gian rảnh cho bản thân, như thường lệ"
+          ],
+          "after": "",
+          "explanation": "Một đoạn ngắn, cụ thể về “trò chuyện ngoài giờ làm việc” đã kết thúc ba phần một cách hoàn hảo."
+        },
+        "sl3": {
+          "before": "Con mèo tôn trọng ba quy tắc trong nhà: bát, chăn ấm và",
+          "options": [
+            "quyền ngủ ngay trên bàn phím trong thời hạn.",
+            "sự quan tâm từ chủ sở hữu của họ",
+            "thói quen hàng ngày của riêng mình mà mọi người đều biết"
+          ],
+          "after": "",
+          "explanation": "Sự chuyển đổi từ thói quen dễ thương sang sự kiêu ngạo chính xác, dễ nhận biết sẽ tạo ra nụ cười."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Chuyển đổi diễn giải thành lời nói gián tiếp (FID)",
+      "skillLabel": "FID",
+      "instruction": "Chọn phương án truyền tải tốt nhất giọng nói trực tiếp của nhân vật ngay bên trong ngôi thứ 3 mà không có “anh ấy nghĩ”.",
+      "summaryRule": "FID giữ nguyên ngôi thứ 3, nhưng loại bỏ các bộ lọc “suy nghĩ/cảm nhận”, để ngữ điệu của nhân vật chính lọt vào văn bản.",
+      "slots": {
+        "sl1": {
+          "before": "Thay vì “anh ấy nghĩ bộ đồ này không vừa vặn và đắt tiền”:",
+          "options": [
+            "Anh nghĩ: chiếc áo khoác này quá đắt và được may kém.",
+            "Chiếc áo khoác bó sát vai và có giá tương đương một chiếc xe đạp tử tế. Và đây là mục đích của cả rạp xiếc à?",
+            "Anh ta đang mặc một bộ đồ đắt tiền và không thoải mái."
+          ],
+          "after": "",
+          "explanation": "Một sự so sánh sống động và một câu hỏi tu từ vang lên trong giọng nói của người anh hùng mà không hề có một “suy nghĩ” nào."
+        },
+        "sl2": {
+          "before": "Thay vì “cô ấy cảm thấy bạn mình lại khoe khoang”:",
+          "options": [
+            "Tất nhiên, Lena có một người chồng lý tưởng, và biển trong xanh - đối với những người phàm trần thì ít hơn nhiều.",
+            "Cô cảm thấy hơi khó chịu trước những câu chuyện của bạn mình.",
+            "Một người bạn đã kể về kỳ nghỉ của cô ấy rất chi tiết."
+          ],
+          "after": "",
+          "explanation": "Sự mỉa mai tiềm ẩn thấm ngay vào lời thoại của tác giả - thuần túy FID."
+        },
+        "sl3": {
+          "before": "Thay vì “anh ấy nhận ra mình đã đánh mất vé tàu”:",
+          "options": [
+            "Anh nhận ra sự thật là mình không có giấy thông hành.",
+            "Túi trống rỗng. Nhưng trong mười phút nữa sân ga sẽ đóng cửa.",
+            "Anh nghĩ chắc hẳn chiếc vé đã rơi ở nhà."
+          ],
+          "after": "",
+          "explanation": "Một cú đấm ngắn và một câu hỏi nội tâm sẽ hiện diện ngay lập tức trong đầu người anh hùng."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Dịch văn xuôi nội bộ sang ngôn ngữ màn hình",
+      "skillLabel": "Thích ứng phương tiện truyền thông",
+      "instruction": "Chọn một kịch bản truyền tải cùng một cảm xúc chỉ thông qua hành động và âm thanh trực quan.",
+      "summaryRule": "Máy ảnh không ghi lại suy nghĩ—cảm giác trừu tượng được thay thế bằng cử chỉ, độ tương phản hoặc âm thanh chính xác.",
+      "slots": {
+        "sl1": {
+          "before": "Thay vì “Mark cuối cùng đã tha thứ cho cha mình, nhưng dư vị vẫn còn”:",
+          "options": [
+            "Mark nghĩ mình đã tha thứ cho cha mình, dù nỗi oán hận vẫn còn đó.",
+            "Mark ôm cha mình, nhưng trên đường ra ngoài, ông không lấy chiếc chìa khóa cũ có vết nứt ra khỏi túi.",
+            "Mark cảm thấy nhiều cảm xúc lẫn lộn và buồn bã."
+          ],
+          "after": "",
+          "explanation": "Độ tương phản giữa cái ôm và phím ẩn sẽ được camera đọc ngay lập tức."
+        },
+        "sl2": {
+          "before": "Thay vì “Đã lâu rồi trong nhà không có ai vui vẻ”:",
+          "options": [
+            "Những bức ảnh gia đình bụi bặm treo trên tường; dải rõ ràng duy nhất là nơi khung lớn nhất đã được gỡ bỏ.",
+            "Phần lồng tiếng giải thích rằng gia đình đã tan vỡ từ nhiều năm trước.",
+            "Căn phòng có vẻ rất buồn và trống rỗng."
+          ],
+          "after": "",
+          "explanation": "Dấu vết của khung hình bị xóa cho biết về thời gian nghỉ mà không có một lời nào từ người thông báo."
+        },
+        "sl3": {
+          "before": "Thay vì “Cô ấy cực kỳ sợ bị trễ buổi biểu diễn”:",
+          "options": [
+            "Cô cảm thấy lo lắng tột độ và sợ bị trễ.",
+            "Cô kiểm tra móc cài lần thứ ba và bấm đồng hồ bấm giờ trên màn hình điện thoại.",
+            "Cô quyết định rằng cô cần phải nhanh lên."
+          ],
+          "after": "",
+          "explanation": "Hành động thần kinh lặp đi lặp lại thể hiện sự lo lắng chính xác hơn một tính từ."
         }
       }
     }

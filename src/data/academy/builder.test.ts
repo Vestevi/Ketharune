@@ -18,8 +18,8 @@ import {
 } from './types.ts';
 
 describe('Writing Academy Curriculum & Compiler', () => {
-  it('covers all 18 core modules and all 12 writing formats with rich lessons and deep explanations', () => {
-    assert.equal(ALL_CORE_MODULES.length, 18);
+  it('covers all 24 core modules and all 14 writing formats with rich lessons and deep explanations', () => {
+    assert.equal(ALL_CORE_MODULES.length, 24);
     assert.deepEqual(
       ALL_CORE_MODULES.map((m) => m.coreId),
       ALL_CORE_MODULE_IDS,
@@ -33,8 +33,8 @@ describe('Writing Academy Curriculum & Compiler', () => {
     }
 
     const totals = getAllCatalogTotals();
-    assert.equal(totals.totalModules, 30);
-    assert.ok(totals.totalLessons >= 135, `Expected >=135 total catalog lessons, got ${totals.totalLessons}`);
+    assert.equal(totals.totalModules, 38);
+    assert.ok(totals.totalLessons >= 170, `Expected >=170 total catalog lessons, got ${totals.totalLessons}`);
 
     // Verify every single lesson has unique id, sections, coreIdea, deepExplanation, and valid quiz indices
     const seenIds = new Set<string>();
@@ -64,16 +64,16 @@ describe('Writing Academy Curriculum & Compiler', () => {
     }
   });
 
-  it('scales cleanly from express < standard < full_massive (massive has 19 modules and 90+ lessons)', () => {
+  it('scales cleanly from express < standard < full_massive (massive has 25 modules and 110+ lessons)', () => {
     const express = compileCourse(createDefaultConfig('beginner', 'magazine_article', 'express'));
     const standard = compileCourse(createDefaultConfig('beginner', 'magazine_article', 'standard'));
     const massive = compileCourse(createDefaultConfig('beginner', 'magazine_article', 'full_massive'));
 
     assert.ok(express.totalLessons < standard.totalLessons);
     assert.ok(standard.totalLessons < massive.totalLessons);
-    assert.equal(massive.modules.length, 19);
-    assert.ok(massive.totalLessons >= 90, `Expected massive course >= 90 lessons, got ${massive.totalLessons}`);
-    assert.ok(massive.totalMinutes >= 1300, `Expected massive course >= 1300 minutes, got ${massive.totalMinutes}`);
+    assert.equal(massive.modules.length, 25);
+    assert.ok(massive.totalLessons >= 110, `Expected massive course >= 110 lessons, got ${massive.totalLessons}`);
+    assert.ok(massive.totalMinutes >= 1700, `Expected massive course >= 1700 minutes, got ${massive.totalMinutes}`);
 
     // Format master module is included and positioned prominently
     assert.ok(massive.modules.some((m) => m.formatId === 'magazine_article'));

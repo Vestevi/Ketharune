@@ -18,7 +18,9 @@ export type WritingFormatId =
   | 'poetry'
   | 'game_comic'
   | 'blog_media'
-  | 'copy_tech';
+  | 'copy_tech'
+  | 'detective_thriller'
+  | 'interactive_rpg';
 
 export type CourseScopeId = 'express' | 'standard' | 'full_massive' | 'partial' | 'custom';
 
@@ -40,7 +42,13 @@ export type CoreModuleId =
   | 'psychology_subtext'
   | 'tension_suspense'
   | 'genre_tropes'
-  | 'author_craft_career';
+  | 'author_craft_career'
+  | 'narratology_focalization'
+  | 'rhetoric_argumentation'
+  | 'comedy_irony_satire'
+  | 'mystery_clue_craft'
+  | 'poetry_prosody'
+  | 'adaptation_series_craft';
 
 export interface RoleProfile {
   id: AuthorRoleId;
@@ -533,7 +541,23 @@ export const WRITING_FORMATS: FormatProfile[] = [
     category: 'nonfiction',
     subtitle: 'Оффер, JTBD, AIDA/PAS, инфостиль, кейсы, презентации и понятная документация',
     typicalVolume: '100 – 4 000 слов',
-    priorityCoreModules: ['mindset_idea', 'architecture', 'style_clarity', 'syntax_rhythm', 'research_facts', 'editing_5pass', 'packaging_publishing'],
+    priorityCoreModules: ['mindset_idea', 'architecture', 'style_clarity', 'syntax_rhythm', 'rhetoric_argumentation', 'research_facts', 'editing_5pass', 'packaging_publishing'],
+  },
+  {
+    id: 'detective_thriller',
+    title: 'Детектив / Триллер / Саспенс',
+    category: 'fiction',
+    subtitle: 'Честная игра, улики и ложные следы, паутина подозреваемых, допросы, саспенс и разоблачение',
+    typicalVolume: '30 000 – 110 000 слов',
+    priorityCoreModules: ['mindset_idea', 'architecture', 'scene_blocks', 'characters', 'dialogue', 'mystery_clue_craft', 'tension_suspense', 'narratology_focalization', 'psychology_subtext', 'editing_5pass'],
+  },
+  {
+    id: 'interactive_rpg',
+    title: 'Интерактивная история / RPG / Квесты',
+    category: 'drama',
+    subtitle: 'Ветвление и бутылочные горлышки, конечные автоматы, сторителлинг окружением и барки',
+    typicalVolume: '15 000 – 250 000+ слов',
+    priorityCoreModules: ['mindset_idea', 'architecture', 'scene_blocks', 'characters', 'dialogue', 'world_details', 'adaptation_series_craft', 'editing_5pass', 'ketharune_workflow'],
   },
 ];
 
@@ -556,4 +580,10 @@ export const ALL_CORE_MODULE_IDS: CoreModuleId[] = [
   'tension_suspense',
   'genre_tropes',
   'author_craft_career',
+  'narratology_focalization',
+  'rhetoric_argumentation',
+  'comedy_irony_satire',
+  'mystery_clue_craft',
+  'poetry_prosody',
+  'adaptation_series_craft',
 ];

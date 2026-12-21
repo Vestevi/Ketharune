@@ -8,7 +8,7 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 所有项目、设置和音频文件都严格保留在您的计算机或手机上。没有云，没有订阅，也没有遥测。
 
-版本：**v0.1.0** |许可证： **GPL-3.0** |作者：**Vestevi**
+版本：**v0.1.5** |许可证：**GPL-3.0** |作者：**Vestevi**
 
 ## 里面有什么
 
@@ -19,15 +19,18 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 - **时间轴** — 事件年表和带有模板的故事线（三幕结构、英雄之旅、鬼神天结）。
 - **研究** — 字符、位置、项目、来源和带有引文格式的注释的数据库（GOST、APA、MLA、Chicago、BibTeX）。
 - **思维导图** — 具有颜色、撤消/重做历史和导出的关联思维导图。
-- **2D / 3D 知识图** — 数千个节点的高速图（空间哈希网格）、默认保留导入坐标的自定义布局（`.md` YAML、`.canvas`、JSON）、专用多行星系统（无限行星和环、预设、文件夹/文档行星核心、每节点区域分配）、集群、强制、径向和分层布局、选取框选择 (`Shift + Drag`)、使用组拖动撤消/重做、方向箭头、3D 相机预设、3D 鼠标拖动反转切换、PageRank、中心性指标、最短路径和 SVG / PNG / JSON 导出。
+- **通用文件和可见扩展名** — **创建任何格式和扩展名的文件**（20 个格式类别、320 多个内置扩展名以及任意自定义扩展名），具有双向自动检测功能（选择格式会自动选择其最佳扩展名以确保质量和通用兼容性；选择/键入任何扩展名会自动检测其格式）和真正规范有效的二进制启动器（`.docx`、`.xlsx`、`.pptx`、 `.odt`、`.epub`、`.pdf`、`.png`、`.jpg`、`.webp`、`.gif`、`.bmp`、`.ico`、`.wav`、`.mp3`、`.mp4`、`.zip`、`.sqlite`)。 **直接读取Ketharune内的任何文件**：图像/SVG（缩放和旋转）、音频/视频（速度控制）、PDF、Office 和电子书（`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`）、电子表格（`.xlsx`/`.ods`）、SQLite 数据库、档案（`.zip`/`.jar`/`.apk`/`.cbz`），字体（实时样本预览），代码/JSON/CSV/HTML，加上UTF-8文本/魔术字节签名/十六进制和ASCII转储/任意未知二进制文件的可打印字符串。通过操作系统拖放导入，可见扩展清晰地显示在活页夹、选项卡、编辑器、Corkboard、大纲和检查器中。
+- **2D / 3D 知识图** — 数千个节点的高速图（空间哈希网格），**Vault 模式与完整Ketharune 模式**切换（保留导入的 Markdown-vault 链接语义和坐标），手动/平移工具（`H`、`Space`、`Alt+Drag` 或右键拖动），这样您就不会意外拖动节点，具有结构依赖层次结构角色的零重叠 2D 布局(`Root / Hub / Bridge / Branch / Leaf / Isolated`) 和环/层/集群背景、专用多行星系统（无限行星和环、预设、文件夹/文档行星核心、每个节点区域分配）、集群、强制、径向和分层布局、选框框选择 (`Shift + Drag`)、带撤消/重做的组拖动、方向箭头、3D 相机预设、3D 鼠标拖动反转切换、PageRank、中心性指标、最短路径，以及 SVG / PNG / JSON 导出。
 - **数据库和 SQL** — 内置 SQLite 3、可视化模式设计器、SQL 查询控制台、四个视图（`Table`、`Kanban`、`Cards`、`Summary`）、过滤器、排序和 CSV 导出。
 - **分析** — 可读性分数、文本复杂性、对话比、重复、节奏、写作会话统计数据和连胜。
-- **写作学院** — 个性化课程构建器（角色、格式、深度）：30 个模块、138 节课程、61 个术语表、26 个带有针对性补救的测验和考试，以及 32 个带有即时本地评分的实践练习。默认情况下可从主屏幕访问，并可在项目内进行可选切换。
+- **交互式应用程序教程** — 跨 9 个模块的内置 39 步骤指南，实时 TOC 搜索涵盖 Ketharune 的每个功能。
+- **写作学院** — 个性化课程构建器（角色、格式、深度）：38 个模块（24 个核心 + 14 个格式）、170 个课程、85 个术语表、42 个精心策划的测验问题（加上具有针对性补救的动态术语考试）以及 44 个具有即时本地确定性评分的实践练习。默认情况下可从主屏幕访问，并可在项目内进行可选切换。
 - **音乐和环境播放器** — 捆绑 Lofi Hip Hop 播放列表（50 首曲目）、三个 10 分钟的环境录音（雨、咖啡馆、壁炉）、深焦噪音和打字机声音。上传您自己的音乐（MP3、WAV、OGG、FLAC、M4A）、收藏夹、自定义播放列表、上一个队列、±10 秒搜索、3 频段 EQ 预设、带淡出功能的睡眠定时器、百分比音量和可拖动浮动窗口。
 - **本地 AI 共同作者（可选）** — 连接到本地 Ollama（启动时自动检测）、LM Studio、OpenAI、OpenRouter、Groq 或任何 OpenAI 兼容 API。可以手动查看和编辑发送到模型的项目上下文。
 
 ## 外观和字体
 
+- **全液态玻璃 UI 模式** — 可选光学磨砂玻璃界面，涵盖所有 5 种设计和 3 个主题，具有可调节深度/模糊 (25–100%)、5 种折射色调（`Auto`、`Crystal`、`Aurora`、`Warm`、`Prism`）、镜面边缘和微妙的指针反应焦散高光。
 - 5 种不同的 UI 布局（经典、简约、Book Studio、Zen Focus、Cyber​​ Cockpit），具有不同的结构、窗口和播放器设计。
 - 3 种主题（浅色、深色、棕褐色）和 20 种颜色预设。
 - UI 文本、标题和等宽数字/代码的独立字体设置 — 与您的书写字体分开。
@@ -44,19 +47,19 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 ## 出口和进口
 
 - **导出：** DOCX、PDF、EPUB、HTML、Markdown、Fountain、ODT、RTF、LaTeX、FDX (`.fdx`)、手稿存档 (`.scriv`)，以及用于地图、图表和数据库的 CSV、OPML 2.0、SVG、PNG 和 JSON。
-- **导入：** Markdown 文件夹（带有图形坐标保存的`.md` 和`.canvas`）、手稿档案（`.scriv`）、`.json`、`.txt`、`.md`。
+- **导入：**通过 Binder 或拖放操作的任何文件类型/扩展名、Markdown 文件夹（保留所有扩展名、二进制资源、`.canvas` 和图形坐标）、手稿存档 (`.scriv`)、`.json`、`.txt`、`.md`。
 
 ## 安装
 
-预构建的 `v0.1.0` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
+预构建的 `v0.1.5` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
 
 ### Windows（10 / 11，x64）
 
 | 选项 | 文件 | 笔记 |
 |---|---|---|
 | 安装程序（NSIS） | `Ketharune-setup.exe` | 语言选择和现有版本检测 |
-| 安装程序 (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | 标准 Windows 安装程序包 |
-| 便携的 | `Ketharune portable windows 0.1.0/Ketharune.exe` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
+| 安装程序 (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | 标准 Windows 安装程序包 |
+| 便携的 | `Ketharune portable windows 0.1.5/Ketharune.exe` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### 安卓（8.0+）
+### Android（8.0+，已签名的发布 APK）
 
-- `app-arm64-release-unsigned.apk`（最现代的设备）
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk`（x86 平板电脑和模拟器）
-- `app-universal-release-unsigned.apk`（通用APK）
+- `ketharune-0.1.5-arm64-v8a.apk`（最现代的设备）
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk`（x86 平板电脑和模拟器）
+- `ketharune-0.1.5-universal.apk`（通用APK）
 
 ## 键盘快捷键
 

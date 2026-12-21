@@ -8,7 +8,7 @@ Ketharune is a local-first desktop and mobile workspace for writers, screenwrite
 
 All projects, settings, and audio files stay strictly on your computer or phone. No cloud, no subscriptions, and no telemetry.
 
-Version: **v0.1.0** | License: **GPL-3.0** | Author: **Vestevi**
+Version: **v0.1.5** | License: **GPL-3.0** | Author: **Vestevi**
 
 ## What's Inside
 
@@ -19,15 +19,18 @@ Version: **v0.1.0** | License: **GPL-3.0** | Author: **Vestevi**
 - **Timeline** — event chronology and story arcs with templates (Three-Act Structure, Hero's Journey, Kishōtenketsu).
 - **Research** — database of characters, locations, items, sources, and notes with citation formatting (GOST, APA, MLA, Chicago, BibTeX).
 - **Mind Map** — associative idea maps with colors, undo/redo history, and export.
-- **2D / 3D Knowledge Graph** — high-speed graph for thousands of nodes (spatial hash grid), custom layout by default preserving imported coordinates (`.md` YAML, `.canvas`, JSON), dedicated multi-planet system (unlimited planets and rings, presets, folder/document planet cores, per-node zone assignment), clustered, force, radial, and hierarchical layouts, marquee box selection (`Shift + Drag`), group dragging with undo/redo, directional arrows, 3D camera presets, 3D mouse-drag invert toggle, PageRank, centrality metrics, shortest path, and SVG / PNG / JSON export.
+- **Universal Files & Visible Extensions** — **create files of any format and extension** (20 format categories, 320+ built-in extensions plus arbitrary custom extensions) with bidirectional auto-detection (picking a format auto-selects its optimal extension for quality and universal compatibility; picking/typing any extension auto-detects its format) and genuine spec-valid binary starters (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp4`, `.zip`, `.sqlite`). **Read any file right inside Ketharune**: images/SVG (zoom & rotate), audio/video (speed control), PDF, Office & E-Books (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), spreadsheets (`.xlsx`/`.ods`), SQLite databases, archives (`.zip`/`.jar`/`.apk`/`.cbz`), fonts (live specimen preview), code/JSON/CSV/HTML, plus UTF-8 text / magic-byte signature / Hex & ASCII dump / printable strings for arbitrary unknown binaries. Visible extensions appear cleanly across the Binder, tabs, editor, Corkboard, Outline, and Inspector, with OS drag-and-drop import.
+- **2D / 3D Knowledge Graph** — high-speed graph for thousands of nodes (spatial hash grid), **Vault Mode vs Full Ketharune Mode** toggle (preserving imported Markdown-vault link semantics and coordinates), Hand/Pan tool (`H`, `Space`, `Alt+Drag`, or Right-drag) so you never accidentally drag nodes, zero-overlap 2D layouts with structural dependency hierarchy roles (`Root / Hub / Bridge / Branch / Leaf / Isolated`) and ring/tier/cluster backdrops, dedicated multi-planet system (unlimited planets and rings, presets, folder/document planet cores, per-node zone assignment), clustered, force, radial, and hierarchical layouts, marquee box selection (`Shift + Drag`), group dragging with undo/redo, directional arrows, 3D camera presets, 3D mouse-drag invert toggle, PageRank, centrality metrics, shortest path, and SVG / PNG / JSON export.
 - **Database & SQL** — built-in SQLite 3, visual schema designer, SQL query console, four views (`Table`, `Kanban`, `Cards`, `Summary`), filters, sorting, and CSV export.
 - **Analytics** — readability scores, text complexity, dialogue ratio, repetitions, pacing, writing session stats, and streaks.
-- **Writing Academy** — personalized course builder (role, format, depth): 30 modules, 138 lessons, 61 glossary terms, 26 quizzes and exams with targeted remediation, and 32 practical exercises with instant local grading. Accessible from the home screen by default, with an optional toggle inside projects.
+- **Interactive App Tutorial** — built-in 39-step guide across 9 modules with live TOC search covering every feature of Ketharune.
+- **Writing Academy** — personalized course builder (role, format, depth): 38 modules (24 core + 14 format), 170 lessons, 85 glossary terms, 42 curated quiz questions (plus dynamic terminology exams with targeted remediation), and 44 practical exercises with instant local deterministic grading. Accessible from the home screen by default, with an optional toggle inside projects.
 - **Music & Ambient Player** — bundled Lofi Hip Hop playlist (50 tracks), three 10-minute ambient recordings (rain, cafe, fireplace), deep focus noise, and typewriter sounds. Upload your own music (MP3, WAV, OGG, FLAC, M4A), favorites, custom playlists, Up Next queue, ±10s seek, 3-band EQ presets, sleep timer with fade-out, percentage volume, and a draggable floating window.
 - **Local AI Co-Author (optional)** — connects to local Ollama (auto-detected on startup), LM Studio, OpenAI, OpenRouter, Groq, or any OpenAI-compatible API. The project context sent to the model can be viewed and edited manually.
 
 ## Appearance & Fonts
 
+- **Full Liquid Glass UI mode** — optional optical frosted-glass interface across all 5 designs and 3 themes with adjustable depth/blur (25–100%), 5 refraction tints (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), specular rims, and subtle pointer-reactive caustic highlights.
 - 5 distinct UI layouts (Classic, Minimal, Book Studio, Zen Focus, Cyber Cockpit) with different structures, windows, and player designs.
 - 3 themes (light, dark, sepia) and 20 color presets.
 - Independent font settings for UI text, headings, and monospace numbers/code — separate from your writing font.
@@ -44,19 +47,19 @@ Interface, backend messages, templates, and the Writing Academy are translated i
 ## Export & Import
 
 - **Export:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), manuscript archive (`.scriv`), plus CSV, OPML 2.0, SVG, PNG, and JSON for maps, graph, and database.
-- **Import:** Markdown folders (`.md` with graph coordinate preservation and `.canvas`), manuscript archives (`.scriv`), `.json`, `.txt`, `.md`.
+- **Import:** any file type/extension via Binder or drag-and-drop, Markdown folders (preserving all extensions, binary assets, `.canvas`, and graph coordinates), manuscript archives (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## Installation
 
-Prebuilt `v0.1.0` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
+Prebuilt `v0.1.5` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ### Windows (10 / 11, x64)
 
 | Option | File | Notes |
 |---|---|---|
 | Installer (NSIS) | `Ketharune-setup.exe` | Language selection and existing-version detection |
-| Installer (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standard Windows Installer package |
-| Portable | `Ketharune portable windows 0.1.0/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
+| Installer (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standard Windows Installer package |
+| Portable | `Ketharune portable windows 0.1.5/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Packages are built by [linux-build.yml](.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, signed release APKs)
 
-- `app-arm64-release-unsigned.apk` (most modern devices)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 tablets and emulators)
-- `app-universal-release-unsigned.apk` (universal APK)
+- `ketharune-0.1.5-arm64-v8a.apk` (most modern devices)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 tablets and emulators)
+- `ketharune-0.1.5-universal.apk` (universal APK)
 
 ## Keyboard Shortcuts
 

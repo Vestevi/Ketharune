@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { X, Settings as SettingsIcon, Type, BarChart3, Download, Cpu, RotateCcw, LayoutGrid, Brain, RefreshCw, CheckCircle2, Palette, GraduationCap, Upload, BookOpen, Feather, Terminal, Code2, Wifi, WifiOff, Loader2, AlertTriangle, Wand2, BookmarkPlus, Trash2 } from 'lucide-react';
+import { X, Settings as SettingsIcon, Type, BarChart3, Download, Cpu, RotateCcw, LayoutGrid, Brain, RefreshCw, CheckCircle2, Palette, GraduationCap, Upload, BookOpen, Feather, Terminal, Code2, Wifi, WifiOff, Loader2, AlertTriangle, Wand2, BookmarkPlus, Trash2, Sparkles } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { LANGUAGES, t, trBackend, type Language } from '../i18n';
 import { showAlert, showConfirm } from '../utils/dialog';
 import {
-  ACCENT_PRESETS, BG_PATTERN_OPTIONS, SEPIA_ACCENT_PRESETS, STUDIO_THEME_PRESETS,
+  ACCENT_PRESETS, BG_PATTERN_OPTIONS, LIQUID_GLASS_TINTS, SEPIA_ACCENT_PRESETS, STUDIO_THEME_PRESETS,
   contrastFgForBg, contrastRatio, generateHarmoniousPalette,
   loadCustomizationProfiles, saveCustomizationProfiles,
   type AnimationSpeed, type BgPattern, type EditorPageStyle, type EditorTextAlign,
-  type SavedCustomizationProfile, type ScrollbarStyle, type SidebarPosition,
+  type LiquidGlassTint, type SavedCustomizationProfile, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
 import {
@@ -148,6 +148,9 @@ export function SettingsDialog({ onClose }: Props) {
         editorPaddingX: s.editorPaddingX,
         animationSpeed: s.animationSpeed,
         contrastBoost: s.contrastBoost,
+        liquidGlass: s.liquidGlass,
+        liquidGlassStrength: s.liquidGlassStrength,
+        liquidGlassTint: s.liquidGlassTint,
         editorFont: s.editorFont,
         editorFontSize: s.editorFontSize,
         lineHeight: s.lineHeight,
@@ -214,6 +217,9 @@ export function SettingsDialog({ onClose }: Props) {
       editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed,
       contrastBoost: s.contrastBoost,
+      liquidGlass: s.liquidGlass,
+      liquidGlassStrength: s.liquidGlassStrength,
+      liquidGlassTint: s.liquidGlassTint,
       customCss: s.customCss,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -237,9 +243,10 @@ export function SettingsDialog({ onClose }: Props) {
         for (const k of ['accent', 'customBg', 'customSurface', 'customBorder', 'customFg', 'customEditorBg', 'customSelection', 'customCaret', 'customHeadingColor', 'uiFont', 'headingFont', 'monoFont', 'customCss']) {
           if (typeof parsed[k] === 'string') next[k] = parsed[k];
         }
-        for (const k of ['uiScale', 'appBgOpacity', 'appBgBlur', 'bgPatternOpacity', 'editorLetterSpacing', 'editorParagraphSpacing', 'editorPaddingX']) {
+        for (const k of ['uiScale', 'appBgOpacity', 'appBgBlur', 'bgPatternOpacity', 'editorLetterSpacing', 'editorParagraphSpacing', 'editorPaddingX', 'liquidGlassStrength']) {
           if (typeof parsed[k] === 'number' && Number.isFinite(parsed[k])) next[k] = parsed[k];
         }
+        if (LIQUID_GLASS_TINTS.includes(parsed.liquidGlassTint)) next.liquidGlassTint = parsed.liquidGlassTint;
         if (BG_PATTERN_OPTIONS.includes(parsed.bgPattern)) next.bgPattern = parsed.bgPattern;
         if (['left', 'justify'].includes(parsed.editorTextAlign)) next.editorTextAlign = parsed.editorTextAlign;
         if (['off', 'fast', 'normal', 'smooth'].includes(parsed.animationSpeed)) next.animationSpeed = parsed.animationSpeed;
@@ -250,7 +257,7 @@ export function SettingsDialog({ onClose }: Props) {
         if (['compact', 'comfortable', 'spacious'].includes(parsed.density)) next.density = parsed.density;
         if (['left', 'right'].includes(parsed.sidebarPosition)) next.sidebarPosition = parsed.sidebarPosition;
         if (['seamless', 'paper', 'framed'].includes(parsed.editorPageStyle)) next.editorPageStyle = parsed.editorPageStyle;
-        for (const k of ['showViewLabels', 'showStatusBar', 'showBreadcrumbs', 'showQuickActions', 'showWordGoalInBar', 'editorParagraphIndent', 'contrastBoost']) {
+        for (const k of ['showViewLabels', 'showStatusBar', 'showBreadcrumbs', 'showQuickActions', 'showWordGoalInBar', 'editorParagraphIndent', 'contrastBoost', 'liquidGlass']) {
           if (typeof parsed[k] === 'boolean') next[k] = parsed[k];
         }
         s.updateSettings(next);
@@ -336,7 +343,7 @@ export function SettingsDialog({ onClose }: Props) {
             <SettingsIcon className={`text-accent dark:text-dark-accent ${s.design === 'cyber' ? 'w-5 h-5' : 'w-6 h-6'}`} />
             <h2 className={s.design === 'cyber' ? 'text-base font-bold' : s.design === 'studio' ? 'text-2xl font-bold' : 'text-xl font-semibold'}>
               {s.design === 'cyber'
-                ? `[ ${t(s.language, 'Настройки и кастомизация')} // v0.1.0 ]`
+                ? `[ ${t(s.language, 'Настройки и кастомизация')} // v0.1.5 ]`
                 : t(s.language, 'Настройки и кастомизация')}
             </h2>
           </div>
@@ -594,6 +601,80 @@ export function SettingsDialog({ onClose }: Props) {
                   <div className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary mt-2">
                     {t(s.language, 'Мгновенное переключение, данные и настройки не затрагиваются.')}
                   </div>
+                </div>
+
+                {/* 1B. FULL LIQUID GLASS MODE */}
+                <div className="py-3 border-b border-border-light dark:border-dark-border space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+                        <Sparkles className="w-4 h-4 text-accent dark:text-dark-accent" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold">{t(s.language, 'Liquid Glass (Жидкое стекло)')}</div>
+                        <div className="text-xs text-ink-secondary dark:text-dark-text-secondary">
+                          {t(s.language, 'Полупрозрачный жидкий интерфейс с преломлением, бликами и матовыми панелями во всём приложении')}
+                        </div>
+                      </div>
+                    </div>
+                    <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                      <input
+                        type="checkbox"
+                        className="sr-only peer"
+                        checked={s.liquidGlass}
+                        onChange={(e) => s.updateSettings({ liquidGlass: e.target.checked })}
+                      />
+                      <div className="w-11 h-6 bg-border-light dark:bg-dark-border rounded-full peer peer-checked:bg-accent transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-transform peer-checked:after:translate-x-5" />
+                    </label>
+                  </div>
+
+                  {s.liquidGlass && (
+                    <div className="p-3 rounded-xl border border-border-light dark:border-dark-border bg-paper-surface/60 dark:bg-dark-surface/60 space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-xs font-medium">{t(s.language, 'Глубина и размытие стекла')}</span>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="range"
+                            min={0.25}
+                            max={1}
+                            step={0.05}
+                            value={s.liquidGlassStrength}
+                            onChange={(e) => s.updateSettings({ liquidGlassStrength: parseFloat(e.target.value) })}
+                            className="w-32"
+                          />
+                          <span className="text-xs font-mono tabular-nums w-9 text-right">{Math.round(s.liquidGlassStrength * 100)}%</span>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <span className="text-xs font-medium block">{t(s.language, 'Оттенок преломления')}</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {([
+                            ['auto', 'Авто'],
+                            ['crystal', 'Кристалл'],
+                            ['aurora', 'Аврора'],
+                            ['warm', 'Тёплый'],
+                            ['prism', 'Призма'],
+                          ] as Array<[LiquidGlassTint, string]>).map(([tintId, label]) => {
+                            const active = s.liquidGlassTint === tintId;
+                            return (
+                              <button
+                                key={tintId}
+                                type="button"
+                                onClick={() => s.updateSettings({ liquidGlassTint: tintId })}
+                                className={`px-2.5 py-1 rounded-lg border text-xs transition-all ${
+                                  active
+                                    ? 'bg-accent text-white border-accent font-semibold shadow-sm'
+                                    : 'border-border-light dark:border-dark-border hover:border-accent/50'
+                                }`}
+                              >
+                                {t(s.language, label)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* 2. ONE-CLICK MOOD PRESETS (20 themes) + SMART PALETTE GENERATOR */}

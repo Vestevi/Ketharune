@@ -346,6 +346,10 @@ pub fn delete_project(dir: &Path, id: &str) -> Result<(), String> {
                 let _ = fs::remove_dir_all(&dbs);
             }
         }
+        let assets = dir.join(format!("{id}_assets"));
+        if assets.exists() {
+            let _ = fs::remove_dir_all(&assets);
+        }
         let sessions_dir = dir.join("sessions");
         if let Ok(entries) = fs::read_dir(&sessions_dir) {
             for entry in entries.flatten() {
@@ -511,6 +515,206 @@ pub fn load_timeline(dir: &Path, project_id: &str) -> Result<Vec<TimelineEvent>,
 
     let bytes = fs::read(&path).map_err(|err| err.to_string())?;
     serde_json::from_slice(&bytes).map_err(|err| format!("Ошибка чтения временной шкалы: {err}"))
+}
+
+pub fn project_assets_dir(dir: &Path, project_id: &str) -> Result<PathBuf, String> {
+    safe_id(project_id)?;
+    let out = dir.join(format!("{project_id}_assets"));
+    fs::create_dir_all(&out).map_err(|err| err.to_string())?;
+    Ok(out)
+}
+
+fn sanitize_asset_name(name: &str) -> String {
+    let base = Path::new(name)
+        .file_name()
+        .map(|s| s.to_string_lossy().to_string())
+        .unwrap_or_else(|| "asset.bin".to_string());
+    let cleaned: String = base
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let trimmed = cleaned.trim_matches('.').to_string();
+    if trimmed.is_empty() || trimmed == "." || trimmed == ".." {
+        "asset.bin".to_string()
+    } else if trimmed.len() > 140 {
+        let ext = Path::new(&trimmed)
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("");
+        if ext.is_empty() {
+            trimmed.chars().take(120).collect()
+        } else {
+            let stem: String = trimmed.chars().take(100).collect();
+            format!("{stem}.{ext}")
+        }
+    } else {
+        trimmed
+    }
+}
+
+pub fn resolve_asset_full_path(
+    dir: &Path,
+    project_id: &str,
+    asset_path: &str,
+) -> Result<PathBuf, String> {
+    safe_id(project_id)?;
+    if asset_path.is_empty()
+        || asset_path.contains("..")
+        || asset_path.contains('/')
+        || asset_path.contains('\\')
+    {
+        return Err("Некорректный путь к файлу проекта.".into());
+    }
+    let assets_dir = dir.join(format!("{project_id}_assets"));
+    Ok(assets_dir.join(asset_path))
+}
+
+fn unique_asset_filename(assets_dir: &Path, preferred: &str) -> String {
+    let safe = sanitize_asset_name(preferred);
+    if !assets_dir.join(&safe).exists() {
+        return safe;
+    }
+    let p = Path::new(&safe);
+    let stem = p
+        .file_stem()
+        .map(|s| s.to_string_lossy().to_string())
+        .unwrap_or_else(|| "asset".into());
+    let ext = p
+        .extension()
+        .map(|s| format!(".{}", s.to_string_lossy()))
+        .unwrap_or_default();
+    let seq = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+    format!("{stem}_{seq}{ext}")
+}
+
+pub fn store_asset_bytes(
+    dir: &Path,
+    project_id: &str,
+    preferred_name: &str,
+    bytes: &[u8],
+) -> Result<String, String> {
+    let assets_dir = project_assets_dir(dir, project_id)?;
+    let fname = unique_asset_filename(&assets_dir, preferred_name);
+    let dest = assets_dir.join(&fname);
+    atomic_write(&dest, bytes)?;
+    Ok(fname)
+}
+
+pub fn copy_asset_file(
+    dir: &Path,
+    project_id: &str,
+    src_path: &Path,
+    preferred_name: &str,
+) -> Result<(String, u64), String> {
+    let assets_dir = project_assets_dir(dir, project_id)?;
+    let fname = unique_asset_filename(&assets_dir, preferred_name);
+    let dest = assets_dir.join(&fname);
+    let copied = fs::copy(src_path, &dest).map_err(|err| format!("Ошибка копирования файла: {err}"))?;
+    Ok((fname, copied))
+}
+
+pub fn read_asset_bytes(dir: &Path, project_id: &str, asset_path: &str) -> Result<Vec<u8>, String> {
+    let full = resolve_asset_full_path(dir, project_id, asset_path)?;
+    let meta = fs::metadata(&full).map_err(|_| "Файл проекта не найден на диске.".to_string())?;
+    const MAX_ASSET_BYTES: u64 = 128 * 1024 * 1024;
+    if meta.len() > MAX_ASSET_BYTES {
+        return Err("Файл слишком большой для встроенного предпросмотра (откройте его в системном приложении).".into());
+    }
+    fs::read(&full).map_err(|err| err.to_string())
+}
+
+pub fn export_asset_file(
+    dir: &Path,
+    project_id: &str,
+    asset_path: &str,
+    dest_path: &str,
+) -> Result<(), String> {
+    let full = resolve_asset_full_path(dir, project_id, asset_path)?;
+    if !full.is_file() {
+        return Err("Файл проекта не найден на диске.".into());
+    }
+    fs::copy(&full, dest_path).map_err(|err| format!("Ошибка сохранения копии: {err}"))?;
+    Ok(())
+}
+
+pub fn delete_asset_file(dir: &Path, project_id: &str, asset_path: &str) -> Result<(), String> {
+    let full = resolve_asset_full_path(dir, project_id, asset_path)?;
+    if full.is_file() {
+        fs::remove_file(&full).map_err(|err| err.to_string())?;
+    }
+    Ok(())
+}
+
+pub fn base64_encode(input: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity((input.len() + 2) / 3 * 4);
+    let mut i = 0;
+    while i < input.len() {
+        let b0 = input[i] as u32;
+        let b1 = if i + 1 < input.len() { input[i + 1] as u32 } else { 0 };
+        let b2 = if i + 2 < input.len() { input[i + 2] as u32 } else { 0 };
+        let triple = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[((triple >> 18) & 0x3F) as usize] as char);
+        out.push(TABLE[((triple >> 12) & 0x3F) as usize] as char);
+        if i + 1 < input.len() {
+            out.push(TABLE[((triple >> 6) & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        if i + 2 < input.len() {
+            out.push(TABLE[(triple & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        i += 3;
+    }
+    out
+}
+
+pub fn base64_decode(input: &str) -> Result<Vec<u8>, String> {
+    fn val(b: u8) -> Option<u32> {
+        match b {
+            b'A'..=b'Z' => Some((b - b'A') as u32),
+            b'a'..=b'z' => Some((b - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((b - b'0' + 52) as u32),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            _ => None,
+        }
+    }
+    let clean: Vec<u8> = input
+        .bytes()
+        .filter(|b| !b.is_ascii_whitespace())
+        .collect();
+    if clean.len() % 4 != 0 {
+        return Err("Некорректные base64 данные.".into());
+    }
+    let mut out = Vec::with_capacity(clean.len() / 4 * 3);
+    let mut i = 0;
+    while i < clean.len() {
+        let a = val(clean[i]).ok_or("Некорректный символ base64.")?;
+        let b = val(clean[i + 1]).ok_or("Некорректный символ base64.")?;
+        let pad2 = clean[i + 2] == b'=';
+        let pad3 = clean[i + 3] == b'=';
+        let c = if pad2 { 0 } else { val(clean[i + 2]).ok_or("Некорректный символ base64.")? };
+        let d = if pad3 { 0 } else { val(clean[i + 3]).ok_or("Некорректный символ base64.")? };
+        let triple = (a << 18) | (b << 12) | (c << 6) | d;
+        out.push(((triple >> 16) & 0xFF) as u8);
+        if !pad2 {
+            out.push(((triple >> 8) & 0xFF) as u8);
+        }
+        if !pad3 {
+            out.push((triple & 0xFF) as u8);
+        }
+        i += 4;
+    }
+    Ok(out)
 }
 
 #[cfg(test)]

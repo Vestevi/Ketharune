@@ -91,6 +91,16 @@
       "subtitle": "Dramatik çatışma, konuşma ritmi, sahne yönlendirmeleri, mekan birliği ve alt metin",
       "title": "Sahne Oyunu / Tiyatro Draması",
       "typicalVolume": "25 – 80 sayfa"
+    },
+    "detective_thriller": {
+      "title": "Dedektif / Gerilim / Gerilim",
+      "subtitle": "Adil oyun, ipuçları ve sahte ipuçları, şüpheli ağı, sorgulamalar, gerilim ve ifşa",
+      "typicalVolume": "30.000 – 110.000 kelime"
+    },
+    "interactive_rpg": {
+      "title": "İnteraktif hikaye / RPG / Görevler",
+      "subtitle": "Dallanma ve darboğazlar, sonlu durum makineleri, çevresel hikaye anlatımı ve mavnalar",
+      "typicalVolume": "15.000 – 250.000+ kelime"
     }
   },
   "scopes": {
@@ -107,10 +117,10 @@
       "title": "Hızlı Başlangıç"
     },
     "full_massive": {
-      "title": "Tam Kurs",
+      "title": "Tam kurs",
       "badge": "Maksimum",
-      "subtitle": "Zanaatın en kapsamlı ansiklopedisi: 18 modülün tamamı artı en ince ayrıntısına kadar derinlemesine format uzmanlık kursu",
-      "description": "19 modülün tamamı, maksimum derinlik, bölüm ve sözlük sınavları, genişletilmiş dökümler ve uygulamalı pratik."
+      "subtitle": "En eksiksiz el sanatları ansiklopedisi: 24 modülün tümü + en küçük ayrıntısına kadar özel bir kurs formatı",
+      "description": "25 modülün tamamı, maksimum derinlik, bölümlere ve terimlere göre testler, yoğun analiz ve uygulama."
     },
     "partial": {
       "badge": "Modüler",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Modül 19. Anlatıbilim, odaklanma ve anlatım",
+      "subtitle": "Gerard Genette'in tam aparatı: kim konuşuyor, hikayenin seviyelerinin nasıl düzenlendiğini kim görüyor, konuşmayı ve zamanı uygunsuz bir şekilde yönlendiriyor",
+      "badge": "Anlatıbilim",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Diegetic seviyeler: ekstra, intra ve metadiegesis",
+          "summary": "Okuyucunun yönünü kaybetmemesi için bir hikayeyi bir hikayenin içine (çerçeve hikaye, günlükler, dünya içindeki efsaneler) güvenli bir şekilde nasıl yerleştirebiliriz?",
+          "coreIdea": {
+            "idea": "Hikâye anlatımının düzeyi, anlatıcının tanımlanan dünyanın dışında mı (extradiegetic), bir karakter olarak onun içinde mi (intradiegetic) yoksa gömülü bir hikaye mi anlattığını (metadiegetic) belirler.",
+            "whyThisWay": "Düzeylerin net sınırları derinlik ve stereoskopiklik sağlar; okuyucu her katmanı kimin hafızasının veya prizmasının renklendirdiğini anlar.",
+            "whyNotOther": "Açık giriş ve çıkış işaretleri olmayan seviyelerin karıştırılmasıyla, okuyucunun kimin konuştuğu ve ana olay örgüsünde hangi olayın gerçek olduğu konusunda kafası karışır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Diegetic seviyeler iç içe geçmiş bir oyuncak bebeğe veya tarayıcı penceresine benzer: harici bir yazar çerçevesi (pencere) vardır, içinde kahraman ateşin etrafında bir hikaye anlatır (sekme) ve bu hikayede eski bir efsane duyulur (açılır pencere).",
+            "stepByStep": [
+              "Temel çizgiyi düzeltin (ana hikayeyi kim anlatıyor ve zamanın hangi noktasında bulunuyorlar).",
+              "Gömülü hikayenin girişinde net bir geçiş yapın: anlatıcının hareketi, paragraf girintisi, ritimde veya fiil zamanında bir değişiklik.",
+              "Alt katmanın işlevine dikkat edin: geçmişi açıklar, ana temayı aynada yansıtır veya beklentileri karıştırır.",
+              "Çıkışta, okuyucuyu kısa bir fiziksel ayrıntıyla (\"yanmış kütük küle dönüştü\") dış çerçeveye geri getirdiğinizden emin olun."
+            ],
+            "selfDiagnostic": "Bölümde, bir anıya, mektuba veya başka birinin hikayesine olan her geçişi renkli çizgilerle işaretleyin: eğer okuyucu kimin konuştuğunu anlamak için bir paragrafı yeniden okumak zorunda kalırsa, çizgi bulanıklaşır.",
+            "quickDrill": "150 kelimelik bir mini sahne yazın: iki kişi treni bekliyor (dış çerçeve), biri çocukluklarından bir olayı anlatıyor (iç içe geçmiş düzey) ve istasyon düdüğünün keskin sesi onları geri getiriyor."
+          },
+          "sections": [
+            {
+              "heading": "Gerard Genette'e göre üç seviye",
+              "body": [
+                "Diegesis (tarihin uzay-zamansal dünyasının bütünlüğü) kavramı, sesin nereden geldiğini doğru bir şekilde ayırt etmemizi sağlar:"
+              ],
+              "bullets": [
+                "Ekstra-öykü düzeyi: ana öykünün çerçevesi dışındaki birincil anlatıcı (okuyucuya hitap eden klasik yazarın sesi veya günlüğü).",
+                "İntradiegetic (diegetic) düzey: Dünyanın kendi içindeki anlatıcı, bir hikayeyi başka bir karakterle paylaşan bir karakterdir.",
+                "Metadiegetik (hipodiegetik) düzey: Hikaye içinde hikaye (kahramanın hikayesi içindeki benzetme, rüya, arşiv belgesi)."
+              ]
+            },
+            {
+              "heading": "Çerçeve efekti",
+              "body": [
+                "İç içe geçmiş bir hikaye neredeyse hiçbir zaman basit bir şekilde anlatımın kopyası olmamalıdır. Güçlü bir iç içe geçmiş hikaye ya anlatıcının konumuyla tartışır (tematik kontrpuan) ya da doğrudan temel sahnede dinleyiciler arasındaki ilişkiyi değiştirir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bulanık geçiş ve temiz kare dönüşü",
+              "before": "Peter, büyükbabasının eski değirmen hakkında nasıl konuştuğunu hatırladı ve bir zamanlar oğlunu kaybeden bir demirci yaşadı, sonra büyükbaba sustu ve kar fırtınası yoğunlaştı.",
+              "after": "Peter, \"Büyükbabam değirmene gelmedi\" dedi. Bir kibrit çıkardı ve yavaşça ikiye böldü. \"Dedi ki: 1947 kışında bir demircinin oğlu buzun altına girdi. Nehir uzun süredir sularda olmamasına rağmen tekerlek hala gıcırdıyor diyorlar. Kibrit çatladı. Arabanın penceresinin dışında kaplin gerçekten gıcırdadı.",
+              "why": "Seviyedeki değişiklik işaret, kibritle yapılan hareket ve arabaya geri dönerken sesin yankılanmasıyla vurgulanır; katmanlar birbirine yapışmaz."
+            }
+          ],
+          "mistakes": [
+            "Ana çerçeveye dinleyicinin tepkisi olmadan üç sayfalık bir açıklama ekleyin.",
+            "İç içe geçmiş bir hikayeden çıkarken fiil zamanını kaybedin."
+          ],
+          "cheatsheet": [
+            "Extradiegesis - dış hikaye; intradiegesis - kahraman dünyanın içinde anlatır; metadiegesis - tarih içinde tarih.",
+            "Her seviye geçişi, girişte net bir sinyal ve çıkışta bir armatür gerektirir."
+          ],
+          "checklist": [
+            "Bölümün her bölümünün hangi anlatım düzeyinde gerçekleştiğini biliyorum",
+            "İç içe geçmiş bir öyküye giriş ve çıkış, bir ritim veya fiziksel ayrıntıyla işaretlenir",
+            "İç içe geçmiş anlatım, temel sahnedeki karakterlerin ilişkilerini etkiler"
+          ],
+          "exercise": {
+            "title": "Çift dipli bir hikaye",
+            "prompt": "Bir karakterin kendi suçluluğunu örtbas etmek için başka birinin kısa öyküsünü anlattığı bir sahne (200-300 kelime) yazın."
+          },
+          "quiz": {
+            "question": "Anlatı biliminde, bir karakterin diğerine ana olay örgüsü içinde anlattığı öyküye ne ad verilir?",
+            "options": [
+              "Sıfır odaklama",
+              "Hikaye anlatımının metadiegetic (yuvalanmış) seviyesi",
+              "Sözdizimsel paralellik"
+            ],
+            "explanation": "Bir karakterin halihazırda devam eden öyküsünün içine yerleştirilmiş bir öykü, metadiegetik (hipodiegetik) düzeye aittir."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Odaklanma: “Kim konuşuyor” ve “Kim görüyor” arasındaki fark",
+          "summary": "Üç Genette odaklama modu - sıfır (her şeyi bilen), dahili (kahramanın gözüyle) ve harici (dışarıdan kamera) - ve görev için optik seçimi.",
+          "coreIdea": {
+            "idea": "Ses (konuşan: 1. veya 3. kişi) ve odaklanma (gerçekleri algılayan ve bilen) iki bağımsız anahtardır.",
+            "whyThisWay": "Sesi ve algılama noktasını ayırarak, \"aklını başından almaktan\" kaçınır ve okuyucunun ne kadar sır bildiğini doğru bir şekilde ölçersiniz.",
+            "whyNotOther": "Yazar paragraf ortasında herhangi bir karakterin düşüncelerine bakma hakkını 3. şahısla karıştırdığında varlık yanılsaması çöker ve gerilim ortadan kalkar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ses, kulaklıktaki hoparlördür ve odaklama, kamera merceğidir. Spiker \"o\" (3. kişi) diyebilir, ancak kamera bir karakterin omzuna sıkı bir şekilde tutturulmuştur ve yalnızca onun görebildiğini görür.",
+            "stepByStep": [
+              "Bölümün sözleşmesini belirleyin: sıfır (her şeyi bilen daha fazla kahraman bilir), dahili (bir kahramanın bilgisine eşit) veya harici (kamera daha az kahraman tanır).",
+              "Dahili odaklama modunda bir alt tür seçin: sabit (kitabın tamamı için bir kahraman), değişken (bölümler boyunca farklı kahramanlar) veya çoklu (birkaç kahramanın gözünden bir olay).",
+              "Odak karakterin o anda göremediği, duyamadığı veya bilemediği bilgilerin üzerini çizin (örneğin, ayna olmadan kendi gözlerinin rengi).",
+              "Anahtarlama ritmini kontrol edin: değişken odaklamada, algı taşıyıcısını yalnızca net bir ayırıcıya veya yeni bir bölüme göre değiştirin."
+            ],
+            "selfDiagnostic": "Tek bir sahnede tüm bilgi ve duyum fiillerinin (“anlaşıldı”, “hissedildi”, “düşünüldü”) altını çizin. Bir paragrafta iki farklı karaktere aitse istemsiz bir “kafa sıçraması” meydana geliyordu.",
+            "quickDrill": "Aynı anı - bir kişi bir kafeye girer ve başkasının şemsiyesini alır - iki versiyonda tanımlayın: kesinlikle dış odaklanma (yalnızca kamera) ve iç (şemsiyenin kafası karışmış sahibinin gözünden)."
+          },
+          "sections": [
+            {
+              "heading": "Üç tür odaklanma",
+              "body": [
+                "Anlatıcının kahramana ilişkin bilgi hacmine göre bölünmesi:"
+              ],
+              "bullets": [
+                "Sıfır Odaklanma (Anlatıcı > Kahraman): Klasik her şeyi bilme; geçmiş ve gelecek tüm insanların amaçlarını bilir.",
+                "İç Odaklanma (Anlatıcı = Kahraman): Algılama, kahramanın bilinciyle sınırlıdır - sabit, değişken veya çoklu.",
+                "Dış odaklama (Anlatıcı < Kahraman): nesnel \"kamera\"; düşüncelere erişmeden yalnızca eylemleri, duruşları ve kelimeleri kaydeder."
+              ]
+            },
+            {
+              "heading": "Hangi optikler ne zaman daha güçlüdür?",
+              "body": [
+                "İçsel odaklanma maksimum empatiye yol açar ve gizemli bir dedektif için uygundur (okuyucu da dedektifle birlikte hatalar yapar). Dışa odaklanma, ölçülü düzyazı ve bir eylemin kendi adına konuşması gereken sahneler için idealdir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kafa atlama vs saf iç odaklanma",
+              "before": "Mark, Alice'in her şeyi affettiğinden emin olarak anahtarı masanın üzerine koydu. Ancak Alice zaten şafak vakti gizlice ayrılmaya karar vermişti ve bu anahtardan nefret ediyordu.",
+              "after": "Mark anahtarı masanın üzerine koydu. Alice metale bile bakmadı; sadece daha önce koridorda görmediği seyahat çantasının fermuarını dikkatlice çekti.",
+              "why": "Kesinlikle Mark'ın gözünde kalıyoruz, ancak okuyucu rahatsız edici sonucu çantadan doğrudan bir açıklamadan daha doğru bir şekilde okuyor."
+            }
+          ],
+          "mistakes": [
+            "Diyalogun ortasında başka birinin kafasından muhatabın kafasına rastgele atlar.",
+            "Odak karakterin kendi yüz ifadesini sanki kendisini dışarıdan görüyormuş gibi tanımlayın."
+          ],
+          "cheatsheet": [
+            "Sıfır: anlatıcı daha fazlasını biliyor. Dahili: aynı. Harici: daha küçük (yalnızca kamera).",
+            "Sahne veya bölüm sınırında dahili odaklamayı değiştirin."
+          ],
+          "checklist": [
+            "Her sahnede tam olarak bir odaklama modu seçilmiştir",
+            "Bir paragrafta düşünceler yalnızca tek bir odak karaktere aittir.",
+            "Seçilen kahramanın fiziksel görüş açısını tek bir ayrıntı bile bozmuyor"
+          ],
+          "exercise": {
+            "title": "Mercek testi",
+            "prompt": "Diyaloglarınızdan herhangi birini (150-250 kelime) dış odaklamayla yeniden yazın - tüm düşünce ve duygu fiillerini kaldırın, yalnızca jestleri, duraklamaları ve açıklamaları bırakın."
+          },
+          "quiz": {
+            "question": "Dış odaklanmayı iç odaklanmadan ayıran nedir?",
+            "options": [
+              "Dış her zaman şimdiki zamanda yazılır",
+              "Anlatıcı, dış odaklanma ile kahramanı, düşüncelerine erişimi olmayan bir kamera gibi, kesinlikle dışarıdan anlatır.",
+              "Dış yalnızca birinci şahısta mümkündür"
+            ],
+            "explanation": "Dışa odaklanmayla anlatıcı karakter hakkında daha az şey bilir: yalnızca eylemler, pozlar, sesler ve kelimeler görünür."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Uygunsuz doğrudan konuşma (Free Indirect Discourse)",
+          "summary": "Bir karakterin tonlaması, kelime dağarcığı ve duyguları, hantal \"düşündü\" bağlantıları olmadan doğrudan üçüncü kişiye nasıl sorunsuz bir şekilde aktarılır.",
+          "coreIdea": {
+            "idea": "Uygunsuz doğrudan konuşma (IDS), üçüncü şahıs ve geçmiş zaman gramerini korur ancak karakterin kelime dağarcığını, önyargılarını ve sorularını tamamen benimser.",
+            "whyThisWay": "NPR, yazar ile kahraman arasındaki duvarı ortadan kaldırır: okuyucu aynı anda kahramanı nesnel bir şekilde görür ve bilincinin canlı nabzını duyar.",
+            "whyNotOther": "“O şunu düşündü...”, “şunu hissetti...” gibi filtrelerin aşırı kullanımı cümleleri uzatıyor ve mesafe yaratıyor."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Doğrudan konuşma tırnak içindeki bir alıntıdır; dolaylı - kuru bir araştırmacının raporu; NPR, anlatıcının bir anlığına kahramanın gözlüğünü taktığı ve kendi sözleriyle dünya hakkında yorum yapmaya başladığı andır.",
+            "stepByStep": [
+              "Taslağınızın içinde tırnak içinde doğrudan bir düşünceye ya da \"şunu düşündü...\" ifadesine bakın.",
+              "Tırnak işaretlerini ve giriş fiilini kaldırın (“düşünce”, “keçe”, “anlaşıldı”).",
+              "Kahramanın sorularını, ünlemlerini ve sözlerini koruyarak zamirleri 3. kişiye (“Ben” → “o”) çevirin.",
+              "Paragrafı yüksek sesle okuyun: Yazarın cümlesi ile karakterin sesi arasındaki geçiş kusursuz görünmelidir."
+            ],
+            "selfDiagnostic": "İki bitişik cümleyi karşılaştırın: Yazarın satırı bu özel kahramanın karakterini mi kokuyor - mesleği, yaşı, tahrişi? Tüm karakterler için aynı ses çıkıyorsa CPD henüz etkinleştirilmemiştir.",
+            "quickDrill": "Kahramanın konuşmasına profesyonel veya günlük bir ton katarak, \"bunu düşündü...\" içeren üç cümleyi dolaylı konuşmaya dönüştürün."
+          },
+          "sections": [
+            {
+              "heading": "Bir düşünceyi aktarmanın üç yolu",
+              "body": [
+                "Her seçeneğin yoğunluğunu ve mesafesini karşılaştırın:"
+              ],
+              "bullets": [
+                "Doğrudan düşünce: \"Kayboldum\" diye düşündü. “Şimdi borcu nasıl ödeyeceğim?” (çerçeveyi temizle, duraklat).",
+                "Dolaylı konuşma: \"Kaybolduğunu ve borcunu nasıl ödeyeceğini bilmediğini düşündü\" (maksimum mesafe, kuru).",
+                "Uygunsuz doğrudan konuşma (IDS): \"Ortadan kayboldu. Peki şimdi söyleyin, borcumuzu nasıl ödeyebiliriz?\" (yakınlık + ritim)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Mesafeli yeniden anlatım ve CPD",
+              "before": "Anna misafirlere baktı ve onların işine hiç saygı duymadıklarını ve çok erken geldiklerini düşündü.",
+              "after": "Misafirler elbette kırk dakika önce geldiler. Muhtemelen pastanın kendi kendine pişeceğini ve masa örtüsünün kendiliğinden düzeleceğini düşünmüşlerdir.",
+              "why": "\"Elbette\", \"sürüklendi\" kelimeleri ve ironik bir sitem, tek bir \"düşünce\" olmadan Anna'nın rahatsız bilincine hemen dalıyor."
+            }
+          ],
+          "mistakes": [
+            "Uygunsuz bir şekilde doğrudan konuşmayı, kahramanın bilmediği bir başkasının kelime dağarcığıyla karıştırın.",
+            "CPD teklifinden hemen önce fazladan \"bunu anladı\" ifadesini bırakın."
+          ],
+          "cheatsheet": [
+            "Dilbilgisi: 3. şahıs (o). Tonlama ve kelime bilgisi: 1. şahıs (kahramanın sesi).",
+            "Heyecan verici anlarda tırnak işaretlerini ve giriş niteliğindeki “düşünce/keçe”yi kaldırın."
+          ],
+          "checklist": [
+            "Önemli noktalarda gereksiz filtre fiilleri (“düşünce”, “testere”) kaldırıldı",
+            "Paragraftaki kelime dağarcığı bu özel karakterin yaşına ve karakterine karşılık gelir",
+            "Dilbilgisel zaman ve kişi tutarlı kalır"
+          ],
+          "exercise": {
+            "title": "CPD'ye geçiş",
+            "prompt": "Mütevazı bir muhasebecinin ve hevesli bir aktörün aynı eski evi yalnızca CPD aracılığıyla sırayla değerlendirdiği 120-180 kelimelik bir paragraf yazın."
+          },
+          "quiz": {
+            "question": "Uygunsuz şekilde doğrudan konuşmayı tam olarak ne tanımlar?",
+            "options": [
+              "Kısa çizgi olmadan herhangi bir diyalog satırı",
+              "Giriş kelimeleri ve tırnak işaretleri olmadan, kahramanın kelime dağarcığını, tonlamasını ve değerlendirmesini benimseyen 3. şahıs anlatımı",
+              "Verbatim günlüğünden italik alıntı"
+            ],
+            "explanation": "NPR, anlatıcının dış dilbilgisini (3. şahıs, geçmiş zaman) karakterin canlı iç konuşmasıyla birleştirir."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Anlatım zamanı: sıra, süre ve sıklık",
+          "summary": "Anakronilerin (analepsis ve prolepsis), gösterim hızının (sahne, özet, elips, duraklatma) ve olayların tekrarının kontrolü.",
+          "coreIdea": {
+            "idea": "Olay örgüsünün (olay örgüsünün) zamanı ile metnin zamanı neredeyse hiçbir zaman çakışmaz - anın ritmini, gizemini ve ağırlığını yaratan, aralarındaki farktır.",
+            "whyThisWay": "Üç nokta, özet, sahne ve duraklatma arasında bilinçli bir seçim yapmak, bir yılı 3 sayfada yaşamanıza ve 10 saniyelik seçimi bir bölüme genişletmenize olanak tanır.",
+            "whyNotOther": "Her şeyi aynı hızda anlatırsanız (\"Sabah uyandım, sonra gittim ...\"), önemli dönüşler günlük gürültüde boğulur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Yazar elinde bir düzenleme konsolu tutuyor: elips - yıllar boyunca yapıştırma; devam et - hızlı ileri sar; sahne - gerçek zamanlı; duraklatma - önemli bir ayrıntıdaki kareyi dondur.",
+            "stepByStep": [
+              "Sırayı kontrol edin: Şu anda bir geri dönüşe (analepsi) ihtiyaç var mı, yoksa gerçek tek bir cümleyle birleştirilebilir mi? Geleceğe dair bir ipucu (prolepsis) kullanırsanız “iş bu noktaya nasıl geldi?” sorusunu sorun.",
+              "Süreyi önemle eşleştirin: boş bir rutini bir üç nokta veya özetle sıkıştırın ve bir çatışma anını tam bir sahneyle ortaya çıkarın.",
+              "Frekansı takip edin: Günlük yaşamın tekrar tekrar tekrarlandığını anlatın (“her Cuma dükkânı kilitledi”) ve bir alışkanlığın nasıl kırıldığını tekil olarak vurgulayın (“anahtarın kırıldığı Cuma”)."
+            ],
+            "selfDiagnostic": "Bölüm paragraflarını S (sahne), P (özet), E (üç nokta), P (duraklama) harfleriyle etiketleyin. Art arda iki sayfa yalnızca P ile işaretlenmişse hikaye gösterilmez, yeniden anlatılır.",
+            "quickDrill": "Kahramanın hayatının bir yılını 2 cümleye (özet) yoğunlaştırın, 5 yılı atlayın (üç nokta) ve ardından 8 cümle (sahne) üzerinden 15 saniyelik garip bir konuşma gösterin."
+          },
+          "sections": [
+            {
+              "heading": "Genette'e göre zamanın üç ekseni",
+              "body": [
+                "Metindeki tam zamanlı yönetim matrisi:"
+              ],
+              "bullets": [
+                "Sıralama: analepsis (geriye bakma/geçmişe bakma) ve prolepsis (ileriye bakma/beklenti).",
+                "Süre: üç nokta (atlama), özet (sıkıştırma), sahne (hayatla ≈1:1), duraklama (açıklama/düşünce uğruna olay örgüsünü durdurmak).",
+                "Sıklık: tekil (tek bir olay hakkında bir kez), yinelemeli (düzenli bir alışkanlık hakkında bir kez), prova (belirleyici bir olay hakkında birkaç kez)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Monoton özet ve yineleme ile sahne arasındaki kontrast",
+              "before": "Bir yıl boyunca iskeleye gitti ve suya baktı. Bir akşam bir kadın yanına gelerek kimi beklediğini sordu.",
+              "after": "Her pazar saat tam altıda iskelenin kenarına oturup bir elma soyardı. Kabuk her zaman spiral şeklinde suya düştü. Kasım ayının ilk Pazar günü bıçak kaydı: Bir kadının lastik çizmeleri, çizmelerinin hemen yanında durdu.",
+              "why": "Alışkanlık yinelenen tek bir vuruşla gösterilir ve tek bir olay, ritimde keskin bir kırılma gibi onu kırar."
+            }
+          ],
+          "mistakes": [
+            "Okuyucu şimdiki zamanın kahramanıyla ilgilenmeye başlamadan önce geri dönüşü ilk sayfaya koyun.",
+            "Dramatik bir anlam taşımayan, heyecan verici bir sahneyi uzun, tanımlayıcı bir duraklamayla durdurmak."
+          ],
+          "cheatsheet": [
+            "Analepsis - geri; prolepsis - ileri.",
+            "Üç Nokta → Özet → Sahne → Duraklat: hikayeyi hızlandırır ve yavaşlatır."
+          ],
+          "checklist": [
+            "Doruk noktası kuru bir yeniden anlatım olarak değil, bir sahne (1:1) olarak verilmiştir.",
+            "Geçmişe dönüş, okuyucunun daha önce sorduğu bir soruyu yanıtlıyor.",
+            "Günlük tekrarlar anlamlı yinelenen tek bir paragrafa sıkıştırılır"
+          ],
+          "exercise": {
+            "title": "Düzenleme paneli",
+            "prompt": "Son cümlede dönüşümlü olarak yinelenen bir paragraf, keskin bir ara (sahne) ve kesin bir prolepsi kullanarak 200 kelimelik bir parça yazın."
+          },
+          "quiz": {
+            "question": "Birçok kez tekrarlanan bir eylemi tek bir açıklamaya sığdıran teknik hangisidir (“her çarşamba tam öğle vakti gelirdi”)?",
+            "options": [
+              "Prolepsi",
+              "Yinelemeli hikaye anlatımı",
+              "Dış odaklama"
+            ],
+            "explanation": "Yinelemeli mod, düzenli olarak tekrarlanan bir eylemi bir kez anlatır; bu, hacimden tasarruf sağlar ve alışkanlık başarısızlığı için bir arka plan oluşturur."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Modül 20. Retorik, mantık ve ikna",
+      "subtitle": "Aristoteles (ethos, pathos, logos), enthymeme, Toulmin'in tartışma modeli ve metnin mantıksal hatalardan korunması",
+      "badge": "Retorik",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Aristoteles'in üçlüsü: Ethos, Pathos ve Logos",
+          "summary": "Yüksek sesle manipülasyon olmadan yazara olan güvene, canlı duyguya ve demir mantığa aynı anda nasıl güvenebilirsiniz?",
+          "coreIdea": {
+            "idea": "Güçlü ikna edici yazı üç temele dayanır: Ethos (neden güvenilebilir), Logos (argümanın neden geçerli olduğu) ve Pathos (okuyucunun neden umurunda).",
+            "whyThisWay": "Desteklerden biri eksikse metin parçalanır: çıplak logolar sizi uyutur, çıplak pathos manipülasyona benzer ve tartışmasız değerler övünmeye benzer.",
+            "whyNotOther": "Yazarlar genellikle yaşayan okuyucuyu unutarak yalnızca büyük kelimeler veya tam tersine kuru bir sayı tablosu kullanarak bir tezi tamamlamaya çalışırlar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Üç ayaklı bir tabure hayal edin. Logos, bacakları olan güçlü bir ağaçtır; Ethos, onu bir araya getiren zanaatkarın istikrarıdır; Bir insanın bu tabureye oturmak istemesinin sebebi de Pathos'tur.",
+            "stepByStep": [
+              "Ethos'u Kontrol Edin: Yetkinliğinizi, kaynaklara dürüst referanslarınızı ve konumunuzun sınırlarını sakin bir şekilde kabul ettiğinizi gösterin.",
+              "Bir Logo Oluşturun: Ana tezi gerçeklerle, verilerle ve açık neden-sonuç köprüleriyle birleştirin.",
+              "Histerik ünlemler olmadan, Pathos'u belirli bir insan hikayesi veya somut bir hisse aracılığıyla birleştirin."
+            ],
+            "selfDiagnostic": "Bir makalenin veya denemenin taslağını üç açıdan değerlendirin: en az bir doğrulanmış gerçek (Logolar), başka birinin argümanının tanınması (Ethos) ve kazığa ilişkin belirli bir görüntü (Pathos) içeriyor mu?",
+            "quickDrill": "“Şehir parklarına neden ihtiyaç duyulur” konulu 3 kısa paragraf yazın: ilki tamamen Logos aracılığıyla, ikincisi Ethos aracılığıyla, üçüncüsü Pathos aracılığıyla ve ardından bunları tek bir paragrafta birleştirin."
+          },
+          "sections": [
+            {
+              "heading": "Üç sütun birbirini nasıl güçlendirir?",
+              "body": [
+                "Kanıt niteliğindeki metinde rollerin doğru dağılımı:"
+              ],
+              "bullets": [
+                "Ethos (otorite ve dürüstlük): şeffaf kaynaklar, hakaret yok, düzgün sözdizimi.",
+                "Logolar (mantık): doğrulanabilir veriler, saf analojiler, doğru nedensel ilişkiler.",
+                "Pathos (anlam): Soyut sloganlar yerine belirli bir kişi, sahne veya eylemsizliğin maliyeti."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Slogan ve üçlü denge",
+              "before": "Korkunç trafik sıkışıklığı güzel şehrimizi tamamen mahvediyor! Her dürüst insan buna dur demeli!",
+              "after": "Kentin ulaşım raporuna göre sürücüler yoğun saatlerde günde yaklaşık 40 dakikayı trafikte sıkışıp kalıyor. On yıldır otobüs güzergahları tasarlıyorum ve bir şey görüyorum: Özel bir şerit, çocuklu bir aileyi haftada iki akşam kurtardığında, banketin genişliği hakkındaki tartışma kendiliğinden çözülüyor.",
+              "why": "Veriler (Logolar), sakin bir uygulama deneyimi (Ethos) ve çocuklarla geçirilen bir akşamın canlı görüntüsü (Paphos) vardır."
+            }
+          ],
+          "mistakes": [
+            "Logoları yüksek sesli lakaplarla değiştirin (\"felaket\", \"herkes için açık\").",
+            "Rakipleri küçümseyerek Ethos'u şımartın."
+          ],
+          "cheatsheet": [
+            "Ethos güvendir. Logos bunun kanıtıdır. Pathos - katılım.",
+            "En iyi duygular ünlem işaretlerine değil, belirli ayrıntılara dayanır."
+          ],
+          "checklist": [
+            "Yazarın konu hakkında neden yetkin ve dürüst olduğu açıktır",
+            "Ana tezin doğrulanabilir gerekçelerle desteklenmesi",
+            "Duygusal vurgu baskıya değil somut örneğe dayanır"
+          ],
+          "exercise": {
+            "title": "Üç ayaklı destek",
+            "prompt": "Sizi, açıkça Ethos, Logos ve Pathos'u içeren, günlük bir alışkanlığı yeniden düşünmeye ikna edecek kısa bir konuşma veya yazı yazın (180-250 kelime)."
+          },
+          "quiz": {
+            "question": "Yazarın dürüstlüğünden, yeterliliğinden ve güvenilirliğinden klasik retoriğin hangi dayanağı sorumludur?",
+            "options": [
+              "Pathos",
+              "Değerler",
+              "Alegori"
+            ],
+            "explanation": "Ethos, karakter, kaynakların şeffaflığı ve sunumun dürüstlüğü yoluyla izleyicinin güvenini oluşturur."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Enthymeme: Söylenmemiş bir mesajın gücü",
+          "summary": "Okuyucu, mantıksal bağlantısını kendi zihninde tamamladığı bir argümana katılmaya neden daha istekli?",
+          "coreIdea": {
+            "idea": "Bir entimem, okuyucunun düşünceyi kendi başına tamamlamasına izin vermek için ortak bir öncülün ihmal edildiği yoğunlaştırılmış bir kıyastır.",
+            "whyThisWay": "Kişi zihinsel olarak bariz bir adımı tamamladığında, sonuç kendi keşfi gibi hissedilir ve metin kısa ve öz ve enerjik hale gelir.",
+            "whyNotOther": "Her türlü gerçeği söylemek (\"tüm insanlar sağlıklı olmak ister...\") sıkıcı geliyor, tempoyu yavaşlatıyor ve vaaz veriyor gibi geliyor."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Eksiksiz bir kıyas, yazarın hemen dikkate aldığı bir şaka gibidir. Entimem küçük bir mantıksal köprü bırakır; okuyucunun beyni bir anda bunun üzerinden atlar ve kendi zekasına sevinir.",
+            "stepByStep": [
+              "Argümanın tamamını yazın: genel öncül + özel gerçek + sonuç.",
+              "Dinleyicilerin aslında genel önermeyle aynı fikirde olup olmadığını kontrol edin.",
+              "Katılıyorsanız, keskin gerçeği ve sonucu bırakarak genel önermeyi çıkarın.",
+              "Eğer aynı fikirde değilseniz, önermeyi bırakın ve bunu ayrı olarak kanıtlayın, aksi halde mantıksal bir başarısızlıkla sonuçlanırsınız."
+            ],
+            "selfDiagnostic": "Makalenin en dikkat çekici ifadesine göz atın: gizli mesajı kurtarın. Tarafsız bir şüpheci tartışmasız onunla aynı fikirde olur mu? Aksi takdirde gizlenemez.",
+            "quickDrill": "İki sıkıcı kıyas alın ve her birini kesinlik kaybı olmadan tek bir enerjik entimeme sıkıştırın."
+          },
+          "sections": [
+            {
+              "heading": "Gizli hataya dikkat",
+              "body": [
+                "Bir entimem, yalnızca atlanan öncül doğru olduğunda ve okuyucu tarafından paylaşıldığında dürüst bir şekilde çalışır. Propagandada ve kötü makalelerde, entimemler sıklıkla tartışmalı veya yanlış bir varsayımı gizler ve test edildiğinde hemen çöker."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sıkıcı kıyas ve entimem",
+              "before": "Tükenmişliği önlemeye yardımcı olan her şey takıma uygulanmalıdır. Cuma günleri yapılan kısa toplantılar tükenmişliğin önlenmesine yardımcı olur. Bu nedenle cuma günleri kısa toplantılara başlamamız gerekiyor.",
+              "after": "Cuma günkü toplantıları on beş dakikaya indiriyoruz - aksi takdirde yaz aylarında ekibin gözleri yorgun olacaktır.",
+              "why": "Eksik öncül (“takımın tükenmişliği kabul edilemez”) herkes için açıktır, dolayısıyla bu ifade tam ve canlı bir şekilde yerine oturuyor."
+            }
+          ],
+          "mistakes": [
+            "Tartışmalı bir tezi gizli bir öncülde saklamak ve onu aşikarmış gibi göstermek."
+          ],
+          "cheatsheet": [
+            "Enthymeme = açık bir genel önermesi olmayan bir kıyas.",
+            "Gizli paketi bir şüphecinin gözüyle kontrol edin."
+          ],
+          "checklist": [
+            "Okuyucunun açıkça görebileceği hantal bağlantılar kaldırıldı",
+            "Doğrudan doğrulama sırasında tüm gizli öncüller doğru kalır"
+          ],
+          "exercise": {
+            "title": "Gizli bir paketin röntgeni",
+            "prompt": "3 adet reklam veya gazetecilik tezi yazın ve her birinin eksik mesajını yanına yazın."
+          },
+          "quiz": {
+            "question": "Entimem nedir?",
+            "options": [
+              "Şiirdeki karmaşık çok düzeyli metafor",
+              "Öncüllerden birinin ima edildiği ancak yüksek sesle söylenmediği kısaltılmış bir kıyas",
+              "Her paragrafın başında aynı kelimenin tekrarlanması"
+            ],
+            "explanation": "Entimem, genel olarak kabul edilen önermeyi atlayarak konuşmayı kısaltır ve okuyucuyu sonucun oluşturulmasına dahil eder."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Stephen Toulmin'in tartışma modeli",
+          "summary": "Yenilmez bir argümanın altı unsuru şunlardır: tez, gerekçeler, gerekçe, destek, sorumluluk reddi beyanı ve karşı argüman.",
+          "coreIdea": {
+            "idea": "Gerçek hayatta argümanlar nadiren tamamen \"siyah beyaz\"dır - Toulmin'in modeli sizi mantıksal köprüyü, uygulanabilirliğin sınırlarını ve istisnaları açıkça adlandırmaya zorlar.",
+            "whyThisWay": "Açık nitelikler (\"çoğu durumda\", \"tabidir\") ve istisnaların dürüst bir şekilde tartışılması, düşünceli bir okuyucu için konumunuzu üç kat daha ikna edici kılar.",
+            "whyNotOther": "Mantıksal köprüyü atlar ve karşı argümanlara yalnızca sessizlikle yanıt verirseniz, eleştirmen kesin bir soruyla metnin tamamını kolaylıkla yok edecektir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sıradan bir tartışma slogan atmaktan ibaretse, Toulmin'in modeli bir köprü çizimidir: her iki banka da görünür (veri ve tez), aralarındaki kirişin kendisi (taban), destekler (destek) ve maksimum yükü olan bir işaret (çekinceler ve istisnalar).",
+            "stepByStep": [
+              "Bir Tez Formüle Edin (İddia) - savunduğunuz belirli bir fikir.",
+              "Gerekçeleri/Verileri ekleyin - gerçekler, rakamlar, gözlemler.",
+              "Köprüyü (Emri) yazın - neden bu gerçekler tam olarak teze yol açıyor; gerekirse Destek ekleyin.",
+              "Bir Niteleyici (Niteleyici: \"genellikle\", \"muhtemelen\") ve bir İstisna (Çürütme: \"olmadığı sürece...\") ekleyin."
+            ],
+            "selfDiagnostic": "Hayali bir şüpheciden şu soruyu sormasını isteyin: \"Peki, bu gerçeklerden nasıl bir sonuca varıyorsunuz?\" Cevaplanacak bir şey yoksa, Arama Emri de yoktur.",
+            "quickDrill": "Herhangi bir tartışmalı çalışmayı veya bilimsel tezi 6 satıra bölün: Tez / Nedenler / Köprü / Destek / Rezervasyon / İstisna."
+          },
+          "sections": [
+            {
+              "heading": "Altı tasarım detayı",
+              "body": [
+                "Herhangi bir analitik makale, makale veya sunum için kontrol listesi:"
+              ],
+              "bullets": [
+                "Tez (İddia): İddia ettiğiniz şey.",
+                "Gerekçeler: Desteklenecek gerçekler ve veriler.",
+                "Köprü (Gerekçe): Sebepleri teze bağlayan mantıksal bir kural.",
+                "Destek: Köprünün kendisinin ek kanıtı.",
+                "Niteleyici: kesinliğin ölçüsü (“çoğunlukla”, “eşit koşullar altında”).",
+                "Reddetme / İstisna (Çürütme): Tezin çalışmayı bıraktığı durumlar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Toulmin'e göre kategorik tez ve argüman",
+              "before": "Uzaktan çalışma her zaman şirketlerin verimliliğini artırır.",
+              "after": "Net hedefleri olan projeler için (sorumluluk reddi beyanı), hibrit bir formata geçiş, ciroyu azaltır ve odaklamayı (tez) korur çünkü seyahat süresi ve spontane toplantılar azalır (temel ve köprü). Bunun istisnası, sık sık yüz yüze deney yapan ekipler ve öğrenme aşamasındaki yeni gelenlerdir (istisna).",
+              "why": "Kategorik \"her zaman\" ifadesini savunmak imkansızdır, ancak çekinceli ve istisnalı kesin formül her türlü teste dayanır."
+            }
+          ],
+          "mistakes": [
+            "Analitik metinlerde mutlak sözcükleri (“her zaman”, “asla”, “hepsi”) kötüye kullanın.",
+            "Açık istisnaları göz ardı ederek zayıf halkayı gizlemek."
+          ],
+          "cheatsheet": [
+            "Tez + Nedenler + Köprü + Destek + Yasal Uyarı + İstisna.",
+            "Haklılığınızın sınırlarını belirterek, eleştirmeni önceden etkisiz hale getirmiş olursunuz."
+          ],
+          "checklist": [
+            "Veriler ve çıktı arasındaki mantıksal bağlantı belirtilir (Garanti)",
+            "Haksız mutlak genellemeler kaldırıldı",
+            "En az bir gerçek istisna veya sınırlamadan bahsediliyor"
+          ],
+          "exercise": {
+            "title": "Toulmin'e göre montaj",
+            "prompt": "Toulmin modelinin tüm unsurlarını açıkça içeren, tartışmalı herhangi bir fikri savunan yoğun bir paragraf (120-180 kelime) yazın."
+          },
+          "quiz": {
+            "question": "Toulmin modelinde “mantıksal köprü” (Gerti) adı verilen şey nedir?",
+            "options": [
+              "Makalenin başında güzel bir giriş alıntısı.",
+              "Verilen gerçeklerin neden bu özel tezi doğruladığını açıklayan bir ilke veya kural",
+              "Son eylem çağrısı"
+            ],
+            "explanation": "Warrant, nedenleri (verileri) tezle ilişkilendirir ve şüphecinin \"Bu neden sizin sonuca varmanıza yol açıyor?\" sorusuna yanıt verir."
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Mantıksal yanılgılar ve safsataya karşı savunma",
+          "summary": "Çöp adamları, yanlış ikilemleri, geçici hataları ve tezin başkalarının ve kendi taslaklarımızda yer almasını hızla tespit etmeyi öğreniyoruz.",
+          "coreIdea": {
+            "idea": "Açık bir mantıksal hata bile on sayfalık güçlü gerçekleri geçersiz kılar çünkü yazarın güvenilirliğini (Ethos) yok eder.",
+            "whyThisWay": "Tipik tuzakları bildiğinizden, kendi argümanınızın dürüst olup olmadığını kontrol eder ve zayıf itirazları sakin bir şekilde analiz edersiniz.",
+            "whyNotOther": "Rakibin karikatürize edilmiş bir versiyonuyla yapılan anlaşmazlıklar veya \"sonuç olarak araçlardan sonra\" varılan sonuçlar dikkatli okuyucular tarafından kolayca fark edilebilir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Mantıksal hatalar temeldeki çatlaklar gibidir: Duvarın dış kısmı güzelce sıvanmış olabilir, ancak doğru yere bastığınız anda tüm tartışma çöker.",
+            "stepByStep": [
+              "Rakiplerinizin açıklamalarını kontrol edin: Fikirlerinin en güçlü versiyonuyla mı (\"çelik adam\") yoksa basit bir karikatürle (\"saman adam\") mı tartışıyorsunuz?",
+              "Tüm “A veya B”yi takip edin; üçüncü, uzlaşmacı veya daha doğru bir seçenek var mı?",
+              "Sebep-sonuç ifadelerini kontrol edin: B olayı A'dan sonra meydana geldiyse, bağlantı mekanizmasının kendisi kanıtlandı mı?"
+            ],
+            "selfDiagnostic": "Karşı argüman bölümünü tekrar okuyun: Eğer rakibiniz onun başka kelimelerle ifade edilmiş argümanını okuyup \"Aslında kastettiğim bu değildi\" derse, çöpten adam yapmış olursunuz.",
+            "quickDrill": "Taslaklarınızdan birinde veya yakın zamanda yapılan bir tartışmada tartışmalı 3 argüman bulun, olası hatanın türünü belirtin ve her birini dürüstçe yeniden yazın."
+          },
+          "sections": [
+            {
+              "heading": "Metinlerde en yaygın dört hata",
+              "body": [
+                "Yayın öncesi kendi kendine test referansı:"
+              ],
+              "bullets": [
+                "Saman Adam: Çürütmeyi kolaylaştırmak için başkasının düşüncelerini absürd uç noktalara kadar çarpıtmak.",
+                "Yanlış ikilem: Tüm seçeneklerin yapay olarak yalnızca ikiye indirilmesi (“ya tamamen yasak ya da kaos”).",
+                "Post hoc ergo propter hoc: Sebep hakkında yalnızca zaman içindeki sıralamaya dayanarak sonuç çıkarmak (“sonradan dolayı”).",
+                "Ad hominem: Argümanını incelemek yerine yazarın karakterine veya geçmişine saldırmak."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yanlış ikilem ve saman adam vs dürüst düzenleme",
+              "before": "Daha kısa çalışma haftasının savunucuları kimsenin çalışmasını ve ekonominin çökmesini istemiyor. Ya günde on saat çalışıyoruz ya da fakirleşiyoruz.",
+              "after": "Haftanın dört gün olması yönündeki argüman artan konsantrasyona dayanıyor ancak vardiyalı çalışmanın olduğu endüstriler (tıp, ulaşım) için aynı program ek işe alım gerektiriyor.",
+              "why": "Karikatürün yerini, konumun güçlü bir versiyonu ve gerçek sınırlamanın gerçekçi bir analizi alıyor."
+            }
+          ],
+          "mistakes": [
+            "İki grafiğin çakışmasının otomatik olarak nedenselliği kanıtladığını varsayalım."
+          ],
+          "cheatsheet": [
+            "Saman Adam · Yanlış ikilem · Post hoc · Ad hominem.",
+            "Başka birinin argümanının en güçlü formülasyonuyla tartışın."
+          ],
+          "checklist": [
+            "Kolay bir zafer uğruna tek bir rakibin konumu bozulmaz.",
+            "Metinde yapay bir “ya hep ya hiç” seçeneği yoktur",
+            "Her nedensel ilişki yalnızca tarihlerin çakışmasıyla değil, bir mekanizmayla doğrulanır"
+          ],
+          "exercise": {
+            "title": "Sofistliği yeniden yazmak",
+            "prompt": "Bir saman adam, yanlış bir ikilem ve post hoc yanılgıdan her birine birer örnek verin ve ardından dürüst, mantıksal açıdan titiz bir formülasyon ekleyin."
+          },
+          "quiz": {
+            "question": "Yazarın, rakibinin konumunu kolayca çürütmek için basitleştirip çarpıttığı hatanın adı nedir?",
+            "options": [
+              "Entimem",
+              "Saman Adam",
+              "Analepsis"
+            ],
+            "explanation": "\"Saman Adam\" gerçekten güçlü bir argümanı uygun bir karikatürle değiştirir ve onunla tartışır."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Modül 21. Komedi, ironi ve hiciv",
+      "subtitle": "Yalansız kahkahanın mekaniği: İyi huylu bozulma teorisi, üç kuralı, dramatik ironi, zamanlama ve hiciv",
+      "badge": "Komedi",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "İyi Huylu Bozukluk Teorisi (BVT)",
+          "summary": "Peter McGraw'ın mizahının ardındaki bilim: Aynı şakanın neden kahkahaya, can sıkıntısına veya tahrişe neden olduğu.",
+          "coreIdea": {
+            "idea": "Mizah, eş zamanlı iki durumun kesişmesinden ortaya çıkar: Normun ihlali vardır (mantık, nezaket, beklenti), ancak güvenli (iyi huylu) olarak algılanır.",
+            "whyThisWay": "Bu formül, kötü bir şakanın doğru bir şekilde teşhis edilmesine yardımcı olur: Kıkırdama yoksa, ya ihlal yoktur (sıkıcıdır) ya da çok acı vericidir ve güvende hissettirmemektedir.",
+            "whyNotOther": "Normu bozmadan gergin \"pozitiflik\" sizi uyutur ve mesafe ve doğruluk olmadan sertlik kabalığa dönüşür."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Şaka gıdıklamaya benzer: Simüle edilmiş bir saldırıdır (kişisel sınırın ihlali), ancak zarar vermeyecek (güvenlik) bir kişiden gelir. Eğer bir tehdit yoksa sıkıcıdır; eğer acı gerçekse korkutucudur.",
+            "stepByStep": [
+              "Durumun beklenen normunu formüle edin (bu bölümde nasıl \"doğru\" davranılacağı).",
+              "Belirli bir ihlali arayın: beklenmedik dürüstlük, gülünç mantık, statü başarısızlığı veya kelimenin tam anlamıyla anlayış.",
+              "Mesafenin güvenliğini kontrol edin: Okuyucu da yazarla birlikte zayıflığa/duruma gülüyor mu, savunmasızların acımasızca aşağılanması nedeniyle değil mi?"
+            ],
+            "selfDiagnostic": "Şaka \"sarkıyorsa\", iki kutbu kontrol edin: yumuşak mı (ihlal ve karşıtlığı artırın) yoksa kulağa hoş gelmiyor mu (mesafe ekleyin veya darbeyi daha yükseğe, statüye, dokunaklılığa, bürokrasiye yönlendirin).",
+            "quickDrill": "Sert bir iş reklamını alın ve iki komik versiyonunu yapın: biri kayıtta hafif bir kayma, diğeri ise gülünç derecede dürüst bir itirafla."
+          },
+          "sections": [
+            {
+              "heading": "Formülün üç sonucu",
+              "body": [
+                "Bu üç alandaki herhangi bir komedi sahnesini kontrol edin:"
+              ],
+              "bullets": [
+                "Yalnızca güvenlik (ihlal yok) → sıradanlık ve can sıkıntısı.",
+                "Yalnızca rahatsızlık (güvenlik yok) → beceriksizlik, reddedilme veya öfke.",
+                "İhlal + Güvenlik aynı anda → canlı kahkaha ve rahatlama."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sıradanlık ve iyi huylu bozukluk",
+              "before": "Toplantı uzadı ve tüm çalışanlar gerçekten eve gitmek istiyordu.",
+              "after": "Performans iyileştirme toplantısının üçüncü saatinde direktör, bir sonraki toplantının kararlaştırılmasına zaman tanımak için öğle yemeğinin yeniden planlanmasını önerdi.",
+              "why": "Bürokratik norm absürtlük tarafından ihlal edilir, ancak durum tanınabilir ve güvenlidir - kesin bir kahkaha doğar."
+            }
+          ],
+          "mistakes": [
+            "Bir sonraki cümlede espriyi açıklamaya çalışmak (etkiyi anında yok eder)."
+          ],
+          "cheatsheet": [
+            "Kahkaha = Normları kırmak + Aynı zamanda güvende hissetmek.",
+            "Hedefin statüsü ne kadar yüksek olursa (acıma, üstler, anlatıcının kendisi), darbe o kadar güvenli olur."
+          ],
+          "checklist": [
+            "Espride hangi normun ihlal edildiği açık",
+            "Mesafe okuyucu için güvenli kalır",
+            "Son noktanın ardından ekstra bir açıklama yok"
+          ],
+          "exercise": {
+            "title": "Kıkırdama kalibrasyonu",
+            "prompt": "Günlük veya iş durumuyla ilgili 3 kısa komedi satırı yazın ve her birini olağan normların ihlali etrafında inşa edin."
+          },
+          "quiz": {
+            "question": "Benign İhlal Teorisine (BVT) göre kahkaha ne zaman ortaya çıkar?",
+            "options": [
+              "Metin mümkün olduğu kadar çok komik kelime kullandığında",
+              "Bir durum aynı anda hem normu/beklentiyi ihlal ediyor hem de güvenli olarak algılanıyorsa",
+              "Sadece kahraman düştüğünde veya bir hata yaptığında"
+            ],
+            "explanation": "İhlal olmazsa sıkıcı olur, güvenlik olmazsa nahoş olur; mizah tam da bunların eş zamanlı örtüştüğü noktada doğuyor."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Üç Kuralı ve Punchline Mimarisi",
+          "summary": "Desenin kurulumu, sağlamlaştırılması ve ani bozulması - vurgulanan kelimeyi kesinlikle cümlenin en sonuna yerleştiririz.",
+          "coreIdea": {
+            "idea": "Ritmik bir kalıp oluşturmak ve onu bozmak için üç unsur minimumdur: 1. adım kuralı belirler, 2. adım onaylar, 3. adım bozar.",
+            "whyThisWay": "İnsan beyni iki tekrardan sonra modeli otomatik olarak tamamlar; üçüncü elementteki keskin bir dönüş onu şaşırtır ve kahkahalara neden olur.",
+            "whyNotOther": "Bir cümlenin ortasına beklenmedik bir kelime koyarsanız ve ardından bir dizi açıklama yaparsanız, kahkahalar daha başlamadan kaybolur."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "İlk iki adım bir koşu ve yumuşak bir sıçrama gibidir ve üçüncüsü ayaklarınızın altında yumuşak bir yatakla bir tuzaktır. Önemli: En komik kelime her zaman davulun vuruşu gibi son noktayla birlikte gelir.",
+            "stepByStep": [
+              "İlk iki unsuru inandırıcı, tutarlı ve spesifik hale getirin.",
+              "Üçüncü öğede kategoriyi, ölçeği veya motivasyonu değiştirin (yüksekten gündelike, asilden bencilliğe).",
+              "Sürpriz anahtar kelimeyi noktadan önceki en son konuma taşıyın."
+            ],
+            "selfDiagnostic": "Şakanızdaki son birkaç kelimeyi kapatın: eğer konu hala açıksa, can alıcı nokta sonda değildir. İfadeyi yeniden düzenleyin.",
+            "quickDrill": "\"İyi / değerli / gülünç veya çok dürüst\" şemasına göre 5 üçlü yazın ve dönüm kelimesini kesinlikle finale yerleştirin."
+          },
+          "sections": [
+            {
+              "heading": "\"Son söz\" kanunu",
+              "body": [
+                "Komedi sözdiziminde her şeye konum karar verir: can alıcı noktanın ardından gelen herhangi bir ekstra bağlantı (\"... çünkü ben tembelim\", \"... kendisinin daha sonra itiraf ettiği gibi\") enerjiyi söndürür. Saldırıdan hemen sonra hattı kesin."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Şakadan sonra kuyruk vs son vuruşla saf üçlü",
+              "before": "Bir doktor, bir müzisyen ya da yeterince uyuyan biri olmak istiyordu ve bunu dürüstçe herkese itiraf etti.",
+              "after": "Yaşam planlarıyla ilgili ankette üç hedef belirtti: Japonca öğrenmek, Elbrus'u fethetmek ve sonunda biraz uyumak.",
+              "why": "İki iddialı nokta bir şablon oluşturur ve \"yeterince uyu\", fazladan bir kuyruk olmadan keskin bir son nokta koyar."
+            }
+          ],
+          "mistakes": [
+            "Aynı türden dört veya beş şakayı tek bir sıraya koyarak ritmi bulanıklaştırın.",
+            "Vurgulanan kelimenin ardından açıklamalar ekleyin."
+          ],
+          "cheatsheet": [
+            "1 (desen) → 2 (onay) → 3 (kırılma).",
+            "Can alıcı noktanın ana kelimesi noktadan önce gelir."
+          ],
+          "checklist": [
+            "İlk iki unsur net bir beklenti yaratıyor",
+            "Üçüncü unsur anlam düzlemini önemli ölçüde değiştiriyor",
+            "Vurgulu kelimeden sonra fazladan kuyruk yoktur"
+          ],
+          "exercise": {
+            "title": "Beş temiz üçlük",
+            "prompt": "Kurgusal bir karakteri tanımlamak için üç kuralını (kurulum → demirleme → arıza) kullanarak 5 anlamlı ifade bulun."
+          },
+          "quiz": {
+            "question": "Son noktanın ana dönüm noktası nerede olmalı?",
+            "options": [
+              "Okuyucunun fikrini kaybetmemesi için cümlenin en başında",
+              "Kesinlikle bir cümlenin sonunda, bir noktadan veya duraklamadan önce",
+              "İki uzun katılımcının tam ortasında"
+            ],
+            "explanation": "Son konum, anında açılma etkisi yaratır ve sonraki kelimelerin kahkahayı bulanıklaştırmasını engeller."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Dramatik ironi ve komedi zamanlaması",
+          "summary": "Duraklamaların, yetersiz ifadelerin ve kahraman ile okuyucu arasındaki bilgi farkının ritmi nasıl yönetilir?",
+          "coreIdea": {
+            "idea": "İroni zıtlıklarla işler: kelimeler ile gerçeklik arasında (sözlü), niyet ile sonuç arasında (durumsal) veya okuyucunun bilgisi ile kahramanın körlüğü arasında (dramatik).",
+            "whyThisWay": "Kendine güvenen karakterden daha fazlasını bilen okuyucu, önceden tuhaf bir yüzleşmeyi bekler - her saniye gecikme gülümsemeyi artırır.",
+            "whyNotOther": "Karakter olup bitenlerin saçmalığını hemen anlarsa, zıtlık ve onunla birlikte ironik gerilim de ortadan kalkar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hayatta zamanlama oyuncunun duraklaması ile belirlenir; sayfada bir paragrafla, kısa bir cümleyle, bardakla bir eylemle veya bir açıklamadan önceki noktayla bir duraklama oluşturulur.",
+            "stepByStep": [
+              "İroni türünü seçin: Kahramana gizli bir gerçekle (dramatik) yüksek sesle güven verin veya absürtlüğün arka planına karşı sakin bir ton (sözlü).",
+              "Bitirmeden hemen önce, kısa bir hareket veya yeni bir satır gibi mikro bir duraklama ekleyin.",
+              "Gereksiz ifadeyi kesin: kuru donukluk (“körlük”) çoğu zaman çığlık atmaktan daha komiktir."
+            ],
+            "selfDiagnostic": "İronik bir sahnede anlatıcının tonlamasını kontrol edin: eğer kendisi göz kırpıp gülerse (“ah, ne aptal!”), etki kaybolur. Düz bir yüz tutun.",
+            "quickDrill": "Kahramanın kendinden emin bir şekilde yeni bir hediyeyle övündüğü ve okuyucunun daha ilk satırdan hediyenin karıştığını anladığı 6 satırlık bir diyalog yazın."
+          },
+          "sections": [
+            {
+              "heading": "Sayfa içi zamanlama araçları",
+              "body": [
+                "Video kamera olmadan duraklatmanın dört yolu:"
+              ],
+              "bullets": [
+                "Paragraf sonu: Çarpıcı ifadeyi ayrı bir satıra yerleştirin.",
+                "Cevaptan önce kısa bir jest (“Kaşığı yavaşça bıraktı.”).",
+                "Bir cümlenin uzunluğunu değiştirmek: uzun hızlanma → 2-3 kelimelik keskin bir taslak.",
+                "Sessizlik ve tanığın tepkisi (sessiz bir bakış, gülmekten daha komiktir)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Doğrudan yeniden anlatım ve duraklatmalı kuru zamanlama",
+              "before": "Musluğu tamir ettiği için çok gurur duyuyordu ve hemen yüksek sesle karısına bakmasını söyledi ama musluk aniden kesildi.",
+              "after": "“Görüyorsun,” dedi Igor, İngiliz anahtarını bir kenara bırakarak. — Eller olunca tesisatçılar işsiz kalıyor.\n\nMutfakta bir şey hafifçe içini çekti. Daha sonra tavandan bir lamba düştü.",
+              "why": "Paragraf uzunluğundaki duraklama ve sakin \"hafifçe iç çekti\" ritmi kusursuz bir şekilde koruyor."
+            }
+          ],
+          "mistakes": [
+            "Yazarın kahkahaları ve yorumlarıyla ironiyi bozmak \"çok komikti.\""
+          ],
+          "cheatsheet": [
+            "Dramatik ironi: Okuyucu, kahramanın görmediği bir şeyi biliyor.",
+            "Bir paragraf, bir jest ve kısa bir ifade, kağıt üzerindeki duraklamayı kontrol eder."
+          ],
+          "checklist": [
+            "İronik bir sahnede anlatıcının ses tonu kayıtsız kalıyor",
+            "Tuş vuruşundan önce ritmik bir duraklama var"
+          ],
+          "exercise": {
+            "title": "Deadpan anlatıcı",
+            "prompt": "Küçük bir ev felaketini (150-220 kelime) tamamen ticari bir tonla, kayıtsız bir tonla, bir üslup kontrastı kullanarak tanımlayın."
+          },
+          "quiz": {
+            "question": "Dramatik ironi nedir?",
+            "options": [
+              "İki komedyen arasında sahnede tartışma",
+              "Okuyucunun/izleyicinin, karakterin henüz farkında olmadığı önemli bir gerçeği bildiği bir durum",
+              "Modern metinlerde eski kelimeleri kullanma"
+            ],
+            "explanation": "Okuyucunun bilgisi ile kahramanın körlüğü arasındaki uçurum hem komik hem de gergin bir gerilim yaratır."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Ahlak dersi vermeden hiciv, grotesk ve saçmalık",
+          "summary": "Sanatsal gücü ve zekayı korurken ahlaksızlıkları, sistemleri ve çifte standartları nasıl doğru bir şekilde eleştirebiliriz?",
+          "coreIdea": {
+            "idea": "Hiciv, gerçek bir çelişkiyi mantıksal sınırına kadar götürür - ders vermez, ancak saçmalığı içeriden göstererek okuyucuyu güldürür ve düşündürür.",
+            "whyThisWay": "Bir fikir kesin bir saçmalıkla sunulduğunda, okuyucunun savunmacı tepkisini atlar ve herhangi bir öfkeli köşe yazısından daha iyi hatırlanır.",
+            "whyNotOther": "Hiciv düz vaazlara ve oyunsuz öfkeye dönüşürse komedi hafifliğini kaybeder ve sıkıcı bir derse dönüşür."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hiciv büyütücü, çarpık bir aynadır: Başka birinin yüzünü sıfırdan çizmez, ancak gerçek bir özelliği dürüstçe ortaya çıkarır, böylece onu fark etmemek artık mümkün değildir.",
+            "stepByStep": [
+              "Kelimelerin eylemlerle buluştuğu gerçek bir sistem veya alışkanlık seçin.",
+              "Söylenmemiş kuralını formüle edin ve bunu saçma ama tamamen mantıklı bir uç noktaya taşıyın.",
+              "Bu dünyayı saçmalığı kesinlikle ciddiye alan insanlarla doldurun."
+            ],
+            "selfDiagnostic": "Tüm suçlayıcı sıfatları (“açgözlü”, “ikiyüzlü”) sahneden kaldırın. Eleştirinin kendisi saçma kural ve eylemlere mi varıyor?",
+            "quickDrill": "Ofis bürokrasisi dünyasından 3 satırlık saçma ama son derece makul talimatlar bulun."
+          },
+          "sections": [
+            {
+              "heading": "Groteskin ana yasası",
+              "body": [
+                "Hicivde dünyanın kuralı ne kadar çılgınsa, içindeki karakterler de o kadar ciddi ve gündelik davranmalıdır. Metni gerçekten dokunaklı kılan şey, vahşi norm ile iş sakinliği arasındaki karşıtlıktır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Doğrudan ahlak ve hiciv normu",
+              "before": "Bu korkunç ofis, insanlara sadece sonsuz soruşturmalarla eziyet etti ve hiç yardımcı olmadı.",
+              "after": "4 numaralı pencerede borçsuz sertifikanın verilmesini hızlandırmak için, bu çeyrekte zaten 4 numaralı pencerede durduğunuzu belirten ön onaylı bir sertifika gerekliydi.",
+              "why": "Tek bir küfür bile yok - yalnızca herkesin tanıdığı, sınıra kadar götürülen mantık."
+            }
+          ],
+          "mistakes": [
+            "Son paragrafta hicvi doğrudan ahlak dersi vererek kesin."
+          ],
+          "cheatsheet": [
+            "Gerçek bir çelişkiyi mantıksal uç noktasına götürün.",
+            "Absürdün içindeki karakterler kesinlikle ciddi kalmalıdır."
+          ],
+          "checklist": [
+            "Eleştiri etiketlerle değil, kural/durum yoluyla ifade edilir",
+            "Finalde çiğnenmiş bir ahlak yok"
+          ],
+          "exercise": {
+            "title": "Saçmalığın İç Kuralı",
+            "prompt": "Bir minyatür (200 kelime) yazın - tanınabilir bir modern olgunun aşırı uçlara taşındığı bir dünyadan resmi bir düzenleme veya not."
+          },
+          "quiz": {
+            "question": "Bir hiciv sahnesini doğrudan eleştiriden daha keskin ve ikna edici kılan şey nedir?",
+            "options": [
+              "Sonuna uzun bir ahlaki değer eklemek",
+              "Karakterlerin absürtlüğü ciddiye aldığı gerçek bir çelişkiyi mantıksal sınırına taşımak",
+              "Tamamen uydurma kelimeler kullanma"
+            ],
+            "explanation": "Saçma bir kuralın ciddi bir şekilde uygulanması, çelişkiyi vaaz etmeden ortaya çıkarır ve tanınmaya neden olur."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Modül 22. Dedektiflik, gizem ve adil oyun",
+      "subtitle": "Ronald Knox'un kuralları, kanıtların gizlenmesi ve kırmızı ringa balığı, bir gizem ile Hitchcock'un gerilim ve bir sonuca varılması arasındaki fark",
+      "badge": "Dedektif",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Adil Oyun (Fair Play) ve Ronald Knox Kuralları",
+          "summary": "Okuyucuyla sosyal sözleşme: neden tüm önemli kanıtların son vahiyden önce sayfada olması gerekiyor?",
+          "coreIdea": {
+            "idea": "Dürüst bir polisiye hikayede okuyucu ve dedektif aynı masada oynar: Çözüm için gerekli tüm deliller önceden sunulur ve dikkatli bir bakış açısına sunulur.",
+            "whyThisWay": "Daha önce gösterilen ayrıntılar üzerinde bir değişiklik yapıldığında, okuyucu öfkelenmez, hayranlık duyar ve geriye döner ve \"işte bu, tam oradaydı!\" der.",
+            "whyNotOther": "Katilin rastgele bir yabancı, gizli bir ikiz ya da anlatıcının kafasındaki gizli bir gerçek olduğu ortaya çıksa da okuyucu aldatılmış hisseder."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dürüst bir dedektif, yüksek kaliteli bir sihir numarasına veya bir satranç problemine benzer: her şey gözünüzün önünde olur, dikkatiniz başka bir yöne çevrilir. Kanıtları ekranın dışına saklamak bir hile değil, ışıkları kapatmaktır.",
+            "stepByStep": [
+              "Mantıksal olarak bir sonuca varmanın imkansız olduğu tüm kanıtların bir tablosunu yapın.",
+              "Metnin sonundan çok önce her ipucunun metinde göründüğünden emin olun.",
+              "Knox'un kurallarının ruhunu kontrol edin: ani zehirler yok, gerçekçi bir dedektif hikayesinde mistisizm, rastgele tesadüfler ve düşünceleri odaktaki kahramandan saklamak."
+            ],
+            "selfDiagnostic": "Test okuyucusundan testin sonunda çözüme götüren 3 ipucunu söylemesini isteyin. Eğer birini hatırlamıyorsa, adil oynamamışsın demektir.",
+            "quickDrill": "Bir suç icat edin ve her biri iki makul yoruma izin veren 3 dürüst fiziksel ipucu yazın."
+          },
+          "sections": [
+            {
+              "heading": "Adil Oyunun Temel İlkeleri (R. Knox'a göre, 1928)",
+              "body": [
+                "Klasik dedektif sözleşmesinin modern özü:"
+              ],
+              "bullets": [
+                "Suçlu hikayenin ilk bölümünde görünmelidir (sondan itibaren rastgele yoldan geçen biri değil).",
+                "Tarih dünyasında imkânsız mucizeler ve tanımlanmamış kurgular yoktur.",
+                "\"Rastgele\" gizemli tesadüfler veya birdenbire gerçekleşen kurtarmalar yok.",
+                "Dedektif, keşfettiği delilleri okuyucudan saklamaz (kesinlikle asistanın gözüyle bakmadığımız sürece)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Haksız sürpriz vs dürüst kanıt",
+              "before": "Sonunda müfettiş şunu duyurdu: \"Ama daha ilk bölümden bahçıvanın yedek anahtarı olduğunu biliyordum - sadece bu konuda konuşmadım!\"",
+              "after": "2. Bölüm'de dedektif masanın üzerindeki taze pirinç talaşlarını fark eder, ancak bunları ahırdaki kilidin onarılması gerektiğine bağlar - finalde, alçının yapıldığını kanıtlayan şey bu dosyadır.",
+              "why": "Gerçek her zaman okuyucunun gözünün önündeydi, sonuçlanmadan önce her gün yanlış bir açıklama yapıldı."
+            }
+          ],
+          "mistakes": [
+            "Dedektifin iç odağında keşfettiği gerçekleri gizleyin."
+          ],
+          "cheatsheet": [
+            "Kesintiye ilişkin tüm deliller, sonuca varılmadan önce metinde bulunmalıdır.",
+            "İyi bir değişiklik: İlk okumada beklenmedik, ikinci okumada ise kaçınılmaz."
+          ],
+          "checklist": [
+            "Suçlu hikayenin ilk yarısında tanıtılıyor",
+            "Çözümdeki her bağlantı daha önce gösterilen kanıtlara dayanmaktadır.",
+            "Mantıksız \"çalıların arasında piyano\" yok"
+          ],
+          "exercise": {
+            "title": "Adil Kanıt Sayfası",
+            "prompt": "Kısa bir gizem tasarlayın ve 4 unsuru yazın: bir suçlu, bir sebep, 3 dürüst ipucu ve asıl ipucunu maskeleyen yanlış bir açıklama."
+          },
+          "quiz": {
+            "question": "Klasik bir polisiye hikayede adil oyun (Fair Play) ilkesini ihlal eden şey nedir?",
+            "options": [
+              "Önemli kanıtları duygusal bir tartışmanın içine saklamak",
+              "En sonunda daha önce adı geçmeyen bir suçluyu tanıtın veya odak dedektifin zaten bulduğu bir gerçeği gizleyin",
+              "Birden fazla şüpheliye makul nedenler verin"
+            ],
+            "explanation": "Adil oyun sözleşmesi, okuyucunun soruşturmayla aynı gerçek delillere sahip olmasını gerektirir."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Gizlenen kanıtlar ve dürüst yanlış yönlendirmeler (Kırmızı Ringalar)",
+          "summary": "Ana şeyi doğrudan göz önünde nasıl saklayabilirsiniz - kavgaların, listelerin ve mizahın içinde - ve aldatmadan sahte yollar nasıl inşa edilir.",
+          "coreIdea": {
+            "idea": "Kanıtların karanlık bir dolaba saklanmasına gerek yoktur - onu gün ışığına çıkarmak daha iyidir, ancak onu güçlü bir duygu, kahkaha veya ikinci bir makul anlamla sarmalamak daha iyidir.",
+            "whyThisWay": "İnsan beyni dramayı ayrıntılardan önce işler: Okuyucu kavgayı izlerken, anahtar ayrıntı sessizce hafızaya gömülür.",
+            "whyNotOther": "\"Tuhaf mavi zarfa anlamlı bir şekilde baktı\" yazarsanız, herhangi bir okuyucu bu fikri anında anlayacaktır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kusursuz sahte ipucu (kırmızı ringa balığı) gerçek bir ipucudur ve başka bir gerçek gizeme yol açar: Şüpheli cinayetle ilgili değil, borç veya ihanetle ilgili yalan söylemiştir.",
+            "stepByStep": [
+              "Gerçek kanıt için \"gürültülü\" bir an seçin (duygusal bir tartışma, telaş, şaka) ve ayrıntıları gelişigüzel doldurun.",
+              "Sahte bir iz yaratmak için şüpheliye kendi gerçek ama suç teşkil etmeyen sırrını verin.",
+              "Yanlış izi mantıksal olarak ortaya çıkarın: Hikayeyi zenginleştirmeli ve boş bir aldatmaca olarak kalmamalıdır."
+            ],
+            "selfDiagnostic": "Her \"şüpheli\" ipucunu kontrol edin: Son, bu karakterin neden tuhaf davrandığını açıkladı mı? Cevapsız boş kırmızı ringa balığı can sıkıcıdır.",
+            "quickDrill": "Kısa bir aile tartışmasının içine \"saat kayışı ıslak\" ayrıntısını gizleyin, böylece okuyucunun dikkati tartışmaya odaklansın."
+          },
+          "sections": [
+            {
+              "heading": "Ayrıntıları maskelemek için üç teknik",
+              "body": [
+                "Önemli kanıtlardan vurgulama nasıl kaldırılır:"
+              ],
+              "bullets": [
+                "Duygusal kamuflaj: Bir çatışmanın ya da itirafın ortasına bir detay yerleştirmek.",
+                "Üçlü liste: Ana kanıtları iki ev eşyası arasındaki ikinci (ortadaki) maddeyle gizleyin.",
+                "Çifte yorum: Okuyucunun beyninin sakinleşmesi için hemen basit ve masum bir açıklama yapın."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Listenin ortasında kamuflaja karşı vurgulanan kanıtlar",
+              "before": "Dedektif askıda tuhaf sarı bir eşarp olduğunu fark etti. Bu eşarpta ona şüpheli gelen bir şey vardı.",
+              "after": "Koridor ıslak yün kokuyordu: Bir kancada babasının kalın paltosu, sarı kaşmir bir atkı ve unutulmuş bir çocuk küreği asılıydı. Marina hıçkırarak yatak odasının kapısını kapattı.",
+              "why": "Eşarp, üç kişilik listenin ortasında kayboluyor ve hemen duygusal bir hıçkırıkla örtülüyor."
+            }
+          ],
+          "mistakes": [
+            "Karakterin neden yalan söylediğine dair gerçek bir açıklama yapmadan yanlış ipucu vermek."
+          ],
+          "cheatsheet": [
+            "Önemli olanı listedeki ikinci öğe olarak veya duygusal bir zirvenin içine saklayın.",
+            "Her sahte ipucu şüphelinin gerçek sırrını açıklamalıdır."
+          ],
+          "checklist": [
+            "Yapay \"tuhaf/şüpheli\" sözcükleri ile vurgulanmayan temel kanıtlar",
+            "Her yanlış izin mantıksal bir sonucu vardır"
+          ],
+          "exercise": {
+            "title": "Kamuflaj detayları",
+            "prompt": "Gergin bir konuşma sahnesi yazın (180-250 kelime) ve kritik bir kanıt parçasını masum bir açıklamayla ustaca birleştirin."
+          },
+          "quiz": {
+            "question": "Gerçek kanıtları göz önünde saklamanın en iyi tekniği nedir?",
+            "options": [
+              "Bunu “tuhaf nesneye şüpheyle baktı” sözleriyle vurgulayın.",
+              "Bunu günlük listenizin ortasına veya bir tartışmanın duygusal açıdan yoğun bir anında yazın.",
+              "Son sayfaya kadar ondan hiç bahsetmeyin"
+            ],
+            "explanation": "Listelemedeki duygusal yoğunluk ve konum, dikkati ayrıntılardan uzaklaştırıyor ancak dürüstçe onu metinde koruyor."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Gizem ve Gerilim: Hitchcock'un \"masanın altındaki bombası\"",
+          "summary": "Temel fark merak (kim yaptı?) ile kaygı (ne olacak?) arasında ve her iki etkenin nasıl birleştirileceğidir.",
+          "coreIdea": {
+            "idea": "Okuyucu yazardan daha az şey bildiğinde ve geçmişi açığa çıkarmak istediğinde bir gizem (sürpriz/gizem) işe yarar; Okuyucu karakterlerden daha fazlasını bildiğinde ve gelecekten korktuğunda gerilim işe yarar.",
+            "whyThisWay": "Entelektüel soruyu \"kim?\" “Başaracak mı?” tehdidiyle okuyucuyu hem heyecanlandırıyor hem de merakta bırakıyorsunuz.",
+            "whyNotOther": "Kişisel bir tehdit içermeyen saf bir bulmaca soğuk görünebilir, ancak sorgusuz sualsiz devam eden kaygı sizi hızla tüketir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hitchcock formülü: Bir masada dört kişi konuşuyor ve aniden bir patlama 10 saniyelik şoka neden oluyor (sürpriz). Aynı dördü konuşuyor, ancak en başından beri masanın altında çalışan bombayı görüyoruz - 15 dakikalık dayanılmaz bir gerilim.",
+            "stepByStep": [
+              "Sahnenin ana itici gücünü belirleyin: entelektüel bir cevap arayışı (gizem) veya bir darbe beklentisi (gerilim).",
+              "Gerilimi artırmak için, tehdidi kahramandan önce okuyucuya gösterin (bilgi vanasını açın).",
+              "Her kopyanın daha uzun görünmesini sağlamak için bir zamanlayıcı veya geri döndürülemez hata maliyeti ekleyin."
+            ],
+            "selfDiagnostic": "Bir gerilim filminin ana sahnesine bakın: Eğer okuyucu tehlikeyi son satırdaki kahramanla aynı anda öğrenirse, bu bir gerilim değil sürprizdir.",
+            "quickDrill": "İki komşunun çay içtiği bir sahne çekin ve ilk paragrafta yalnızca okuyucunun anlayabileceği bir bilgi ekleyin, böylece sakin bir konuşma dayanılmaz derecede gergin hale gelir."
+          },
+          "sections": [
+            {
+              "heading": "Valf kontrol bilgileri",
+              "body": [
+                "Türler arasında geçiş yapma şeması:"
+              ],
+              "bullets": [
+                "Okuyucu < Kahraman: gizem (kim o? ne oldu?).",
+                "Okuyucu = Kahraman: daldırma ve ortak araştırma.",
+                "Okuyucu > Kahraman: saf gerilim (uyarılamaz, zaman azalıyor)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hitchcock'a göre ani sürpriz ve gerilim",
+              "before": "Sergei sakin bir şekilde bir arkadaşından kahve içti ve aniden keskin bir acı hissetti - kahve zehirliydi.",
+              "after": "Sergei paltosunu çıkarırken, sahibi boş şişeyi hızla şekerliğin arkasına sakladı. - Şeker? - diye sordu gülümseyerek. Sergei düşünceli bir tavırla kaşığı üç uzun tur boyunca karıştırdı.",
+              "why": "Tehdidi önceden görüyoruz - bir kaşıkla masum bir şekilde karıştırmak bile anında sinirleri gerer."
+            }
+          ],
+          "mistakes": [
+            "Gerçek anlamda artan beklentiler yerine sahte çığlık atanları aşırı kullanın."
+          ],
+          "cheatsheet": [
+            "Gizem geçmişe duyulan meraktır. Şüphe, gelecekle ilgili kaygıdır.",
+            "Patlamadan önce \"masanın altındaki bombayı\" gösterin."
+          ],
+          "checklist": [
+            "Sahnede neyin daha önemli olduğu açık: gizem mi yoksa darbenin önsezisi mi?",
+            "Bir gerilim sahnesinde okuyucu, kahramanın önündeki riskin farkındadır."
+          ],
+          "exercise": {
+            "title": "Masanın altında bomba etkisi",
+            "prompt": "Kahramanın fark etmediği tehlikeyi okuyucuya önceden gösteren 150-220 kelimelik barışçıl bir diyalog yazın."
+          },
+          "quiz": {
+            "question": "Alfred Hitchcock'a göre sıradan bir konuşmayı yoğun bir gerilime dönüştüren şey nedir?",
+            "options": [
+              "Herhangi bir uyarı olmadan ani patlama",
+              "Okuyucuya/izleyiciye, masadaki karakterlerin bilmediği bir tehdidi (“masanın altına bir bomba”) önceden gösterin",
+              "Mobilya ve hava durumuyla ilgili uzun bir açıklama ekleyin"
+            ],
+            "explanation": "Okuyucunun bilgi avantajı, sakin bir sahneyi acı verici bir gerilime dönüştürür."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Soruşturmanın sonuç ve zamanlayıcıdan toplanması",
+          "summary": "Bir kanıt zincirini geriye doğru tasarlamak ve belirli bir süre boyunca riskleri artırmak.",
+          "coreIdea": {
+            "idea": "Herhangi bir dedektif öyküsünü gerçeklerden (kim, nasıl, neden) ilk sahneye kadar yansıtmak daha güvenilirdir; aksi halde ipler dağılır.",
+            "whyThisWay": "Suçun her adımını dakika dakika bilerek, suçlunun nerede iz bırakması gerektiğini, hangi hatayı yapmaktan kaçınamayacağını tam olarak görüyorsunuz.",
+            "whyNotOther": "Eğer yolun yarısında bir plan yapmadan bir suçlu bulursanız, ilk deliller sonuçla çelişmeye başlar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu, çıkıştan girişe bir labirent çizmeye benzer: O zaman tek bir dürüst rota olduğu garanti edilir ve çıkmaz sokaklar (yanlış yollar) kasıtlı olarak inşa edilir.",
+            "stepByStep": [
+              "Suçun gerçek kronolojisini yazın (okuyucunun göreceğini değil, gerçekte ne olduğunu).",
+              "Her adımda, fiziksel, dijital veya psikolojik yan yola dikkat edin.",
+              "Okuyucu için keşiflerin sırasını daha az belirgin olandan kesin olana doğru düzenleyin ve bir zamanlayıcı ekleyin (bunu neden sabah/tren/seçimlerden ÖNCE çözmeniz gerekiyor)."
+            ],
+            "selfDiagnostic": "Tüm karakterlerin mazeretlerini saate göre kontrol edin: Suçlu, herhangi bir açıklama yapılmadan fiziksel olarak iki yerde mi bulunuyor?",
+            "quickDrill": "Mini bir soruşturma için iki kısa sütun oluşturun: \"Gerçeklik (saat bazında)\" ve \"Dedektifin bulgularının sırası.\""
+          },
+          "sections": [
+            {
+              "heading": "Bir dedektifin neden zamanlayıcıya ihtiyacı vardır?",
+              "body": [
+                "Dışsal bir sınırlama (yağmur izleri siler, şüpheli uçup gider, katil bir sonraki kurbanı hedef alır) dedektifin sandalyesinde sessizce oturmasına izin vermez ve gizemi itici bir eyleme dönüştürür."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Mantıksız son tarih ve organik zamanlayıcı",
+              "before": "Dedektif bu davayla kesinlikle Cuma gününe kadar ilgileneceğine karar verdi.",
+              "after": "Cuma sabahı otopsi arşivi mühürlenir ve son tanık feribota biner; dedektifin tam olarak 24 saati kalmıştır.",
+              "why": "Son teslim tarihi dünyanın mantığı tarafından belirlenir ve kahramanın her kararı üzerinde baskı oluşturur."
+            }
+          ],
+          "mistakes": [
+            "İki önemli sahne arasında zaman ve mesafe açısından tutarsızlıklar bırakın."
+          ],
+          "cheatsheet": [
+            "Adım 1: Gerçek dakika dakika ortaya çıkar. Adım 2: izler. Adım 3: açıklama sırası. Adım 4: Zamanlayıcı."
+          ],
+          "checklist": [
+            "Fiziksel kronoloji korunur (seyahat ve günün saati dahil)",
+            "Dedektifin acele etmek için gerçek bir nedeni var"
+          ],
+          "exercise": {
+            "title": "İki zaman çizgisi",
+            "prompt": "Olayın gerçek seyrini (5 puan) ve okuyucunun kanıtları öğrenme sırasını (5 puan) zamanlayıcının göstergesiyle karşılaştırın."
+          },
+          "quiz": {
+            "question": "Bir polisiye hikâye planlamanın en iyi sırası nedir?",
+            "options": [
+              "İlk önce sonunu rastgele yazın ve kanıtları kesin",
+              "İlk önce suçun gerçek kronolojisini (kim, nasıl, ne zaman), sonra ondan geriye doğru - izleri ve ifşa edilme sırasını tanımlayın.",
+              "Sadece son bölümde bir katil icat edin"
+            ],
+            "explanation": "Gerçek gerçeği yansıtmak deliller, gerekçeler ve mazeretlerdeki çelişkileri ortadan kaldırır."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Modül 23. Poetika, prozodi ve ses yazımı",
+      "subtitle": "Şiir ve lirik düzyazıda ölçüler ve ayaklar, duraklama ve enjambment, aliterasyon/uyumlama ve kesin mecazi yoğunluk",
+      "badge": "Poetika",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Hece-tonik, tonik, serbest nazım ve 5 ana ayak",
+          "summary": "İambik, trochee, dactyl, amphibrachium ve anapest arasındaki ayrım nasıl yapılır ve ritmin neden pirus ve spondee'ye ihtiyacı vardır?",
+          "coreIdea": {
+            "idea": "Ölçü ideal bir vurgular ağıdır ve canlı ritim, ızgara ile doğal konuşma (kaçırılan vurgular ve tonlama değişimleri) arasındaki bir oyundur.",
+            "whyThisWay": "Ölçünün anlama nasıl uyduğunu dinleyerek (kendinden emin iambik adım, amfibraki melodiklik, enerjik anapest), okuyucunun nefesini kontrol edersiniz.",
+            "whyNotOther": "Zorla yeniden düzenlenmiş aksanlara sahip mekanik \"boom-boom-boom\", namlulu bir org gibi ses çıkarıyor ve cümlenin doğallığını bozuyor."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metre bir metronomun tik tak sesidir; canlı ritim - melodinin nefes alması için biraz duraklayan ve bazı vuruşları yumuşatan bir piyanist.",
+            "stepByStep": [
+              "Satırı yüksek sesle, doğal bir şekilde, gerçek vurguyu yaparak okuyun.",
+              "Vurgulu hecelerin konumlarını işaretleyin (2, 4, 6 - iambik; 1, 3, 5 - trochee; 1, 4, 7 - daktil; 2, 5, 8 - amfibrak; 3, 6, 9 - anapest).",
+              "Fazladan veya yutulmuş bir hece arayın: eksik vurgunun (ateşli) kulağa doğal geldiğinden ve tökezlemediğinden emin olun."
+            ],
+            "selfDiagnostic": "Çizgiye bir kalemle dokunun: Boyut uğruna bir kelimedeki vurguyu doğal olmayan bir şekilde yeniden düzenlemek istiyorsanız, çizginin yeniden düzenlenmesi gerekir.",
+            "quickDrill": "Yağmur hakkında iambic (vurgulu 2. hece) ve trochee (vurgulu 1. hece) ile iki satır yazın, tonlamadaki farkı karşılaştırın."
+          },
+          "sections": [
+            {
+              "heading": "Beş klasik ayak",
+              "body": [
+                "Vurgu düzeni (U - vurgusuz, - - vurgulu):"
+              ],
+              "bullets": [
+                "Iambic (U -): iki heceli, vurgu 2. hecede (“Don ve güneş; harika bir gün”).",
+                "Trochee (- U): iki hece, vurgu 1. hecede (“Fırtına gökyüzünü karanlıkla kaplıyor”).",
+                "Dactyl (— U U): üç heceli, 1. heceye vurgu (“Göksel bulutlar, ebedi gezginler”).",
+                "Amphibrachium (U - U): üç heceli, vurgu 2. hecede (“Ormanın üzerinde esip giden rüzgar değil”).",
+                "Anapest (U U -): üç heceli, 3. hecede vurgu (“Nehrin üzerinde sisler yükseliyor”)."
+              ]
+            },
+            {
+              "heading": "Serbest ayet (serbest ayet)",
+              "body": [
+                "Serbest nazım, düzenli kafiye ve ölçüyü terk eder, ancak cümlenin ritmine, duraklamalara, tekrarlara ve görüntünün kesinliğine dayanır - bu \"bir sütunda düzyazı\" değildir."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yapay kelime sırası ve doğal iambik",
+              "before": "Aniden gece geldiğinde çok karanlık bir orman gördüm.",
+              "after": "Ovalarda karanlık orman hışırdadı,\nVe yangın pencerelerin dışına çıktı.",
+              "why": "İkinci seçenek, doğal kelime sırasını ve zorlamalı ters çevirmeler olmadan saf vurmalı vuruşu korur."
+            }
+          ],
+          "mistakes": [
+            "Bir kelimenin ölçüsüne sığması için doğal vurgusunu bozun."
+          ],
+          "cheatsheet": [
+            "Iambic (U—), Trochee (—U), Dactyl (—UU), Amphibrachium (U—U), Anapest (UU—).",
+            "Pyrrhic (stresin yokluğu) çizgiyi canlı ve esnek hale getirir."
+          ],
+          "checklist": [
+            "Yüksek sesle okunduğunda tüm kelimeler doğal vurguyu korur",
+            "Ritmik kalıp metnin ruh hali ile eşleşir"
+          ],
+          "exercise": {
+            "title": "Bir temanın beş darbesi",
+            "prompt": "Her biri bir kış akşamı hakkında iambik, trochee ve amphibrach ve ardından serbest nazımla (serbest nazım) 2 satır yazın."
+          },
+          "quiz": {
+            "question": "Hangi üç heceli ayağın vurgusu kesinlikle ikinci hecededir (U - U)?",
+            "options": [
+              "Daktil",
+              "Amfibrachium",
+              "Feilün"
+            ],
+            "explanation": "Daktil: vurgulu 1. (—UU); amphibrachium: perküsyon 2. (U-U); anapaest: vurgulu 3. (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Caesura, enjambment ve cümle",
+          "summary": "Satır sonlarında nefes almanın, anlamsal vurguların ve gerilimin kontrolü.",
+          "coreIdea": {
+            "idea": "Bir çizgi sadece bir kağıt birimi değil, aynı zamanda müzikal bir vuruştur: onun içindeki bir duraklama (duraklama) ve düşüncenin sınırın ötesine aktarılması (enjambment) dramatik bir gerilim yaratır.",
+            "whyThisWay": "Cümle nokta olmadan bir sonraki satıra aktığında bakışlar hızlanır ve yeni satırın başındaki kelime iki kez vurgulanır.",
+            "whyNotOther": "Her satır bir noktayla bitiyorsa ve her zaman sözdizimsel bir duraklamayla çakışıyorsa, ayet hızla durgunlaşmaya başlar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Çizginin noktalı sonu, her kattaki asansör durağıdır. Enjambement, bir katın yanından uçarak geçen ve doğru kelimeyi duyduğunda aniden yavaşlayan cam bir asansördür.",
+            "stepByStep": [
+              "Nefes almanın doğal olarak uzun bir çizgide nereye düştüğünü kontrol edin - bu bir duraklamadır.",
+              "Cümlenin ortasından anlamlı bir kelime seçin ve hemen önündeki satırı kırın (enjambment).",
+              "Satır sonlarını (cümleleri) takip edin: erkeksi (vurgulu son hece) keskin ve kesin sesler; dişi (gerilmesiz) - daha yumuşak ve daha uzun."
+            ],
+            "selfDiagnostic": "Şiirin sağ kenarına bakın: Her satırda bir virgül veya nokta varsa monotonluğu kırmak için güçlü bir kısa çizgi deneyin.",
+            "quickDrill": "Kısa bir beyit alın ve satır sonunu, anahtar sözcük bir sonraki satırın başına gelecek ve daha keskin duyulacak şekilde yeniden düzenleyin."
+          },
+          "sections": [
+            {
+              "heading": "Şiirsel nefes almanın üç kolu",
+              "body": [
+                "Hem şiirde hem de ritmik düzyazıda işe yarayan araçlar:"
+              ],
+              "bullets": [
+                "Caesura: Bir şiir satırında (çoğunlukla yarıdan sonra) gözle görülür bir duraklama.",
+                "Enjambment (tireleme): Bir önceki satırın sonunda bir duraklama olmadan bir sonraki satırda sözdizimsel bir ifadenin devamı.",
+                "Cümle: Bir dizenin ritmik sonu (eril - vurgulu, dişil - 1 vurgusuz, daktil - 2 vurgusuz)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hatta duraklatma ve etkileyici süsleme",
+              "before": "En kenarda duruyordu ve aşağıda dalgalar sessizce hışırdıyordu.",
+              "after": "Bir adım attı ve dondu\ndalganın aşağıdan kırıldığı kenar.",
+              "why": "Bir satır sonu, bir sonraki satıra geçmeden önce okuyucuyu kelimenin tam anlamıyla kenarda asılı bırakır."
+            }
+          ],
+          "mistakes": [
+            "Sanatsal anlamı olmayan her türlü resmi bahaneye mekanik olarak kuşatma yerleştirmek."
+          ],
+          "cheatsheet": [
+            "Duraklama, bir çizgi içindeki duraklamadır. Enjambment - bir satırın sonuna kadar sarma.",
+            "Erkek cümlesi - şok sonu; dişi - yumuşak (gerilimsiz) kuyruk."
+          ],
+          "checklist": [
+            "Satır sonları yalnızca uzunluğu değil anlamı da vurgular",
+            "Tirelemeler (enjambments) vurgu için nokta şeklinde kullanılır"
+          ],
+          "exercise": {
+            "title": "Aktarım kuvveti",
+            "prompt": "En az bir anlamlı cümle içeren bir dörtlük yazınız ve erkek/dişi cümleciklerini işaretleyiniz."
+          },
+          "quiz": {
+            "question": "Tamamlanmamış bir sözdizimsel ifadeyi bir satırdan sonraki satıra taşımaya ne ad verilir?",
+            "options": [
+              "Aliterasyon",
+              "Enjambment",
+              "Duraklama"
+            ],
+            "explanation": "Enjambment, sözdizimsel duraklamayı ve satırın sonunu keserek okumayı hızlandırır ve kısa çizgideki anahtar sözcüğü vurgular."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Ses yazımı ve enstrümantasyon: aliterasyon, asonans, ünsüz",
+          "summary": "Görüntünün dokusuna uyacak sesli harfler ve ünsüzler nasıl seçilir - hışırtı, üfleme, uğultu, ses - gergin tekerlemeler olmadan.",
+          "coreIdea": {
+            "idea": "Ses dokusu anlamı fark edilmeden güçlendirir: ünlülerin tekrarı (uyumsuzluk) melodiyi ve ruh halini belirler, ünsüzlerin tekrarı (alliterasyon, ünsüz) fiziksel dokuyu belirler.",
+            "whyThisWay": "Kulak, tıslayan \"ş/ş/h\" sesini sessizlik ve rüzgar olarak, patlayıcı \"g/r/k/t\" sesini ise gök gürültüsü, taş ve darbe olarak okur - metin kelimenin tam anlamıyla resmi \"seslendirir\".",
+            "whyNotOther": "Aynı harfleri üst üste koyarak aşırıya kaçarsanız, satır parodi tekerlemesine dönüşerek dikkati anlamdan uzaklaştırır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Anlam notalar ise, ses tasarımı enstrümanın seçimidir: uzun \"o/u\" için çello, sert \"k/r/t\" için davul, hafif \"i/e/l\" için flüt.",
+            "stepByStep": [
+              "Görüntünün fiziksel hissini belirleyin: sessizlik, sürtünme, sıçrama, sıcaklık, soğuk.",
+              "Zaten satırın ana kelimesinde bulunan sesleri işaretleyin.",
+              "Anlamın doğruluğundan ödün vermeden, benzer sesli veya ünsüz harflere sahip 2-3 bitişik kelimeyi yavaşça destekleyin."
+            ],
+            "selfDiagnostic": "Satırı yüksek sesle okuyun ve sorun: Sesli yazı görüntü üzerinde fark edilmeden mi çalışıyor yoksa \"bakın C harfini nasıl yazabilirim\" diye bağırıyor mu?",
+            "quickDrill": "2 satır (veya 2 düzyazı cümlesi) yazın: biri yumuşak ıslıklı seslerle (çimlerin hışırtısı), ikincisi keskin ünsüzlerle (teneke çatıdaki dolu)."
+          },
+          "sections": [
+            {
+              "heading": "Ana kayıt aletleri",
+              "body": [
+                "Terimler arasındaki net ayrım:"
+              ],
+              "bullets": [
+                "Aliterasyon: aynı ünsüzlerin tekrarı (genellikle kelimelerin veya vurgulu hecelerin başında): \"Şehrin üzerinde fırtına esiyor.\"",
+                "Asonans: melodiklik veya rezonans için ünlü seslerin tekrarı: \"Karanlık havuz, uykulu soğuk.\"",
+                "Ünsüz: İç veya son ünsüzlerin farklı sesli harflerle tekrarı."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Nötr ses ve enstrümantasyon",
+              "before": "Şiddetli yağmur çatıya yoğun bir şekilde yağıyordu ve hava karanlıktı.",
+              "after": "Ağır damlaların bir kısmı tenekenin üzerine çarpıyor ve ıslak karanlık bacada uğultu yapıyordu.",
+              "why": "Sert \"f/b/d/r/t/k\", dolunun etkisini ve bir trompetin uğultusunu tek bir gereksiz sıfat olmadan tasvir ediyor."
+            }
+          ],
+          "mistakes": [
+            "Bir harfi tekrarlamak uğruna anlamsız sözcükleri satırlara yaymak."
+          ],
+          "cheatsheet": [
+            "Aliterasyon, ünsüz harflerin tekrarıdır. Asonans sesli harflerin tekrarıdır.",
+            "Ölçü önemlidir: Ses, anlamı destekler ancak onun yerine geçmez."
+          ],
+          "checklist": [
+            "Ses seçimi sahnenin dokusuyla eşleşiyor",
+            "Çizgi ağır bir pıtırtıya dönüşmedi"
+          ],
+          "exercise": {
+            "title": "İki unsurun seslendirmesi",
+            "prompt": "Her biri 3-4 satırlık iki minyatür yazın: biri - \"Sessiz kar\" (yumuşak sesler ve sesli harfler), ikincisi - \"Forge veya gök gürültüsü\" (sert patlayıcılar)."
+          },
+          "quiz": {
+            "question": "Asonans neye denir?",
+            "options": [
+              "Aynı sesli harflerin bitişik sözcüklerde tekrarlanması",
+              "Tüm satırların sonunda bir kelimeyi tekrarlayın",
+              "Bir cümlede fiilin atlanması"
+            ],
+            "explanation": "Asonans, vurgulu veya yakın ünlü seslerin tekrarıdır; Ünsüzlerin tekrarına aliterasyon/ünsüz denir."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metafor, metonimi, sözdizimi ve görüntü yoğunluğu",
+          "summary": "Benzerliğe göre karşılaştırma (metafor) ile bitişiklik (metonimi) ve bütün yerine parçalar (synecdoche) ile değiştirme arasındaki fark nedir?",
+          "coreIdea": {
+            "idea": "Doğru bir görüntü, iki dünyayı beklenmedik ama doğru bir şekilde birbirine bağlar ve \"gözlerdeki buz\" veya \"gözyaşı denizi\" gibi kalıplaşmış klişelerden kaçınır.",
+            "whyThisWay": "Metonimi (\"Puşkin'in tamamını okuyorum\", \"tüm salon sessiz\") kelimeleri kurtarır ve sinematik bir kesinlik kazandırır ve yeni bir metafor, bakış açısını değiştirir.",
+            "whyNotOther": "Ölü klişeler ve karışık metaforlar (“yoğun bir sorun ormanına doğru yelken açan bir ateş dalgası”) güçlü bir duygu yerine istemsiz bir gülümsemeyi uyandırır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafor iki farklı nesne arasında bir köprü kurar (“zaman bir nehirdir”). Metonymy basitçe bitişikteki bir ayrıntıyı ifade eder (“yönetmen sessizdir” yerine (“sandalye sessizdir”). Synecdoche bütünün rolünü üstleniyor (“otuz gemi” yerine “otuz yelken”).",
+            "stepByStep": [
+              "Taslaktaki her görseli kontrol edin: sizden önceki yüzlerce metinde bulunmadı mı?",
+              "Karakterin deneyiminden belirli bir fiziksel ayrıntı aracılığıyla yeni bir bağlantı oluşturun.",
+              "Birliği koruyun: Bir paragrafta uyumsuz metaforları (gemi + ağaç + ateş) geçmeyin."
+            ],
+            "selfDiagnostic": "Metaforunuzu kelimenin tam anlamıyla bir kalemle çizmeyi deneyin. Farklı dünyalardan absürt bir karmaşa elde ederseniz bu karışık bir metafordur, ayrıştırılması gerekir.",
+            "quickDrill": "Üç klişeyi (“kalpte buz”, “sert bakış”, “sessizlik kulakları acıtıyor”) taze, somut görüntülerle değiştirin."
+          },
+          "sections": [
+            {
+              "heading": "Üç parkurun doğru haritası",
+              "body": [
+                "Şiir ve düzyazı için temel fark:"
+              ],
+              "bullets": [
+                "Metafor (benzerlik yoluyla): “Çelik gün batımı”, “hafıza tozlu bir tavan arasıdır”.",
+                "Metonimi (bitişikliğe göre): \"Şehir uyumadı\", \"iki tabak içti\", \"tüm departman tartışıyordu.\"",
+                "Synecdoche (bütün yerine parça veya tam tersi): \"Sürüde yüz tane kafa var\", \"ekstra ellere ihtiyaç var.\""
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Silinen damga vs tam metonimi ve taze görüntü",
+              "before": "Gözlerinde soğukluk vardı ve kalbi bin parçaya bölündü.",
+              "after": "Kapıya iki ıslak eldiven bırakılmıştı; oda soğumuş kömür kokuyordu.",
+              "why": "Yeni bir nesne ayrıntısı, kayıp ve yabancılaşmayı, silinmiş \"kalbin kırıklarından\" daha doğru bir şekilde aktarır."
+            }
+          ],
+          "mistakes": [
+            "Üç metaforu bir cümleye yığın ki birbirlerine müdahale etsinler."
+          ],
+          "cheatsheet": [
+            "Metafor - benzerlik. Metonimi - bitişiklik. Synecdoche - parça / bütün.",
+            "Resmin görsel uyumluluğunu kontrol edin."
+          ],
+          "checklist": [
+            "Silinen damgalar kaldırıldı",
+            "Bir paragrafta birbiriyle çelişen (karışık) metaforlar yok"
+          ],
+          "exercise": {
+            "title": "Pullar yeniden yükleniyor",
+            "prompt": "Tam olarak 1 yeni metafor, 1 kesin metonimi ve 1 sözdizimi kullanarak bir mini çalışma (100-140 kelime) yazın."
+          },
+          "quiz": {
+            "question": "Bitişiklik ilkesine göre bir nesnenin yerine başka bir nesneyi koyan kinayenin adı nedir (\"tüm salon alkışladı\", \"Blok okuyorum\")?",
+            "options": [
+              "Metonimi",
+              "Feilün",
+              "Hiperbol"
+            ],
+            "explanation": "Metonimi, kavramları gerçek bir yakınlıkla birbirine bağlar (yazar, kitaplarıdır, yer ise içindeki insanlardır)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Modül 24. Diziler, döngüler, çeviriler ve uyarlamalar",
+      "subtitle": "Uzun mesafe: kesişen yaylar, kanon İncil'i, medya (düz yazı ↔ senaryo ↔ çizgi roman) ve edebi çeviri arasında aktarım",
+      "badge": "Dizi ve medya",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Döngü ve seri mimarisi: hacim yay ve yay boyunca",
+          "summary": "İlk kitabın/serinin sonunda okura tam bir tatmin nasıl sağlanır ve aynı zamanda onu dürüstçe ikinci cilde nasıl davet edilir?",
+          "coreIdea": {
+            "idea": "Bir seri veya serideki her kitap kendi ana sorusunu (cilt yayını) kapatmalı ve aynı zamanda daha büyük hikayeyi bir adım daha ileriye (yay boyunca) kaydırmalıdır.",
+            "whyThisWay": "Okuyucu her satın alma/görüntülemede bütünlüğü ve değeri hisseder ve ucuz bir uçurum hissi olmadan yeni bir ufuk daha da genişler.",
+            "whyNotOther": "İlk kitap cümlenin ortasında hiçbir cevap alamadan biterse (“devam edecek...”) okuyucu sinirlenir ve seriyi bırakır."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Döngü, inişli bir merdivene benzer: her kitap, bir sonraki uçuşu daha yüksekte (büyük bir sır) görebileceğiniz sabit bir platforma (kendi sonu) tam bir uçuştur.",
+            "stepByStep": [
+              "Konuyu iki tabloya bölün: hacmin yerel sorusu (tamamen kapatın!) ve serinin uçtan uca gizemi (bir adım ilerleyin).",
+              "1. Kitabın sonunun okuyucuyu cildin ana çatışmasında zafer veya yenilgiyle adil bir şekilde ödüllendirdiğinden emin olun.",
+              "2. kitabın sorusunu rastgele yeni bir felaketten ziyade, verilen bir kararın doğrudan sonucu olarak açın."
+            ],
+            "selfDiagnostic": "Bakalım ilk kitabınızı henüz 5 cilt okumaya hazır olmayan birine önerebilecek misiniz? Cevap \"hayır, hiçbir şey burada bitmiyor\" ise hacim yayı eksiktir.",
+            "quickDrill": "Herhangi bir dizi fikri için, 3 maddeden oluşan iki liste yazın: \"1. kitabın sonunda gerçekten kapanan şey\" ve \"2. kitabı açan sonuç nedir?\""
+          },
+          "sections": [
+            {
+              "heading": "Üç tip seri yapı",
+              "body": [
+                "Okuyucuyla önceden bir sözleşme seçin:"
+              ],
+              "bullets": [
+                "Epizodik (otonom vakalar): Her kitapta yeni bir vaka vardır, karakterlerin ilişkileri yavaş yavaş gelişir.",
+                "Sürekli bir destan: Büyük bölümlere ayrılmış devasa bir hikaye.",
+                "Hibrit (altın standart): bağımsız hacim arkı + hat boyunca büyüyen."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sonuçsuz bir ara ile köprülü tamamlanmış bir cilt karşılaştırması",
+              "before": "Kahraman, kötü adama saldırmak için elini kaldırır... İlk kitabın sonu.",
+              "after": "Kahraman, valiyi ifşa eder ve şehri kurtarır, ancak valinin kasasında başkentin emirlerini yerine getirdiğini belirten bir kart bulur.",
+              "why": "Ciltteki çelişki tamamen çözüldü ve bir sonraki kitap, zaferin mantıksal sonuçlarından doğdu."
+            }
+          ],
+          "mistakes": [
+            "Her yeni cildin başında karakter gelişimini yapay olarak sıfırlayın."
+          ],
+          "cheatsheet": [
+            "Hacmin yayını kapatın, serinin sonucunu açın.",
+            "2. kitabın en büyük sorunu 1. kitaptaki zaferin bedelidir."
+          ],
+          "checklist": [
+            "İlk kitabın kendi tamamlanmış sonu var",
+            "Serinin akışı gerçekten ilerledi"
+          ],
+          "exercise": {
+            "title": "Üçlemenin taslağı tek sayfada",
+            "prompt": "Üçleme için, 1. Cilt, 2. Cilt ve 3. Cilt için birer yerel hedef ve ana sonucu 1 cümleyle formüle edin."
+          },
+          "quiz": {
+            "question": "Bir serinin ilk kitabının güçlü sonunu zayıf sondan ayıran şey nedir?",
+            "options": [
+              "Cildin ana sorusunu tamamen kapatır ve bitişin bir sonucu olarak bir sonraki adımı açar.",
+              "Savaşın tam ortasında cevap vermeden kesintiye uğruyor",
+              "Tüm karakterleri aynı anda öldürüyor"
+            ],
+            "explanation": "İkinci ciltte sonuçlara geçmeden önce okuyucunun ilk ciltte tam bir hikayeye sahip olması gerekir."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "İncil serisi ve kanon süreklilik kontrolü",
+          "summary": "Ketharune yardımıyla 500.000 kelimelik mesafedeki göz rengini, tarihleri, mesafeleri ve sırları nasıl karıştırmayın?",
+          "coreIdea": {
+            "idea": "İnsan hafızası uzun bir döngünün ayrıntılarına dayanamaz; kanon yapılandırılmış bir veri tabanında (kartlar, SQLite tablolar, zaman çizelgesi) bulunmalıdır.",
+            "whyThisWay": "Karakter kartındaki veya SQL tablosundaki bir gerçek sizi utanç verici hatalardan kurtarır (“yara izi sol yanaktan sağa sıçradı”).",
+            "whyNotOther": "“Son kitapta kışın bir ay sürdüğünü hatırlıyor gibiyim”e güvenirseniz kaçınılmaz olarak mantıksal çatlaklar ortaya çıkar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Serinin İncil'i bir geminin seyir defteri gibidir: Kaptan her derinliği ve rüzgar hızını ezberlemez, olaydan hemen sonra bunları kaydeder.",
+            "stepByStep": [
+              "Projenizde kanon için bir klasör/veritabanı oluşturun: tarihler, coğrafya, büyü/teknoloji yasaları, terimler sözlüğü.",
+              "Tamamlanan her ciltten sonra değişiklik tablosunu güncelleyin (“kim yaşıyor”, “kim bilir ne”, “hangi eser nerede”).",
+              "Sadece gerçekleri değil, aynı zamanda (bu dünyada İMKANSIZ olan) yasakların kurallarını da kaydedin."
+            ],
+            "selfDiagnostic": "Projenizin temelinden 30 saniye içinde kahramanın 3. kitabın başında kaç yaşında olduğunu ve 1. kitapta hangi yaraları aldığını yanıtlayabilecek misiniz bir bakın.",
+            "quickDrill": "SQLite Studio'da adı, durumu, bilinen_secretler, yaralanma_geçmişi alanlarını içeren bir “Canon_Characters” tablosu oluşturun."
+          },
+          "sections": [
+            {
+              "heading": "Döngü İncilinde neler kaydedilmelidir?",
+              "body": [
+                "Kanonun beş zorunlu katmanı:"
+              ],
+              "bullets": [
+                "Harita noktaları arasındaki kronoloji ve seyahat süresi.",
+                "Bilgi Matrisi: Her bölümün sonundaki ana sırrı zaten bilen kişi.",
+                "Dünyanın kuralları ve kısıtlamaları (gücün fiyatı, kaynaklar, tabular).",
+                "İsimler, yer adları ve yaygın yazımlardan oluşan sözlük (bunları kişisel kontrol sözlüğünüze ekleyin).",
+                "Kapatılmamış vaatlerden oluşan bir sayfa (“silahlar” ve vaat edilen toplantılar)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Dağınık notlar ve tek kanon girişi",
+              "before": "3. Bölüm taslağının bir yerinde limanın iki günlük yürüme mesafesinde olduğu yazıyor; 18. bölümde kahramanlar üç saat içinde koşuyor.",
+              "after": "Güzergah kartında şöyle yazıyor: “Şehir - Liman: 60 km, 2 gün yürüyerek, 1 gün at sırtında.” Bölüm 18'i düzenlerken tutarsızlık hemen ortaya çıkıyor.",
+              "why": "Kaydedilen sayılar kendi hafızanızla olan anlaşmazlıkları ortadan kaldırır."
+            }
+          ],
+          "mistakes": [
+            "Her bölümden sonra güncelleme yapmak yerine, kanon değişikliklerini yılda bir kez geriye dönük olarak kaydedin."
+          ],
+          "cheatsheet": [
+            "Kanon, kafada değil, kartlarda, zaman çizelgesinde ve SQLite'de saklanır.",
+            "“Bilgi matrisi” özellikle önemlidir: sırrı kim ve ne zaman öğrendi."
+          ],
+          "checklist": [
+            "Dünyanın mesafeleri, son teslim tarihleri ​​ve ana kuralları yazılıdır",
+            "Kapatılmamış vaatlerin ve sırların bir listesi tutulur"
+          ],
+          "exercise": {
+            "title": "Bilgi Matrisi",
+            "prompt": "Dünyanızın 3 ana sırrını açıklayın ve her biri için hikayenin başında, ortasında ve sonunda 3 kahramandan hangisinin bunu bildiğini belirtin."
+          },
+          "quiz": {
+            "question": "Uzun bir kitap serisindeki çelişkilerden (“aptallıklardan”) kaçınmanın en iyi yolu nedir?",
+            "options": [
+              "Kendi hafızanıza güvenin ve not almadan yazın",
+              "Güncellenmiş bir Canon İncil'i bulundurun (kartlar, zaman çizelgesi, bilgi matrisi ve tablolar SQLite)",
+              "Eski bölümleri yayınlandıktan hemen sonra silin"
+            ],
+            "explanation": "Yapılandırılmış bir kanon, her kahramanın tarihlerini, mesafelerini, yaralarını ve bilgi düzeyini kaydeder."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Medyalar arasında uyarlama (düzyazı ↔ senaryo ↔ çizgi roman ↔ ses)",
+          "summary": "Kayıpsız olarak aktarılanlar ve yeni ortamın doğasına uyacak şekilde yeniden keşfedilmesi gerekenler.",
+          "coreIdea": {
+            "idea": "Aslına sadık bir uyarlama, orijinalin her kelimesini ve sahnesini değil, ana sinirini, temasını ve duygusal etkisini yeni medya aracılığıyla korur.",
+            "whyThisWay": "Romandaki iç monologların doğrudan filme aktarılması filmi yapışkan hale getiriyor; aynı düşünceyi jestlere ve düzenlemeye dönüştürmek, ekran sahnesini güçlü kılar.",
+            "whyNotOther": "\"Sayfa sayfa\" kör kopyalama, bir senaryoyu veya çizgi romanı, okunması ve bakılması sıkıcı olan ağır bir illüstrasyona dönüştürür."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir kitabı filme çevirmek, bir senfoniyi piyanoya çevirmeye benzer: Aynı sesleri aynı anda çalamazsınız, melodiyi ve gerilimi tuşlar aracılığıyla aktarmanız gerekir.",
+            "stepByStep": [
+              "\"Ruh taşıyan\" sahneyi belirleyin (bir duygu ve bir değişiklik).",
+              "Görünmez düşünceleri hedef formattaki araçlara çevirin: sinema - görüntü ve ses; komik - panellerin kontrastı ve dönüşte duraklama; ses - tonlama ve sessizlik.",
+              "Destekleyici sahneleri ve gereksiz karakterleri acımasızca birleştirin."
+            ],
+            "selfDiagnostic": "Uyarlanan sahneyi kontrol edin: Sesi kapatırsanız (filmde) veya metin başlıklarını kaldırırsanız (çizgi romanda), ana çatışma hala okunabilir mi?",
+            "quickDrill": "Düzyazıdan bir paragraf iç düşünce alın ve onu 1) \"düşünüyor\" kelimesi olmadan 4 satırlık senaryoya, 2) bir çizgi roman şeridinin 3 panelinin açıklamasına dönüştürün."
+          },
+          "sections": [
+            {
+              "heading": "Her medyanın ana güçleri",
+              "body": [
+                "Format yeteneklerinin karşılaştırılması:"
+              ],
+              "bullets": [
+                "Düzyazı: iç yaşamın derinliği, dilin ritmi, uygunsuz şekilde doğrudan konuşma.",
+                "Film/dizi: görsel alt metin, kurgu, müzik, oyuncunun canlı varlığı.",
+                "Çizgi roman: şerit kompozisyonu, çerçeve ritmi ve beklenmedik sayfa yayılması.",
+                "Ses/pod yayını: ses tonu, mikrofon mesafesi, ses ortamı ve sessizlik."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Dahili düzyazı ve görsel uyarlama",
+              "before": "Düzyazı: \"Babasının onu yine aldattığını anladı ve kalbi aynı çocukluk acısıyla çöktü.\"",
+              "after": "Senaryo: \"DAHİLİ MUTFAK - AKŞAM. Masanın üzerinde yeni ve pahalı bir çek var. Anna tarihe bakıyor, sonra eski, çatlak çalar saate bakıyor. Çeki yavaşça ikiye bölüyor.\"",
+              "why": "Soyut \"acılık\", iki nesne ve eylem arasındaki kesin görsel karşıtlığa dönüştürülür."
+            }
+          ],
+          "mistakes": [
+            "Görsel aksiyon aramak yerine senaryoya uzun bir dış ses monologu koymak."
+          ],
+          "cheatsheet": [
+            "Gerçek biçimi değil, anlamı ve duyguyu uyarlayın.",
+            "Her medya kendi ana dilini konuşur."
+          ],
+          "checklist": [
+            "Tüm şirket içi deneyimler hedef medya araçlarına dönüştürülür",
+            "Sahnenin duygusal yükü korunuyor"
+          ],
+          "exercise": {
+            "title": "Çerçeve diline çeviri",
+            "prompt": "Düzyazının 1 kısa dahili paragrafını tek bir düşünce fiili içermeyen senaryolu bir bölüme çevirin."
+          },
+          "quiz": {
+            "question": "Bir romanı film senaryosuna uyarlarken akılda tutulması gereken en önemli şey nedir?",
+            "options": [
+              "Doğanın tüm tanımlarını içeren kelimesi kelimesine metin",
+              "Ana çatışma, tema ve duygusal değişim; bunların görünür eylem ve sese dönüştürülmesi",
+              "Tam olarak aynı sayıda küçük karakter"
+            ],
+            "explanation": "İyi bir uyarlama, temel anlamı yeni ortamın ana diline çevirir."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Edebi çeviri ve ses yerelleştirmesi",
+          "summary": "Ritim, konuşma tarzı, deyimler ve kültürel gerçekliklerin “ruhban takibi” ve karakter kaybı olmadan aktarılması.",
+          "coreIdea": {
+            "idea": "İyi bir çeviri sözlükle değil, etkisiyle çevrilir: hedef dilin okuyucusunda orijinaliyle aynı tepkiyi, ritmi ve güven tonunu uyandırır.",
+            "whyThisWay": "Canlı bir deyimi tonlama bakımından canlı bir ifadeyle aktararak, ölü “çeviri” dili yerine karakterin sesini korursunuz.",
+            "whyNotOther": "Verbatim izleme kelimelerin sırasını bozar, sokak konuşmasını bir okul makalesine dönüştürür ve sürüklenmeyi bozar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kelimelere göre çeviri - çizime bakmadan bir mozaiğin nasıl aktarılacağı. Anlamın yerelleştirilmesi, portreyi önce bir bütün olarak görür, sonra onu ana dilin canlı çinilerinden özenle bir araya getirir.",
+            "stepByStep": [
+              "İfadenin kaydını ve sosyal çağrışımını belirleyin (resmi, ironik, kaba, şiirsel).",
+              "Bir deyim veya kelime oyunu için köklerin birebir çevirisini değil, işlevsel eşdeğerini arayın.",
+              "Orijinali bir kenara koyun ve çeviriyi bağımsız bir metin olarak yüksek sesle okuyun; yabancı sözdizimini temizleyin."
+            ],
+            "selfDiagnostic": "ASLA yüksek sesle söylemeyeceğiniz veya bu dilde iyi bir kitapta rastlamayacağınız kelimeleri çeviride vurgulayın - bunlar izlenmeye adaydır.",
+            "quickDrill": "Başka bir dilden 3 deyim alın ve iki çeviri seçeneği verin: birebir (beceriksiz) bir ve canlı işlevsel bir analog."
+          },
+          "sections": [
+            {
+              "heading": "Canlı yerelleştirmenin üç kuralı",
+              "body": [
+                "Çeviri ve çok dilli projeler için kalite standartları:"
+              ],
+              "bullets": [
+                "Terimler, isimler ve coğrafi isimlerden oluşan birleşik bir sözlük (bölümlerde tutarsızlıklar olmadan).",
+                "Kayıtlara uygunluk: Bir şaka komik kalmalı, bir iş belgesi ticari kalmalıdır.",
+                "Yüksek sesle okunduğunda doğal kelime sırası ve cümlelerin canlı ritmi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Aydınger kağıdı ve doğal çeviri",
+              "before": "Durum kızıştığında hemen sonuca varma eğilimi vardı.",
+              "after": "Sıcak bir anda omuzdan kesmeye alışmıştı.",
+              "why": "Enerji, anlam ve imaj korunur, ancak ağır aydınger kağıdı ortadan kaybolmuştur."
+            }
+          ],
+          "mistakes": [
+            "Ana dilin kulağa farklı geldiği yerlerde İngilizce/yabancı kelime sırasını ve pasif sesi koruyun."
+          ],
+          "cheatsheet": [
+            "Tek tek kelimeleri değil, etkiyi, kaydı ve ritmi çevirin.",
+            "Orijinali yanınızda OLMADAN, bitmiş çeviriyi yüksek sesle kontrol edin."
+          ],
+          "checklist": [
+            "Metinde gerçek anlamda sakat veya uzaylı kelime sırası yoktur",
+            "Birleşik bir isim ve terimler sözlüğü korunmuştur"
+          ],
+          "exercise": {
+            "title": "Aydınger kağıdından yaşayan kelimeye",
+            "prompt": "4 kelimesi kelimesine \"çeviri\" ifadesini, ses tonunu ve tonunu koruyarak canlı, doğal metne yeniden yazın."
+          },
+          "quiz": {
+            "question": "Güçlü bir edebi çeviriyi birebir takipten ayıran şey nedir?",
+            "options": [
+              "Orijinalin kelime sırasının en doğru kopyası",
+              "Hedef dilin doğal yollarını kullanarak anlamı, konuşma biçimini, ritmi ve duygusal etkiyi aktarma",
+              "Kahramanın karakterini korumayı tamamen reddetmek"
+            ],
+            "explanation": "Canlı çeviri, hedef dilin doğal yapısını bozmadan orijinalin amacını ve etkisini korur."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Özel kurs: Dedektiflik, gerilim ve gerilim",
+      "subtitle": "Aşılmaz bir soruşturma nasıl bir araya getirilir, deliller dürüstçe nasıl saklanır, korku nasıl yönetilir ve güçlü bir açıklamaya nasıl yol gösterilir?",
+      "badge": "Dedektif",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Suçun mimarisi ve ikili olay örgüsü",
+          "summary": "İki bağımsız hikayeyi birbirine bağlıyoruz: Suçun nasıl gerçekleştiği (geçmişte) ve dedektifin onu nasıl araştırdığı (şu anda).",
+          "coreIdea": {
+            "idea": "Her polisiye hikayede aynı anda devam eden iki olay örgüsü vardır: suçun konusu (gizli gerçek) ve soruşturmanın konusu (gerçeğin aşamalı olarak keşfi).",
+            "whyThisWay": "İlk olay örgüsünü ilk sahneden önce net bir şekilde tanımlayarak, kanıtları çelişkiler olmadan ikinciye kolayca dağıtabilirsiniz.",
+            "whyNotOther": "İlerledikçe bir sebep ve yöntem uydurursanız, ortada mazeret ve mantıkta boşluklar belirir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir arkeolojik kazı hayal edin: Önce bütün bir antik kent vardı (suç), sonra üzeri toprakla kaplandı ve şimdi arkeolog (dedektif) katmanları ters sırayla kaldırıyor.",
+            "stepByStep": [
+              "Gerçek suçu 6 madde halinde yazın: sebep, fırsat, silah, plan, başarısızlık/kaza, örtbas etme.",
+              "Başarısızlık aşamasında hangi izlerin kaldığına dikkat edin; iz bırakmayan mükemmel suçlar yoktur.",
+              "Dedektifin bulgularını, her yeni delilin eski, kullanışlı versiyonu çürütecek şekilde düzenleyin."
+            ],
+            "selfDiagnostic": "Kontrol edin: Bulunan kanıtlar, kahramanı soruşturmanın yönünü gerçekten değiştirmeye mi zorluyor yoksa sadece zaten bildiği şeyi doğruluyor mu?",
+            "quickDrill": "Mini dedektif için şunları yazın: 1) suçlunun ideal planı; 2) evde ters giden tek küçük şey."
+          },
+          "sections": [
+            {
+              "heading": "Güçlü bir suçun üç ayağı",
+              "body": [
+                "Araç, Güdü, Fırsat:"
+              ],
+              "bullets": [
+                "Gerekçe: Bu kişinin neden şu anda her şeyi riske atmaya istekli olduğu.",
+                "Anlamı: bir araca, beceriye veya bilgiye gerçek erişim.",
+                "Fırsat: Harekete geçebileceği zaman aralığı (sahte mazeret uydurmak dahil)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Rastgele tahmin vs mükemmel planın yanlış gitmesi",
+              "before": "Dedektif, uşağın tuhaf davrandığını hissetti ve katili tahmin etti.",
+              "after": "Suçlu, saati önceden şömineye ayarladı, ancak yan odadaki otomatik zilin gerçek zamanlı olarak çalışacağını unuttu - 12 dakikalık bir boşluk, mazereti bozuyor.",
+              "why": "İpucu, belirli bir plan başarısızlığına ve fiziksel bir gerçeğe dayanıyor."
+            }
+          ],
+          "mistakes": [
+            "Doğrulanabilir bir çelişki yerine dedektifin sezgilerine dayanarak bir çözüm oluşturun."
+          ],
+          "cheatsheet": [
+            "Önce suç planı (%100 doğru) → ardından soruşturma planı.",
+            "Güdü + Araçlar + Fırsat + Gerçek başarısızlık."
+          ],
+          "checklist": [
+            "Suç dakika dakika ayrı ayrı anlatılıyor",
+            "Baş şüphelinin kanıtlanmış nedeni, araçları ve fırsatı var"
+          ],
+          "exercise": {
+            "title": "Planla ve çöz",
+            "prompt": "Suçu tanımlayın (150-220 kelime): görünüşte kusursuz bir plan ve ana kanıt haline gelecek her gün yapılan bir hata."
+          },
+          "quiz": {
+            "question": "Klasik bir polisiye hikayede hangi iki paralel olay örgüsü birbirine bağlıdır?",
+            "options": [
+              "Birbiriyle ilgisiz iki aşk çizgisi",
+              "Suçun gizli planı ve soruşturmanın görünen planı",
+              "Şehrin iki özdeş açıklaması"
+            ],
+            "explanation": "Okuyucu soruşturmayı şimdiki zamanda takip ederek geçmişteki gerçek suç zincirini yavaş yavaş yeniden inşa ediyor."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Şüphelilerden ve güçlü mazeretlerden oluşan bir ağ",
+          "summary": "Her şüpheliyi kendi sırrı ve ikna edici bir savunma hattıyla nasıl canlı ve inandırıcı kılabiliriz?",
+          "coreIdea": {
+            "idea": "İyi bir şüpheli çevresi, her birinin soruşturmaya yalan söylemek için iyi bir nedeni olan 4-6 zıt kişiden oluşur.",
+            "whyThisWay": "Şüphelinin yalanı kendi sırrından kaynaklanıyorsa okuyucu sonuna kadar içtenlikle şüpheye düşer.",
+            "whyNotOther": "Şüphelilerden biri anında kötü adam gibi davranırsa ve geri kalanlar masum meleklerse, gizem ikinci bölümde sona erer."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "İçinde birkaç kilitli kutu bulunan bir masaya benzer: Her biri çabayla açılır, ancak gerçek gerçek yalnızca birinde gizlidir ve geri kalanı diğer insanların günahlarını içerir.",
+            "stepByStep": [
+              "Her şüpheli için bir kart doldurun: mağdurla bağlantı, gerekçe, mazeret, kişisel sır (cinayetle ilgili değil).",
+              "Okuyucunun isimleri karıştırmaması için karakterlerini ve konuşma tarzlarını ayırt edin.",
+              "Sorgulama sırasında her şüphelinin yalanının doğal bir şekilde ortaya çıktığından emin olun."
+            ],
+            "selfDiagnostic": "Şüphelilerin listesini değerlendirin: Kitabın ortasında en az üçünü mantıksal olarak suçlayabilir misiniz?",
+            "quickDrill": "Mini bir sorgulama yazın: Tanık, toplantının zamanı hakkında umutsuzca yalan söylüyor, ancak onun itibarını koruduğu ve cinayeti örtbas etmediği ortaya çıktı."
+          },
+          "sections": [
+            {
+              "heading": "Neden “ikincil bir sır”a ihtiyaç duyuluyor?",
+              "body": [
+                "Gerçek kişiler sorgulama sırasında nadiren kristal berraklığında olurlar. Küçük sırlar (borçlar, bir ilişki, sahte bir rapor) yapay kurgular olmadan organik gerilim yaratır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Çizgi film kahramanları yaşayan web'e karşı",
+              "before": "Bütün komşular çok nazikti ve sadece köşedeki kasvetli muhasebeci kaşlarını çattı.",
+              "after": "Her kiracının kendi hesabı vardır: Bir dul kadın vasiyetini değiştirmiştir, bir komşu kayıt dışı bir işletmeyi saklamıştır ve dost canlısı bir doktor tam da anahtarın kaybolduğu saatte uçuşuna geç kalmıştır.",
+              "why": "Okuyucu, yazardan hazır bir ipucu almadan gerçekleri kendisi tartıyor."
+            }
+          ],
+          "mistakes": [
+            "Çok fazla benzer şüpheli (ayırt edici özelliği olmayan 10'dan fazla kişi) yaratın."
+          ],
+          "cheatsheet": [
+            "En uygun çekirdek, kendi \"ikincil sırları\" olan 4-6 parlak şüpheliden oluşur."
+          ],
+          "checklist": [
+            "Hikayenin yarısında en az üç versiyon makuldür",
+            "Her şüphelinin gerçeği gizlemek için kendi sesi ve nedeni vardır."
+          ],
+          "exercise": {
+            "title": "Üçü şüpheli",
+            "prompt": "3 şüpheli kartı hazırlayın: kamusal rol, gerekçe, mazeret ve suç teşkil etmeyen kişisel sır."
+          },
+          "quiz": {
+            "question": "Bir polisiye hikâyede şüphelilere neden asıl suçla ilgisi olmayan kişisel sırlar veriliyor?",
+            "options": [
+              "Bölümlerin hacmini yapay olarak uzatmak için",
+              "Böylece sorgulama sırasındaki kaçamak ve yalanları hayati görünsün ve dürüstçe şüphe yaratsın.",
+              "Yazarın kafasını karıştırmak için"
+            ],
+            "explanation": "Gerçek gizemler, soruşturma ilerledikçe dürüstçe açıklanan ikna edici yanlış ipuçlarına yol açar."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Sorgu sahnesi ve versiyon düellosu",
+          "summary": "Masadaki bir konuşmayı duraklamalar, tuzaklar ve inisiyatif alma ile dinamik bir düelloya nasıl dönüştürebilirsiniz?",
+          "coreIdea": {
+            "idea": "Güçlü bir sorgulama, bir soru-cevap anketi değil, iki hedeften oluşan bir düellodur: biri gerçeği ortaya çıkarmak ister, ikincisi ise versiyonu savunmak ve dedektifin ne bildiğini araştırmak ister.",
+            "whyThisWay": "Her iki taraf da soru sorduğunda, blöf yaptığında ve cevap vermekten kaçındığında sohbet eskrim gibi bir hal alır.",
+            "whyNotOther": "Tanık ilk sorudaki tüm gerçekleri görev bilinciyle ortaya koyarsa gerilim ortadan kalkar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sorgulama bir poker oyunudur: İlk dakikada tüm kozlarınızı masaya koyamazsınız; İlk önce küçük bir bahise verilen tepkiyi test edersiniz.",
+            "stepByStep": [
+              "Araştırmacıya küçük bir tuzak (özel detay) verin ve sahnenin sonuna kadar ana kozu elinizde tutun.",
+              "Şüphelinin bir soruyla cevap vermesine, konuyu değiştirmesine veya önemsiz şeylere kapılmasına izin verin.",
+              "Bağırarak değil, belirli bir çelişkiyle ilgili versiyonu ayrıntılı olarak parçalayın."
+            ],
+            "selfDiagnostic": "Sorgulamayı kontrol edin: Sahnenin başında inisiyatif kimde ve sonunda el değiştiriyor mu?",
+            "quickDrill": "Dedektifin muhatabını bir tutarsızlık içinde yakalamak için hava durumu veya zaman hakkında masum bir soru sorduğu 8 satırlık bir düello yazın."
+          },
+          "sections": [
+            {
+              "heading": "\"Tersine çevrilmiş tuzak\" tekniği",
+              "body": [
+                "İlk başta şüphelinin hakim olmasına izin verin (cazibe, şaka, saldırı). Sandalyede ne kadar kendinden emin oturursa, sessiz gerçeğin sesi de o kadar yüksek çıkıyor ve bu da savunmasını kırıyor."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Koz kartıyla anket vs düello",
+              "before": "-Nerelerdeydin? - Evde. - Yalan söylüyorsun! - Tamam, parktaydım.",
+              "after": "— Bütün akşamı evde faturaları düzenleyerek geçirdim. - Sessiz bir akşam, değil mi? - Şikayet etmiyorum. \"8'den 10'a kadar tüm blokta ışıkların nasıl kapatıldığını kimsenin fark etmemesi şaşırtıcı.\"",
+              "why": "Bağırmadan sakin bir detay mazereti kesin bir şekilde bozuyor."
+            }
+          ],
+          "mistakes": [
+            "Sessiz ve kesin bir gerçeğin on kat daha güçlü bir şekilde işe yaradığı yerde çığlıklar atın ve tehditler savurun."
+          ],
+          "cheatsheet": [
+            "Soru + savunma + duraklama + saklanan gerçek.",
+            "Sahnedeki inisiyatif sahibini değiştirin."
+          ],
+          "checklist": [
+            "Şüpheli sadece bilgi vermek yerine aktif olarak kendini savunuyor",
+            "Bir dönüm noktası belirli bir çelişki üzerine kuruludur"
+          ],
+          "exercise": {
+            "title": "Diyalogda tuzak",
+            "prompt": "Dedektifin yalanı sakin ve küçük ayrıntılarla ortaya çıkardığı kısa bir sorgulama (180-250 kelime) yazın."
+          },
+          "quiz": {
+            "question": "Bir sorgulama sahnesini gerçekten gergin kılan şey nedir?",
+            "options": [
+              "Dedektif ilk satırdan itibaren yüksek sesle çığlık atıyor",
+              "Her iki tarafın da gizli bir amacı var, birbirlerini araştırıyorlar ve inisiyatif tam olarak gerçeklerden geçiyor",
+              "Tanık listedeki tüm soruları anında dürüstçe yanıtlıyor"
+            ],
+            "explanation": "Ayrıntılarının gizlendiği psikolojik bir düello, gerilimi kuru bir anketten çok daha güçlü tutar."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Vahiy sahnesi ve ağızda kalan duygusal tat",
+          "summary": "Tüm konuları tek bir vuruşta nasıl toparlayabilir, uzun süren bir ders anlatımından nasıl kaçınabilir ve dürüst bir son bırakabilirsiniz.",
+          "coreIdea": {
+            "idea": "Bu açıklama, soruşturmanın her adımını anlatan uzun bir ders değil, duygusal ve mantıksal bir devrim anıdır.",
+            "whyThisWay": "3 ana ipucunu tek bir seferde bir araya getirdiğinizde okuyucunun kendisi yapbozun parçalarını %80 oranında bir araya getirir ve aksiyonun fiyatını anında belirler.",
+            "whyNotOther": "Dedektif, okuyucunun gördüğü her şeyi tekdüze bir şekilde yeniden anlatmak için 15 sayfa harcarsa, gerilim doruk noktasında uçup gider."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Pozlama, tanıdık bir odada bir düğmeyi çevirmek gibidir: tüm nesneler anında yeni bir ışıkta görünür. Her sandalyenin rengini listelemek için 10 dakika harcamanıza gerek yok.",
+            "stepByStep": [
+              "En güçlü 3 gerçeği toplayın (zayıf olanları atın) ve bunları artan sırada düzenleyin.",
+              "Bilgi uçurmayı kütüphanede güvenli bir konuşma yerine bir eylem veya riskli bir tuzak haline getirin.",
+              "Ağızda kısa bir tat sahnesi bırakın (sonuç): Hayatta kalanlar ne kadar bedel ödedi?"
+            ],
+            "selfDiagnostic": "Dedektifin son konuşmasına bakın: Eğer mantığı kaybetmeden ikiye bölünebilirse, devam edin ve kesin.",
+            "quickDrill": "Dedektifinizin çözümünü tam olarak üç kısa kanıt ifadesine ve suçlunun bir tepkisine indirgeyin."
+          },
+          "sections": [
+            {
+              "heading": "Gerçeğin bedeli",
+              "body": [
+                "En güçlü dedektif hikayeleri ve gerilim filmleri yalnızca \"kim?\" sorusuyla bitmez, aynı zamanda ahlaki bir seçimle de sona erer: Kahramanın ortaya çıkan gerçekle ne yapacağı."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ders vs 3 gerçekler ve fiyat",
+              "before": "Dedektif, 1. Bölümden 14. Bölüme kadar tüm olayları ayrıntılı olarak anlattı ve ardından suçlu basitçe götürüldü.",
+              "after": "Masanın üzerinde bir bilet, anahtarlar ve yırtık bir çarşaf vardı. \"Tren on dakika erken kalktı,\" dedi sessizce. - Ama sen bunu aramadan önce de biliyordun. Kadın kapıya koşmadı - yüzüğü çıkardı ve anahtarların yanına koydu.",
+              "why": "Üç ipucunun kısa vuruşu ve ölçülü jest, güçlü bir duygusal son sağlar."
+            }
+          ],
+          "mistakes": [
+            "Her şey zaten belli olduktan sonra kötü adamın eylemlerini dev bir monologla haklı çıkarmak."
+          ],
+          "cheatsheet": [
+            "Açıklamanın doruğunda 3'ten fazla şok ipucu yok.",
+            "“Kim?” cevabından sonra gerçeğin bedelini gösterin."
+          ],
+          "checklist": [
+            "Son açıklama kısa ve dinamiktir",
+            "İfadenin duygusal sonuçları gösteriliyor"
+          ],
+          "exercise": {
+            "title": "Son tıklama",
+            "prompt": "Mantıksal vurguyu tam olarak üç ayrıntıya sığdırarak açıklama sahnesini yazın (180-240 kelime)."
+          },
+          "quiz": {
+            "question": "Son açıklama sahnesinde nelerden kaçınmalısınız?",
+            "options": [
+              "Önemli Kanıtları Bir Araya Getirmek",
+              "Okuyucunun zaten bildiği sahnelerin çok sayfalı bir monologla yeniden anlatılmasıyla sonunu çizin",
+              "Gerçeğin duygusal maliyetini gösterin"
+            ],
+            "explanation": "2-3 belirleyici ayrıntıya sahip hassas bir vuruş, uzun bir dersten çok daha güçlü çalışır."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Özel kurs: İnteraktif tarih, RPG ve görevler",
+      "subtitle": "Kombinatoryal patlama olmadan dallanma, sonlu durum makineleri ve dünya bayrakları, çevresel hikaye anlatımı ve jet mavnaları",
+      "badge": "Oyun anlatımı",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Dallanma ve darboğazlar (Branch-and-Bottleneck)",
+          "summary": "Metnin katlanarak büyümesine boğulmadan oyuncuya gerçek bir özgürlük ve sonuçlar hissi nasıl verilir (2^n).",
+          "coreIdea": {
+            "idea": "Dallanma, sonsuzluğa doğru bir yelpaze gibi değil, \"boncuklar\" halinde inşa edilmiştir: oyuncular yerel seçimlerde serbestçe ayrılırlar, ancak değişen bir durumla kilit olay örgüsü düğümlerinde birleşirler.",
+            "whyThisWay": "Bütçeden ve çabadan tasarruf edersiniz, ancak gerçek bir oyuncu sahipliği duygusunu korursunuz: Geçmişteki seçimler bir sonraki sahnenin tonunu, müttefiklerini ve maliyetini değiştirir.",
+            "whyNotOther": "Her seçeneği ayrı, tamamen yeni bir satıra ayırmış olsaydınız, 10 ikili seçenekten sonra 1024 farklı son yazmanız gerekirdi."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir nehir deltası veya bir ip üzerinde boncuklar hayal edin: nehir yatakları farklı kıyılara ayrılıyor, tekneleri ve yoldaşları değiştiriyor, ancak herkes doruğa ulaşan büyük bir göle akıyor ve ona farklı şekillerde yüzüyor.",
+            "stepByStep": [
+              "Çoğu oyuncunun geçeceği 3-4 zorunlu olay örgüsü noktasını (“darboğazlar”) belirleyin.",
+              "Düğümler arasında hedefe ulaşmanın 2-3 anlamlı yolunu verin (diplomasi, kurnazlık, güç).",
+              "Yakınsama noktasında, geçmiş seçimi reaktif bir satır veya kaynak değişikliğiyle yansıttığınızdan emin olun (böylece seçim boş görünmez)."
+            ],
+            "selfDiagnostic": "Her seçeneği işaretleyin: ondan sonra gelen üç seçenekten en az biri farklı mı: karakterin tutumu, fiyatı/kaynağı veya sahneyi çözme şekli? Aksi takdirde seçim yanlıştır.",
+            "quickDrill": "5 düğümden oluşan bir görev çizin: Başlat → 3 farklı yaklaşım → NPC'nin tepkisinin seçilen yaklaşıma bağlı olduğu genel yakınsama sahnesi."
+          },
+          "sections": [
+            {
+              "heading": "Schrödinger'in seçimi ve yerel sonuçları",
+              "body": [
+                "Bazen iki farklı yanıt aynı olaya yol açar, ancak müttefikin tutumunu, bilgisini veya ödülünü değiştirir. Önemli olan aynı satırı yanıtsız bir \"seçim\" olarak gizlememek."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Düğümde yansıması olan dal ve seçim yanılsaması",
+              "before": "Seçenek A: “Muhafazaya yardım et.” Seçenek B: Yoksay. Her iki durumda da gardiyan aynı cümleyi söylüyor.",
+              "after": "Kapıdaki buluşma noktasında: Eğer yardım ettiyseniz, nöbetçi sessizce yan girişin anahtarını verir; eğer geçersen rüşvet ya da itibar kontrolü talep ediyor.",
+              "why": "Olay örgüsü ortaktır, ancak oyuncu eyleminin ağırlığını açıkça hisseder."
+            }
+          ],
+          "mistakes": [
+            "Finale kadar yeterli gücün olmadığı ilk perdede sonsuz dallar üretmek.",
+            "Oyuncuya NPC ile tamamen aynı cevabı veren üç cevap seçeneği verin."
+          ],
+          "cheatsheet": [
+            "Dal → darboğaz mimarisi 2^n'yi patlamaktan kurtarır.",
+            "Her seçimin tonu, bilgiyi, kaynağı veya ilişkiyi değiştirmesi kaçınılmazdır."
+          ],
+          "checklist": [
+            "Büyük çatallar yönetilebilir arsa düğümlerine yaklaşıyor",
+            "Yakınsama noktasında geçmiş tercihler gözle görülür şekilde yansıtılıyor"
+          ],
+          "exercise": {
+            "title": "Görev boncuğu",
+            "prompt": "Bir mini görev tasarlayın (200 kelime): bir başlangıç, 3 farklı yol ve 3 tepki seçeneği NPC ile 1 genel sonuç."
+          },
+          "quiz": {
+            "question": "Anlatı tasarımında neden “dallar ve darboğazlar” modeli kullanılıyor?",
+            "options": [
+              "Oyuncunun herhangi bir seçim yapmasını tamamen engellemek için",
+              "Benzersiz şube sayısının katlanarak artmasını önleyerek seçim özgürlüğünü ve sonuçlarını korumak için (2^n)",
+              "Doku yüklemesini hızlandırmak için"
+            ],
+            "explanation": "Birikmiş bayrakları hesaba katarak ortak düğümlere yaklaşmak hikayeyi derin ve gerçekten eksiksiz hale getirir."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Devlet makineleri (FSM) ve dünya devlet bayrakları",
+          "summary": "Modüler diyaloglar, değişken koşullar ve tepkisellik: Bir senarist nasıl bir sistem mimarı gibi düşünür?",
+          "coreIdea": {
+            "idea": "Devasa katı kopya ağaçları yerine, modern bir oyun anlatısı dünya bayraklarını (Devlet Makineleri) saklar ve koşullara göre kısa modüler bloklardan diyalogları birleştirir.",
+            "whyThisWay": "`FactionTrust >= 5` gibi bir bayrak, yüzlerce konuyu yeniden yazmaya gerek kalmadan tüm şehrin oyuncuya yeni bir şekilde tepki vermesini sağlar.",
+            "whyNotOther": "Mantığı değişkenler olmadan sadece doğrusal metinde tutarsanız, oyunun ortasında NPC şehirlerini kurtardıktan sonra onları bir yabancı gibi selamlamaya başlayın."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Durum makinesi, hafızalı bir trafik ışığı gibidir: NPC mevcut durumunu bilir (“sakin”, “şüpheli”, “düşman”, “müttefik”) ve bunlar arasında yalnızca net olaylara göre geçiş yapar.",
+            "stepByStep": [
+              "Proje değişkenlerinin anlaşılır bir sözlüğünü oluşturun (örneğin, SQLite tablosunda: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "NPC anahtarının ve geçiş tetikleyici olaylarının geçerli durumlarını açıklayın.",
+              "Her durum için kısa modüler kopya ekleri yazın."
+            ],
+            "selfDiagnostic": "Oyuncunun görevi ters sırada tamamladığını düşünün (önce kanıtı buldu, sonra müşteriyle konuştu). Buna uygun bir konu var mı?",
+            "quickDrill": "3 eyaletteki bir satıcıyı tanımlayın (\"tarafsız\", \"güvenilir\", \"düşman\"): geçiş tetikleyicisi + her biri için 1 karşılama işareti."
+          },
+          "sections": [
+            {
+              "heading": "Sıra, sadece bir ağaç değil",
+              "body": [
+                "Bayrakları kompakt ve anlamlı bir şekilde saklayın: 200 rastgele \"flag_42\" değil, okunabilir durumlar (\"BridgeDestroyed = true\", \"CompanionTrust = 3\"). Bu sizi test sırasındaki hatalardan kurtarır ve düzenlemeyi kolaylaştırır."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Statik NPC ve makinenin durumu",
+              "before": "Nöbetçi her zaman: \"İçeri gel yolcu, sakın ses çıkarma.\"",
+              "after": "VARSAYILAN: “İçeri gelin, gürültü yapmayın” | IF Alarm=true: \"Dur! Sinyali kim verdi? | IF SavedCaptain=true: \"Kapılar sizin için her zaman açık.\"",
+              "why": "Dünya, oyuncunun eylemlerini hatırladığı için canlı hissediyor."
+            }
+          ],
+          "mistakes": [
+            "Daha sonra hiçbir yerde kontrol edilmeyen değişkenler oluşturun."
+          ],
+          "cheatsheet": [
+            "FSM = Durumlar + Geçiş Tetikleyicileri + Koşullu Yanıtlar.",
+            "Görevlerin “yanlış” sırasını kontrol edin."
+          ],
+          "checklist": [
+            "Her anahtar bayrağın net bir adı ve kontrol edilecek yeri vardır",
+            "Oyuncunun öğeyi konuşma dikkate alınmadan önce bulması durumu"
+          ],
+          "exercise": {
+            "title": "Karakter makineli tüfek",
+            "prompt": "NPC görevi için bir geçiş tablosu yapın: 3 durum, 2 bayrak ve 3 kısa selamlama."
+          },
+          "quiz": {
+            "question": "Bir oyun senaryosunda neden sonlu durum makinelerini (FSM) ve dünya devlet bayraklarını kullanıyoruz?",
+            "options": [
+              "Tüm diyalogları müzikle değiştirmek için",
+              "Dünya/ilişki değişikliklerini takip etmek ve dev ağaçlar olmadan uygun kopyaları dinamik olarak seçmek için",
+              "Oyunu otomatik olarak tüm dillere çevirmek için"
+            ],
+            "explanation": "Durumlar ve değişkenler dünyayı reaktif hale getiriyor ve büyük senaryoların sürdürülmesini çok daha kolay hale getiriyor."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Çevreye göre hikaye anlatımı: tek kelimesi olmayan bir hikaye",
+          "summary": "Bilginin ve dramanın sessiz taşıyıcıları olarak mekân, ışık, izler ve nesnelerin düzenlenmesi.",
+          "coreIdea": {
+            "idea": "Oyunlarda en iyi hikaye genellikle diyalog olmadan okunur: el değmemiş çayın yanındaki devrilmiş bir sandalye, üç ekranlı bir nottan daha fazlasını anlatır.",
+            "whyThisWay": "Oyuncu, alanı keşfederek kendi sonuçlarını çıkarır ve bir dersin dinleyicisi değil, bir keşifçi gibi hisseder.",
+            "whyNotOther": "Dünyanın tüm arka planını uzun, zorunlu diyaloglara ve kaydırmalara dökerseniz, birçok oyuncu metni tıklamakla yetinir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Çevresel hikaye anlatımı, bir odadaki adli bilim adamının işidir: toz, ışık, çizikler ve olayların durumu, felaketten bir dakika önce bir senaryo oluşturur.",
+            "stepByStep": [
+              "Odanın mikro hikayesini tek bir cümleyle formüle edin (örneğin: \"Ayrılmak için acelesi vardı ama yalnızca bir fotoğraf çekmeyi başardı\").",
+              "Metin olmadan açıkça okunabilen 3 fiziksel ipucu/detay seçin.",
+              "Gözün hikayenin kendisini bulması için bir \"çekim noktası\" (bir ışık ışını, zıt bir renk) ekleyin."
+            ],
+            "selfDiagnostic": "Tüm notları kaldırarak konumu açıklayın ve NPC: Dışarıdan bir okuyucu burada ne olduğunu tahmin edebilir mi?",
+            "quickDrill": "Terk edilmiş bir hastane odası için, aceleyle yapılan bir tahliyenin öyküsünü tek bir satır metin olmadan anlatan 3 konu ayrıntısı oluşturun."
+          },
+          "sections": [
+            {
+              "heading": "Uzayın üç kuralı",
+              "body": [
+                "Seviye tasarımcısı ve senarist için özel teknikler:"
+              ],
+              "bullets": [
+                "Durumun zıtlığı: kavrulmuş bir koridorda temiz bir çocuk oyuncağı.",
+                "Göze yön veren: ışık, izler, dağınık kağıtlar oksuz rotayı gösterir.",
+                "Not sadece pastanın üzerine kremadır: bir isim veya duygu ekler, ancak zaten görünür olanı kopyalamaz."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Notla anlatım vs sözsüz sahne",
+              "before": "Not: “Dün düşmanlar saldırdı, herkes korktu, akşam yemeğini bıraktı ve hızla bodruma koştu.”",
+              "after": "Masanın üzerinde iki tabak kuru çorba ve devrilmiş bir tabure var. Islak bir yol, masadan bodrumdaki açık ambar kapısına kadar uzanıyor ve bir ilmik üzerinde bir eşarp tutamı var.",
+              "why": "Oyuncu kaçışın acelesini ve yönünü anında kendisi okur."
+            }
+          ],
+          "mistakes": [
+            "Açık bir görsel sahneyi kodekste uzun bir açıklamayla çoğaltın."
+          ],
+          "cheatsheet": [
+            "Önce 3 konu takibi → ardından (gerekirse) 2-3 satırlık kısa bir not."
+          ],
+          "checklist": [
+            "Oda, notlar olmasa bile mikro bir hikaye anlatıyor",
+            "Işık ve yollar doğal olarak oyuncunun gözüne yön verir"
+          ],
+          "exercise": {
+            "title": "Notların olmadığı bir oda",
+            "prompt": "İki sakin arasındaki anlaşmazlığın 4 nesne kullanılarak kolayca çözülebileceği bir oyun odasını (150-200 kelime) tanımlayın."
+          },
+          "quiz": {
+            "question": "Çevresel hikaye anlatımının temel gücü nedir?",
+            "options": [
+              "Tamamen ses ve müziğin yerini alır",
+              "Oyuncu hikayeyi zorunlu derslere gerek kalmadan nesneler, izler, ışık ve mekan aracılığıyla kendisi okur",
+              "Mümkün olduğu kadar uzun günlükler yazmanıza olanak tanır"
+            ],
+            "explanation": "Alan hikayeyi anında aktarıyor ve oyuncuyu bir gözlemci ve kaşif olarak meşgul ediyor."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Barks (jet kopyaları) ve kısa kod",
+          "summary": "Tekrarlanabilir dövüş/gündelik haykırışlar için maksimum karakterin 3-6 kelimeye nasıl yerleştirileceği ve bilgi girişlerinin okunabilir hale getirilmesi.",
+          "coreIdea": {
+            "idea": "Havlamalar sık ​​sık ses çıkarır, bu da her satırın son derece kısa, karakteristik olması ve dünyanın durumuna uygun varyasyonlara sahip olması gerektiği anlamına gelir.",
+            "whyThisWay": "Kısa, etkileyici havlama, AI karakterine hayat verir ve oyunu bozmadan atmosferi güçlendirir.",
+            "whyNotOther": "Eğer gardiyan aynı uzun cümleyi her 20 saniyede bir söylerse, oyuncu anında yorulacak ve oyunun içine dalmayı kaybedecektir."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ağaç kabuğu, arka plandaki bir fırça darbesi gibidir: Her kirpiği çizmenize gerek yok; havaya ve tehdide göre değişen canlı, kesin bir renge ihtiyacınız var.",
+            "stepByStep": [
+              "Bir tetikleyiciler kılavuzu oluşturun (boşta / uyarı / savaş / savaş sonrası / yağmur / düşük_sağlık).",
+              "Sıkıcı tekrarlardan kaçınmak için her tetikleyici için 3 farklı seçenek yazın (her biri en fazla 6-8 kelime).",
+              "Bir ses testi yapın: Okuyucu, bir gazinin konuşmasını, konuşmacının adı olmayan bir aceminin konuşmasından ayırt edebilir mi?"
+            ],
+            "selfDiagnostic": "Akşam havlamanızı 15 kez duyduğunuzu hayal edin: aşırı iddialılık veya uzunluk nedeniyle tahrişe neden oluyor mu?",
+            "quickDrill": "Paralı asker ve sinirli sihirbazın çırağı için \"sakin vardiya\", \"alarm\" ve \"göreve dönüş\" için 2 kısa mavna yazın."
+          },
+          "sections": [
+            {
+              "heading": "Kodeksin altın standardı (oyun içi notlar)",
+              "body": [
+                "Kurallar, her kartın net bir yazarın sesi (sipariş, şikayet, tarif, onarım faturası), 2-4 kısa paragraf ve belirli bir ayrıntıya sahip olduğu ve kuru bir ders kitabı paragrafı olmadığı zaman zevkle okunur."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Yüzü olmayan havlama ve koşul altındaki karakter",
+              "before": "Gardiyan: \"Bir şey duydum. Gidip orada neler olduğuna bakacağım, belki düşmandır.\"",
+              "after": "IDLE: “Çizmeler yine sızdırıyor...” | UYARI: \"Hey! Meşaleyi kim söndürdü? | UYARI SONRASI: \"Fareler. Tıpkı fareler gibi. Belki…\"",
+              "why": "Her satır 2-5 kelimeye sığar ama hemen canlı, yorgun bir insanı çizer."
+            }
+          ],
+          "mistakes": [
+            "Sık sık tetiklenen bir durum için (tekrarlamalardan kaynaklanan anlık yorgunluk) havlamanın yalnızca 1 versiyonunu yazın."
+          ],
+          "cheatsheet": [
+            "Kabuk: 2–7 kelime · 3+ varyasyon · yapay zekaya/dünya durumuna bağlıdır.",
+            "Kod: her zaman dünya çapında yaşayan bir yazar adına."
+          ],
+          "checklist": [
+            "Her ortak tetikleyici için en az 3 seçenek yazılır",
+            "Farklı arketiplerin tepkileri ritim ve kelime dağarcığı bakımından farklılık gösterir"
+          ],
+          "exercise": {
+            "title": "Bark Paketi",
+            "prompt": "Bir parlak karakter için 3 durum (sakinlik, kaygı, iz kaybı) için 2 havlama çeşidi yazın."
+          },
+          "quiz": {
+            "question": "Oyun anlatımında havlama nedir?",
+            "options": [
+              "10 dakikalık uzun arka plan videosu",
+              "Bir oyun durumu veya olayı tarafından tetiklenen kısa reaktif yanıt NPC",
+              "Öğenin tüm özelliklerinin zorunlu açıklaması"
+            ],
+            "explanation": "Havlamalar, yapay zekanın mekanik durumlarını karakterin karakterine bağlayan kısa durumsal bağırışlar ve ifadelerdir."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Kitap kapağı veya mağaza sayfası için baş kahramanı, çatışmayı ve tehlikeleri sonunu bozmadan tanıtan kısa satış kopyası (100-180 kelime).",
       "whyItMatters": "Okuyucunun birinci sayfayı açıp açmayacağına karar verir; olay örgüsünün özeti yerine kanca ve entrikanın üzerinden geçerek çalışır.",
       "example": "Kahraman + sıradan dünyanın bozulması + merkezi tehdit + keskin bir son çizgi ikilemi."
+    },
+    "term-diegesis": {
+      "term": "Diegesis",
+      "definition": "Karakterlerin yaşadığı kurgusal dünyanın kendi içindeki mekan, zaman ve olayların bütünlüğü.",
+      "whyItMatters": "Anlatıcının dış sesi ile karakterlerin gömülü hikayeleri (çerçeve kompozisyonları, efsaneler, rüyalar) arasında ayrım yapılmasına yardımcı olur.",
+      "example": "Ekstradiegetik yazarın çerçevesi → Ateşin etrafındaki kahramanın intradiegetik hikayesi."
+    },
+    "term-genette-focalization": {
+      "term": "Odaklanma (üç Genette modu)",
+      "definition": "Bilgi sınırlama modu: anlatıcının gramer kişiliğine bakılmaksızın \"kim görüyor ve hissediyor\" sorusuna yanıt verir.",
+      "whyItMatters": "Rastgele \"kafa yarışını\" ortadan kaldırır ve gizemi ve empatiyi doğru bir şekilde dozlamanıza olanak tanır.",
+      "example": "Sıfır (her şeyi bilme), dahili (tek karakter) ve harici (lensli kamera)."
+    },
+    "term-fid": {
+      "term": "Uygunsuz doğrudan konuşma (FID)",
+      "definition": "Tırnak işaretleri veya giriş kelimeleri olmadan, karakterin kelime dağarcığını, tonlamasını ve sorularını benimseyen 3. tekil şahıs anlatımı.",
+      "whyItMatters": "Mesafeyi ve gereksiz filtre fiillerini ortadan kaldırarak, nesnel resim ile kahramanın yaşayan bilincini birleştirir.",
+      "example": "\"Misafirler elbette bir saat erken geldiler. Peki onlara kim sordu?\""
+    },
+    "term-analepsis": {
+      "term": "Analepsis (geçmişe dönüş)",
+      "definition": "Mevcut olay örgüsünden önce meydana gelen bir olaya anlatının geçici olarak geri dönüşü.",
+      "whyItMatters": "Kahramanın nedenini veya travmasını tam olarak okuyucunun şu sorusu olgunlaştığında ortaya çıkarmanıza olanak tanır: \"Bunu neden yaptı?\"",
+      "example": "Gerçek sahnedeki yanık kokusunun tetiklediği, yangına kısa bir geri dönüş."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsi",
+      "definition": "İleriye dönük anlatıya kısa bir bakış, gelecekteki bir sonucu, olaylar henüz o noktaya gelmeden önce ortaya koyuyor.",
+      "whyItMatters": "Güçlü bir soru yaratır: “Buna nasıl geldi?” ve sahneye kaçınılmaz bir dokunuş katıyor.",
+      "example": "\"O zaman bu anahtarın kendi hücresini açacağını bilmiyordu.\""
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Ethos, Pathos ve Logolar",
+      "definition": "Aristoteles'e göre iknanın üç temel direği: yazara güven (ethos), duygusal tepki (pathos) ve gerçeklerin mantığı (logos).",
+      "whyItMatters": "Dengeli bir metin, manipülasyona kaymadan, aklı, vicdanı ve duyguyu aynı anda ikna eder.",
+      "example": "Pratik deneyim (ethos) + şehir istatistikleri (logolar) + bir ailenin tarihi (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimem",
+      "definition": "Açık genel önermenin çıkarıldığı ve okuyucu tarafından bağımsız olarak tamamlandığı kısaltılmış bir kıyas.",
+      "whyItMatters": "Tartışmayı özlü, enerjik ve ilgi çekici hale getirir.",
+      "example": "\"Planlama toplantılarını yarıya indireceğiz, aksi takdirde takım yaza kadar tükenecek.\""
+    },
+    "term-toulmin": {
+      "term": "Toulmin modeli",
+      "definition": "Pratik bir argümanın 6 bölümlük taslağı: tez, nedenler, garanti, destek, nitelik ve istisna.",
+      "whyItMatters": "Tezi eleştiriden korur, uygulanabilirliğinin gerçek sınırlarını gösterir.",
+      "example": "\"Açık bir teknik spesifikasyona sahip görevlerde (rezervasyon), hibrit program ciroyu azaltır... Bunun istisnası vardiya ekipleridir.\""
+    },
+    "term-strawman": {
+      "term": "Saman adam",
+      "definition": "Çürütmeyi kolaylaştırmak için karşı tarafın pozisyonunun absürd bir uç noktaya kadar çarpıtıldığı mantıksal yanılgı.",
+      "whyItMatters": "Düşünen bir okuyucunun yazarına olan güveni (ethos) yok eder.",
+      "example": "Esnek çalışma saatleri taleplerini \"hiç çalışmama talebi\" olarak yeniden çerçevelendirin."
+    },
+    "term-bvt": {
+      "term": "İyi Huylu İhlal (BVT)",
+      "definition": "Mizahın psikolojik mekanizması: Durum aynı anda olağan normları ihlal eder ve güvenli olarak hissedilir.",
+      "whyItMatters": "Bozuk şakaları doğru bir şekilde düzeltmenize olanak tanır - kontrastı artırın veya mesafeyi ayarlayın.",
+      "example": "Kişinin kendi beceriksizliğiyle ilgili ironisi veya bürokrasiye dair nazik hiciv."
+    },
+    "term-rule-of-three": {
+      "term": "Üç Kuralı (komedi)",
+      "definition": "Ritmik üç: İlk iki unsur bir kalıp oluşturur, üçüncüsü ise onu aniden bozar.",
+      "whyItMatters": "Gerilimi yaratmaya ve beklenmedik bir şekilde sona erdirmeye yetecek kadar minimal yapı.",
+      "example": "\"Bu yılın hedefleri: Japonca öğrenmek, maraton koşmak ve sonunda biraz uyumak.\""
+    },
+    "term-comic-irony-timing": {
+      "term": "Komedi zamanlaması (sayfa başına)",
+      "definition": "Bir paragraf sonu, kısa bir hareket kullanarak veya cümlenin uzunluğunu değiştirerek, can alıcı nokta öncesindeki duraklamanın ritmini kontrol edin.",
+      "whyItMatters": "Hem komedi (garip bir karşılaşma) hem de ironik kontrast için işe yarıyor.",
+      "example": "Uzun bir hızlanmanın ardından kısa bir çizgi bir duraklama yaratır ve darbeyi yoğunlaştırır."
+    },
+    "term-fair-play": {
+      "term": "Adil oyun (Fair Play)",
+      "definition": "Dedektif sözleşmesi: Bilmeceyi mantıksal olarak çözmek için gereken tüm kanıtlar okuyucuya önceden sunulur.",
+      "whyItMatters": "Sonda hile yapmaktan ziyade entelektüel haz duygusu sağlar.",
+      "example": "Bölüm 2'de pirinç talaşlarını bulun ve bunları sonuna kadar ev eşyaları olarak açıklayın."
+    },
+    "term-clue-camouflage": {
+      "term": "Kamuflaj kanıtı",
+      "definition": "Önemli bir fiziksel ayrıntıyı en görünür yerde, duygusal bir tartışmanın içinde veya ev listesinin ortasında saklamak.",
+      "whyItMatters": "Dedektifin tam dürüstlüğünü koruyarak, ayrıntıdaki yapay \"vurgulamayı\" ortadan kaldırır.",
+      "example": "Sarı eşarp, palto ve çocuk kürek kemiği arasında ikinci sırada yer alıyor."
+    },
+    "term-info-asymmetry": {
+      "term": "Bilgi asimetrisi",
+      "definition": "Okuyucu, yazar ve karakter arasındaki bilgi miktarı farkı gizem ve gerilim arasındaki ana valftir.",
+      "whyItMatters": "Okuyucu < Kahraman bir bilmece verir; Okuyucu > Kahraman \"masanın altına bir bomba\" verir (gerilim).",
+      "example": "Kahraman onu almadan önce bardaktaki zehri okuyucuya gösterin."
+    },
+    "term-syllabo-tonic": {
+      "term": "Hece-tonik",
+      "definition": "Belirli sayıda heceyi ve vurgulu ve vurgusuz konumların (durakların) düzenli değişimini birleştiren bir nazım sistemi.",
+      "whyItMatters": "Şiirin tanınabilir ritmik nabzını yaratır (iamb, trochee, dactyl, amphibrach, anapest).",
+      "example": "İambik: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Duraklama",
+      "definition": "Şiirsel bir çizgi içinde istikrarlı bir ritmik duraklama.",
+      "whyItMatters": "Metrenin monoton adımını kırar ve etkileyici bir nefes verir.",
+      "example": "\"Hüzünlü bir zaman! || Gözlerin çekiciliği!"
+    },
+    "term-enjambment": {
+      "term": "Enjambement (transfer)",
+      "definition": "Tamamlanmamış bir sözdizimsel ifadeyi bir şiirsel satırdan diğerine aktarmak.",
+      "whyItMatters": "Hızlanma, kırılma hissi yaratır ve yeni satırın başındaki kelimeyi vurgular.",
+      "example": "“Bir adım attı ve dalganın kırıldığı kenarda donup kaldı.”"
+    },
+    "term-assonance": {
+      "term": "Asonans",
+      "definition": "Komşu kelimelerdeki aynı veya benzer ünlü seslerin tekrarına dayalı ses kaydı.",
+      "whyItMatters": "Dizenin akustik melodisini ve ruh halini (uzunluk, donukluk, ışık) ayarlar.",
+      "example": "“O/u”nun tekrarı gürleyen bir akşam tınısı yaratır."
+    },
+    "term-alliteration": {
+      "term": "Aliterasyon",
+      "definition": "Bitişik kelimelerde (özellikle başında) aynı veya ilgili ünsüz seslerin tekrarı.",
+      "whyItMatters": "Görüntüye hışırtı, gök gürültüsü, çınlama veya darbe gibi fiziksel bir doku verir.",
+      "example": "\"Şehrin üzerinde fırtına esiyor.\""
+    },
+    "term-metonymy": {
+      "term": "Metonimi",
+      "definition": "Gerçek yakınlığa dayalı olarak bir kavramı diğeriyle değiştirmek (yazar ↔ kitap, oda ↔ insanlar).",
+      "whyItMatters": "Kelimeleri kaydeder ve klişeler olmadan mecazi hassasiyet sağlar.",
+      "example": "\"Bütün salon ayağa kalktı\", \"Çehov okuyorum.\""
+    },
+    "term-bottleneck": {
+      "term": "Darboğaz (Şube ve Darboğaz)",
+      "definition": "Geçmiş kararların bayraklarını dikkate alarak, serbest yerel şubelerin ortak düğümlere yakınlaştığı etkileşimli bir arsanın mimarisi.",
+      "whyItMatters": "Özgürlük duygusunu sürdürürken projeyi katlanarak büyümeden (2^n) korur.",
+      "example": "Kaleye girmenin üç yolu, farklı müttefiklerle taht odasında birleşiyor."
+    },
+    "term-fsm": {
+      "term": "Durum makinesi (FSM)",
+      "definition": "Modlar (sakin/alarm/müttefik) arasındaki geçişlerin açık tetikleyiciler ve işaretlerle belirtildiği dünya durumu modeli veya NPC.",
+      "whyItMatters": "Dünyanın, oyuncunun eylemlerini yüzlerce yinelenen dal olmadan makul bir şekilde hatırlamasını sağlar.",
+      "example": "IF CityAlert=true → güvenlik görevlisi olağan selamlamayı bir arama olarak değiştirir."
+    },
+    "term-bark": {
+      "term": "Havlamak",
+      "definition": "Bir oyun olayı veya dünya durumu tarafından tetiklenen kısa tepkisel yanıt NPC (genellikle 2-7 kelime).",
+      "whyItMatters": "Oyunu durdurmadan karakterlere dinamik bir şekilde hayat verir.",
+      "example": "\"Hey! Meşaleyi kim söndürdü? / “Çizmeler yine akıyor...”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Telefon ekranını aydınlatan bir mesaj var: 'O zaten burada.'\""
       ],
       "explanation": "Bir kamera içsel anıları veya soyut \"pişmanlığı\" fotoğraflayamaz; bir senaryoda her şeyin görünür aksiyona, sese ve diyaloğa dönüştürülmesi gerekir."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Odaklanma saflığı",
+      "question": "Hangi cümlede A kahramanının içsel odaklamasında “kafa sıçramasına” izin verilir?",
+      "options": [
+        "“A, B'nin yumruklarını sıktığını ve pencereye döndüğünü gördü.”",
+        "“A tartışmayı kazandığından emindi, ancak B zaten gizlice yarın sabah takımdan ayrılmaya karar vermişti.”",
+        "“B kuru bir şekilde cevap verdi ve anahtarları masanın üzerine koydu.”",
+        "\"A Düşünce B'nin sesi fazla yumuşak geliyordu.\""
+      ],
+      "explanation": "İç odaklanma A, gizli düşüncelerin B'ye doğrudan iletilmesini yasaklar - bunlar yalnızca dış işaretlerle tahmin edilebilir."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Yanlış doğrudan konuşma",
+      "question": "Hangi ifade, uygunsuz şekilde doğrudan konuşmanın (FID) saf bir örneğidir?",
+      "options": [
+        "“Düşündü: ‘Bu toplantılardan o kadar yoruldum ki!’”",
+        "“Toplantılardan gerçekten yorulduğunu düşünüyordu.”",
+        "\"Başka bir toplantı. Tabii ki, klasörlerin rengi hakkında iki saatlik bir konuşma olmazsa ofis kesinlikle çökecek.\"",
+        "“Patron toplantının başladığını duyurdu.”"
+      ],
+      "explanation": "FID giriş sözcüklerini ve tırnak işaretlerini kaldırarak karakterin ironisini ve tonlamasını tamamen 3. şahıs içine aktarır."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Toulmin modeli: rezervasyon ve istisna",
+      "question": "Toulmin'in tartışma modeline neden Niteleyici ve Çürütmeyi ekliyorlar?",
+      "options": [
+        "Metni daha az net ve uzun hale getirmek için",
+        "Tezin uygulanabilirliğinin sınırlarını dürüstçe belirlemek ve eleştirmenin bariz itirazlarını önceden kapatmak",
+        "Kanıtları tamamen reddetmek"
+      ],
+      "explanation": "Sorumluluk reddi beyanı ve istisnalar güvenilirliği (ahlaki değerler) oluşturur ve tezi karşı örneklerle kolayca çürütülmekten korur."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Sonradan hata",
+      "question": "\"Tabelayı değiştirdikten sonra mağazanın geliri arttı, bu da yeni tabelanın satışları kesinlikle ikiye katladığı anlamına geliyor.\" Bu ne hatası?",
+      "options": [
+        "Feilün",
+        "Post hoc ergo propter hoc (sonuç anlamından sonra)",
+        "Sözdizimi"
+      ],
+      "explanation": "Zaman içindeki sıralama tek başına nedenselliği kanıtlamaz; sezon, indirimler veya reklamlar bunu etkilemiş olabilir."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Şaka neden işe yaramadı",
+      "question": "Komedi sahnesi kesinlikle yavan çıktı ve beni gülümsetmedi bile. BVT modeline göre kırılma olasılığı en yüksek olan şey nedir?",
+      "options": [
+        "Metinde çok az ünlem işareti var",
+        "Normun somut bir ihlali veya beklentilerin kırılması yok - her şey çok doğru ve öngörülebilir",
+        "Hava durumu açıklaması yeterince uzun değil"
+      ],
+      "explanation": "Beklentileri ihlal etmeden tam güvenlik, sıradan sıkıcı bir ifade olarak algılanıyor."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Son nokta konumu",
+      "question": "Üç kuralının hangi versiyonu sözdizimsel olarak daha doğrudur?",
+      "options": [
+        "\"En sevdiği şeyler öğle yemeğine kadar uyumak, kitap okumak ve seyahat etmek.\"",
+        "\"Yapmayı en çok sevdiği şeyler seyahat etmek, klasikleri okumak ve öğle yemeğine kadar güvenle uyumak.\"",
+        "\"Yorgun olduğu için öğle yemeğine kadar uyumayı seviyor ve seyahat etmeyi ve okumayı seviyor.\""
+      ],
+      "explanation": "İki \"doğru\" nokta bir beklenti oluşturur ve beklenmeyen üçüncüsü, noktadan önce en sona yerleştirilir."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Adil Oyun Sözleşmesi",
+      "question": "Hangi dedektifin sonu Fair Play ilkesine sadık kalıyor?",
+      "options": [
+        "Failin, kurbanın adı hiç geçmeyen kardeşi olduğu ortaya çıkar.",
+        "Çözüm, gündelik sahnelerde daha önce parıldayan ve kahraman tarafından yanlış yorumlanan 3 fiziksel ayrıntıya dayanıyor",
+        "Dedektif kehanet rüyası sayesinde katili tahmin ediyor"
+      ],
+      "explanation": "Gerekli tüm gerçekler önceden sunulmuştur - okuyucunun bulmacayı tamamlama şansı eşittir."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Hitchcock formülü",
+      "question": "Gerilimi anlık sürprizden ayıran şey nedir?",
+      "options": [
+        "Çatışmanın tamamen yokluğu",
+        "Kahramanın henüz bilmediği, okuyucuya önceden açıklanan bir tehdit.",
+        "Tek bir ipucu olmayan gizli son"
+      ],
+      "explanation": "Okuyucunun bilgi avantajı, gerilimi yüzleşme anına kadar korur."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Boyutlandırma",
+      "question": "U - U - U - (her 2 hecede bir vurgulanır) vurgu düzenine hangi şiirsel ölçü karşılık gelir?",
+      "options": [
+        "Trochee",
+        "Iambik",
+        "Daktil"
+      ],
+      "explanation": "Iambic, ikinci hecede (U -) vurgu bulunan iki heceli bir ayaktır."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Enjambment işlevi",
+      "question": "Anlamlı bir ekleme (bir cümleyi yeni bir satıra taşımak) çoğunlukla hangi etkiyi sağlar?",
+      "options": [
+        "Ritmi tamamen durdurur ve okuyucuyu uyutur",
+        "Hareketi hızlandırır ve satır sonundan sonra kelimeye anlamsal vurgu yapar",
+        "Şiir boyunca kafiyenin yerini alır"
+      ],
+      "explanation": "Satır sonu kısa bir duraklama yaratır ve aktarılan sözcüğe ağırlık katar."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Serinin ilk cildinin finali",
+      "question": "Bir kitap serisinin ilk cildini bitirmenin en iyi yolu nedir?",
+      "options": [
+        "Sonu olmayan bir savaşın ortasında aksiyonun kesilmesi",
+        "Cildin ana çatışmasını tamamen kapatın ve bunun doğrudan sonucu olarak ikinci cildin sayısını açın.",
+        "Tüm hikayeleri açık bırakın"
+      ],
+      "explanation": "Okuyucu ilk kitabı çok beğendi ve devam kitabını da takip etme konusunda motive oldu."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Düzyazıyı ekrana taşıyor",
+      "question": "Bir karakterin iç düşüncelerinin karmaşık bir paragrafını bir film senaryosuna uyarlarken ne yapmalısınız?",
+      "options": [
+        "İtalik olarak yazılan açıklamaya tamamen ekleyin",
+        "Bir duygunun özünü görünür bir eyleme, duraklamaya, nesnelerin veya sesin kontrastına dönüştürün",
+        "Paragrafı boş bir sayfayla değiştirme"
+      ],
+      "explanation": "Sinema iç yaşamı görünür ve işitsel imgelerle ifade eder."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Dedektif toplantısı",
+      "question": "Neden bir dedektif hikayesinde suçun gizli planını dakika dakika ayrı ayrı anlatmalısınız?",
+      "options": [
+        "Tamamen ilk bölüme eklemek için",
+        "Mazeretteki boşlukları ortadan kaldırmak ve soruşturmanın planına dürüst izleri doğru bir şekilde yerleştirmek",
+        "Makalenin uzunluğunu artırmak için"
+      ],
+      "explanation": "Suçun sağlam bir kronolojisi, delillerin adil ve tutarlı bir yol izlemesini sağlar."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Canlı sorgulama",
+      "question": "Dedektif sorduğunda ve tanık itaatkar bir şekilde tek tek yanıt verdiğinde, sorgulama sahnesi neden düz görünüyor?",
+      "options": [
+        "Ofis duvarlarının yeterince uzun açıklaması yok",
+        "Hedef çatışması yok: Şüpheli kendi versiyonunu savunmuyor ve inisiyatifi ele geçirmiyor",
+        "Sahnede çok az ünlem işareti var"
+      ],
+      "explanation": "Gerçek bir sorgulama, ayrıntıların gizlendiği ve inisiyatif değişikliğinin olduğu bir hedef düellosudur."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Görev yapısı",
+      "question": "1000 son yazmadan büyük bir RPG-questinde oyuncuya gerçek seçim hissi nasıl verilir?",
+      "options": [
+        "Sonuçlarda tüm yanıt seçeneklerini aynı yap",
+        "Geçmişteki seçimleri bayraklarla hatırlayarak ve bunları ortak düğümlere yansıtarak \"dallar ve darboğazlar\" modelini kullanın",
+        "Tüm diyalogları tamamen kaldır"
+      ],
+      "explanation": "Dalların birikmiş durumu dikkate alarak yakınsaması, betiğin reaktivitesini ve yönetilebilir hacmini korur."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Çevreye göre hikaye anlatımı",
+      "question": "Hangi seçenek çevresel hikaye anlatımını en iyi şekilde göstermektedir?",
+      "options": [
+        "Odaya girmeden önce uzun zorunlu 5 sayfalık ansiklopedi",
+        "Dokunulmamış iki tabak, devrilmiş bir sandalye ve açık bodrum ambarına giden ıslak bir yol",
+        "“Burada korkunç bir savaş yaşandı” tabelası"
+      ],
+      "explanation": "Uzaydaki fiziksel izler tek kelimeye gerek kalmadan anında bir hikaye oluşturuyor."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Kırılgan bir görsel detay, zamanın geçişini klişeler olmadan aktarıyor."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Kafa yarışı ve odaklanma bozukluklarını yakalayın",
+      "skillLabel": "Odaklanma",
+      "instruction": "Ana karakter Oleg'in iç odaklamasını ihlal eden tüm parçaları işaretleyin. Saf gözlemleri not etmeyin.",
+      "summaryRule": "İçsel odaklanmanın olduğu bir sahnede, dünyayı yalnızca bir karakterin gözünden görüyoruz; diğer insanların düşüncelerine yalnızca jestler ve kelimeler aracılığıyla erişilebilir.",
+      "segments": {
+        "s1": {
+          "text": "Oleg dosyayı masanın üzerinden uzattı."
+        },
+        "s2": {
+          "text": "Müfettiş gizlice yarın Oleg'i kovmaya karar verdi.",
+          "reason": "Oleg'in optikleri hasar gördü: müfettişin gizli kararlarını okuyamıyor.",
+          "fix": "Müfettiş dosyayı bile açmadı ve bitkin bir halde saatine baktı."
+        },
+        "s3": {
+          "text": "Islak bir tramvay pencerenin dışında gürültü yaptı."
+        },
+        "s4": {
+          "text": "Oleg'in yanakları solgunlaştı ve gözbebekleri küçüldü.",
+          "reason": "Kahraman ayna olmadan yanaklarının rengini ve gözbebeklerinin büyüklüğünü göremez.",
+          "fix": "Şakaklarda bir darbe oldu ve avuç içi istemsizce yakaya uzandı."
+        },
+        "s5": {
+          "text": "Sanki saniyeleri sayıyormuşçasına tutamak iki kez tıkladı."
+        },
+        "s6": {
+          "text": "Kapının arkasındaki sekreter bugün kalmaması gerektiğini düşünüyordu.",
+          "reason": "Duvarın arkasındaki üçüncü karakterin bilincine istemsiz atlama.",
+          "fix": "Kapının dışında bir sandalye gıcırdadı ve bir sürü anahtar şıngırdadı."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Notta mantıksal hatalar ve safsata bulun",
+      "skillLabel": "Retorik ve Mantık",
+      "instruction": "Mantıksal hata içeren pasajları işaretleyin (yanlış ikilem, saman adam, post hoc). Doğru tezlere dokunmayın.",
+      "summaryRule": "Sağlam bir argüman karikatürlerden, ya hep ya hiç yanılgılarından ve yalnızca rastlantısal tarihlere dayalı nedensellik çıkarımlarından kaçınır.",
+      "segments": {
+        "s1": {
+          "text": "Geçtiğimiz çeyrekte şirket fazla planlamayı %30 oranında azalttı."
+        },
+        "s2": {
+          "text": "Uzun toplantıları eleştirenler, çalışanların hiçbir şekilde iletişim kurmamasını ve tüm projelerin rayından çıkmasını istiyor.",
+          "reason": "Saman Adam: Makul bir teklifin gülünç bir uç noktaya varması.",
+          "fix": "Rakipler bölümler arasındaki koordinasyon kaybından korkuyor."
+        },
+        "s3": {
+          "text": "Ya her gün üç saat toplantılarda oturuyoruz, ya da iş tamamen kapanacak.",
+          "reason": "Yanlış ikilem: Tüm ara çözümler yapay olarak reddedilir.",
+          "fix": "Bir melez mümkün: Kısa stand-up'lar ve yazılı özetler."
+        },
+        "s4": {
+          "text": "Ekip, karmaşık görevler için yazılı tartışma formatına geçti."
+        },
+        "s5": {
+          "text": "Duvarları yeşile boyadık ve aynı ayda satışlar arttı; bu da rengin kârı garanti ettiği anlamına geliyor.",
+          "reason": "Post hoc hata: B olayı A'dan sonra meydana geldi, ancak bağlantının mekanizması kanıtlanmadı.",
+          "fix": "Büyüme, yenileme çalışmaları ve yeni bir hattın sezonluk lansmanıyla aynı zamana denk geldi."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Dedektiflik sahnesindeki vurguyu kanıttan kaldırın",
+      "skillLabel": "Kanıtların gizlenmesi",
+      "instruction": "Okuyucuya beceriksizce \"dikkat, bu kanıttır!\" diye bağıran ifadelere dikkat edin. veya adil oyunu ihlal etmeyin.",
+      "summaryRule": "İpuçları \"tuhaf/şüpheli/uğursuz\" gösterge sözcükleri olmadan en iyi sonucu verir; bunları sahnenin doğal akışı içinde saklayın.",
+      "segments": {
+        "s1": {
+          "text": "Koridor ıslak yün ve çam iğnesi kokuyordu."
+        },
+        "s2": {
+          "text": "Dedektif katilin kim olduğunu hemen anladı ama henüz kimseye söylememeye karar verdi.",
+          "reason": "Dahili odaklanma kapsamında adil oyunun ihlali.",
+          "fix": "Dedektif makbuzu bir kenara koydu: Bir dakika henüz kafasında bir araya gelmemişti."
+        },
+        "s3": {
+          "text": "Sahibinin paltosu ve mavi bir şemsiye bir askıda asılıydı."
+        },
+        "s4": {
+          "text": "Masanın kenarında çok tuhaf ve son derece şüpheli bir sarı bilet duruyordu.",
+          "reason": "Yapay aydınlatma kanıtların önemini önceden ortaya koymaktadır.",
+          "fix": "Bardakların yanında eski bir tren bileti ve eczaneden alınan bir makbuz vardı."
+        },
+        "s5": {
+          "text": "Bu arada okuyucu eşikteki bu ıslak izi hatırlamalı!",
+          "reason": "Yazarın doğrudan müdahalesi tarih yanılsamasını kırıyor.",
+          "fix": "Eşikte ince bir erimiş su şeridi parlıyordu."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Toulmin modelini kullanarak bir argüman oluşturun",
+      "skillLabel": "Toulmin modeli",
+      "instruction": "Öğeleri mantıksal bir sıraya göre yerleştirin: Tez → Gerekçe → Köprü (Gerekçe) → Madde → İstisna.",
+      "summaryRule": "Toulmin'in modelinin net sıralaması, okuyucunun argümanın gücünü adım adım test etmesine olanak tanır.",
+      "items": {
+        "t1": {
+          "text": "Tez: Kütüphanenin hafta içi akşam çalışma saatlerini uzatması gerekmektedir.",
+          "explanation": "Açık bir ifadeyle başlayalım."
+        },
+        "t2": {
+          "text": "Sebepler: Bir anket, 5 okuyucudan 4'ünün saat 18:00'den sonra geldiğini gösterdi.",
+          "explanation": "Veriler gerçek talebi doğruluyor."
+        },
+        "t3": {
+          "text": "Köprü: Bir kamu hizmetinin çalışma saatleri, izleyici saatleriyle örtüşmelidir.",
+          "explanation": "Kural, verileri teze bağlar."
+        },
+        "t4": {
+          "text": "Yasal Uyarı: Sürekli ziyaretçi akışına sahip merkez şubelerden bahsediyoruz.",
+          "explanation": "Uygulanabilirliğin sınırlarını açıklar."
+        },
+        "t5": {
+          "text": "İstisna: Bölgede akşam ulaşımı yoksa uzatmanın faydası olmayacaktır.",
+          "explanation": "Tezin işe yaramayacağı durumu dürüstçe adlandırır."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Dürüst bir dedektif tasarlama prosedürü",
+      "skillLabel": "Soruşturmanın konusu",
+      "instruction": "Bir polisiye hikâye planlamanın ilk adımından son adımına kadar olan aşamalarını düzenleyin.",
+      "summaryRule": "Dedektif hikâyesi geçmişin katı gerçeklerinden izlere ve ancak o zaman okuyucunun keşiflerinin sırasına kadar inşa edilir.",
+      "items": {
+        "m1": {
+          "text": "Suçun gerçek kronolojisini yazın (kim, neden, nasıl, ne zaman).",
+          "explanation": "Gerçeğin temeli mantıksal boşlukları ortadan kaldırır."
+        },
+        "m2": {
+          "text": "Suçlunun planındaki bir aksaklığı ve bunun sonucunda ortaya çıkan fiziksel izleri bulun.",
+          "explanation": "Kanıtlar gerçek eylemlerden gelir."
+        },
+        "m3": {
+          "text": "Dürüst, sahte ipuçları yaratmak için şüpheliler için kişisel sırlar icat edin.",
+          "explanation": "Yanlış versiyonlar hayatın gerçeğini alır."
+        },
+        "m4": {
+          "text": "Dedektifin bulgularının sırasını zayıf ipucundan kesin gerçeğe doğru düzenleyin.",
+          "explanation": "Spoiler vermeden gerilimi artırıyor."
+        },
+        "m5": {
+          "text": "Organik bir zamanlayıcı ve gerçeğin bedelini içeren bir vahiy sahnesi ekleyin.",
+          "explanation": "Sonu gerilim ve anlamla yüklüyor."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "\"Dallar ve darboğaz\" şemasına göre bir görev oluşturun",
+      "skillLabel": "Görev tasarımı",
+      "instruction": "Girişten reaktif sonuca kadar etkileşimli görev düğümlerini düzenleyin.",
+      "summaryRule": "İlk olarak, açık bir hedef → açık yollar → bayrak girişi → tepkisel sonuçları olan yakınsama noktası.",
+      "items": {
+        "q1": {
+          "text": "Sorunun açıklaması: Oyuncu, şafaktan önce belediye binasının arşivine ulaşması gerektiğini öğrenir.",
+          "explanation": "Açık bir başlangıç ​​hedefi."
+        },
+        "q2": {
+          "text": "Yaklaşımlarda bir çatallanma: katibe rüşvet verin, devriyeyle pazarlık yapın veya çatılarda sürünerek geçin.",
+          "explanation": "Gerçek oyun stili özgürlüğü."
+        },
+        "q3": {
+          "text": "Durum bayrağını düzeltme: 'EntryMethod' ve 'GuardAlerted' yazın.",
+          "explanation": "Devlet dünyanın hafızasına kayıtlıdır."
+        },
+        "q4": {
+          "text": "Darboğaz: Tüm yollar arşiv odasında kilitli kasanın yanında birleşiyor.",
+          "explanation": "2^n şube sayısının patlamasını önler."
+        },
+        "q5": {
+          "text": "Reaktif Sonuç: Muhafız veya müttefik, saklanan bayraklara göre tepki verir.",
+          "explanation": "Oyuncu seçiminin ağırlığını hisseder."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Parçaları odaklama türüne göre sıralayın",
+      "skillLabel": "Anlatıbilim",
+      "instruction": "Her pasaj için şunu belirleyin: sıfır (her şeyi bilen), iç veya dış odaklama.",
+      "summaryRule": "Zero herkesten daha fazlasını biliyor; içsel olan tek bir bilince tutunur; harici olan tarafsız bir kamera görevi görür.",
+      "categories": {
+        "zero": {
+          "label": "Sıfır (her şeyi bilen)",
+          "description": "Birkaç kahramanın ve geleceğin sırlarını biliyor"
+        },
+        "internal": {
+          "label": "Dahili",
+          "description": "Bir karakterin algısıyla sınırlıdır"
+        },
+        "external": {
+          "label": "Harici (kamera)",
+          "description": "Yalnızca görünür eylemler, duruşlar ve kelimeler"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Masadaki üç kişiden hiçbiri köprünün akşama kadar kapatılacağından şüphelenmiyordu ve mektup çoktan yanmıştı.",
+          "explanation": "Anlatıcı orada bulunan herkesten daha fazlasını biliyor."
+        },
+        "i2": {
+          "text": "Parayı tezgahın üzerine koydu, şapkasını taktı ve arkasına bakmadan dışarı çıktı.",
+          "explanation": "Düşüncelere erişimi olmayan eylemlerin kesinlikle dışsal olarak sabitlenmesi."
+        },
+        "i3": {
+          "text": "Misafirler elbette geç kalmıştı ve en azından birisi onları uyarmak için arayabilirdi.",
+          "explanation": "Bir odak karakterinin değerlendirilmesi ve tahrişi."
+        },
+        "i4": {
+          "text": "Her iki kardeş de yalan söyledi: büyüğü borcunu sakladı, küçüğü ise sabah treni bileti.",
+          "explanation": "Aynı anda iki gizli zihne doğrudan erişim."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Ses kayıt tekniğini ve ritmini belirleme",
+      "skillLabel": "Şiir ve sesli yazı",
+      "instruction": "Her satırı ana cihazla eşleştirin: aliterasyon, asonans veya enjambment.",
+      "summaryRule": "Aliterasyon ünsüzleri tekrarlar, asonans sesli harfleri tekrarlar, enjambment düşünceyi satırın sonuna kadar taşır.",
+      "categories": {
+        "allit": {
+          "label": "Aliterasyon",
+          "description": "Tekrarlanan ünsüzler"
+        },
+        "asson": {
+          "label": "Asonans",
+          "description": "Tekrarlanan sesli harfler"
+        },
+        "enjamb": {
+          "label": "Enjambement",
+          "description": "Bir ifadeyi yeni bir satıra taşıma"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Gri şehrin üzerinde bir fırtına gürlüyor.",
+          "explanation": "Sert ünsüzlerin tekrarı “g/r”."
+        },
+        "p2": {
+          "text": "Karanlık havuz, uykulu soğuk.",
+          "explanation": "Vurgulu ve vurgusuz “o”nun kalın tekrarı."
+        },
+        "p3": {
+          "text": "Kapıyı açar ve eşikte sadece sarı bir yaprak görür.",
+          "explanation": "\"On\" edatı sözdizimini satır sonu boyunca taşır."
+        },
+        "p4": {
+          "text": "Kuru sazlar sessizce fısıldıyor.",
+          "explanation": "Tıslayan ünsüzler “sh/s” hışırtıyı taklit eder."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Bir Oyun Anlatımı Aracı Tanımlayın",
+      "skillLabel": "Oyun senaryosu",
+      "instruction": "Örnekleri üç kategoriye ayırın: Havlama, Durum Bayrağı (FSM) ve Çevresel Hikaye Anlatımı.",
+      "summaryRule": "İyi bir oyun hikayeyi uzaya, durum değişkenlerine ve kısa tepkisel ipuçlarına dağıtır.",
+      "categories": {
+        "bark": {
+          "label": "Barikat",
+          "description": "Kısa tepkisel ifade NPC"
+        },
+        "fsm": {
+          "label": "Durum Bayrağı (FSM)",
+          "description": "Dünya Hafıza Koşulu/Değişkeni"
+        },
+        "env": {
+          "label": "Çevreye göre hikaye anlatımı",
+          "description": "Metin içermeyen uzayda ayrıntı"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Hey! Meşaleyi kim söndürdü?",
+          "explanation": "Kısa dövüş tepkisi NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Dünya durumu değişkeni ve geçiş koşulu."
+        },
+        "g3": {
+          "text": "Bitmemiş bir kupa, devrilmiş bir sandalye ve kapakta çizikler.",
+          "explanation": "Nesnelerin kendisi kaçış hikayesini anlatıyor."
+        },
+        "g4": {
+          "text": "\"Yine yağmur yağıyor... vardiyaya hâlâ iki saat var.\"",
+          "explanation": "Atmosferli ev barikatı."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Üç kuralını net bir can alıcı noktaya getirin",
+      "skillLabel": "Üç kuralı",
+      "instruction": "Kesinlikle kalıbı bozan ve can alıcı noktayı dönemin hemen öncesine koyan bir son seçin.",
+      "summaryRule": "Üçüncü nokta, kısalığı koruyarak ve gereksiz açıklamalar eklemeden anlam düzlemini değiştirmelidir.",
+      "slots": {
+        "sl1": {
+          "before": "Takıma üç şeyin sözünü verdi: karar özgürlüğü, maaş artışı ve",
+          "options": [
+            "Dost canlısı bir ekipte profesyonel olarak gelişme fırsatı",
+            "daha az işe yaramaz planlama toplantıları çünkü onlardan yorulduk",
+            "bir mektupla değiştirilebilen çağrılara katılmama hakkı."
+          ],
+          "after": "",
+          "explanation": "İki gürültülü söz, fazladan bir kuyruk olmadan keskin, tanınabilir günlük bir çöküşle sona eriyor."
+        },
+        "sl2": {
+          "before": "İdeal bir tatil için denize, sessizliğe ve",
+          "options": [
+            "gün batımında hoş deniz havası",
+            "iş sohbeti devre dışı bırakıldı.",
+            "her zamanki gibi kendinize biraz boş zaman ayırın"
+          ],
+          "after": "",
+          "explanation": "Kısa, spesifik bir \"iş dışı sohbet\" vuruşu üçünü mükemmel bir şekilde kapatıyor."
+        },
+        "sl3": {
+          "before": "Kedi evde üç kurala saygı duyar: bir kase, sıcak bir battaniye ve",
+          "options": [
+            "Son teslim tarihi boyunca klavyenin başında uyuma hakkı.",
+            "sahiplerinden bakım",
+            "herkesin bildiği kendi günlük rutini"
+          ],
+          "after": "",
+          "explanation": "Sevimli alışkanlıklardan kesin, tanınabilir kibire geçiş bir gülümseme yaratır."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Açıklamayı dolaylı konuşmaya (FID) dönüştürün",
+      "skillLabel": "FID",
+      "instruction": "Karakterin canlı sesini, \"düşündü\" olmadan doğrudan 3. kişinin içinden en iyi şekilde aktaran seçeneği seçin.",
+      "summaryRule": "FID 3. kişiyi korur ancak \"düşünce/keçe\" filtrelerini kaldırarak kahramanın tonlamasının metne girmesine izin verir.",
+      "slots": {
+        "sl1": {
+          "before": "“Takımın üzerine tam oturmadığını ve pahalı olduğunu düşündü” yerine:",
+          "options": [
+            "Şöyle düşündü: Bu ceket çok pahalı ve kötü yapılmış.",
+            "Ceket omuzları dardı ve fiyatı iyi bir bisiklet kadardı. Bütün sirk bunun için mi var?",
+            "Rahatsız edici, pahalı bir takım elbise giyiyordu."
+          ],
+          "after": "",
+          "explanation": "Kahramanın sesinde tek bir \"düşünce\" olmadan canlı bir karşılaştırma ve retorik bir soru duyulur."
+        },
+        "sl2": {
+          "before": "\"Arkadaşının yine gösteriş yaptığını hissetti\" yerine:",
+          "options": [
+            "Elbette Lena'nın ideal bir kocası var ve deniz mavidir - sıradan ölümlüler için çok daha az.",
+            "Arkadaşının hikayelerinden biraz rahatsız oldu.",
+            "Bir arkadaşım tatilinden çok detaylı bahsetti."
+          ],
+          "after": "",
+          "explanation": "Gizli ironi doğrudan yazarın satırına sızıyor - saf FID."
+        },
+        "sl3": {
+          "before": "\"Tren biletini kaybettiğini fark etti\" yerine:",
+          "options": [
+            "Seyahat belgesinin olmadığını fark etti.",
+            "Cep boştu. Ancak on dakika içinde platform kapanacak.",
+            "Biletin evde düşmüş olması gerektiğini düşündü."
+          ],
+          "after": "",
+          "explanation": "Kısa bir yumruk ve içsel bir soru, kahramanın kafasında anında bir varlık yaratır."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Dahili düzyazıyı ekran diline çevirin",
+      "skillLabel": "Medya uyarlaması",
+      "instruction": "Aynı duyguyu yalnızca görünür eylem ve sesle aktaran bir senaryo seçin.",
+      "summaryRule": "Kamera düşünceleri yakalamaz; soyut hissin yerini kesin hareket, kontrast veya ses alır.",
+      "slots": {
+        "sl1": {
+          "before": "\"Mark sonunda babasını affetti ama ağızda kalan bir tat kaldı\" yerine:",
+          "options": [
+            "Mark, kırgınlığı hâlâ canlı olmasına rağmen babasını affettiğini düşünüyor.",
+            "Mark babasına sarılıyor ama çıkarken cebinden eski anahtarı çıkarmıyor.",
+            "Mark karışık duygular ve üzüntü hissediyor."
+          ],
+          "after": "",
+          "explanation": "Sarılma ile gizli anahtar arasındaki kontrast kamera tarafından anında okunur."
+        },
+        "sl2": {
+          "before": "“Uzun zamandır evde kimse mutlu değil” yerine:",
+          "options": [
+            "Tozlu aile fotoğrafları duvarda asılı; tek net şerit, en büyük çerçevenin çıkarıldığı yerdir.",
+            "Seslendirme, ailenin yıllar önce dağıldığını açıklıyor.",
+            "Oda çok üzgün ve boş görünüyor."
+          ],
+          "after": "",
+          "explanation": "Kaldırılan karenin izi, spikerin tek bir kelime bile söylemesine gerek kalmadan molayı anlatıyor."
+        },
+        "sl3": {
+          "before": "\"Gösteriye geç kalmaktan çok korkuyordu\" yerine:",
+          "options": [
+            "Aşırı kaygı ve geç kalma korkusu yaşıyor.",
+            "Tokayı üçüncü kez kontrol ediyor ve telefon ekranındaki kronometreyi çalıştırıyor.",
+            "Acele etmesi gerektiğine karar verir."
+          ],
+          "after": "",
+          "explanation": "Tekrarlayan sinir eylemi kaygıyı bir sıfattan daha kesin olarak gösterir."
         }
       }
     }

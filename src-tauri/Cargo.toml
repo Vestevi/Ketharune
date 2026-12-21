@@ -1,6 +1,6 @@
 [package]
 name = "ketharune"
-version = "0.1.0"
+version = "0.1.5"
 description = "Ketharune - Local Writing and Worldbuilding Studio"
 edition = "2021"
 license = "GPL-3.0-only"

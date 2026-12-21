@@ -82,4 +82,14 @@ test('sanitizeAppearance clamps deep customization fields safely', () => {
   assert.equal(a.editorPageStyle, 'paper');
   assert.equal(a.editorParagraphIndent, true);
   assert.equal(a.uiFont, 'Fira Sans');
+
+  const lg = sanitizeAppearance({ liquidGlass: true, liquidGlassStrength: 2, liquidGlassTint: 'aurora' });
+  assert.equal(lg.liquidGlass, true);
+  assert.equal(lg.liquidGlassStrength, 1);
+  assert.equal(lg.liquidGlassTint, 'aurora');
+
+  const lgDef = sanitizeAppearance({ liquidGlassStrength: -5, liquidGlassTint: 'bogus' as 'auto' });
+  assert.equal(lgDef.liquidGlass, false);
+  assert.equal(lgDef.liquidGlassStrength, 0.25);
+  assert.equal(lgDef.liquidGlassTint, 'auto');
 });

@@ -11,17 +11,17 @@ export function LanguageSwitcher() {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (event: MouseEvent) => {
+    const onDown = (event: PointerEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
-    window.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      window.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
     };
   }, [open]);
 
@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 w-52 max-h-72 overflow-y-auto custom-scrollbar rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg p-1 shadow-xl z-50"
+          className="keth-popover absolute right-0 top-full mt-2 w-52 max-w-[calc(100vw-16px)] max-h-72 overflow-y-auto custom-scrollbar rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg p-1 shadow-xl z-50"
         >
           {LANGUAGES.map((item) => {
             const active = item.id === lang;

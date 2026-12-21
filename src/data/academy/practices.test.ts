@@ -25,8 +25,8 @@ for (const m of ALL_MODULES) {
   }
 }
 
-test('ACADEMY_PRACTICES has 32 unique, balanced labs linked to real modules/lessons', () => {
-  assert.equal(ACADEMY_PRACTICES.length, 32);
+test('ACADEMY_PRACTICES has 44 unique, balanced labs linked to real modules/lessons', () => {
+  assert.equal(ACADEMY_PRACTICES.length, 44);
   const seenIds = new Set<string>();
   const kindCounts: Record<string, number> = {};
 
@@ -45,10 +45,10 @@ test('ACADEMY_PRACTICES has 32 unique, balanced labs linked to real modules/less
   }
 
   assert.deepEqual(kindCounts, {
-    spot_errors: 8,
-    sequence_order: 8,
-    classify_match: 8,
-    rewrite_slots: 8,
+    spot_errors: 11,
+    sequence_order: 11,
+    classify_match: 11,
+    rewrite_slots: 11,
   });
 });
 

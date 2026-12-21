@@ -5,9 +5,89 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::model::{DocType, GraphPoint, Label, Node, NodeKind, Project, Status};
+use crate::store;
 
 static COUNTER: AtomicU64 = AtomicU64::new(1);
 const MAX_VAULT_DEPTH: usize = 32;
+const MAX_INLINE_TEXT_BYTES: u64 = 8 * 1024 * 1024;
+
+pub fn classify_file_ext(ext: &str) -> (&'static str, &'static str) {
+    match ext {
+        "pdf" => ("application/pdf", "pdf"),
+        "png" => ("image/png", "image"),
+        "jpg" | "jpeg" => ("image/jpeg", "image"),
+        "gif" => ("image/gif", "image"),
+        "webp" => ("image/webp", "image"),
+        "bmp" => ("image/bmp", "image"),
+        "ico" => ("image/x-icon", "image"),
+        "avif" => ("image/avif", "image"),
+        "tif" | "tiff" => ("image/tiff", "image"),
+        "svg" => ("image/svg+xml", "image"),
+        "mp3" => ("audio/mpeg", "audio"),
+        "wav" => ("audio/wav", "audio"),
+        "ogg" | "oga" => ("audio/ogg", "audio"),
+        "flac" => ("audio/flac", "audio"),
+        "m4a" => ("audio/mp4", "audio"),
+        "aac" => ("audio/aac", "audio"),
+        "opus" => ("audio/opus", "audio"),
+        "weba" => ("audio/webm", "audio"),
+        "mid" | "midi" => ("audio/midi", "audio"),
+        "mp4" | "m4v" => ("video/mp4", "video"),
+        "webm" => ("video/webm", "video"),
+        "mov" => ("video/quicktime", "video"),
+        "mkv" => ("video/x-matroska", "video"),
+        "avi" => ("video/x-msvideo", "video"),
+        "ogv" => ("video/ogg", "video"),
+        "md" | "markdown" | "mdx" => ("text/markdown", "text"),
+        "txt" | "log" | "fountain" | "srt" | "vtt" | "ass" => ("text/plain", "text"),
+        "tex" => ("text/x-tex", "text"),
+        "json" | "canvas" | "geojson" => ("application/json", "code"),
+        "csv" => ("text/csv", "code"),
+        "tsv" => ("text/tab-separated-values", "code"),
+        "xml" | "opml" => ("application/xml", "code"),
+        "html" | "htm" | "xhtml" => ("text/html", "code"),
+        "css" | "scss" | "sass" | "less" => ("text/css", "code"),
+        "js" | "mjs" | "cjs" | "jsx" => ("text/javascript", "code"),
+        "ts" | "mts" | "tsx" => ("text/typescript", "code"),
+        "py" => ("text/x-python", "code"),
+        "rs" => ("text/x-rust", "code"),
+        "c" | "h" | "cc" | "cpp" | "cxx" | "hpp" => ("text/x-c", "code"),
+        "java" => ("text/x-java", "code"),
+        "kt" | "kts" => ("text/x-kotlin", "code"),
+        "go" => ("text/x-go", "code"),
+        "rb" => ("text/x-ruby", "code"),
+        "php" => ("text/x-php", "code"),
+        "cs" => ("text/x-csharp", "code"),
+        "swift" => ("text/x-swift", "code"),
+        "lua" => ("text/x-lua", "code"),
+        "sql" => ("application/sql", "code"),
+        "yaml" | "yml" => ("application/yaml", "code"),
+        "toml" => ("application/toml", "code"),
+        "sh" | "bash" | "zsh" | "ps1" | "bat" | "cmd" | "ini" | "cfg" | "conf" | "env"
+        | "properties" | "gradle" | "vue" | "svelte" | "graphql" | "gql" | "proto" | "diff"
+        | "patch" | "bib" => ("text/plain", "code"),
+        "doc" => ("application/msword", "binary"),
+        "docx" => ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", "binary"),
+        "xls" => ("application/vnd.ms-excel", "binary"),
+        "xlsx" => ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "binary"),
+        "ppt" => ("application/vnd.ms-powerpoint", "binary"),
+        "pptx" => ("application/vnd.openxmlformats-officedocument.presentationml.presentation", "binary"),
+        "odt" => ("application/vnd.oasis.opendocument.text", "binary"),
+        "zip" => ("application/zip", "binary"),
+        "7z" => ("application/x-7z-compressed", "binary"),
+        "rar" => ("application/vnd.rar", "binary"),
+        "tar" => ("application/x-tar", "binary"),
+        "gz" => ("application/gzip", "binary"),
+        "epub" => ("application/epub+zip", "binary"),
+        "sqlite" | "db" => ("application/vnd.sqlite3", "binary"),
+        _ => ("application/octet-stream", "binary"),
+    }
+}
+
+pub fn is_text_or_code_ext(ext: &str) -> bool {
+    let (_, mk) = classify_file_ext(ext);
+    mk == "text" || mk == "code" || ext == "svg"
+}
 
 fn hash_str(s: &str) -> u64 {
     let mut h: u64 = 1469598103934665603;
@@ -132,6 +212,16 @@ pub struct VaultFile {
     pub title: String,
     pub content: String,
     pub properties: BTreeMap<String, String>,
+    #[serde(default)]
+    pub file_ext: String,
+    #[serde(default)]
+    pub mime_type: String,
+    #[serde(default)]
+    pub media_kind: String,
+    #[serde(default)]
+    pub file_size: u64,
+    #[serde(skip_serializing)]
+    pub source_path: Option<PathBuf>,
 }
 
 #[derive(Default)]
@@ -158,6 +248,25 @@ pub fn build_project_with_positions(
     external_positions: &HashMap<String, GraphPoint>,
     title: String,
 ) -> Project {
+    build_project_internal(files, external_positions, title, None)
+}
+
+pub fn build_project_with_assets(
+    projects_dir: &Path,
+    files: &[VaultFile],
+    external_positions: &HashMap<String, GraphPoint>,
+    title: String,
+) -> Project {
+    build_project_internal(files, external_positions, title, Some(projects_dir))
+}
+
+fn build_project_internal(
+    files: &[VaultFile],
+    external_positions: &HashMap<String, GraphPoint>,
+    title: String,
+    projects_dir_for_assets: Option<&Path>,
+) -> Project {
+    let project_id = format!("proj{:x}", chrono::Local::now().timestamp_millis());
     let mut trie = FolderTrie::default();
     let mut graph_positions: HashMap<String, GraphPoint> = HashMap::new();
 
@@ -216,11 +325,58 @@ pub fn build_project_with_positions(
             notes.push_str(&extra_meta.join("\n"));
         }
         let doc_id = format!("doc{:x}", hash_str(&f.path));
+        let file_ext = if !f.file_ext.is_empty() {
+            f.file_ext.clone()
+        } else {
+            Path::new(last)
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| e.to_lowercase())
+                .unwrap_or_else(|| "md".into())
+        };
+        let (fallback_mime, fallback_mk) = classify_file_ext(&file_ext);
+        let mime_type = if !f.mime_type.is_empty() {
+            f.mime_type.clone()
+        } else {
+            fallback_mime.to_string()
+        };
+        let media_kind = if !f.media_kind.is_empty() {
+            f.media_kind.clone()
+        } else {
+            fallback_mk.to_string()
+        };
+        let mut asset_path = String::new();
+        let mut file_size = f.file_size;
+        if f.content.is_empty() {
+            if let (Some(pdir), Some(src)) = (projects_dir_for_assets, f.source_path.as_ref()) {
+                if src.is_file() {
+                    let preferred = if file_ext.is_empty() {
+                        doc_id.clone()
+                    } else {
+                        format!("{doc_id}.{file_ext}")
+                    };
+                    if let Ok((saved_name, sz)) = store::copy_asset_file(pdir, &project_id, src, &preferred) {
+                        asset_path = saved_name;
+                        file_size = sz;
+                    }
+                }
+            }
+        }
+        let doc_type = if file_ext == "md" || file_ext == "markdown" {
+            let parsed = parse_doctype(&f.properties);
+            if matches!(parsed, DocType::Prose) {
+                DocType::Markdown
+            } else {
+                parsed
+            }
+        } else {
+            parse_doctype(&f.properties)
+        };
         let mut node = Node {
             id: doc_id.clone(),
             title: f.title.clone(),
             kind: NodeKind::Document,
-            doc_type: parse_doctype(&f.properties),
+            doc_type,
             content: f.content.clone(),
             synopsis,
             notes,
@@ -228,10 +384,18 @@ pub fn build_project_with_positions(
             tags: parse_tags(&f.properties),
             status: parse_status(&f.properties),
             label: parse_label(&f.properties),
+            file_ext,
+            mime_type,
+            asset_path,
+            file_size,
+            media_kind,
             ..Node::default()
         };
         if node.title.is_empty() {
-            node.title = last.trim_end_matches(".md").to_string();
+            node.title = Path::new(last)
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| (*last).to_string());
         }
 
         // Preserve explicit coordinates from YAML frontmatter first, then from canvas/graph JSON
@@ -259,10 +423,11 @@ pub fn build_project_with_positions(
     let binder = trie.into_nodes();
     let now = chrono::Local::now().to_rfc3339();
     Project {
-        id: format!("proj{:x}", chrono::Local::now().timestamp_millis()),
+        id: project_id,
         title,
         binder,
         graph_positions,
+        graph_link_mode: "vault".to_string(),
         created: now.clone(),
         modified: now,
         ..Project::default()
@@ -402,42 +567,95 @@ fn collect(dir: &Path, base: &Path, depth: usize, bundle: &mut VaultImportBundle
                 continue;
             }
             collect(&path, base, depth + 1, bundle);
-        } else if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
-            let ext_low = ext.to_lowercase();
-            if ext_low == "md" {
+        } else {
+            let ext_low = path
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| e.to_lowercase())
+                .unwrap_or_default();
+            let rel = path.strip_prefix(base).unwrap_or(&path);
+            let rel_str = rel.to_string_lossy().replace('\\', "/");
+            let file_size = entry.metadata().map(|m| m.len()).unwrap_or(0);
+            let (mime_type, media_kind) = classify_file_ext(&ext_low);
+            let stem_title = path
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| "Без названия".into());
+
+            if ext_low == "md" || ext_low == "markdown" {
                 if let Ok(bytes) = fs::read(&path) {
                     let raw = String::from_utf8(bytes)
                         .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned());
                     let (props, content) = parse_frontmatter(&raw);
-                    let rel = path.strip_prefix(base).unwrap_or(&path);
-                    let rel_str = rel.to_string_lossy().replace('\\', "/");
                     let title = props
                         .get("title")
                         .cloned()
                         .filter(|s| !s.is_empty())
-                        .or_else(|| path.file_stem().map(|s| s.to_string_lossy().to_string()))
-                        .unwrap_or_else(|| "Без названия".into());
+                        .unwrap_or(stem_title);
                     bundle.files.push(VaultFile {
                         path: rel_str,
                         title,
                         content,
                         properties: props,
+                        file_ext: ext_low,
+                        mime_type: mime_type.to_string(),
+                        media_kind: media_kind.to_string(),
+                        file_size,
+                        source_path: None,
                     });
                 }
-            } else if ext_low == "canvas" {
-                if let Ok(text) = fs::read_to_string(&path) {
-                    parse_canvas_positions(&text, &mut bundle.positions_by_path_or_title);
-                }
-            } else if ext_low == "json" {
-                let fname = path
-                    .file_name()
-                    .map(|n| n.to_string_lossy().to_lowercase())
-                    .unwrap_or_default();
-                if fname.contains("graph") || fname.contains("position") {
-                    if let Ok(text) = fs::read_to_string(&path) {
-                        parse_positions_json(&text, &mut bundle.positions_by_path_or_title);
+            } else if is_text_or_code_ext(&ext_low) && file_size <= MAX_INLINE_TEXT_BYTES {
+                if let Ok(bytes) = fs::read(&path) {
+                    if let Ok(text) = String::from_utf8(bytes) {
+                        if ext_low == "canvas" {
+                            parse_canvas_positions(&text, &mut bundle.positions_by_path_or_title);
+                        } else if ext_low == "json" {
+                            let fname = path
+                                .file_name()
+                                .map(|n| n.to_string_lossy().to_lowercase())
+                                .unwrap_or_default();
+                            if fname.contains("graph") || fname.contains("position") {
+                                parse_positions_json(&text, &mut bundle.positions_by_path_or_title);
+                            }
+                        }
+                        bundle.files.push(VaultFile {
+                            path: rel_str,
+                            title: stem_title,
+                            content: text,
+                            properties: BTreeMap::new(),
+                            file_ext: ext_low,
+                            mime_type: mime_type.to_string(),
+                            media_kind: media_kind.to_string(),
+                            file_size,
+                            source_path: None,
+                        });
+                    } else {
+                        bundle.files.push(VaultFile {
+                            path: rel_str,
+                            title: stem_title,
+                            content: String::new(),
+                            properties: BTreeMap::new(),
+                            file_ext: ext_low,
+                            mime_type: mime_type.to_string(),
+                            media_kind: "binary".to_string(),
+                            file_size,
+                            source_path: Some(path),
+                        });
                     }
                 }
+            } else {
+                // Binary/media/large file — keep exact bytes on disk in project assets dir
+                bundle.files.push(VaultFile {
+                    path: rel_str,
+                    title: stem_title,
+                    content: String::new(),
+                    properties: BTreeMap::new(),
+                    file_ext: ext_low,
+                    mime_type: mime_type.to_string(),
+                    media_kind: media_kind.to_string(),
+                    file_size,
+                    source_path: Some(path),
+                });
             }
         }
     }
@@ -471,8 +689,14 @@ mod tests {
             title: "Сцена 1".into(),
             content: body,
             properties: props,
+            file_ext: "md".into(),
+            mime_type: "text/markdown".into(),
+            media_kind: "text".into(),
+            file_size: 20,
+            source_path: None,
         }];
         let project = build_project(&files, "Книга".into());
+        assert_eq!(project.graph_link_mode, "vault");
         assert_eq!(project.binder.len(), 1);
         assert_eq!(project.binder[0].kind, NodeKind::Folder);
         assert_eq!(project.binder[0].title, "Акт 1");
@@ -480,6 +704,7 @@ mod tests {
         assert_eq!(project.binder[0].children[0].title, "Глава 1");
         let doc = &project.binder[0].children[0].children[0];
         assert_eq!(doc.title, "Сцена 1");
+        assert_eq!(doc.file_ext, "md");
         let gp = project.graph_positions.get(&doc.id).expect("frontmatter position preserved");
         assert!((gp.x - 120.5).abs() < 1e-6);
         assert!((gp.y - (-45.0)).abs() < 1e-6);
@@ -497,11 +722,50 @@ mod tests {
             title: "Intro".into(),
             content: "Hello".into(),
             properties: BTreeMap::new(),
+            file_ext: "md".into(),
+            mime_type: "text/markdown".into(),
+            media_kind: "text".into(),
+            file_size: 5,
+            source_path: None,
         }];
         let project = build_project_with_positions(&files, &positions, "Book".into());
         let doc_id = &project.binder[0].children[0].id;
         let gp = project.graph_positions.get(doc_id).expect("canvas coords preserved");
         assert_eq!(gp.x, 300.0);
         assert_eq!(gp.y, 150.0);
+    }
+
+    #[test]
+    fn imports_mixed_extensions_and_preserves_binary_assets() {
+        let base = std::env::temp_dir().join(format!("ketharune-vault-mixed-{}", std::process::id()));
+        let pdir = std::env::temp_dir().join(format!("ketharune-vault-out-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let _ = fs::remove_dir_all(&pdir);
+        fs::create_dir_all(base.join("media")).unwrap();
+        fs::create_dir_all(&pdir).unwrap();
+        fs::write(base.join("Note.md"), "# Hi\n[[diagram.png]]").unwrap();
+        fs::write(base.join("data.json"), "{\"a\": 1, \"b\": true}").unwrap();
+        let png_bytes = vec![137u8, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3, 4];
+        fs::write(base.join("media/diagram.png"), &png_bytes).unwrap();
+
+        let bundle = import_vault(&base.to_string_lossy()).unwrap();
+        assert_eq!(bundle.files.len(), 3);
+        let proj = build_project_with_assets(&pdir, &bundle.files, &bundle.positions_by_path_or_title, "Vault".into());
+        assert_eq!(proj.graph_link_mode, "vault");
+
+        let json_node = proj.binder.iter().find(|n| n.file_ext == "json").expect("json node");
+        assert_eq!(json_node.content, "{\"a\": 1, \"b\": true}");
+        assert_eq!(json_node.media_kind, "code");
+
+        let media_folder = proj.binder.iter().find(|n| n.kind == NodeKind::Folder && n.title == "media").unwrap();
+        let png_node = &media_folder.children[0];
+        assert_eq!(png_node.file_ext, "png");
+        assert_eq!(png_node.media_kind, "image");
+        assert!(!png_node.asset_path.is_empty());
+        let saved = store::read_asset_bytes(&pdir, &proj.id, &png_node.asset_path).unwrap();
+        assert_eq!(saved, png_bytes);
+
+        let _ = fs::remove_dir_all(&base);
+        let _ = fs::remove_dir_all(&pdir);
     }
 }

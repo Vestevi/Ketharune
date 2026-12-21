@@ -4,11 +4,11 @@
 
 ![Ketharune](../../public/Ketharune%20icon.png)
 
-Ketharune, yazarlar, senaristler, araştırmacılar ve dünya inşaatçıları için yerel öncelikli bir masaüstü ve mobil çalışma alanıdır.
+Ketharune yazarlar, senaristler, araştırmacılar ve dünya inşaatçıları için yerel öncelikli bir masaüstü ve mobil çalışma alanıdır.
 
 Tüm projeler, ayarlar ve ses dosyaları kesinlikle bilgisayarınızda veya telefonunuzda kalır. Bulut yok, abonelik yok ve telemetri yok.
 
-Sürüm: **v0.1.0** | Lisans: **GPL-3.0** | Yazarı: **Vestevi**
+Sürüm: **v0.1.5** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
 
 ## İçeride ne var
 
@@ -19,15 +19,18 @@ Sürüm: **v0.1.0** | Lisans: **GPL-3.0** | Yazarı: **Vestevi**
 - **Zaman Çizelgesi** — olay kronolojisi ve şablonlarla birlikte hikaye akışları (Üç Perdelik Yapı, Kahramanın Yolculuğu, Kishōtenketsu).
 - **Araştırma** — Alıntı biçimlendirmesine (GOST, APA, MLA, Chicago, BibTeX) sahip karakterler, konumlar, öğeler, kaynaklar ve notlardan oluşan veritabanı.
 - **Zihin Haritası** — renkleri, geri alma/yineleme geçmişini ve dışa aktarmayı içeren ilişkisel fikir haritaları.
-- **2B / 3B Bilgi Grafiği** — binlerce düğüm için yüksek hızlı grafik (uzaysal karma ızgara), içe aktarılan koordinatları koruyan varsayılan olarak özel düzen (`.md` YAML, `.canvas`, JSON), özel çoklu gezegen sistemi (sınırsız gezegen ve halka, ön ayarlar, klasör/belge gezegen çekirdekleri, düğüm başına bölge ataması), kümelenmiş, kuvvet, radyal ve hiyerarşik düzenler, seçim çerçevesi seçimi (`Shift + Drag`), geri alma/yineleme ile grup sürükleme, yön okları, 3B kamera ön ayarları, 3B fare sürüklemeyle ters çevirme geçişi, PageRank, merkezilik ölçümleri, en kısa yol ve SVG / PNG / JSON dışa aktarma.
+- **Evrensel Dosyalar ve Görünür Uzantılar** — **herhangi bir formatta ve uzantıda dosyalar oluşturun** (20 format kategorisi, 320'den fazla yerleşik uzantı artı isteğe bağlı özel uzantılar) çift yönlü otomatik algılamayla (bir format seçmek, kalite ve evrensel uyumluluk için en uygun uzantıyı otomatik olarak seçer; herhangi bir uzantıyı seçmek/yazmak, formatını otomatik olarak algılar) ve gerçek spesifik geçerli ikili başlatıcılar (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp4`, `.zip`, `.sqlite`). **Ketharune** içindeki herhangi bir dosyayı doğrudan okuyun: resimler/SVG (yakınlaştırma ve döndürme), ses/video (hız kontrolü), PDF, Ofis ve E-Kitaplar (`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), elektronik tablolar (`.xlsx`/`.ods`), SQLite veritabanları, arşivler (`.zip`/@`.jar`/`.apk`/`.cbz`), yazı tipleri (canlı örnek önizleme), kod/JSON/CSV/HTML, artı UTF-8 metni / sihirli bayt imzası / Hex ve ASCII dökümü / rastgele bilinmeyen ikili dosyalar için yazdırılabilir dizeler. Görünür uzantılar, işletim sistemi sürükle ve bırak yöntemiyle içe aktarma özelliğiyle Binder, sekmeler, düzenleyici, Corkboard, Outline ve Inspector'da temiz bir şekilde görünür.
+- **2B / 3B Bilgi Grafiği** — binlerce düğüm için yüksek hızlı grafik (uzaysal karma ızgara), **Kasa Modu ve Tam Ketharune Modu** geçişi (içe aktarılan Markdown-kasa bağlantısı anlamlarını ve koordinatlarını korur), El/Pan aracı (`H`, `Space`, `Alt+Drag` veya Sağa sürükle) böylece düğümleri yanlışlıkla sürüklemezsiniz, yapısal bağımlılıkla sıfır örtüşmeli 2B düzenler hiyerarşi rolleri (`Root / Hub / Bridge / Branch / Leaf / Isolated`) ve halka/katman/küme arka planları, özel çoklu gezegen sistemi (sınırsız gezegen ve halka, ön ayarlar, klasör/belge gezegen çekirdekleri, düğüm başına bölge ataması), kümelenmiş, kuvvet, radyal ve hiyerarşik düzenler, seçim çerçevesi kutusu seçimi (`Shift + Drag`), geri alma/yineleme ile grup sürükleme, yön okları, 3B kamera ön ayarları, 3B fare sürükleyerek ters çevirme geçiş, PageRank, merkezilik ölçümleri, en kısa yol ve SVG/PNG/JSON dışa aktarımı.
 - **Veritabanı ve SQL** — yerleşik SQLite 3, görsel şema tasarımcısı, SQL sorgu konsolu, dört görünüm (`Table`, `Kanban`, `Cards`, `Summary`), filtreler, sıralama ve CSV dışa aktarma.
 - **Analitik** — okunabilirlik puanları, metin karmaşıklığı, diyalog oranı, tekrarlar, ilerleme hızı, yazma oturumu istatistikleri ve çizgiler.
-- **Yazma Akademisi** — kişiselleştirilmiş kurs oluşturucu (rol, format, derinlik): 30 modül, 138 ders, 61 sözlük terimi, hedefe yönelik iyileştirme içeren 26 kısa sınav ve sınav ve anında yerel notlandırmayla 32 pratik alıştırma. Projelerin içinde isteğe bağlı bir geçiş ile varsayılan olarak ana ekrandan erişilebilir.
+- **Etkileşimli Uygulama Eğitimi** — Ketharune'nin tüm özelliklerini kapsayan canlı TOC aramasıyla 9 modülde 39 adımlı yerleşik kılavuz.
+- **Yazma Akademisi** — kişiselleştirilmiş kurs oluşturucu (rol, format, derinlik): 38 modül (24 temel + 14 format), 170 ders, 85 sözlük terimi, 42 özel olarak hazırlanmış sınav sorusu (artı hedeflenen iyileştirme ile dinamik terminoloji sınavları) ve anında yerel deterministik derecelendirme ile 44 pratik alıştırma. Projelerin içinde isteğe bağlı bir geçiş ile varsayılan olarak ana ekrandan erişilebilir.
 - **Müzik ve Ortam Oynatıcı** — birlikte verilen Lofi Hip Hop çalma listesi (50 parça), üç adet 10 dakikalık ortam kaydı (yağmur, kafe, şömine), derin odak gürültüsü ve daktilo sesleri. Kendi müziğinizi (MP3, WAV, OGG, FLAC, M4A), favorilerinizi, özel çalma listelerinizi, Sıradaki sırayı, ±10 saniyelik aramayı, 3 bantlı EQ ön ayarlarını, yavaş yavaş kapanma özelliğine sahip uyku zamanlayıcısını, yüzde ses düzeyini ve sürüklenebilir kayan pencereyi yükleyin.
 - **Yerel AI Ortak Yazar (isteğe bağlı)** — yerel Ollama'ya (başlangıçta otomatik olarak algılanır), LM Studio, OpenAI, OpenRouter, Groq veya herhangi bir OpenAI uyumlu API'ye bağlanır. Modele gönderilen proje içeriği manuel olarak görüntülenebilir ve düzenlenebilir.
 
 ## Görünüm ve Yazı Tipleri
 
+- **Tam Sıvı Cam Kullanıcı Arayüzü modu** — ayarlanabilir derinlik/bulanıklık (%25-100), 5 kırılma tonu (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), aynasal çerçeveler ve ince işaretçi tepkimeli kostik vurgular ile 5 tasarımın tamamında ve 3 temada isteğe bağlı optik buzlu cam arayüz.
 - Farklı yapılara, pencerelere ve oyuncu tasarımlarına sahip 5 farklı kullanıcı arayüzü düzeni (Klasik, Minimal, Kitap Stüdyosu, Zen Odak, Siber Kokpit).
 - 3 tema (açık, koyu, sepya) ve 20 renk ön ayarı.
 - Kullanıcı arayüzü metni, başlıklar ve tek aralıklı sayılar/kod için bağımsız yazı tipi ayarları; yazma yazı tipinizden ayrıdır.
@@ -44,19 +47,19 @@ Arayüz, arka uç mesajları, şablonlar ve Yazma Akademisi 26 dile çevrilmişt
 ## İhracat ve İthalat
 
 - **Dışa aktarma:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), el yazması arşivi (`.scriv`), artı haritalar, grafikler ve veritabanı için CSV, OPML 2.0, SVG, PNG ve JSON.
-- **İçe aktarma:** Grafik koordinat koruma ve `.canvas` ile işaretleme klasörleri (`.md`), el yazması arşivleri (`.scriv`), `.json`, `.txt`, `.md`.
+- **İçe aktarma:** Binder veya sürükleyip bırakma yoluyla herhangi bir dosya türü/uzantısı, Markdown klasörleri (tüm uzantıları, ikili varlıkları, `.canvas` ve grafik koordinatlarını koruyarak), el yazması arşivleri (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## Kurulum
 
-Önceden oluşturulmuş `v0.1.0` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
+Önceden oluşturulmuş `v0.1.5` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
 
 ### Windows (10/11, x64)
 
 | Seçenek | Dosya | Notlar |
 |---|---|---|
 | Yükleyici (NSIS) | `Ketharune-setup.exe` | Dil seçimi ve mevcut sürüm tespiti |
-| Yükleyici (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standart Windows Installer paketi |
-| Taşınabilir | `Ketharune portable windows 0.1.0/Ketharune.exe` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
+| Yükleyici (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Installer paketi |
+| Taşınabilir | `Ketharune portable windows 0.1.5/Ketharune.exe` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarafından 
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, imzalı sürüm APK'ları)
 
-- `app-arm64-release-unsigned.apk` (çoğu modern cihaz)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 tablet ve emülatörler)
-- `app-universal-release-unsigned.apk` (evrensel APK)
+- `ketharune-0.1.5-arm64-v8a.apk` (çoğu modern cihaz)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 tablet ve emülatörler)
+- `ketharune-0.1.5-universal.apk` (evrensel APK)
 
 ## Klavye Kısayolları
 

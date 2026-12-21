@@ -3,6 +3,7 @@ mod compile;
 mod database;
 mod diff;
 mod export;
+mod file_studio;
 mod focus;
 mod grammar;
 mod model;
@@ -728,13 +729,14 @@ async fn import_markdown_vault(app: AppHandle, dir: String) -> Result<Project, S
     run_blocking(move || {
         let bundle = markdown_vault::import_vault(&dir)?;
         if bundle.files.is_empty() {
-            return Err("В выбранной папке не найдено .md файлов.".into());
+            return Err("В выбранной папке не найдено файлов.".into());
         }
         let title = PathBuf::from(&dir)
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_else(|| "Импорт Markdown".into());
-        let mut project = markdown_vault::build_project_with_positions(
+        let mut project = markdown_vault::build_project_with_assets(
+            &data,
             &bundle.files,
             &bundle.positions_by_path_or_title,
             title,
@@ -743,6 +745,241 @@ async fn import_markdown_vault(app: AppHandle, dir: String) -> Result<Project, S
         store::save_project(&data, project)
     })
     .await
+}
+
+#[derive(Debug, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ImportedAssetNode {
+    pub(crate) title: String,
+    pub(crate) file_ext: String,
+    pub(crate) mime_type: String,
+    pub(crate) media_kind: String,
+    pub(crate) file_size: u64,
+    pub(crate) content: String,
+    pub(crate) asset_path: String,
+}
+
+#[tauri::command]
+async fn import_project_asset_files(
+    app: AppHandle,
+    project_id: String,
+    paths: Vec<String>,
+) -> Result<Vec<ImportedAssetNode>, String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || {
+        const MAX_TEXT: u64 = 8 * 1024 * 1024;
+        let mut out = Vec::with_capacity(paths.len());
+        for raw_path in paths {
+            let p = PathBuf::from(&raw_path);
+            if !p.is_file() {
+                continue;
+            }
+            let file_ext = p
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| e.to_lowercase())
+                .unwrap_or_default();
+            let title = p
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| "Без названия".into());
+            let file_size = fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
+            let (mime_type, media_kind) = markdown_vault::classify_file_ext(&file_ext);
+
+            if markdown_vault::is_text_or_code_ext(&file_ext) && file_size <= MAX_TEXT {
+                if let Ok(bytes) = fs::read(&p) {
+                    if let Ok(text) = String::from_utf8(bytes) {
+                        out.push(ImportedAssetNode {
+                            title,
+                            file_ext,
+                            mime_type: mime_type.to_string(),
+                            media_kind: media_kind.to_string(),
+                            file_size,
+                            content: text,
+                            asset_path: String::new(),
+                        });
+                        continue;
+                    }
+                }
+            }
+
+            let preferred = p
+                .file_name()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| "asset.bin".into());
+            let (asset_path, copied_size) = store::copy_asset_file(&data, &project_id, &p, &preferred)?;
+            out.push(ImportedAssetNode {
+                title,
+                file_ext,
+                mime_type: mime_type.to_string(),
+                media_kind: if media_kind == "text" || media_kind == "code" {
+                    "binary".to_string()
+                } else {
+                    media_kind.to_string()
+                },
+                file_size: copied_size,
+                content: String::new(),
+                asset_path,
+            });
+        }
+        Ok(out)
+    })
+    .await
+}
+
+#[tauri::command]
+async fn import_project_asset_bytes(
+    app: AppHandle,
+    project_id: String,
+    file_name: String,
+    base64_data: String,
+) -> Result<ImportedAssetNode, String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || {
+        const MAX_TEXT: usize = 8 * 1024 * 1024;
+        let bytes = store::base64_decode(&base64_data)?;
+        let p = PathBuf::from(&file_name);
+        let file_ext = p
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.to_lowercase())
+            .unwrap_or_default();
+        let title = p
+            .file_stem()
+            .map(|s| s.to_string_lossy().to_string())
+            .unwrap_or_else(|| file_name.clone());
+        let file_size = bytes.len() as u64;
+        let (mime_type, media_kind) = markdown_vault::classify_file_ext(&file_ext);
+
+        if markdown_vault::is_text_or_code_ext(&file_ext) && bytes.len() <= MAX_TEXT {
+            if let Ok(text) = String::from_utf8(bytes.clone()) {
+                return Ok(ImportedAssetNode {
+                    title,
+                    file_ext,
+                    mime_type: mime_type.to_string(),
+                    media_kind: media_kind.to_string(),
+                    file_size,
+                    content: text,
+                    asset_path: String::new(),
+                });
+            }
+        }
+
+        let asset_path = store::store_asset_bytes(&data, &project_id, &file_name, &bytes)?;
+        Ok(ImportedAssetNode {
+            title,
+            file_ext,
+            mime_type: mime_type.to_string(),
+            media_kind: if media_kind == "text" || media_kind == "code" {
+                "binary".to_string()
+            } else {
+                media_kind.to_string()
+            },
+            file_size,
+            content: String::new(),
+            asset_path,
+        })
+    })
+    .await
+}
+
+#[tauri::command]
+async fn read_project_asset_base64(
+    app: AppHandle,
+    project_id: String,
+    asset_path: String,
+) -> Result<String, String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || {
+        let bytes = store::read_asset_bytes(&data, &project_id, &asset_path)?;
+        Ok(store::base64_encode(&bytes))
+    })
+    .await
+}
+
+#[tauri::command]
+async fn open_project_asset_external(
+    app: AppHandle,
+    project_id: String,
+    asset_path: String,
+) -> Result<(), String> {
+    let data = data_dir(&app)?;
+    let full = store::resolve_asset_full_path(&data, &project_id, &asset_path)?;
+    if !full.is_file() {
+        return Err("Файл проекта не найден на диске.".into());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("cmd")
+            .args(["/C", "start", ""])
+            .arg(&full)
+            .spawn()
+            .map_err(|e| format!("Не удалось открыть файл: {e}"))?;
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        Command::new("open")
+            .arg(&full)
+            .spawn()
+            .map_err(|e| format!("Не удалось открыть файл: {e}"))?;
+        return Ok(());
+    }
+    #[cfg(all(unix, not(target_os = "android"), not(target_os = "macos")))]
+    {
+        Command::new("xdg-open")
+            .arg(&full)
+            .spawn()
+            .map_err(|e| format!("Не удалось открыть файл: {e}"))?;
+        return Ok(());
+    }
+    #[cfg(target_os = "android")]
+    {
+        Err("Открытие во внешнем приложении не поддерживается на Android — сохраните копию файла.".into())
+    }
+}
+
+#[tauri::command]
+async fn export_project_asset(
+    app: AppHandle,
+    project_id: String,
+    asset_path: String,
+    dest_path: String,
+) -> Result<(), String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || store::export_asset_file(&data, &project_id, &asset_path, &dest_path)).await
+}
+
+#[tauri::command]
+async fn delete_project_asset(
+    app: AppHandle,
+    project_id: String,
+    asset_path: String,
+) -> Result<(), String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || store::delete_asset_file(&data, &project_id, &asset_path)).await
+}
+
+#[tauri::command]
+async fn create_project_file(
+    app: AppHandle,
+    project_id: String,
+    file_name: String,
+    initial_text: String,
+) -> Result<ImportedAssetNode, String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || file_studio::create_starter_file(&data, &project_id, &file_name, &initial_text)).await
+}
+
+#[tauri::command]
+async fn inspect_project_asset(
+    app: AppHandle,
+    project_id: String,
+    asset_path: String,
+    file_ext: String,
+) -> Result<file_studio::AssetInspection, String> {
+    let data = data_dir(&app)?;
+    run_blocking(move || file_studio::inspect_asset(&data, &project_id, &asset_path, &file_ext)).await
 }
 
 #[tauri::command]
@@ -1109,6 +1346,14 @@ pub fn run() {
             write_text_file,
             import_markdown_vault_files,
             import_markdown_vault,
+            import_project_asset_files,
+            import_project_asset_bytes,
+            read_project_asset_base64,
+            open_project_asset_external,
+            export_project_asset,
+            delete_project_asset,
+            create_project_file,
+            inspect_project_asset,
             analyze_grammar,
             analyze_conflict_trackers,
             analyze_themes,

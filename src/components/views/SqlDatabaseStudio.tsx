@@ -249,7 +249,7 @@ export function SqlDatabaseStudio() {
 
   useEffect(() => {
     if (!bookmarksOpen && !historyOpen) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       const target = e.target as globalThis.Node | null;
       if (bookmarksOpen && bookmarksRef.current && target && !bookmarksRef.current.contains(target)) {
         setBookmarksOpen(false);
@@ -264,11 +264,11 @@ export function SqlDatabaseStudio() {
         setHistoryOpen(false);
       }
     };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
     };
   }, [bookmarksOpen, historyOpen]);
 
@@ -1434,7 +1434,7 @@ export function SqlDatabaseStudio() {
                     {t(lang, 'Закладки')} ({savedQueries.length})
                   </button>
                   {bookmarksOpen && (
-                    <div className="absolute right-0 mt-1 w-80 max-h-64 overflow-auto custom-scrollbar rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl z-20 p-1 space-y-1">
+                    <div className="keth-popover absolute right-0 mt-1 w-80 max-w-[calc(100vw-16px)] max-h-64 overflow-auto custom-scrollbar rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl z-20 p-1 space-y-1">
                       {savedQueries.length === 0 ? (
                         <div className="p-2 text-xs text-ink-tertiary">{t(lang, 'Закладок пока нет')}</div>
                       ) : (
@@ -1471,7 +1471,7 @@ export function SqlDatabaseStudio() {
                     <History className="w-3.5 h-3.5" /> {t(lang, 'История')} ({sqlHistory.length})
                   </button>
                   {historyOpen && (
-                    <div className="absolute right-0 mt-1 w-80 max-h-64 overflow-auto custom-scrollbar rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl z-20 p-1 space-y-1">
+                    <div className="keth-popover absolute right-0 mt-1 w-80 max-w-[calc(100vw-16px)] max-h-64 overflow-auto custom-scrollbar rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl z-20 p-1 space-y-1">
                       {sqlHistory.length === 0 ? (
                         <div className="p-2 text-xs text-ink-tertiary">{t(lang, 'История пуста')}</div>
                       ) : (

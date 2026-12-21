@@ -11,6 +11,8 @@ export type UiDensity = 'compact' | 'comfortable' | 'spacious';
 export type BgPattern = 'none' | 'dots' | 'grid' | 'lined' | 'parchment' | 'aurora' | 'diagonal' | 'stars';
 export type EditorTextAlign = 'left' | 'justify';
 export type AnimationSpeed = 'off' | 'fast' | 'normal' | 'smooth';
+export type LiquidGlassTint = 'auto' | 'crystal' | 'aurora' | 'warm' | 'prism';
+export const LIQUID_GLASS_TINTS: LiquidGlassTint[] = ['auto', 'crystal', 'aurora', 'warm', 'prism'];
 
 export const BG_PATTERN_OPTIONS: BgPattern[] = [
   'none', 'dots', 'grid', 'lined', 'parchment', 'aurora', 'diagonal', 'stars',
@@ -65,6 +67,9 @@ export interface Appearance {
   editorPaddingX?: number;
   animationSpeed?: AnimationSpeed;
   contrastBoost?: boolean;
+  liquidGlass?: boolean;
+  liquidGlassStrength?: number;
+  liquidGlassTint?: LiquidGlassTint;
   customCss?: string;
 }
 
@@ -474,6 +479,12 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
   const animationSpeed: AnimationSpeed = a?.animationSpeed && ['off', 'fast', 'normal', 'smooth'].includes(a.animationSpeed)
     ? a.animationSpeed
     : 'normal';
+  const liquidGlassStrength = typeof a?.liquidGlassStrength === 'number' && Number.isFinite(a.liquidGlassStrength)
+    ? Math.min(1, Math.max(0.25, a.liquidGlassStrength))
+    : 0.72;
+  const liquidGlassTint: LiquidGlassTint = a?.liquidGlassTint && LIQUID_GLASS_TINTS.includes(a.liquidGlassTint)
+    ? a.liquidGlassTint
+    : 'auto';
   const uiFont = typeof a?.uiFont === 'string' && a.uiFont.trim() ? a.uiFont.trim().slice(0, 80) : 'auto';
   const headingFont = typeof a?.headingFont === 'string' && a.headingFont.trim() ? a.headingFont.trim().slice(0, 80) : 'auto';
   const monoFont = typeof a?.monoFont === 'string' && a.monoFont.trim() ? a.monoFont.trim().slice(0, 80) : 'auto';
@@ -508,6 +519,9 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
     editorPaddingX,
     animationSpeed,
     contrastBoost: Boolean(a?.contrastBoost),
+    liquidGlass: Boolean(a?.liquidGlass),
+    liquidGlassStrength,
+    liquidGlassTint,
     customCss: typeof a?.customCss === 'string' ? a.customCss.slice(0, 12000) : '',
   };
 }
@@ -629,6 +643,34 @@ export function applyAppearance(a: Appearance): void {
   root.style.setProperty('--glass-opacity', `${Math.round((safe.glassOpacity ?? 1) * 100)}%`);
   root.dataset.animSpeed = safe.animationSpeed || 'normal';
   root.dataset.contrastBoost = safe.contrastBoost ? '1' : '0';
+
+  // Full Liquid Glass mode tokens (optical refraction, specular rim, translucent frosted planes)
+  const lgOn = Boolean(safe.liquidGlass);
+  const lgStrength = safe.liquidGlassStrength ?? 0.72;
+  root.dataset.liquidGlass = lgOn ? '1' : '0';
+  root.dataset.liquidTint = safe.liquidGlassTint || 'auto';
+  if (lgOn) {
+    root.style.setProperty('--lg-strength', String(lgStrength));
+    root.style.setProperty('--lg-blur', `${Math.round(14 + lgStrength * 22)}px`);
+    root.style.setProperty('--lg-sat', `${Math.round(145 + lgStrength * 75)}%`);
+    const surfAlpha = dark
+      ? Math.max(0.32, 0.72 - lgStrength * 0.34)
+      : sepia
+        ? Math.max(0.42, 0.80 - lgStrength * 0.32)
+        : Math.max(0.36, 0.76 - lgStrength * 0.34);
+    const sheetAlpha = Math.min(0.92, surfAlpha + 0.16);
+    const chromeAlpha = Math.max(0.28, surfAlpha - 0.06);
+    root.style.setProperty('--lg-surface-alpha', surfAlpha.toFixed(2));
+    root.style.setProperty('--lg-sheet-alpha', sheetAlpha.toFixed(2));
+    root.style.setProperty('--lg-chrome-alpha', chromeAlpha.toFixed(2));
+  } else {
+    root.style.removeProperty('--lg-strength');
+    root.style.removeProperty('--lg-blur');
+    root.style.removeProperty('--lg-sat');
+    root.style.removeProperty('--lg-surface-alpha');
+    root.style.removeProperty('--lg-sheet-alpha');
+    root.style.removeProperty('--lg-chrome-alpha');
+  }
 
   const setRgb = (name: string, hex: string) => {
     const [r, g, b] = hexToRgb(hex);

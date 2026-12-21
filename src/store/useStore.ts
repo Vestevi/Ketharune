@@ -9,10 +9,11 @@ import {
 import {
   applyAppearance, isValidDesign, repairLegacyAppearance,
   type AnimationSpeed, type BgPattern, type EditorPageStyle, type EditorTextAlign,
-  type ScrollbarStyle, type SidebarPosition,
+  type LiquidGlassTint, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
 import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr } from '../utils/nodes';
+import { arrayBufferToBase64, classifyExtension, extractExtFromFileName, isTextCodeExtension } from '../utils/fileTypes';
 import { LANGUAGES, t, trBackend, type Language } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { localizeTemplate } from '../templateLocalize';
@@ -156,6 +157,9 @@ interface Persisted {
   editorPaddingX: number;
   animationSpeed: AnimationSpeed;
   contrastBoost: boolean;
+  liquidGlass: boolean;
+  liquidGlassStrength: number;
+  liquidGlassTint: LiquidGlassTint;
   sidebarPosition: SidebarPosition;
   showStatusBar: boolean;
   showBreadcrumbs: boolean;
@@ -308,6 +312,9 @@ const defaults: Persisted = {
   editorPaddingX: 32,
   animationSpeed: 'normal',
   contrastBoost: false,
+  liquidGlass: false,
+  liquidGlassStrength: 0.72,
+  liquidGlassTint: 'auto',
   sidebarPosition: 'left',
   showStatusBar: true,
   showBreadcrumbs: true,
@@ -424,6 +431,9 @@ function loadPersisted(): Persisted {
     merged.editorPaddingX = appearance.editorPaddingX ?? 32;
     merged.animationSpeed = appearance.animationSpeed || 'normal';
     merged.contrastBoost = Boolean(appearance.contrastBoost);
+    merged.liquidGlass = Boolean(appearance.liquidGlass);
+    merged.liquidGlassStrength = appearance.liquidGlassStrength ?? 0.72;
+    merged.liquidGlassTint = appearance.liquidGlassTint || 'auto';
     merged.customCss = appearance.customCss || '';
     if (merged.sidebarPosition !== 'left' && merged.sidebarPosition !== 'right') merged.sidebarPosition = 'left';
     if (!['compact', 'comfortable', 'spacious'].includes(merged.density)) merged.density = 'comfortable';
@@ -514,6 +524,8 @@ interface AppState extends Persisted {
   deleteNode: (nodeId: string) => void;
   togglePin: (nodeId: string) => void;
   duplicateNode: (nodeId: string) => void;
+  importFilesToBinder: (parentId: string | null, pathsOrFiles: string[] | File[]) => Promise<number>;
+  createTypedFileInBinder: (parentId: string | null, fileName: string, initialText?: string) => Promise<Node | null>;
   emptyTrash: () => void;
   toggleScratchpad: () => void;
   openSettings: () => void;
@@ -596,6 +608,7 @@ export const useStore = create<AppState>((set, get) => {
       editorLetterSpacing: s.editorLetterSpacing, editorParagraphSpacing: s.editorParagraphSpacing,
       editorTextAlign: s.editorTextAlign, editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed, contrastBoost: s.contrastBoost,
+      liquidGlass: s.liquidGlass, liquidGlassStrength: s.liquidGlassStrength, liquidGlassTint: s.liquidGlassTint,
       sidebarPosition: s.sidebarPosition,
       showStatusBar: s.showStatusBar, showBreadcrumbs: s.showBreadcrumbs,
       showQuickActions: s.showQuickActions, showWordGoalInBar: s.showWordGoalInBar,
@@ -1320,7 +1333,174 @@ export const useStore = create<AppState>((set, get) => {
     });
   },
 
+  importFilesToBinder: async (parentId: string | null, pathsOrFiles: string[] | File[]) => {
+    const project = get().currentProject;
+    if (!project || pathsOrFiles.length === 0) return 0;
+    try {
+      type ImportedPayload = {
+        title: string;
+        fileExt: string;
+        mimeType: string;
+        mediaKind: string;
+        fileSize: number;
+        content: string;
+        assetPath: string;
+      };
+      let imported: ImportedPayload[] = [];
+      if (typeof pathsOrFiles[0] === 'string') {
+        imported = await invoke<ImportedPayload[]>('import_project_asset_files', {
+          projectId: project.id,
+          paths: pathsOrFiles as string[],
+        });
+      } else {
+        for (const file of pathsOrFiles as File[]) {
+          const ext = extractExtFromFileName(file.name);
+          if (isTextCodeExtension(ext) && file.size <= 8 * 1024 * 1024) {
+            const text = await file.text();
+            const info = classifyExtension(ext);
+            imported.push({
+              title: file.name.replace(/\.[^.]+$/, '') || file.name,
+              fileExt: ext,
+              mimeType: file.type || info.mimeType,
+              mediaKind: info.mediaKind,
+              fileSize: file.size,
+              content: text,
+              assetPath: '',
+            });
+          } else {
+            const buf = await file.arrayBuffer();
+            const b64 = arrayBufferToBase64(buf);
+            const res = await invoke<ImportedPayload>('import_project_asset_bytes', {
+              projectId: project.id,
+              fileName: file.name,
+              base64Data: b64,
+            });
+            imported.push(res);
+          }
+        }
+      }
+      if (imported.length === 0) return 0;
+      const newNodes: Node[] = imported.map((it, idx) => ({
+        id: `file_${Date.now().toString(36)}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+        title: it.title || 'Без названия',
+        kind: 'document',
+        docType: it.fileExt === 'md' || it.fileExt === 'markdown' ? 'markdown' : it.fileExt === 'fountain' ? 'screenplay' : 'prose',
+        status: 'idea',
+        label: 'none',
+        synopsis: '',
+        notes: '',
+        content: it.content || '',
+        tags: [],
+        comments: [],
+        snapshots: [],
+        children: [],
+        wordTarget: 0,
+        include: it.mediaKind === 'text' && (it.fileExt === 'md' || it.fileExt === 'txt' || it.fileExt === 'fountain' || !it.fileExt),
+        origin: '',
+        fileExt: it.fileExt,
+        mimeType: it.mimeType,
+        mediaKind: (it.mediaKind || 'binary') as Node['mediaKind'],
+        fileSize: it.fileSize,
+        assetPath: it.assetPath || undefined,
+      }));
+      for (const node of newNodes) {
+        get().addChild(parentId, node);
+      }
+      get().selectNode(newNodes[0]);
+      return newNodes.length;
+    } catch (error) {
+      console.error('Failed to import files:', error);
+      void showAlert(trBackend(get().language, String(error)));
+      return 0;
+    }
+  },
+
+  createTypedFileInBinder: async (parentId: string | null, fileName: string, initialText = '') => {
+    const project = get().currentProject;
+    if (!project) return null;
+    const cleanName = fileName.trim();
+    if (!cleanName) return null;
+    try {
+      type CreatedPayload = {
+        title: string;
+        fileExt: string;
+        mimeType: string;
+        mediaKind: string;
+        fileSize: number;
+        content: string;
+        assetPath: string;
+      };
+      let created: CreatedPayload;
+      try {
+        created = await invoke<CreatedPayload>('create_project_file', {
+          projectId: project.id,
+          fileName: cleanName,
+          initialText,
+        });
+      } catch (ipcErr) {
+        const ext = extractExtFromFileName(cleanName);
+        if (!isTextCodeExtension(ext)) throw ipcErr;
+        const info = classifyExtension(ext);
+        created = {
+          title: ext ? cleanName.slice(0, -(ext.length + 1)) || cleanName : cleanName,
+          fileExt: ext,
+          mimeType: info.mimeType,
+          mediaKind: info.mediaKind,
+          fileSize: new TextEncoder().encode(initialText).byteLength,
+          content: initialText,
+          assetPath: '',
+        };
+      }
+      const newNode: Node = {
+        id: `file_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+        title: created.title || 'Без названия',
+        kind: 'document',
+        docType: created.fileExt === 'md' || created.fileExt === 'markdown' ? 'markdown' : created.fileExt === 'fountain' ? 'screenplay' : 'prose',
+        status: safeStatus(get().defaultStatus),
+        label: 'none',
+        synopsis: '',
+        notes: '',
+        content: created.content || '',
+        tags: [],
+        comments: [],
+        snapshots: [],
+        children: [],
+        wordTarget: 0,
+        include: created.mediaKind === 'text' && (created.fileExt === 'md' || created.fileExt === 'txt' || created.fileExt === 'fountain' || !created.fileExt),
+        origin: '',
+        fileExt: created.fileExt,
+        mimeType: created.mimeType,
+        mediaKind: (created.mediaKind || 'binary') as Node['mediaKind'],
+        fileSize: created.fileSize,
+        assetPath: created.assetPath || undefined,
+      };
+      get().addChild(parentId, newNode);
+      get().selectNode(newNode);
+      set({ view: 'editor' });
+      return newNode;
+    } catch (error) {
+      console.error('Failed to create file:', error);
+      void showAlert(trBackend(get().language, String(error)));
+      return null;
+    }
+  },
+
   emptyTrash: () => {
+    const cur = get().currentProject;
+    if (cur && cur.trash.length > 0) {
+      const collectAssets = (list: Node[]): string[] => {
+        const out: string[] = [];
+        for (const n of list) {
+          if (n.assetPath) out.push(n.assetPath);
+          if (n.children.length) out.push(...collectAssets(n.children));
+        }
+        return out;
+      };
+      const assets = collectAssets(cur.trash);
+      for (const assetPath of assets) {
+        void invoke('delete_project_asset', { projectId: cur.id, assetPath }).catch(() => {});
+      }
+    }
     set((s) => {
       if (!s.currentProject || s.currentProject.trash.length === 0) return s;
       return {

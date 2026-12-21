@@ -30,8 +30,8 @@ describe('Writing Academy v2 Glossary, Assessments & Smart Remediation', () => {
     }
   }
 
-  it('has 60+ glossary terms with zero broken moduleId/lessonId references', () => {
-    assert.ok(ACADEMY_GLOSSARY.length >= 60, `Expected >=60 glossary terms, got ${ACADEMY_GLOSSARY.length}`);
+  it('has 84+ glossary terms with zero broken moduleId/lessonId references', () => {
+    assert.ok(ACADEMY_GLOSSARY.length >= 84, `Expected >=84 glossary terms, got ${ACADEMY_GLOSSARY.length}`);
     const seen = new Set<string>();
     for (const g of ACADEMY_GLOSSARY) {
       assert.ok(!seen.has(g.id), `Duplicate glossary term id: ${g.id}`);
@@ -70,8 +70,8 @@ describe('Writing Academy v2 Glossary, Assessments & Smart Remediation', () => {
     }
   });
 
-  it('builds a valid module exam for every single one of the 30 catalog modules', () => {
-    // Check all 18 core modules inside a full_massive novel course
+  it('builds a valid module exam for every single one of the 38 catalog modules', () => {
+    // Check all 24 core modules inside a full_massive novel course
     const massive = compileCourse(createDefaultConfig('pro', 'novel', 'full_massive'));
     for (const mod of massive.modules) {
       const qs = buildModuleAssessment(massive, mod.id, ACADEMY_GLOSSARY, CURATED_ASSESSMENT_QUESTIONS, 'ru');

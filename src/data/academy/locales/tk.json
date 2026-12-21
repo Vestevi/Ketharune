@@ -91,6 +91,16 @@
       "subtitle": "Dramatiki gapma-garşylyk, aýdylýan ritm, sahna ugurlary, giňişligiň bitewiligi we subtekst",
       "title": "Sahna oýny / Teatr dramasy",
       "typicalVolume": "25 - 80 sahypa"
+    },
+    "detective_thriller": {
+      "title": "Detektiv / Triller / Suspense",
+      "subtitle": "Adalatly oýun, aç-açan we ýalňyş maglumatlar, şübhelenýänleriň web sahypasy, sorag etmek, şübhelenmek we aýan etmek",
+      "typicalVolume": "30,000 - 110,000 söz"
+    },
+    "interactive_rpg": {
+      "title": "Interaktiw hekaýa /RPG/ Soraglar",
+      "subtitle": "Şahamçalar we päsgelçilikler, çäkli döwlet maşynlary, daşky gurşaw hekaýalary we bargesalar",
+      "typicalVolume": "15,000 - 250,000+ söz"
     }
   },
   "scopes": {
@@ -109,8 +119,8 @@
     "full_massive": {
       "title": "Doly okuw",
       "badge": "Maksimum",
-      "subtitle": "Hünärmentiň iň giňişleýin ensiklopediýasy: 18 modulyň hemmesi, iň oňat jikme-jikliklere çenli çuňňur formatly hünär kursy.",
-      "description": "19hli modul, iň ýokary çuňluk, bölüm we sözlügi wiktorinalar, giňeldilen bölekler we el bilen işlemek."
+      "subtitle": "Hünärmentleriň iň doly ensiklopediýasy: 24 modulyň hemmesi + iň kiçi jikme-jikliklere çenli ýörite kurs formaty",
+      "description": "25hli modul, iň ýokary çuňluk, bölümler we terminler boýunça synaglar, intensiw derňew we amaly."
     },
     "partial": {
       "badge": "Modully",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "19-njy modul. Narratologiýa, fokalizasiýa we diegis",
+      "subtitle": "Gerard Genette-iň takyk enjamy: kim gürleýär, hekaýanyň derejeleriniň nähili tertipleşdirilendigini görýän, nädogry gürleýiş we wagt",
+      "badge": "Narratologiýa",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Diegetiki derejeler: goşmaça, içerki we metadiegez",
+          "summary": "Hekaýanyň içinde hekaýany nädip ygtybarly höwürtgelemeli (çarçuwaly hekaýa, gündelikler, dünýädäki rowaýatlar), okyjynyň ýazgylaryny ýitirmezligi üçin.",
+          "coreIdea": {
+            "idea": "Hekaýa gürrüň beriş derejesi, kyssaçynyň beýan edilýän dünýäniň daşynda (ekstradiegetiki), içindäki keşp (intradiegetiki) ýa-da içerki hekaýa (metadiegetiki) aýdyp berýändigini kesgitleýär.",
+            "whyThisWay": "Derejeleriň aýdyň araçägi çuňlugy we stereoskopikligi berýär - okyjy her gatyň ýadyna ýa-da prizma reňkine düşünýär.",
+            "whyNotOther": "Arassa giriş we çykyş bellikleri bolmazdan derejeleri garyşdyrmak bilen, okyjy kimiň gürleýändigini we esasy sýu plotetde haýsy wakanyň hakykydygyna düşünmeýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Diegetiki derejeler höwürtge gurjak ýa-da brauzer penjiresine meňzeýär: daşarky awtoryň çarçuwasy (penjire) bar, içinde gahryman oduň (tab) töwereginde bir hekaýa aýdýar we bu hekaýada köne rowaýat ýaňlanýar (açylan penjire).",
+            "stepByStep": [
+              "Esasy binýady düzediň (esasy hekaýany kim aýdýar we haýsy wagtda ýerleşýändigi).",
+              "Içine goýlan hekaýanyň girelgesinde aýdyň geçiş beriň: kyssaçynyň hereketi, abzas görkezmesi, ritmiň üýtgemegi ýa-da işligiň dartgynlylygy.",
+              "Subleýeriň işine üns beriň: geçmişi düşündirýär, esasy temany aýnada görkezýär ýa-da garaşylýan zatlary bulaşdyrýar.",
+              "Çykyşda, gysga fiziki jikme-jiklik bilen okyjyny daşky çarçuwa getirmegi unutmaň (“ýakylan log kül boldy”)."
+            ],
+            "selfDiagnostic": "Bölümde her ýadyňa, hata ýa-da başga biriniň hekaýasyna geçiş reňkli zolaklar bilen belläň: okyjy kimiň gürleýändigine düşünmek üçin abzasy täzeden okamaly bolsa, setir bulaşyk.",
+            "quickDrill": "150 söz bilen kiçi sahna ýazyň: iki adam otla (daşarky ramka) garaşýar, biri çagalygyndan (höwürtgelenen derejä) bir wakany gürrüň berýär we stansiýa sygyrynyň ýiti sesi olary yzyna getirýär."
+          },
+          "sections": [
+            {
+              "heading": "Gerard Genette görä üç dereje",
+              "body": [
+                "Diegis düşünjesi (taryhyň wagtlaýyn dünýäsiniň jemi) sesiň nireden gelýändigini takyk kesgitlemäge mümkinçilik berýär:"
+              ],
+              "bullets": [
+                "Extradiegetic derejesi: esasy hekaýanyň çäginden daşda esasy kyssaçy (nusgawy awtoryň sesi ýa-da okyja gönükdirilen gündelik).",
+                "Intradiegetiki (diegetiki) derejesi: Dünýädäki kyssaçynyň özi başga bir gahryman bilen hekaýa paýlaşýan gahryman.",
+                "Metadiegetiki (gipodiegetiki) dereje: hekaýanyň içindäki hekaýa (gahrymanyň hekaýasynyň içindäki tymsal, arzuw, arhiw resminamasy)."
+              ]
+            },
+            {
+              "heading": "Çarçuwanyň täsiri",
+              "body": [
+                "Içindäki hekaýa hiç haçan ekspozisiýany köpeltmeli däl diýen ýaly. Güýçli ýerleşdirilen hekaýa ýa-da kyssaçynyň ýagdaýy (tematiki nokat) bilen jedel edýär ýa-da esasy sahnada diňleýjileriň arasyndaky gatnaşyklary üýtgedýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bulaşyk geçiş vs arassa çarçuwanyň gaýdyp gelmegi",
+              "before": "Piter atasynyň köne degirmen hakda nädip gürleşendigini ýada saldy we bir wagtlar ogluny ýitiren bir demirçi ýaşapdy, soň bolsa atasy dymdy, tupan güýçlendi.",
+              "after": "\"Kakam degirmene gelmedi\" -diýdi Peter. Duşuşyk çykardy we ýuwaş-ýuwaşdan ýarym böldi. \"Ol: 1947-nji ýylyň gyşynda demirçiniň ogly buzuň aşagyna girdi. Derýa uzak wagtlap gidenem bolsa, tigir henizem ýarylýar. Duşuşyk ýaryldy. Wagon penjiresiniň daşynda jübütlik hakykatdanam ýaryldy.",
+              "why": "Derejäniň üýtgemegi, wagon bilen gaýdyp gelende gabat gelýän hereket we ses ýaňlanmagy bilen tapawutlanýar - gatlaklar biri-birine ýapyşmaýar."
+            }
+          ],
+          "mistakes": [
+            "Esasy çarçuwada diňleýjiniň reaksiýasy bolmazdan üç sahypalyk rowaýaty goýuň.",
+            "Höwürtgelenen hekaýadan çykanyňyzda işligiň dartgynlylygyny ýitiriň."
+          ],
+          "cheatsheet": [
+            "Extradiegesis - daşarky hekaýa; intradiegesis - gahryman dünýäde aýdýar; metadiegesis - taryhyň içinde taryh.",
+            "Her derejeli geçiş girişde anyk signal we çykyşda armatura talap edýär."
+          ],
+          "checklist": [
+            "Bölümiň her bölüminiň haýsy diegetiki derejede ýüze çykýandygyny bilýärin",
+            "Höwürtgelenen hekaýa girmek we çykmak ritm ýa-da fiziki jikme-jiklik bilen bellenýär",
+            "Içindäki kyssa, esasy sahnadaky gahrymanlaryň gatnaşyklaryna täsir edýär"
+          ],
+          "exercise": {
+            "title": "Iki gezek aşaky hekaýa",
+            "prompt": "Bir gahryman başga biriniň gysga hekaýasyny öz günäsini ýapmak üçin aýdýan bir sahna ýazyň (200-300 söz)."
+          },
+          "quiz": {
+            "question": "Narratologiýada esasy sýu plotetiň içinde bir gahrymanyň beýlekisine aýdýan hekaýasynyň ady näme?",
+            "options": [
+              "Fokuslaşdyrma nol",
+              "Hekaýa hekaýasynyň metadiegetiki (höwürtgelenen) derejesi",
+              "Sintaktik parallellik"
+            ],
+            "explanation": "Bir gahrymanyň eýýäm dowam edýän hekaýasynyň içinde ýerleşdirilen hekaýa metadiegetiki (gipodiegetiki) derejä degişlidir."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Fokalizasiýa: “kim gürleýär” bilen “kim görýär” arasyndaky tapawut",
+          "summary": "Üç sany Genet fokalizasiýa rejimi - nol (hemme zady bilýän), içerki (gahrymanyň gözi bilen) we daşarky (daşardan kamera) - we iş üçin optiki saýlamak.",
+          "coreIdea": {
+            "idea": "Ses (gürleýän: 1-nji ýa-da 3-nji adam) we fokalizasiýa (faktlary kabul edýän we bilýän) iki sany garaşsyz wyklýuçatel.",
+            "whyThisWay": "Sesi we duýgy nokadyny bölüp, “kelläniň üstünden bökmekden” gaça durarsyňyz we okyjynyň näçe syry bilýändigini takyk ölçersiňiz.",
+            "whyNotOther": "Authorazyjy 3-nji adamy abzasyň ortasyndaky islendik gahrymanyň pikirlerine seretmek hukugy bilen bulaşdyranda, barlygyň hyýaly ýykylýar we dartgynlyk ýok bolýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ses nauşnikdäki gürleýjidir we fokusizasiýa kamera linzasydyr. Maglumat beriji “ol” (3-nji adam) diýip biler, emma kamera bir gahrymanyň egnine berk ýapyşýar we diňe özüne görünýän zady görýär.",
+            "stepByStep": [
+              "Bölümiň şertnamasyny kesgitläň: nol (hemme zady bilýänler has köp gahrymany bilýär), içerki (bir gahrymanyň bilimine deň) ýa-da daşarky (kamera gahrymanlary az bilýär).",
+              "Içerki fokusizasiýa re modeiminde kiçi görnüşi saýlaň: kesgitlenen (tutuş kitap üçin bir gahryman), üýtgeýän (baplaryň dürli gahrymanlary) ýa-da köp (birnäçe gahrymanyň gözüniň alnynda bir waka).",
+              "Fokus gahrymanyň şol pursatda görüp bilmeýän, eşidip bilmeýän ýa-da bilip bilmeýän maglumatlaryny kesiň (mysal üçin, aýnasyz öz gözleriniň reňki).",
+              "Çalyşmagyň ritmini barlaň: üýtgeýän fokalizasiýada duýgynyň göterijisini diňe aýdyň bölüjide ýa-da täze bapda üýtgediň."
+            ],
+            "selfDiagnostic": "Bir sahnada bilim we duýgynyň (“düşünildi”, “duýuldy”, “pikirlen”) işlikleriniň aşagyny çyzyň. Bir abzasda iki dürli nyşana degişli bolsa, meýletin “kellä bökmek” ýüze çykdy.",
+            "quickDrill": "Şol bir pursaty suratlandyryň - bir adam kafe girýär we başga biriniň saýawanyny alýar - iki görnüşde: berk daşarky fokalizasiýa (diňe kamera) we içerki (zontigiň eýesiniň gözüniň alnynda)."
+          },
+          "sections": [
+            {
+              "heading": "Fokalizasiýanyň üç görnüşi",
+              "body": [
+                "Hekaýatçynyň gahryman hakda bilimleriniň mukdaryna bölmek:"
+              ],
+              "bullets": [
+                "Nol fokalizasiýa (Kyssaçy> Gahryman): Klassiki hemme zady bilýän; ähli adamlaryň, geçmişiň we geljegiň niýetlerini bilýär.",
+                "Içerki fokalizasiýa (Kyssaçy = Gahryman): Düşünmek gahrymanyň aňy bilen çäklenýär - üýtgewsiz, üýtgeýän ýa-da köp.",
+                "Daşarky fokusizasiýa (Kyssaçy <Gahryman): obýektiw \"kamera\"; pikirlere girmän diňe hereketleri, duruşlary we sözleri ýazga alýar."
+              ]
+            },
+            {
+              "heading": "Haýsy optika has güýçli?",
+              "body": [
+                "Içerki fokusizasiýa iň ýokary duýgudaşlygy döredýär we syrly detektiv üçin amatly (okyjy detektiv bilen bilelikde ýalňyşýar). Daşarky fokusizasiýa, hereketiň özi üçin gürlemeli çäklendirilen proza ​​we sahnalar üçin idealdyr."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kellä bökmek vs arassa içerki fokalizasiýa",
+              "before": "Mark Alisiň hemme zady bagyşlandygyna ynam bilen açary stoluň üstünde goýdy. Emma Elis eýýäm daň bilen gitmek kararyna geldi we bu açary ýigrenýärdi.",
+              "after": "Mark açary stoluň üstünde goýdy. Elis metala-da seretmedi - diňe koridorda görmedik syýahat sumkasyny seresaplylyk bilen sypyrdy.",
+              "why": "Markyň gözüniň alnynda galýarys, ýöne okyjy aladalandyryjy netijäni sumkanyň üsti bilen göni düşündirişden has takyk okaýar."
+            }
+          ],
+          "mistakes": [
+            "Dialogyň ortasynda başga biriniň kellesinden söhbetdeşiň kellesine tötänleýin bökýär.",
+            "Fokus gahrymanyň ýüz keşbini özüni daşardan görýän ýaly suratlandyryň."
+          ],
+          "cheatsheet": [
+            "Nol: kyssaçy has köp zady bilýär. Içerki: şol bir. Daşarky: kiçi (diňe kamera).",
+            "Içerki fokusizasiýany sahnada ýa-da bap araçäginde geçiriň."
+          ],
+          "checklist": [
+            "Her sahnada takyk bir fokusizasiýa tertibi saýlanýar",
+            "Abzasyň içinde pikirler diňe bir fokus häsiýetine degişlidir",
+            "Hiç bir jikme-jiklik saýlanan gahrymanyň fiziki görüş burçuny bozmaýar"
+          ],
+          "exercise": {
+            "title": "Linza synagy",
+            "prompt": "Dialogyňyzyň islendik birini (150–250 söz) daşarky fokalizasiýa görnüşinde ýazyň - pikirleriň we duýgularyň ähli işliklerini aýyryň, diňe yşaratlar, arakesmeler we bellikler goýuň."
+          },
+          "quiz": {
+            "question": "Daşarky fokusizasiýany içerki bilen näme tapawutlandyrýar?",
+            "options": [
+              "Daşarky elmydama häzirki zamanda ýazylýar",
+              "Daşarky ünsi jemlemek bilen, kyssaçy gahrymany pikirlerine girip bilmän, kamera ýaly daşardan berk suratlandyrýar",
+              "Daşarky diňe birinji adamda mümkindir"
+            ],
+            "explanation": "Daşarky fokusizasiýa bilen kyssaçy häsiýeti az bilýär: diňe hereketler, pozalar, sesler we sözler görünýär."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Mugt gytaklaýyn gepleşik",
+          "summary": "Bir gahrymanyň intonasiýasyny, söz baýlygyny we duýgularyny nädip \"pikir etdi\" baglanyşygy bolmazdan gönüden-göni üçünji adama nädip goşmaly.",
+          "coreIdea": {
+            "idea": "Nädogry göni gürlemek (IDS) üçünji şahs we öňki dartgynly grammatikany saklaýar, ýöne gahrymanyň söz düzümini, düşünjesini we soraglaryny doly kabul edýär.",
+            "whyThisWay": "NPR awtor bilen gahrymanyň arasyndaky diwary aýyrýar: okyjy şol bir wagtyň özünde gahrymany obýektiw görýär we aňynyň janly impulsyny eşidýär.",
+            "whyNotOther": "“Ol muny pikir etdi ...”, “özüni duýdy ...” ýaly süzgüçleriň çakdanaşa ulanylmagy sözlemleri uzaldýar we aralyk döredýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Göni gürlemek sitat belliklerinde sitata; gytaklaýyn - gury derňewçiniň hasabaty; NPR, kyssaçynyň gahrymanyň äýnegini bir sekunt geýip, öz sözleri bilen dünýä teswir berip başlaýan pursady.",
+            "stepByStep": [
+              "Göçürme belliklerinde gönüden-göni pikir ýa-da taslamaňyzda “ol şeýle pikir etdi ...” gurluşyny gözläň.",
+              "Sitirleýiş belliklerini we giriş işligini aýyryň (“pikir”, “duýmak”, “düşünmek”).",
+              "Gahrymanyň soraglaryny, kesişmelerini we sözlerini saklap, çalyşmalary 3-nji adama terjime ediň (“I” → “ol”).",
+              "Abzasy gaty ses bilen okaň: awtoryň sözlemi bilen gahrymanyň sesiniň arasyndaky geçiş bökdençsiz bolmaly."
+            ],
+            "selfDiagnostic": "Iki ýanaşyk sözlemi deňeşdiriň: awtoryň setirinde bu aýratyn gahrymanyň häsiýeti - hünäri, ýaşy, gahary gelýärmi? Charactershli simwollar üçin birmeňzeş bolsa, CPD entek açyk däl.",
+            "quickDrill": "Gahrymanyň çykyşyna professional ýa-da gündelik äheň goşup, “pikir etdi ...” bilen üç sözlemi gytaklaýyn sözleme öwüriň."
+          },
+          "sections": [
+            {
+              "heading": "Bir pikiri ýetirmegiň üç usuly",
+              "body": [
+                "Her wariantyň dykyzlygyny we aralygyny deňeşdiriň:"
+              ],
+              "bullets": [
+                "Göni pikir: “lostitirdim” diýip pikir etdi. \"Indi bergini nädip tölemeli?\" (çarçuwany arassalamak, pauza).",
+                "Gytaklaýyn çykyş: \"lostitirildi öýdüp, bergini nädip tölemelidigini bilenok\" (iň uzak aralyk, gurak).",
+                "Nädogry göni çykyş (IDS): \"Ol ýitirim boldy. Indi dileg ediň, bergini nädip üzüp bileris?\" (ýakynlyk + ritm)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Uzak aralyk retelling vs CPD",
+              "before": "Anna myhmanlara seredip, işine asla hormat goýmaýarlar öýdüp, gaty ir geldi.",
+              "after": "Myhmanlar, elbetde, kyrk minut öň geldi. Tortuň özüni bişirer we saçak başy tekizlener öýdüpdirler.",
+              "why": "\"Elbetde\", \"süýräp\" we gülkünç masgaraçylyk sözleri, ýekeje-de \"pikir etmän\" Annanyň gaharly aňyna girýär."
+            }
+          ],
+          "mistakes": [
+            "Nädogry gönüden-göni çykyşy gahrymanyň bilmeýän sözlügi bilen garyşdyryň.",
+            "CPD teklibinden öň goşmaça \"ol muňa düşündi\" goýuň."
+          ],
+          "cheatsheet": [
+            "Grammatika: 3-nji adam (ol). Intonasiýa we söz baýlygy: 1-nji adam (gahrymanyň sesi).",
+            "Klimatiki pursatlarda sitata belliklerini we giriş “pikir / duýgyny” aýyryň."
+          ],
+          "checklist": [
+            "Esasy nokatlarda gereksiz süzgüç işlikleri (“pikir”, “arra”) aýryldy",
+            "Abzasdaky söz düzümi bu aýratyn gahrymanyň ýaşyna we häsiýetine laýyk gelýär",
+            "Grammatiki dartgynlylyk we adam yzygiderli bolýar"
+          ],
+          "exercise": {
+            "title": "CPD-e geçmek",
+            "prompt": "120-180 sözden ybarat abzas ýazyň, bu ýerde kiçigöwünli hasapçy we höwesjeň aktýor, şol bir köne jaýa diňe CPD arkaly baha berýärler."
+          },
+          "quiz": {
+            "question": "Nädogry göni gürlemegi näme suratlandyrýar?",
+            "options": [
+              "Çyzgysyz islendik gepleşik setiri",
+              "3-nji şahsda, giriş sözleri we sitata bellikleri bolmazdan, gahrymanyň söz baýlygyny, intonasiýasyny we baha berişini kabul edýän hekaýa",
+              "Göçme manyda Gündelik sözler"
+            ],
+            "explanation": "NPR kyssaçynyň daşarky grammatikasyny (3-nji adam, öten zamany) gahrymanyň janly içki çykyşy bilen baglanyşdyrýar."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Hekaýa wagty: tertip, dowamlylyk we ýygylyk",
+          "summary": "Anahroniýalara gözegçilik (analepsis we prolepsis), görkeziliş tizligi (sahna, gysgaça mazmun, ellips, pauza) we wakalaryň gaýtalanmagy.",
+          "coreIdea": {
+            "idea": "Sýu plotetiň (sýu plotetiň) wagty we tekstiň wagty hiç haçan gabat gelmeýär - pursatyň ritmini, syryny we agramyny döredýän olaryň arasyndaky tapawut.",
+            "whyThisWay": "Ellips, gysgaça mazmun, sahna we pauza arasynda aňly saýlama, bir sahypany 3 sahypada ýaşamaga we 10 sekunt saýlamagy bir bölüme geçirmäge mümkinçilik berýär.",
+            "whyNotOther": "Hemme zady şol bir tizlik bilen aýtsaňyz (“Irden turup, soň gitdim ...”), möhüm öwrümler gündelik seslere gark bolýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Authorazyjy elinde redaktirleme konsolyny saklaýar: ellips - ýyllar boýy ýelmemek; dowam etmek - çalt öňe gitmek; sahna - hakyky wagt; pauza - bir möhüm jikme-jiklikde doňdurma çarçuwasy.",
+            "stepByStep": [
+              "Sargydy barlaň: fleşback (analepsis) şu wagt zerurmy ýa-da hakykaty bir sözleme öwrüp bolarmy? Geljegi (prolepsis) ulanýan bolsaňyz, “bu nädip geldi?” Diýen soragy beriň.",
+              "Dowamyny ähmiýet bilen deňeşdiriň: boş tertibi ellips ýa-da gysgaça mazmun bilen gysyň we doly sahna bilen gapma-garşylyk pursatyny açyň.",
+              "Encyygylygy yzarlaň: gündelik durmuşy gaýtalap beýan ediň (“her anna güni dükany gulplady”) we endigiň ýeke-täk bozulandygyny belläň (“şol anna güni açar döwüldi”)."
+            ],
+            "selfDiagnostic": "Bölüm abzaslaryny S (sahna), P (gysgaça mazmun), E (ellips), P (pauza) harplary bilen belläň. Eger yzly-yzyna iki sahypa diňe P bilen bellenen bolsa, hekaýa yzyna gaýtarylýar, görkezilmeýär.",
+            "quickDrill": "Gahrymanyň ömrüniň bir ýylyny 2 sözleme jemläň (gysgaça mazmun), 5 ýyl böküň (ellips), soňra bolsa 8 sözlemiň (sahna) üstünden 15 sekunt oňaýsyz söhbetdeşlik görkeziň."
+          },
+          "sections": [
+            {
+              "heading": "Genette görä üç ok",
+              "body": [
+                "Tekstdäki doly wagt dolandyryş matrisasy:"
+              ],
+              "bullets": [
+                "Sargyt: analepsis (yza gaýdyp / yza gaýdyp seretmek) we prolepsis (öňe garamak / garaşmak).",
+                "Dowamlylygy: ellips (bökmek), gysgaça mazmun (gysyş), sahna (life1: 1 durmuş bilen), pauza (düşündiriş / pikir üçin dildüwşügi duruzmak).",
+                "Quygylyk: ýeketäk (bir gezek ýekeje waka hakda), gaýtalanýan (bir gezek adaty endik hakda), repetisiýa (bir aýgytly waka hakda birnäçe gezek)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Monotonly jemleme we gaýtalama bilen sahnanyň arasyndaky kontrast",
+              "before": "Bir ýyllap gämi duralgasyna baryp, suwa seretdi. Bir gün agşam bir aýal onuň ýanyna gelip, kime garaşýandygyny sorady.",
+              "after": "Her ýekşenbe güni sagat altyda gämi duralgasynyň gyrasynda oturyp, almany gabady. Gabyk hemişe spiralda suwa gaçýardy. Noýabr aýynyň birinji ýekşenbesinde pyçak süýşdi: aýalyň rezin aýakgaplary aýakgabynyň gapdalynda saklandy.",
+              "why": "Bu endik bir gaýtalanma urgusynda görkezilýär we ritmdäki ýiti arakesme ýaly bir waka geçýär."
+            }
+          ],
+          "mistakes": [
+            "Okyjy häzirki gahryman bilen gyzyklanmazdan ozal, birinji sahypada goýuň.",
+            "Dramatiki manysyz uzyn suratlandyryjy pauza bilen klimatiki sahnany duruzmak."
+          ],
+          "cheatsheet": [
+            "Analepsis - arka; prolepsis - öňe.",
+            "Ellipsis → Gysgaça mazmun → Sahna → Arakesme: hekaýany çaltlaşdyrmak we haýallatmak."
+          ],
+          "checklist": [
+            "Klimaks gury yza gaýtarmak ýaly däl-de, sahna hökmünde berilýär (1: 1)",
+            "Flashagdaý, okyjynyň eýýäm beren soragyna jogap berýär.",
+            "Gündelik gaýtalanmalar bir täsirli gaýtalama abzasyna gysylýar"
+          ],
+          "exercise": {
+            "title": "Redaktirleme paneli",
+            "prompt": "Soňky sözlemde yzygiderli gaýtalanýan abzas, ýiti arakesme (sahna) we bir takyk prolepsiýa ulanyp, 200 sözli eser ýazyň."
+          },
+          "quiz": {
+            "question": "Haýsy usul köp gezek gaýtalanýan hereketi bir düşündirişe gysýar (“her çarşenbe güni günortan gelýärdi”)?",
+            "options": [
+              "Prolepsis",
+              "Iterative hekaýa",
+              "Daşarky fokusizasiýa"
+            ],
+            "explanation": "Gaýtalama tertibi yzygiderli gaýtalanýan hereket hakda bir gezek aýdýar - bu göwrümi tygşytlaýar we endikleriň şowsuzlygy üçin fon döredýär."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "20-nji modul. Ritorika, logika we ynandyrma",
+      "subtitle": "Aristotel (etos, patos, logotipler), entimema, Tulminiň argument we modeli logiki ýalňyşlyklardan goramak modeli",
+      "badge": "Ritorika",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "Aristoteliň üçlügi: Etos, Patos we Logos",
+          "summary": "Awtora bolan ynam, janly duýgy we demir logika - bir wagtyň özünde nädip bil baglamaly - gaty manipulýasiýa etmezden.",
+          "coreIdea": {
+            "idea": "Güýçli ynandyryjy ýazgy üç sütüne esaslanýar: Etos (näme üçin size ynanyp bolar), Logos (argumentiň näme üçin dogry) we Patos (okyjynyň näme üçin alada edýändigi).",
+            "whyThisWay": "Goldawlaryň biri ýok bolsa, tekst ýykylýar: ýalaňaç logotipler sizi uklamaga mejbur edýär, ýalaňaç ýollar manipulýasiýa meňzeýär, argumentsiz edep öwünmek ýaly görünýär.",
+            "whyNotOther": "Uthorsazyjylar köplenç diňe uly sözleri ýa-da tersine, diri okyjyny ýatdan çykaryp, gury san tablisasyny ulanyp, tezis ýazmaga synanyşýarlar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Üç aýakly tabagy göz öňüne getiriň. Logotipler aýakly güýçli agaçdyr; Etos, ony ýygnan ussanyň durnuklylygydyr; Pathos, adamyň hatda bu oturgyçda oturmak islemeginiň sebäbi.",
+            "stepByStep": [
+              "Etosyny barlaň: Başarnyklylygy, çeşmelere dogruçyl salgylanmalary we wezipäňiziň çäklendirmelerini asuda ykrar ediň.",
+              "Logotip guruň: esasy tezisi faktlar, maglumatlar we anyk sebäp we netije köprüleri bilen baglanyşdyryň.",
+              "Pathos-y belli bir adam hekaýasy ýa-da göze görnüp duran paýyň üsti bilen goşuň."
+            ],
+            "selfDiagnostic": "Makalanyň ýa-da eseriň taslamasyna üç mesele boýunça baha beriň: azyndan bir tassyklanan fakt (Logos), başga biriniň argumentini ykrar etmek (Etos) we paýyň belli bir keşbi (Pathos) barmy?",
+            "quickDrill": "“Näme üçin şäher seýilgähleri ​​zerur” mowzugyna 3 sany gysga abzas ýazyň: birinjisi diňe Logosyň üsti bilen, ikinjisi Etosyň, üçünjisiniň Patosyň üsti bilen ýazyň we soňra bir abzasa birleşdiriň."
+          },
+          "sections": [
+            {
+              "heading": "Üç sütün biri-birini nädip güýçlendirýär",
+              "body": [
+                "Görkezilýän tekstdäki rollaryň dogry paýlanyşy:"
+              ],
+              "bullets": [
+                "Etos (ygtyýar we bitewilik): aç-açan çeşmeler, kemsitmeler ýok, arassa sintaksis.",
+                "Logotipler (logika): barlap boljak maglumatlar, arassa meňzeşlikler, dogry sebäp gatnaşyklary.",
+                "Pathos (ähmiýeti): abstrakt şygarlaryň ýerine belli bir adam, sahna ýa-da hereketsizligiň bahasy."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Şygar vs üçburçlyk",
+              "before": "Elhenç dyknyşyklar owadan şäherimizi doly öldürýär! Her bir dogruçyl adam muny bes etmeli!",
+              "after": "Şäheriň transport hasabatyna görä, sürüjiler iň ýokary sagatda günde takmynan 40 minut ulagda durýarlar. On ýyl bäri awtobus ugurlaryny dizaýn edýärin we bir zady görýärin: bagyşlanan zolak maşgalany hepdede iki agşam çagalar bilen halas edeninde, egniň giňligi baradaky jedel özbaşdak çözülýär.",
+              "why": "Maglumatlar (Logos) we asuda tejribe (Etos) we çagalar bilen agşamyň janly keşbi (Pafos) bar."
+            }
+          ],
+          "mistakes": [
+            "Logotipleri gaty epitetler bilen çalyşyň (“katastrofiki”, “hemmeler üçin düşnükli”).",
+            "Garşydaşlary äsgermezlik bilen etoslary talaň."
+          ],
+          "cheatsheet": [
+            "Etos ynamdyr. Logotipler munuň subutnamasydyr. Athollar - gatnaşmak.",
+            "Iň oňat ýollar, jikme-jiklik nokatlaryna däl-de, anyk jikme-jikliklere esaslanýar."
+          ],
+          "checklist": [
+            "Awtoryň näme üçin bu meselede başarnykly we dogruçyldygy düşnüklidir",
+            "Esasy tezis tassyklanylýan esaslar bilen goldanýar",
+            "Duýgy ünsi basyş däl-de, anyk mysala daýanýar"
+          ],
+          "exercise": {
+            "title": "Üç aýakly goldaw",
+            "prompt": "Etos, Logos we Pathos bilen aç-açan baglanyşykly gündelik endiklere täzeden garamaga yrmak üçin gysga söz ýa-da ýazgy ýazyň (180-250 söz)."
+          },
+          "quiz": {
+            "question": "Nusgawy ritorikanyň haýsy sütüni awtoryň bitewiligi, başarnyklylygy we ygtybarlylygy üçin jogapkär?",
+            "options": [
+              "Pathos",
+              "Etos",
+              "Allegory"
+            ],
+            "explanation": "Etos, häsiýet, çeşmeleriň aýdyňlygy we görkezişiň dogruçyllygy arkaly tomaşaçylaryň ynamyny artdyrýar."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Entimema: habar berilmedik habaryň güýji",
+          "summary": "Näme üçin okyjy, özi bilen kellesinde tamamlan logiki baglanyşygy argument bilen razylaşmak isleýär?",
+          "coreIdea": {
+            "idea": "Entimema, okyja pikiri özbaşdak tamamlamaga mümkinçilik bermek üçin bir umumy şert goýulmadyk, jemlenen syllogizmdir.",
+            "whyThisWay": "Haçan-da adam aç-açan ädimi tamamlasa, netije öz açyşy ýaly duýulýar we tekst gysga we gujurly bolýar.",
+            "whyNotOther": "Her truizmi bellemek (“ähli adamlar sagdyn bolmak isleýär ...”) içgysgynç ýaly görünýär, tizligi haýalladýar we wagyz edýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Doly syllogizm awtoryň derrew çeýnän degişmesine meňzeýär. Entimema kiçijik logiki köpri galdyrýar - okyjynyň beýnisi ikä bölünen sekuntda bökýär we öz aklyna begenýär.",
+            "stepByStep": [
+              "Argumentiň hemmesini ýazyň: umumy şert + aýratyn fakt + netije.",
+              "Tomaşaçylaryň umumy jaý bilen hakykatdanam razydygyny ýa-da ýokdugyny barlaň.",
+              "Razy bolsaňyz, umumy hakykaty we netijäni goýuň.",
+              "Razy däl bolsaňyz, jaýy taşlaň we aýratyn subut ediň, ýogsam logiki şowsuzlyk bilen gutarsyňyz."
+            ],
+            "selfDiagnostic": "Makalanyň iň açyk sözlemine göz aýlaň: gizlin habary dikeldiň. Bitarap şübheli onuň bilen jedel etmezden razy bolarmy? Bolmasa, gizläp bolmaz.",
+            "quickDrill": "Iki sany içgysgynç sylogizm alyň we takyklygyny ýitirmän hersini bir gujurly entimeme gysyň."
+          },
+          "sections": [
+            {
+              "heading": "Gizlin ýalňyşlykdan ägä boluň",
+              "body": [
+                "Entimema diňe goýulmadyk jaý dogry we okyjy tarapyndan paýlaşylanda dogruçyl işleýär. Propaganda we erbet makalalarda entimemalar köplenç jedelli ýa-da ýalan çaklamany gizleýär, synag geçirilende derrew ýykylýar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Zerur içgysgynçlyk we entimema",
+              "before": "Outadawlygyň öňüni almaga kömek edýän islendik zat topara girizilmelidir. Juma günleri gysga ýygnaklar ýadawlygyň öňüni almaga kömek edýär. Şonuň üçin anna güni gysga ýygnaklary hödürlemeli.",
+              "after": "Juma günleri ýygnaklary on bäş minuta çenli azaldýarys - ýogsam tomusda toparyň diňe ýadaw gözleri bolar.",
+              "why": "Teamitirilen jaý (“toparyň ýadawlygy kabul ederliksiz”) hemmeler üçin düşnüklidir, şonuň üçin bu söz öýe takyk we aýdyň degýär."
+            }
+          ],
+          "mistakes": [
+            "Jedelli tezisi gizlin jaýda gizlemek we özüni aç-açan görkezmek."
+          ],
+          "cheatsheet": [
+            "Entimema = aç-açan umumy şert bolmasa bir sylogizm.",
+            "Gizlenen bukjany şübheli adamyň gözleri bilen barlaň."
+          ],
+          "checklist": [
+            "Okyja düşnükli bolan baglanyşyklar aýryldy",
+            "Gizlenen jaýlaryň hemmesi göni barlanylanda dogry bolup galýar"
+          ],
+          "exercise": {
+            "title": "Gizlin bukjanyň rentgen şöhlesi",
+            "prompt": "3 mahabat ýa-da isticurnalistik tezisini ýazyň we olaryň hersiniň ýiten habaryny gapdalynda ýazyň."
+          },
+          "quiz": {
+            "question": "Entimema näme?",
+            "options": [
+              "Goşguda çylşyrymly köp derejeli metafora",
+              "Jaýlaryň birinde göz öňünde tutulan, ýöne sesli aýdylmaýan gysgaldylan syllogizm",
+              "Her abzasyň başynda şol bir sözi gaýtalamak"
+            ],
+            "explanation": "Entimema, çykyşy gysgaldýan we netijäni düzmäge okyjyny çekýän umumy kabul edilen şerti taşlaýar."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "Stiwen Tulminiň argument nusgasy",
+          "summary": "Inceňip bolmajak argumentiň alty elementi: tezis, sebäpler, kepillik, goldaw, boýun gaçyrma we garşylyk.",
+          "coreIdea": {
+            "idea": "Hakyky durmuşda argumentler seýrek “ak we ak” bolýar - Tulminiň modeli sizi logiki köprini, ulanyş çäklerini we kadadan çykmalary aç-açan atlandyrmaga mejbur edýär.",
+            "whyThisWay": "Açyk kärler (“köp halatlarda”, “tabyn”) we kadadan çykmalary dogruçyl ara alyp maslahatlaşmak pikirli okyja üç esse ynandyryjy edýär.",
+            "whyNotOther": "Logiki köprüden geçip, garşylyklara diňe dymmak bilen jogap berseňiz, tankytçy bir takyk sorag bilen tutuş teksti aňsatlyk bilen ýok eder."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Adaty bir dawa şygar atýan bolsa, Tulminiň modeli köpriniň çyzgysydyr: iki bank hem görünýär (maglumatlar we tezis), olaryň arasyndaky şöhle (esas), goldaw (goldaw) we iň ýokary ýük (bellikler we kadadan çykmalar) belgisi.",
+            "stepByStep": [
+              "Tezis düzüň (talap) - goraýan aýratyn pikiriňiz.",
+              "Sebäpleri / maglumatlary birikdiriň - faktlar, sanlar, synlar.",
+              "Köprini ýazyň (kepilnama) - näme üçin bu faktlar tezislere sebäp bolýar? Gerek bolsa Arkaýyn goşuň.",
+              "Kwalifikator goşuň (Kwalifikator: \"adatça\", \"ähtimal\") we kadadan çykma (ret etmek: \"bolmasa ...\")."
+            ],
+            "selfDiagnostic": "Hyýaly bir şübheli soraň: \"Bu faktlardan nädip netijä gelýärsiňiz?\" Jogap berjek zat ýok bolsa, kepillik ýok.",
+            "quickDrill": "Islendik jedelli eseri ýa-da ylmy tezisi 6 setire bölüň: Tezis / Sebäpler / Köpri / Goldaw / Zakaz / Kadadan çykma."
+          },
+          "sections": [
+            {
+              "heading": "Alty dizaýn jikme-jigi",
+              "body": [
+                "Islendik analitiki düzme, makala ýa-da görkeziş üçin gözegçilik sanawy:"
+              ],
+              "bullets": [
+                "Tezis (talap): talap edýän zadyňyz.",
+                "Sebäpler: goldamak üçin faktlar we maglumatlar.",
+                "Köprü (kepilnama): sebäpleri tezis bilen baglanyşdyrýan logiki düzgün.",
+                "Yzky goldaw: Köpriniň özi barada goşmaça subutnamalar.",
+                "Hünär derejesi: belli bir ölçeg (“köplenç”, “deň şertlerde”).",
+                "Ret etmek / kadadan çykma (ret etmek): tezisiň işini bes eden ýagdaýlary."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Kategoriki tezis we Tulmine görä argument",
+              "before": "Uzakdan işlemek hemişe kompaniýalaryň öndürijiligini ýokarlandyrýar.",
+              "after": "Açyk maksatlary bolan taslamalardan ýüz öwürmek üçin gibrid formata geçmek dolanyşygy azaldýar we ünsi (tezisi) saklaýar, sebäbi syýahat wagty we öz-özünden ýygnaklar azalýar (esaslar we köpri). Kadadan çykma, ýygy-ýygydan synag geçirýän toparlar we okuw döwründe täze gelenler (kadadan çykma).",
+              "why": "Kategoriki “hemişe” goramak mümkin däl, ýöne bellik we kadadan çykma bilen takyk formula islendik synaga çydamly."
+            }
+          ],
+          "mistakes": [
+            "Analitik tekstlerde mutlak sözleri (“hemişe”, “hiç haçan”, “hemmesi”) kemsidiň.",
+            "Açyk kadadan çykmalary äsgermezlik edip gowşak baglanyşygy gizlemek."
+          ],
+          "cheatsheet": [
+            "Tezis + sebäpler + köpri + goldaw + boýun gaçyrma + kadadan çykma.",
+            "Dogrylygyň çäklerini görkezmek bilen, tankytçyny öňünden ýaragsyzlandyrýarsyňyz."
+          ],
+          "checklist": [
+            "Maglumat bilen çykyşyň arasyndaky logiki baglanyşyk görkezilýär (Garantiýa)",
+            "Esassyz mutlak umumylaşdyrmalar aýryldy",
+            "Iň bolmanda bir hakyky kadadan çykma ýa-da çäklendirme agzalýar"
+          ],
+          "exercise": {
+            "title": "Tulminiň pikiriçe",
+            "prompt": "Tulmin modeliniň ähli elementlerini aç-açan goşmak bilen islendik jedelli pikiri goraýan bir dykyz abzas (120–180 söz) ýazyň."
+          },
+          "quiz": {
+            "question": "Toulmin modelinde “logiki köpri” (Warrant) näme diýilýär?",
+            "options": [
+              "Makalanyň başynda gowy giriş sözleri.",
+              "Berlen faktlaryň näme üçin bu tezisi tassyklaýandygyny düşündirýän ýörelge ýa-da düzgün",
+              "Herekete soňky çagyryş"
+            ],
+            "explanation": "Warrant sebäpleri (maglumatlary) tezis bilen baglanyşdyrýar we şübheli adamyň \"bu näme üçin netijä gelmegine sebäp bolýar?\" Diýen soraga jogap berýär."
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Logiki ýalňyşlyklar we sofiýa garşy gorag",
+          "summary": "Sypal erkekleri, ýalan dilemmalary, ýalňyş ýalňyşlyklary we tezisiň ýerini beýleki adamlaryň we öz garalamalarymyzda çalyşmagy öwrenýäris.",
+          "coreIdea": {
+            "idea": "Hatda bir aç-açan logiki ýalňyşlyk, awtoryň ygtybarlylygyny (Etos) ýok edýändigi üçin on sahypany güýçli faktlary ýatyrýar.",
+            "whyThisWay": "Adaty ýalňyşlyklary bilip, dogruçyllyk üçin öz argumentiňizi barlaýarsyňyz we gowşak garşylyklary ýuwaşlyk bilen derňäň.",
+            "whyNotOther": "Garşydaşyň karikatura görnüşi bilen jedeller ýa-da “netijeden soň” netijeler ünsli okyjylar tarapyndan aňsatlyk bilen tanalýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Logiki ýalňyşlyklar düýbündäki çatryklara meňzeýär: diwaryň daşy owadan gipslenip biler, ýöne dogry ýere basanyňyzdan soň ähli jedeller çökýär.",
+            "stepByStep": [
+              "Garşydaşlaryňyzyň düşündirişlerini barlaň: pikirleriniň iň güýçli görnüşi (\"polat adamy\") ýa-da ýönekeý karikatura (\"sypal adam\") bilen jedel edýärsiňizmi?",
+              "“A ýa-da B” -ni yzarlaň - üçünji, ylalaşyk ýa-da has takyk warianty barmy?",
+              "Sebäp-netije sözlemlerini barlaň: eger B hadysasy A-dan soň bolan bolsa, baglanyşyk mehanizminiň özi subut edildi?"
+            ],
+            "selfDiagnostic": "Garşy çykýan bölümi täzeden okaň: Garşydaşyňyz onuň aýdýan argumentini okasa we \"Aslynda diýjek bolýan zadym däl\" diýse, saman adam etdiň.",
+            "quickDrill": "Garalamalaryňyzyň birinde ýa-da ýakynda geçirilen çekişmede 3 jedelli argument tapyň, bolup biläýjek ýalňyşlygyň görnüşini aýdyň we hersini dogruçyl ýazyň."
+          },
+          "sections": [
+            {
+              "heading": "Tekstlerde iň köp ýaýran dört ýalňyşlyk",
+              "body": [
+                "Öz-özüňi barlamak üçin deslapky salgylanma:"
+              ],
+              "bullets": [
+                "Saman adam: ret etmegi aňsatlaşdyrmak üçin başga biriniň pikirini manysyz ekstremal ýoýmak.",
+                "Sealňyş dilemma: ähli wariantlary diňe iki adama emeli azaltmak (“ýa-da doly gadaganlyk ýa-da bulam-bujarlyk”).",
+                "“Post hoc ergo propter hoc”: sebäpler barada diňe yzygiderlilik esasynda netije çykarmak (“sebäbinden soň”).",
+                "Mahabat hominem: argumentini öwrenmek däl-de, awtoryň häsiýetine ýa-da şahsyýetine hüjüm etmek."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sealan dilemma we sypal adam vs dogruçyl redaktirlemek",
+              "before": "Has gysga iş gününi goldaýanlar, hiç kimiň işlemegini we ykdysadyýetiň çökmegini isleýärler. Günde on sagat işleýäris ýa-da garyp bolýarys.",
+              "after": "Dört günlük hepde üçin jedeller konsentrasiýanyň ýokarlanmagyna esaslanýar, ýöne çalşyk işi (lukmançylyk, ulag) bolan pudaklar üçin şol bir meýilnama goşmaça iş talap edýär.",
+              "why": "Multfilm pozisiýanyň güýçli wersiýasy we hakyky çäklendirmäniň işewür görnüşli derňewi bilen çalşyrylýar."
+            }
+          ],
+          "mistakes": [
+            "Iki grafigiň gabat gelmegi sebäbini awtomatiki subut edýär diýip çaklaň."
+          ],
+          "cheatsheet": [
+            "Saman adam · sealňyş dilemma · Hokarky habar · Hominem.",
+            "Başga biriniň argumentini iň güýçli düzmek bilen jedel ediň."
+          ],
+          "checklist": [
+            "Ansat ýeňiş üçin ýekeje garşydaşyň pozisiýasy ýoýulmaýar.",
+            "Tekstde emeli “hemmesi ýa-da hiç zat” ýok",
+            "Her sebäpler gatnaşyklary diňe seneleriň tötänligi däl-de, bir mehanizm bilen tassyklanýar"
+          ],
+          "exercise": {
+            "title": "Sofiýany täzeden ýazmak",
+            "prompt": "Sypal adamyň hersine 1 mysal beriň, ýalňyş dilemma we post ýalňyşlygy, soňundanam dogruçyl, logiki taýdan berk formulasiýa beriň."
+          },
+          "quiz": {
+            "question": "Awtoryň aňsatlyk bilen ret etmek üçin garşydaşynyň pozisiýasyny ýönekeýleşdirýän we ýoýýan ýalňyşlygynyň ady näme?",
+            "options": [
+              "Entimema",
+              "Saman adam",
+              "Analepsis"
+            ],
+            "explanation": "“Sypal adam” hakyky güýçli argumenti amatly karikatura bilen çalyşýar we onuň bilen jedel edýär."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "21-nji modul. Komediýa, gülkünç we satira",
+      "subtitle": "Falsealansyz gülmegiň mehanikasy: hoşniýetli bozulma teoriýasy, üçüsiniň düzgüni, dramatik degişme, wagt we satira",
+      "badge": "Komediýa",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Benign bozulma teoriýasy (BVT)",
+          "summary": "Piter MakGrawyň degişmesiniň arkasyndaky ylym: näme üçin şol degişme gülkä, içgysgynçlyga ýa-da gahar-gazaba sebäp bolýar.",
+          "coreIdea": {
+            "idea": "Orumor bir wagtyň özünde iki şertiň çatrygynda ýüze çykýar: kadanyň bozulmagy (logika, edeplilik, garaşmak) bar, ýöne howpsuz (hoşniýetli) hökmünde kabul edilýär.",
+            "whyThisWay": "Bu formula erbet degişmä takyk diagnoz goýmaga kömek edýär: gykylyk bolmasa, ýa düzgün bozma (içgysgynç) ýok, ýa-da gaty agyrýar we özüni howpsuz duýmaýar.",
+            "whyNotOther": "Düzgün “pozitiwlik” kadany bozman uklamaga mejbur edýär, uzaklyk we hakykat bolmasa berklik gödeklige öwrülýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bir degişme gyjyrdamak ýalydyr: bu simulirlenen hüjüm (şahsy araçägiň bozulmagy), ýöne zyýan (howpsuzlyk) getirmejek adamdan. Howp ýok bolsa, içgysgynç; agyry hakyky bolsa, gorkunç.",
+            "stepByStep": [
+              "Theagdaýyň garaşylýan kadasyny düzüň (bu bölümde nädip “dogry” özüni alyp barmaly).",
+              "Belli bir bozulmany gözläň: garaşylmadyk dogruçyllyk, gülkünç logika, ýagdaýyň şowsuzlygy ýa-da gönümel düşünişmek.",
+              "Aralygyň howpsuzlygyny barlaň: okyjy goragsyzlaryň rehimsiz kemsidilmegi sebäpli däl-de, awtor bilen birlikde gowşaklyga / ýagdaýa gülýärmi?"
+            ],
+            "selfDiagnostic": "Eger degişme “saga” bolsa, iki polýusy barlaň: gödek (bozulmagy we kontrasty ýokarlandyryň) ýa-da ýakymsyz ýaly görünýär (uzaklygy goşuň ýa-da zarbany has ýokary derejä gönükdiriň - status, patos, býurokratiýa).",
+            "quickDrill": "Gaty bir iş mahabatyny alyň we iki sany gülkünç wersiýa düzüň: biri registriň sähelçe süýşmegi bilen, beýlekisi gülkünç dogruçyllyk bilen."
+          },
+          "sections": [
+            {
+              "heading": "Formulanyň üç netijesi",
+              "body": [
+                "Bu üç ugurda haýsydyr bir komediýa sahnasyny barlaň:"
+              ],
+              "bullets": [
+                "Diňe howpsuzlyk (bozulmaýar) → gadaganlyk we içgysgynçlyk.",
+                "Diňe bidüzgünçilik (howpsuzlyk ýok) → oňaýsyzlyk, ret etmek ýa-da gahar.",
+                "Düzgün + Şol bir wagtyň özünde howpsuzlyk → janly gülki we dynç alyş."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Gadaganlyk we hoşniýetlilik",
+              "before": "Duşuşyk uzaga çekdi we ähli işgärler hakykatdanam öýlerine gitmek islediler.",
+              "after": "Netijäni gowulaşdyrmak ýygnagynyň üçünji sagadynyň dowamynda, direktor indiki ýygnagyň ylalaşylmagyna wagt bermek üçin günortanlyk naharyny täzeden meýilleşdirmegi teklip etdi.",
+              "why": "Býurokratik kadalar manysyz bozulýar, ýöne ýagdaýy tanap bolýar we howpsuz - takyk gülki döreýär."
+            }
+          ],
+          "mistakes": [
+            "Degişmäni indiki sözlemde düşündirmäge synanyşmak (täsirini derrew öldürýär)."
+          ],
+          "cheatsheet": [
+            "Gülki = Kadalary bozmak + Şol bir wagtyň özünde özüni howpsuz duýmak.",
+            "Maksadyň ýagdaýy näçe ýokary bolsa (patoslar, ýokary derejeli adamlar, kyssaçynyň özi), zarba has ygtybarlydyr."
+          ],
+          "checklist": [
+            "Degişmede haýsy kadanyň bozulandygy düşnüklidir",
+            "Aralyk okyjy üçin howpsuz bolup galýar",
+            "Punchline-den soň goşmaça düşündiriş ýok"
+          ],
+          "exercise": {
+            "title": "Kalibrleme",
+            "prompt": "Gündelik ýa-da iş ýagdaýy barada 3 sany gysga komediýa setirini ýazyň, hersini adaty kadanyň bozulmagynyň töwereginde guruň."
+          },
+          "quiz": {
+            "question": "Benign bozulma teoriýasyna (BVT) görä, gülki haçan ýüze çykýar?",
+            "options": [
+              "Haçan-da tekst mümkin boldugyça köp gülkünç söz ulansa",
+              "Haçan-da bir wagtyň özünde kadany / garaşmany bozup, howpsuz hökmünde kabul edilende",
+              "Diňe gahryman ýykylanda ýa-da ýalňyşlyk goýberende"
+            ],
+            "explanation": "Düzgün bozmazdan içgysgynç, howpsuzlyk bolmasa ýakymsyz; degişme, şol bir wagtyň özünde tötänlik nokadynda dogulýar."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "Üç we Punchline arhitekturasynyň düzgüni",
+          "summary": "Gurnamak, birleşdirmek we nagşyň duýdansyz bozulmagy - stresli sözi sözlemiň iň soňunda goýýarys.",
+          "coreIdea": {
+            "idea": "Üç element ritmiki nagşy döretmek we ony bozmak üçin iň azdyr: 1-nji ädim düzgüni kesgitleýär, 2-nji ädim tassyklaýar, 3-nji ädim arakesme.",
+            "whyThisWay": "Adam beýnisi nagşy iki gezek gaýtalandan soň awtomatiki usulda tamamlaýar - üçünji elementiň ýiti öwrümi ony geň galdyrýar we gülki döredýär.",
+            "whyNotOther": "Bir sözlemiň ortasyna garaşylmadyk söz goýsaňyz, yzyndan düşündiriş guýrugy goýsaňyz, gülki hatda başlamazdan öçýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ilkinji iki ädim ylgaw we tekiz bökmek ýaly, üçünjisi bolsa ýumşak düşek bilen aýagyňyzyň aşagyndaky duzakdyr. Üns beriň: iň gülkünç söz, deprek çalmagy ýaly hemişe iň soňky nokat bilen gelýär.",
+            "stepByStep": [
+              "Ilkinji iki elementi ynançly, yzygiderli we anyk ediň.",
+              "Üçünji elementde kategoriýany, masştabyny ýa-da höwesini üýtgediň (ýokarydan gündelik, asyllydan egoist).",
+              "Duýdansyz açar sözi döwürden öň iň soňky ýagdaýa geçiriň."
+            ],
+            "selfDiagnostic": "Degişmäňizdäki soňky sözleri ýapyň: eger nokat henizem düşnükli bolsa, setiriň soňy ýok. Bu sözlemi täzeden düzüň.",
+            "quickDrill": "“Edepli / mynasyp / gülkünç ýa-da gaty dogruçyl” shema boýunça 5 üç ýazyň, öwrüm sözüni ahyrky ýerde goýuň."
+          },
+          "sections": [
+            {
+              "heading": "\"Soňky söz\" kanuny",
+              "body": [
+                "Komediýa sintaksisinde pozisiýa hemme zady çözýär: punchlinden soň islendik goşmaça baglanyşyk (\"... sebäbi men ýalta\", \"... soň özi boýun alşy ýaly\") energiýany peseldýär. Iş taşlaýyşdan soň derrew çyzgyny kesiň."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bir degişmeden soň guýruk, iň soňky zarba bilen arassa üç",
+              "before": "Lukman, sazanda ýa-da ýeterlik uky alýan adam bolmak isledi, muny hemmelere çyn ýürekden boýun aldy.",
+              "after": "Durmuş meýilnamalary baradaky soragnamada üç maksady görkezdi: ýapon dilini öwrenmek, Elbrusy basyp almak we ahyrsoňy uklamak.",
+              "why": "Iki sany hyjuwly nokat şablon gurýar we “ýeterlik uky al” goşmaça guýruksyz ýiti gutarnykly nokady goýýar."
+            }
+          ],
+          "mistakes": [
+            "Birmeňzeş dört ýa-da bäş degişmäni bir hatara goýuň, ritmi bulaşdyryň.",
+            "Basylan sözden soň düşündiriş goşuň."
+          ],
+          "cheatsheet": [
+            "1 (nagyş) → 2 (tassyklama) → 3 (arakesme).",
+            "Punchliniň esasy sözi döwürden öň gelýär."
+          ],
+          "checklist": [
+            "Ilkinji iki element aýdyň garaşma döredýär",
+            "Üçünji element many tekizligini düýpgöter üýtgedýär",
+            "Basylan sözden soň goşmaça guýruk ýok"
+          ],
+          "exercise": {
+            "title": "Bäş sany arassa üç",
+            "prompt": "Çeper keşbi suratlandyrmak üçin üçüsiniň (gurmak → labyr → breakdown) düzgünini ulanyp, 5 sany aňlatma sözlemi tapyň."
+          },
+          "quiz": {
+            "question": "Punchline esasy öwrüm nokady nirede bolmaly?",
+            "options": [
+              "Okyjynyň pikirini ýitirmezligi üçin sözlemiň başynda",
+              "Bir döwürden ýa-da arakesmeden öň sözlemiň ahyrynda",
+              "Iki uzyn gatnaşygyň takmynan ýarysy"
+            ],
+            "explanation": "Iň soňky ýagdaý dessine açylmagyň täsirini döredýär we indiki sözleriň gülkini bulaşdyrmagynyň öňüni alýar."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Dramatiki degişme we gülkünç wagt",
+          "summary": "Arakesmeleriň ritmini, nädogry düşündirişi we gahryman bilen okyjynyň arasyndaky bilim tapawudyny nädip dolandyrmaly.",
+          "coreIdea": {
+            "idea": "Geň zat tersine işleýär: sözler bilen hakykatyň arasynda (dilden), niýet bilen netijäniň arasynda (ýagdaý) ýa-da okyjynyň bilimi bilen gahrymanyň körlüginiň arasynda (dramatik).",
+            "whyThisWay": "Özüne ynamly häsiýetden has köp zat bilýän okyjy, oňaýsyz gapma-garşylyga garaşýar - gijikdirmegiň her sekunty ýylgyryşy artdyrýar.",
+            "whyNotOther": "Eger gahryman bolup geçýän zatlaryň manysyzlygyna derrew düşünýän bolsa, kontrast ýitýär we onuň bilen gülkünç dartgynlyk bolýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Durmuşda wagt aktýoryň arakesmesi bilen kesgitlenýär; sahypada pauza abzas, gysga sözlem, aýna bilen hereket ýa-da bellikden öň bir döwür bilen gurulýar.",
+            "stepByStep": [
+              "Täsinligiň görnüşini saýlaň: gahrymana gizlin hakykat (dramatik) ýa-da manysyzlyk fonunda (dilden) asuda äheň bilen güýçli ynam beriň.",
+              "Ahyry gutarmanka mikro-pauza goýuň - gysga bir hereket ýa-da täze setir.",
+              "Gereksiz aňlatmany kesiň: gury deadpan (“deadpan”) gygyrmakdan has gülkünç."
+            ],
+            "selfDiagnostic": "Kyssaçynyň intonasiýasyny ýaňsylaýan sahnada barlaň: eger özi göz gamaşdyrsa we gülse (“ah, nähili akmak!”), Täsir ýok bolar. Göni ýüzüňizi saklaň.",
+            "quickDrill": "6 setirden ybarat dialog ýazyň, bu ýerde gahryman täze sowgat bilen buýsanýar we okyjy birinji setirden sowgadyň garylandygyny bilýär."
+          },
+          "sections": [
+            {
+              "heading": "Sahypadaky wagt gurallary",
+              "body": [
+                "Wideo kamerasyz dynmagyň dört usuly:"
+              ],
+              "bullets": [
+                "Abzas arakesmesi: Geň galdyryjy sözlemi aýratyn setirde goýuň.",
+                "Jogapdan öň gysga bir yşarat (“Ol ýuwaş-ýuwaşdan çemçe goýdy.”).",
+                "Bir sözlemiň uzynlygyny üýtgetmek: uzyn tizlenme 2-3 2-3 sözden ýiti sapak.",
+                "Dymmak we şaýadyň reaksiýasy (sessiz görnüş gülmekden has gülkünç)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Arakesme bilen göni guratmak we gury wagt",
+              "before": "Çeçotkany düzendigine gaty buýsanýardy we derrew sesini çykarmak üçin aýalyna jaň etdi, ýöne kran birden döwüldi.",
+              "after": "- Görýärsiňmi - diýip, Igor penjäni goýdy. - Eller bar bolsa, suw geçirijiler işsiz galýarlar.\n\nAşhanada bir zat ýuwaşja dem aldy. Soňra potolokdan çyra düşdi.",
+              "why": "Abzas uzynlygyndaky arakesme we siňdirip bolmaýan “ýumşak dem aldy” ritmi kemsiz saklaýar."
+            }
+          ],
+          "mistakes": [
+            "Awtoryň gülküsi we teswirleri bilen \"gaty gülkünç\"."
+          ],
+          "cheatsheet": [
+            "Dramatiki degişme: okyjy gahrymanyň görmeýän zadyny bilýär.",
+            "Abzas, yşarat we gysga söz düzümi kagyzdaky pauza gözegçilik edýär."
+          ],
+          "checklist": [
+            "Kyssaçynyň äheňi ýaňsylaýjy sahnada täsirli bolup galýar",
+            "Esasy urgudan öň ritmiki arakesme bar"
+          ],
+          "exercise": {
+            "title": "Deadpan kyssaçy",
+            "prompt": "Hasaba alyşdan tapawutlylykda, içerki betbagtçylygy (150-220 söz) düýbünden işewürlik ýaly, äheňli äheňde suratlandyryň."
+          },
+          "quiz": {
+            "question": "Dramatiki degişme näme?",
+            "options": [
+              "Sahnada iki komediýanyň arasynda jedel",
+              "Okyjynyň / tomaşaçynyň gahrymanyň özi entek bilmeýän möhüm bir hakykaty bilýän ýagdaýy",
+              "Häzirki zaman tekstinde köne sözleri ulanmak"
+            ],
+            "explanation": "Okyjynyň biliminiň we gahrymanyň körlüginiň arasyndaky boşluk hem gülkünç şübhe döredýär, hem dartgynly şübhe döredýär."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Satira, ahlaksyz we manysyz",
+          "summary": "Çeper güýç we paýhaslylygy saklamak bilen, erbetlikleri, ulgamlary we goşa standartlary nädip dogry tankytlamaly.",
+          "coreIdea": {
+            "idea": "Satira logiki çägine hakyky gapma-garşylygy kabul edýär - leksiýa bermeýär, ýöne içinden manysyzlygy görkezýär, okyjyny güldürýär we pikirlenýär.",
+            "whyThisWay": "Haçan-da bir pikir takyk manysyzlyk bilen hödürlense, okyjynyň gorag reaksiýasyndan geçýär we islendik gaharly sütünden has gowy ýatlanýar.",
+            "whyNotOther": "Satira oýnamazdan göni wagyz we gahar-gazaba öwrülse, gülkünç ýeňilligini ýitirýär we içgysgynç leksiýa öwrülýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Satira ulaltýan, ýoýýan aýna: başga biriniň ýüzüni noldan çekmeýär, ýöne hakykatdanam duýmazlyk mümkin bolmazlygy üçin hakyky bir aýratynlygy çekýär.",
+            "stepByStep": [
+              "Sözleriň hereketlere gabat gelýän hakyky ulgamyny ýa-da endigini saýlaň.",
+              "Aýdylmadyk düzgünini düzüň we manysyz, ýöne gaty logiki taýdan aşa kabul ediň.",
+              "Bu dünýäni manysyzlyga çynlakaý çemeleşýän adamlar bilen dolduryň."
+            ],
+            "selfDiagnostic": "Aýyplaýjy sypatlaryň hemmesini (“açgöz”, “ikiýüzli”) wakadan aýyryň. Tankytyň özi manysyz düzgünlere we hereketlere deňmi?",
+            "quickDrill": "Ofis býurokratiýasy dünýäsinden 3 setir manysyz, ýöne gaty ygtybarly görkezme tapyň."
+          },
+          "sections": [
+            {
+              "heading": "Grotekiň esasy kanuny",
+              "body": [
+                "Satirada dünýäniň hökümdarlygy, içindäki gahrymanlar has çynlakaý we gündelik hereket etmeli. Wildabany kadalar bilen iş rahatlygynyň arasyndaky tapawut, teksti hakykatdanam täsirli edýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ahlak göni öňe we satirik kada",
+              "before": "Bu elhenç edara diňe tükeniksiz soraglar bilen adamlary gynaýardy we asla kömek etmedi.",
+              "after": "4-nji penjirede bergisiz şahadatnamanyň berilmegini çaltlaşdyrmak üçin, şu çärýekde 4-nji penjirede durandygyňyzy görkezýän deslapky kepilnama talap edilýär.",
+              "why": "Singleekeje nälet sözi däl - diňe her kimiň ykrar edýän çägine alnan logika."
+            }
+          ],
+          "mistakes": [
+            "Satirany soňky abzasda gönüden-göni ahlak bilen kesiň."
+          ],
+          "cheatsheet": [
+            "Onuň logiki ekstremallygyna hakyky gapma-garşylygy alyň.",
+            "Bolgusyz häsiýetdäki gahrymanlar düýbünden çynlakaý bolmaly."
+          ],
+          "checklist": [
+            "Tankyt bellikler bilen däl-de, düzgün / ýagdaý arkaly aňladylýar",
+            "Finalda çeýnelen ahlak ýok"
+          ],
+          "exercise": {
+            "title": "Bolgusyzlygyň içerki düzgüni",
+            "prompt": "Miniatýura ýazyň (200 söz) - resmi düzgünnama ýa-da häzirki zaman hadysasynyň iň ýokary derejä çykarylan dünýäsinden bellik."
+          },
+          "quiz": {
+            "question": "Satirik sahnany göni tankytdan has ýiti we ynandyryjy edýän zat näme?",
+            "options": [
+              "Ahyrynda uzyn ahlak goşmak",
+              "Nyşanlaryň manysyzlygyna çynlakaý çemeleşýän logiki çägine hakyky gapma-garşylygy kabul etmek",
+              "Diňe toslama sözleri ulanmak"
+            ],
+            "explanation": "Bolgusyz düzgüniň çynlakaý durmuşa geçirilmegi, gapma-garşylygy wagyz etmezden paş edýär we ykrar edilmegine sebäp bolýar."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "22-nji modul. Detektiv, syr we adalatly oýun",
+      "subtitle": "Ronald Knoksyň düzgünleri, subutnamalaryň gizlenmegi we gyzyl reňkler, bir syr bilen Hiçkokyň şübhelenmegi we denouementden ýygnanmagynyň arasyndaky tapawut",
+      "badge": "Detektiv",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "“Fair Play” (Fair Play) we Ronald Knoks düzgünleri",
+          "summary": "Okyjy bilen jemgyýetçilik şertnamasy: näme üçin ähli esasy subutnamalar soňky aýan bolmazdan ozal sahypada bolmaly.",
+          "coreIdea": {
+            "idea": "Dogruçyl detektiw hekaýada okyjy we detektiv bir tagtada oýnaýarlar: çözgüt üçin zerur bolan ähli subutnamalar öňünden berilýär we ünsli bolýar.",
+            "whyThisWay": "Öň görkezilen jikme-jikliklere esaslananda, okyjy gaharlanman, haýran galýar we yzyna öwrülip: \"Dogry, şol ýerde!\"",
+            "whyNotOther": "Öldüriji tötänleýin nätanyş, gizlin ekiz ýa-da kyssaçynyň kellesinde gizlin bir hakykat bolup çyksa-da, okyjy özüni aldanýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Dogruçyl detektiv ýokary hilli jady ýa-da küşt meselesine meňzeýär: hemme zat gözüňiziň öňünde bolup geçýär, ünsüňiz başga tarapa gönükdirilýär. Subutnamany ekrandan gizlemek hile däl, çyralary öçürmek.",
+            "stepByStep": [
+              "Thehli subutnamalaryň tablisasyny düzüň, onsuz logiki netijä gelmek mümkin däl.",
+              "Her bir maglumatyň gutarmazyndan has öň tekstde peýda bolandygyna göz ýetiriň.",
+              "Noksyň düzgünleriniň ruhuny barlaň: duýdansyz zäherler ýok, real detektiw hekaýada tasawwuf, tötänleýin tötänlikler we pikirleri gahrymandan gizlemek."
+            ],
+            "selfDiagnostic": "Synag okyjysyndan soň çözgüde sebäp bolan 3 maslahatyň adyny aýdyň. Eger birini ýatlap bilmeýän bolsa, adalatly oýnamadyňyz.",
+            "quickDrill": "Jenaýat oýlap tapyň we hersi iki sany dogry düşündiriş bermäge mümkinçilik berýän 3 sany dogruçyl fiziki maglumatlary ýazyň."
+          },
+          "sections": [
+            {
+              "heading": "Adalatly oýnamagyň esasy ýörelgeleri (R.Noksyň pikiriçe, 1928)",
+              "body": [
+                "Klassiki detektiv şertnamasynyň häzirki manysy:"
+              ],
+              "bullets": [
+                "Jenaýatçy hekaýanyň birinji bölüminde peýda bolmaly (soňundan tötänleýin geçýän adam däl).",
+                "Taryh dünýäsinde hiç hili gudrat we kesgitlenmedik fantastika mümkin däl.",
+                "Hiç hili “tötänleýin” syrly tötänlik ýa-da hiç ýerden halas edilmeýär.",
+                "Derňewçi, açan subutnamalaryny okyjydan gizlemeýär (kömekçiniň gözüne berk göz aýlamasak)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Adalatsyz garaşylmadyk vs dogruçyl subutnamalar",
+              "before": "Iň soňunda inspektor: \"firstöne birinji bapdan bagbanyň ätiýaçlyk açarynyň bardygyny bilýärdim - bu hakda gürleşmedim!\"",
+              "after": "2-nji bapda, detektiv stoluň üstündäki täze bürünç dokumalary görýär, ýöne olary ammardaky gulpy bejermek üçin çagyrýar - ahyrynda, hut şu resminama rol oýnaýandygyny subut edýär.",
+              "why": "Hakykat okyjynyň hemişe gözüniň alnynda bolupdy, denoumentden öň gündelik nädogry düşündiriş alýardy."
+            }
+          ],
+          "mistakes": [
+            "Derňewçiniň açan maglumatlaryny içerki üns merkezinde gizläň."
+          ],
+          "cheatsheet": [
+            "Aýyrmak üçin ähli subutnamalar denouementden öň tekstde bolmaly.",
+            "Gowy öwrüm: birinji okalanda garaşylmadyk, ikinjisinde gutulgysyz."
+          ],
+          "checklist": [
+            "Jenaýatçy hekaýanyň birinji ýarymynda tanyşdyrylýar",
+            "Çözüwdäki her bir baglanyşyk ozal görkezilen subutnamalara esaslanýar.",
+            "Hiç hili manysyz “gyrymsy agaçlarda pianino” ýok"
+          ],
+          "exercise": {
+            "title": "Adalatly subutnamalar sahypasy",
+            "prompt": "Gysga bir syry düzüň we 4 elementi ýazyň: jenaýatçy, bir sebäp, 3 sany dogruçyl maslahat we esasysyny maskalaýan ýalňyş düşündiriş."
+          },
+          "quiz": {
+            "question": "Klassiki detektiw hekaýada adalatly oýnamak (Fair Play) prinsipini näme bozýar?",
+            "options": [
+              "Emosional jedeliň içinde esasy subutnamalary gizlemek",
+              "Iň soňunda öň agzalmadyk jenaýatçyny tanyşdyryň ýa-da fokus detektiv tarapyndan eýýäm tapylan hakykaty gizläň",
+              "Güman edilýänlere esasly sebäpler beriň"
+            ],
+            "explanation": "Adalatly oýun şertnamasy okyjydan derňew ýaly faktiki subutnamalaryň bolmagyny talap edýär."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Subutnamalary we dogruçyl ýalan ýollary (Red Herrings)",
+          "summary": "Esasy zady aç-açan görnüşde nädip gizlemeli - dawa-jenjelleriň, sanawlaryň we gülkünçligiň içinde - aldawsyz ýalan ýollary nädip gurmaly.",
+          "coreIdea": {
+            "idea": "Subutnamalary garaňky şkafda gizlemek zerurlygy ýok - ony ýagtylyga salmak has gowudyr, ýöne güýçli duýgy, gülki ýa-da ikinji bir manyly many bilen örtüň.",
+            "whyThisWay": "Adam beýnisi jikme-jikliklerden öň dramany gaýtadan işleýär: okyjy dawa synlaýarka, esasy jikme-jiklik ýuwaşlyk bilen ýada düşýär.",
+            "whyNotOther": "“Geň gök konwere manyly seredýärdi” diýip ýazsaňyz, islendik okyjy derrew pikiri görer."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Iň oňat ýalan gurşun (gyzyl reňkli) hakyky gurşun bolup, başga bir hakyky syra eltýär: şübheli adam öldürmek hakda däl-de, bergi ýa-da dönüklik hakda ýalan sözledi.",
+            "stepByStep": [
+              "Hakyky subutnamalar üçin “şowhunly” pursaty (emosional jedel, howlukmaçlyk, degişme) saýlaň we jikme-jiklikleri tötänleýin dolduryň.",
+              "Falsealan yz döretmek üçin şübheli adama hakyky, ýöne jenaýatçy däl, gizlin beriň.",
+              "Falsealan ýoly logiki taýdan açyň: bu hekaýany baýlaşdyrmaly we boş aldaw bolup galmaly däldir."
+            ],
+            "selfDiagnostic": "Her “şübheli” yşaratlary barlaň: soňy bu gahrymanyň näme üçin geň hereket edýändigini düşündirdi? Jogapsyz boş gyzyl reňkler bizar edýär.",
+            "quickDrill": "Okyjynyň ünsi jedele gönükdirilmegi üçin gysga maşgala jedeliniň içinde “sagat kemeri çygly” jikme-jigini gizläň."
+          },
+          "sections": [
+            {
+              "heading": "Jikme-jiklikleri maskalamagyň üç usuly",
+              "body": [
+                "Möhüm subutnamalardan bellikleri nädip aýyrmaly:"
+              ],
+              "bullets": [
+                "Duýgy kamuflaagey: gapma-garşylygyň ýa-da boýun almagyň arasynda jikme-jiklik goýmak.",
+                "Üçüsiniň sanawy: esasy subutnamalary iki öý goşunyň arasynda ikinji (orta) element bilen gizläň.",
+                "Iki gezek düşündiriş: okyjynyň beýnisi köşeşer ýaly derrew ýönekeý, bigünä düşündiriş beriň."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sanawyň ortasynda görkezilen subutnamalar we kamuflaage",
+              "before": "Derňewçi asyjynyň üstünde geň sary şarf gördi. Bu şarf hakda bir zat oňa şübheli ýalydy.",
+              "after": "Koridorda çyg ýüňüň ysy gelýärdi: çeňňegiň üstünde kakasynyň agyr paltosyny, sary kassir şarfyny we ýatdan çykarylan çaganyň beligini asdy. Marina aglady we ýatylýan otagyň gapysyny ýapdy.",
+              "why": "Şarf üç sanawyň ortasynda ýitýär we derrew emosional aglaýar."
+            }
+          ],
+          "mistakes": [
+            "Häsiýetiň näme üçin ýalandygyny anyk düşündirmezden ýalan gurşun zyňmak."
+          ],
+          "cheatsheet": [
+            "Möhüm zady sanawdaky ikinji element hökmünde ýa-da emosional derejäniň içinde gizläň.",
+            "Her ýalan gurşun şübheli adamyň hakyky syryny düşündirmeli."
+          ],
+          "checklist": [
+            "\"Geň / şübheli\" emeli sözler bilen görkezilmedik esasy subutnamalar",
+            "Her ýalan yzyň logiki netijesi bar"
+          ],
+          "exercise": {
+            "title": "Kamuflaage jikme-jiklikleri",
+            "prompt": "Dartgynly söhbetdeşlik sahnasyny ýazyň (180-250 söz) we bigünä düşündiriş bilen bir möhüm delilde inçe dokalyň."
+          },
+          "quiz": {
+            "question": "Hakyky subutnamalary aç-açan gizlemek üçin iň gowy usul haýsy?",
+            "options": [
+              "\"Geň bir zada şübheli garady\" sözleri bilen ünsi çekiň.",
+              "Gündelik sanawyňyzyň ortasyna ýa-da jedelli duýgudaş pursatda ýazyň.",
+              "Soňky sahypa çenli ony asla agzamaň"
+            ],
+            "explanation": "Sanawdaky emosional güýçlilik we pozisiýa ünsi jikme-jikliklerden daşlaşdyrýar, ýöne ony tekstde dogruçyl saklaň."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Mystery vs Suspense: Hiçkokyň \"stoluň aşagyndaky bomba\"",
+          "summary": "Esasy tapawut bilesigelijilik (kim etdi?) We alada (näme bolarka?) We iki sürüjini nädip birleşdirmeli.",
+          "coreIdea": {
+            "idea": "Bir syr (geň galdyryjy / syr) okyjy awtordan az bilýän we geçmişini açmak islän mahaly işleýär; Suspense, okyjy gahrymanlardan has köp zady bilse we geljeginden gorksa, işleýär.",
+            "whyThisWay": "“Kim?” Intellektual soragy birleşdirmek “muny amala aşyrarmy?” howpy bilen okyjyny tolgundyrýar we şübheli saklaýarsyňyz.",
+            "whyNotOther": "Şahsy howpy bolmadyk arassa enigma sowuk ýaly bolup biler, ýöne soragsyz üznüksiz aladalar sizi tiz ýadadýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Hiçkok formulasy: dört adam stoluň başynda gürleşýär, birden partlama 10 sekuntlyk şok (geň galdyryjy). Şol bir dört adam gürleşýär, ýöne stoluň aşagyndaky gaty bombany gaty başlaýarys - 15 minutlyk şübheli.",
+            "stepByStep": [
+              "Sahnanyň esasy hereketlendirijisini kesgitläň: jogap (syr) üçin intellektual gözleg ýa-da urga garaşmak (şübhe).",
+              "Gümürtigi artdyrmak üçin gahrymanyň öňünde okyja howpy görkeziň (maglumat klapanyny açyň).",
+              "Her nusganyň has uzyn görünmegi üçin taýmer ýa-da yzyna gaýtaryp bolmajak ýalňyşlyk bahasyny goşuň."
+            ],
+            "selfDiagnostic": "Trilleriň esasy sahnasyny barlaň: okyjy howpy soňky setirdäki gahryman bilen bir wagtda öwrense, garaşylmadyk zat däl.",
+            "quickDrill": "Iki goňşusynyň çaý içip oturan sahnasyny alyň we birinji bölümde diňe okyjynyň düşünip biljek bilimlerini goşuň, asuda söhbetdeşlik çydap bolmaýar."
+          },
+          "sections": [
+            {
+              "heading": "Klapan dolandyryş maglumatlary",
+              "body": [
+                "Resanrlaryň arasynda geçmegiň shemasy:"
+              ],
+              "bullets": [
+                "Okyjy <Gahryman: syr (kim? Näme boldy?).",
+                "Okyjy = Gahryman: suwa çümdürmek we bilelikdäki derňew.",
+                "Okyjy> Gahryman: arassa şübhe (duýduryş berip bolmaýar, wagt gutarýar)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hiçkokyň pikiriçe, duýdansyz garaşylmadyk vs şübhe",
+              "before": "Sergeý dostundan arkaýyn kofe içdi we birden ýiti agyry duýdy - kofe zäherlendi.",
+              "after": "Sergeý paltosyny çykaryp barýarka, eýesi boş çüýşäni şeker jamynyň aňyrsynda gizledi. - Şeker? - diýip, ýylgyrdy. Sergeý çemçäni üç uzyn öwrüp oýlandy.",
+              "why": "Howpy öňünden görýäris - hatda bir çemçe bilen bigünä garyşmak hem derrew nerwini güýçlendirýär."
+            }
+          ],
+          "mistakes": [
+            "Hakyky ösýän garaşmagyň ýerine ýalan gygyrýanlary aşa ulanyň."
+          ],
+          "cheatsheet": [
+            "Geçmiş hakda bilesigelijilik. Suspense geljegi aladalandyrýar.",
+            "Partlamadan öň \"stoluň aşagyndaky bomba\" görkeziň."
+          ],
+          "checklist": [
+            "Sahnada nämäniň has möhümdigi düşnüklidir: urmagyň syry ýa-da duýgusy",
+            "Gümürtik sahnada, okyjy gahrymanyň öňünde töwekgelçiligi bilýär"
+          ],
+          "exercise": {
+            "title": "Stoluň aşagyndaky bomba täsiri",
+            "prompt": "Gahrymanyň duýmaýan howpuny okyja öňünden görkezip, 150–220 sözden ybarat parahatçylykly gepleşik ýazyň."
+          },
+          "quiz": {
+            "question": "Alfred Hiçkokyň pikiriçe, adaty söhbetdeşligi güýçli şübhelere näme öwürýär?",
+            "options": [
+              "Duýduryş bermezden duýdansyz partlama",
+              "Okyja / tomaşaçylara stoluň üstündäki gahrymanlaryň bilmeýän howpuny öňünden görkeziň (“stoluň aşagyndaky bomba”)",
+              "Mebel we howa barada uzyn düşündiriş goşuň"
+            ],
+            "explanation": "Okyjynyň maglumat artykmaçlygy asuda sahnany gynandyryjy şübhelere öwürýär."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Derňewiň ýygnanyşygy we taýmerden",
+          "summary": "Yzyna subutnamalar zynjyryny dizaýn etmek we möhleti artdyrmak.",
+          "coreIdea": {
+            "idea": "Islendik detektiw hekaýany takyk hakykatdan (kim, nädip, näme üçin) ilkinji sahna çykarmak has ygtybarly - ýogsam sapaklar aýrylar.",
+            "whyThisWay": "Jenaýatyň her ädimini minutda bilip, jenaýatçynyň nirede yz galdyrmalydygyny we haýsy ýalňyşlykdan gaça durup bilmejekdigini anyk görýärsiňiz.",
+            "whyNotOther": "Eger bir günäkäri meýilnamasyz tapsaňyz, irki subutnamalar netijä garşy çykyp başlaýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Çykyşdan girelgä labyrint çyzan ýaly: soň bir dogruçyl ýol bolmalydygy kepillendirilýär we öli uçlar (ýalan ýollar) bilgeşleýin gurulýar.",
+            "stepByStep": [
+              "Jenaýatyň hakyky hronologiýasyny ýazyň (okyjynyň görjek zady däl-de, aslynda näme boldy).",
+              "Her ädimde gapdal yzlara üns beriň - fiziki, sanly ýa-da psihologiki.",
+              "Okyjy üçin açyşlaryň tertibini has düşnükli we aýgytly edip düzüň we taýmer goşuň (näme üçin irden / otly / saýlawdan öň çözmeli)."
+            ],
+            "selfDiagnostic": "Charactershli gahrymanlaryň alibisini sagat bilen barlaň: jenaýatçy düşündirişsiz iki ýerde fiziki taýdan gutarýarmy?",
+            "quickDrill": "Mini derňew üçin iki gysga sütün ýazyň: “Hakykat (sagatda)” we “Derňewçiniň tapyşlarynyň tertibi”."
+          },
+          "sections": [
+            {
+              "heading": "Näme üçin detektiv taýmer gerek?",
+              "body": [
+                "Daşarky çäklendirme (ýagyş yzlary ýuwar, şübheli uçýar, ganhor indiki pidany nyşana alýar) detektiviň oturgyjynda ýuwaş oturmagyna rugsat bermeýär we syry sürüjilik hereketine öwürýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Esassyz möhlet, organiki taýmer",
+              "before": "Derňewçi bu işi anna güni hökman çözjekdigini aýtdy.",
+              "after": "Juma güni irden jeset arhiwi möhürlenýär we iň soňky şaýat gämä münýär - detektiv takmynan 24 sagat galdy.",
+              "why": "Iň soňky möhlet dünýäniň logikasy bilen kesgitlenýär we gahrymanyň her kararyna basyş edýär."
+            }
+          ],
+          "mistakes": [
+            "Iki esasy sahnanyň arasynda wagt we aralykda gapma-garşylyklary goýuň."
+          ],
+          "cheatsheet": [
+            "1-nji ädim: hakykat minutda minut. 2-nji ädim: yzlar. 3-nji ädim: aýan etmegiň tertibi. 4-nji ädim: Hasaplaýjy."
+          ],
+          "checklist": [
+            "Fiziki hronologiýa saklandy (syýahat we günüň wagtyny goşmak bilen)",
+            "Derňewçiniň howlukmaga hakyky sebäbi bar"
+          ],
+          "exercise": {
+            "title": "Iki wagt setiri",
+            "prompt": "Çäräniň hakyky ugruny (5 bal) we okyjynyň subutnamalary (5 bal) öwreniş tertibini taýmeriň görkezmesi bilen deňeşdiriň."
+          },
+          "quiz": {
+            "question": "Detektiv hekaýasyny meýilleşdirmegiň iň gowy tertibi näme?",
+            "options": [
+              "Ilki bilen soňuny tötänleýin ýazyň we subutnamalary kesiň",
+              "Ilki bilen jenaýatyň hakyky hronologiýasyny (kim, nädip, haçan), soň bolsa ondan gaýdyp geliň - yzlary we paş ediliş tertibini suratlandyryň",
+              "Diňe soňky bapda bir ganhory oýlap tapyň"
+            ],
+            "explanation": "Hakyky hakykatdan taslama, subutnamalar, sebäpler we alibisdäki gapma-garşylyklary ýok edýär."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "23-nji modul. Şahyrlar, prozika we ses ýazuwy",
+      "subtitle": "Metrler we aýaklar, sezura we buýruk, paýlaşma / assonans we poeziýada we liriki prozada takyk göçme dykyzlyk",
+      "badge": "Şahyrlar",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Syllabo-toniki, toniki, erkin aýat we 5 esasy aýak",
+          "summary": "Iambik, trochee, daktil, amfibrahium we anapesti nädip tapawutlandyrmaly - we ritmiň näme üçin piriki we sponde gerek.",
+          "coreIdea": {
+            "idea": "Metr stresleriň iň oňat setidir we ýaşaýyş ritmi gözenegiň we tebigy sözüň arasyndaky oýundyr (sypdyrylan stresler we intonasiýa çalşyklary).",
+            "whyThisWay": "Metriň manysyna näderejede laýykdygyny diňläniňizde (ynamly iambik ädim, amfibrahiýa sazlylygy, gujurly anapest) okyjynyň dem alşyna gözegçilik edýärsiňiz.",
+            "whyNotOther": "Mejbury “boom-boom-boom” zor bilen tertipleşdirilen aksentler barrel organa meňzeýär we sözlemiň tebigylygyny bozýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metr - bu metronomyň belligi; janly ritm - biraz dymyp, sazyň dem almagy üçin käbir urgulary ýumşadýan pianinoçy.",
+            "stepByStep": [
+              "Hakyky ünsi çekip, setiri gaty ses bilen okaň.",
+              "Stresli bogunlaryň ýagdaýyny belläň (2, 4, 6 - iambik; 1, 3, 5 - trochee; 1, 4, 7 - daktil; 2, 5, 8 - amfibrahik; 3, 6, 9 - anapest).",
+              "Goşmaça ýa-da ýuwudylan bogun gözläň: ýiten stresiň (piriki) tebigy eşidilýändigine we büdremezligine göz ýetiriň."
+            ],
+            "selfDiagnostic": "Galam bilen setire degiň: ululygy üçin stresleri bir söz bilen tebigy däl tertipleşdirmek isleseňiz, setir täzeden düzülmeli.",
+            "quickDrill": "Iambic (2-nji bogunly) we trochee (1-nji bogunly) ýagyş hakda iki setir ýazyň, intonasiýanyň tapawudyny deňeşdiriň."
+          },
+          "sections": [
+            {
+              "heading": "Bäş klassik aýak",
+              "body": [
+                "Çalt nagyş (U - basylmadyk, - - ünsi çekdi):"
+              ],
+              "bullets": [
+                "Iambic (U -): iki bogunly, 2-nji bogunda stres (“Aýaz we gün; ajaýyp gün”).",
+                "Trochee (- U): iki bogunly, 1-nji bogundaky stres (“Tupan asmany garaňkylyk bilen örtýär”).",
+                "Daktil (- U U): üç bogunly, 1-nji boguna ünsi çekmek (“Asman bulutlary, ebedi gezelençler”).",
+                "Amfibrahium (U - U): üç bogunly, 2-nji boguna stres (“Tokaýyň üstünden öwüsýän şemal däl”).",
+                "Anapest (U U -): üç bogunly, 3-nji bogunly stres (“Derýanyň üstünden dumanlar ýokarlanýar”)."
+              ]
+            },
+            {
+              "heading": "Mugt aýat (mugt aýat)",
+              "body": [
+                "Erkin aýat adaty rifmany we metrden ýüz öwürýär, ýöne söz düzüminiň ritmine, pauzalara, gaýtalanmalara we şekiliň takyklygyna daýanýar - bu \"sütündäki proza\" däl."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Emeli söz tertibi vs tebigy iambic",
+              "before": "Birden gije gelende gaty garaňky tokaý gördüm.",
+              "after": "Garaňky tokaýlyk pes ýerlerde gygyrdy,\nOt penjireleriň daşyna çykdy.",
+              "why": "Ikinji wariant, mejbury öwrülmezden tebigy söz tertibini we arassa perkussiýa impulsyny saklaýar."
+            }
+          ],
+          "mistakes": [
+            "Metre gabat gelmek üçin sözüň tebigy stresini zaýalaň."
+          ],
+          "cheatsheet": [
+            "Iambic (U—), Trochee (—U), Daktil (—UU), Amfibrahium (U - U), Anapest (UU—).",
+            "Pirh (stresiň ýalňyşlygy) setiri janly we çeýe edýär."
+          ],
+          "checklist": [
+            "Allhli sözler sesli okalanda tebigy stres saklaýar",
+            "Ritmiki nagyş tekstiň keýpine laýyk gelýär"
+          ],
+          "exercise": {
+            "title": "Bir mowzukdan bäş impuls",
+            "prompt": "Iambic, trochee we amphibrach-da gyş agşamy hakda 2 setir ýazyň, soň bolsa mugt aýatda (mugt aýat) ýazyň."
+          },
+          "quiz": {
+            "question": "Haýsy üç bogunly aýakda ikinji bogunda (U - U) stres bar?",
+            "options": [
+              "Daktil",
+              "Amfibrahium",
+              "Anapaest"
+            ],
+            "explanation": "Daktyl: 1-nji (—UU); amfibrahium: 2-nji zarba (U-U); anapaest: 3-nji (UU—) ünsi çekdi."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Sezura, buýruk we madda",
+          "summary": "Dem alyş, semantik urgular we setir arakesmelerinde dartgynlyk.",
+          "coreIdea": {
+            "idea": "Çyzyk diňe bir kagyz birligi däl, eýsem aýdym-saz urgusy: içindäki pauza (caesura) we pikiriň serhetden geçmegi (buýruk) diýseň dartgynlylygy döredýär.",
+            "whyThisWay": "Haçanda söz düzümi döwür bolmazdan indiki setire aksa, nazary çaltlaşýar we täze setiriň başyndaky söz goşa ünsi alýar.",
+            "whyNotOther": "Her setir bir döwür bilen gutarsa ​​we elmydama sintaktik arakesmä gabat gelýän bolsa, aýat çaltlyk bilen peselip başlaýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Nokat bilen çyzygyň soňy, her gatdaky lift duralgasydyr. Enjambement, poluň üstünden uçup, birden dogry söz bilen haýallaýan aýna lifti.",
+            "stepByStep": [
+              "Dem almagyň tebigy ýagdaýda uzyn çyzykda nirä düşýändigini barlaň - bu sezura.",
+              "Sözlemiň ortasynda bir manyly söz saýlaň we setiri öňünden ýerine ýetiriň (buýruk).",
+              "Setiriň ujuny yzarlaň: erkekler (soňky bogunly) ýiti we berk sesler; aýal (geýilmedik) - has ýumşak we uzyn."
+            ],
+            "selfDiagnostic": "Goşgynyň sag gyrasyna serediň: her setirde yzygiderli ýa-da döwür bar bolsa, monotonlygy bozmak üçin bir güýçli defis synap görüň.",
+            "quickDrill": "Gysga kuplet alyň we esasy söz indiki setiriň başynda düşer we has ýiti bolar ýaly setir arakesmesini täzeden tertipläň."
+          },
+          "sections": [
+            {
+              "heading": "Şahyrana dem almagyň üç bölegi",
+              "body": [
+                "Poeziýada we ritmiki prozada işleýän gurallar:"
+              ],
+              "bullets": [
+                "Sezura: goşgy setirinde göze ilýän arakesme (köplenç ýarymdan soň).",
+                "Enjambment (defisasiýa): sintaktik sözlemiň indiki setirde öňki sözüniň soňunda dyngysyz dowam etmegi.",
+                "Madda: çyzygyň ritmiki soňy (erkeklik - aksent bilen, aýal-gyz - 1 sany basylmadyk, daktiliki - 2 sany basylmadyk)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Hatda ekspressiw buýrugy duruzyň",
+              "before": "Ol iň gyrasynda durdy, serf aşakda ýuwaşjadan gürledi.",
+              "after": "Bir ädim ätdi we doňdy\ntolkunyň aşakdan döwülýän gyrasy.",
+              "why": "Bir setir arakesme, indiki setire geçmezden ozal okyjyny gyrada asýar."
+            }
+          ],
+          "mistakes": [
+            "Çeper manysyz her bir resmi bahana mehaniki taýdan ýerleşdirmek."
+          ],
+          "cheatsheet": [
+            "Sezura, bir setirde arakesme. Enjambment - setiriň ujuna örtmek.",
+            "Erkek sözler - şok gutarmak; aýal - ýumşak (gysylmadyk) guýruk."
+          ],
+          "checklist": [
+            "Setir arakesmeleri diňe uzynlygy däl-de, manysyny nygtaýar",
+            "Gifenasiýa (buýruklar) ünsi çekmek üçin nokat görnüşinde ulanylýar"
+          ],
+          "exercise": {
+            "title": "Geçiriji güýç",
+            "prompt": "Iň bolmanda bir manyly buýruk bilen dörtlük ýazyň we erkek / aýal sözlerini belläň."
+          },
+          "quiz": {
+            "question": "Bir setirden indiki setire gutarmadyk sintaktik sözlemi götermegiň ady näme?",
+            "options": [
+              "Alliterasiýa",
+              "Enjambment",
+              "Sezura"
+            ],
+            "explanation": "Enjambment sintaktik arakesmäni we setiriň soňuny bozýar, okamagy çaltlaşdyrýar we defisdäki esasy sözi görkezýär."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Ses ýazmak we gurallar: paýlaşma, sazlaşyk, çekimlilik",
+          "summary": "Şekiliň gurluşyna gabat gelýän çekimli sesleri we çekimli sesleri nädip saýlamaly - gürlemeýän, üflenýän, gümürtik, sonority - diliň dartylmazdan.",
+          "coreIdea": {
+            "idea": "Ses matasy manysyz manysyny güýçlendirýär: çekimli sesleriň (assonans) gaýtalanmagy sazy we keýpi düzýär, çekimli sesleriň gaýtalanmagy (allitasiýa, çekimlilik) fiziki gurluşy kesgitleýär.",
+            "whyThisWay": "Gulak sesleri “ş / s / h” dymmak we ýel, partlaýjy “g / r / k / t” ýyldyrym, daş we zarba ýaly okaýar - tekst sözüň doly manysynda “ses” berýär.",
+            "whyNotOther": "Bir hatarda birmeňzeş harplar bilen artykmaç etseňiz, setir parodiýa diline öwrülýär we manysyndan daşlaşýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Eger manysy bellikler bolsa, ses dizaýny guralyň saýlanmagydyr: çyzylan “o / u” üçin cello, gaty “k / r / t” üçin deprekler, “i / e / l” çyrasy üçin tüýdük.",
+            "stepByStep": [
+              "Şekiliň fiziki duýgusyny kesgitläň: dymmak, üwemek, pyrlamak, ýylylyk, sowuk.",
+              "Setiriň esasy sözünde eýýäm bar bolan sesleri belläň.",
+              "Manysynyň takyklygyny pida etmezden, şuňa meňzeş çekimli sesler ýa-da çekimli sesler bilen 2-3 ýanaşyk sözleri ýuwaşlyk bilen goldaň."
+            ],
+            "selfDiagnostic": "Setiri gaty ses bilen okaň we soraň: ses ýazuwy şekiliň üstünde işleýärmi ýa-da “C harpyny nädip ýazyp biljekdigime serediň” diýip gygyrýarmy?",
+            "quickDrill": "2 setir ýazyň (ýa-da prozanyň 2 sözlemi): biri ýumşak doganlary (ot gürrüldisi), ikinjisi ýiti çekimli sesler (galanyň üçeginde doň)."
+          },
+          "sections": [
+            {
+              "heading": "Esasy ýazgy gurallary",
+              "body": [
+                "Terminleriň arasyndaky tapawut:"
+              ],
+              "bullets": [
+                "Allitasiýa: birmeňzeş çekimli sesleriň gaýtalanmagy (köplenç sözleriň ýa-da bogunly sözleriň başynda): \"Şäherde ýyldyrym çakdy.\"",
+                "Assonance: owaz ýa-da rezonans üçin çekimli sesleriň gaýtalanmagy: “Garaňky howuz, ukusyz sowuk.”",
+                "Sözlük: dürli çekimli sesler bilen içerki ýa-da soňky çekimli sesleriň gaýtalanmagy."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Bitarap ses vs gural",
+              "before": "Tomuň üstünde güýçli ýagyş ýagýardy we garaňkydy.",
+              "after": "Agyr damjalaryň bir bölegi galaýy urdy, çygly garaňkylyk bacada ýaňlandy.",
+              "why": "Gaty “f / b / d / r / t / k” doňuň we surnaýyň gykylygyny ýekeje-de gereksiz epitet bolmazdan suratlandyrýar."
+            }
+          ],
+          "mistakes": [
+            "Bir harpy gaýtalamak üçin manysyz sözleri bir setire uzatmak."
+          ],
+          "cheatsheet": [
+            "Alitirasiýa çekimli sesleriň gaýtalanmagydyr. Assonans - çekimli sesleriň gaýtalanmagy.",
+            "Bu çäre möhümdir: ses manysyny goldaýar, ýöne onuň ornuny tutmaýar."
+          ],
+          "checklist": [
+            "Ses saýlamak sahnanyň gurluşyna gabat gelýär",
+            "Çyzyk ajaýyp patta öwrülmedi"
+          ],
+          "exercise": {
+            "title": "Iki elementiň ses hereketi",
+            "prompt": "Her biri 3-4 setirden iki sany miniatýura ýazyň: biri - “Ümsüm gar” (ýumşak sonorantlar we çekimli sesler), ikinjisi - “Galp ýa-da ýyldyrym” (gaty ýerlikli)."
+          },
+          "quiz": {
+            "question": "Assonans näme diýilýär?",
+            "options": [
+              "Şol bir çekimli sesleri goňşy sözlerde gaýtalamak",
+              "Linehli setirleriň soňunda bir söz gaýtalaň",
+              "Bir sözlemde işlik goýmak"
+            ],
+            "explanation": "Assonans - stresli ýa-da ýakyn çekimli sesleriň gaýtalanmagy; çekimli sesleriň gaýtalanmagyna allitasiýa / çekimsiz diýilýär."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metafora, metonimiýa, sinekdoche we şekil dykyzlygy",
+          "summary": "Meňzeşlik (metafora) bilen deňeşdirme bilen deňeşdirme (metonimiýa) we tutuşlygyna (sinekdoche) ýerine bölekler bilen çalyşmagyň arasynda näme tapawut bar?",
+          "coreIdea": {
+            "idea": "Takyk şekil iki dünýäni duýdansyz birleşdirýär, ýöne hakykatdanam - “gözdäki buz” ýa-da “gözýaş deňzi” ýaly gowy geýilýän ýapgylardan gaça durýar.",
+            "whyThisWay": "Metonimiýa (“Puşkiniň hemmesini okaýaryn”, “tutuş zal dymýar”) sözleri tygşytlaýar we kinematiki takyklygy berýär we täze metafora görnüşiň görnüşini üýtgedýär.",
+            "whyNotOther": "Öli ýapyklar we garyşyk metaforalar (“ot tolkuny problemalaryň gür tokaýyna ýüzdi”) güýçli duýgynyň ýerine meýletin ýylgyryşy döredýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metafora iki meňzeş zadyň arasynda köpri gurýar (“wagt derýa”). Metonimiýa diňe ýanaşyk jikme-jiklikleri aňladýar (“direktor dymýar” ýerine “oturgyç dymýar”). “Synecdoche” bu bölegi tutuşlygyna alýar (“otuz gämi” ýerine “otuz ýelkenli”).",
+            "stepByStep": [
+              "Taslamadaky her bir suraty barlaň: ýüzlerçe tekstde sizden öň tapylmadymy?",
+              "Nyşananyň tejribesinden belli bir fiziki jikme-jiklik arkaly täze baglanyşyk dörediň.",
+              "Agzybirligi saklaň: bir abzasyň içinde gabat gelmeýän metaforalary (gämi + agaç + ot) kesmäň."
+            ],
+            "selfDiagnostic": "Göçme manyda Galam bilen metaforaňyzy çyzyp görüň. Dürli dünýälerden manysyz bir bulaşyklyk alsaňyz, bu garyşyk metafora, ony aýyrmaly.",
+            "quickDrill": "Üç klişany (“ýürekdäki buz”, “gaty nazary”, “dymmak gulaklary agyrdýar”) täze, göze görnüp duran şekiller bilen çalyşyň."
+          },
+          "sections": [
+            {
+              "heading": "Üç ýoluň takyk kartasy",
+              "body": [
+                "Şahyr we proza ​​üçin düýpli tapawut:"
+              ],
+              "bullets": [
+                "Metafora (meňzeşlik boýunça): “Polat gün ýaşmagy”, “ýat tozan üçek”.",
+                "Metonimiýa (gapma-garşylyk boýunça): \"Şäher uklamady\", \"iki tabak içdi\", \"ähli bölüm jedelleşdi.\"",
+                "Synecdoche (tutuşlygyna ýa-da tersine bölek): \"Süride ýüz kelle bar\", \"goşmaça eller gerek\"."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Öçürilen möhür vs takyk metonimiýa we täze şekil",
+              "before": "Gözlerinde sowuklyk bardy, ýüregi müň bölege bölündi.",
+              "after": "Gapyda iki çygly ellik galdy; otagda sowadylan kömüriň ysy bardy.",
+              "why": "Täze obýekt jikme-jigi, “ýüregiň şarlaryndan” has ýitgini we daşlaşmagy aňladýar."
+            }
+          ],
+          "mistakes": [
+            "Birek-birege päsgel bermek üçin üç sözlemi bir sözlemde jemläň."
+          ],
+          "cheatsheet": [
+            "Metafora - meňzeşlik. Metonimiýa - ýakynlyk. Synecdoche - bölek / tutuş.",
+            "Wizual gabat gelýändigini barlaň."
+          ],
+          "checklist": [
+            "Öçürilen markalar",
+            "Bir abzasda gapma-garşy (garyşyk) metaforalar ýok"
+          ],
+          "exercise": {
+            "title": "Markalary täzeden ýüklemek",
+            "prompt": "Takyk 1 täze metafora, 1 takyk metonimiýa we 1 sinekdoche ulanyp, kiçi okuw (100-140 söz) ýazyň."
+          },
+          "quiz": {
+            "question": "Goňşulyk ýörelgesine görä bir zady başga birine çalyşýan tropanyň ady näme (“tutuş zal el çarpdy”, “Blok okaýaryn”)?",
+            "options": [
+              "Metonymy",
+              "Anapaest",
+              "Giperbola"
+            ],
+            "explanation": "Metonimiýa düşünjeleri hakyky baglanyşyk bilen baglanyşdyrýar (awtor onuň kitaplary, ýeri ondaky adamlar)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "24-nji modul. Seriýalar, sikller, terjimeler we uýgunlaşmalar",
+      "subtitle": "Uzak aralyk: kesişýän ýaýlar, kanon Injili, metbugatyň arasynda geçiş (proza ​​↔ skript ↔ degişmeler) we edebi terjime",
+      "badge": "Seriýa we metbugat",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Sikl we seriýa arhitekturasy: ses ýaýy vs ýaý arkaly",
+          "summary": "Birinji kitabyň / seriýanyň soňunda okyja nädip kanagat bermeli we şol bir wagtyň özünde ony ikinji tomuna çyn ýürekden çagyrmaly.",
+          "coreIdea": {
+            "idea": "Her bir seriýadaky ýa-da seriýadaky her bir kitap öz esasy soragyny (ses ýaýyny) ýapmaly we şol bir wagtyň özünde has uly hekaýany bir ädim öňe (arkadan) geçirmeli.",
+            "whyThisWay": "Okyjy her satyn alma / görnüşde doly we gymmatly duýýar we arzan gaýa duýgusy bolmazdan täze bir gözýetim hasam uzalýar.",
+            "whyNotOther": "Birinji kitap hiç hili jogap bermezden orta sözlemi gutarsa ​​(“dowam etmeli ...”), okyjy gaharlanýar we seriýany terk edýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Bu aýlaw, gonuş basgançagyna meňzeýär: her bir kitap indiki uçuşy has ýokary görüp boljak (uly syr) durnukly platforma (öz soňy) üçin doly uçuşdyr.",
+            "stepByStep": [
+              "Sýu ploteti iki tablisa bölüň: sesiň ýerli soragy (doly ýapyň!) We seriýanyň ahyrky syry (bir ädim süýşüriň).",
+              "1-nji kitabyň soňunyň okyjynyň göwrümdäki esasy gapma-garşylykda ýeňiş ýa-da ýeňiş bilen ýeterlik derejede sylaglanýandygyna göz ýetiriň.",
+              "2-nji kitaby tötänleýin täze betbagtçylyk däl-de, kabul edilen kararyň gönüden-göni netijesi hökmünde açyň."
+            ],
+            "selfDiagnostic": "Ilkinji kitabyňyzy entek 5 tom okamaga taýyn bolmadyk adama maslahat berip biljekdigiňize göz aýlaň. Jogap “ýok, asla hiç zat gutarmaýar” bolsa, ses ýaýy ýok.",
+            "quickDrill": "Islendik seriýa ideýasy üçin 3 elementiň iki sanawyny ýazyň: “1-nji kitabyň soňunda näme ýapylýar” we “Netije 2-nji kitaby açýar.”"
+          },
+          "sections": [
+            {
+              "heading": "Üç görnüşli seriýa gurluşy",
+              "body": [
+                "Okyjy bilen öňünden şertnama saýlaň:"
+              ],
+              "bullets": [
+                "Epizodiki (özbaşdak ýagdaýlar): her kitapda täze bir ýagdaý bar, gahrymanlaryň gatnaşygy haýal ösýär.",
+                "Üznüksiz saga: uly göwrümli böleklere bölünen ullakan hekaýa.",
+                "Gibrid (altyn standart): özbaşdak göwrümli ýaý + çyzyk arkaly ösýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Netijesiz arakesme, köpri bilen tamamlanan göwrüm",
+              "before": "Gahryman gahrymany urmak üçin elini ýokary galdyrýar ... Birinji kitabyň soňy.",
+              "after": "Gahryman häkimi paş edýär we şäheri halas edýär, ýöne häkimiň seýfinde paýtagtyň buýruklaryny ýerine ýetirýändigi barada ýazgyly kartoçka tapýar.",
+              "why": "Sesiň gapma-garşylygy doly çözüldi we indiki kitap ýeňşiň logiki netijelerinden dünýä indi."
+            }
+          ],
+          "mistakes": [
+            "Her täze göwrümiň başynda häsiýetiň ösüşini emeli usulda täzeden düzüň."
+          ],
+          "cheatsheet": [
+            "Sesiň ýaýyny ýapyň, seriýanyň netijesini açyň.",
+            "2-nji kitapdaky uly mesele, 1-nji kitapdaky ýeňşiň bahasy."
+          ],
+          "checklist": [
+            "Birinji kitabyň öz soňy bar",
+            "Seriýa arkasy hakykatdanam öňe gitdi"
+          ],
+          "exercise": {
+            "title": "Bir sahypada üçlügiň çyzgysy",
+            "prompt": "Üçlügi üçin her sözlemde ýerli söz we 1-nji tom, 2-nji tom we 3-nji jilt üçin esasy netijäni düzüň."
+          },
+          "quiz": {
+            "question": "Tapgyryň birinji kitabynyň güýçli gutarmagyny gowşak gutarmakdan näme tapawutlandyrýar?",
+            "options": [
+              "Sesiň esasy soragyny doly ýapýar we soňunyň netijesinde indiki ädimi açýar",
+              "Jogap bermezden söweşiň ortasynda kesilýär",
+              "Thehli gahrymanlary birbada öldürýär"
+            ],
+            "explanation": "Okyjynyň ikinji jiltdäki netijelerine geçmezden ozal birinji jiltde doly hekaýa bolmaly."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Injil seriýalary we kanonyň dowamlylygyna gözegçilik",
+          "summary": "Ketharunekömegi bilen 500,000 söz aralygynda gözüň reňkini, senelerini, aralyklaryny we syrlaryny nädip bulaşdyrmaly däl?",
+          "coreIdea": {
+            "idea": "Adamyň ýady uzyn aýlawyň jikme-jikliklerine çydap bilmeýär - kanon gurluşly maglumatlar bazasynda ýaşamaly (kartlar,SQLitetablisalar, wagt çyzgysy).",
+            "whyThisWay": "Nyşan kartasyndaky ýa-da SQL tablisasyndaky bir hakykat sizi utandyryjy ýalňyşlyklardan halas edýär (“yz çep çeňňekden saga bökdi”).",
+            "whyNotOther": "“Soňky kitapda gyşyň bir aý dowam edendigini ýadymda ýaly” diýip bil baglasaň, hökmany suratda logiki çatryklar ýüze çykýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Tapgyryň Injili gäminiň ýazgy kitabyna meňzeýär: kapitan her çuňlugy we ýeliň tizligini ýatda saklamaýar, wakadan soň derrew ýazga alýar.",
+            "stepByStep": [
+              "Taslamaňyzdaky kanon üçin bukja / maglumat bazasyny dörediň: seneler, geografiýa, jady / tehnologiýa kanunlary, sözleriň sözlügi.",
+              "Her tamamlanan göwrümden soň üýtgeşmeler tablisasyny täzeläň (“kim diri”, “kim bilýär”, “haýsy artefakt”).",
+              "Diňe faktlary däl, eýsem gadaganlyk düzgünlerini hem ýazga alyň (bu dünýäde MÜMKIN)."
+            ],
+            "selfDiagnostic": "Taslamanyňyzyň esasyndan gahrymanyň 3-nji kitabyň başynda näçe ýaşyndadygyny we 1-nji kitapda haýsy ýaralary alandygyny 30 sekuntda jogap berip biljekdigiňize göz aýlaň.",
+            "quickDrill": "SQLitestudiýada meýdanlaryň ady, ýagdaýy, belli_ syrlary, şikes_ taryhy bilen “Canon_Characters” tablisasyny dörediň."
+          },
+          "sections": [
+            {
+              "heading": "Injil siklinde ýazylmaly zatlar",
+              "body": [
+                "Kanonyň bäş hökmany gatlagy:"
+              ],
+              "bullets": [
+                "Karta nokatlarynyň arasynda hronologiýa we syýahat wagty.",
+                "Bilim matrisi: her bapyň soňunda esasy syry bilýän.",
+                "Dünýäniň düzgünleri we çäklendirmeleri (güýjüň bahasy, çeşmeleriň, gadaganlyklaryň).",
+                "Atlaryň, toponimleriň we umumy harplaryň sözlügi (olary şahsy barlag sözlügiňize goşuň).",
+                "Açylmadyk wadalaryň sahypasy (“ýaraglar” we wada berlen ýygnaklar)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Pytraňňy bellikler we ýeke kanon ýazgysy",
+              "before": "3-nji bapyň taslamasynyň bir ýerinde portuň iki günlük pyýada ýoly ýazylýar; 18-nji bapda gahrymanlar üç sagadyň dowamynda ylgaýarlar.",
+              "after": "Cardol kartasynda: \"Şäher - Port: 60 km, pyýada 2 gün, atda 1 gün.\" 18-nji bap redaktirlenende, gapma-garşylyk derrew ýüze çykýar.",
+              "why": "Numbersazga alnan sanlar öz ýadyňyz bilen jedelleri ýok edýär."
+            }
+          ],
+          "mistakes": [
+            "Kanon ýazgylary, her bapdan soň täzelenmegiň ýerine ýylda bir gezek yzygiderli üýtgeýär."
+          ],
+          "cheatsheet": [
+            "Kanon kartoçkalarda, wagt çyzgysynda weSQLite- kellede däl.",
+            "“Bilim matrisasy” aýratyn möhümdir: syry kim we haçan öwrendi."
+          ],
+          "checklist": [
+            "Aralyklar, möhletler we dünýäniň esasy düzgünleri ýazylýar",
+            "Açylmadyk wadalaryň we syrlaryň sanawy saklanýar"
+          ],
+          "exercise": {
+            "title": "Bilim matrisi",
+            "prompt": "Dünýäňizdäki 3 esasy syry suratlandyryň we hersi üçin 3 gahrymanyň haýsysynyň hekaýanyň başynda, ortasynda we ahyrynda bilýändigini görkeziň."
+          },
+          "quiz": {
+            "question": "Uzyn kitaplar toplumynda gapma-garşylyklardan (“goof”) gaça durmagyň iň gowy usuly haýsy?",
+            "options": [
+              "Memoryadyňyza bil baglaň we belliksiz ýazyň",
+              "Täzelenen kanon Injilini saklaň (kartoçkalar, wagt tertibi, bilim matrisasy we tablisalarSQLite)",
+              "Çap edilenden soň derrew köne bölümleri pozuň"
+            ],
+            "explanation": "Düzülen kanon her gahrymanyň senelerini, aralyklaryny, ýaralaryny we bilim derejesini ýazýar."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Mediýa arasynda uýgunlaşma (proza ​​↔ skript ↔ degişmeler ↔ ses)",
+          "summary": "Lossitgisiz geçirilýän zat we täze gurşawyň tebigatyna laýyk täzeden dikeldilmeli zatlar.",
+          "coreIdea": {
+            "idea": "Wepaly uýgunlaşma asyl sözleriň we sahnalaryň hemmesini däl-de, eýsem esasy nerwini, mowzugyny we emosional täsirini - täze metbugatyň kömegi bilen gorap saklaýar.",
+            "whyThisWay": "Içerki monologlaryň romandan filme gönüden-göni geçirilmegi filmi ýelmeýär; şol bir pikiri jeste we redaktirleme ekranyň sahnasyny güýçli edýär.",
+            "whyNotOther": "“Sahypadan soň” kör göçürmek, ssenariýany ýa-da degişmäni okamak we seretmek zerarly ajaýyp surata öwürýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Kitaby filme terjime etmek fortepýano üçin simfoniýa terjime eden ýalydyr: birmeňzeş sesleri birbada çalyp bilmersiňiz, sazy we dartgynlygy düwmeler arkaly ýetirmeli.",
+            "stepByStep": [
+              "\"Kalbyňy göterýän\" sahnany kesgitläň (bir duýgy we bir öwrüm).",
+              "Görünmeýän pikirleri maksatly formatyň gurallaryna terjime ediň: kino - şekil we ses; gülkünç - panelleriň kontrasty we öwrümde pauza; ses - intonasiýa we dymmak.",
+              "Goldaw sahnalaryny we artykmaç gahrymanlary rehimsiz birleşdiriň."
+            ],
+            "selfDiagnostic": "Uýgunlaşdyrylan sahnany barlaň: sesi öçürseňiz (filmde) ýa-da tekst ýazgylaryny aýyrsaňyz (gülkünç ýagdaýda), esasy dawa henizem okalýarmy?",
+            "quickDrill": "Içerki pikirleriň bir abzasyny prozadan alyň we 1) 4 setir ssenariýa öwüriň, “pikirlenýär”, 2) degişme zolagynyň 3 paneliniň beýany."
+          },
+          "sections": [
+            {
+              "heading": "Her metbugatyň esasy güýçleri",
+              "body": [
+                "Format mümkinçiliklerini deňeşdirmek:"
+              ],
+              "bullets": [
+                "Proza: içki durmuşyň çuňlugy, diliň ritmi, nädogry göni gürlemek.",
+                "Film / serial: wizual subtekst, redaktirleme, aýdym-saz, aktýoryň göni barlygy.",
+                "Gülkünç zolak: zolak düzümi, çarçuwanyň ritmi we garaşylmadyk sahypa ýaýramagy.",
+                "Ses / podkast: ses äheňi, mikrofonyň aralygy, ses görnüşi we dymmak."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Içerki proza ​​vs wizual uýgunlaşma",
+              "before": "Proza: \"Kakasynyň özüni ýene aldandygyny, şol bir çagalyk hasraty bilen ýüregi sarsdy.\"",
+              "after": "Scriptazgy: \"INT. KITÇEN - Agşam. Stolda täze gymmat baha bar. Anna senä seredýär, soň köne, döwülen jaň sagadyna seredýär. Çek ýuwaş-ýuwaşdan ýarylýar.\"",
+              "why": "Abstrakt “ajy” iki zat bilen hereketiň arasynda takyk wizual kontrasta terjime edilýär."
+            }
+          ],
+          "mistakes": [
+            "Wizual hereket gözlemegiň ýerine uzyn sesli monology ssenariýa goýmak."
+          ],
+          "cheatsheet": [
+            "Göçme manyda däl-de, manysyny we duýgusyny uýgunlaşdyryň.",
+            "Her metbugat öz esasy dilinde gürleýär."
+          ],
+          "checklist": [
+            "Internalhli içerki tejribe maksatly media gurallaryna terjime edilýär",
+            "Sahnanyň emosional zarýady saklanýar"
+          ],
+          "exercise": {
+            "title": "Çarçuwaly dile terjime",
+            "prompt": "Prozanyň 1 gysga içerki abzasyny ýekeje pikir işliksiz ýazylan bölüme terjime ediň."
+          },
+          "quiz": {
+            "question": "Bir romany film ssenarisine uýgunlaşdyranyňyzda ýatda saklamaly iň möhüm zat näme?",
+            "options": [
+              "Tebigatyň ähli beýanynyň sözli teksti",
+              "Esasy gapma-garşylyk, tema we emosional öwrüm - olary görünýän hereketlere we seslere terjime etmek",
+              "Takyk birmeňzeş belgiler"
+            ],
+            "explanation": "Gowy uýgunlaşma esasy manyny täze gurşawyň ene diline terjime edýär."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Edebi terjime we ses lokalizasiýasy",
+          "summary": "Ritm, söz ýazgysy, idioma we medeni hakykatlary “ruhany yzarlamazdan” we häsiýeti ýitirmezden geçirmek.",
+          "coreIdea": {
+            "idea": "Gowy terjime sözlük bilen däl-de, eýsem täsiri bilen terjime edilýär: maksat dilini okyjyda asyl reaksiýa, ritm we ynam äheňini döredýär.",
+            "whyThisWay": "Intonasiýa deň bolan janly söz düzümi bilen janly bir düşünjäni bermek bilen, ölen “terjime” diliniň ýerine gahrymanyň sesini gorap saklarsyňyz.",
+            "whyNotOther": "Sözleýiş sözleri sözleriň tertibini bozýar, köçe sözlerini mekdep eserine öwürýär we çümdürmegi bozýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sözler bilen terjime - çyzgylara seretmän mozaikany nädip geçirmeli. Manysynyň lokalizasiýasy ilki portreti tutuşlygyna görýär, soňra bolsa ene diliň janly plitalaryndan seresaplylyk bilen ýygnaýar.",
+            "stepByStep": [
+              "Sözlemiň sanawyny we sosial manysyny kesgitläň (resmi, gülkünç, gödek, şahyrana).",
+              "Bir söz ýa-da jeza üçin kökleriň göçme manysy däl-de, funksional ekwiwalent gözläň.",
+              "Asyl nusgasyny bir gyra goýuň we terjimesini garaşsyz tekst hökmünde sesli okaň - islendik daşary ýurt sintaksisini arassalaň."
+            ],
+            "selfDiagnostic": "Hiç haçan gaty ses bilen aýtmajak ýa-da bu dilde gowy kitapda duş gelmejek terjime sözleriňizi belläň - bular gözleg üçin dalaşgärler.",
+            "quickDrill": "Başga bir dilden 3 sany many alyň we iki terjime wariantyny beriň: göçme manyda (gödek) we janly funksional analog."
+          },
+          "sections": [
+            {
+              "heading": "Janly lokallaşdyrmagyň üç düzgüni",
+              "body": [
+                "Terjime we köp dilli taslamalar üçin hil standartlary:"
+              ],
+              "bullets": [
+                "Terminleriň, atlaryň we geografiki atlaryň bitewi sözlügi (baplarda gapma-garşylyklar bolmazdan).",
+                "Sanawyň ýerine ýetirilmegi: degişme gülkünç bolmaly, iş resminamasy işewür bolmaly.",
+                "Gaty sesli okalanda tebigy söz tertibi we sözlemleriň janly ritmi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Gözleg kagyzy vs tebigy terjime",
+              "before": "Hotagdaý gyzgyn bolanda netijä gelmäge meýilli.",
+              "after": "Yssy pursatda egninden kesmäge öwrenişdi.",
+              "why": "Energiýa, many we şekil saklanýar, ýöne agyr yz kagyzy ýitdi."
+            }
+          ],
+          "mistakes": [
+            "Ene diliniň başgaça eşidilýän ýerinde iňlis / daşary ýurt söz tertibini we passiw sesi saklaň."
+          ],
+          "cheatsheet": [
+            "Aýry-aýry sözler däl-de, täsirleri hasaba alyň we ritmi terjime ediň.",
+            "Taýýar terjimesini ýakyn ýerdäki asylsyz gaty ses bilen barlaň."
+          ],
+          "checklist": [
+            "Tekstde göçme manyda maýyplar ýa-da keseki söz tertibi ýok",
+            "Atlaryň we adalgalaryň bitewi sözlügi saklandy"
+          ],
+          "exercise": {
+            "title": "Kagyz gözlemekden janly söze çenli",
+            "prompt": "Hasaba alyş we heňi saklamak bilen 4 sözli “terjime” sözlemini janly, tebigy tekste täzeden ýazyň."
+          },
+          "quiz": {
+            "question": "Güýçli edebi terjimesini göçme manyda näme tapawutlandyrýar?",
+            "options": [
+              "Asyl sözüň tertibiniň iň takyk göçürmesi",
+              "Maksat diliniň tebigy serişdelerini ulanyp, many, sözleriň sanawy, ritm we emosional täsir",
+              "Gahrymanyň häsiýetini saklamakdan doly ýüz öwürmek"
+            ],
+            "explanation": "Göni terjime, maksat diliniň tebigy gurluşyny bozmazdan asyl niýetini we täsirini saklaýar."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Courseörite kurs: Detektiv, triller we şübhe",
+      "subtitle": "Geçip bolmajak derňewi nädip jemlemeli, subutnamalary dogruçyl gizlemeli, gorkyny dolandyrmaly we güýçli aýanlyga alyp barmaly",
+      "badge": "Detektiv",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Jenaýatyň binagärçiligi we goşa dildüwşük",
+          "summary": "Iki sany garaşsyz hekaýany baglanyşdyrýarys - jenaýatyň nähili bolandygyny (geçmişde) we derňewçiniň nädip derňeýändigini (häzirki döwürde).",
+          "coreIdea": {
+            "idea": "Her detektiw hekaýada bir wagtyň özünde iki dildüwşük bar: jenaýatyň dildüwşigi (gizlin hakykat) we derňew meýilnamasy (hakykatyň kem-kemden açylmagy).",
+            "whyThisWay": "Birinji sahnadan öň birinji sýu ploteti anyk kesgitlemek bilen, subutnamalary ikinjisine gapma-garşylyksyz paýlap bilersiňiz.",
+            "whyNotOther": "Geçip barýarka bir sebäp we usul düzseňiz, ortada alibi we logika deşikleri peýda bolýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Arheologiki gazuw-agtaryş işini göz öňüne getiriň: ilki tutuş gadymy şäher (jenaýat) bardy, soň bolsa ýer bilen örtüldi, indi arheolog (detektiv) gatlaklary ters tertipde aýyrýar.",
+            "stepByStep": [
+              "Hakyky jenaýaty 6 punktda ýazyň: sebäp, pursat, ýarag, meýilnama, şowsuzlyk / awariýa, örtük.",
+              "Şowsuzlyk döwründe haýsy yzlaryň galandygyna üns beriň - yzsyz ajaýyp jenaýat ýok.",
+              "Derňewçiniň netijelerini her täze subutnama köne, amatly wersiýany inkär eder ýaly tertipläň."
+            ],
+            "selfDiagnostic": "Barlaň: tapylan subutnamalar gahrymany derňewiň ugruny üýtgetmäge mejbur edýärmi ýa-da eýýäm bilýänlerini tassyklaýarmy?",
+            "quickDrill": "Mini-detektiv üçin ýazyň: 1) jenaýatçynyň ideal meýilnamasy; 2) ýalňyş giden ýeke-täk öý işi."
+          },
+          "sections": [
+            {
+              "heading": "Güýçli jenaýatyň üç sütüni",
+              "body": [
+                "Manylary, Motiw, Mümkinçilik:"
+              ],
+              "bullets": [
+                "Motiw: näme üçin bu adam häzir hemme zady töwekgelçilige salýar.",
+                "Manysy: bir gural, ussatlyk ýa-da maglumat.",
+                "Mümkinçilik: hereket edip biljek wagt penjiresi (alibi ýasamak bilen birlikde)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tötänleýin çaklama vs kämil meýilnama ýalňyş gitdi",
+              "before": "Derňewçi kassanyň geň hereket edýändigini duýdy we ganhory çaklady.",
+              "after": "Jenaýatçy sagady ojakda öňünden goýdy, ýöne indiki otagdaky awtomatiki jaňyň hakyky wagtda işlejekdigini ýatdan çykardy - 12 minutlyk aralyk alibi ýok edýär.",
+              "why": "Maslahat belli bir meýilnamanyň şowsuzlygyna we fiziki hakykata daýanýar."
+            }
+          ],
+          "mistakes": [
+            "Barlap boljak gapma-garşylygyň ýerine detektiviň duýgusyna çözgüt guruň."
+          ],
+          "cheatsheet": [
+            "Ilki jenaýat meýilnamasy (100% dogry) → soň derňew meýilnamasy.",
+            "Motiw + manylar + pursat + hakyky şowsuzlyk."
+          ],
+          "checklist": [
+            "Jenaýat minut bilen aýratyn beýan edilýär",
+            "Baş şübheli, sebäbini, serişdesini we mümkinçiligini subut etdi"
+          ],
+          "exercise": {
+            "title": "Meýilleşdiriň we döwüň",
+            "prompt": "Jenaýaty suratlandyryň (150–220 söz): kemsiz ýaly görünýän meýilnama we esasy subutnama boljak gündelik ýalňyşlyk."
+          },
+          "quiz": {
+            "question": "Klassiki detektiw hekaýada haýsy iki parallel sýuotset baglanyşýar?",
+            "options": [
+              "Iki sany baglanyşyksyz söýgi setiri",
+              "Jenaýatyň gizlin dildüwşigi we derňewiň görünýän dildüwşigi",
+              "Şäheriň iki meňzeş beýany"
+            ],
+            "explanation": "Okyjy häzirki derňewi yzarlaýar we geçmişden jenaýatyň hakyky zynjyryny kem-kemden dikeldýär."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Güman edilýänler we güýçli alibiler",
+          "summary": "Her şübheli adamy nädip diri we ynançly edip bolar - öz syry we ynandyryjy gorag ugry bilen.",
+          "coreIdea": {
+            "idea": "Güman edilýänleriň gowy topary 4-6 gapma-garşylykly adamdan ybarat, olaryň hersiniň derňew üçin ýalan sözlemäge gowy sebäbi bar.",
+            "whyThisWay": "Güman edilýän adamyň ýalany öz syry sebäpli ýüze çykanda, okyjy ahyryna çenli tüýs ýürekden şübhelenýär.",
+            "whyNotOther": "Bir şübheli derrew erbet adam ýaly hereket etse, galanlary bigünä perişdeler bolsa, syr ikinji bapda ölýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Birnäçe gulplanan guty bolan stol ýaly: hersi tagalla bilen açylýar, ýöne hakyky hakykat diňe birinde, galanlary beýleki adamlaryň günälerini öz içine alýar.",
+            "stepByStep": [
+              "Güman edilýänleriň her biri üçin kartoçka dolduryň: pida bilen baglanyşyk, sebäp, alibi, şahsy syr (adam öldürmek bilen baglanyşykly däl).",
+              "Okyjynyň atlaryny bulaşdyrmazlygy üçin olaryň keşplerini we sözleýiş usulyny tapawutlandyryň.",
+              "Sorag wagtynda her şübheli adamyň ýalanlarynyň tebigy çykýandygyna göz ýetiriň."
+            ],
+            "selfDiagnostic": "Şübhelenýänleriň sanawyna baha beriň: azyndan üçüsini kitabyň ýarysynda günäkärläp bilersiňizmi?",
+            "quickDrill": "Mini sorag-jogap ýazyň: şaýat duşuşygyň wagty barada ýalan sözleýär, ýöne onuň abraýyny gorap, ganhorlygy gizlemeýänligi ýüze çykýar."
+          },
+          "sections": [
+            {
+              "heading": "Näme üçin “ikinji derejeli syr” gerek?",
+              "body": [
+                "Hakyky adamlar sorag wagtynda seýrek bolýar. Ownuk syrlar (bergiler, iş, galp hasabat) emeli gurnama bolmazdan organiki dartgynlylygy döredýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Multfilm gahrymanlary vs janly web",
+              "before": "Goňşularyň hemmesi mylaýymdy, diňe garaňky hasapçy burçda gaşlaryny ýitirdi.",
+              "after": "Kärendeçiniň her biriniň öz hasaby bar: dul aýal islegini üýtgetdi, goňşusy hasaba alynmadyk bir işi gizledi we dostlukly lukman açaryň ýitirilen sagadynda uçuşyna gijä galdy.",
+              "why": "Okyjy, awtordan taýýar maslahat almazdan, faktlary özi ölçäp alýar."
+            }
+          ],
+          "mistakes": [
+            "Örän meňzeş şübheli adamlary dörediň (tapawutly aýratynlygy bolmadyk 10+ adam)."
+          ],
+          "cheatsheet": [
+            "Iň amatly ýadro, özleriniň “ikinji syry” bilen 4–6 açyk şübheli."
+          ],
+          "checklist": [
+            "Hekaýanyň ýarysynda azyndan üç wersiýa bar",
+            "Güman edilýänleriň hersiniň öz sesi we hakykaty gizlemek maksady bar."
+          ],
+          "exercise": {
+            "title": "Üç adam şübheli",
+            "prompt": "3 şübheli kartoçka ýasaýyň: jemgyýetçilik roly, sebäp, alibi we şahsy däl jenaýat syry."
+          },
+          "quiz": {
+            "question": "Näme üçin detektiw hekaýada şübhelenýänlere esasy jenaýat bilen baglanyşykly bolmadyk şahsy syrlar berilýär?",
+            "options": [
+              "Bölümleriň göwrümini emeli usulda uzatmak",
+              "Sorag wagtynda gaçmak we ýalan sözlemek möhüm we dogruçyl şübhe döretmek üçin",
+              "Awtoryň özüni bulaşdyrmak"
+            ],
+            "explanation": "Hakyky syrlar derňewiň gidişinde dogruçyl düşündirilýän ynandyryjy ýalan netijelere sebäp bolýar."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Sorag sahnasy we wersiýa duel",
+          "summary": "Stolda söhbetdeşligi arakesmeler, duzaklar we başlangyç bilen dinamiki duele nädip öwürmeli.",
+          "coreIdea": {
+            "idea": "Güýçli sorag sorag-jogap soragnamasy däl-de, iki maksatdan ybarat: biri hakykaty açmak isleýär, ikinjisi wersiýany goramak we detektiviň bilýän zatlaryny barlamak isleýär.",
+            "whyThisWay": "Iki tarap hem sorag berende, gödek gürläp, jogap bermekden gaça dursa, söhbet feýting ýaly bolýar.",
+            "whyNotOther": "Şaýat birinji soragdan ähli faktlary ýerine ýetirse, dartgynlyk ýok bolar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Sorag poker oýny: ilkinji minutda ähli surnaý kartlaryňyzy stoluň üstünde goýup bilmersiňiz; Ilki bilen kiçijik jedeliň reaksiýasyny barlaýarsyňyz.",
+            "stepByStep": [
+              "Derňewçä kiçijik bir aldaw beriň (şahsy jikme-jiklik) we wakanyň ahyryna çenli esasy surnaý kartasynda saklaň.",
+              "Güman edilýän adam bir sorag bilen jogap bersin, mowzugy üýtgediň ýa-da ownuk-uşak zatlara baş goşsyn.",
+              "Wersiýany gygyrmak bilen däl-de, belli bir gapma-garşylykda jikme-jik bölüň."
+            ],
+            "selfDiagnostic": "Soragy barlaň: sahnanyň başynda kimiň başlangyjy bar we ahyrynda elini üýtgedýärmi?",
+            "quickDrill": "Söhbetdeşini biri-birine laýyk gelmezlik üçin, detektiv howa ýa-da wagt hakda bigünä sorag berýän 8 setirli duel ýazyň."
+          },
+          "sections": [
+            {
+              "heading": "\"Tersine duzak\" usuly",
+              "body": [
+                "Güman edilýän adam ilki bilen agdyklyk etsin (jady, degişme, hüjüm). Oturgyçda näçe ynamly otursa, goragyny bozýan asuda hakykat şonça-da güýçlenýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tüýdük kartoçkasy bilen anketa",
+              "before": "-Nirde bolduň? - Öýde. - lyingalan sözleýärsiň! - Bolýar, men seýilgähdedim.",
+              "after": "- Bütin agşam öýde hasaplaşyklary tertiplemek bilen geçirdim. - Agşam rahat, şeýlemi? - Men arz etmeýärin. \"Blokda sekizden on aralygynda çyralaryň nädip öçürilendigini hiç kim görmedi.\"",
+              "why": "Gygyrman asuda jikme-jiklik alibi berk bozýar."
+            }
+          ],
+          "mistakes": [
+            "Quietuwaş, takyk hakykat on esse güýçli işleýän ýerinde gykylyk we haýbat atyň."
+          ],
+          "cheatsheet": [
+            "Sorag + goranmak + pauza + gizlin fakt.",
+            "Sahnanyň içinde inisiatiwanyň eýesini üýtgediň."
+          ],
+          "checklist": [
+            "Güman edilýän adam diňe maglumat bermek däl-de, özüni işjeň goraýar",
+            "Aýlaw nokady belli bir gapma-garşylyga esaslanýar"
+          ],
+          "exercise": {
+            "title": "Dialogda duzak",
+            "prompt": "Gysga sorag (180–250 söz) ýazyň, onda detektiv ýalany asuda, ownuk jikme-jiklik bilen açýar."
+          },
+          "quiz": {
+            "question": "Sorag sahnasyny hakykatdanam dartgynly edýän näme?",
+            "options": [
+              "Derňewçi birinji setirden gaty gygyrýar",
+              "Iki tarapyňam gizlin maksady bar, biri-birini barlaýarlar we başlangyç takyk hakykatdan geçýär",
+              "Şaýat sanawdaky ähli soraglara derrew dogruçyl jogap berýär"
+            ],
+            "explanation": "Gizlin jikme-jiklikli psihologiki duel, gury anketadan has dartgynlylygy saklaýar."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "Ylham sahnasy we emosional netijeler",
+          "summary": "Threadhli sapaklary bir zarbada nädip ýygnamaly, çekilen leksiýalardan gaça duruň we dogruçyl gutarmaly.",
+          "coreIdea": {
+            "idea": "Bu açyş, derňewiň her ädiminde uzyn leksiýa däl-de, emosional we logiki öwrülişik pursatydyr.",
+            "whyThisWay": "3 esasy maslahaty bir fleşka getireniňizde, okyjynyň özi tapmanyň böleklerini 80% jemleýär we derrew hereketiň bahasyny kesgitläň.",
+            "whyNotOther": "Eger-de detektiv 15 sahypany okyjynyň eýýäm gören zatlarynyň hemmesini monoton görnüşde sarp etse, dartgynlyk iň ýokary derejä ýetýär."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Ekspozisiýa, tanyş otagda wyklýuçateliň süýşmegine meňzeýär: ähli zatlar derrew täze ýagtylykda peýda bolýar. Her oturgyjyň reňkini görkezmek üçin 10 minut sarp etmegiň zerurlygy ýok.",
+            "stepByStep": [
+              "Iň güýçli 3 fakt ýygnaň (gowşak taraplary taşlaň) we ýokarlanýan tertipde tertipläň.",
+              "Kitaphanada ygtybarly söz däl-de, hereket ýa-da töwekgelçilikli duzak ediň.",
+              "Gysga wagtlyk sahna goýuň (denouement): diri galanlar haýsy bahany tölediler?"
+            ],
+            "selfDiagnostic": "Derňewçiniň soňky çykyşyny barlaň: logikany ýitirmän ýarym kesip bolýan bolsa, öňe gidiň we kesiň.",
+            "quickDrill": "Detektiviň çözgüdini takyk üç gysga söz düzümine we günäkäriň bir reaksiýasyna azaldyň."
+          },
+          "sections": [
+            {
+              "heading": "Hakykatyň bahasy",
+              "body": [
+                "Iň güýçli detektiw hekaýalar we trillerler diňe “kim?” Diýen jogap bilen däl, eýsem ahlak taýdan-da gutarýar: gahrymanyň aýan edilen hakykat bilen näme edýändigi."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Leksiýa vs 3 fakt we baha",
+              "before": "Derňewçi 1-nji bapdan 14-nji bap aralygynda bolup geçen wakalaryň hemmesini jikme-jik gürrüň berdi, soň bolsa günäkär alyldy.",
+              "after": "Stoluň üstünde bilet, açarlar we ýyrtylan kagyz bardy. \"Otly on minut ir gitdi\" -diýip, ýuwaşlyk bilen aýtdy. - youöne bu hakda jaňdan öňem bilýärdiňiz. Aýal gapydan howlukmady - ýüzügi çykardy we açarlaryň gapdalynda goýdy.",
+              "why": "Üç ýapgydan gysga urgy we saklanan hereket güýçli duýgy gutarýar."
+            }
+          ],
+          "mistakes": [
+            "Jenaýatçynyň hereketlerini ägirt uly monolog bilen aklamak, hemme zat eýýäm düşnükli."
+          ],
+          "cheatsheet": [
+            "Açylyşyň iň ýokary nokadynda 3-den köp täsir galdyrmaýar.",
+            "“Kim?” Diýen jogapdan soň hakykatyň bahasyny görkeziň."
+          ],
+          "checklist": [
+            "Iň soňky düşündiriş gysga we dinamiki",
+            "Duşuşygyň emosional netijeleri görkezilýär"
+          ],
+          "exercise": {
+            "title": "Ahyrky basyň",
+            "prompt": "Logiki zarbany takyk üç jikme-jiklik bilen jemläp, açyk sahnany ýazyň (180–240 söz)."
+          },
+          "quiz": {
+            "question": "Iň soňky açyş sahnasynda nämelerden gaça durmaly?",
+            "options": [
+              "Esasy subutnamalary bir ýere jemlemek",
+              "Ahyry okyja mälim bolan sahnalaryň köp sahypaly monolog bilen gaýtalanmagy bilen çyzyň",
+              "Hakykatyň emosional bahasyny görkeziň"
+            ],
+            "explanation": "2-3 aýgytly jikme-jiklik bilen takyk iş taşlaýyş, uzyn leksiýadan has güýçli işleýär."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Courseörite kurs: Interaktiw taryh,RPGwe gözlegler",
+      "subtitle": "Kombinator partlamasyz şahalar, çäkli döwlet maşynlary we dünýä baýdaklary, daşky gurşaw hekaýalary we uçar bargesalary",
+      "badge": "Oýun hakda gürrüň",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Şahamça we çüýşeler",
+          "summary": "Oýnaýja tekstiň çalt ösmegine gark bolmazdan hakyky erkinlik we netijeler duýgusyny nädip bermeli (2^n).",
+          "coreIdea": {
+            "idea": "Şahamça janköýer ýaly çäksizlige däl-de, “monjuklara” gurulýar: oýunçylar ýerli saýlawlara erkin gatnaşýarlar, ýöne üýtgän ýagdaýy bilen esasy sýu plotet düwünlerine birleşýärler.",
+            "whyThisWay": "Býudjetiňi we güýjüňi tygşytlaýarsyň, ýöne oýunçynyň hakyky duýgusyny saklaýarsyň: öňki saýlawlar indiki sahnanyň äheňini, ýaranlaryny we bahasyny üýtgedýär.",
+            "whyNotOther": "Her bir saýlawy aýratyn düýbünden täze bir setir bilen baglanyşdyran bolsaňyz, 10 ikilik saýlawdan soň 1024 dürli gutarnykly ýazmaly bolarsyňyz."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Derýa deltasyny ýa-da simdäki monjuklary göz öňüne getiriň: derýa akymlary dürli kenarlara bölünýär, gaýyklary we ýoldaşlary çalyşýar, ýöne her kim bir uly jemleýji köle akýar we dürli ýollar bilen ýüzýär.",
+            "stepByStep": [
+              "Oýunçylaryň köpüsiniň geçjek 3-4 hökmany sýu plotet nokatlaryny (“päsgelçilikler”) kesgitläň.",
+              "Düwünleriň arasynda maksada ýetmegiň 2-3 manyly ýoluny beriň (diplomatiýa, mekirlik, güýç).",
+              "Konwergensiýa nokadynda, öňki saýlawy reaktiw hatar ýa-da çeşme üýtgemegi bilen görkeziň (şonuň üçin saýlaw boş görünmeýär)."
+            ],
+            "selfDiagnostic": "Her saýlawy barlaň: iň bolmanda üçüsinden biri - gahrymanyň garaýşy, bahasy / çeşmesi ýa-da sahnany çözmegiň usuly? Notok bolsa, saýlamak ýalňyş.",
+            "quickDrill": "5 düwün gözlemek: Başlamak → 3 dürli çemeleşme → Umumy ýakynlaşma sahnasy, bu ýerdeNPCreaksiýasy saýlanan çemeleşmä baglydyr."
+          },
+          "sections": [
+            {
+              "heading": "Şrödingeriň saýlamagy we ýerli netijeleri",
+              "body": [
+                "Käwagt iki dürli jogap bir hadysa sebäp bolýar, ýöne ýaranlaryň garaýşyny, maglumatlaryny ýa-da sylagyny üýtgediň. Esasy zat, jogap bolmazdan “saýlama” bilen bir setiri gizlemek däl."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Düwünde şöhlelenmek bilen saýlama vs şahanyň illýuziýasy",
+              "before": "A saýlama: \"Garawula kömek ediň.\" B saýlamak: ähmiýet bermäň. Iki ýagdaýda-da garawul şol bir sözlemi aýdýar.",
+              "after": "Derwezäniň ýakynlaşma nokadynda: kömek eden bolsaňyz, garawul ýuwaşlyk bilen gapynyň girelgesiniň açaryny berýär; geçip barsaň, para ýa-da abraýy barlamagy talap edýär.",
+              "why": "Dildüwşük nokady umumy, ýöne oýunçy hereketiniň agramyny aç-açan duýýar."
+            }
+          ],
+          "mistakes": [
+            "Birinji hereketde tükeniksiz şahalary öndürmek, finala çenli ýeterlik güýç ýok.",
+            "Oýnaýja düýbünden birmeňzeş jogap berýän üç jogap görnüşini beriňNPC."
+          ],
+          "cheatsheet": [
+            "Şahamça → päsgelçilik arhitekturasy 2 ^ n partlamadan halas edýär.",
+            "Her saýlaw, äheňi, bilimi, çeşmäni ýa-da gatnaşygy üýtgetmeli."
+          ],
+          "checklist": [
+            "Esasy çatryklar dolandyrylýan sýu plotet düwünlerine birleşýär",
+            "Öňki saýlawlar ýakynlaşma nokadynda ep-esli derejede görkezilýär"
+          ],
+          "exercise": {
+            "title": "Gözleg monjugy",
+            "prompt": "Mini-gözleg (200 söz) dizaýn ediň: başlangyç, 3 dürli ýol we 3 sany reaksiýa opsiýasy bilen 1 umumy netijeNPC."
+          },
+          "quiz": {
+            "question": "Näme üçin “şahalar we päsgelçilikler” modeli kyssa dizaýnynda ulanylýar?",
+            "options": [
+              "Oýunçynyň haýsydyr bir karar bermeginiň öňüni almak",
+              "Saýlawlaryň erkinligini we netijelerini goramak üçin, täsin şahalaryň sanynyň çalt ösmeginden gaça durmak üçin (2^n)",
+              "Dokma ýüklemesini çaltlaşdyrmak"
+            ],
+            "explanation": "Commonygnan baýdaklary göz öňünde tutup, umumy düwünlere öwrülmek hekaýany çuň we hakykatdanam doly edýär."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Döwlet maşynlary (FSM) we dünýä döwlet baýdaklary",
+          "summary": "Modully gepleşikler, üýtgeýän şertler we reaktiwlik: Ssenaristiň ulgam arhitektory ýaly pikir edişi.",
+          "coreIdea": {
+            "idea": "Gigant gaty göçürme agaçlarynyň ýerine häzirki zaman oýun kyssa dünýä baýdaklaryny (Döwlet maşynlary) saklaýar we şertlere görä gysga modully bloklardan gepleşik ýygnaýar.",
+            "whyThisWay": "\"FactionTrust> = 5\" ýaly bir baýdak, tutuş şähere ýüzlerçe şahany täzeden ýazmazdan pleýere täzeçe reaksiýa bermäge mümkinçilik berýär.",
+            "whyNotOther": "Logikany diňe üýtgeýjilersiz çyzykly tekstde saklasaňyz, oýnuň ortasynaNPCşäherini halas edenden soň nätanyş ýaly salamlaşyp başlaň."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Döwlet enjamy ýady bolan svetofora meňzeýär:NPChäzirki ýagdaýyny bilýär (“asuda”, “şübheli”, “duşman”, “ýaran”) we diňe aç-açan wakalara esaslanýar.",
+            "stepByStep": [
+              "Taslama üýtgeýänleriniň aýdyň sözlügini dörediň (mysal üçin,SQLitetablisasynda: \"MetCaptain\", \"CityAlert\", \"HasSeal\").",
+              "NPCdüwmesiniň we geçiş trigger hadysalarynyň dogry ýagdaýlaryny aýdyp beriň.",
+              "Her ştat üçin gysga modully göçürme ýazgylaryny ýazyň."
+            ],
+            "selfDiagnostic": "Oýnaýjynyň gözlegini ters tertipde tamamlandygyny göz öňüne getiriň (ilki subutnamalary tapdy, soň müşderi bilen gürleşdi). Munuň üçin amatly sapak barmy?",
+            "quickDrill": "3 ştatda bir söwdagäri suratlandyryň (\"bitarap\", \"ynamdar\", \"duşmançylykly\"): geçiş trigger + her biri üçin 1 gutlag belligi."
+          },
+          "sections": [
+            {
+              "heading": "Diňe agaç däl-de, yzygiderlilik",
+              "body": [
+                "Baýdaklary ykjam we manyly saklaň: 200 tötänleýin \"flag_42\" däl-de, okalýan ýagdaýlar (\"BridgeDestroyed = true\", \"CompanionTrust = 3\"). Synagdaky näsazlyklardan halas edýär we redaktirlemegi aňsatlaşdyrýar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "StatikNPCvs maşyn ýagdaýy",
+              "before": "Garawul elmydama: \"Içeri gir, syýahatçy, ses çykarma.\"",
+              "after": "DEFAULT: \"Içeri gir, ses çykarma\" | Eger duýduryş = dogry bolsa: \"Dur! Kim signal berdi? | IF SavedCaptain = true:\" Derwezeler size hemişe açyk. \"",
+              "why": "Oýunçynyň hereketlerini ýada salýandygy üçin dünýä özüni janly duýýar."
+            }
+          ],
+          "mistakes": [
+            "Soň hiç ýerde barlanmaýan üýtgeýjileri dörediň."
+          ],
+          "cheatsheet": [
+            "FSM = Ştatlar + Geçiş triggerleri + şertli nusgalar.",
+            "Gözlegleriň “nädogry” tertibini barlaň."
+          ],
+          "checklist": [
+            "Her açar baýdagyň anyk ady we barlanjak ýeri bar",
+            "Oýunçy, söhbetdeşlik göz öňünde tutulmazdan ozal elementi tapanda"
+          ],
+          "exercise": {
+            "title": "Nyşan pulemýot",
+            "prompt": "Gözleg üçin geçiş tablisasyny düzüňNPC: 3 ştat, 2 baýdak we 3 gysga salam."
+          },
+          "quiz": {
+            "question": "Näme üçin oýun senarisinde çäkli döwlet maşynlaryny (FSM) we dünýä döwlet baýdaklaryny ulanýarys?",
+            "options": [
+              "Dialogyň hemmesini saz bilen çalyşmak",
+              "Dünýä / gatnaşyk üýtgemelerini yzarlamak we äpet agaçsyz laýyk göçürmeleri dinamiki saýlamak",
+              "Oýuny ähli dillere awtomatiki terjime etmek"
+            ],
+            "explanation": "Döwletler we üýtgeýjiler dünýäni reaktiwleşdirýär we uly ssenariýalary saklamagy has aňsatlaşdyrýar."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Daşky gurşaw boýunça hekaýa: ýekeje sözem ýok hekaýa",
+          "summary": "Lore we dramanyň sessiz göterijisi hökmünde giňişlik, ýagtylyk, yzlar we obýektleriň tertibi.",
+          "coreIdea": {
+            "idea": "Oýunlarda iň oňat hekaýa köplenç gepleşiksiz okalýar: degilmedik çaýyň gapdalyndaky bir oturgyç üç ekranly bellikden köp diýýär.",
+            "whyThisWay": "Oýunçy, giňişligi öwrenip, öz netijelerini çykarýar we leksiýany diňleýji däl-de, özüni açan ýaly duýýar.",
+            "whyNotOther": "Dünýäniň ähli taryhyny uzyn, hökmany gepleşiklere we aýlawlara taşlasaňyz, köp oýunçy diňe tekste basýar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Daşky gurşawy hekaýa etmek kazyýet işgäriniň bir otagdaky işidir: tozan, ýagtylyk, çyzgylar we ýagdaýlaryň özi betbagtçylykdan bir minut öň ssenariýa döredýär.",
+            "stepByStep": [
+              "Otagyň mikro hekaýasyny bir sözlemde düzüň (mysal üçin: \"ol gitmäge howlukdy, ýöne diňe bir surata düşmegi başardy\").",
+              "Tekstsiz aç-açan okalýan 3 sany fiziki maglumatlary / jikme-jiklikleri saýlaň.",
+              "Gözüň hekaýany tapmagy üçin bir “özüne çekiji nokady” (ýagtylygyň şöhlesi, ters reňk) goşuň."
+            ],
+            "selfDiagnostic": "Noteshli bellikleri aýyryp,NPCýerleşýän ýerini suratlandyryň: daşarky okyjy bu ýerde näme bolandygyny çaklap bilermi?",
+            "quickDrill": "Taşlanan hassahana otagy üçin ýekeje setir hem gyssagly ewakuasiýa wakasyny gürrüň berýän 3 mowzuk jikme-jigini dörediň."
+          },
+          "sections": [
+            {
+              "heading": "Kosmosyň üç düzgüni",
+              "body": [
+                "Dereje dizaýneri we ssenariý ýazyjysy üçin ýörite usullar:"
+              ],
+              "bullets": [
+                "Conditionagdaýyň gapma-garşylygy: ýakylýan koridorda arassa çagalar oýunjagy.",
+                "Gözüň öňüne alyp barmak: ýagtylyk, yzlar, dargadylan kagyzlar peýkamsyz ugry görkezýär.",
+                "Bellik diňe tortuň üstünde oýnamak: at ýa-da duýgy goşýar, ýöne eýýäm görünýän zady köpeltmeýär."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Sözsüz bellikdäki sahnada leksiýa",
+              "before": "Bellik: \"Duşmanlar düýn hüjüm etdiler, hemmeler gorkdular, agşamlyk naharyny goýdular we derrew ýerzemine ylgadylar.\"",
+              "after": "Stoluň üstünde iki tabak guradylan çorba we agdarylan tabul bar. Çygly yz stoldan ýerzeminiň açyk lybasyna çenli uzalyp gidýär we aýlawda bir şarf bar.",
+              "why": "Oýunçy derrew gaçmagyň howlukmaçlygyny we ugruny okaýar."
+            }
+          ],
+          "mistakes": [
+            "Kodeksde uzyn düşündirişli aç-açan wizual sahnany göçüriň."
+          ],
+          "cheatsheet": [
+            "Ilki bilen 3 mowzuk yzy → soň (zerur bolsa) 2-3 setirden gysga bellik."
+          ],
+          "checklist": [
+            "Otagda hatda belliksiz mikro hekaýa aýdylýar",
+            "Lightagtylyk we ýodalar tebigy ýagdaýda oýunçynyň gözüne ýol görkezýär"
+          ],
+          "exercise": {
+            "title": "Belliksiz otag",
+            "prompt": "Iki ýaşaýjynyň arasyndaky gapma-garşylygy 4 obýekt ulanyp aňsatlyk bilen çözüp boljak oýun otagyny (150–200 söz) aýdyp beriň."
+          },
+          "quiz": {
+            "question": "Daşky gurşawy gürrüň bermegiň esasy güýji näme?",
+            "options": [
+              "Sesi we sazy doly çalyşýar",
+              "Oýunçynyň özi hekaýany obýektler, yzlar, ýagtylyk we giňişlik arkaly - hökmany leksiýalar bolmazdan okaýar",
+              "Mümkin boldugyça uzyn gündelik ýazmaga mümkinçilik berýär"
+            ],
+            "explanation": "Kosmos hekaýany derrew ýetirýär we oýunçyny synçy we gözlegçi hökmünde özüne çekýär."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Gabygylar (reaktiw nusgalar) we gysga kod",
+          "summary": "Gaýtalanýan söweş / gündelik gykylyklar üçin iň ýokary belgini 3-6 sözde nädip goýmaly we ýalňyş ýazgylary okalýar.",
+          "coreIdea": {
+            "idea": "Gabygy ýygy-ýygydan seslenýär, bu bolsa her setiriň gaty gysga, häsiýetli we dünýäniň ýagdaýyna laýyk üýtgeşiklikleriň bolmalydygyny aňladýar.",
+            "whyThisWay": "Gysga, täsirli gabyk AI häsiýetini janlandyrýar we oýun oýnamazdan atmosferany güýçlendirýär.",
+            "whyNotOther": "Garawul her 20 sekuntda şol bir uzyn sözlemi aýtsa, oýunçy derrew ýadar we çümdürilmegini ýitirer."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Gaby fonda çotga urmagyna meňzeýär: her kirpigi çyzmak hökman däl, howa we howp bilen üýtgeýän bir janly, takyk reňk gerek.",
+            "stepByStep": [
+              "Triggerler toparyny dörediň (boş / duýduryş / söweş / post_combat / ýagyş / pes saglyk).",
+              "Içgysgynç gaýtalanmazlyk üçin her trigger üçin 3 dürli wariant ýazyň (hersi 6-8 söz).",
+              "Ses synagyny geçiriň: Okyjy weteranyň çykyşyny spikeriň ady bolmazdan işe alynýanlaryň çykyşyndan tapawutlandyryp bilermi?"
+            ],
+            "selfDiagnostic": "Gabygyňyzy agşam 15 gezek eşidendigiňizi göz öňüne getiriň: aşa gödeklik ýa-da uzynlyk sebäpli gaharlanma döredýärmi?",
+            "quickDrill": "Iş hakyna tutma we nerw jadygöýiniň şägirdi üçin “asuda smena”, “duýduryş” we “gulluga gaýdyp gelmek” üçin 2 sany gysga bargesa ýazyň."
+          },
+          "sections": [
+            {
+              "heading": "Kodeksiň altyn standarty (oýun içindäki bellikler)",
+              "body": [
+                "Kod, her kartoçkada aýdyň awtoryň sesi (sargyt, şikaýat, resept, abatlaýyş hasaby), 2-4 gysga abzas we bir anyk jikme-jiklik bar bolsa, gury okuw kitaby däl."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Faceüzsüz gabyk vs şert",
+              "before": "Garawul: \"Men bir zat eşidýärin. Men ol ýerde nämeleriň bolup geçýändigini barlamaga bararyn, belki duşmandyr.\"",
+              "after": "IDLE: “Aýakgaplar ýene syzýar ...” | ALERT: “Heý! Fakeli kim söndürdi? | POST-ALERT:“ Alakanlar. Alakalar ýaly. Belki… \"",
+              "why": "Her setir 2-5 söze gabat gelýär, ýöne derrew diri, ýadaw adamy özüne çekýär."
+            }
+          ],
+          "mistakes": [
+            "Gabygy diňe 1 wersiýa ýazyň (ýygy-ýygydan ýadawlyk)."
+          ],
+          "cheatsheet": [
+            "Gaby: 2-7 söz · 3+ üýtgeşiklik · AI / dünýä ýagdaýyna bagly.",
+            "Kod: elmydama dünýädäki diri awtoryň adyndan."
+          ],
+          "checklist": [
+            "Her bir umumy trigger üçin azyndan 3 wariant ýazylýar",
+            "Dürli arhetipleriň jogaplary ritm we söz baýlygy bilen tapawutlanýar"
+          ],
+          "exercise": {
+            "title": "Barque Pack",
+            "prompt": "Bir ýagty häsiýet üçin 3 ştat üçin gabygyň 2 görnüşini ýazyň (asuda, alada, yz ýitirilmegi)."
+          },
+          "quiz": {
+            "question": "Oýun kyssasynda gaby näme?",
+            "options": [
+              "10 minutlyk uzyn fon wideo",
+              "Oýun oýnamagyň ýagdaýy ýa-da hadysasy sebäpli gysga reaktiw jogapNPC",
+              "Harydyň ähli aýratynlyklarynyň hökmany beýany"
+            ],
+            "explanation": "Gabygylar AI-iň mehaniki ýagdaýlaryny gahrymanyň häsiýeti bilen baglanyşdyrýan gysga ýagdaýly gygyryşlar we sözlemlerdir."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Kitap örtügi ýa-da dükan sahypasy üçin gysga satuw nusgasy (100-180 söz) baş gahrymany, dawa-jenjeli we soňuny zaýalamazdan paýyny görkezýär.",
       "whyItMatters": "Okyjynyň sahypanyň gysgaça mazmunyny däl-de, çeňňek we hyjuw bilen işlemek üçin birinji sahypany açýandygyna karar berýär.",
       "example": "Baş gahryman + adaty dünýäniň bozulmagy + merkezi howp + ýiti gutarnykly dilemma."
+    },
+    "term-diegesis": {
+      "term": "Diegesis",
+      "definition": "Nyşanlaryň ýaşaýan toslama dünýäsiniň içindäki giňişligiň, wagtyň we wakalaryň jemi.",
+      "whyItMatters": "Kyssaçynyň daşarky sesi bilen gahrymanlaryň içerki hekaýalaryny (çarçuwaly kompozisiýalar, rowaýatlar, düýşler) tapawutlandyrmaga kömek edýär.",
+      "example": "Ekstradiegetiki awtoryň çarçuwasy the otuň töweregindäki gahrymanyň içerki hekaýasy."
+    },
+    "term-genette-focalization": {
+      "term": "Fokalizasiýa (üç sany Genet rejesi)",
+      "definition": "Maglumat çäklendirme tertibi: kyssaçynyň grammatiki şahsyýetine garamazdan “kim görýär we duýýar” diýen soraga jogap berýär.",
+      "whyItMatters": "Tötänleýin “baş ýaryşyny” ýok edýär we syry we duýgudaşlygy takyk kesgitlemäge mümkinçilik berýär.",
+      "example": "Nol (hemme zady bilýän), içerki (bir nyşan) we daşarky (obýektiw kamera)."
+    },
+    "term-fid": {
+      "term": "Gytaklaýyn çykyş (FID)",
+      "definition": "3-nji şahsda, sitata bellikleri ýa-da giriş sözleri bolmazdan, gahrymanyň söz düzümini, intonasiýasyny we soraglaryny kabul edýän hekaýa.",
+      "whyItMatters": "Gahrymanyň obýektiw suratyny we janly aňyny birleşdirip, uzaklygy we gereksiz süzgüç işliklerini aýyrýar.",
+      "example": "\"Elbetde, myhmanlar bir sagat öň geldi. Olardan kim sorady?"
+    },
+    "term-analepsis": {
+      "term": "Analepsis (fleşback)",
+      "definition": "Hekaýanyň häzirki sýu plotet setirinden öň bolup geçen bir waka wagtlaýyn gaýdyp gelmegi.",
+      "whyItMatters": "Gahrymanyň sebäbini ýa-da şikesini okyjynyň soragy bişen wagtynda açmaga mümkinçilik berýär: \"näme üçin beýle etdi?\"",
+      "example": "Hakyky sahnada ýanmagyň ysy bilen oda gysga yşyk."
+    },
+    "term-prolepsis": {
+      "term": "Prolepsis",
+      "definition": "Hekaýa öňe gidişine gysgaça syn, wakalar ýetmänkä geljekdäki netijäni açyp görkezýär.",
+      "whyItMatters": "Güýçli sorag döredýär: \"bu nädip geldi?\" we sahna gutulgysyz täsir edýär.",
+      "example": "\"Şonda ol bu açaryň öz öýjügini açjakdygyny bilmeýärdi.\""
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Etos, ýollar we logotipler",
+      "definition": "Aristoteliň pikiriçe ynandyrmagyň üç sütüni: awtora bolan ynam (etos), emosional jogap (patos) we faktlaryň logotipi.",
+      "whyItMatters": "Deňagramly tekst aňy, wy consciencedany we duýgyny şol bir wagtyň özünde manipulýasiýa geçirmezden ynandyrýar.",
+      "example": "Amaly tejribe (etos) + şäher statistikasy (logotipler) + bir maşgalanyň taryhy (patos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimema",
+      "definition": "Gysgaça aýdylýan umumy düşünje ýok bolup, okyjy tarapyndan özbaşdak tamamlanýar.",
+      "whyItMatters": "Jedeli gysga, gujurly we özüne çekiji edýär.",
+      "example": "\"Meýilnama ýygnaklaryny ýarym keseris, ýogsam topar tomusda ýanar\"."
+    },
+    "term-toulmin": {
+      "term": "Tulmin modeli",
+      "definition": "Amaly argumentiň 6 bölümli görnüşi: tezis, sebäpler, kepillik, goldaw, kär we kadadan çykma.",
+      "whyItMatters": "Tezisiň ulanylyşynyň hakyky çäklerini görkezip, tankytdan goraýar.",
+      "example": "\"Açyk tehniki spesifikasiýa (boýun gaçyrma) wezipelerde gibrid meýilnama dolanyşygy azaldar ... Kadadan çykma toparlary.\""
+    },
+    "term-strawman": {
+      "term": "Saman adam",
+      "definition": "Muny ret etmek aňsatlaşdyrmak üçin garşydaşyň pozisiýasy manysyz aşa ýoýulýar.",
+      "whyItMatters": "Pikirli okyjynyň awtoryndaky ynamy (ahlaklylygy) ýok edýär.",
+      "example": "Çeýe sagat talaplaryny “asla işlemezlik haýyşy” hökmünde täzeläň."
+    },
+    "term-bvt": {
+      "term": "Benign bozulma (BVT)",
+      "definition": "Psihologiki gülkünç mehanizm: ýagdaý şol bir wagtyň özünde adaty kadany bozýar we özüni howpsuz duýýar.",
+      "whyItMatters": "Döwülen degişmeleri takyk düzmäge mümkinçilik berýär - kontrasty artdyryň ýa-da aralygy sazlaň.",
+      "example": "Biriniň oňaýsyzlygy ýa-da býurokratiýanyň ýumşak satirasy hakda öz-özüňi masgaralamak."
+    },
+    "term-rule-of-three": {
+      "term": "Üç düzgün (komediýa)",
+      "definition": "Ritmiki üç: ilkinji iki element nagyş döredýär, üçünjisi birden bozýar.",
+      "whyItMatters": "Şübhe döretmek we garaşylmadyk ýagdaýda gutarmak üçin ýeterlik minimal gurluş.",
+      "example": "\"Yearylyň maksatlary: ýapon dilini öwreniň, marafon ylgaň we ahyrsoňy uklaň\"."
+    },
+    "term-comic-irony-timing": {
+      "term": "Komediýanyň wagty (her sahypa üçin)",
+      "definition": "Abzas arakesmesini, gysga yşaraty ýa-da sözlemiň uzynlygyny üýtgedip, punchline çenli arakesmäniň ritmine gözegçilik ediň.",
+      "whyItMatters": "Iki komediýa (oňaýsyz duşmak) we gülkünç kontrast üçin işleýär.",
+      "example": "Uzyn tizlenmeden soň gysga setir arakesme döredýär we urgyny güýçlendirýär."
+    },
+    "term-fair-play": {
+      "term": "Adalatly oýun (Fair Play)",
+      "definition": "Detektiv şertnamasy: tapmany logiki taýdan çözmek üçin zerur bolan ähli subutnamalar okyja öňünden berilýär.",
+      "whyItMatters": "Ahyrynda aldamak däl-de, intellektual lezzet duýgusyny üpjün edýär.",
+      "example": "2-nji bapdan bürünç resminamalaryny tapyň we ahyryna çenli öý goşlary hökmünde düşündiriň."
+    },
+    "term-clue-camouflage": {
+      "term": "Kamuflaage subutnamasy",
+      "definition": "Möhüm fiziki jikme-jiklikleri iň göze görünýän ýerde - emosional jedeliň içinde ýa-da öý sanawynyň ortasynda gizlemek.",
+      "whyItMatters": "Derňewçiniň doly dogruçyllygyny saklap, jikme-jiklikleri emeli “tapawutlandyrmagy” aýyrýar.",
+      "example": "Sary şarf palto we çagalaryň egin pyçagynyň arasynda ikinji element hökmünde görkezilýär."
+    },
+    "term-info-asymmetry": {
+      "term": "Maglumatlaryň assimetriýasy",
+      "definition": "Okyjynyň, ýazyjynyň we gahrymanyň arasyndaky bilim mukdaryndaky tapawut, syr bilen şübhe arasynda esasy klapandyr.",
+      "whyItMatters": "Okyjy <Gahryman bir tapmaca berýär; Okyjy> Gahryman “stoluň aşagyndaky bomba” berýär (şübhe).",
+      "example": "Gahryman almazdan ozal stakandaky zäheri okyja görkeziň."
+    },
+    "term-syllabo-tonic": {
+      "term": "Syllabo-tonik",
+      "definition": "Belli bir bogunlary we stresli we basylmadyk pozisiýalary (duralgalary) yzygiderli çalyşmagy birleşdirýän wersiýa ulgamy.",
+      "whyItMatters": "Aýatyň tanalýan ritmiki impulsyny döredýär (iamb, trochee, daktil, amfibrach, anapest).",
+      "example": "Iambic: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Sezura",
+      "definition": "Şahyr çyzygynyň içinde durnukly ritmiki arakesme.",
+      "whyItMatters": "Metriň monoton ädimini döwýär we täsirli dem berýär.",
+      "example": "\"Gynandyryjy pursat! || Gözleriň özüne çekijiligi!"
+    },
+    "term-enjambment": {
+      "term": "Enjambement (geçirmek)",
+      "definition": "Gutarylmadyk sintaktik sözlemi bir şahyrana setirden beýlekisine geçirmek.",
+      "whyItMatters": "Tizlenme döredýär, döwmek duýgusy döredýär we täze setiriň başynda sözi görkezýär.",
+      "example": "\"Bir ädim ätdi we tolkunyň döwülýän gyrasynda doňdy.\""
+    },
+    "term-assonance": {
+      "term": "Assonans",
+      "definition": "Goňşy sözlerde birmeňzeş ýa-da meňzeş çekimli sesleriň gaýtalanmagyna esaslanýan ses ýazgysy.",
+      "whyItMatters": "Çyzygyň akustiki sazyny we keýpini (uzynlygy, garaňkylygy, ýagtylygy) düzýär.",
+      "example": "“O / u” -nyň gaýtalanmagy gülläp ösýän agşam timbrasyny döredýär."
+    },
+    "term-alliteration": {
+      "term": "Alliterasiýa",
+      "definition": "Birmeňzeş ýa-da baglanyşykly çekimsiz sesleriň goňşy sözlerde gaýtalanmagy (esasanam başynda).",
+      "whyItMatters": "Şekile fiziki gurluş berýär - tüýdük, ýyldyrym, jyňňyrdamak ýa-da täsir etmek.",
+      "example": "\"Şähere ýyldyrym çakdy.\""
+    },
+    "term-metonymy": {
+      "term": "Metonymy",
+      "definition": "Hakyky gapma-garşylyga esaslanýan bir düşünjäni başga birine çalyşmak (awtor ↔ kitap, otag ↔ adamlar).",
+      "whyItMatters": "Sözleri tygşytlaýar we gysgaça takyklyk berýär.",
+      "example": "\"Tutuş zal ýerinden turdy\", \"Çehowy okaýaryn\"."
+    },
+    "term-bottleneck": {
+      "term": "Çüýşe (Şahamça we çüýşe)",
+      "definition": "Öňki kararlaryň baýdaklaryny göz öňünde tutup, erkin ýerli şahalar umumy düwünlere birleşýän interaktiw sýu plotetiň arhitekturasy.",
+      "whyItMatters": "Taslama erkinlik duýgusyny saklamak bilen ekspensial ösüşden (2^n) goraýar.",
+      "example": "Gala girmegiň üç ýoly dürli ýaranlar bilen tagt otagynda birleşýär."
+    },
+    "term-fsm": {
+      "term": "Döwlet enjamy (FSM)",
+      "definition": "Dünýä döwlet modeli ýa-da reesimleriň (asuda / duýduryş / ýaran) arasyndaky geçişler açyk triggerler we baýdaklar bilen kesgitlenýänNPC.",
+      "whyItMatters": "Dünýäniň ýüzlerçe dublikat şahasy bolmazdan, oýunçynyň hereketlerini ýada salmagyna mümkinçilik berýär.",
+      "example": "IF CityAlert = true IF garawul gözlegde adaty gutlagy üýtgedýär."
+    },
+    "term-bark": {
+      "term": "Gabygy",
+      "definition": "Oýun hadysasy ýa-da dünýä ýagdaýy sebäpli dörän gysga reaktiw jogapNPC(köplenç 2-7 söz).",
+      "whyItMatters": "Oýun oýnamagy duruzman, gahrymanlary janly durmuşa getirýär.",
+      "example": "\"Haý! Fakeli kim söndürdi? /\" Aýakgaplar ýene syzýar ... \""
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Telefon ekranyny ýakýar:\" Ol eýýäm şu ýerde \"."
       ],
       "explanation": "Kamera içerki ýatlamalary ýa-da abstrakt \"puşmanlygy\" surata düşürip bilmeýär - ssenariýada hemme zat görünýän hereketlere, seslere we gepleşiklere terjime edilmeli."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Fokalizasiýa arassalygy",
+      "question": "A gahrymanyň içerki fokusirlemesinde haýsy sözlemde “kellä bökmek” rugsat edilýär?",
+      "options": [
+        "\"Bir arra B elini gysdy we penjire tarap öwrüldi.\"",
+        "\"A bu jedelde ýeňendigine ynanýardy, ýöne B ertir irden komandadan gitmek kararyna geldi.\"",
+        "\"B gury jogap berdi we açarlary stoluň üstünde goýdy.\"",
+        "\"B pikiriniň sesi gaty bir owazlydy.\""
+      ],
+      "explanation": "Içerki fokusizasiýa A gizlin pikirleriň B bilen göni aragatnaşygyny gadagan edýär - olary diňe daşarky alamatlar bilen çaklap bolýar."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Nädogry göni çykyş",
+      "question": "Haýsy sözlem nädogry göni gürlemegiň arassa mysalydyr (FID)?",
+      "options": [
+        "\"Ol:\" Bu ýygnaklardan bizar boldum! \"",
+        "\"Duşuşyklardan hakykatdanam ýadady öýdýärdi.\"",
+        "\"Anotherene bir ýygnak. Elbetde, bukjalaryň reňki barada iki sagatlap gürleşmezden, ofis hökman ýykylar.\"",
+        "Başlyk ýygnagyň başlandygyny habar berdi. \""
+      ],
+      "explanation": "FID giriş sözlerini we sitata belliklerini aýyrýar, 3-nji adamyň içindäki gahrymanyň gülkünçligini we intonasiýasyny doly görkezýär."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Toulmin modeli: öňünden bellemek we kadadan çykma",
+      "question": "Näme üçin Tulminiň argument modeline “Qualifier” we “Rebuttal” goşýarlar?",
+      "options": [
+        "Teksti has düşnükli we uzyn etmek üçin",
+        "Tezisleriň ulanylyş çägini aç-açan görkezmek we tankytçynyň aç-açan garşylyklaryny öňünden ýapmak",
+        "Subutnamalary düýbünden ret etmek"
+      ],
+      "explanation": "Jogapkärçilikden boýun gaçyrmak we kadadan çykmalar ygtybarlylygy döredýär we tezisi mysallar arkaly tezisi aňsat ret etmekden goraýar."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Esasy ýalňyşlyk",
+      "question": "\"Belligi çalşandan soň, dükanyň girdejisi artdy, bu täze alamatyň satuwy hökman iki esse artdyrandygyny aňladýar.\" Bu haýsy ýalňyşlyk?",
+      "options": [
+        "Anapaest",
+        "“Hoc ergo propter hoc” (netijede serişdelerden soň)",
+        "Synecdoche"
+      ],
+      "explanation": "Wagtyň yzygiderliligi sebäbini subut etmeýär - möwsüm, arzanladyşlar ýa-da mahabat oňa täsir edip bilerdi."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Näme üçin degişme işlemedi?",
+      "question": "Komediýa sahnasy düýbünden gödek bolup çykdy we meni ýylgyrmady.BVTmodeline görä nämäniň döwülmegi ähtimal?",
+      "options": [
+        "Tekstde haýran galdyryjy bellikler az",
+        "Kadanyň göze görnüp duran bozulmagy ýa-da garaşyşlaryň bozulmagy ýok - hemme zat gaty dogry we öňünden aýdyp bolýar",
+        "Howanyň beýany ýeterlik däl"
+      ],
+      "explanation": "Garaşylyşy bozmazdan doly howpsuzlyk adaty içgysgynç söz hökmünde kabul edilýär."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Punchline ýagdaýy",
+      "question": "Üç düzgüniň haýsy wersiýasy sintaktik taýdan has takyk?",
+      "options": [
+        "\"Iň gowy görýän zady, günortanlyk naharyna çenli uklamak, kitap okamak we syýahat etmek.\"",
+        "\"Iň halanýan zatlary syýahat etmek, klassikleri okamak we günortanlyk naharyna ynamly uklamak\".",
+        "\"Tiredadawlygy sebäpli günortanlyk naharyna çenli ýatmagy gowy görýär we syýahat etmegi we okamagy halaýar.\""
+      ],
+      "explanation": "Iki “dogry” nokat garaşmany emele getirýär we garaşylmadyk üçünji nokat nokadyň iň soňunda ýerleşdirilýär."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Adalatly oýun şertnamasy",
+      "question": "Haýsy detektiwFair Playýörelgesine wepalylyk bilen eýerýär?",
+      "options": [
+        "Jenaýatçy pidanyň hiç haçan agzalmadyk dogany bolup çykýar.",
+        "Çözüw, gündelik sahnalarda öň ýüze çykan we gahryman tarapyndan ýalňyş düşündirilen 3 fiziki jikme-jikliklere esaslanýar",
+        "Gözlegçi, pygamberlik düýşi sebäpli ganhory çaklaýar"
+      ],
+      "explanation": "Necessaryhli zerur faktlar öňünden berilýär - okyjynyň tapmany tamamlamak üçin deň mümkinçiligi bar."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Hiçkok formulasy",
+      "question": "Gümürtigi wagtlaýyn garaşylmakdan näme tapawutlandyrýar?",
+      "options": [
+        "Dawa-jenjeliň doly ýoklugy",
+        "Gahrymanyň entek bilmeýän howpy okyja öňünden aýan edildi.",
+        "Singleekeje maglumat bolmazdan gizlin gutarmak"
+      ],
+      "explanation": "Okyjynyň maglumat artykmaçlygy, gapma-garşylyk pursatyna çenli dartgynlygy saklaýar."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Ölçeg",
+      "question": "Haýsy şahyrana ölçeg U - U - U - (her 2-nji bogun bilen bellenýär) stres nagşyna gabat gelýär?",
+      "options": [
+        "Trochee",
+        "Iambic",
+        "Daktil"
+      ],
+      "explanation": "Iambic, ikinji bogunda (U -) stresli iki bogunly aýak."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Enjambment funksiýasy",
+      "question": "Köplenç manyly buýruk berýär (sözlemi täze setire geçirmek)?",
+      "options": [
+        "Ritmi doly togtadýar we okyjyny uklaýar",
+        "Hereketi çaltlaşdyrýar we setir arakesmesinden soň bir söze semantik ähmiýet berýär",
+        "Goşgynyň dowamynda rifmany çalyşýar"
+      ],
+      "explanation": "Setir arakesmesi gysga arakesme döredýär we geçirilen söze agram goşýar."
+    },
+    "diag-m24-series": {
+      "topicLabel": "Tapgyryň birinji tomunyň soňy",
+      "question": "Kitap seriýasynyň birinji tomuny jemlemegiň iň gowy usuly haýsy?",
+      "options": [
+        "Netijesi bolmadyk klimatiki söweşiň ortasynda hereketi kesmek",
+        "Sesiň esasy gapma-garşylygyny doly ýapyň we ikinji jiltiň gönüden-göni netijesi hökmünde açyň",
+        "Storyhli hekaýalary açyk goýuň"
+      ],
+      "explanation": "Okyjy birinji kitaby gowy görýär we dowamyny yzarlamaga höwes edýär."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Prozany ekrana çykarmak",
+      "question": "Bir filmiň ssenarisine uýgunlaşanda, gahrymanyň içki pikirleriniň çylşyrymly abzasy bilen näme etmeli?",
+      "options": [
+        "Ony tutuşlygyna bellikde goýuň",
+        "Duýgynyň düýp manysyny görünýän herekete, pauza, obýektleriň ýa-da sesiň kontrastyna terjime ediň",
+        "Abzasy boş sahypa bilen çalyşyň"
+      ],
+      "explanation": "Kino içerki durmuşy görünýän we eşidilýän şekiller arkaly aňladýar."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Detektiv ýygnagy",
+      "question": "Näme üçin detektiw hekaýada jenaýatyň gizlin dildüwşigini minutda aýratyn suratlandyrmaly?",
+      "options": [
+        "Ony birinji bapda doly girizmek",
+        "Alibidäki deşikleri ýok etmek we derňew işinde dogruçyl yzlary takyk ýerleşdirmek",
+        "Golýazmanyň uzynlygyny artdyrmak"
+      ],
+      "explanation": "Jenaýatyň berk hronologiýasy subutnamalaryň adalatly we yzygiderli ýoldan gitmegini üpjün edýär."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Göni sorag",
+      "question": "Derňewçi soranda we şaýat gulak asyp jogap berse, näme üçin sorag edilýän ýer tekiz görünýär?",
+      "options": [
+        "Ofis diwarlarynyň uzyn beýany ýok",
+        "Maksatlaryň gapma-garşylygy ýok: şübhelenýän öz wersiýasyny goramaýar we inisiatiwany ulanmaýar",
+        "Sahnada haýran galdyryjy bellikler gaty az"
+      ],
+      "explanation": "Hakyky sorag, gizlin maglumatlar we inisiatiwany üýtgetmek bilen iki maksat."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Gözlegiň gurluşy",
+      "question": "UlyRPG- 1000 soňy ýazman gözlegde oýnaýja hakyky saýlama duýgusyny nädip bermeli?",
+      "options": [
+        "Jogaplaryň hemmesini netijelerde birmeňzeş ediň",
+        "\"Şahalar we päsgelçilikler\" modelini ulanyň, baýdaklar bilen öňki saýlawlary ýada salyň we umumy düwünlerde görkeziň",
+        "Dialhli gepleşikleri doly aýyryň"
+      ],
+      "explanation": "Collectedygnanan ýagdaýy göz öňünde tutup, şahalaryň konwergensiýasy, ssenariýanyň reaktiwligini we dolandyrylýan göwrümini saklaýar."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Daşky gurşaw boýunça hekaýa",
+      "question": "Daşky gurşaw hekaýalaryny haýsy görnüş has gowy suratlandyrýar?",
+      "options": [
+        "Otaga girmezden ozal hökmany 5 sahypalyk ensiklopediýa",
+        "Iki degilmedik tabak, agdarylan oturgyç we açyk ýerzemin lybasyna çygly yz",
+        "“Bu ýerde elhenç söweş boldy” belgisi"
+      ],
+      "explanation": "Kosmosdaky fiziki yzlar bada-bat ýekeje sözem hekaýa döredýär."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Näzik wizual jikme-jiklik wagtyň geçmegi bilen gysgaça habar berýär."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Kelläň ýaryşy we fokalizasiýa bozulmalary",
+      "skillLabel": "Fokalizasiýa",
+      "instruction": "Baş gahryman Olegiň içki fokusizasiýasyny bozýan ähli bölekleri belläň. Arassa synlamalara üns bermäň.",
+      "summaryRule": "Içerki fokusizasiýa bilen bir sahnanyň içinde diňe bir häsiýetiň gözi bilen dünýäni görýäris - beýleki adamlaryň pikirlerine diňe yşaratlar we sözler arkaly girip bolýar.",
+      "segments": {
+        "s1": {
+          "text": "Oleg bukjany stoluň üstünden berdi."
+        },
+        "s2": {
+          "text": "Gözegçi ertir Olegi işden aýyrjakdygyna gizlin karar berdi.",
+          "reason": "Olegiň optikasy zaýalanýar: inspektoryň gizlin kararlaryny okap bilmeýär.",
+          "fix": "Gözegçi hatda bukjany hem açmady we sagadyna ýadawlyk bilen seretdi."
+        },
+        "s3": {
+          "text": "Çygly tramwaý penjiräniň daşynda ses çykardy."
+        },
+        "s4": {
+          "text": "Olegiň ýaňaklary reňkledi we okuwçylary daraldy.",
+          "reason": "Gahryman ýaňaklarynyň reňkini we okuwçylarynyň ululygyny aýnasyz görüp bilmeýär.",
+          "fix": "Ybadathanalarda urgy boldy we palma islegsiz ýakasyna ýetdi."
+        },
+        "s5": {
+          "text": "Tutga sekuntlary sanaýan ýaly iki gezek basdy."
+        },
+        "s6": {
+          "text": "Gapynyň aňyrsyndaky sekretar, şu gün galmaly däl diýip pikir etdi.",
+          "reason": "Islegsiz diwaryň aňyrsyndaky üçünji gahrymanyň aňyna bökmek.",
+          "fix": "Gapynyň daşynda oturgyç gysyldy we bir topar açar jyňňyrdady."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Bellikde logiki ýalňyşlyklary we sofiýany tapyň",
+      "skillLabel": "Ritorika we Logika",
+      "instruction": "Logiki ýalňyşlygy öz içine alýan parçalary belläň (ýalan dilemma, sypal adam, post hoc). Dogry tezislere degmäň.",
+      "summaryRule": "Dogry argument karikaturalardan, hemme zatdan ýa-da hiç hili ýalňyşlykdan we sebäpleriň diňe tötänleýin senelere esaslanmagyndan gaça durýar.",
+      "segments": {
+        "s1": {
+          "text": "Geçen çärýekde kompaniýa artykmaç meýilnamany 30% azaltdy."
+        },
+        "s2": {
+          "text": "Uzak ýygnaklary tankytlaýanlar, işgärleriň asla aragatnaşyk saklamazlygyny we ähli taslamalary puja çykarmagyny isleýärler.",
+          "reason": "Saman adam: Göwnejaý teklip gaty gülkünçdi.",
+          "fix": "Garşy çykýanlar bölümleriň arasyndaky utgaşdyrylyşyň ýitmeginden gorkýarlar."
+        },
+        "s3": {
+          "text": "Everya-da her gün üç sagat ýygnaklarda oturarys, ýa-da iş doly ýapylar.",
+          "reason": "Sealňyş dilemma: ähli aralyk çözgütler emeli usulda ret edilýär.",
+          "fix": "Gibrid mümkin: gysga durmak we ýazylan gysgaça mazmun."
+        },
+        "s4": {
+          "text": "Çylşyrymly meseleler üçin topar ýazmaça diskussiýa formatyna geçdi."
+        },
+        "s5": {
+          "text": "Diwarlary ýaşyl reňk bilen boýadyk we şol aýda satuw köpeldi - bu reňk girdejini kepillendirýär.",
+          "reason": "Iň soňky ýalňyşlyk: B hadysasy A-dan soň bolup geçdi, ýöne baglanyşyk mehanizmi subut edilmedi.",
+          "fix": "Ösüş täzelenişlere we möwsümleýin täze setiriň başlamagyna gabat geldi."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Detektiw sahnadaky subutnamalary aýyryň",
+      "skillLabel": "Gizlin subutnamalar",
+      "instruction": "Okyja “üns, bu subutnamadyr!” Diýip gygyrýan sözlemlere üns beriň. ýa-da adalatly oýny bozmak.",
+      "summaryRule": "Maslahatlar \"geň / şübheli / erbet\" görkeziji sözler bolmazdan has gowy işleýär - olary sahnanyň tebigy akymynda gizläň.",
+      "segments": {
+        "s1": {
+          "text": "Koridorda çyg ýüňden we sosna iňňelerinden ys gelýärdi."
+        },
+        "s2": {
+          "text": "Derňewçi ganhoryň kimdigine derrew düşündi, ýöne entek hiç kime aýtmazlyk kararyna geldi.",
+          "reason": "Içerki üns merkezinde adalatly oýny bozmak.",
+          "fix": "Derňewçi kwitansiýany bir gapdala goýdy: bir minut henizem kellesinde jemlenmedi."
+        },
+        "s3": {
+          "text": "Asyjynyň eýesiniň eşigi we gök zontik asyldy."
+        },
+        "s4": {
+          "text": "Stoluň gyrasynda gaty geň we aşa şübheli sary bilet bardy.",
+          "reason": "Emeli yşyklandyryş subutnamalaryň ähmiýetini öňünden görkezýär.",
+          "fix": "Esýnekleriň gapdalynda köne otly bileti we dermanhanadan kwitansiýa bardy."
+        },
+        "s5": {
+          "text": "Theeri gelende aýtsak, okyjy bosagadaky bu çygly belgini ýada salmalydyr!",
+          "reason": "Authorazyjynyň gönüden-göni gatyşmagy taryhyň hyýalyny bozýar.",
+          "fix": "Erik suwuň inçe zolagy bosagada ýalpyldaýardy."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Toulmin modelini ulanyp, argument ýygnaň",
+      "skillLabel": "Tulmin modeli",
+      "instruction": "Elementleri logiki tertipde ýerleşdiriň: Tezis → oundserler → Köpri (kepilnama) → madda → kadadan çykma.",
+      "summaryRule": "Tulminiň modeliniň aýdyň yzygiderliligi okyja argumentiň güýjüni ädim-ädim barlamaga mümkinçilik berýär.",
+      "items": {
+        "t1": {
+          "text": "Tezis: Kitaphana dynç günleri agşam sagatlaryny uzaltmaly.",
+          "explanation": "Aýdyň jümle bilen başlalyň."
+        },
+        "t2": {
+          "text": "Sebäpler: anket 5 okyjynyň 4-siniň 18: 00-dan soň gelýändigini görkezdi.",
+          "explanation": "Maglumat hakyky islegi tassyklaýar."
+        },
+        "t3": {
+          "text": "Köpri: Jemgyýetçilik hyzmatynyň iş wagty diňleýjileriň sagadyna gabat gelmelidir.",
+          "explanation": "Düzgün maglumatlary tezis bilen baglanyşdyrýar."
+        },
+        "t4": {
+          "text": "Düşündiriş: yzygiderli gelýänler bilen merkezi şahalar hakda aýdýarys.",
+          "explanation": "Ulanyş çäklerini kesgitleýär."
+        },
+        "t5": {
+          "text": "Kadadan çykma: sebitde agşam transporty ýok bolsa, uzaldyş tölemez.",
+          "explanation": "Tezisiň işlemejek ýagdaýyny çyn ýürekden atlaň."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Dogruçyl detektiw dizaýn etmegiň tertibi",
+      "skillLabel": "Derňew meýilnamasy",
+      "instruction": "Birinji ädimden ahyrky ädimine detektiw hekaýany meýilleşdirmegiň tapgyrlaryny tertipläň.",
+      "summaryRule": "Detektiw hekaýa geçmişiň gaty hakykatyndan yzlara we diňe okyjynyň açyşlarynyň tertibine esaslanýar.",
+      "items": {
+        "m1": {
+          "text": "Jenaýatyň hakyky hronologiýasyny ýazyň (kim, näme üçin, nädip, haçan).",
+          "explanation": "Hakykatyň binýady logiki deşikleri ýok edýär."
+        },
+        "m2": {
+          "text": "Jenaýatçynyň meýilnamasynda we ýüze çykan fiziki yzlarda ýalňyşlyk tapyň.",
+          "explanation": "Subutnamalar hakyky hereketlerden gelýär."
+        },
+        "m3": {
+          "text": "Güman edilýänler üçin dogruçyl ýalan netijeleri döretmek üçin şahsy syrlary oýlap tapyň.",
+          "explanation": "Sealan wersiýalar durmuş hakykatyny alýar."
+        },
+        "m4": {
+          "text": "Derňewçiniň tapyşlarynyň tertibini gowşak maglumatlardan aýgytly hakykata çenli tertipläň.",
+          "explanation": "Suspeni talaňçysyz döredýär."
+        },
+        "m5": {
+          "text": "Hakykatyň bahasy bilen organiki taýmer we ylham sahnasyny goşuň.",
+          "explanation": "Ahyry dartgynlylyk we many bilen zarýad berýär."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "“Şahalar we päsgelçilikler” shemasy boýunça gözleg ýygnaň",
+      "skillLabel": "Gözleg dizaýny",
+      "instruction": "Girişden reaktiw netijä çenli interaktiw gözleg düwünlerini tertipläň.",
+      "summaryRule": "Ilki bilen, reaktiw netije bilen aýdyň maksat → arassa ýollar → baýdak girişi → ýakynlaşma nokady.",
+      "items": {
+        "q1": {
+          "text": "Mesele beýany: oýunçy daň atmazdan ozal şäher häkimliginiň arhiwine girmelidigini öwrenýär.",
+          "explanation": "Açyk başlangyç maksat."
+        },
+        "q2": {
+          "text": "Çemeleşmelerdäki çatryk: kätibe para beriň, patrul bilen gepleşik geçiriň ýa-da üçeklerden aýlanyň.",
+          "explanation": "Oýun stiliniň hakyky erkinligi."
+        },
+        "q3": {
+          "text": "Flagagdaý baýdagyny düzeltmek: \"EntryMethod\" we \"GuardAlerted\" ýazyň.",
+          "explanation": "Döwlet dünýäniň hatyrasyna halas edildi."
+        },
+        "q4": {
+          "text": "Bottleneck: ähli ýollar arhiw otagynda gulplanan seýfiň golaýynda birleşýär.",
+          "explanation": "Şahalaryň sanynyň 2 ^ n çenli ýarylmagynyň öňüni alýar."
+        },
+        "q5": {
+          "text": "Reaktiw netije: Saklanan baýdaklara görä garawul ýa-da ýaran reaksiýa bildirýär.",
+          "explanation": "Oýunçy öz isleginiň agyrlygyny duýýar."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Bölekleri fokusizasiýa görnüşi boýunça tertipläň",
+      "skillLabel": "Narratologiýa",
+      "instruction": "Her parçany kesgitläň: nol (hemme zady bilýän), içerki ýa-da daşarky fokusizasiýa.",
+      "summaryRule": "Nol hemme kişiden köp bilýär; içki bir düşünjäni saklaýar; daşarky tarap bitarap kamera bolup işleýär.",
+      "categories": {
+        "zero": {
+          "label": "Nol (hemme zady bilýän)",
+          "description": "Birnäçe gahrymanyň we geljegiň syrlaryny bilýär"
+        },
+        "internal": {
+          "label": "Içerki",
+          "description": "Bir häsiýeti kabul etmek bilen çäklenýär"
+        },
+        "external": {
+          "label": "Daşarky (kamera)",
+          "description": "Diňe görünýän hereketler, duruşlar we sözler"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Stoluň başynda oturan üç adamyň hiç biri köpriniň agşam ýapyljakdygyna we hatyň eýýäm ýakylandygyna şübhelenmedi.",
+          "explanation": "Kyssaçy ýygnananlaryň hemmesinden has köp zady bilýär."
+        },
+        "i2": {
+          "text": "Teňňäni hasapda goýdy, şlýapa geýdi-de, yzyna seretmän daşary çykdy.",
+          "explanation": "Pikirlere girmän hereketleriň daşarky düzedişi."
+        },
+        "i3": {
+          "text": "Myhmanlar, elbetde, gijä galdylar - iň bolmanda kimdir biri duýduryş bermek üçin jaň ederdi.",
+          "explanation": "Bir fokus häsiýetine baha bermek we gaharlandyrmak."
+        },
+        "i4": {
+          "text": "Iki dogan hem ýalan sözlediler: ýaşuly bergini gizledi, kiçisi - ertir otlusyna bilet.",
+          "explanation": "Birbada iki gizlin akyla göni girmek."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Ses ýazmagyň we ritmiň usulyny kesgitläň",
+      "skillLabel": "Şahyrlar we ses ýazuwy",
+      "instruction": "Her setiri esasy enjam bilen deňeşdiriň: paýlaşma, assonans ýa-da buýruk.",
+      "summaryRule": "Allitasiýa çekimli sesleri gaýtalaýar, çekimli sesleri gaýtalaýar, buýruk pikiri pikiri setiriň ahyryna çenli dowam etdirýär.",
+      "categories": {
+        "allit": {
+          "label": "Alliterasiýa",
+          "description": "Gaýtalanýan çekimli sesler"
+        },
+        "asson": {
+          "label": "Assonans",
+          "description": "Ses sesleriniň gaýtalanmagy"
+        },
+        "enjamb": {
+          "label": "Enjambement",
+          "description": "Bir sözlemi täze setire geçiriň"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Çal reňkli şäheriň üstünde ýyldyrym çakdy.",
+          "explanation": "“G / r” gaty çekimli sesleriň gaýtalanmagy."
+        },
+        "p2": {
+          "text": "Garaňky howuz, ukusyz sowuk.",
+          "explanation": "Stressli we basylmadyk “o” -nyň galyň gaýtalanmagy."
+        },
+        "p3": {
+          "text": "Gapyny açýar we bosagada diňe sary ýaprak görýär.",
+          "explanation": "\"On\" sözlemi çyzyk arakesmesinde sintaksis geçirýär."
+        },
+        "p4": {
+          "text": "Gury gamyşlar ýuwaşlyk bilen pyşyrdýarlar.",
+          "explanation": "Öpüşýän çekimli sesler “ş / s” tüýdügine meňzeýär."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Oýun beýan ediş guralyny kesgitläň",
+      "skillLabel": "Oýun senarisi",
+      "instruction": "Mysallary üç kategoriýa bölüň: Bark, Döwlet baýdagy (FSM) we Daşky gurşaw hakda hekaýa.",
+      "summaryRule": "Gowy oýun hekaýany giňişlikde, döwlet üýtgeýänlerinde we gysga reaktiw bölümlerde paýlaýar.",
+      "categories": {
+        "bark": {
+          "label": "Barque",
+          "description": "Gysga reaksiýa jümlesiNPC"
+        },
+        "fsm": {
+          "label": "Flagagdaý baýdagy (FSM)",
+          "description": "Dünýä ýadynyň ýagdaýy / üýtgeýän"
+        },
+        "env": {
+          "label": "Daşky gurşaw boýunça hekaýa",
+          "description": "Kosmosda tekst ýok"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Haý! Fakeli kim söndürdi?",
+          "explanation": "Gysga söweş reaksiýasyNPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Dünýädäki üýtgeýän we geçiş ýagdaýy."
+        },
+        "g3": {
+          "text": "Tamamlanmadyk krujka, agdarylan oturgyç we lybasdaky çyzgylar.",
+          "explanation": "Obýektleriň özleri gaçmak hekaýasyny aýdýarlar."
+        },
+        "g4": {
+          "text": "\"Againene ýagyş ýagýar ... çalşykda entek iki sagat bar\".",
+          "explanation": "Atmosfera öý barkasy."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Üçüsiniň düzgünini arassa punchline getiriň",
+      "skillLabel": "Üç düzgün",
+      "instruction": "Elbetde, nagşy bozýan we punchline möhletini goýmazdan soňy saýlaň.",
+      "summaryRule": "Üçünji nokat, gysgalygy saklamaly we gereksiz düşündirişler goşmazdan many tekizligini üýtgetmeli.",
+      "slots": {
+        "sl1": {
+          "before": "Topara üç zady wada berdi: karar azatlygy, aýlyk hakynyň ýokarlanmagy we",
+          "options": [
+            "dostlukly toparda hünär taýdan ösmäge mümkinçilik",
+            "peýdasyz meýilleşdiriş ýygnaklary az, sebäbi biz olardan ýadadyk",
+            "hat bilen çalşyrylyp bilinjek jaňlara gatnaşmazlyk hukugy."
+          ],
+          "after": "",
+          "explanation": "Iki sany güýçli wada goşmaça guýrugy bolmazdan, gündelik ýiti, tanalýan bökdençlik bilen tamamlanýar."
+        },
+        "sl2": {
+          "before": "Iň oňat dynç alyş üçin oňa deňiz, ümsümlik we",
+          "options": [
+            "gün ýaşanda ýakymly deňiz howasy",
+            "iş söhbetdeşligi ýapyk.",
+            "adatdakysy ýaly özüňiz üçin boş wagt"
+          ],
+          "after": "",
+          "explanation": "“Işden daşary söhbetdeşlik” gysga, belli bir hit üçüsini birkemsiz ýapýar."
+        },
+        "sl3": {
+          "before": "Pişik öýde üç düzgüne hormat goýýar: bir tabak, ýyly ýorgan we",
+          "options": [
+            "bellenilen möhletde klawiaturada ýatmak hukugy.",
+            "eýelerinden alada edýär",
+            "her kimiň bilýän gündelik işi"
+          ],
+          "after": "",
+          "explanation": "Owadan endiklerden takyk, tanalýan ulumsylyga geçmek ýylgyryş döredýär."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Parafrazy göni sözleme terjime ediň (FID)",
+      "skillLabel": "FID",
+      "instruction": "3-nji adamyň içinde \"pikir eden\" bolmazdan, gahrymanyň janly sesini iň oňat görnüşde saýlaň.",
+      "summaryRule": "FID 3-nji adamy saklaýar, ýöne \"pikir / duýulýan\" süzgüçleri aýyrýar, gahrymanyň tekste tekstine ýol berýär.",
+      "slots": {
+        "sl1": {
+          "before": "“Kostýumy ýaramaz we gymmat diýip pikir etdi” ýerine",
+          "options": [
+            "Ol pikir etdi: bu kurtka gaty gymmat we erbet ýasalan.",
+            "Kurtka egnine berkdi we welosiped ýaly gymmatdy. Tutuş sirk näme üçin?",
+            "Ol oňaýsyz, gymmat eşik geýipdi."
+          ],
+          "after": "",
+          "explanation": "Diri deňeşdirme we ritoriki sorag gahrymanyň sesinde ýekeje “pikir” bolmazdan eşidilýär."
+        },
+        "sl2": {
+          "before": "“Dostunyň ýene özüni görkezýändigini duýdy”:",
+          "options": [
+            "Elbetde, Lenanyň ideal adamsy bar we deňiz gök - adaty adamlar üçin beýle az.",
+            "Dostunyň hekaýalaryndan birneme gaharlandy.",
+            "Bir dosty dynç alyşy barada giňişleýin gürledi."
+          ],
+          "after": "",
+          "explanation": "Gizlenen degişme awtoryň hataryna girýär - arassaFID."
+        },
+        "sl3": {
+          "before": "“Otly biletini ýitirendigine düşündi”:",
+          "options": [
+            "Syýahat resminamasynyň ýokdugyna düşündi.",
+            "Jübü boşdy. Emma on minutdan platforma ýapylar.",
+            "Bilet öýde ýykylan bolmaly diýip pikir etdi."
+          ],
+          "after": "",
+          "explanation": "Gysga urgy we içerki sorag gahrymanyň kellesinde dessine barlygy döredýär."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Içerki prozany ekran diline terjime ediň",
+      "skillLabel": "Mediýa uýgunlaşmagy",
+      "instruction": "Diňe görünýän hereket we ses arkaly şol bir duýgyny berýän skript saýlaň.",
+      "summaryRule": "Kamera pikirleri ele almaýar - abstrakt duýgy takyk yşarat, kontrast ýa-da ses bilen çalşyrylýar.",
+      "slots": {
+        "sl1": {
+          "before": "“Mark ahyrsoňy kakasyny bagyşlady, ýöne soňundanam galdy”:",
+          "options": [
+            "Mark kakasyny bagyşlaýar öýdýän, gahar henizem dowam edýär.",
+            "Mark kakasyny gujaklaýar, ýöne çykyp barýarka jübüsinden döwülen köne açary aýyrmaýar.",
+            "Mark garyşyk duýgulary we gynanç duýýar."
+          ],
+          "after": "",
+          "explanation": "Gujaklamak bilen gizlin açaryň arasyndaky tapawut derrew kamera tarapyndan okalýar."
+        },
+        "sl2": {
+          "before": "“Öýde hiç kim uzak wagt bäri bagtly däl” ýerine:",
+          "options": [
+            "Tozly maşgala suratlary diwara asylýar; ýeke-täk açyk zolak, iň uly çarçuwanyň aýrylan ýeri.",
+            "Ses çykaryjy maşgalanyň ençeme ýyl ozal aýrylandygyny düşündirýär.",
+            "Otag gaty gynandyryjy we boş ýaly."
+          ],
+          "after": "",
+          "explanation": "Aýyrylan çarçuwanyň yzy, yglançydan ýekeje sözem almazdan arakesme hakda aýdýar."
+        },
+        "sl3": {
+          "before": "“Spektaklyň gijä galmagyndan gaty gorkýardy”:",
+          "options": [
+            "Ol aşa aladalanýar we gijä galmakdan gorkýar.",
+            "Ol gysgyjyny üçünji gezek barlaýar we sekundomeriň telefonynyň ekranyna degýär.",
+            "Howlukmalydygyna karar berdi."
+          ],
+          "after": "",
+          "explanation": "Gaýtalanýan nerw hereketi, sypatdan has aladany görkezýär."
         }
       }
     }

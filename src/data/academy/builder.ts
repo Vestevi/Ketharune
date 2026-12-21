@@ -1,8 +1,10 @@
 import { CORE_MODULES_A } from './coreModulesA.ts';
 import { CORE_MODULES_B } from './coreModulesB.ts';
 import { CORE_MODULES_C } from './coreModulesC.ts';
+import { CORE_MODULES_D } from './coreModulesD.ts';
 import { FORMAT_MODULES_A } from './formatModulesA.ts';
 import { FORMAT_MODULES_B } from './formatModulesB.ts';
+import { FORMAT_MODULES_C } from './formatModulesC.ts';
 import { LESSON_CORE_IDEAS } from './lessonIdeas.ts';
 import { LESSON_DEEP_EXPLANATIONS } from './deepExplanations.ts';
 import {
@@ -35,12 +37,14 @@ export const ALL_CORE_MODULES: AcademyModule[] = [
   ...CORE_MODULES_A,
   ...CORE_MODULES_B,
   ...CORE_MODULES_C,
+  ...CORE_MODULES_D,
 ].map(hydrateModule);
 
 export const FORMAT_MODULES: Record<WritingFormatId, AcademyModule> = Object.fromEntries(
   Object.entries({
     ...FORMAT_MODULES_A,
     ...FORMAT_MODULES_B,
+    ...FORMAT_MODULES_C,
   }).map(([k, m]) => [k, hydrateModule(m)]),
 ) as Record<WritingFormatId, AcademyModule>;
 
@@ -71,8 +75,8 @@ export const COURSE_SCOPES: ScopeProfile[] = [
     id: 'full_massive',
     title: 'Полный курс',
     badge: 'Максимум',
-    subtitle: 'Максимально укомплектованная энциклопедия ремесла: все 18 модулей + спецкурс формата до мелочей',
-    description: 'Все 19 модулей, максимальная глубина, тесты по разделам и терминам, усиленные разборы и практика.',
+    subtitle: 'Максимально укомплектованная энциклопедия ремесла: все 24 модуля + спецкурс формата до мелочей',
+    description: 'Все 25 модулей, максимальная глубина, тесты по разделам и терминам, усиленные разборы и практика.',
   },
   {
     id: 'partial',

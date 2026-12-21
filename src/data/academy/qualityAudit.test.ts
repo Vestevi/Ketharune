@@ -25,7 +25,7 @@ const FORBIDDEN_FABRICATED_CLAIMS = [
 ];
 
 test('Academy catalog has valid quizzes, no duplicate options, no invalid indices', () => {
-  assert.equal(ALL_MODULES.length, 30);
+  assert.equal(ALL_MODULES.length, 38);
   let lessonCount = 0;
 
   for (const mod of ALL_MODULES) {
@@ -55,7 +55,7 @@ test('Academy catalog has valid quizzes, no duplicate options, no invalid indice
     }
   }
 
-  assert.equal(lessonCount, 138);
+  assert.equal(lessonCount, 170);
 });
 
 test('curated assessments and glossary have no duplicate ids or invalid answer indices', () => {
@@ -65,7 +65,7 @@ test('curated assessments and glossary have no duplicate ids or invalid answer i
     glossaryIds.add(term.id);
     assert.ok(term.definition.trim().length > 5);
   }
-  assert.ok(glossaryIds.size >= 60);
+  assert.ok(glossaryIds.size >= 84);
 
   const qIds = new Set<string>();
   for (const q of CURATED_ASSESSMENT_QUESTIONS) {

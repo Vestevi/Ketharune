@@ -8,7 +8,7 @@ Ketharune yozuvchilar, ssenariynavislar, tadqiqotchilar va dunyo quruvchilar uch
 
 Barcha loyihalar, sozlamalar va audio fayllar kompyuteringizda yoki telefoningizda qoladi. Na bulut, na obuna va na telemetriya.
 
-Versiya: **v0.1.0** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
+Versiya: **v0.1.5** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
 
 ## Ichkarida nima bor
 
@@ -19,15 +19,18 @@ Versiya: **v0.1.0** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
 - **Xronologiya** — voqealar xronologiyasi va shablonli hikoya yoylari (Uch aktli tuzilma, Qahramonning sayohati, Kishōtenketsu).
 - **Research** — iqtibos formati (GOST, APA, MLA, Chikago, BibTeX) bilan belgilar, joylashuvlar, elementlar, manbalar va eslatmalar bazasi.
 - **Mind Map** — ranglar, bekor qilish/qayta tiklash tarixi va eksportga ega assotsiativ g‘oyalar xaritalari.
-- **2D / 3D Knowledge Graph** — minglab tugunlar uchun yuqori tezlikdagi grafik (fazoviy xesh-grid), sukut boʻyicha import qilingan koordinatalarni saqlaydigan maxsus tartib (`.md` YAML, `.canvas`, JSON), ajratilgan koʻp sayyoralar tizimi (cheksiz sayyoralar va halqalar, oldindan oʻrnatishlar, kornea/hujjatlarni belgilash), har bir sayyora uchun joylashishni aniqlash. kuch, radial va ierarxik tartiblar, marquee qutisini tanlash (`Shift + Drag`), bekor qilish/qayta bajarish bilan guruhli sudrab oʻtish, yoʻnalishli strelkalar, 3D kamerani oldindan oʻrnatish, sichqonchani 3D sichqoncha bilan teskari oʻzgartirish tugmasi, PageRank, markazlashtirilganlik koʻrsatkichlari, eng qisqa yoʻl va SVG / PNG / JSON eksporti.
+- **Universal fayllar va ko‘rinadigan kengaytmalar** — **har qanday format va kengaytmali fayllarni yaratish** (20 formatli toifalar, 320+ o‘rnatilgan kengaytmalar va o‘zboshimchalik bilan maxsus kengaytmalar) ikki tomonlama avtomatik aniqlash (format tanlash sifat va universal muvofiqlik uchun uning optimal kengaytmasini avtomatik tanlash imkonini beradi; istalgan kengaytmani tanlash/yozish orqali uning formatini avtomatik aniqlash va ikkilamchi aniqlash) (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, @11@@, `.wav`, @4 `.zip`, `.sqlite`). **Istalgan faylni to‘g‘ridan-to‘g‘ri Ketharune** ichida o‘qing: tasvirlar/SVG (kattalashtirish va aylantirish), audio/video (tezlikni boshqarish), PDF, Office va elektron kitoblar (`.docx`/`.odt`/`.fb2`/`.rtf`@), elektron jadvallar (T22@@), SQLite ma'lumotlar bazalari, arxivlar (`.zip`/`.jar`/`.apk`/@`.cbz`), shriftlar (jonli namunani oldindan ko'rish), kod/JSON/CSV/HTML, shuningdek, ikkilik bitlar uchun UTF-8 matn / sehrli bayt imzo / Hex va ASCII dump / chop etish mumkin bo'lgan satrlar. Ko'rinadigan kengaytmalar biriktiruvchi, yorliqlar, muharrir, Corkboard, Outline va Inspector bo'ylab toza ko'rinadi, OS sudrab olib tashlash bilan import qilinadi.
+- **2D / 3D Knowledge Graph** — minglab tugunlar uchun yuqori tezlikdagi grafik (fazoviy xesh-grid), **Vault Mode vs Full Ketharune Mode** almashish (import qilingan Markdown-vault havolasi semantikasi va koordinatalarini saqlab qolish), Hand/Pan vositasi (`H`, `Space`, `Space` yoki hech qachon tasodifan)g tortish tugunlari, tizimli bog'liqlik ierarxiyasi rollari (`Root / Hub / Bridge / Branch / Leaf / Isolated`) va halqa/darajali/klaster fonlari bo'lgan nol o'xshash 2D sxemalar, ajratilgan ko'p sayyoralar tizimi (cheksiz sayyoralar va halqalar, oldindan o'rnatishlar, papka/hujjat sayyora yadrolari, har bir tugun zonasini belgilash, kuch, yuqori radiatsion, klasterli, klasterli joylashuv) marquee box tanlash (`Shift + Drag`), bekor qilish/qayta bajarish bilan guruhli sudrab oʻtish, yoʻnalishli strelkalar, 3D kamerani oldindan oʻrnatish, 3D sichqonchani oʻzgartirish tugmasi, PageRank, markazlashtirilganlik koʻrsatkichlari, eng qisqa yoʻl va SVG / PNG / JSON eksporti.
 - **Maʼlumotlar bazasi va SQL** — oʻrnatilgan SQLite 3, vizual sxema dizayneri, SQL soʻrovlar konsoli, toʻrtta koʻrinish (`Table`, `Kanban`, `Cards`, `Summary`), filtrlar, saralash va CSV eksporti.
 - **Tahlil** — o‘qishga oid ballar, matnning murakkabligi, dialog nisbati, takrorlanishlar, tezlik, yozish seansi statistikasi va chiziqlar.
-- **Writing Academy** — shaxsiylashtirilgan kurs yaratuvchisi (rol, format, chuqurlik): 30 modul, 138 dars, 61 lug'at atamasi, maqsadli tuzatishga ega 26 viktorina va imtihonlar va tezkor mahalliy bahoga ega 32 amaliy mashg'ulot. Loyihalar ichida ixtiyoriy almashtirish bilan sukut boʻyicha asosiy ekrandan foydalanish mumkin.
+- **Interaktiv ilovalar qoʻllanmasi** — Ketharune ning barcha xususiyatlarini qamrab oluvchi jonli TOC qidiruvi bilan 9 modul boʻyicha oʻrnatilgan 39 bosqichli qoʻllanma.
+- **Writing Academy** — shaxsiylashtirilgan kurs yaratuvchisi (rol, format, chuqurlik): 38 modul (24 ta asosiy + 14 format), 170 ta dars, 85 ta lug‘at atamasi, 42 ta maxsus viktorina savollari (shuningdek, maqsadli tuzatishga ega dinamik terminologiya imtihonlari) va 44 ta amaliy mashg‘ulotlar. Loyihalar ichida ixtiyoriy almashtirish bilan sukut boʻyicha asosiy ekrandan foydalanish mumkin.
 - **Musiqa va Ambient Player** — jamlangan Lofi Hip Hop pleylist (50 trek), uchta 10 daqiqalik muhit yozuvlari (yomg'ir, kafe, kamin), chuqur fokus shovqini va yozuv mashinkasi tovushlari. O'zingizning musiqangizni (MP3, WAV, OGG, FLAC, M4A), sevimlilar, shaxsiy pleylistlar, Keyingi navbat, ±10 soniya qidiruvi, 3 diapazonli EQ sozlamalari, o'chadigan uyqu taymerini, ovoz balandligini va tortib olinadigan suzuvchi oynani yuklang.
 - **Mahalliy AI hammuallifi (ixtiyoriy)** — mahalliy Ollama (ishlash vaqtida avtomatik aniqlanadi), LM Studio, OpenAI, OpenRouter, Groq yoki OpenAI-ga mos keladigan API-ga ulanadi. Modelga yuborilgan loyiha kontekstini qo'lda ko'rish va tahrirlash mumkin.
 
 ## Tashqi ko'rinish va shriftlar
 
+- **Full Liquid Glass UI rejimi** — 5 ta dizayn va 3 ta mavzu bo‘yicha ixtiyoriy optik muzli shisha interfeysi sozlanishi chuqurlik/xiralash (25–100%), 5 ta sinishi ranglari (`Auto`, `Crystal`, `Aurora`, @@T3@activ, @@T4@e, sub-nuqta@s) diqqatga sazovor joylar.
 - Turli tuzilmalar, oynalar va pleyer dizaynlari bilan 5 ta alohida UI tartibi (Klassik, Minimal, Kitob studiyasi, Zen Fokus, Cyber ​​Cockpit).
 - 3 ta mavzu (yorug'lik, quyuq, sepiya) va 20 ta rang sozlamalari.
 - UI matni, sarlavhalar va monofazoli raqamlar/kod uchun mustaqil shrift sozlamalari — yozish shriftingizdan alohida.
@@ -44,19 +47,19 @@ Interfeys, backend xabarlari, andozalar va Writing akademiyasi 26 tilga tarjima 
 ## Eksport va import
 
 - **Eksport:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX (`.fdx`), qoʻlyozmalar arxivi (`.scriv`), shuningdek, xaritalar, grafiklar va maʼlumotlar bazasi uchun CSV, OPML 2.0, SVG, PNG va JSON.
-- **Import:** Markdown papkalari (`.md` grafik koordinatalari saqlanishi va `.canvas`), qoʻlyozma arxivlari (`.scriv`), `.json`, `.txt`, `.md`.
+- **Import:** Har qanday fayl turi/kengaytmalari Binder yoki sudrab olib tashlash, Markdown papkalari (barcha kengaytmalar, ikkilik aktivlar, `.canvas` va grafik koordinatalari), qoʻlyozma arxivlari (`.scriv`), `.json`, `.txt`, `.md`.
 
 ## O'rnatish
 
-Oldindan tuzilgan `v0.1.0` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
+Oldindan tuzilgan `v0.1.5` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
 
 ### Windows (10/11, x64)
 
 | Variant | Fayl | Eslatmalar |
 |---|---|---|
 | O'rnatuvchi (NSIS) | `Ketharune-setup.exe` | Til tanlash va mavjud versiyani aniqlash |
-| O'rnatuvchi (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standart Windows Installer paketi |
-| Portativ | `Ketharune portable windows 0.1.0/Ketharune.exe` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
+| O'rnatuvchi (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Installer paketi |
+| Portativ | `Ketharune portable windows 0.1.5/Ketharune.exe` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Paketlar [linux-build.yml](../../.github/workflows/linux-build.yml) tomonidan qu
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, imzolangan versiya APK)
 
-- `app-arm64-release-unsigned.apk` (eng zamonaviy qurilmalar)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 planshetlar va emulyatorlar)
-- `app-universal-release-unsigned.apk` (universal APK)
+- `ketharune-0.1.5-arm64-v8a.apk` (eng zamonaviy qurilmalar)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planshetlar va emulyatorlar)
+- `ketharune-0.1.5-universal.apk` (universal APK)
 
 ## Klaviatura yorliqlari
 
@@ -108,15 +111,15 @@ chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
 
 ## Tech Stack
 
-- 
-- 
-- 
+- Frontend: React 18, TypeScript 5.8, Vite 6, Tailwind CSS 3, Zustand, Lucide Icons
+- Orqa tomon: Rust, Tauri 2, SQLite 3 (`rusqlite`), `reqwest` (`rustls-tls`), `zip`, `printpdf`
+- Platformalar: Windows (WebView2), Linux (WebKitGTK 4.1), Android (WebView)
 
 ## Manbadan bino
 
-Requirements: Node.js 18+, Rust 1.82+, and Cargo ([rustup.rs](https://rustup.rs/)). On Linux you also need `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libssl-dev`, and `libgtk-3-dev`. Android uchun: Android SDK va NDK 27.
+Talablar: Node.js 18+, Rust 1.82+ va yuk ([rustup.rs](https://rustup.rs/)). Linuxda sizga `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`, `libssl-dev` va `libgtk-3-dev` kerak boʻladi. Android uchun: Android SDK va NDK 27.
 
-
+Windows-da siz [install-and-run.bat](../../install-and-run.bat) ni ishga tushirishingiz yoki buyruqlarni qo'lda bajarishingiz mumkin:
 
 ```bash
 npm install
@@ -142,7 +145,7 @@ npx tauri icon "public/Ketharune icon.png" # regenerate icons
 
 ## Hissa
 
-
+Ish jarayoni va tekshiruvlar [CONTRIBUTING.md](../../CONTRIBUTING.md) da tasvirlangan. Xatolik hisobotlari va xususiyat gʻoyalari [GitHub Issues](https://github.com/Vestevi/Ketharune/issues) boʻlimiga tegishli.
 
 ## Muallif va litsenziya
 

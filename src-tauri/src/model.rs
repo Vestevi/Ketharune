@@ -9,6 +9,10 @@ fn default_scene_break() -> String {
     "∗ ∗ ∗".to_string()
 }
 
+fn is_zero_u64(n: &u64) -> bool {
+    *n == 0
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum WorkKind {
@@ -161,6 +165,16 @@ pub struct Node {
     pub origin: String,
     #[serde(default)]
     pub is_default_title: bool,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub file_ext: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub mime_type: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub asset_path: String,
+    #[serde(default, skip_serializing_if = "is_zero_u64")]
+    pub file_size: u64,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub media_kind: String,
 }
 
 impl Default for Node {
@@ -183,6 +197,11 @@ impl Default for Node {
             include: true,
             origin: String::new(),
             is_default_title: false,
+            file_ext: String::new(),
+            mime_type: String::new(),
+            asset_path: String::new(),
+            file_size: 0,
+            media_kind: String::new(),
         }
     }
 }
@@ -401,6 +420,8 @@ pub struct Project {
     pub ai_strict_rules: String,
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
     pub graph_positions: HashMap<String, GraphPoint>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub graph_link_mode: String,
     #[serde(default)]
     pub created: String,
     #[serde(default)]
@@ -437,6 +458,7 @@ impl Default for Project {
             ai_custom_context: String::new(),
             ai_strict_rules: String::new(),
             graph_positions: HashMap::new(),
+            graph_link_mode: String::new(),
             created: String::new(),
             modified: String::new(),
         }

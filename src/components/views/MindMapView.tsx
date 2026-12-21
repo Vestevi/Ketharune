@@ -100,7 +100,7 @@ export function MindMapView() {
 
   useEffect(() => {
     if (!showExportMenu) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as globalThis.Node)) {
         setShowExportMenu(false);
       }
@@ -108,11 +108,11 @@ export function MindMapView() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setShowExportMenu(false);
     };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKeyDown, true);
     return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKeyDown, true);
     };
   }, [showExportMenu]);
 

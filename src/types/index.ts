@@ -86,6 +86,8 @@ export interface Snapshot {
   created: string;
 }
 
+export type MediaKind = 'text' | 'code' | 'image' | 'audio' | 'video' | 'pdf' | 'binary';
+
 export interface Node {
   id: string;
   title: string;
@@ -103,6 +105,11 @@ export interface Node {
   wordTarget: number;
   include: boolean;
   origin: string;
+  fileExt?: string;
+  mimeType?: string;
+  assetPath?: string;
+  fileSize?: number;
+  mediaKind?: MediaKind;
 }
 
 export interface Character {
@@ -217,6 +224,7 @@ export interface Project {
   aiCustomContext?: string;
   aiStrictRules?: string;
   graphPositions?: Record<string, GraphPoint>;
+  graphLinkMode?: 'full' | 'vault';
   created: string;
   modified: string;
 }

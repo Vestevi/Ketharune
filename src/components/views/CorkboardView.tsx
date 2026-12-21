@@ -15,6 +15,7 @@ import {
 import { t as translate } from '../../i18n';
 import { Plus, LayoutGrid, Columns, Rows, Search, Copy, Eye, EyeOff } from 'lucide-react';
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
+import { getNodeFileExt } from '../../utils/fileTypes';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -245,15 +246,20 @@ export function CorkboardView() {
           </div>
         </div>
 
-        <input
-          value={displayTitle(doc, lang)}
-          onClick={(e) => e.stopPropagation()}
-          onFocus={() => setEditingCardId(doc.id)}
-          onBlur={() => setEditingCardId((cur) => (cur === doc.id ? null : cur))}
-          onChange={(e) => updateNode(doc.id, { title: e.target.value })}
-          placeholder={translate(lang, 'Без названия')}
-          className="font-semibold text-sm leading-snug bg-transparent border-none outline-none w-full"
-        />
+        <div className="flex items-center gap-1 min-w-0">
+          <input
+            value={displayTitle(doc, lang)}
+            onClick={(e) => e.stopPropagation()}
+            onFocus={() => setEditingCardId(doc.id)}
+            onBlur={() => setEditingCardId((cur) => (cur === doc.id ? null : cur))}
+            onChange={(e) => updateNode(doc.id, { title: e.target.value })}
+            placeholder={translate(lang, 'Без названия')}
+            className="font-semibold text-sm leading-snug bg-transparent border-none outline-none flex-1 min-w-0"
+          />
+          <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-paper-elevated/80 dark:bg-dark-elevated/80 text-ink-tertiary shrink-0">
+            .{getNodeFileExt(doc)}
+          </span>
+        </div>
 
         {corkShowSynopsis && (
           <textarea

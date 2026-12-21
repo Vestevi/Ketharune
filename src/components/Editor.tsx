@@ -35,6 +35,8 @@ import { t, trBackend } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { checkGrammar, type GrammarIssue } from '../utils/grammarEngine';
 import { getFontFamilyCss } from '../utils/fonts';
+import { UniversalFileViewer } from './UniversalFileViewer';
+import { COMMON_DOC_EXTENSIONS, displayFileName, getNodeFileExt, isBinaryMediaNode, isRawCodeOrDataNode } from '../utils/fileTypes';
 
 function buildByteToCharMap(text: string): Int32Array {
   let totalBytes = 0;
@@ -111,6 +113,7 @@ export function Editor() {
   const findInputRef = useRef<HTMLInputElement>(null);
   const ambientRef = useRef<HTMLDivElement>(null);
   const grammarRef = useRef<HTMLDivElement>(null);
+  const caseMenuRef = useRef<HTMLDivElement>(null);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   // Detect virtual keyboard height via visualViewport
@@ -211,29 +214,33 @@ export function Editor() {
   );
 
   useEffect(() => {
-    if (!ambientOpen && !grammarOpen) return;
-    const onDown = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
+    if (!ambientOpen && !grammarOpen && !caseMenuOpen) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as globalThis.Node | null;
       if (ambientOpen && ambientRef.current && target && !ambientRef.current.contains(target)) {
         setAmbientOpen(false);
       }
       if (grammarOpen && grammarRef.current && target && !grammarRef.current.contains(target)) {
         setGrammarOpen(false);
       }
+      if (caseMenuOpen && caseMenuRef.current && target && !caseMenuRef.current.contains(target)) {
+        setCaseMenuOpen(false);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setAmbientOpen(false);
         setGrammarOpen(false);
+        setCaseMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', onDown);
-    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      document.removeEventListener('mousedown', onDown);
-      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
     };
-  }, [ambientOpen, grammarOpen]);
+  }, [ambientOpen, grammarOpen, caseMenuOpen]);
 
   const folderDocs = useMemo(() => {
     if (!currentNode || currentNode.kind !== 'folder') return [];
@@ -357,7 +364,7 @@ export function Editor() {
   }, [binderStructureVersion, projectId]);
 
   useEffect(() => {
-    if (!useGrammarEngine || !currentNode || currentNode.kind !== 'document') {
+    if (!useGrammarEngine || !currentNode || currentNode.kind !== 'document' || isBinaryMediaNode(currentNode) || isRawCodeOrDataNode(currentNode)) {
       setIssues([]);
       setLtBusy(false);
       return;
@@ -1152,6 +1159,9 @@ export function Editor() {
     win.document.close();
   };
 
+  const isUniversalViewerNode = currentNode.kind === 'document' && (isBinaryMediaNode(currentNode) || isRawCodeOrDataNode(currentNode));
+  const currentFileExt = getNodeFileExt(currentNode);
+
   return (
     <div className={`h-full flex flex-col ${focusMode ? 'p-12 md:p-16' : ''}`} data-tutorial="editor">
       {/* Open Document Tabs Bar */}
@@ -1161,10 +1171,11 @@ export function Editor() {
             const tabDoc = allDocs.find((d) => d.id === tid);
             if (!tabDoc) return null;
             const active = currentNode?.id === tid;
+            const tabName = displayFileName(tabDoc, lang);
             return (
               <div
                 key={tid}
-                className={`group flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-t-lg text-xs border-b-2 transition-colors shrink-0 max-w-[180px] ${
+                className={`group flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-t-lg text-xs border-b-2 transition-colors shrink-0 max-w-[200px] ${
                   active
                     ? 'bg-paper dark:bg-dark-bg border-accent dark:border-dark-accent text-ink dark:text-dark-text font-semibold'
                     : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70'
@@ -1173,10 +1184,10 @@ export function Editor() {
                 <button
                   type="button"
                   onClick={() => openDocTab(tid)}
-                  className="truncate max-w-[130px] text-left"
-                  title={displayTitle(tabDoc, lang)}
+                  className="truncate max-w-[150px] text-left"
+                  title={tabName}
                 >
-                  {displayTitle(tabDoc, lang)}
+                  {tabName}
                 </button>
                 <button
                   type="button"
@@ -1191,6 +1202,12 @@ export function Editor() {
           })}
         </div>
       )}
+      {isUniversalViewerNode ? (
+        <div className="flex-1 min-h-0">
+          <UniversalFileViewer node={currentNode} />
+        </div>
+      ) : (
+        <>
       {(focusMode || currentNode.kind === 'document') && (
         <div className="flex justify-between items-center mb-4 gap-2 px-4 pt-2 relative">
           <div className="flex items-center gap-3 text-sm text-ink-tertiary dark:text-dark-text-tertiary">
@@ -1502,13 +1519,31 @@ export function Editor() {
 
       {!focusMode && currentNode.kind === 'document' && (
         <div className="px-6 pb-2 pt-2">
-          <input
-            type="text"
-            value={displayTitle(currentNode, lang)}
-            onChange={(e) => updateNode(currentNode.id, { title: e.target.value })}
-            className="w-full text-2xl font-bold bg-transparent border-none outline-none focus:ring-0 placeholder:text-ink-tertiary dark:placeholder:text-dark-text-tertiary"
-            placeholder={t(lang, 'Заголовок документа...')}
-          />
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={displayTitle(currentNode, lang)}
+              onChange={(e) => updateNode(currentNode.id, { title: e.target.value })}
+              className="flex-1 min-w-0 text-2xl font-bold bg-transparent border-none outline-none focus:ring-0 placeholder:text-ink-tertiary dark:placeholder:text-dark-text-tertiary"
+              placeholder={t(lang, 'Заголовок документа...')}
+            />
+            <select
+              value={currentFileExt}
+              onChange={(e) => updateNode(currentNode.id, {
+                fileExt: e.target.value,
+                docType: e.target.value === 'fountain' ? 'screenplay' : e.target.value === 'md' ? 'markdown' : currentNode.docType,
+              })}
+              title={t(lang, 'Расширение файла')}
+              className="px-2 py-0.5 rounded-md bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-dark-text-secondary cursor-pointer hover:border-accent/60 shrink-0"
+            >
+              {!COMMON_DOC_EXTENSIONS.includes(currentFileExt as typeof COMMON_DOC_EXTENSIONS[number]) && currentFileExt && (
+                <option value={currentFileExt}>.{currentFileExt}</option>
+              )}
+              {COMMON_DOC_EXTENSIONS.map((ex) => (
+                <option key={ex} value={ex}>.{ex}</option>
+              ))}
+            </select>
+          </div>
           <div
             data-tutorial="editor-toolbar"
             className="flex items-center gap-0.5 flex-wrap mt-2 pt-2 border-t border-border-light/60 dark:border-dark-border/60 text-ink-secondary dark:text-dark-text-secondary"
@@ -1529,10 +1564,10 @@ export function Editor() {
             <button type="button" onClick={insertSceneBreak} title={t(lang, 'Разделитель сцен')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Minus className="w-3.5 h-3.5" /></button>
             <button type="button" onClick={() => applyWrap('[[', ']]', t(lang, 'ссылка'))} title={t(lang, 'Вики-ссылка')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Link2 className="w-3.5 h-3.5" /></button>
             <button type="button" onClick={handleSplitAtCursor} title={t(lang, 'Разделить документ на курсоре')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><Scissors className="w-3.5 h-3.5" /></button>
-            <div className="relative">
+            <div ref={caseMenuRef} className="relative">
               <button type="button" onClick={() => setCaseMenuOpen((v) => !v)} title={t(lang, 'Регистр текста')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-text"><CaseSensitive className="w-3.5 h-3.5" /></button>
               {caseMenuOpen && (
-                <div className="absolute left-0 top-full mt-1 w-40 rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-surface shadow-xl p-1 z-40 text-xs">
+                <div className="keth-popover absolute left-0 top-full mt-1 w-40 max-w-[calc(100vw-16px)] rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-surface shadow-xl p-1 z-40 text-xs">
                   <button type="button" onClick={() => applyCaseTransform('upper')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'ВСЕ ПРОПИСНЫЕ')}</button>
                   <button type="button" onClick={() => applyCaseTransform('lower')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'все строчные')}</button>
                   <button type="button" onClick={() => applyCaseTransform('sentence')} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'Как в предложении')}</button>
@@ -1570,7 +1605,7 @@ export function Editor() {
         </div>
       )}
 
-      {/* Word Track Changes Banner */}
+      {/* Track Changes Banner */}
       {isTrackingChanges && trackDiff && currentNode.kind === 'document' && (
         <div className="mx-6 mb-2 p-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/8 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
@@ -1907,6 +1942,8 @@ export function Editor() {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

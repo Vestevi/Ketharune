@@ -87,13 +87,20 @@ export function MenuBar({
 
   useEffect(() => {
     if (!ambientOpen) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (ambientRef.current && !ambientRef.current.contains(e.target as globalThis.Node)) {
         setAmbientOpen(false);
       }
     };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAmbientOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
+    };
   }, [ambientOpen]);
 
   const canGoBack = navHistoryIndex > 0;

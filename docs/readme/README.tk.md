@@ -8,7 +8,7 @@ Ketharune ýazyjylar, ssenaristler, gözlegçiler we dünýä gurluşykçylary �
 
 Projectshli taslamalar, sazlamalar we ses faýllary kompýuteriňizde ýa-da telefonyňyzda berk saklanýar. Bulut ýok, abuna ýazylmaýar we telemetriýa ýok.
 
-Wersiýa: ** v0.1.0 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
+Wersiýa: ** v0.1.5 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
 
 ## Içinde näme
 
@@ -19,15 +19,18 @@ Wersiýa: ** v0.1.0 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
 - ** Wagt görkezijisi ** - şablonlar bilen hadysanyň hronologiýasy we hekaýa ýaýlary (Üç aktly gurluş, Gahrymanyň syýahaty, Kişōtenketsu).
 - ** Gözleg ** - sitata formaty bolan nyşanlaryň, ýerleriň, zatlaryň, çeşmeleriň we bellikleriň maglumatlar binýady (GOST, APA, MLA, Çikago, BibTeX).
 - ** Akyl kartasy ** - reňkler bilen baglanyşykly pikir kartalary, taryhy yzyna gaýtarmak / yzyna gaýtarmak we eksport etmek.
-- ** 2D / 3D Bilimler grafigi ** - müňlerçe düwünler üçin ýokary tizlikli grafika (giňişlikdäki hash grid), import edilýän koordinatlary (`.md` YAML, `.canvas`, JSON) gorap saklamak boýunça ýörite tertip, köp planetaly ulgam (çäklendirilmedik planetalar we halkalar, deslapky bukjalar, resminama bukjasy we tertipli marşrutlar, toparlar (`Shift + Drag`), yzyna gaýtarmak / yzyna gaýtarmak, ugrukdyryjy oklar, 3D kamera deslapky görnüşleri, 3D syçanjygy süýräp öwürmek, PageRank, merkez ölçegleri, iň gysga ýol we SVG / PNG / JSON eksporty.
+- ** Univershliumumy faýllar we görünýän giňeltmeler ** - ** islendik görnüşli we giňeldilen faýllary dörediň ** (20 format kategoriýasy, 320+ gurlan giňeltmeler we özbaşdak ýöriteleşdirilen giňeltmeler) iki taraplaýyn awto-kesgitleme (bir formaty saýlamak, hil we uniwersal laýyklyk üçin iň amatly giňelmesini awtomatiki saýlaýar; islendik giňeltmäni saýlap / ýazmak, öz formasyny awtomatiki kesgitleýär) we @ @ T0 @@, @@ T@ `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, ** Islendik faýly Ketharune ** okaň: suratlar / SVG (ýakynlaşdyryň we aýlaň), ses / wideo (tizligi dolandyrmak), PDF, Ofis we elektron kitaplar (`.docx` / `.odt` / `.pptx` / `.epub` / `.fb2` / `.rtf`), elektron tablisalary @ . Görünýän giňeltmeler, “Binder”, goýmalar, redaktor, “Corkboard”, “Outline” we “Inspector” -da arassa görünýär we OS süýräp-import edýär.
+- ** 2D / 3D Bilim grafigi ** - müňlerçe düwünler üçin ýokary tizlikli grafika (giňişlik hash seti), ** Vault Mode vs Full Ketharune Mode ** üýtgetmek (import edilýän Markdown-vault baglanyşyk semantikasyny we koordinatlaryny gorap saklamak), El / Pan gural (`H`, `Space`, `Alt+Drag`, ýa-da sag-süýräp durmak) derejeleri ýok. . merkez ölçegleri, iň gysga ýol we SVG / PNG / JSON eksporty.
 - ** Maglumat bazasy we SQL ** - gurlan SQLite 3, wizual shema dizaýneri, SQL talap konsoly, dört gezek (`Table`, `Kanban`, `Cards`, `Summary`), süzgüçler, sortlamak we CSV eksporty.
 - ** Analitika ** - okalýan ballar, tekst çylşyrymlylygy, gepleşik gatnaşygy, gaýtalanmalar, ädim, ýazuw sessiýasynyň statistikasy we setirleri.
-- ** itingazuw akademiýasy ** - şahsylaşdyrylan kurs gurluşykçysy (roly, formaty, çuňlugy): 30 modul, 138 sapak, 61 sözlügi, maksatly düzediş bilen 26 wiktorina we synag we derrew ýerli baha bermek bilen 32 amaly maşk. Içerki taslamalardan goşmaça üýtgetmek bilen, baş ekrandan elýeterli.
+- ** Interaktiw programma gollanmasy ** - Ketharune aýratynlyklaryny öz içine alýan göni TOC gözlegi bilen 9 modulda gurlan 39 basgançakly gollanma.
+- ** itingazuw akademiýasy ** - şahsylaşdyrylan kurs gurluşykçysy (roly, formaty, çuňlugy): 38 modul (24 ýadro + 14 format), 170 sapak, 85 söz düzümi, 42 sany wiktorina soraglary (maksatly düzediş bilen dinamiki terminologiýa synaglary) we derrew ýerli kesgitleýji bahalandyrma bilen 44 amaly maşk. Içerki taslamalardan goşmaça üýtgetmek bilen, baş ekrandan elýeterli.
 - ** Aýdym-saz we daş-töweregi pleýer ** - birleşdirilen Lofi Hip Hop pleýlist (50 ýol), üç 10 minutlyk daşky gurşaw ýazgylary (ýagyş, kafe, kamin), çuňňur fokus sesi we ýazuw maşynlarynyň sesleri. Öz sazyňyzy (MP3, WAV, OGG, FLAC, M4A), halanýanlar, ýörite sanaw sanawlary, Upokarky nobat, ± 10s gözlemek, 3 zolakly EQ deslapky sazlamalary, öçürilen uky wagty, göterim göwrümi we süýräp bilýän ýüzýän penjire ýükläň.
 - ** AIerli AI Bilelikdäki Awtor (islege görä) ** - ýerli Ollama (başlangyçda awtomatiki usulda kesgitlenýär), LM Studio, OpenAI, OpenRouter, Groq ýa-da islendik OpenAI gabat gelýän API-e birikýär. Modele iberilen taslama kontekstini el bilen görüp we redaktirläp bolýar.
 
 ## Daş görnüşi we şriftleri
 
+- ** Doly suwuk aýna UI rejimi ** - sazlanylýan çuňlugy / bulam-bujarlygy (25–100%), 5 döwülme nokady (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), optiki aýazly aýna interfeýsi.
 - Dürli gurluşlar, penjireler we pleýer dizaýnlary bilen 5 aýratyn UI düzülişi (Klassiki, Minimal, Kitap studiýasy, Zen Fokus, Cyber ​​Cockpit).
 - 3 mowzuk (açyk, garaňky, sepia) we 20 reňk deslapky görnüşi.
 - UI teksti, sözbaşylary we monospace sanlary / kody üçin garaşsyz şrift sazlamalary - ýazuw şriftiňizden aýratyn.
@@ -44,19 +47,19 @@ Interfeýs, arka habarlar, şablonlar we itingazuw akademiýasy 26 dile terjime 
 ## Eksport we import
 
 - ** Eksport: ** DOCX, PDF, EPUB, HTML, Markdown, Çeşme, ODT, RTF, LaTeX, FDX (`.fdx`), golýazma arhiwi (`.scriv`), kartalar, grafika we maglumat bazasy üçin CSV, OPML 2.0, SVG, PNG we JSON.
-- ** Import: ** Markdown bukjalary (`.md` grafiki koordinaty gorap saklamak we `.canvas`), golýazma arhiwleri (`.scriv`), `.json`, `.txt`, `.md`.
+- ** Import: ** Binder ýa-da süýräp-çykarmak, Markdown bukjalary (ähli giňeltmeleri, ikilik aktiwleri, `.canvas` we graf koordinatlaryny gorap saklamak), golýazma arhiwleri (`.scriv`), `.json`, `.txt`, `.md` arkaly islendik faýl görnüşi / giňeltmesi.
 
 ## Gurnama
 
-Öňünden gurlan `v0.1.0` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Öňünden gurlan `v0.1.5` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Wariant | Faýl | Bellikler |
 |---|---|---|
 | Gurnaýjy (NSIS) | `Ketharune-setup.exe` | Dil saýlamak we bar bolan wersiýany kesgitlemek |
-| Gurnaýjy (MSI) | `Ketharune_0.1.0_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
-| Göçme | `Ketharune portable windows 0.1.0/Ketharune.exe` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
+| Gurnaýjy (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
+| Göçme | `Ketharune portable windows 0.1.5/Ketharune.exe` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
 
 ### Linux (x64)
 
@@ -64,21 +67,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarapyndan g
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### Android (8.0+)
+### Android (8.0+, gol çekilen APK-lar)
 
-- `app-arm64-release-unsigned.apk` (häzirki zaman enjamlarynyň köpüsi)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk` (x86 planşetler we emulýatorlar)
-- `app-universal-release-unsigned.apk` (uniwersal APK)
+- `ketharune-0.1.5-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planşetler we emulýatorlar)
+- `ketharune-0.1.5-universal.apk` (uniwersal APK)
 
 ## Klawiatura gysga ýollary
 

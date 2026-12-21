@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildGraph, extractLinks, extractTags, normalizeTitle,
-  connectedComponents, pageRank, analyze, computeLayout,
+  connectedComponents, pageRank, analyze, computeLayout, computeLayoutWithMeta, computeGraphStructure,
   localGraph, localDepths, shortestPath, detectCommunities,
   degreeStats, betweenness, closeness, commonNeighbors,
   betweennessAdaptive, harmonicCloseness, diagnose, findUnlinkedMentions,
@@ -88,6 +88,58 @@ test('buildGraph without ghosts omits unresolved', () => {
   const binder = [{ id: 'd1', title: 'A', kind: 'document', content: '[[Nope]]', children: [], tags: [] }] as any;
   const m = buildGraph(binder, { includeTags: false, includeGhosts: false });
   assert.equal(m.nodes.length, 1);
+});
+
+test('buildGraph vault link mode omits synthetic folder and tag hubs and resolves extensions', () => {
+  const binder = [
+    {
+      id: 'f1',
+      title: 'Chapters',
+      kind: 'folder',
+      children: [
+        { id: 'd1', title: 'Intro', fileExt: 'md', kind: 'document', content: '[[Hero.md]] [[map.png]] #secret', children: [], tags: ['meta'] },
+        { id: 'd2', title: 'Hero', fileExt: 'md', kind: 'document', content: '', children: [], tags: [] },
+        { id: 'd3', title: 'map', fileExt: 'png', kind: 'document', content: '', children: [], tags: [] },
+      ],
+    },
+  ] as any;
+  const vault = buildGraph(binder, { includeTags: false, includeGhosts: true, includeFolders: false, includeNesting: false });
+  assert.equal(vault.nodes.filter((x) => x.kind === 'folder').length, 0);
+  assert.equal(vault.nodes.filter((x) => x.kind === 'tag').length, 0);
+  assert.equal(vault.edges.filter((e) => e.kind === 'link').length, 2);
+  assert.equal(vault.byId.get('d1')!.degree, 2);
+  assert.equal(vault.byId.get('d2')!.degree, 1);
+  assert.equal(vault.byId.get('d3')!.degree, 1);
+});
+
+test('computeLayout keeps all 40 nodes cleanly separated with zero overlaps', () => {
+  const nodes: GNode[] = [];
+  const edges: Array<[string, string, 'link']> = [];
+  for (let i = 0; i < 40; i++) nodes.push(n(`n${i}`));
+  for (let i = 1; i < 14; i++) edges.push(['n0', `n${i}`, 'link']);
+  for (let i = 14; i < 28; i++) edges.push([`n${(i % 13) + 1}`, `n${i}`, 'link']);
+  for (let i = 28; i < 36; i++) edges.push(['n14', `n${i}`, 'link']);
+  // n36..n39 are isolated
+  const m = model(nodes, edges);
+  const comms = detectCommunities(m);
+  for (const kind of ['radial', 'hierarchical', 'clustered'] as const) {
+    const res = computeLayoutWithMeta(m, kind, 800, 600, null, comms);
+    let minDist = Infinity;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = res.positions[nodes[i].id];
+        const b = res.positions[nodes[j].id];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < minDist) minDist = d;
+      }
+    }
+    assert.ok(minDist >= 32, `${kind} layout had overlapping nodes: minDist=${minDist.toFixed(1)}`);
+  }
+  const st = computeGraphStructure(m, null, comms);
+  assert.equal(st.get('n0')!.role, 'root');
+  assert.equal(st.get('n0')!.tier, 0);
+  assert.equal(st.get('n39')!.role, 'isolated');
+  assert.equal(st.get('n35')!.role, 'leaf');
 });
 
 test('shortest path and no path', () => {

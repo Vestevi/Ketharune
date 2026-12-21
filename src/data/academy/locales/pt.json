@@ -91,6 +91,16 @@
       "subtitle": "Conflito dramático, ritmo falado, direções de palco, unidade de espaço e subtexto",
       "title": "Peça de Teatro / Drama Teatral",
       "typicalVolume": "25 – 80 páginas"
+    },
+    "detective_thriller": {
+      "title": "Detetive / Suspense / Suspense",
+      "subtitle": "Fair play, pistas e pistas falsas, teia de suspeitos, interrogatórios, suspense e revelação",
+      "typicalVolume": "30.000 – 110.000 palavras"
+    },
+    "interactive_rpg": {
+      "title": "História interativa / RPG / Missões",
+      "subtitle": "Ramificações e gargalos, máquinas de estados finitos, narrativas ambientais e barcaças",
+      "typicalVolume": "15.000 – mais de 250.000 palavras"
     }
   },
   "scopes": {
@@ -107,10 +117,10 @@
       "title": "Início expresso"
     },
     "full_massive": {
-      "title": "Curso Completo",
+      "title": "Curso completo",
       "badge": "Máximo",
-      "subtitle": "A enciclopédia mais abrangente do ofício: todos os 18 módulos mais um curso especializado em formato aprofundado até os mínimos detalhes",
-      "description": "Todos os 19 módulos, profundidade máxima, testes de seção e glossário, análises expandidas e prática prática."
+      "subtitle": "A mais completa enciclopédia de artesanato: todos os 24 módulos + um formato de curso especial nos mínimos detalhes",
+      "description": "Todos os 25 módulos, profundidade máxima, testes por seções e termos, análise e prática intensivas."
     },
     "partial": {
       "badge": "Modular",
@@ -8624,6 +8634,2109 @@
           }
         }
       }
+    },
+    "core-narratology-focalization": {
+      "title": "Módulo 19. Narratologia, focalização e diegese",
+      "subtitle": "O aparato exato de Gerard Genette: quem fala, quem vê como os níveis da história são organizados, fala e tempo direcionados de maneira inadequada",
+      "badge": "Narratologia",
+      "lessons": {
+        "m19-diegetic-levels": {
+          "title": "Níveis diegéticos: extra, intra e metadiegese",
+          "summary": "Como aninhar com segurança uma história dentro de uma história (história emoldurada, diários, lendas dentro do mundo) para que o leitor não perca o rumo.",
+          "coreIdea": {
+            "idea": "O nível de narrativa determina se o narrador está fora do mundo que está sendo descrito (extradiegético), dentro dele como um personagem (intradiegético) ou contando uma história incorporada (metadiegético).",
+            "whyThisWay": "Um limite claro de níveis proporciona profundidade e estereoscopicidade - o leitor entende de quem é a memória ou prisma que colore cada camada.",
+            "whyNotOther": "Ao misturar níveis sem marcadores claros de entrada e saída, o leitor fica confuso sobre quem está falando e qual evento é real na trama principal."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Os níveis diegéticos são semelhantes a uma boneca aninhada ou janela de navegador: há uma moldura externa do autor (janela), dentro dela o herói conta uma história ao redor do fogo (guia), e nesta história soa uma antiga lenda (janela pop-up).",
+            "stepByStep": [
+              "Fixe a linha de base (quem está contando a história principal e em que momento eles estão localizados).",
+              "Na entrada da história incorporada, faça uma transição clara: um gesto do narrador, um recuo de parágrafo, uma mudança no ritmo ou no tempo verbal.",
+              "Observe a função da subcamada: explica o passado, reflete o tema principal num espelho ou confunde expectativas.",
+              "Na saída, certifique-se de trazer o leitor de volta para a moldura externa com um pequeno detalhe físico (“a tora queimada virou cinzas”)."
+            ],
+            "selfDiagnostic": "No capítulo, marque com listras coloridas cada transição para uma memória, carta ou história de outra pessoa: se o leitor tiver que reler um parágrafo para entender quem está falando, a linha fica confusa.",
+            "quickDrill": "Escreva uma minicena em 150 palavras: duas pessoas estão esperando o trem (quadro externo), uma delas conta um incidente de sua infância (nível aninhado) e o som agudo do apito da estação as traz de volta."
+          },
+          "sections": [
+            {
+              "heading": "Três níveis de acordo com Gerard Genette",
+              "body": [
+                "O conceito de diegese (a totalidade do mundo espaço-temporal da história) permite-nos distinguir com precisão de onde vem a voz:"
+              ],
+              "bullets": [
+                "Nível extradiegético: o narrador principal fora do quadro da história principal (voz do autor clássico ou diário dirigido ao leitor).",
+                "Nível intradiegético (diegético): O narrador dentro do próprio mundo é um personagem que compartilha uma história com outro personagem.",
+                "Nível metadiegético (hipodiegético): uma história dentro de uma história (parábola, sonho, documento de arquivo dentro da história do herói)."
+              ]
+            },
+            {
+              "heading": "Efeito de moldura",
+              "body": [
+                "Uma história aninhada quase nunca deve simplesmente duplicar a exposição. Uma história fortemente aninhada ou contesta a posição do narrador (contraponto temático) ou altera a relação entre os ouvintes logo na cena básica."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Transição desfocada vs retorno de quadro limpo",
+              "before": "Peter lembrou-se de como seu avô falava do velho moinho, e era uma vez um ferreiro que perdeu o filho, e então o avô ficou em silêncio e a nevasca se intensificou.",
+              "after": "“O avô não veio para a fábrica”, disse Peter. Ele pegou um fósforo e lentamente o quebrou ao meio. “Ele disse: no inverno de 1947, o filho de um ferreiro ficou sob o gelo. A roda ainda range, dizem, embora o rio já tenha desaparecido há muito tempo. O fósforo quebrou. Do lado de fora da janela da carruagem, o engate realmente rangeu.",
+              "why": "A mudança de nível é enfatizada pelo taco, pela ação do fósforo e pelo eco sonoro ao retornar ao carro - as camadas não grudam."
+            }
+          ],
+          "mistakes": [
+            "Insira uma legenda de três páginas sem reação do ouvinte no quadro principal.",
+            "Perde o tempo verbal ao sair de uma história aninhada."
+          ],
+          "cheatsheet": [
+            "Extradiegese – história externa; intradiegese – o herói conta dentro do mundo; metadiegese - história dentro da história.",
+            "Cada transição de nível requer um sinal claro na entrada e uma armadura na saída."
+          ],
+          "checklist": [
+            "Eu sei em que nível diegético cada seção do capítulo ocorre",
+            "A entrada e saída de uma história aninhada é marcada por um ritmo ou detalhe físico",
+            "A narrativa aninhada afeta os relacionamentos dos personagens na cena base"
+          ],
+          "exercise": {
+            "title": "Uma história de fundo duplo",
+            "prompt": "Escreva uma cena (200-300 palavras) em que um personagem conta o conto de outra pessoa para encobrir sua própria culpa."
+          },
+          "quiz": {
+            "question": "Na narratologia, qual é o nome da história que um personagem conta para outro dentro da trama principal?",
+            "options": [
+              "Focalização zero",
+              "Nível metadiegético (aninhado) de narrativa",
+              "Paralelismo sintático"
+            ],
+            "explanation": "Uma história inserida na história já em andamento de um personagem pertence ao nível metadiegético (hipodiegético)."
+          }
+        },
+        "m19-focalization-types": {
+          "title": "Focalização: a diferença entre “quem fala” e “quem vê”",
+          "summary": "Três modos de focalização Genette - zero (onisciente), interno (através dos olhos do herói) e externo (câmera externa) - e a escolha da ótica para a tarefa.",
+          "coreIdea": {
+            "idea": "A voz (quem fala: 1ª ou 3ª pessoa) e a focalização (quem percebe e conhece os fatos) são duas chaves independentes.",
+            "whyThisWay": "Ao separar a voz do ponto de percepção, você evita “pular cabeças” e mede com precisão quantos segredos o leitor conhece.",
+            "whyNotOther": "Quando o autor confunde a 3ª pessoa com o direito de olhar o pensamento de qualquer personagem no meio de um parágrafo, a ilusão de presença desmorona e a tensão desaparece."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A voz é o alto-falante dos fones de ouvido e a focalização é a lente da câmera. O locutor pode dizer “ele” (3ª pessoa), mas a câmera fica firmemente presa ao ombro de um personagem e vê apenas o que é visível para ele.",
+            "stepByStep": [
+              "Determine o contrato do capítulo: zero (o onisciente conhece mais heróis), interno (igual ao conhecimento de um herói) ou externo (a câmera conhece menos heróis).",
+              "No modo de focalização interna, selecione um subtipo: fixo (um herói para todo o livro), variável (diferentes heróis ao longo dos capítulos) ou múltiplo (um evento através dos olhos de vários heróis).",
+              "Risque qualquer informação que o personagem focal não pudesse ver, ouvir ou saber naquele momento (por exemplo, a cor dos seus próprios olhos sem espelho).",
+              "Verifique o ritmo da troca: na focalização variável, mude a portadora de percepção apenas para um separador claro ou um novo capítulo."
+            ],
+            "selfDiagnostic": "Sublinhe todos os verbos de conhecimento e sensação (“compreendido”, “sentido”, “pensado”) em uma cena. Se em um parágrafo pertencerem a dois personagens diferentes, ocorreu um “salto de cabeça” involuntário.",
+            "quickDrill": "Descreva o mesmo momento - uma pessoa entra em um café e pega o guarda-chuva de outra pessoa - em duas versões: focalização estritamente externa (apenas câmera) e interna (pelos olhos do confuso dono do guarda-chuva)."
+          },
+          "sections": [
+            {
+              "heading": "Três tipos de focalização",
+              "body": [
+                "Divisão por volume de conhecimento do narrador sobre o herói:"
+              ],
+              "bullets": [
+                "Focalização Zero (Narrador> Herói): Onisciência clássica; conhece os motivos de todas as pessoas, passadas e futuras.",
+                "Focalização Interna (Narrador = Herói): Percepção limitada à consciência do herói – fixa, variável ou múltipla.",
+                "Focalização externa (Narrador < Herói): “câmera” objetiva; registra apenas ações, posturas e palavras sem acesso aos pensamentos."
+              ]
+            },
+            {
+              "heading": "Quando quais ópticas são mais fortes?",
+              "body": [
+                "A focalização interna dá origem à empatia máxima e é conveniente para um detetive misterioso (o leitor comete erros junto com o detetive). A focalização externa é ideal para prosa contida e cenas onde uma ação deve falar por si."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Salto de cabeça vs pura focalização interna",
+              "before": "Mark colocou a chave sobre a mesa, confiante de que Alice havia perdoado tudo. Mas Alice já havia decidido secretamente partir de madrugada e odiava essa chave.",
+              "after": "Mark colocou a chave na mesa. Alice nem olhou para o metal - ela apenas fechou cuidadosamente o zíper da mala de viagem, que ele nunca tinha visto no corredor antes.",
+              "why": "Permanecemos estritamente aos olhos de Mark, mas o leitor lê a conclusão perturbadora através da bolsa com mais precisão do que através de uma explicação direta."
+            }
+          ],
+          "mistakes": [
+            "Saltos aleatórios da cabeça de outra pessoa para a cabeça do interlocutor no meio de um diálogo.",
+            "Descreva a expressão facial do personagem focal como se ele se visse de fora."
+          ],
+          "cheatsheet": [
+            "Zero: o narrador sabe mais. Interno: o mesmo. Externo: menor (somente câmera).",
+            "Alterne a focalização interna na cena ou no limite do capítulo."
+          ],
+          "checklist": [
+            "Exatamente um modo de focalização é selecionado em cada cena",
+            "Dentro de um parágrafo, os pensamentos pertencem a apenas um personagem focal",
+            "Nem um único detalhe perturba o ângulo de visão físico do herói selecionado"
+          ],
+          "exercise": {
+            "title": "Teste de lente",
+            "prompt": "Reescreva qualquer um dos seus diálogos (150–250 palavras) em focalização externa - remova todos os verbos de pensamentos e sentimentos, deixando apenas gestos, pausas e comentários."
+          },
+          "quiz": {
+            "question": "O que distingue a focalização externa da interna?",
+            "options": [
+              "Externo é sempre escrito no presente",
+              "Com a focalização externa, o narrador descreve o herói estritamente de fora, como uma câmera, sem acesso aos seus pensamentos",
+              "Externo só é possível na primeira pessoa"
+            ],
+            "explanation": "Com a focalização externa, o narrador conhece menos o personagem: apenas ações, poses, sons e palavras ficam visíveis."
+          }
+        },
+        "m19-free-indirect-discourse": {
+          "title": "Discurso direto impróprio (Free Indirect Discourse)",
+          "summary": "Como infundir perfeitamente a entonação, o vocabulário e as emoções de um personagem diretamente na terceira pessoa, sem conexões complicadas do tipo \"ele pensava\".",
+          "coreIdea": {
+            "idea": "A fala direta imprópria (IDS) mantém a gramática da terceira pessoa e do pretérito, mas adota completamente o vocabulário, os preconceitos e as questões do próprio personagem.",
+            "whyThisWay": "A NPR remove o muro entre o autor e o herói: o leitor simultaneamente vê o herói objetivamente e ouve a pulsação viva de sua consciência.",
+            "whyNotOther": "O uso excessivo de filtros como “ele pensou que...”, “ela tinha vontade de...” alonga as frases e cria distanciamento."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O discurso direto é uma citação entre aspas; indireto - um relatório seco do investigador; NPR é o momento em que o narrador coloca os óculos do herói por um segundo e começa a comentar o mundo com suas palavras.",
+            "stepByStep": [
+              "Procure um pensamento direto entre aspas ou uma construção “ela pensou que...” em seu rascunho.",
+              "Retire as aspas e o verbo introdutório (“pensou”, “sentiu”, “compreendeu”).",
+              "Traduza os pronomes para a 3ª pessoa (“eu” → “ele/ela”), mantendo as perguntas, interjeições e palavras do herói.",
+              "Leia o parágrafo em voz alta: a transição entre a frase do autor e a voz do personagem deve soar perfeita."
+            ],
+            "selfDiagnostic": "Compare duas frases adjacentes: a fala do autor cheira ao personagem desse herói em particular - sua profissão, idade, irritação? Se soar igual para todos os personagens, o CPD ainda não está habilitado.",
+            "quickDrill": "Transforme três frases com “ele achava que...” em discurso indireto, acrescentando um tom profissional ou cotidiano à fala do herói."
+          },
+          "sections": [
+            {
+              "heading": "Três maneiras de transmitir um pensamento",
+              "body": [
+                "Compare a densidade e a distância de cada opção:"
+              ],
+              "bullets": [
+                "Pensamento direto: “Estou perdido”, pensou ele. “Como pagar a dívida agora?” (quadro limpo, pausa).",
+                "Discurso indireto: “Ele achava que estava perdido e não sabia como pagar a dívida” (distância máxima, secamente).",
+                "Discurso indevidamente direto (IDS): \"Ele desapareceu. E agora, por favor, diga-me, como podemos pagar a dívida?\" (proximidade + ritmo)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Recontagem à distância vs CPD",
+              "before": "Anna olhou para os convidados e pensou que eles não respeitavam o trabalho dela e chegaram cedo demais.",
+              "after": "Os convidados, claro, chegaram quarenta minutos antes. Provavelmente pensaram que o bolo iria assar sozinho e a toalha de mesa se alisaria sozinha.",
+              "why": "As palavras “claro”, “arrastado” e uma reprovação irônica mergulham imediatamente na consciência irritada de Anna sem um único “ela pensou”."
+            }
+          ],
+          "mistakes": [
+            "Misture discurso indevidamente direto com vocabulário de outra pessoa que o herói não conhece.",
+            "Deixe extra “ele entendeu isso” logo antes da proposta de CPD."
+          ],
+          "cheatsheet": [
+            "Gramática: 3ª pessoa (ele/ela). Entonação e vocabulário: 1ª pessoa (voz do herói).",
+            "Remova as aspas e “pensamento/sentimento” introdutório em momentos culminantes."
+          ],
+          "checklist": [
+            "Em pontos-chave, verbos de filtro desnecessários (“pensou”, “viu”) foram removidos",
+            "O vocabulário no parágrafo corresponde à idade e caráter deste personagem específico",
+            "O tempo gramatical e a pessoa permanecem consistentes"
+          ],
+          "exercise": {
+            "title": "Mudando para CPD",
+            "prompt": "Escreva um parágrafo de 120 a 180 palavras onde um humilde contador e um ator ansioso se revezam na avaliação da mesma velha casa - apenas por meio do CPD."
+          },
+          "quiz": {
+            "question": "O que exatamente descreve o discurso indevidamente direto?",
+            "options": [
+              "Qualquer linha de diálogo sem travessão",
+              "Narração na 3ª pessoa, que, sem palavras introdutórias e aspas, adota o vocabulário, a entonação e a avaliação do herói",
+              "Citação literal do diário em itálico"
+            ],
+            "explanation": "A NPR conecta a gramática externa do narrador (3ª pessoa, pretérito) com a fala interna viva do personagem."
+          }
+        },
+        "m19-narrative-time": {
+          "title": "Tempo narrativo: ordem, duração e frequência",
+          "summary": "Controle de anacronias (analepsia e prolepse), velocidade de exibição (cena, resumo, reticências, pausa) e repetição de eventos.",
+          "coreIdea": {
+            "idea": "O tempo da trama (enredo) e o tempo do texto quase nunca coincidem - é a diferença entre eles que cria o ritmo, o mistério e o peso do momento.",
+            "whyThisWay": "Uma escolha consciente entre reticências, resumo, cena e pausa permite que você viva um ano em 3 páginas e estenda 10 segundos de escolha em um capítulo.",
+            "whyNotOther": "Se você contar tudo na mesma velocidade (“Acordei de manhã, depois fui...”), curvas importantes ficam abafadas no barulho do dia a dia."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O autor segura nas mãos um console de edição: elipse - colando ao longo dos anos; retomar - avançar rapidamente; cena - tempo real; pausa - um quadro congelado em um detalhe importante.",
+            "stepByStep": [
+              "Verifique a ordem: é necessário um flashback (analepse) agora ou o fato pode ser resumido em uma frase? Se você usar uma dica do futuro (prolepse), faça a pergunta “como chegou a isso?”",
+              "Combine a duração com a importância: comprima uma rotina vazia com reticências ou resumo e revele um momento de conflito com uma cena completa.",
+              "Acompanhe a frequência: descreva a repetição da vida cotidiana de forma iterativa (“toda sexta-feira ele trancava a loja”) e destaque a quebra de um hábito de forma singular (“naquela sexta-feira a chave quebrou”)."
+            ],
+            "selfDiagnostic": "Rotule os parágrafos do capítulo com as letras S (cena), P (resumo), E (reticências), P (pausa). Se duas páginas seguidas estiverem marcadas apenas com P, a história é recontada e não mostrada.",
+            "quickDrill": "Condense um ano da vida do herói em 2 frases (resumo), pule 5 anos (reticências) e depois mostre 15 segundos de conversa estranha em 8 frases (cena)."
+          },
+          "sections": [
+            {
+              "heading": "Três eixos do tempo de acordo com Genette",
+              "body": [
+                "Matriz de gestão em tempo integral no texto:"
+              ],
+              "bullets": [
+                "Ordem: analepse (olhar para trás/flashback) e prolepse (olhar para frente/antecipação).",
+                "Duração: reticências (pular), resumo (compressão), cena (≈1:1 com vida), pausa (interromper o enredo para fins de descrição/pensamento).",
+                "Frequência: singular (uma vez sobre um único evento), iterativa (uma vez sobre um hábito regular), ensaio (várias vezes sobre um evento decisivo)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Resumo monótono versus contraste entre iteração e cena",
+              "before": "Durante um ano inteiro ele foi ao cais e olhou a água. Certa noite, uma mulher se aproximou dele e perguntou quem ele estava esperando.",
+              "after": "Todos os domingos, às seis em ponto, ele se sentava na beira do cais e descascava uma maçã. A casca sempre caía na água em espiral. No primeiro domingo de novembro, a lâmina escorregou: as botas de borracha de uma mulher pararam bem ao lado das botas dele.",
+              "why": "O hábito é mostrado em um movimento iterativo, e um único evento o rompe como uma quebra brusca no ritmo."
+            }
+          ],
+          "mistakes": [
+            "Coloque o flashback na primeira página antes que o leitor se interesse pelo herói do presente.",
+            "Interromper uma cena climática com uma longa pausa descritiva sem significado dramático."
+          ],
+          "cheatsheet": [
+            "Analepse - costas; prolepse - para frente.",
+            "Reticências → Resumo → Cena → Pausa: acelerando e desacelerando a história."
+          ],
+          "checklist": [
+            "O clímax é apresentado como uma cena (1:1), e não como uma recontagem seca.",
+            "O flashback responde a uma pergunta que o leitor já fez.",
+            "As repetições diárias são compactadas em um parágrafo iterativo expressivo"
+          ],
+          "exercise": {
+            "title": "Painel de edição",
+            "prompt": "Escreva um texto de 200 palavras usando alternadamente um parágrafo iterativo, uma pausa acentuada (cena) e uma prolepse precisa na frase final."
+          },
+          "quiz": {
+            "question": "Que técnica comprime uma ação repetida muitas vezes em uma descrição (“todas as quartas-feiras ele chegava exatamente ao meio-dia”)?",
+            "options": [
+              "Prolepse",
+              "Narrativa iterativa",
+              "Focalização externa"
+            ],
+            "explanation": "O modo iterativo informa uma vez sobre uma ação que foi repetida regularmente - isso economiza volume e cria um cenário para o fracasso do hábito."
+          }
+        }
+      }
+    },
+    "core-rhetoric-argumentation": {
+      "title": "Módulo 20. Retórica, lógica e persuasão",
+      "subtitle": "Aristóteles (ethos, pathos, logos), entimema, modelo de argumentação de Toulmin e proteção do texto contra erros lógicos",
+      "badge": "Retórica",
+      "lessons": {
+        "m20-ethos-pathos-logos": {
+          "title": "A tríade de Aristóteles: Ethos, Pathos e Logos",
+          "summary": "Como confiar simultaneamente na confiança no autor, na emoção viva e na lógica férrea - sem manipulação barulhenta.",
+          "coreIdea": {
+            "idea": "Uma escrita forte e persuasiva baseia-se em três pilares: Ethos (por que você pode ser confiável), Logos (por que o argumento é válido) e Pathos (por que o leitor se importa).",
+            "whyThisWay": "Se faltar um dos suportes, o texto desmorona: o logos simples faz você dormir, o pathos simples parece manipulação e o ethos sem argumentos parece ostentação.",
+            "whyNotOther": "Os autores muitas vezes tentam avançar uma tese usando apenas palavras grandes ou, inversamente, uma tabela seca de números, esquecendo-se do leitor vivo."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imagine um banquinho com três pernas. Logos é uma árvore forte com pernas; Ethos é a estabilidade do artesão que o montou; Pathos é a razão pela qual uma pessoa iria querer sentar neste banquinho.",
+            "stepByStep": [
+              "Verifique o Ethos: Mostre competência, referências honestas às fontes e um reconhecimento sereno das limitações de sua posição.",
+              "Construa um Logos: conecte a tese principal com fatos, dados e pontes claras de causa e efeito.",
+              "Incorpore o Pathos através de uma história humana específica ou de uma aposta tangível – sem exclamações histéricas."
+            ],
+            "selfDiagnostic": "Avalie o rascunho de um artigo ou ensaio em três aspectos: contém pelo menos um fato verificado (Logos), reconhecimento do argumento de outra pessoa (Ethos) e uma imagem específica da estaca (Pathos)?",
+            "quickDrill": "Escreva 3 parágrafos curtos sobre o tema “por que são necessários parques urbanos”: o primeiro puramente através do Logos, o segundo através do Ethos, o terceiro através do Pathos, e depois combine-os em um parágrafo."
+          },
+          "sections": [
+            {
+              "heading": "Como três pilares se reforçam",
+              "body": [
+                "Distribuição correta de funções dentro do texto probatório:"
+              ],
+              "bullets": [
+                "Ethos (autoridade e integridade): fontes transparentes, sem insultos, sintaxe organizada.",
+                "Logos (lógica): dados verificáveis, analogias puras, relações causais corretas.",
+                "Pathos (significância): uma pessoa, cena ou custo específico da inação em vez de slogans abstratos."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Slogan versus equilíbrio da tríade",
+              "before": "Engarrafamentos horríveis estão matando completamente a nossa bela cidade! Toda pessoa honesta deve parar com isso!",
+              "after": "De acordo com o relatório de transportes da cidade, os motoristas passam cerca de 40 minutos por dia presos no trânsito durante os horários de pico. Venho projetando rotas de ônibus há dez anos e vejo uma coisa: quando uma faixa exclusiva salva uma família duas noites por semana com crianças, o debate sobre a largura do acostamento se resolve por si só.",
+              "why": "Existem dados (Logos), e uma experiência tranquila de prática (Ethos), e uma imagem viva de uma noite com crianças (Paphos)."
+            }
+          ],
+          "mistakes": [
+            "Substitua o Logos por epítetos barulhentos (“catastrófico”, “óbvio para todos”).",
+            "Estrague o Ethos com desdém pelos oponentes."
+          ],
+          "cheatsheet": [
+            "Ethos é confiança. Logos é a prova. Pathos - envolvimento.",
+            "O melhor pathos é baseado em detalhes específicos, não em pontos de exclamação."
+          ],
+          "checklist": [
+            "Fica claro porque o autor é competente e honesto no assunto",
+            "A tese principal é apoiada por fundamentos verificáveis",
+            "A ênfase emocional depende de exemplos concretos, não de pressão"
+          ],
+          "exercise": {
+            "title": "Suporte de três pernas",
+            "prompt": "Escreva um breve discurso ou postagem (180-250 palavras) persuadindo você a reconsiderar um hábito cotidiano, envolvendo explicitamente Ethos, Logos e Pathos."
+          },
+          "quiz": {
+            "question": "Qual pilar da retórica clássica é responsável pela integridade, competência e credibilidade do autor?",
+            "options": [
+              "pathos",
+              "Etos",
+              "Alegoria"
+            ],
+            "explanation": "O Ethos constrói a confiança do público por meio do caráter, da transparência das fontes e da honestidade na apresentação."
+          }
+        },
+        "m20-enthymeme": {
+          "title": "Entimema: o poder de uma mensagem não dita",
+          "summary": "Por que o leitor está mais disposto a concordar com um argumento, cuja conexão lógica ele mesmo completou em sua mente?",
+          "coreIdea": {
+            "idea": "Um entimema é um silogismo condensado no qual uma premissa comum é omitida para permitir ao leitor completar o pensamento por conta própria.",
+            "whyThisWay": "Quando uma pessoa completa mentalmente uma etapa óbvia, a conclusão parece sua própria descoberta e o texto se torna conciso e enérgico.",
+            "whyNotOther": "Prescrever todos os truísmos (“todas as pessoas querem ser saudáveis...”) parece chato, retarda o ritmo e parece enfadonho."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Um silogismo completo é como uma piada, que o autor mastiga imediatamente. O entimema deixa uma pequena ponte lógica – o cérebro do leitor salta sobre ela numa fração de segundo e se alegra com sua própria inteligência.",
+            "stepByStep": [
+              "Escreva todo o argumento: premissa geral + fato particular + conclusão.",
+              "Verifique se o público realmente já concorda com a premissa geral.",
+              "Se você concorda, remova a premissa geral, deixando o fato e a conclusão claros.",
+              "Se você NÃO concorda, deixe a premissa e prove-a separadamente, caso contrário você terminará com uma falha lógica."
+            ],
+            "selfDiagnostic": "Confira a frase mais contundente do artigo: recupere a mensagem oculta. Um cético neutro concordaria com ela sem discussão? Caso contrário, não poderá ser ocultado.",
+            "quickDrill": "Pegue dois silogismos enfadonhos e comprima cada um em um entimema energético sem perda de precisão."
+          },
+          "sections": [
+            {
+              "heading": "Cuidado com erros ocultos",
+              "body": [
+                "Um entimema funciona honestamente apenas quando a premissa omitida é verdadeira e compartilhada pelo leitor. Na propaganda e nos ensaios ruins, os entimemas muitas vezes escondem uma suposição controversa ou falsa, que imediatamente desmorona quando testada."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Silogismo enfadonho vs entimema",
+              "before": "Qualquer coisa que ajude a evitar o esgotamento deve ser implementada na equipe. Reuniões curtas às sextas-feiras ajudam a evitar o esgotamento. Portanto, precisamos introduzir reuniões curtas às sextas-feiras.",
+              "after": "Reduzimos as reuniões às sextas-feiras para quinze minutos - caso contrário, no verão a equipe só terá olhos cansados.",
+              "why": "A premissa que falta (“o esgotamento da equipe é inaceitável”) é óbvia para todos, então a frase atinge o alvo de forma precisa e vívida."
+            }
+          ],
+          "mistakes": [
+            "Esconder uma tese controversa em uma premissa oculta e fazer com que ela seja evidente."
+          ],
+          "cheatsheet": [
+            "Entimema = um silogismo sem uma premissa geral óbvia.",
+            "Verifique o pacote oculto através dos olhos de um cético."
+          ],
+          "checklist": [
+            "Links complicados que eram óbvios para o leitor foram removidos",
+            "Todas as premissas ocultas permanecem verdadeiras durante a verificação direta"
+          ],
+          "exercise": {
+            "title": "Raio X de um pacote oculto",
+            "prompt": "Escreva 3 teses publicitárias ou jornalísticas e anote ao lado a mensagem que falta em cada uma delas."
+          },
+          "quiz": {
+            "question": "O que é um entimema?",
+            "options": [
+              "Metáfora complexa de vários níveis no poema",
+              "Um silogismo abreviado em que uma das premissas está implícita, mas não é falada em voz alta",
+              "Repetir a mesma palavra no início de cada parágrafo"
+            ],
+            "explanation": "O entimema omite a premissa geralmente aceita, tornando o discurso mais curto e envolvendo o leitor na construção da conclusão."
+          }
+        },
+        "m20-toulmin-model": {
+          "title": "O modelo de argumentação de Stephen Toulmin",
+          "summary": "Os seis elementos de um argumento invencível são: tese, razões, garantia, suporte, isenção de responsabilidade e contra-argumento.",
+          "coreIdea": {
+            "idea": "Na vida real, os argumentos raramente são completamente “preto e branco” – o modelo de Toulmin obriga a nomear explicitamente a ponte lógica, os limites de aplicabilidade e as exceções.",
+            "whyThisWay": "Qualificações claras (“na maioria dos casos”, “sujeito a”) e uma discussão honesta das exceções tornam sua posição três vezes mais convincente para um leitor atento.",
+            "whyNotOther": "Se você pular a ponte lógica e responder aos contra-argumentos apenas com silêncio, o crítico destruirá facilmente todo o texto com uma pergunta precisa."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Se uma disputa comum envolve slogans, então o modelo de Toulmin é o desenho de uma ponte: ambas as margens são visíveis (dados e tese), a própria viga entre elas (base), apoios (apoio) e um sinal com a carga máxima (reservas e exceções).",
+            "stepByStep": [
+              "Formule uma Tese (Reivindicação) - uma ideia específica que você está defendendo.",
+              "Anexe Fundamentos/Dados - fatos, números, observações.",
+              "Escreva a Ponte (Mandado) - por que exatamente esses fatos levam à tese; adicione suporte, se necessário.",
+              "Adicione um Qualificador (Qualificador: \"normalmente\", \"provavelmente\") e uma Exceção (Refutação: \"a menos que...\")."
+            ],
+            "selfDiagnostic": "Peça a um cético imaginário que pergunte: “Bem, como você conclui desses fatos?” Se não houver nada a responder, não há mandado.",
+            "quickDrill": "Divida qualquer trabalho polêmico ou tese científica em 6 linhas: Tese/Motivos/Ponte/Suporte/Reserva/Exceção."
+          },
+          "sections": [
+            {
+              "heading": "Seis detalhes de design",
+              "body": [
+                "Checklist para qualquer ensaio analítico, artigo ou apresentação:"
+              ],
+              "bullets": [
+                "Tese (Reivindicação): o que você afirma.",
+                "Fundamentos: fatos e dados para apoiar.",
+                "Bridge (Warrant): regra lógica que liga as razões à tese.",
+                "Apoio: Evidência adicional da própria ponte.",
+                "Qualificador: uma medida de certeza (“na maioria das vezes”, “em igualdade de condições”).",
+                "Refutação/Exceção (Refutação): casos em que a tese deixa de funcionar."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Tese categórica vs argumento segundo Toulmin",
+              "before": "O trabalho remoto sempre aumenta a produtividade das empresas.",
+              "after": "Para projetos com objetivos claros (disclaimer), a mudança para um formato híbrido reduz a rotatividade e mantém o foco (tese) porque o tempo de viagem e reuniões espontâneas são reduzidos (fundações e ponte). A exceção são equipes com experimentos presenciais frequentes e recém-chegados na fase de aprendizagem (exceção).",
+              "why": "É impossível defender o categórico “sempre”, mas a fórmula exata com ressalvas e exceções resiste a qualquer teste."
+            }
+          ],
+          "mistakes": [
+            "Abusar de palavras absolutas (“sempre”, “nunca”, “todos”) em textos analíticos.",
+            "Esconder o elo mais fraco ignorando exceções óbvias."
+          ],
+          "cheatsheet": [
+            "Tese + Razões + Ponte + Suporte + Isenção de Responsabilidade + Exceção.",
+            "Ao indicar os limites de sua correção, você desarma o crítico antecipadamente."
+          ],
+          "checklist": [
+            "A conexão lógica entre os dados e a saída é indicada (Warrant)",
+            "Removidas generalizações absolutas injustificadas",
+            "Pelo menos uma exceção ou limitação real é mencionada"
+          ],
+          "exercise": {
+            "title": "Montagem de acordo com Toulmin",
+            "prompt": "Escreva um parágrafo denso (120–180 palavras) defendendo qualquer ideia controversa, incluindo explicitamente todos os elementos do modelo Toulmin."
+          },
+          "quiz": {
+            "question": "O que é chamado de “ponte lógica” (Warrant) no modelo Toulmin?",
+            "options": [
+              "Bela citação introdutória no início do artigo.",
+              "Um princípio ou regra que explica por que os fatos apresentados confirmam esta tese específica",
+              "Apelo final à ação"
+            ],
+            "explanation": "Warrant conecta as razões (dados) com a tese e responde à pergunta do cético “por que isso leva à sua conclusão?”"
+          }
+        },
+        "m20-logical-fallacies": {
+          "title": "Falácias lógicas e defesa contra sofismas",
+          "summary": "Aprendemos a identificar rapidamente espantalhos, falsos dilemas, erros post hoc e substituição de teses em rascunhos de outras pessoas e em nossos próprios rascunhos.",
+          "coreIdea": {
+            "idea": "Mesmo um erro lógico óbvio invalida dez páginas de fatos fortes porque destrói a credibilidade (Ethos) do autor.",
+            "whyThisWay": "Conhecendo as armadilhas típicas, você verifica a honestidade de sua própria argumentação e analisa com calma objeções fracas.",
+            "whyNotOther": "Disputas com uma versão caricaturada de um oponente ou conclusões “depois de meios como resultado” são facilmente reconhecidas por leitores atentos."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Erros lógicos são como rachaduras na fundação: a parte externa da parede pode estar lindamente rebocada, mas assim que você pressiona no lugar certo, todo o argumento desmorona.",
+            "stepByStep": [
+              "Verifique as descrições dos seus oponentes: você está argumentando com a versão mais forte da ideia deles (“homem de aço”) ou com uma caricatura simplista (“espantalho”)?",
+              "Acompanhe todos os “A ou B” - existe uma terceira opção, de compromisso ou mais precisa?",
+              "Verifique as frases de causa e efeito: se o evento B aconteceu depois de A, o próprio mecanismo de conexão foi comprovado?"
+            ],
+            "selfDiagnostic": "Releia a seção de contra-argumentos: Se seu oponente leu seu argumento parafraseado e disse: “Não foi isso que eu realmente quis dizer”, você se tornou um espantalho.",
+            "quickDrill": "Encontre 3 argumentos controversos em um de seus rascunhos ou em uma discussão recente, nomeie o tipo de erro possível e reescreva cada um honestamente."
+          },
+          "sections": [
+            {
+              "heading": "Os quatro erros mais comuns em textos",
+              "body": [
+                "Referência de autoteste pré-publicação:"
+              ],
+              "bullets": [
+                "Homem de Palha: distorcer os pensamentos de outra pessoa a um extremo absurdo para torná-los mais fáceis de refutar.",
+                "Falso dilema: redução artificial de todas as opções a apenas duas (“ou uma proibição total ou um caos”).",
+                "Post hoc ergo propter hoc: conclusão sobre a causa apenas com base na sequência no tempo (“depois dos meios devidos a”).",
+                "Ad hominem: atacar o caráter ou a formação do autor em vez de examinar seu argumento."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Falso dilema e espantalho vs edição honesta",
+              "before": "Os defensores de uma semana de trabalho mais curta simplesmente querem que ninguém trabalhe e que a economia entre em colapso. Ou trabalhamos dez horas por dia ou ficamos pobres.",
+              "after": "O argumento a favor de uma semana de quatro dias baseia-se no aumento da concentração, mas para indústrias com trabalho por turnos (medicina, transportes), o mesmo horário exige contratações adicionais.",
+              "why": "O cartoon é substituído por uma versão forte da posição e uma análise profissional da limitação real."
+            }
+          ],
+          "mistakes": [
+            "Suponha que a coincidência de dois gráficos comprove automaticamente a causalidade."
+          ],
+          "cheatsheet": [
+            "Homem de palha · Falso dilema · Post hoc · Ad hominem.",
+            "Argumente com a formulação mais forte do argumento de outra pessoa."
+          ],
+          "checklist": [
+            "Nem a posição de um único oponente é distorcida em prol de uma vitória fácil.",
+            "Não há escolha artificial de “tudo ou nada” no texto",
+            "Cada relação causal é confirmada por um mecanismo, e não apenas por uma coincidência de datas"
+          ],
+          "exercise": {
+            "title": "Reescrevendo sofismas",
+            "prompt": "Dê 1 exemplo de espantalho, falso dilema e falácia post hoc, seguido de uma formulação honesta e logicamente rigorosa."
+          },
+          "quiz": {
+            "question": "Qual é o nome do erro em que o autor simplifica e distorce a posição do oponente para refutá-la facilmente?",
+            "options": [
+              "Entimema",
+              "Homem de palha",
+              "Analepse"
+            ],
+            "explanation": "O “espantalho” substitui um argumento realmente forte por uma caricatura conveniente e argumenta com ela."
+          }
+        }
+      }
+    },
+    "core-comedy-irony-satire": {
+      "title": "Módulo 21. Comédia, ironia e sátira",
+      "subtitle": "A mecânica do riso sem falsidade: a teoria da deficiência benigna, a regra de três, a ironia dramática, o timing e a sátira",
+      "badge": "Comédia",
+      "lessons": {
+        "m21-benign-violation": {
+          "title": "Teoria da Comprometimento Benigno (BVT)",
+          "summary": "A ciência por trás do humor de Peter McGraw: por que a mesma piada provoca risos, tédio ou irritação.",
+          "coreIdea": {
+            "idea": "O humor surge na intersecção de duas condições simultâneas: há violação da norma (lógica, decência, expectativa), mas é percebido como seguro (benigno).",
+            "whyThisWay": "Esta fórmula ajuda a diagnosticar com precisão uma piada de mau gosto: se não há risada, ou não há violação (chato), ou é muito doloroso e não parece seguro.",
+            "whyNotOther": "A “positividade” tensa sem quebrar a norma faz você dormir, e a dureza sem distância e verdade se transforma em grosseria."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Uma piada é como fazer cócegas: é um ataque simulado (violação de um limite pessoal), mas de uma pessoa que não causará danos (segurança). Se não houver ameaça, é chato; se a dor for real, é assustador.",
+            "stepByStep": [
+              "Formule a norma esperada da situação (como se comportar “corretamente” neste episódio).",
+              "Procure uma violação específica: honestidade inesperada, lógica ridícula, falha de status ou compreensão literal.",
+              "Verifique a segurança da distância: o leitor está rindo da fraqueza/situação junto com o autor, e não da cruel humilhação dos indefesos?"
+            ],
+            "selfDiagnostic": "Se a piada “cede”, verifique dois pólos: se é branda (aumenta a violação e o contraste) ou soa desagradável (aumenta distância ou direciona o golpe para cima - em status, pathos, burocracia).",
+            "quickDrill": "Pegue um anúncio comercial severo e faça duas versões engraçadas: uma com um leve deslize no registro, a outra com uma confissão ridiculamente honesta."
+          },
+          "sections": [
+            {
+              "heading": "Três resultados da fórmula",
+              "body": [
+                "Confira qualquer cena de comédia nestas três áreas:"
+              ],
+              "bullets": [
+                "Apenas segurança (sem violação) → banalidade e tédio.",
+                "Apenas perturbação (sem segurança) → constrangimento, rejeição ou raiva.",
+                "Violação + Segurança ao mesmo tempo → risos animados e relaxamento."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Banalidade vs distúrbio benigno",
+              "before": "A reunião se arrastou e todos os funcionários queriam muito voltar para casa.",
+              "after": "Durante a terceira hora de uma reunião de melhoria de desempenho, o diretor sugeriu remarcar o almoço para dar tempo para a próxima reunião ser acordada.",
+              "why": "A norma burocrática é violada pelo absurdo, mas a situação é reconhecível e segura - nasce um riso preciso."
+            }
+          ],
+          "mistakes": [
+            "Tentando explicar a piada na próxima frase (mata o efeito instantaneamente)."
+          ],
+          "cheatsheet": [
+            "Rir = Quebrar a norma + Sentir-se seguro ao mesmo tempo.",
+            "Quanto maior o status do alvo (pathos, superiores, o próprio narrador), mais seguro é o golpe."
+          ],
+          "checklist": [
+            "Está claro qual norma é violada na piada",
+            "A distância permanece segura para o leitor",
+            "Não há explicação extra após a piada"
+          ],
+          "exercise": {
+            "title": "Calibração de riso",
+            "prompt": "Escreva três pequenas linhas cômicas sobre uma situação cotidiana ou de trabalho, construindo cada uma delas em torno de uma violação da norma usual."
+          },
+          "quiz": {
+            "question": "De acordo com a Teoria da Violação Benigna (BVT), quando ocorre o riso?",
+            "options": [
+              "Quando o texto usa tantas palavras engraçadas quanto possível",
+              "Quando uma situação viola simultaneamente a norma/expectativa e é percebida como segura",
+              "Somente quando o herói cai ou comete um erro"
+            ],
+            "explanation": "Sem violação é chato, sem segurança é desagradável; o humor nasce exatamente no ponto de sua coincidência simultânea."
+          }
+        },
+        "m21-rule-of-three": {
+          "title": "A Regra de Três e a Arquitetura Punchline",
+          "summary": "Instalação, consolidação e quebra repentina do padrão - colocamos a palavra tônica estritamente no final da frase.",
+          "coreIdea": {
+            "idea": "Três elementos são o mínimo para criar um padrão rítmico e quebrá-lo: o passo 1 estabelece a regra, o passo 2 confirma, o passo 3 quebra.",
+            "whyThisWay": "O cérebro humano completa automaticamente o padrão após duas repetições - uma virada brusca no terceiro elemento o pega de surpresa e provoca risos.",
+            "whyNotOther": "Se você colocar uma palavra inesperada no meio de uma frase, seguida por uma série de explicações, o riso desaparece antes mesmo de começar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Os dois primeiros passos são como uma corrida e um salto suave, e o terceiro é uma armadilha sob os pés com um colchão macio. Importante: a palavra mais engraçada sempre vem com o último ponto, como a batida de um tambor.",
+            "stepByStep": [
+              "Torne os dois primeiros elementos críveis, consistentes e específicos.",
+              "No terceiro elemento, mude a categoria, escala ou motivação (de alta para cotidiana, de nobre para egoísta).",
+              "Mova a palavra-chave surpresa para a última posição antes do ponto final."
+            ],
+            "selfDiagnostic": "Encerre as últimas palavras da sua piada: se o ponto ainda estiver claro, a piada não está no final. Reorganize a frase.",
+            "quickDrill": "Escreva 5 três de acordo com o esquema “decente / digno / ridículo ou muito honesto”, colocando a palavra giratória estritamente no final."
+          },
+          "sections": [
+            {
+              "heading": "Lei da \"última palavra\"",
+              "body": [
+                "Na sintaxe da comédia, a posição decide tudo: qualquer conexão extra após a piada (“... porque sou preguiçoso”, “... como ele mesmo admitiu mais tarde”) esvazia a energia. Corte a linha imediatamente após o ataque."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Cauda depois de uma piada vs três puros com o golpe final",
+              "before": "Ele queria se tornar um médico, um músico ou uma pessoa que dormia o suficiente, o que ele admitia honestamente para todos.",
+              "after": "No questionário sobre seus planos de vida, ele indicou três objetivos: aprender japonês, conquistar Elbrus e finalmente dormir um pouco.",
+              "why": "Dois pontos ambiciosos constroem um modelo, e “dormir o suficiente” coloca um ponto final nítido sem cauda extra."
+            }
+          ],
+          "mistakes": [
+            "Coloque quatro ou cinco piadas do mesmo tipo em uma linha, confundindo o ritmo.",
+            "Adicione esclarecimentos após a palavra enfatizada."
+          ],
+          "cheatsheet": [
+            "1 (padrão) → 2 (confirmação) → 3 (quebra).",
+            "A palavra principal da piada vem antes do ponto final."
+          ],
+          "checklist": [
+            "Os dois primeiros elementos criam uma expectativa clara",
+            "O terceiro elemento muda dramaticamente o plano de significado",
+            "Não há cauda extra após a palavra acentuada"
+          ],
+          "exercise": {
+            "title": "Cinco três limpos",
+            "prompt": "Crie 5 frases expressivas usando a regra de três (configuração → ancoragem → colapso) para descrever um personagem fictício."
+          },
+          "quiz": {
+            "question": "Onde deveria estar o principal ponto de viragem da piada?",
+            "options": [
+              "Logo no início da frase para que o leitor não perca a ideia",
+              "Estritamente no final de uma frase antes de um ponto final ou pausa",
+              "Exatamente a meio caminho entre dois particípios longos"
+            ],
+            "explanation": "A posição final cria o efeito de uma abertura instantânea e evita que as palavras subsequentes confundam a risada."
+          }
+        },
+        "m21-irony-timing": {
+          "title": "Ironia dramática e timing cômico",
+          "summary": "Como administrar o ritmo das pausas, do eufemismo e da diferença de conhecimento entre o herói e o leitor.",
+          "coreIdea": {
+            "idea": "A ironia funciona por contraste: entre palavras e realidade (verbal), entre intenção e resultado (situacional), ou entre o conhecimento do leitor e a cegueira do herói (dramático).",
+            "whyThisWay": "O leitor, que sabe mais do que o personagem autoconfiante, espera antecipadamente um confronto constrangedor - cada segundo de atraso aumenta o sorriso.",
+            "whyNotOther": "Se o personagem compreender imediatamente o absurdo do que está acontecendo, o contraste desaparece e com ele a tensão irônica."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Na vida, o tempo é determinado pela pausa do ator; na página, uma pausa é construída com um parágrafo, uma frase curta, uma ação com um copo ou um ponto final antes de uma observação.",
+            "stepByStep": [
+              "Escolha o tipo de ironia: dê ao herói grande confiança com uma verdade oculta (dramática) ou um tom calmo contra o pano de fundo do absurdo (verbal).",
+              "Pouco antes do final, insira uma micropausa – um gesto curto ou uma nova linha.",
+              "Elimine expressões desnecessárias: a expressão seca (“sem expressão”) costuma ser mais engraçada do que gritar."
+            ],
+            "selfDiagnostic": "Verifique a entonação do narrador em uma cena irônica: se ele mesmo pisca e ri (“ah, que idiota!”), o efeito desaparece. Mantenha uma cara séria.",
+            "quickDrill": "Escreva um diálogo de 6 linhas, onde o herói se gaba com segurança de um novo presente, e o leitor sabe desde a primeira linha que o presente foi confuso."
+          },
+          "sections": [
+            {
+              "heading": "Ferramentas de tempo na página",
+              "body": [
+                "Quatro maneiras de fazer uma pausa sem uma câmera de vídeo:"
+              ],
+              "bullets": [
+                "Quebra de parágrafo: coloque a frase marcante em uma linha separada.",
+                "Um breve gesto antes da resposta (“Ele largou lentamente a colher.”).",
+                "Alterando o comprimento de uma frase: aceleração longa → um esboço agudo de 2–3 palavras.",
+                "O silêncio e a reação da testemunha (um olhar silencioso é mais engraçado que o riso)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Recontagem direta versus tempo seco com pausa",
+              "before": "Ele ficou muito orgulhoso por ter consertado a torneira e imediatamente chamou sua esposa em voz alta para dar uma olhada, mas a torneira quebrou de repente.",
+              "after": "“Você vê”, disse Igor, guardando a chave inglesa. — Quando há mãos, os encanadores ficam sem trabalho.\n\nAlgo suspirou suavemente na cozinha. Então uma lâmpada caiu do teto.",
+              "why": "A pausa de parágrafo e o imperturbável “suspirou suavemente” mantêm o ritmo perfeitamente."
+            }
+          ],
+          "mistakes": [
+            "Estragar a ironia com risadas e comentários do autor “foi muito engraçado”."
+          ],
+          "cheatsheet": [
+            "Ironia dramática: o leitor sabe algo que o herói não vê.",
+            "Um parágrafo, um gesto e uma frase curta controlam a pausa no papel."
+          ],
+          "checklist": [
+            "O tom do narrador permanece impassível em uma cena irônica",
+            "Há uma pausa rítmica antes do toque da tecla"
+          ],
+          "exercise": {
+            "title": "Narrador inexpressivo",
+            "prompt": "Descreva um pequeno desastre doméstico (150-220 palavras) em um tom totalmente profissional e inexpressivo - por meio de um contraste de registro."
+          },
+          "quiz": {
+            "question": "O que é ironia dramática?",
+            "options": [
+              "Discussão entre dois comediantes no palco",
+              "Uma situação em que o leitor/espectador conhece um fato importante do qual o próprio personagem ainda não tem conhecimento",
+              "Usando palavras obsoletas em textos modernos"
+            ],
+            "explanation": "A lacuna entre o conhecimento do leitor e a cegueira do herói cria tanto suspense cômico quanto suspense tenso."
+          }
+        },
+        "m21-satire-grotesque": {
+          "title": "Sátira, grotesco e absurdo sem moralizar",
+          "summary": "Como criticar com precisão vícios, sistemas e padrões duplos, mantendo ao mesmo tempo a força artística e a inteligência.",
+          "coreIdea": {
+            "idea": "A sátira leva uma contradição real ao seu limite lógico - não dá palestras, mas mostra o absurdo por dentro, fazendo o leitor rir e pensar.",
+            "whyThisWay": "Quando uma ideia é apresentada através de um absurdo preciso, ela contorna a reação defensiva do leitor e é lembrada melhor do que qualquer coluna raivosa.",
+            "whyNotOther": "Se a sátira se transformar em pregação direta e raiva sem brincadeira, ela perde sua leveza cômica e se transforma em um sermão enfadonho."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A sátira é um espelho que aumenta e distorce: não desenha o rosto de outra pessoa do zero, mas desenha honestamente uma característica real para que não seja mais possível não notá-la.",
+            "stepByStep": [
+              "Escolha um sistema ou hábito real onde as palavras encontrem as ações.",
+              "Formule sua regra tácita e leve-a a um extremo absurdo, mas perfeitamente lógico.",
+              "Preencha este mundo com pessoas que levam o absurdo absolutamente a sério."
+            ],
+            "selfDiagnostic": "Remova todos os adjetivos acusatórios (“ganancioso”, “hipócrita”) da cena. A crítica em si equivale a regras e ações absurdas?",
+            "quickDrill": "Crie três linhas de instruções absurdas, mas terrivelmente plausíveis, do mundo da burocracia de escritório."
+          },
+          "sections": [
+            {
+              "heading": "A principal lei do grotesco",
+              "body": [
+                "Quanto mais louco o domínio do mundo na sátira, mais sérios e cotidianos os personagens dentro dele deveriam se comportar. É o contraste entre a norma selvagem e a calma empresarial que torna o texto verdadeiramente comovente."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Moralidade direta versus norma satírica",
+              "before": "Este terrível escritório apenas atormentava as pessoas com perguntas intermináveis ​​​​e não ajudava em nada.",
+              "after": "Para agilizar a emissão da certidão de inexistência de dívida na janela nº 4, foi necessária uma certidão pré-certificada atestando que você já havia estado na janela nº 4 neste trimestre.",
+              "why": "Nem um único palavrão - apenas a lógica levada ao limite, que todos reconhecem."
+            }
+          ],
+          "mistakes": [
+            "Interrompa a sátira com moralização direta no último parágrafo."
+          ],
+          "cheatsheet": [
+            "Leve uma contradição real ao seu extremo lógico.",
+            "Os personagens do absurdo devem permanecer absolutamente sérios."
+          ],
+          "checklist": [
+            "A crítica é expressa através da regra/situação, não através de rótulos",
+            "Não há moralidade mastigada no final"
+          ],
+          "exercise": {
+            "title": "Regra Interna do Absurdo",
+            "prompt": "Escreva uma miniatura (200 palavras) - um regulamento oficial ou uma nota de um mundo onde um fenômeno moderno reconhecível é levado ao extremo."
+          },
+          "quiz": {
+            "question": "O que torna uma cena satírica mais nítida e convincente do que a crítica direta?",
+            "options": [
+              "Adicionando uma longa moral no final",
+              "Levando uma contradição real ao seu limite lógico, em que os personagens levam a sério o absurdo",
+              "Usando palavras exclusivamente fictícias"
+            ],
+            "explanation": "A implementação séria de uma regra absurda expõe a contradição sem pregação e evoca reconhecimento."
+          }
+        }
+      }
+    },
+    "core-mystery-clue-craft": {
+      "title": "Módulo 22. Detetive, mistério e fair play",
+      "subtitle": "As regras de Ronald Knox, disfarce de evidências e pistas falsas, a diferença entre um mistério e o suspense e montagem de Hitchcock a partir de um desfecho",
+      "badge": "Detetive",
+      "lessons": {
+        "m22-fair-play-knox": {
+          "title": "Fair Play (Fair Play) e regras de Ronald Knox",
+          "summary": "Contrato social com o leitor: por que todas as evidências principais devem estar na página antes da revelação final.",
+          "coreIdea": {
+            "idea": "Em uma história policial honesta, o leitor e o detetive jogam no mesmo tabuleiro: todas as evidências necessárias para a solução são apresentadas antecipadamente e estão à disposição de um olhar atento.",
+            "whyThisWay": "Quando uma reviravolta se baseia em detalhes mostrados anteriormente, o leitor não fica zangado, mas admirado e volta atrás e diz: “isso mesmo, estava bem ali!”",
+            "whyNotOther": "Quer o assassino seja um estranho aleatório, um gêmeo secreto ou um fato oculto na cabeça do narrador, o leitor se sente enganado."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Um detetive honesto é como um truque de mágica de alta qualidade ou um problema de xadrez: tudo acontece diante de seus olhos, sua atenção é apenas desviada para outra direção. Esconder evidências fora da tela não é um truque, mas sim apagar as luzes.",
+            "stepByStep": [
+              "Faça uma tabela com todas as evidências sem as quais é impossível chegar logicamente a uma conclusão.",
+              "Certifique-se de que todas as pistas apareçam no texto muito antes do final.",
+              "Verifique o espírito das regras de Knox: sem venenos repentinos, misticismo em uma história de detetive realista, coincidências aleatórias e pensamentos ocultos do herói focal."
+            ],
+            "selfDiagnostic": "Peça ao leitor do teste, após o final, para citar três pistas que realmente levaram à solução. Se ele não consegue se lembrar de um, você não jogou limpo.",
+            "quickDrill": "Invente um crime e anote três pistas físicas honestas, cada uma das quais permite duas interpretações plausíveis."
+          },
+          "sections": [
+            {
+              "heading": "Princípios-chave do Fair Play (de acordo com R. Knox, 1928)",
+              "body": [
+                "A essência moderna do clássico contrato de detetive:"
+              ],
+              "bullets": [
+                "O criminoso deve aparecer na primeira parte da história (não o transeunte aleatório do final).",
+                "Não há milagres e ficções não especificadas impossíveis no mundo da história.",
+                "Não há coincidências misteriosas “aleatórias” ou resgates do nada.",
+                "O detetive não esconde do leitor as evidências que descobriu (a menos que olhemos estritamente através dos olhos do assistente)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Surpresa injusta versus evidência honesta",
+              "before": "Ao final, o inspetor anunciou: “Mas eu sabia desde o primeiro capítulo que o jardineiro tinha uma chave reserva - só não falei sobre isso!”",
+              "after": "No Capítulo 2, o detetive percebe limalhas de latão frescas sobre a mesa, mas as atribui ao conserto da fechadura do celeiro - no final, é essa limalha que comprova a confecção do molde.",
+              "why": "O fato estava o tempo todo diante dos olhos do leitor, apenas recebia uma explicação cotidiana incorreta antes do desenlace."
+            }
+          ],
+          "mistakes": [
+            "Esconda os fatos descobertos pelo detetive em seu foco interno."
+          ],
+          "cheatsheet": [
+            "Todas as evidências para dedução devem estar no texto antes do desfecho.",
+            "Uma boa reviravolta: inesperada na primeira leitura e inevitável na segunda."
+          ],
+          "checklist": [
+            "O criminoso é apresentado na primeira metade da história",
+            "Cada link na solução é baseado em evidências mostradas anteriormente.",
+            "Nada de “pianos no mato” ilógicos"
+          ],
+          "exercise": {
+            "title": "Folha de evidências justas",
+            "prompt": "Elabore um pequeno mistério e anote 4 elementos: um criminoso, um motivo, 3 pistas honestas e uma explicação falsa que mascara o principal."
+          },
+          "quiz": {
+            "question": "O que viola o princípio do jogo limpo (Fair Play) em uma clássica história de detetive?",
+            "options": [
+              "Escondendo evidências importantes dentro de uma discussão emocional",
+              "Apresente um criminoso não mencionado no final ou oculte um fato já descoberto pelo detetive focal",
+              "Dê motivos plausíveis a vários suspeitos"
+            ],
+            "explanation": "O contrato de fair play exige que o leitor tenha as mesmas provas factuais que a investigação."
+          }
+        },
+        "m22-clue-camouflage": {
+          "title": "Disfarçando evidências e pistas falsas honestas (Red Herrings)",
+          "summary": "Como esconder o principal à vista de todos - brigas internas, listas e humor - e construir pistas falsas sem engano.",
+          "coreIdea": {
+            "idea": "A evidência não precisa ficar escondida em um armário escuro - é melhor colocá-la à luz, mas envolvê-la em uma emoção forte, no riso ou em um segundo significado plausível.",
+            "whyThisWay": "O cérebro humano processa o drama antes dos detalhes: enquanto o leitor observa a briga, o detalhe principal afunda silenciosamente na memória.",
+            "whyNotOther": "Se você escrever “ele olhou significativamente para o estranho envelope azul”, qualquer leitor perceberá instantaneamente a ideia."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A pista falsa perfeita (arenque vermelho) é uma pista real, apenas levando a outro mistério real: o suspeito mentiu, não sobre assassinato, mas sobre dívida ou traição.",
+            "stepByStep": [
+              "Para obter evidências reais, escolha um momento “barulhento” (uma discussão emocional, uma correria, uma piada) e preencha os detalhes casualmente.",
+              "Para criar uma pista falsa, dê ao suspeito seu próprio segredo real, mas não criminoso.",
+              "Descubra a pista falsa de forma lógica: ela deve enriquecer a história e não permanecer um engano vazio."
+            ],
+            "selfDiagnostic": "Verifique cada dica “suspeita”: o final explica por que esse personagem estava agindo de forma estranha? Arenques vermelhos vazios sem resposta são irritantes.",
+            "quickDrill": "Oculte o detalhe “a pulseira do relógio está molhada” dentro de uma breve discussão familiar para que a atenção do leitor se concentre na discussão."
+          },
+          "sections": [
+            {
+              "heading": "Três técnicas para mascarar detalhes",
+              "body": [
+                "Como remover o destaque de evidências importantes:"
+              ],
+              "bullets": [
+                "Camuflagem emocional: colocar um detalhe no meio de um conflito ou confissão.",
+                "Lista de três: esconda a evidência principal com o segundo item (do meio) entre dois itens domésticos.",
+                "Dupla interpretação: dê logo uma explicação simples e inocente para que o cérebro do leitor se acalme."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Evidência destacada vs camuflagem no meio da lista",
+              "before": "O detetive notou um estranho lenço amarelo num cabide. Algo naquele lenço parecia suspeito para ele.",
+              "after": "O corredor cheirava a lã molhada: num gancho pendia o casaco pesado do pai, um cachecol de caxemira amarelo e uma pá de criança esquecida. Marina soluçou e fechou a porta do quarto.",
+              "why": "O lenço se perde no meio de uma lista de três e é imediatamente coberto por um soluço emocionado."
+            }
+          ],
+          "mistakes": [
+            "Lançar uma pista falsa sem qualquer explicação real do motivo pelo qual o personagem mentiu."
+          ],
+          "cheatsheet": [
+            "Esconda o importante como o segundo item da lista ou dentro de um pico emocional.",
+            "Cada pista falsa deve explicar o verdadeiro segredo do suspeito."
+          ],
+          "checklist": [
+            "Evidências principais não destacadas com palavras artificiais “estranho/suspeito”",
+            "Cada trilha falsa tem um resultado lógico"
+          ],
+          "exercise": {
+            "title": "Detalhes de camuflagem",
+            "prompt": "Escreva uma cena de conversa tensa (180-250 palavras) e inclua sutilmente uma evidência crítica com uma explicação inocente."
+          },
+          "quiz": {
+            "question": "Qual é a melhor técnica para esconder as evidências reais à vista de todos?",
+            "options": [
+              "Enfatize isso com as palavras “ele olhou com desconfiança para o objeto estranho”.",
+              "Escreva no meio de sua lista diária ou em um momento de grande carga emocional de uma discussão.",
+              "Não a mencione até a última página"
+            ],
+            "explanation": "A intensidade emocional e a posição dentro da listagem desviam a atenção dos detalhes, mas preservam-nos honestamente no texto."
+          }
+        },
+        "m22-mystery-vs-suspense": {
+          "title": "Mistério vs Suspense: a “bomba debaixo da mesa” de Hitchcock",
+          "summary": "A principal diferença está entre a curiosidade (quem fez isso?) e a ansiedade (o que está para acontecer?) — e como combinar os dois fatores.",
+          "coreIdea": {
+            "idea": "Um mistério (surpresa/mistério) funciona quando o leitor sabe menos que o autor e quer desvendar o passado; O suspense funciona quando o leitor sabe mais do que os personagens e teme o futuro.",
+            "whyThisWay": "Conectando a questão intelectual “quem?” com a ameaça constante de “será que vai conseguir?”, você mantém o leitor animado e cheio de suspense.",
+            "whyNotOther": "Um quebra-cabeça puro sem ameaça pessoal pode parecer frio, mas a ansiedade contínua sem questionar rapidamente o esgota."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A fórmula de Hitchcock: quatro pessoas estão conversando em uma mesa, e de repente uma explosão equivale a 10 segundos de choque (surpresa). Os mesmos quatro estão conversando, mas vemos a bomba-relógio debaixo da mesa DESDE O INÍCIO - são 15 minutos de suspense excruciante.",
+            "stepByStep": [
+              "Determine o principal impulsionador da cena: a busca intelectual por uma resposta (mistério) ou a antecipação de um golpe (suspense).",
+              "Para aumentar o suspense, mostre a ameaça ao leitor antes do herói (abra a válvula de informação).",
+              "Adicione um cronômetro ou custo de erro irreversível para fazer com que cada réplica pareça mais longa."
+            ],
+            "selfDiagnostic": "Confira a cena-chave de um thriller: se o leitor fica sabendo do perigo ao mesmo tempo que o herói do último verso, é uma surpresa, não um suspense.",
+            "quickDrill": "Pegue a cena de dois vizinhos tomando chá e acrescente um conhecimento que só o leitor consegue entender no primeiro parágrafo, para que uma conversa calma se torne insuportavelmente tensa."
+          },
+          "sections": [
+            {
+              "heading": "Informações de controle de válvula",
+              "body": [
+                "Esquema para alternar entre gêneros:"
+              ],
+              "bullets": [
+                "Leitor < Herói: mistério (quem é? o que aconteceu?).",
+                "Leitor = Herói: imersão e investigação conjunta.",
+                "Leitor > Herói: puro suspense (não se avisa, o tempo está se esgotando)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Surpresa repentina versus suspense de acordo com Hitchcock",
+              "before": "Sergei bebeu calmamente o café de um amigo e de repente sentiu uma dor aguda - o café estava envenenado.",
+              "after": "Enquanto Sergei tirava o casaco, o dono rapidamente escondeu a garrafa vazia atrás do açucareiro. - Açúcar? - ele perguntou sorrindo. Sergei mexeu a colher pensativamente por três longas voltas.",
+              "why": "Vemos a ameaça com antecedência - mesmo mexer inocentemente com uma colher aperta instantaneamente os nervos."
+            }
+          ],
+          "mistakes": [
+            "Use excessivamente gritos falsos em vez de uma expectativa real e crescente."
+          ],
+          "cheatsheet": [
+            "Mistério é curiosidade sobre o passado. Suspense é ansiedade em relação ao futuro.",
+            "Mostre a \"bomba debaixo da mesa\" antes da explosão."
+          ],
+          "checklist": [
+            "Fica claro o que é mais importante na cena: o mistério ou a premonição do golpe",
+            "Em uma cena de suspense, o leitor tem consciência do risco que o herói corre"
+          ],
+          "exercise": {
+            "title": "Efeito bomba embaixo da mesa",
+            "prompt": "Escreva um diálogo pacífico de 150 a 220 palavras, mostrando antecipadamente ao leitor o perigo que o herói não percebe."
+          },
+          "quiz": {
+            "question": "Segundo Alfred Hitchcock, o que transforma uma conversa comum em intenso suspense?",
+            "options": [
+              "Explosão repentina sem qualquer aviso",
+              "Mostre ao leitor/espectador uma ameaça antecipadamente (“uma bomba debaixo da mesa”) que os personagens da mesa desconhecem",
+              "Adicione uma longa descrição dos móveis e do clima"
+            ],
+            "explanation": "A vantagem informacional do leitor transforma uma cena calma em um suspense agonizante."
+          }
+        },
+        "m22-reverse-plotting": {
+          "title": "Montagem da investigação a partir do desfecho e cronômetro",
+          "summary": "Projetar uma cadeia de evidências de trás para frente e aumentar os riscos através de um limite de tempo.",
+          "coreIdea": {
+            "idea": "É mais confiável projetar qualquer história de detetive a partir da verdade exata (quem, como, por que) de volta à primeira cena - caso contrário, os fios se desfarão.",
+            "whyThisWay": "Conhecendo cada passo do crime minuto a minuto, você vê exatamente onde o criminoso deve deixar rastro e qual erro ele não pode evitar cometer.",
+            "whyNotOther": "Se você encontrar um culpado no meio do caminho sem um plano, as primeiras evidências começarão a contradizer o resultado."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "É como desenhar um labirinto da saída à entrada: então é garantido que haverá uma rota honesta e becos sem saída (trilhas falsas) são construídos deliberadamente.",
+            "stepByStep": [
+              "Anote a cronologia real do crime (não o que o leitor verá, mas o que realmente aconteceu).",
+              "A cada passo, observe a trilha lateral – física, digital ou psicológica.",
+              "Organize a ordem das descobertas para o leitor, do menos óbvio ao decisivo e adicione um cronômetro (por que você precisa resolvê-lo ANTES da manhã/trem/eleições)."
+            ],
+            "selfDiagnostic": "Confira a cada hora os álibis de todos os personagens: o criminoso acaba fisicamente em dois lugares sem explicação?",
+            "quickDrill": "Componha duas colunas curtas para uma mini-investigação: “Realidade (por hora)” e “Ordem das descobertas do detetive”."
+          },
+          "sections": [
+            {
+              "heading": "Por que um detetive precisa de um cronômetro?",
+              "body": [
+                "Uma limitação externa (a chuva vai lavar os rastros, o suspeito foge, o assassino tem como alvo a próxima vítima) não permite que o detetive fique quieto em sua cadeira e transforma o mistério em uma ação motriz."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Prazo irracional vs cronômetro orgânico",
+              "before": "O detetive decidiu que definitivamente trataria do caso até sexta-feira.",
+              "after": "Na manhã de sexta-feira, o arquivo da autópsia é lacrado e a última testemunha embarca na balsa – o detetive tem exatamente 24 horas restantes.",
+              "why": "O prazo é ditado pela lógica do mundo e pressiona cada decisão do herói."
+            }
+          ],
+          "mistakes": [
+            "Deixe inconsistências no tempo e na distância entre duas cenas principais."
+          ],
+          "cheatsheet": [
+            "Passo 1: a verdade aparece minuto a minuto. Etapa 2: traços. Etapa 3: ordem de divulgação. Etapa 4: cronômetro."
+          ],
+          "checklist": [
+            "Cronologia física mantida (incluindo viagem e hora do dia)",
+            "O detetive tem um motivo real para se apressar"
+          ],
+          "exercise": {
+            "title": "Duas linhas do tempo",
+            "prompt": "Compare o curso real do evento (5 pontos) e a ordem em que o leitor aprende as evidências (5 pontos), com a indicação do cronômetro."
+          },
+          "quiz": {
+            "question": "Qual a melhor ordem para planejar uma história policial?",
+            "options": [
+              "Primeiro escreva o final aleatoriamente e recorte as evidências",
+              "Primeiro, descreva a cronologia real do crime (quem, como, quando), depois volte - os vestígios e a ordem de sua divulgação",
+              "Invente um assassino apenas no último capítulo"
+            ],
+            "explanation": "Projetar a partir da verdade real elimina contradições em evidências, motivos e álibis."
+          }
+        }
+      }
+    },
+    "core-poetry-prosody": {
+      "title": "Módulo 23. Poética, prosódia e escrita sonora",
+      "subtitle": "Metros e pés, cesura e enjambamento, aliteração/assonância e densidade figurativa precisa na poesia e na prosa lírica",
+      "badge": "Poética",
+      "lessons": {
+        "m23-meter-prosody": {
+          "title": "Silabotônica, tônica, verso livre e 5 pés principais",
+          "summary": "Como distinguir entre iâmbico, troqueu, dáctilo, anfibráquio e anapesto - e por que o ritmo precisa de pirro e espondeu.",
+          "coreIdea": {
+            "idea": "A métrica é uma grade ideal de acentos, e o ritmo vivo é um jogo entre a grade e a fala natural (acentos perdidos e mudanças de entonação).",
+            "whyThisWay": "Ouvindo como a métrica se ajusta ao significado (passo iâmbico confiante, melodia anfibráquica, anapesto energético), você controla a respiração do leitor.",
+            "whyNotOther": "O “boom-boom-boom” mecânico com acentos reorganizados à força soa como um realejo e quebra a naturalidade da frase."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Metro é o tique-taque de um metrônomo; ritmo ao vivo - um pianista que faz uma pequena pausa e suaviza algumas batidas para que a melodia respire.",
+            "stepByStep": [
+              "Leia a linha em voz alta naturalmente, colocando ênfase real.",
+              "Marque as posições das sílabas tônicas (2, 4, 6 - iâmbico; 1, 3, 5 - troqueu; 1, 4, 7 - dáctilo; 2, 5, 8 - anfibráquico; 3, 6, 9 - anapesto).",
+              "Procure uma sílaba extra ou engolida: certifique-se de que o acento faltante (pirro) soe natural e não tropeçado."
+            ],
+            "selfDiagnostic": "Toque na linha com um lápis: se por uma questão de tamanho você quiser reorganizar a ênfase em uma palavra de maneira não natural, a linha precisa ser reorganizada.",
+            "quickDrill": "Escreva duas linhas sobre chuva em iâmbico (2ª sílaba tônica) e em troqueu (1ª sílaba tônica), compare a diferença de entonação."
+          },
+          "sections": [
+            {
+              "heading": "Cinco pés clássicos",
+              "body": [
+                "Padrão de acento (U - átono, - - acentuado):"
+              ],
+              "bullets": [
+                "Iâmbico (U -): duas sílabas, ênfase na 2ª sílaba (“Geada e sol; dia maravilhoso”).",
+                "Troqueu (- U): duas sílabas, ênfase na 1ª sílaba (“A tempestade cobre o céu de escuridão”).",
+                "Dáctilo (— U U): três sílabas, ênfase na 1ª sílaba (“Nuvens celestiais, eternos errantes”).",
+                "Anfibrachium (U - U): três sílabas, ênfase na 2ª sílaba (“Não é o vento que sopra na floresta”).",
+                "Anapest (U U -): três sílabas, ênfase na 3ª sílaba (“Sobre o rio, sobem nevoeiros”)."
+              ]
+            },
+            {
+              "heading": "Verso livre (verso livre)",
+              "body": [
+                "O verso livre abandona a rima e a métrica regulares, mas confia no ritmo da frase, nas pausas, nas repetições e na precisão da imagem - isso não é “prosa em coluna”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ordem de palavras artificial vs iâmbico natural",
+              "before": "Eu vi uma floresta muito escura quando de repente a noite chegou.",
+              "after": "A floresta escura farfalhava nas terras baixas,\nE o fogo se apagou pelas janelas.",
+              "why": "A segunda opção mantém a ordem natural das palavras e o pulso percussivo puro, sem inversões forçadas."
+            }
+          ],
+          "mistakes": [
+            "Estrague a ênfase natural de uma palavra para caber na métrica."
+          ],
+          "cheatsheet": [
+            "Iâmbico (U—), Troqueu (—U), Dáctilo (—UU), Anfibráquio (U—U), Anapesto (UU—).",
+            "Pirro (omissão de ênfase) torna a linha viva e flexível."
+          ],
+          "checklist": [
+            "Todas as palavras mantêm a ênfase natural quando lidas em voz alta",
+            "O padrão rítmico corresponde ao clima do texto"
+          ],
+          "exercise": {
+            "title": "Cinco pulsos de um tema",
+            "prompt": "Escreva 2 linhas cada sobre uma noite de inverno em iâmbico, troqueu e anfíbraco, e depois em verso livre (verso livre)."
+          },
+          "quiz": {
+            "question": "Qual pé de três sílabas tem ênfase estritamente na segunda sílaba (U - U)?",
+            "options": [
+              "Dáctilo",
+              "Anfibráquio",
+              "Anapesto"
+            ],
+            "explanation": "Dáctilo: 1º acentuado (—UU); anfibráquio: 2ª percussão (U-U); anapesto: 3º acentuado (UU—)."
+          }
+        },
+        "m23-caesura-enjambment": {
+          "title": "Cesura, enjambment e cláusula",
+          "summary": "Controle da respiração, acentos semânticos e tensão nas quebras de linha.",
+          "coreIdea": {
+            "idea": "Uma linha não é apenas uma unidade de papel, mas uma batida musical: uma pausa dentro dela (cesura) e a transferência do pensamento através da fronteira (enjambment) criam uma tensão dramática.",
+            "whyThisWay": "Quando a frase flui para a próxima linha sem ponto final, o olhar se acelera e a palavra no início da nova linha recebe ênfase dupla.",
+            "whyNotOther": "Se cada linha termina com um ponto final e sempre coincide com uma pausa sintática, o verso rapidamente começa a acalmar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O final da linha com um ponto é a parada do elevador em cada andar. Enjambement é um elevador de vidro que passa voando por um andar e de repente diminui a velocidade ao ouvir a palavra certa.",
+            "stepByStep": [
+              "Verifique onde a inspiração cai naturalmente em uma linha longa - isso é uma cesura.",
+              "Escolha uma palavra significativa no meio da frase e quebre a linha logo antes dela (enjambment).",
+              "Acompanhe os finais dos versos (orações): masculino (última sílaba tônica) soa agudo e firme; feminino (sem estresse) - mais suave e longo."
+            ],
+            "selfDiagnostic": "Observe a borda direita do poema: se houver uma vírgula ou ponto final em cada linha consecutiva, tente um hífen forte para quebrar a monotonia.",
+            "quickDrill": "Pegue um pequeno dístico e reorganize a quebra de linha para que a palavra-chave caia no início da próxima linha e soe mais nítida."
+          },
+          "sections": [
+            {
+              "heading": "Três alavancas de respiração poética",
+              "body": [
+                "Ferramentas que funcionam tanto na poesia quanto na prosa rítmica:"
+              ],
+              "bullets": [
+                "Cesura: uma pausa perceptível dentro de um verso de poesia (geralmente após a metade).",
+                "Enjambment (hifenização): continuação de uma frase sintática na linha seguinte sem pausa no final da anterior.",
+                "Cláusula: finalização rítmica de verso (masculino - com acento, feminino - com 1 átono, dactílico - com 2 átonos)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Pausa uniforme versus enjambment expressivo",
+              "before": "Ele ficou bem na beirada e as ondas farfalhavam silenciosamente abaixo.",
+              "after": "Ele deu um passo e congelou\na borda onde a onda quebra por baixo.",
+              "why": "Uma quebra de linha deixa o leitor literalmente pendurado no limite antes de passar para a próxima linha."
+            }
+          ],
+          "mistakes": [
+            "Colocar o enjambment mecanicamente em todos os pretextos oficiais sem significado artístico."
+          ],
+          "cheatsheet": [
+            "Uma cesura é uma pausa dentro de uma linha. Enjambment - quebrando até o final de uma linha.",
+            "Cláusula masculina - final chocante; fêmea - cauda macia (sem tensão)."
+          ],
+          "checklist": [
+            "As quebras de linha enfatizam o significado, não apenas o comprimento",
+            "Hifenizações (enjambments) são usadas pontualmente para dar ênfase"
+          ],
+          "exercise": {
+            "title": "Força de transferência",
+            "prompt": "Escreva uma quadra com pelo menos um enjambment significativo e marque as orações masculinas/femininas."
+          },
+          "quiz": {
+            "question": "Qual é o nome para transportar uma frase sintática inacabada de uma linha para a próxima linha?",
+            "options": [
+              "Aliteração",
+              "Enjambamento",
+              "Cesura"
+            ],
+            "explanation": "O enjambment quebra a pausa sintática e o final da linha, agilizando a leitura e destacando a palavra-chave no hífen."
+          }
+        },
+        "m23-sound-instrumentation": {
+          "title": "Escrita sonora e instrumentação: aliteração, assonância, consonância",
+          "summary": "Como selecionar vogais e consoantes para combinar com a textura da imagem - farfalhar, sopro, zumbido, sonoridade - sem trava-línguas tensos.",
+          "coreIdea": {
+            "idea": "O tecido sonoro realça o significado de forma imperceptível: a repetição de vogais (assonância) define a melodia e o clima, a repetição de consoantes (aliteração, consonância) define a textura física.",
+            "whyThisWay": "O ouvido lê o sibilante “sh/s/h” como silêncio e vento, e o explosivo “g/r/k/t” como trovão, pedra e golpe - o texto literalmente “dá voz” à imagem.",
+            "whyNotOther": "Se você exagerar com as mesmas letras seguidas, a linha se transforma em um trava-língua paródico e desvia o significado."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Se o significado são as notas, então o design de som é a seleção do instrumento: violoncelo para o “o/u” prolongado, bateria para o “k/r/t” forte, flauta para o “i/e/l” leve.",
+            "stepByStep": [
+              "Determine a sensação física da imagem: silêncio, rangido, respingos, calor, frio.",
+              "Marque os sons que já estão na palavra principal da linha.",
+              "Apoie suavemente 2 a 3 palavras adjacentes com vogais ou consoantes semelhantes, sem sacrificar a precisão do significado."
+            ],
+            "selfDiagnostic": "Leia a fala em voz alta e pergunte: a escrita sonora funciona imperceptivelmente na imagem ou grita “olha como posso escrever a letra C”?",
+            "quickDrill": "Escreva 2 linhas (ou 2 frases em prosa): uma com sibilantes suaves (o farfalhar da grama), a segunda com consoantes agudas (granizo em um telhado de zinco)."
+          },
+          "sections": [
+            {
+              "heading": "Principais instrumentos de gravação",
+              "body": [
+                "Distinção clara entre termos:"
+              ],
+              "bullets": [
+                "Aliteração: repetição de consoantes idênticas (geralmente no início de palavras ou sílabas tônicas): “Uma tempestade troveja sobre a cidade”.",
+                "Assonância: repetição de sons vocálicos para melodiosidade ou ressonância: “Lago escuro, frio sonolento”.",
+                "Consonância: repetição de consoantes internas ou finais com vogais diferentes."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Som neutro vs instrumentação",
+              "before": "A chuva forte caía forte no telhado e estava escuro.",
+              "after": "Uma fração de gotas pesadas bateu na lata e a escuridão úmida zumbiu na chaminé.",
+              "why": "Hard “f/b/d/r/t/k” retrata o impacto do granizo e o rugido de uma trombeta sem um único epíteto desnecessário."
+            }
+          ],
+          "mistakes": [
+            "Esticar palavras sem sentido em uma linha para repetir uma letra."
+          ],
+          "cheatsheet": [
+            "Aliteração é a repetição de consoantes. Assonância é a repetição de vogais.",
+            "A medida é importante: o som sustenta o significado, mas não o substitui."
+          ],
+          "checklist": [
+            "A seleção de som corresponde à textura do palco",
+            "A linha não se transformou em um padrão pesado"
+          ],
+          "exercise": {
+            "title": "Dublagem de dois elementos",
+            "prompt": "Escreva duas miniaturas de 3-4 linhas cada: uma - “Neve silenciosa” (soantes e vogais suaves), a segunda - “Forja ou trovão” (oplosivas duras)."
+          },
+          "quiz": {
+            "question": "Como é chamada a assonância?",
+            "options": [
+              "Repetir os mesmos sons vocálicos em palavras adjacentes",
+              "Repita uma palavra no final de todas as linhas",
+              "Omitindo um verbo em uma frase"
+            ],
+            "explanation": "Assonância é a repetição de sons vocálicos acentuados ou próximos; a repetição de consoantes é chamada de aliteração/consonância."
+          }
+        },
+        "m23-trope-precision": {
+          "title": "Metáfora, metonímia, sinédoque e densidade de imagem",
+          "summary": "Qual a diferença entre comparação por semelhança (metáfora) e substituição por contiguidade (metonímia) e partes em vez do todo (sinédoque).",
+          "coreIdea": {
+            "idea": "Uma imagem precisa conecta dois mundos de forma inesperada, mas verdadeira – e evita clichês desgastados como “gelo nos olhos” ou “mar de lágrimas”.",
+            "whyThisWay": "A metonímia (“Estou lendo Pushkin inteiro”, “todo o salão está em silêncio”) salva palavras e dá precisão cinematográfica, e uma nova metáfora muda o próprio ângulo de visão.",
+            "whyNotOther": "Clichês mortos e metáforas mistas (“uma onda de fogo navegou em uma densa floresta de problemas”) evocam um sorriso involuntário em vez de um sentimento forte."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A metáfora constrói uma ponte entre dois objetos diferentes (“o tempo é um rio”). A metonímia refere-se simplesmente a um detalhe adjacente (“a cadeira está em silêncio” em vez de “o diretor está em silêncio”). Sinédoque assume a parte pelo todo (“trinta velas” em vez de “trinta navios”).",
+            "stepByStep": [
+              "Verifique cada imagem do rascunho: ela não foi encontrada em centenas de textos antes de você?",
+              "Crie uma nova conexão através de um detalhe físico específico da experiência do personagem.",
+              "Mantenha a unidade: não cruze metáforas incompatíveis (navio + árvore + fogo) dentro de um parágrafo."
+            ],
+            "selfDiagnostic": "Tente literalmente desenhar sua metáfora com um lápis. Se você conseguir uma bagunça absurda de mundos diferentes, essa é uma metáfora mista, precisa ser separada.",
+            "quickDrill": "Substitua três clichês (“gelo no coração”, “olhar duro”, “o silêncio machuca os ouvidos”) por imagens novas e tangíveis."
+          },
+          "sections": [
+            {
+              "heading": "Mapa preciso das três trilhas",
+              "body": [
+                "Diferença fundamental para poesia e prosa:"
+              ],
+              "bullets": [
+                "Metáfora (por semelhança): “Pôr do sol de aço”, “a memória é um sótão empoeirado”.",
+                "Metonímia (por contiguidade): “A cidade não dormiu”, “bebeu dois pratos”, “todo o departamento discutiu”.",
+                "Sinédoque (parte em vez do todo ou vice-versa): “Há cem cabeças no rebanho”, “são necessárias mãos extras”."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Selo apagado vs metonímia exata e imagem nova",
+              "before": "Havia frieza em seus olhos e seu coração se partiu em mil pedaços.",
+              "after": "Duas luvas molhadas foram deixadas na porta; a sala cheirava a carvão resfriado.",
+              "why": "Um novo detalhe de objeto transmite perda e alienação com mais precisão do que “fragmentos do coração” apagados."
+            }
+          ],
+          "mistakes": [
+            "Empilhe três metáforas em uma frase para que interfiram umas nas outras."
+          ],
+          "cheatsheet": [
+            "Metáfora - semelhança. Metonímia - contiguidade. Sinédoque - parte/todo.",
+            "Verifique a imagem para compatibilidade visual."
+          ],
+          "checklist": [
+            "Selos apagados removidos",
+            "Não há metáforas conflitantes (mistas) em um parágrafo"
+          ],
+          "exercise": {
+            "title": "Recarregando selos",
+            "prompt": "Escreva um miniestudo (100-140 palavras) usando exatamente 1 metáfora nova, 1 metonímia precisa e 1 sinédoque."
+          },
+          "quiz": {
+            "question": "Qual é o nome do tropo que substitui um objeto por outro segundo o princípio da contiguidade (“toda a sala aplaudiu”, “estou lendo Blok”)?",
+            "options": [
+              "Metonímia",
+              "Anapesto",
+              "Hipérbole"
+            ],
+            "explanation": "A metonímia conecta conceitos por contiguidade real (o autor são seus livros, o lugar são as pessoas neles)."
+          }
+        }
+      }
+    },
+    "core-adaptation-series-craft": {
+      "title": "Módulo 24. Séries, ciclos, traduções e adaptações",
+      "subtitle": "Longa distância: arcos transversais, bíblia canônica, transferência entre mídias (prosa ↔ roteiro ↔ quadrinhos) e tradução literária",
+      "badge": "Séries e mídia",
+      "lessons": {
+        "m24-series-arc": {
+          "title": "Arquitetura de ciclo e série: arco volumétrico vs arco direto",
+          "summary": "Como dar total satisfação ao leitor ao final do primeiro livro/série e ao mesmo tempo convidá-lo honestamente para o segundo volume.",
+          "coreIdea": {
+            "idea": "Cada livro de uma série ou série deve encerrar sua própria questão principal (arco de volume) e, ao mesmo tempo, mover a história maior um passo adiante (arco contínuo).",
+            "whyThisWay": "O leitor sente completude e valor em cada compra/visualização, e um novo horizonte se estende ainda mais sem a sensação de um precipício barato.",
+            "whyNotOther": "Se o primeiro livro termina no meio da frase sem nenhuma resposta (“continua...”), o leitor fica irritado e abandona a série."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O ciclo é semelhante a uma escada com patamares: cada livro é um lance completo até uma plataforma estável (seu próprio final), de onde se avista o próximo lance mais alto (um grande segredo).",
+            "stepByStep": [
+              "Divida o enredo em duas tabelas: a questão local do volume (feche completamente!) e o mistério de ponta a ponta da série (mova um passo).",
+              "Certifique-se de que o final do Livro 1 recompense o leitor de forma justa com vitória ou derrota no conflito principal do volume.",
+              "Abra a pergunta do livro 2 como uma consequência direta de uma decisão tomada, em vez de um novo desastre aleatório."
+            ],
+            "selfDiagnostic": "Veja se você consegue recomendar seu primeiro livro para alguém que ainda não está pronto para ler 5 volumes. Se a resposta for “não, nada termina aí”, então o arco de volume está faltando.",
+            "quickDrill": "Para qualquer ideia de série, escreva duas listas de 3 itens: “O que honestamente fecha no final do livro 1” e “Qual consequência abre o livro 2”."
+          },
+          "sections": [
+            {
+              "heading": "Três tipos de estruturas seriais",
+              "body": [
+                "Escolha um contrato com o leitor com antecedência:"
+              ],
+              "bullets": [
+                "Episódicos (casos autônomos): em cada livro há um caso novo, as relações dos personagens crescem lentamente.",
+                "Uma saga contínua: uma grande história, dividida em grandes volumes de atos.",
+                "Híbrido (padrão ouro): arco de volume independente + linha crescente."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Uma pausa sem conclusão versus um volume concluído com ponte",
+              "before": "O herói levanta a mão para atacar o vilão... Fim do primeiro livro.",
+              "after": "O herói expõe o governador e salva a cidade, mas no cofre do governador encontra um cartão com a nota de que estava cumprindo ordens da capital.",
+              "why": "O conflito do volume está completamente resolvido, e o próximo livro nasce das consequências lógicas da vitória."
+            }
+          ],
+          "mistakes": [
+            "Redefinir artificialmente o crescimento do personagem no início de cada novo volume."
+          ],
+          "cheatsheet": [
+            "Feche o arco do volume, abra a consequência da série.",
+            "O grande problema do livro 2 é o preço da vitória no livro 1."
+          ],
+          "checklist": [
+            "O primeiro livro tem seu próprio final completo",
+            "O arco da série realmente avançou"
+          ],
+          "exercise": {
+            "title": "Esboço da trilogia em uma página",
+            "prompt": "Para a trilogia, formule em 1 frase cada um objetivo local e uma consequência principal para o Volume 1, Volume 2 e Volume 3."
+          },
+          "quiz": {
+            "question": "O que distingue um final forte para o primeiro livro de uma série de um final fraco?",
+            "options": [
+              "Fecha completamente a questão principal do volume e abre a próxima etapa como consequência do final",
+              "Ele interrompe exatamente no meio da batalha sem resposta",
+              "Ele mata todos os personagens de uma vez"
+            ],
+            "explanation": "O leitor deve ter uma história completa no primeiro volume antes de passar para as consequências no segundo."
+          }
+        },
+        "m24-series-bible-continuity": {
+          "title": "Série bíblica e controle de continuidade canônica",
+          "summary": "Como não confundir cor dos olhos, datas, distâncias e segredos numa distância de 500.000 palavras com a ajuda de Ketharune.",
+          "coreIdea": {
+            "idea": "A memória humana não suporta os detalhes de um ciclo longo - o cânone deve residir em um banco de dados estruturado (cartões, tabelas SQLite, linha do tempo).",
+            "whyThisWay": "Um fato na carta de personagem ou na tabela SQL evita erros embaraçosos (“a cicatriz saltou da bochecha esquerda para a direita”).",
+            "whyNotOther": "Se você confiar em “Parece que me lembro que no último livro o inverno durou um mês”, inevitavelmente aparecerão rachaduras lógicas."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A Bíblia da série é como o diário de bordo de um navio: o capitão não memoriza todas as profundidades e velocidades do vento, ele as registra imediatamente após o evento.",
+            "stepByStep": [
+              "Crie uma pasta/banco de dados para o cânone em seu projeto: datas, geografia, leis da magia/tecnologia, dicionário de termos.",
+              "Após cada volume concluído, atualize a tabela de alterações (“quem está vivo”, “quem sabe o quê”, “onde está qual artefato”).",
+              "Registre não só os fatos, mas também as regras de proibições (o que é IMPOSSÍVEL neste mundo)."
+            ],
+            "selfDiagnostic": "Veja se você consegue responder em 30 segundos a partir da base do seu projeto qual a idade do herói no início do livro 3 e quais ferimentos ele recebeu no livro 1.",
+            "quickDrill": "Crie uma tabela “Canon_Characters” no SQLite Studio com os campos nome, status, segredos_conhecidos, histórico_de lesões."
+          },
+          "sections": [
+            {
+              "heading": "O que deve ser registrado na Bíblia do ciclo",
+              "body": [
+                "Cinco camadas obrigatórias do cânone:"
+              ],
+              "bullets": [
+                "Cronologia e tempo de viagem entre os pontos do mapa.",
+                "Matriz de Conhecimento: quem já conhece o segredo principal ao final de cada capítulo.",
+                "Regras e restrições do mundo (preço do poder, recursos, tabus).",
+                "Dicionário de nomes, topônimos e grafias comuns (adicione-os ao seu dicionário de verificação pessoal).",
+                "Uma folha de promessas não cumpridas (“armas” e reuniões prometidas)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Notas dispersas vs entrada canônica única",
+              "before": "Em algum lugar no rascunho do Capítulo 3 está escrito que o porto fica a dois dias de caminhada; no capítulo 18, os heróis correm em três horas.",
+              "after": "A ficha do percurso indica: “Cidade - Porto: 60 km, 2 dias a pé, 1 dia a cavalo”. Ao editar o Capítulo 18, a discrepância fica imediatamente aparente.",
+              "why": "Os números gravados eliminam disputas com sua própria memória."
+            }
+          ],
+          "mistakes": [
+            "Registre as alterações do cânone retroativamente uma vez por ano, em vez de atualizar após cada capítulo."
+          ],
+          "cheatsheet": [
+            "O cânone é armazenado em cartões, linha do tempo e SQLite - ​​​​não na cabeça.",
+            "A “matriz do conhecimento” é especialmente importante: quem aprendeu o segredo e quando."
+          ],
+          "checklist": [
+            "Distâncias, prazos e principais regras do mundo estão escritas",
+            "Uma lista de promessas e segredos não fechados é mantida"
+          ],
+          "exercise": {
+            "title": "Matriz de Conhecimento",
+            "prompt": "Descreva os 3 principais segredos do seu mundo e, para cada um, indique qual dos 3 heróis o conhece no início, meio e fim da história."
+          },
+          "quiz": {
+            "question": "Qual é a melhor maneira de evitar contradições (“idiotas”) em uma longa série de livros?",
+            "options": [
+              "Confie na sua própria memória e escreva sem anotações",
+              "Manter uma Bíblia canônica atualizada (cartões, linha do tempo, matriz de conhecimento e tabelas SQLite)",
+              "Exclua capítulos antigos imediatamente após a publicação"
+            ],
+            "explanation": "Um cânone estruturado registra as datas, distâncias, ferimentos e nível de conhecimento de cada herói."
+          }
+        },
+        "m24-cross-media-adaptation": {
+          "title": "Adaptação entre mídias (prosa ↔ roteiro ↔ quadrinhos ↔ áudio)",
+          "summary": "O que é transferido sem perdas e o que deve ser reinventado para se adequar à natureza do novo meio.",
+          "coreIdea": {
+            "idea": "Uma adaptação fiel não preserva todas as palavras e cenas do original, mas seu principal nervo, tema e efeito emocional - por meio das novas mídias.",
+            "whyThisWay": "A transferência direta de monólogos internos do romance para o filme torna o filme pegajoso; traduzir o mesmo pensamento em gestos e edição torna a cena na tela poderosa.",
+            "whyNotOther": "A cópia cega “página após página” transforma um roteiro ou história em quadrinhos em uma ilustração pesada que é chata de ler e olhar."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Traduzir um livro para um filme é como traduzir uma sinfonia para piano: você não pode simplesmente tocar todos os mesmos sons ao mesmo tempo, você precisa transmitir a melodia e a tensão através das teclas.",
+            "stepByStep": [
+              "Determine a cena \"que carrega a alma\" (uma emoção e uma reviravolta).",
+              "Traduzir pensamentos invisíveis em ferramentas do formato alvo: cinema – imagem e som; quadrinhos - contraste de painéis e pausa na virada; áudio - entonação e silêncio.",
+              "Mescle implacavelmente cenas de apoio e personagens redundantes."
+            ],
+            "selfDiagnostic": "Confira a cena adaptada: se você desligar o som (em um filme) ou remover as legendas do texto (em uma história em quadrinhos), o conflito principal ainda é legível?",
+            "quickDrill": "Pegue um parágrafo de pensamentos internos da prosa e transforme-o em 1) 4 linhas de roteiro sem a palavra “pensa”, 2) descrição de 3 painéis de uma história em quadrinhos."
+          },
+          "sections": [
+            {
+              "heading": "As principais forças de cada mídia",
+              "body": [
+                "Comparação de capacidades de formato:"
+              ],
+              "bullets": [
+                "Prosa: profundidade da vida interior, ritmo da linguagem, fala inadequadamente direta.",
+                "Filme/série: subtexto visual, edição, música, presença ao vivo do ator.",
+                "História em quadrinhos: composição da tira, ritmo de quadros e propagação inesperada de páginas.",
+                "Áudio/podcast: tom de voz, distância do microfone, paisagem sonora e silêncio."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Prosa interna vs adaptação visual",
+              "before": "Prosa: “Ela percebeu que seu pai a havia enganado novamente e seu coração afundou com a mesma amargura de infância”.",
+              "after": "Roteiro: \"INT. COZINHA - NOITE. Há um novo cheque caro sobre a mesa. Anna olha a data, depois olha para o despertador velho e rachado. Lentamente rasga o cheque ao meio.\"",
+              "why": "A “amargura” abstrata é traduzida em contraste visual preciso entre dois objetos e ação."
+            }
+          ],
+          "mistakes": [
+            "Colocar um longo monólogo de narração no roteiro em vez de procurar ação visual."
+          ],
+          "cheatsheet": [
+            "Adapte o significado e a emoção, não a forma literal.",
+            "Cada mídia fala sua própria língua principal."
+          ],
+          "checklist": [
+            "Todas as experiências internas são traduzidas em ferramentas de mídia alvo",
+            "A carga emocional da cena é preservada"
+          ],
+          "exercise": {
+            "title": "Tradução para linguagem frame",
+            "prompt": "Traduza 1 pequeno parágrafo interno de prosa em um episódio roteirizado sem um único verbo de pensamento."
+          },
+          "quiz": {
+            "question": "Qual é a coisa mais importante a ter em mente ao adaptar um romance para um roteiro de filme?",
+            "options": [
+              "Texto literal de todas as descrições da natureza",
+              "O principal conflito, tema e reviravolta emocional - traduzindo-os em ação e som visíveis",
+              "Exatamente o mesmo número de caracteres secundários"
+            ],
+            "explanation": "Uma boa adaptação traduz o significado central para a língua nativa do novo meio."
+          }
+        },
+        "m24-literary-translation": {
+          "title": "Tradução literária e localização de voz",
+          "summary": "Transferir ritmo, registro de fala, expressões idiomáticas e realidades culturais sem “traçado clerical” e perda de caráter.",
+          "coreIdea": {
+            "idea": "Uma boa tradução não se traduz pelo dicionário, mas pelo efeito: evoca no leitor da língua-alvo a mesma reação, ritmo e tom de confiança do original.",
+            "whyThisWay": "Ao transmitir um idioma vivo com uma frase viva equivalente em entonação, você preserva a voz do personagem em vez da linguagem morta de “tradução”.",
+            "whyNotOther": "O traçado literal quebra a ordem das palavras, transforma o discurso de rua em uma redação escolar e quebra a imersão."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Tradução por palavras - como transferir um mosaico sem olhar o desenho. A localização do significado primeiro vê o retrato como um todo e depois o monta cuidadosamente a partir dos azulejos vivos da língua nativa.",
+            "stepByStep": [
+              "Determine o registro e a conotação social da frase (oficial, irônico, rude, poético).",
+              "Para uma expressão idiomática ou trocadilho, procure um equivalente funcional, não uma tradução literal das raízes.",
+              "Deixe o original de lado e leia a tradução em voz alta como um texto independente – limpando qualquer sintaxe estrangeira."
+            ],
+            "selfDiagnostic": "Destaque na tradução palavras que você NUNCA diria em voz alta ou não encontraria em um bom livro neste idioma - essas são candidatas ao rastreamento.",
+            "quickDrill": "Pegue três expressões idiomáticas de outro idioma e dê duas opções de tradução: uma literal (desajeitada) e uma análoga funcional ao vivo."
+          },
+          "sections": [
+            {
+              "heading": "Três regras de localização ao vivo",
+              "body": [
+                "Padrões de qualidade para tradução e projetos multilíngues:"
+              ],
+              "bullets": [
+                "Um glossário unificado de termos, nomes e nomes geográficos (sem discrepâncias nos capítulos).",
+                "Conformidade com o registro: uma piada deve permanecer engraçada, um documento comercial deve permanecer profissional.",
+                "Ordem natural das palavras e ritmo animado das frases quando lidas em voz alta."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Papel vegetal vs tradução natural",
+              "before": "Ele tinha tendência a tirar conclusões precipitadas quando a situação estava quente.",
+              "after": "Nos momentos quentes, ele estava acostumado a cortar pelo ombro.",
+              "why": "A energia, o significado e a imagem são preservados, mas o papel vegetal pesado desapareceu."
+            }
+          ],
+          "mistakes": [
+            "Mantenha a ordem das palavras em inglês/estrangeiras e a voz passiva onde o idioma nativo soa diferente."
+          ],
+          "cheatsheet": [
+            "Traduza impacto, registro e ritmo, não palavras individuais.",
+            "Confira a tradução finalizada em voz alta, SEM o original por perto."
+          ],
+          "checklist": [
+            "Não há aleijados literais ou ordem de palavras estranha no texto",
+            "Um glossário unificado de nomes e termos foi preservado"
+          ],
+          "exercise": {
+            "title": "Do papel vegetal à palavra viva",
+            "prompt": "Reescreva 4 frases de “tradução” textuais em texto vivo e natural, mantendo o registro e o tom."
+          },
+          "quiz": {
+            "question": "O que distingue uma tradução literária forte de um rastreamento literal?",
+            "options": [
+              "A cópia mais precisa da ordem das palavras do original",
+              "Transmitir significado, registro de fala, ritmo e efeito emocional utilizando meios naturais da língua alvo",
+              "Recusa total em preservar o caráter do herói"
+            ],
+            "explanation": "Uma tradução ao vivo preserva a intenção e o efeito do original sem perturbar a estrutura natural do idioma de destino."
+          }
+        }
+      }
+    },
+    "fmt-detective-thriller": {
+      "title": "Curso especial: Detetive, suspense e suspense",
+      "subtitle": "Como montar uma investigação impenetrável, esconder evidências honestamente, administrar o medo e levar a uma revelação forte",
+      "badge": "Detetive",
+      "lessons": {
+        "fdt-crime-architecture": {
+          "title": "Arquitetura do crime e trama dupla",
+          "summary": "Conectamos duas histórias independentes – como o crime aconteceu (no passado) e como o detetive o investiga (no presente).",
+          "coreIdea": {
+            "idea": "Em toda história de detetive há duas tramas acontecendo simultaneamente: a trama do crime (a verdade oculta) e a trama da investigação (a descoberta gradual da verdade).",
+            "whyThisWay": "Ao definir claramente o primeiro enredo antes da primeira cena, você pode facilmente distribuir as evidências para a segunda sem contradições.",
+            "whyNotOther": "Se você inventar um motivo e um método à medida que avança, buracos no álibi e na lógica aparecerão no meio."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imagine uma escavação arqueológica: primeiro havia uma cidade antiga inteira (crime), depois ela foi coberta de terra, e agora o arqueólogo (detetive) remove as camadas na ordem inversa.",
+            "stepByStep": [
+              "Escreva o crime real em 6 pontos: motivo, oportunidade, arma, plano, falha/acidente, encobrimento.",
+              "Observe quais vestígios foram deixados na fase de fracasso - não existem crimes perfeitos sem deixar vestígios.",
+              "Organize as descobertas do detetive de modo que cada nova evidência refute a versão antiga e conveniente."
+            ],
+            "selfDiagnostic": "Verifique: as evidências encontradas obrigam o herói a realmente mudar o rumo da investigação ou simplesmente confirmam o que ele já sabia?",
+            "quickDrill": "Escreva para o minidetetive: 1) o plano ideal do criminoso; 2) a única coisinha doméstica que deu errado."
+          },
+          "sections": [
+            {
+              "heading": "Três pilares de um crime forte",
+              "body": [
+                "Meios, Motivo, Oportunidade:"
+              ],
+              "bullets": [
+                "Motivo: por que essa pessoa em particular está disposta a arriscar tudo agora.",
+                "Meio: acesso real a uma ferramenta, habilidade ou informação.",
+                "Oportunidade: a janela de tempo em que ele poderia agir (incluindo falsificar um álibi)."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Suposição aleatória versus plano perfeito que deu errado",
+              "before": "O detetive simplesmente sentiu que o mordomo estava agindo de forma estranha e adivinhou o assassino.",
+              "after": "O criminoso acertou o relógio da lareira com antecedência, mas esqueceu que a campainha automática da sala ao lado funcionaria em tempo real - um intervalo de 12 minutos estraga o álibi.",
+              "why": "A pista depende de uma falha específica do plano e de um fato físico."
+            }
+          ],
+          "mistakes": [
+            "Construa uma solução com base na intuição do detetive, em vez de uma contradição verificável."
+          ],
+          "cheatsheet": [
+            "Primeiro a trama do crime (100% verdadeira) → depois a trama da investigação.",
+            "Motivo + Meios + Oportunidade + Fracasso real."
+          ],
+          "checklist": [
+            "O crime é descrito separadamente por minuto",
+            "O principal suspeito provou motivo, meios e oportunidade"
+          ],
+          "exercise": {
+            "title": "Planeje e quebre",
+            "prompt": "Descreva o crime (150–220 palavras): um plano aparentemente perfeito e um erro cotidiano que se tornará a principal prova."
+          },
+          "quiz": {
+            "question": "Quais são as duas tramas paralelas conectadas em uma clássica história de detetive?",
+            "options": [
+              "Duas linhas de amor não relacionadas",
+              "A trama oculta do crime e a trama visível da investigação",
+              "Duas descrições idênticas da cidade"
+            ],
+            "explanation": "O leitor acompanha a investigação no presente, reconstruindo gradativamente a verdadeira cadeia de crimes do passado."
+          }
+        },
+        "fdt-suspect-web": {
+          "title": "Uma teia de suspeitos e álibis fortes",
+          "summary": "Como tornar cada suspeito vivo e verossímil - com seu próprio segredo e uma linha de defesa convincente.",
+          "coreIdea": {
+            "idea": "Um bom círculo de suspeitos consiste de 4 a 6 pessoas contrastantes, cada uma das quais tem um bom motivo para mentir para a investigação.",
+            "whyThisWay": "Quando a mentira do suspeito é causada pelo seu próprio segredo, o leitor duvida sinceramente até o fim.",
+            "whyNotOther": "Se um suspeito agir imediatamente como um vilão sinistro e os demais forem anjos inocentes, o mistério morre no segundo capítulo."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "É como uma mesa com várias caixas trancadas: cada uma se abre com esforço, mas a verdade está apenas em uma, e o resto contém os pecados dos outros.",
+            "stepByStep": [
+              "Para cada suspeito, preencha um cartão: ligação com a vítima, motivo, álibi, segredo pessoal (não relacionado ao assassinato).",
+              "Distinga seus personagens e modo de falar para que o leitor não confunda os nomes.",
+              "Certifique-se de que as mentiras de cada suspeito apareçam naturalmente durante o interrogatório."
+            ],
+            "selfDiagnostic": "Avalie a lista de suspeitos: você consegue acusar logicamente pelo menos três deles no meio do livro?",
+            "quickDrill": "Escreva um mini-interrogatório: a testemunha mente desesperadamente sobre o horário do encontro, mas acontece que ela estava salvando sua reputação e não encobrindo o assassinato."
+          },
+          "sections": [
+            {
+              "heading": "Por que é necessário um “segredo secundário”?",
+              "body": [
+                "Pessoas reais raramente são claras durante o interrogatório. Pequenos segredos (dívidas, um caso, um relatório falsificado) criam tensão orgânica sem configurações artificiais."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Heróis de desenhos animados vs web viva",
+              "before": "Todos os vizinhos foram muito gentis, e apenas o contador sombrio franziu a testa no canto.",
+              "after": "Cada inquilino tem a sua própria conta: uma viúva alterou o seu testamento, um vizinho escondeu um negócio não registado e um médico simpático atrasou-se para o seu voo na hora exacta em que a chave desapareceu.",
+              "why": "O próprio leitor avalia os fatos, sem receber uma dica pronta do autor."
+            }
+          ],
+          "mistakes": [
+            "Crie muitos suspeitos semelhantes (mais de 10 pessoas sem características distintivas)."
+          ],
+          "cheatsheet": [
+            "O núcleo ideal é de 4 a 6 suspeitos brilhantes com seu próprio “segredo secundário”."
+          ],
+          "checklist": [
+            "No meio da história, pelo menos três versões são plausíveis",
+            "Cada suspeito tem sua própria voz e motivo para esconder a verdade."
+          ],
+          "exercise": {
+            "title": "Três sob suspeita",
+            "prompt": "Faça 3 cartas de suspeitos: função pública, motivo, álibi e segredo pessoal não criminal."
+          },
+          "quiz": {
+            "question": "Por que os suspeitos de uma história policial recebem segredos pessoais que não estão relacionados ao crime principal?",
+            "options": [
+              "Para esticar artificialmente o volume dos capítulos",
+              "Para que suas evasões e mentiras durante os interrogatórios pareçam vitais e criem honestamente dúvidas",
+              "Para confundir o próprio autor"
+            ],
+            "explanation": "Mistérios reais dão origem a pistas falsas e convincentes que são explicadas honestamente à medida que a investigação avança."
+          }
+        },
+        "fdt-interrogation-tension": {
+          "title": "Cena de interrogatório e duelo de versões",
+          "summary": "Como transformar uma conversa à mesa num duelo dinâmico com pausas, armadilhas e tomada de iniciativa.",
+          "coreIdea": {
+            "idea": "Um interrogatório forte não é um questionário de perguntas e respostas, mas um duelo de dois objetivos: um quer descobrir a verdade, o segundo quer defender a versão e investigar o que o detetive sabe.",
+            "whyThisWay": "Quando ambos os lados fazem perguntas, blefam e evitam responder, a conversa se torna como uma esgrima.",
+            "whyNotOther": "Se a testemunha expõe obedientemente todos os fatos da primeira pergunta, a tensão desaparece."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "O interrogatório é um jogo de pôquer: você não pode colocar todos os seus trunfos na mesa no primeiro minuto; Primeiro você testa a reação a uma pequena aposta.",
+            "stepByStep": [
+              "Dê ao investigador uma pequena isca (detalhe privado) e segure o trunfo principal até o final da cena.",
+              "Deixe o suspeito responder com uma pergunta, mudar de assunto ou se envolver em curiosidades.",
+              "Divida detalhadamente a versão sobre uma contradição específica, não gritando."
+            ],
+            "selfDiagnostic": "Confira o interrogatório: quem tem a iniciativa no início da cena e muda de mãos no final?",
+            "quickDrill": "Escreva um duelo de 8 linhas onde o detetive faz uma pergunta inocente sobre o tempo ou a hora para pegar seu interlocutor em uma discrepância."
+          },
+          "sections": [
+            {
+              "heading": "Técnica de \"armadilha invertida\"",
+              "body": [
+                "Deixe o suspeito dominar (encantar, brincar, atacar) primeiro. Quanto mais confiante ele se senta na cadeira, mais alto soa o fato silencioso, o que quebra sua defesa."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Questionário vs duelo com trunfo",
+              "before": "-Onde você esteve? - Em casa. - Você está mentindo! - Ok, eu estava no parque.",
+              "after": "— Passei a noite inteira resolvendo as contas em casa. - Noite tranquila, não é? - Não estou reclamando. “É surpreendente que ninguém tenha notado como as luzes foram apagadas em todo o quarteirão das oito às dez.”",
+              "why": "Um detalhe calmo, sem gritar, quebra o álibi."
+            }
+          ],
+          "mistakes": [
+            "Faça gritos e ameaças onde um fato silencioso e preciso funciona dez vezes mais poderosamente."
+          ],
+          "cheatsheet": [
+            "Pergunta + defesa + pausa + fato omitido.",
+            "Mude o proprietário da iniciativa dentro da cena."
+          ],
+          "checklist": [
+            "O suspeito se defende ativamente, em vez de simplesmente fornecer informações",
+            "Um ponto de viragem é construído sobre uma contradição específica"
+          ],
+          "exercise": {
+            "title": "Armadilha no diálogo",
+            "prompt": "Escreva um breve interrogatório (180–250 palavras) em que o detetive revele a mentira com calma e em pequenos detalhes."
+          },
+          "quiz": {
+            "question": "O que torna uma cena de interrogatório verdadeiramente tensa?",
+            "options": [
+              "O detetive grita alto desde a primeira linha",
+              "Ambos os lados têm um objetivo oculto, sondam-se mutuamente e a iniciativa passa pelo fato exato",
+              "A testemunha imediatamente responde honestamente a todas as perguntas da lista"
+            ],
+            "explanation": "Um duelo psicológico com detalhes omitidos mantém a tensão muito mais forte do que um questionário árido."
+          }
+        },
+        "fdt-reveal-denouement": {
+          "title": "A cena da revelação e o sabor emocional",
+          "summary": "Como reunir todos os fios de uma só vez, evitar uma recontagem prolongada de palestras e deixar um final honesto.",
+          "coreIdea": {
+            "idea": "A revelação é um momento de revolução emocional e lógica, e não uma longa palestra sobre cada etapa da investigação.",
+            "whyThisWay": "O próprio leitor junta as peças do quebra-cabeça em 80% quando você reúne as 3 pistas principais em um único flash - e imediatamente define o preço da ação.",
+            "whyNotOther": "Se o detetive passa 15 páginas recontando monotonamente tudo o que o leitor já viu, a tensão se dissipa logo no clímax."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A exposição é como apertar um interruptor em uma sala familiar: todos os objetos aparecem instantaneamente sob uma nova luz. Você não precisa gastar 10 minutos listando a cor de cada cadeira.",
+            "stepByStep": [
+              "Reúna os 3 fatos mais fortes (descarte os fracos) e organize-os em ordem crescente.",
+              "Faça da denúncia uma ação ou uma armadilha arriscada, em vez de um discurso seguro na biblioteca.",
+              "Deixe uma breve cena (desfecho): que preço pagaram os sobreviventes?"
+            ],
+            "selfDiagnostic": "Confira o discurso final do detetive: se pode ser cortado ao meio sem perder a lógica, vá em frente e corte.",
+            "quickDrill": "Reduza a solução do seu detetive a exatamente três frases curtas de evidência e uma reação do culpado."
+          },
+          "sections": [
+            {
+              "heading": "O preço da verdade",
+              "body": [
+                "As histórias de detetive e thrillers mais fortes terminam não apenas com a resposta “quem?”, mas também com uma escolha moral: o que o herói faz com a verdade revelada."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Palestra vs 3 fatos e preço",
+              "before": "O detetive contou em detalhes todos os acontecimentos do Capítulo 1 ao Capítulo 14, e então o culpado foi simplesmente levado embora.",
+              "after": "Um ingresso, chaves e um lençol rasgado estavam sobre a mesa. “O trem partiu dez minutos mais cedo”, disse ele calmamente. - Mas você sabia disso antes mesmo da ligação. A mulher não correu até a porta - ela tirou o anel e colocou-o ao lado das chaves.",
+              "why": "O soco curto de três pistas e o gesto contido proporcionam um final emocional forte."
+            }
+          ],
+          "mistakes": [
+            "Justificando as ações do vilão com um monólogo gigante depois de tudo já estar claro."
+          ],
+          "cheatsheet": [
+            "Não mais do que 3 pistas chocantes no clímax da revelação.",
+            "Mostre o preço da verdade após a resposta “quem?”"
+          ],
+          "checklist": [
+            "A explicação final é concisa e dinâmica",
+            "As consequências emocionais do desfecho são mostradas"
+          ],
+          "exercise": {
+            "title": "Clique final",
+            "prompt": "Escreva a cena de revelação (180–240 palavras), agrupando a lógica em exatamente três detalhes."
+          },
+          "quiz": {
+            "question": "O que você deve evitar na cena final de revelação?",
+            "options": [
+              "Reunindo as principais evidências",
+              "Desenhe o final com um monólogo de várias páginas que reconta cenas já conhecidas do leitor",
+              "Mostre o custo emocional da verdade"
+            ],
+            "explanation": "Um golpe preciso com 2-3 detalhes decisivos funciona muito mais poderosamente do que uma palestra longa."
+          }
+        }
+      }
+    },
+    "fmt-interactive-rpg": {
+      "title": "Curso especial: História interativa, RPG e missões",
+      "subtitle": "Ramificação sem explosão combinatória, máquinas de estados finitos e bandeiras mundiais, narrativa ambiental e barcaças a jato",
+      "badge": "Narrativa do jogo",
+      "lessons": {
+        "fir-branch-bottleneck": {
+          "title": "Ramificações e gargalos (Branch-and-Bottleneck)",
+          "summary": "Como dar ao jogador uma sensação de liberdade e consequências reais sem se afogar no crescimento exponencial do texto (2^n).",
+          "coreIdea": {
+            "idea": "A ramificação não é construída como um leque até o infinito, mas em “contas”: os jogadores divergem livremente nas eleições locais, mas convergem para os principais nós da trama com um estado alterado.",
+            "whyThisWay": "Você economiza orçamento e esforço, mas mantém um verdadeiro senso de propriedade do jogador: as escolhas anteriores mudam o tom, os aliados e o custo da próxima cena.",
+            "whyNotOther": "Se você ramificasse cada escolha em uma linha separada completamente nova, após 10 escolhas binárias você teria que escrever 1.024 finais diferentes."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Imagine o delta de um rio ou contas em um cordão: os leitos dos rios divergem para margens diferentes, trocam de barco e de companheiros, mas todos deságuam em um grande lago culminante - e nadam nele de maneiras diferentes.",
+            "stepByStep": [
+              "Identifique de 3 a 4 pontos obrigatórios da trama (“gargalos”) pelos quais a maioria dos jogadores passará.",
+              "Entre os nós, forneça 2 a 3 maneiras significativas de atingir o objetivo (diplomacia, astúcia, força).",
+              "No ponto de convergência, certifique-se de refletir a escolha anterior com uma linha reativa ou alteração de recurso (para que a escolha não pareça vazia)."
+            ],
+            "selfDiagnostic": "Verifique cada escolha: pelo menos uma das três é diferente depois dela - atitude do personagem, preço/recurso ou forma de resolver a cena? Caso contrário, a escolha é falsa.",
+            "quickDrill": "Desenhe uma missão de 5 nós: Início → 3 abordagens diferentes → Cena de convergência geral, onde a reação de NPC depende da abordagem escolhida."
+          },
+          "sections": [
+            {
+              "heading": "A escolha de Schrödinger e consequências locais",
+              "body": [
+                "Às vezes, duas respostas diferentes levam ao mesmo evento, mas mudam a atitude, a informação ou a recompensa do aliado. O principal é não disfarçar a mesma linha como uma “seleção” sem resposta."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Ilusão de escolha vs ramificação com reflexão no nó",
+              "before": "Escolha A: “Ajude o guarda”. Opção B: Ignorar. Em ambos os casos, o guarda diz a mesma frase.",
+              "after": "No ponto de convergência do portão: se você ajudou, o guarda entrega silenciosamente a chave da entrada lateral; se você passar, ele exige suborno ou verificação de reputação.",
+              "why": "O enredo é comum, mas o jogador sente claramente o peso de sua ação."
+            }
+          ],
+          "mistakes": [
+            "Produzir ramos sem fim no primeiro ato, para os quais não há força suficiente até o final.",
+            "Dê ao jogador três opções de resposta que forneçam uma resposta absolutamente idêntica NPC."
+          ],
+          "cheatsheet": [
+            "A arquitetura branch → gargalo salva 2^n da explosão.",
+            "Cada escolha está fadada a mudar de tom, conhecimento, recurso ou relacionamento."
+          ],
+          "checklist": [
+            "Os principais garfos convergem para nós de plotagem gerenciáveis",
+            "As escolhas anteriores são visivelmente refletidas no ponto de convergência"
+          ],
+          "exercise": {
+            "title": "Conta de missão",
+            "prompt": "Crie uma mini-missão (200 palavras): um começo, 3 caminhos diferentes e 1 resultado geral com 3 opções de reação NPC."
+          },
+          "quiz": {
+            "question": "Por que o modelo de “ramos e gargalos” é usado no design narrativo?",
+            "options": [
+              "Para impedir completamente o jogador de fazer qualquer escolha",
+              "Preservar a liberdade e as consequências das eleições, evitando o crescimento exponencial do número de ramos únicos (2^n)",
+              "Para acelerar o carregamento de texturas"
+            ],
+            "explanation": "Convergir para nós comuns, tendo em conta as bandeiras acumuladas, torna a história profunda e verdadeiramente completa."
+          }
+        },
+        "fir-state-machines": {
+          "title": "Máquinas de estado (FSM) e bandeiras de estado mundiais",
+          "summary": "Diálogos modulares, condições variáveis ​​e reatividade: como um roteirista pensa como um arquiteto de sistemas.",
+          "coreIdea": {
+            "idea": "Em vez de réplicas de árvores gigantes e rígidas, uma narrativa de jogo moderna armazena bandeiras mundiais (State Machines) e monta diálogos a partir de pequenos blocos modulares de acordo com as condições.",
+            "whyThisWay": "Uma bandeira como `FactionTrust >= 5` permite que toda a cidade reaja ao jogador de uma nova maneira, sem reescrever centenas de tópicos.",
+            "whyNotOther": "Se você mantiver a lógica apenas em texto linear sem variáveis, no meio do jogo NPC comece a cumprimentá-los como um estranho após salvar sua cidade."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "Uma máquina de estado é como um semáforo com memória: NPC conhece seu estado atual (“calmo”, “suspeito”, “inimigo”, “aliado”) e alterna entre eles apenas com base em eventos claros.",
+            "stepByStep": [
+              "Crie um dicionário claro de variáveis ​​do projeto (por exemplo, na tabela SQLite: `MetCaptain`, `CityAlert`, `HasSeal`).",
+              "Descreva os estados válidos da chave NPC e dos eventos de gatilho de transição.",
+              "Escreva pequenas inserções de réplicas modulares para cada estado."
+            ],
+            "selfDiagnostic": "Imagine que o jogador completou a missão na ordem inversa (primeiro encontrou a evidência e depois conversou com o cliente). Existe um tópico adequado para isso?",
+            "quickDrill": "Descreva um comerciante em 3 estados (`neutral`, `trusted`, `hostile`): gatilho de transição + 1 linha de saudação para cada."
+          },
+          "sections": [
+            {
+              "heading": "Sequência, não apenas uma árvore",
+              "body": [
+                "Armazene sinalizadores de forma compacta e significativa: não 200 `flag_42` aleatórios, mas estados legíveis (`BridgeDestroyed = true`, `CompanionTrust = 3`). Isso evita erros nos testes e facilita a edição."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Estático NPC vs estado da máquina",
+              "before": "O guarda sempre: “Entre, viajante, só não faça barulho”.",
+              "after": "PADRÃO: “Entre, não faça barulho” | IF Alarm=true: \"Pare! Quem deu o sinal? | IF SavedCaptain=true: \"Os portões estão sempre abertos para você.\"",
+              "why": "O mundo parece vivo porque se lembra das ações do jogador."
+            }
+          ],
+          "mistakes": [
+            "Crie variáveis ​​que não serão verificadas em nenhum lugar posteriormente."
+          ],
+          "cheatsheet": [
+            "FSM = Estados + Gatilhos de Transição + Respostas Condicionais.",
+            "Verifique a ordem “errada” das missões."
+          ],
+          "checklist": [
+            "Cada sinalizador de chave tem um nome claro e um local para verificação",
+            "O caso em que o jogador encontra o item antes da conversa ser levada em consideração"
+          ],
+          "exercise": {
+            "title": "Metralhadora de personagem",
+            "prompt": "Faça uma tabela de transição para a missão NPC: 3 estados, 2 bandeiras e 3 saudações curtas."
+          },
+          "quiz": {
+            "question": "Por que usamos máquinas de estados finitos (FSM) e bandeiras de estados mundiais em um cenário de jogo?",
+            "options": [
+              "Para substituir todos os diálogos por música",
+              "Para rastrear mudanças no mundo/relacionamento e selecionar dinamicamente réplicas adequadas sem árvores gigantes",
+              "Para traduzir automaticamente o jogo para todos os idiomas"
+            ],
+            "explanation": "Estados e variáveis ​​tornam o mundo reativo e facilitam muito a manutenção de grandes cenários."
+          }
+        },
+        "fir-environmental-storytelling": {
+          "title": "Contação de histórias por ambiente: uma história sem palavra",
+          "summary": "Espaço, luz, traços e disposição de objetos como portadores silenciosos de conhecimento e drama.",
+          "coreIdea": {
+            "idea": "Nos jogos, a melhor história costuma ser lida sem diálogo: uma cadeira virada ao lado de um chá intocado diz mais do que uma nota em três telas.",
+            "whyThisWay": "O jogador tira suas próprias conclusões explorando o espaço e se sente um descobridor, e não um ouvinte de uma palestra.",
+            "whyNotOther": "Se você despejar toda a história do mundo em diálogos e pergaminhos longos e obrigatórios, muitos jogadores simplesmente clicam no texto."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A narrativa ambiental é o trabalho de um cientista forense em uma sala: poeira, luz, arranhões e o próprio estado das coisas formam um cenário um minuto antes do desastre.",
+            "stepByStep": [
+              "Formule a micro-história da sala em uma frase (por exemplo: “ele estava com pressa para sair, mas só conseguiu tirar uma foto”).",
+              "Selecione 3 pistas/detalhes físicos que sejam claramente legíveis sem texto.",
+              "Adicione um “ponto de atração” (um raio de luz, uma cor contrastante) para que o olho encontre a própria história."
+            ],
+            "selfDiagnostic": "Descreva o local, removendo todas as notas e NPC: um leitor de fora pode adivinhar o que aconteceu aqui?",
+            "quickDrill": "Crie três detalhes de assunto para um quarto de hospital abandonado que conte a história de uma evacuação apressada sem uma única linha de texto."
+          },
+          "sections": [
+            {
+              "heading": "Três regras do espaço",
+              "body": [
+                "Técnicas específicas para designer de níveis e roteirista:"
+              ],
+              "bullets": [
+                "Contraste de condição: um brinquedo infantil limpo em um corredor chamuscado.",
+                "Conduzindo o olhar: luz, rastros, papéis espalhados indicam o caminho sem setas.",
+                "A nota é apenas a cereja do bolo: acrescenta um nome ou emoção, mas não duplica o que já está visível."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Palestra em nota vs cena sem palavras",
+              "before": "Nota: “Os inimigos atacaram ontem, todos se assustaram, saíram do jantar e correram rapidamente para o porão.”",
+              "after": "Sobre a mesa estão dois pratos de sopa seca e um banquinho virado. Uma trilha molhada se estende da mesa até a escotilha aberta do porão, com um tufo de lenço preso em um laço.",
+              "why": "O próprio jogador lê instantaneamente a pressa e a direção da fuga."
+            }
+          ],
+          "mistakes": [
+            "Duplique uma cena visual óbvia com uma longa descrição no códice."
+          ],
+          "cheatsheet": [
+            "Primeiro, 3 traços de assunto → depois (se necessário) uma breve nota de 2-3 linhas."
+          ],
+          "checklist": [
+            "A sala conta uma micro-história mesmo sem anotações",
+            "Luz e trilhas guiam naturalmente o olhar do jogador"
+          ],
+          "exercise": {
+            "title": "Uma sala sem notas",
+            "prompt": "Descreva uma sala de jogos (150–200 palavras) na qual o conflito entre dois residentes possa ser facilmente resolvido usando 4 objetos."
+          },
+          "quiz": {
+            "question": "Qual é o principal ponto forte da narrativa ambiental?",
+            "options": [
+              "Substitui completamente o som e a música",
+              "O próprio jogador lê a história através de objetos, traços, luz e espaço - sem palestras obrigatórias",
+              "Ele permite que você escreva diários tão longos quanto possível"
+            ],
+            "explanation": "O espaço transmite a história instantaneamente e envolve o jogador como observador e explorador."
+          }
+        },
+        "fir-barks-codex": {
+          "title": "Latidos (réplicas de jato) e código curto",
+          "summary": "Como colocar o máximo de caracteres em 3-6 palavras para combates repetíveis/gritos diários e tornar as entradas da história legíveis.",
+          "coreIdea": {
+            "idea": "Os latidos soam com frequência, o que significa que cada linha deve ser extremamente curta, característica e ter variações para se adequar ao estado do mundo.",
+            "whyThisWay": "O latido curto e expressivo dá vida ao personagem da IA ​​​​e reforça a atmosfera sem prejudicar a jogabilidade.",
+            "whyNotOther": "Se um guarda disser a mesma frase longa a cada 20 segundos, o jogador ficará instantaneamente cansado e perderá a imersão."
+          },
+          "deepExplanation": {
+            "simpleAnalogy": "A casca é como uma pincelada no fundo: você não precisa desenhar todos os cílios, você precisa de uma cor viva e precisa que muda com o clima e a ameaça.",
+            "stepByStep": [
+              "Crie uma grade de gatilhos (idle/alerta/combate/post_combat/rain/low_health).",
+              "Escreva 3 opções diferentes para cada gatilho (até 6 a 8 palavras cada) para evitar repetições enfadonhas.",
+              "Faça um teste de voz: um leitor consegue distinguir o discurso de um veterano do discurso de um recruta sem o nome do orador?"
+            ],
+            "selfDiagnostic": "Imagine que você ouviu seu latido 15 vezes à noite: causa irritação por pretensão ou duração excessiva?",
+            "quickDrill": "Escreva 2 barcaças curtas cada para “mudança calma”, “alarme” e “retorno ao serviço” para o mercenário e para o aprendiz de mago nervoso."
+          },
+          "sections": [
+            {
+              "heading": "O padrão ouro do códice (notas do jogo)",
+              "body": [
+                "O Código é lido com prazer quando cada cartão tem uma voz clara do autor (pedido, reclamação, receita, conta de conserto), 2 a 4 parágrafos curtos e um detalhe específico, e não um parágrafo árido de livro didático."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "label": "Latido sem rosto vs personagem sob condição",
+              "before": "Guarda: \"Ouvi algo. Vou verificar o que está acontecendo aí, talvez seja o inimigo.\"",
+              "after": "IDLE: “As botas estão vazando de novo...” | ALERTA: \"Ei! Quem apagou a tocha? | PÓS-ALERTA: \"Ratos. Assim como os ratos. Talvez…\"",
+              "why": "Cada linha cabe em 2 a 5 palavras, mas imediatamente desenha uma pessoa viva e cansada."
+            }
+          ],
+          "mistakes": [
+            "Escreva apenas uma versão do latido para um gatilho frequente (fadiga instantânea por repetições)."
+          ],
+          "cheatsheet": [
+            "Latido: 2–7 palavras · 3+ variações · depende da IA/estado mundial.",
+            "Código: sempre em nome de um autor vivo no mundo."
+          ],
+          "checklist": [
+            "Para cada gatilho comum, pelo menos 3 opções são escritas",
+            "As respostas dos diferentes arquétipos diferem em ritmo e vocabulário"
+          ],
+          "exercise": {
+            "title": "Pacote Barca",
+            "prompt": "Escreva 2 variantes de latidos para 3 estados (calma, ansiedade, perda de traço) para um personagem brilhante."
+          },
+          "quiz": {
+            "question": "O que é um latido na narrativa do jogo?",
+            "options": [
+              "Vídeo de fundo longo por 10 minutos",
+              "Resposta reativa curta NPC acionada por um estado ou evento de jogo",
+              "Descrição obrigatória de todas as características do item"
+            ],
+            "explanation": "Latidos são gritos e frases situacionais curtas que ligam os estados mecânicos da IA ​​​​ao caráter do personagem."
+          }
+        }
+      }
     }
   },
   "glossary": {
@@ -8992,6 +11105,150 @@
       "definition": "Cópia de venda curta para a capa do livro ou página da loja (100–180 palavras) que apresenta o protagonista, o conflito e o que está em jogo SEM estragar o final.",
       "whyItMatters": "Decide se o leitor abre a página um - trabalhando através de ganchos e intrigas, em vez de resumo do enredo.",
       "example": "Protagonista + perturbação do mundo comum + ameaça central + um dilema agudo na linha final."
+    },
+    "term-diegesis": {
+      "term": "Diegese",
+      "definition": "A totalidade do espaço, do tempo e dos acontecimentos dentro do próprio mundo ficcional em que os personagens vivem.",
+      "whyItMatters": "Ajuda a distinguir entre a voz externa do narrador e as histórias incorporadas dos personagens (composições de quadros, lendas, sonhos).",
+      "example": "Enquadramento do autor extradiegético → história intradiegética do herói ao redor do fogo."
+    },
+    "term-genette-focalization": {
+      "term": "Focalização (três modos Genette)",
+      "definition": "Modo de limitação da informação: responde à questão “quem vê e sente”, independentemente da persona gramatical do narrador.",
+      "whyItMatters": "Elimina “corridas de cabeça” aleatórias e permite dosar com precisão o mistério e a empatia.",
+      "example": "Zero (onisciência), interno (um personagem) e externo (lente da câmera)."
+    },
+    "term-fid": {
+      "term": "Discurso direto impróprio (FID)",
+      "definition": "Narração na 3ª pessoa, que, sem aspas ou palavras introdutórias, adota o vocabulário, a entonação e as perguntas do personagem.",
+      "whyItMatters": "Remove distância e verbos de filtro desnecessários, mesclando a imagem objetiva e a consciência viva do herói.",
+      "example": "“Os convidados, claro, chegaram uma hora antes. E quem perguntou?"
+    },
+    "term-analepsis": {
+      "term": "Analepse (flashback)",
+      "definition": "Um retorno temporário da narrativa a um evento que aconteceu antes do enredo atual.",
+      "whyItMatters": "Permite revelar o motivo ou trauma do herói exatamente quando a pergunta do leitor está madura: “por que ele fez isso?”",
+      "example": "Um breve flashback do incêndio, desencadeado pelo cheiro de queimado na cena real."
+    },
+    "term-prolepsis": {
+      "term": "Prolepse",
+      "definition": "Um breve vislumbre da narrativa adiante, revelando uma consequência futura antes mesmo que os acontecimentos cheguem a ela.",
+      "whyItMatters": "Cria uma pergunta poderosa: “como chegamos a isso?” e dá à cena um toque de inevitabilidade.",
+      "example": "“Ele não sabia então que esta chave abriria sua própria cela.”"
+    },
+    "term-ethos-pathos-logos": {
+      "term": "Ethos, Pathos e Logos",
+      "definition": "Os três pilares da persuasão segundo Aristóteles: confiança no autor (ethos), resposta emocional (pathos) e lógica dos fatos (logos).",
+      "whyItMatters": "Um texto equilibrado convence a mente, a consciência e o sentimento ao mesmo tempo, sem cair na manipulação.",
+      "example": "Experiência prática (ethos) + estatísticas da cidade (logos) + história de uma família (pathos)."
+    },
+    "term-enthymeme": {
+      "term": "Entimema",
+      "definition": "Um silogismo abreviado em que a premissa geral óbvia é omitida e completada pelo leitor de forma independente.",
+      "whyItMatters": "Torna o argumento conciso, enérgico e envolvente.",
+      "example": "“Cortaremos as reuniões de planejamento pela metade, caso contrário a equipe ficará esgotada no verão.”"
+    },
+    "term-toulmin": {
+      "term": "Modelo Toulmin",
+      "definition": "Esboço de um argumento prático em 6 partes: tese, razões, garantia, suporte, qualificação e exceção.",
+      "whyItMatters": "Protege a tese de críticas, mostrando os reais limites de sua aplicabilidade.",
+      "example": "“Em tarefas com especificação técnica clara (reserva), um horário híbrido reduz a rotatividade... A exceção são as equipes de turno.”"
+    },
+    "term-strawman": {
+      "term": "Homem de palha",
+      "definition": "Uma falácia lógica em que a posição do oponente é distorcida ao extremo absurdo para facilitar a refutação.",
+      "whyItMatters": "Destrói a confiança (ethos) no autor de um leitor pensante.",
+      "example": "Reformule as solicitações de horários flexíveis como “uma solicitação para não trabalhar”."
+    },
+    "term-bvt": {
+      "term": "Transtorno benigno (BVT)",
+      "definition": "O mecanismo psicológico do humor: a situação viola simultaneamente a norma habitual e é sentida como segura.",
+      "whyItMatters": "Permite corrigir piadas quebradas com precisão - aumentar o contraste ou ajustar a distância.",
+      "example": "Autoironia sobre a própria estranheza ou sátira gentil da burocracia."
+    },
+    "term-rule-of-three": {
+      "term": "Regra de Três (comédia)",
+      "definition": "Três rítmicos: os dois primeiros elementos constroem um padrão, o terceiro o quebra abruptamente.",
+      "whyItMatters": "Estrutura mínima suficiente para criar e encerrar inesperadamente o suspense.",
+      "example": "“Metas para o ano: aprender japonês, correr uma maratona e finalmente dormir um pouco.”"
+    },
+    "term-comic-irony-timing": {
+      "term": "Tempo de comédia (por página)",
+      "definition": "Controle o ritmo da pausa antes da piada usando uma quebra de parágrafo, um gesto curto ou alterando a duração da frase.",
+      "whyItMatters": "Funciona tanto para comédia (um encontro estranho) quanto para contraste irônico.",
+      "example": "Uma linha curta após uma longa aceleração cria uma pausa e intensifica o golpe."
+    },
+    "term-fair-play": {
+      "term": "Jogo limpo (Fair Play)",
+      "definition": "Contrato de detetive: todas as evidências necessárias para resolver logicamente o enigma são apresentadas ao leitor com antecedência.",
+      "whyItMatters": "Fornece uma sensação de deleite intelectual em vez de trapaça no final.",
+      "example": "Encontre limalhas de latão no Capítulo 2 e explique-as como utensílios domésticos até o final."
+    },
+    "term-clue-camouflage": {
+      "term": "Evidência de camuflagem",
+      "definition": "Esconder um detalhe físico importante no lugar mais visível – dentro de uma discussão emocional ou no meio de uma lista doméstica.",
+      "whyItMatters": "Remove o “destaque” artificial dos detalhes, mantendo a total honestidade do detetive.",
+      "example": "O lenço amarelo está listado como o segundo item entre o casaco e a omoplata infantil."
+    },
+    "term-info-asymmetry": {
+      "term": "Assimetria de informação",
+      "definition": "A diferença na quantidade de conhecimento entre o leitor, o autor e o personagem é a principal válvula entre o mistério e o suspense.",
+      "whyItMatters": "Leitor < O herói dá um enigma; Leitor > O herói dá uma “bomba debaixo da mesa” (suspense).",
+      "example": "Mostre o veneno no copo ao leitor antes que o herói o pegue."
+    },
+    "term-syllabo-tonic": {
+      "term": "Silabotônico",
+      "definition": "Um sistema de versificação que combina um certo número de sílabas e uma alternância regular de posições tônicas e átonas (paradas).",
+      "whyItMatters": "Cria um pulso rítmico reconhecível de verso (iamb, troqueu, dáctilo, anfibrach, anapesto).",
+      "example": "Iâmbico: U— U— U— U—."
+    },
+    "term-caesura": {
+      "term": "Cesura",
+      "definition": "Uma pausa rítmica estável dentro de uma linha poética.",
+      "whyItMatters": "Quebra o passo monótono do medidor e dá um sopro expressivo.",
+      "example": "“É um momento triste! || O encanto dos olhos!"
+    },
+    "term-enjambment": {
+      "term": "Enjambement (transferência)",
+      "definition": "Transferir uma frase sintática inacabada de um verso poético para outro.",
+      "whyItMatters": "Cria aceleração, sensação de quebra e destaca a palavra no início de uma nova linha.",
+      "example": "“Ele deu um passo e congelou na beira onde a onda quebra.”"
+    },
+    "term-assonance": {
+      "term": "Assonância",
+      "definition": "Gravação de som baseada na repetição de sons vocálicos idênticos ou semelhantes em palavras vizinhas.",
+      "whyItMatters": "Define a melodia acústica e o clima da linha (comprimento, opacidade, luz).",
+      "example": "A repetição de “o/u” cria um timbre noturno estrondoso."
+    },
+    "term-alliteration": {
+      "term": "Aliteração",
+      "definition": "Repetição de sons consonantais idênticos ou relacionados em palavras adjacentes (especialmente no início).",
+      "whyItMatters": "Dá à imagem uma textura física - farfalhar, trovão, toque ou impacto.",
+      "example": "\"Uma tempestade está trovejando sobre a cidade.\""
+    },
+    "term-metonymy": {
+      "term": "Metonímia",
+      "definition": "Substituição de um conceito por outro baseado na contiguidade real (autor ↔ livro, sala ↔ pessoas).",
+      "whyItMatters": "Economiza palavras e dá precisão figurativa sem clichês.",
+      "example": "“Todo o salão se levantou”, “Estou lendo Chekhov”."
+    },
+    "term-bottleneck": {
+      "term": "Gargalo (Branch-and-Bottleneck)",
+      "definition": "A arquitetura de um enredo interativo, onde ramificações locais livres convergem para nós comuns, levando em consideração os sinalizadores de decisões anteriores.",
+      "whyItMatters": "Protege o projeto do crescimento exponencial (2^n) enquanto mantém uma sensação de liberdade.",
+      "example": "Três maneiras de entrar na fortaleza convergem na sala do trono com diferentes aliados."
+    },
+    "term-fsm": {
+      "term": "Máquina de estado (FSM)",
+      "definition": "Modelo de estado mundial ou NPC, onde as transições entre os modos (calma/alarme/aliado) são especificadas por gatilhos e sinalizadores claros.",
+      "whyItMatters": "Permite que o mundo se lembre de forma plausível das ações do jogador sem centenas de ramificações duplicadas.",
+      "example": "SE CityAlert=true → o guarda muda a saudação usual para uma busca."
+    },
+    "term-bark": {
+      "term": "Latido",
+      "definition": "Uma resposta reativa curta NPC (geralmente de 2 a 7 palavras) desencadeada por um evento de jogo ou estado mundial.",
+      "whyItMatters": "Dá vida aos personagens de forma dinâmica, sem interromper o jogo.",
+      "example": "\"Ei! Quem apagou a tocha? / “As botas estão vazando de novo...”"
     }
   },
   "assessments": {
@@ -9285,6 +11542,168 @@
         "\"Uma mensagem ilumina a tela do telefone: 'Ele já está aqui'.\""
       ],
       "explanation": "Uma câmera não pode fotografar memórias internas ou “arrependimentos” abstratos – em um roteiro, tudo deve ser traduzido em ação visível, som e diálogo."
+    },
+    "diag-m19-focalization": {
+      "topicLabel": "Pureza de focalização",
+      "question": "Em qual frase é permitido um “salto de cabeça” dentro de uma focalização interna do herói A?",
+      "options": [
+        "“A viu B cerrar os punhos e se virar para a janela.”",
+        "“A tinha certeza de que havia vencido a discussão, mas B já havia decidido secretamente deixar o time amanhã de manhã.”",
+        "“B respondeu secamente e colocou as chaves sobre a mesa.”",
+        "“A voz de um pensamento B parecia muito monótona.”"
+      ],
+      "explanation": "A focalização interna A proíbe a comunicação direta de pensamentos secretos a B - eles só podem ser adivinhados por sinais externos."
+    },
+    "diag-m19-fid": {
+      "topicLabel": "Discurso indevidamente direto",
+      "question": "Qual frase é um puro exemplo de discurso indevidamente direto (FID)?",
+      "options": [
+        "“Ele pensou: ‘Estou tão cansado dessas reuniões!’”",
+        "“Ele achou que estava realmente cansado das reuniões.”",
+        "\"Outra reunião. Bem, é claro, sem uma conversa de duas horas sobre a cor das pastas, o escritório certamente entrará em colapso.\"",
+        "“O chefe anunciou o início da reunião.”"
+      ],
+      "explanation": "FID remove as palavras introdutórias e aspas, transmitindo completamente a ironia e a entonação do personagem dentro da 3ª pessoa."
+    },
+    "diag-m20-toulmin": {
+      "topicLabel": "Modelo Toulmin: reserva e exceção",
+      "question": "Por que acrescentam Qualificador e Refutação ao modelo de argumentação de Toulmin?",
+      "options": [
+        "Para tornar o texto menos claro e longo",
+        "Delinear honestamente os limites de aplicabilidade da tese e fechar antecipadamente as objeções óbvias do crítico",
+        "Para rejeitar completamente as evidências"
+      ],
+      "explanation": "A isenção de responsabilidade e as exceções constroem credibilidade (ethos) e protegem a tese de uma fácil refutação por contra-exemplo."
+    },
+    "diag-m20-fallacy": {
+      "topicLabel": "Erro post hoc",
+      "question": "“Depois de substituir a placa, a receita da loja aumentou, o que significa que a nova placa definitivamente dobrou as vendas.” Que erro é esse?",
+      "options": [
+        "Anapesto",
+        "Post hoc ergo propter hoc (depois significa como resultado)",
+        "Sinédoque"
+      ],
+      "explanation": "A sequência no tempo não prova, por si só, a causalidade - a temporada, os descontos ou a publicidade podem ter influenciado."
+    },
+    "diag-m21-bvt": {
+      "topicLabel": "Por que a piada não funcionou",
+      "question": "A cena da comédia acabou sendo absolutamente branda e nem me fez sorrir. O que provavelmente está quebrado de acordo com o modelo BVT?",
+      "options": [
+        "Existem poucos pontos de exclamação no texto",
+        "Não há violação tangível da norma ou quebra de expectativas - tudo é muito correto e previsível",
+        "A descrição do tempo não é longa o suficiente"
+      ],
+      "explanation": "Segurança total sem violar as expectativas é percebida como uma afirmação chata e comum."
+    },
+    "diag-m21-rule3": {
+      "topicLabel": "Posição da linha de perfuração",
+      "question": "Qual versão da regra de três é sintaticamente mais precisa?",
+      "options": [
+        "“Suas coisas favoritas são dormir até o almoço, ler livros e viajar.”",
+        "“Suas atividades favoritas são viajar, ler os clássicos e dormir tranquilo até a hora do almoço.”",
+        "“Ele gosta de dormir até o almoço porque está cansado e gosta de viajar e ler.”"
+      ],
+      "explanation": "Dois pontos “corretos” formam uma expectativa, e o terceiro inesperado é colocado bem no final, antes do ponto."
+    },
+    "diag-m22-fairplay": {
+      "topicLabel": "Contrato de Fair Play",
+      "question": "Qual final de detetive segue fielmente o princípio Fair Play?",
+      "options": [
+        "O perpetrador é o irmão nunca mencionado da vítima.",
+        "A solução é baseada em 3 detalhes físicos que surgiram anteriormente em cenas cotidianas e foram mal interpretados pelo herói",
+        "Detetive adivinha o assassino graças a um sonho profético"
+      ],
+      "explanation": "Todos os fatos necessários são apresentados com antecedência - o leitor tem chances iguais de completar o quebra-cabeça."
+    },
+    "diag-m22-suspense": {
+      "topicLabel": "Fórmula de Hitchcock",
+      "question": "O que distingue o suspense da surpresa momentânea?",
+      "options": [
+        "Ausência total de conflito",
+        "Uma ameaça revelada antecipadamente ao leitor, da qual o herói ainda não conhece.",
+        "Final oculto sem uma única pista"
+      ],
+      "explanation": "A vantagem informacional do leitor mantém a tensão até o momento do confronto."
+    },
+    "diag-m23-meter": {
+      "topicLabel": "Dimensionamento",
+      "question": "Qual métrica poética corresponde ao padrão de acentuação U - U - U - (ênfase a cada 2ª sílaba)?",
+      "options": [
+        "Troqueu",
+        "Iâmbico",
+        "Dáctilo"
+      ],
+      "explanation": "Iâmbico é um pé de duas sílabas com ênfase na segunda sílaba (U -)."
+    },
+    "diag-m23-enjambment": {
+      "topicLabel": "Função de enjambamento",
+      "question": "Que efeito geralmente proporciona um enjambment significativo (mover uma frase para uma nova linha)?",
+      "options": [
+        "Interrompe completamente o ritmo e faz o leitor dormir",
+        "Acelera o movimento e coloca ênfase semântica em uma palavra após uma quebra de linha",
+        "Substitui a rima ao longo do poema"
+      ],
+      "explanation": "Uma quebra de linha cria uma pequena pausa e acrescenta peso à palavra transferida."
+    },
+    "diag-m24-series": {
+      "topicLabel": "O final do primeiro volume da série",
+      "question": "Qual a melhor forma de concluir o primeiro volume de uma série de livros?",
+      "options": [
+        "Interromper a ação no meio de uma batalha climática sem resultado",
+        "Encerrar completamente o conflito principal do volume e abrir a questão do segundo volume como sua consequência direta",
+        "Deixe todas as histórias abertas"
+      ],
+      "explanation": "O leitor gosta muito do primeiro livro e fica motivado para acompanhar a sequência."
+    },
+    "diag-m24-adapt": {
+      "topicLabel": "Trazendo a prosa para a tela",
+      "question": "O que você deve fazer com um parágrafo complexo dos pensamentos íntimos de um personagem ao adaptá-lo para um roteiro de filme?",
+      "options": [
+        "Insira-o inteiramente na observação em itálico",
+        "Traduzir a essência de um sentimento em uma ação visível, pausa, contraste de objetos ou som",
+        "Substitua um parágrafo por uma página em branco"
+      ],
+      "explanation": "O cinema expressa a vida interior através de imagens visíveis e audíveis."
+    },
+    "diag-fdt-doubleplot": {
+      "topicLabel": "Montagem de detetive",
+      "question": "Por que, em uma história de detetive, você deve descrever separadamente a trama oculta do crime, minuto a minuto?",
+      "options": [
+        "Para inseri-lo inteiramente no primeiro capítulo",
+        "Eliminar lacunas no álibi e colocar com precisão vestígios honestos na trama da investigação",
+        "Para aumentar o comprimento do manuscrito"
+      ],
+      "explanation": "Uma cronologia sólida do crime garante que as provas sigam um caminho justo e consistente."
+    },
+    "diag-fdt-interrogation": {
+      "topicLabel": "Interrogatório ao vivo",
+      "question": "Por que uma cena de interrogatório parece monótona quando o detetive pergunta e a testemunha responde obedientemente ponto por ponto?",
+      "options": [
+        "Não há uma descrição longa o suficiente das paredes do escritório",
+        "Não há conflito de objetivos: o suspeito não defende a sua versão e não toma a iniciativa",
+        "Há poucos pontos de exclamação na cena"
+      ],
+      "explanation": "Um verdadeiro interrogatório é um duelo de objetivos com detalhes omitidos e uma mudança de iniciativa."
+    },
+    "diag-fir-bottleneck": {
+      "topicLabel": "Estrutura da missão",
+      "question": "Como dar ao jogador a sensação de escolha real em uma grande missão RPG sem escrever 1000 finais?",
+      "options": [
+        "Faça com que todas as opções de resposta sejam iguais em termos de consequências",
+        "Use o modelo de “ramos e gargalos”, lembrando escolhas passadas com sinalizadores e refletindo-as em nós comuns",
+        "Remova completamente todas as caixas de diálogo"
+      ],
+      "explanation": "A convergência de ramificações levando em consideração o estado acumulado mantém a reatividade e o volume gerenciável do script."
+    },
+    "diag-fir-env": {
+      "topicLabel": "Contação de histórias por ambiente",
+      "question": "Qual opção ilustra melhor a narrativa ambiental?",
+      "options": [
+        "Enciclopédia longa e obrigatória de 5 páginas antes de entrar na sala",
+        "Duas placas intocadas, uma cadeira virada e uma trilha molhada até uma escotilha aberta no porão",
+        "Placa “Uma terrível batalha aconteceu aqui”"
+      ],
+      "explanation": "Traços físicos no espaço formam instantaneamente uma história sem uma única palavra."
     }
   },
   "practices": {
@@ -10442,6 +12861,408 @@
           ],
           "after": "",
           "explanation": "Um detalhe visual frágil transmite a passagem do tempo sem clichês."
+        }
+      }
+    },
+    "prac-spot-headhop": {
+      "title": "Capte corridas de cabeça e distúrbios de focalização",
+      "skillLabel": "Focalização",
+      "instruction": "Marque todos os fragmentos que violam a focalização interna do personagem principal Oleg. Não anote observações puras.",
+      "summaryRule": "Dentro de uma cena com focalização interna, vemos o mundo apenas através dos olhos de um personagem - os pensamentos de outras pessoas são acessíveis apenas através de gestos e palavras.",
+      "segments": {
+        "s1": {
+          "text": "Oleg entregou a pasta por cima da mesa."
+        },
+        "s2": {
+          "text": "O inspetor decidiu secretamente que demitiria Oleg amanhã.",
+          "reason": "A ótica de Oleg está danificada: ele não consegue ler as decisões secretas do inspetor.",
+          "fix": "O inspetor nem sequer abriu a pasta e olhou cansado para o relógio."
+        },
+        "s3": {
+          "text": "Um bonde molhado fazia barulho do lado de fora da janela."
+        },
+        "s4": {
+          "text": "As próprias bochechas de Oleg ficaram pálidas e suas pupilas se estreitaram.",
+          "reason": "O herói não consegue ver a cor de suas bochechas e o tamanho de suas pupilas sem um espelho.",
+          "fix": "Houve um golpe nas têmporas e a palma da mão involuntariamente alcançou a gola."
+        },
+        "s5": {
+          "text": "A manivela clicou duas vezes, como se estivesse contando os segundos."
+        },
+        "s6": {
+          "text": "A secretária atrás da porta achou que ela não deveria ter ficado hoje.",
+          "reason": "Salto involuntário na consciência do terceiro personagem atrás da parede.",
+          "fix": "Do lado de fora da porta, uma cadeira rangeu e um molho de chaves tilintou."
+        }
+      }
+    },
+    "prac-spot-fallacies": {
+      "title": "Encontre erros lógicos e sofismas na nota",
+      "skillLabel": "Retórica e Lógica",
+      "instruction": "Marque as passagens que contêm um erro lógico (falso dilema, espantalho, post hoc). Não toque nas teses corretas.",
+      "summaryRule": "Um argumento sólido evita caricaturas, falácias do tipo tudo ou nada e inferências de causalidade baseadas apenas em datas coincidentes.",
+      "segments": {
+        "s1": {
+          "text": "No último trimestre, a empresa reduziu o excesso de agendamento em 30%."
+        },
+        "s2": {
+          "text": "Os críticos de reuniões longas simplesmente querem que os funcionários não se comuniquem e inviabilizem todos os projetos.",
+          "reason": "Homem de Palha: Uma proposta razoável levada ao extremo ridículo.",
+          "fix": "Os oponentes temem uma perda de coordenação entre os departamentos."
+        },
+        "s3": {
+          "text": "Ou nos reunimos durante três horas todos os dias ou o negócio fechará completamente.",
+          "reason": "Falso dilema: todas as soluções intermediárias são rejeitadas artificialmente.",
+          "fix": "Um híbrido é possível: stand-ups curtos e resumos escritos."
+        },
+        "s4": {
+          "text": "Para tarefas complexas, a equipe mudou para um formato de discussão escrita."
+        },
+        "s5": {
+          "text": "Pintamos as paredes de verde e no mesmo mês as vendas aumentaram - o que significa que a cor garante lucro.",
+          "reason": "Erro post hoc: o evento B ocorreu após A, mas o mecanismo da conexão não foi comprovado.",
+          "fix": "O crescimento coincidiu com reformas e lançamento sazonal de uma nova linha."
+        }
+      }
+    },
+    "prac-spot-clue-leaks": {
+      "title": "Remova o destaque das evidências em uma cena de detetive",
+      "skillLabel": "Disfarçando evidências",
+      "instruction": "Observe frases que gritam desajeitadamente ao leitor “atenção, isso é evidência!” ou violar o fair play.",
+      "summaryRule": "As pistas funcionam melhor sem as palavras indicadoras \"estranho/suspeito/sinistro\" - esconda-as no fluxo natural da cena.",
+      "segments": {
+        "s1": {
+          "text": "O corredor cheirava a lã molhada e agulhas de pinheiro."
+        },
+        "s2": {
+          "text": "O detetive percebeu imediatamente quem era o assassino, mas decidiu não contar a ninguém ainda.",
+          "reason": "Violação do fair play na focalização interna.",
+          "fix": "O detetive deixou o recibo de lado: ainda não havia um minuto em sua cabeça."
+        },
+        "s3": {
+          "text": "O casaco do proprietário e um guarda-chuva azul estavam pendurados em um cabide."
+        },
+        "s4": {
+          "text": "Na beirada da mesa havia um bilhete amarelo muito estranho e extremamente suspeito.",
+          "reason": "A iluminação artificial revela a importância das evidências com antecedência.",
+          "fix": "Ao lado dos óculos havia uma passagem de trem antiga e um recibo da farmácia."
+        },
+        "s5": {
+          "text": "Aliás, o leitor deve se lembrar dessa marca molhada na soleira!",
+          "reason": "A intervenção direta do autor quebra a ilusão da história.",
+          "fix": "Uma fina faixa de água derretida brilhava na soleira."
+        }
+      }
+    },
+    "prac-seq-toulmin": {
+      "title": "Monte um argumento usando o modelo Toulmin",
+      "skillLabel": "Modelo Toulmin",
+      "instruction": "Coloque os elementos em uma ordem lógica: Tese → Fundamentos → Ponte (Mandado) → Cláusula → Exceção.",
+      "summaryRule": "A sequência clara do modelo de Toulmin permite ao leitor testar a força do argumento passo a passo.",
+      "items": {
+        "t1": {
+          "text": "Tese: A biblioteca deve estender o horário noturno durante a semana.",
+          "explanation": "Vamos começar com uma declaração clara."
+        },
+        "t2": {
+          "text": "Motivos: uma pesquisa mostrou que 4 em cada 5 leitores chegam depois das 18h.",
+          "explanation": "Os dados confirmam a demanda real."
+        },
+        "t3": {
+          "text": "Ponte: O horário de funcionamento de um serviço público deve coincidir com o horário do seu público.",
+          "explanation": "A regra conecta os dados à tese."
+        },
+        "t4": {
+          "text": "Disclaimer: estamos falando de agências centrais com fluxo constante de visitantes.",
+          "explanation": "Esclarece os limites de aplicabilidade."
+        },
+        "t5": {
+          "text": "Exceção: se não houver transporte noturno na região, a prorrogação não terá retorno.",
+          "explanation": "Nomeia honestamente a condição em que a tese não funcionará."
+        }
+      }
+    },
+    "prac-seq-reverse-mystery": {
+      "title": "Procedimento para projetar um detetive honesto",
+      "skillLabel": "O enredo da investigação",
+      "instruction": "Organize as etapas do planejamento de uma história de detetive, desde a primeira etapa até a final.",
+      "summaryRule": "A história policial parte da dura verdade do passado de volta aos rastros e só então à ordem das descobertas do leitor.",
+      "items": {
+        "m1": {
+          "text": "Anote a cronologia real do crime (quem, porquê, como, quando).",
+          "explanation": "O fundamento da verdade elimina lacunas lógicas."
+        },
+        "m2": {
+          "text": "Encontre uma falha no plano do criminoso e nos vestígios físicos resultantes.",
+          "explanation": "As evidências vêm de ações reais."
+        },
+        "m3": {
+          "text": "Invente segredos pessoais para os suspeitos criarem pistas falsas e honestas.",
+          "explanation": "Versões falsas recebem a verdade da vida."
+        },
+        "m4": {
+          "text": "Organize a ordem das descobertas do detetive, desde uma pista fraca até um fato decisivo.",
+          "explanation": "Aumenta o suspense sem spoilers."
+        },
+        "m5": {
+          "text": "Adicione um cronômetro orgânico e uma cena de revelação com o preço da verdade.",
+          "explanation": "Carrega o final com tensão e significado."
+        }
+      }
+    },
+    "prac-seq-rpg-quest": {
+      "title": "Monte uma missão de acordo com o esquema “ramos e gargalo”",
+      "skillLabel": "Projeto de missão",
+      "instruction": "Organize nós de missão interativos desde a entrada até o resultado reativo.",
+      "summaryRule": "Primeiro, um objetivo claro → caminhos claros → sinalizar entrada → ponto de convergência com consequência reativa.",
+      "items": {
+        "q1": {
+          "text": "Declaração do problema: o jogador descobre que precisa chegar ao arquivo da prefeitura antes do amanhecer.",
+          "explanation": "Um objetivo inicial claro."
+        },
+        "q2": {
+          "text": "Uma bifurcação nas abordagens: suborne o balconista, negocie com a patrulha ou rasteje pelos telhados.",
+          "explanation": "Verdadeira liberdade de estilo de jogo."
+        },
+        "q3": {
+          "text": "Corrigindo o sinalizador de status: escreva `EntryMethod` e `GuardAlerted`.",
+          "explanation": "O estado está guardado para a memória do mundo."
+        },
+        "q4": {
+          "text": "Gargalo: todos os caminhos convergem na própria sala de arquivo, perto do cofre trancado.",
+          "explanation": "Evita que o número de ramificações 2^n exploda."
+        },
+        "q5": {
+          "text": "Consequência Reativa: O guarda ou aliado reage de acordo com as bandeiras armazenadas.",
+          "explanation": "O jogador sente o peso da sua escolha."
+        }
+      }
+    },
+    "prac-cls-focalization": {
+      "title": "Classifique os fragmentos por tipo de focalização",
+      "skillLabel": "Narratologia",
+      "instruction": "Determine para cada passagem: zero (onisciente), focalização interna ou externa.",
+      "summaryRule": "Zero sabe mais do que ninguém; o interior mantém uma consciência; a externa funciona como uma câmera imparcial.",
+      "categories": {
+        "zero": {
+          "label": "Zero (onisciente)",
+          "description": "Conhece os segredos de vários heróis e do futuro"
+        },
+        "internal": {
+          "label": "Interno",
+          "description": "Limitado à percepção de um personagem"
+        },
+        "external": {
+          "label": "Externo (câmera)",
+          "description": "Apenas ações, posturas e palavras visíveis"
+        }
+      },
+      "items": {
+        "i1": {
+          "text": "Nenhum dos três presentes à mesa suspeitava que a ponte seria fechada à noite e a carta já estava queimada.",
+          "explanation": "O narrador sabe mais do que todos os outros presentes."
+        },
+        "i2": {
+          "text": "Ele colocou a moeda no balcão, colocou o chapéu e saiu sem olhar para trás.",
+          "explanation": "Fixação estritamente externa de ações sem acesso aos pensamentos."
+        },
+        "i3": {
+          "text": "Os convidados, é claro, estavam atrasados ​​– e pelo menos alguém teria ligado para avisá-los.",
+          "explanation": "Avaliação e irritação de um personagem focal."
+        },
+        "i4": {
+          "text": "Os dois irmãos mentiram: o mais velho escondeu a dívida, o mais novo - uma passagem para o trem da manhã.",
+          "explanation": "Acesso direto a duas mentes ocultas ao mesmo tempo."
+        }
+      }
+    },
+    "prac-cls-prosody": {
+      "title": "Determine a técnica de gravação de som e ritmo",
+      "skillLabel": "Poética e escrita sonora",
+      "instruction": "Combine cada linha com o dispositivo principal: aliteração, assonância ou enjambment.",
+      "summaryRule": "A aliteração repete consoantes, a assonância repete vogais, o enjambment leva o pensamento até o final do verso.",
+      "categories": {
+        "allit": {
+          "label": "Aliteração",
+          "description": "Consoantes repetidas"
+        },
+        "asson": {
+          "label": "Assonância",
+          "description": "Repetindo sons de vogais"
+        },
+        "enjamb": {
+          "label": "Enjambement",
+          "description": "Mover uma frase para uma nova linha"
+        }
+      },
+      "items": {
+        "p1": {
+          "text": "Uma tempestade troveja sobre a cidade cinzenta.",
+          "explanation": "Repetição de consoantes duras “g/r”."
+        },
+        "p2": {
+          "text": "Piscina escura, frio sonolento.",
+          "explanation": "Repetição espessa de “o” acentuado e átono."
+        },
+        "p3": {
+          "text": "Ele abre a porta e vê apenas uma folha amarela na soleira.",
+          "explanation": "A preposição \"on\" transporta sintaxe através de uma quebra de linha."
+        },
+        "p4": {
+          "text": "Os juncos secos sussurram baixinho.",
+          "explanation": "As consoantes sibilantes “sh/s” imitam o farfalhar."
+        }
+      }
+    },
+    "prac-cls-game-narrative": {
+      "title": "Defina uma ferramenta narrativa de jogo",
+      "skillLabel": "Cenário de jogo",
+      "instruction": "Divida os exemplos em três categorias: Latido, Bandeira de Status (FSM) e Contação de Histórias Ambientais.",
+      "summaryRule": "Um bom jogo distribui a história pelo espaço, variáveis ​​de estado e pistas reativas curtas.",
+      "categories": {
+        "bark": {
+          "label": "Barca",
+          "description": "Frase de reação curta NPC"
+        },
+        "fsm": {
+          "label": "Sinalizador de status (FSM)",
+          "description": "Condição/variável da memória mundial"
+        },
+        "env": {
+          "label": "Contação de histórias por ambiente",
+          "description": "Detalhe no espaço sem texto"
+        }
+      },
+      "items": {
+        "g1": {
+          "text": "\"Ei! Quem apagou a tocha?",
+          "explanation": "Reação de combate curta NPC."
+        },
+        "g2": {
+          "text": "IF SavedCaptain == true THEN unlock_side_gate",
+          "explanation": "Variável de estado mundial e condição de transição."
+        },
+        "g3": {
+          "text": "Uma caneca inacabada, uma cadeira virada e arranhões na escotilha.",
+          "explanation": "Os próprios objetos contam a história da fuga."
+        },
+        "g4": {
+          "text": "“Está chovendo de novo... ainda faltam duas horas para o turno.”",
+          "explanation": "Barca doméstica atmosférica."
+        }
+      }
+    },
+    "prac-rw-rule-of-three": {
+      "title": "Traga a regra de três para uma piada limpa",
+      "skillLabel": "Regra de três",
+      "instruction": "Escolha um final que definitivamente quebre o padrão e coloque a piada logo antes do ponto final.",
+      "summaryRule": "O terceiro ponto deve mudar o plano do significado, mantendo a brevidade e sem acrescentar explicações desnecessárias.",
+      "slots": {
+        "sl1": {
+          "before": "Ele prometeu três coisas à equipe: liberdade de decisão, aumento salarial e",
+          "options": [
+            "oportunidade de se desenvolver profissionalmente em uma equipe amigável",
+            "menos reuniões de planejamento inúteis porque estamos cansados ​​delas",
+            "o direito de não atender chamadas, que pode ser substituída por carta."
+          ],
+          "after": "",
+          "explanation": "Duas promessas barulhentas terminam com um colapso diário nítido e reconhecível, sem cauda extra."
+        },
+        "sl2": {
+          "before": "Para umas férias ideais ela precisa do mar, do silêncio e",
+          "options": [
+            "agradável brisa marítima ao pôr do sol",
+            "bate-papo de trabalho desativado.",
+            "algum tempo livre para você, como sempre"
+          ],
+          "after": "",
+          "explanation": "Um toque curto e específico de “bate-papo fora do trabalho” fecha os três perfeitamente."
+        },
+        "sl3": {
+          "before": "O gato respeita três regras dentro de casa: uma tigela, um cobertor quentinho e",
+          "options": [
+            "o direito de dormir no teclado durante um prazo.",
+            "cuidado de seus donos",
+            "própria rotina diária que todo mundo conhece"
+          ],
+          "after": "",
+          "explanation": "A transição de hábitos fofos para uma arrogância precisa e reconhecível cria um sorriso."
+        }
+      }
+    },
+    "prac-rw-fid-rewrite": {
+      "title": "Traduza a paráfrase em discurso direto (FID)",
+      "skillLabel": "NPR (FID)",
+      "instruction": "Escolha a opção que melhor transmite a voz ao vivo do personagem na terceira pessoa, sem o “ele pensou”.",
+      "summaryRule": "FID mantém a 3ª pessoa, mas remove os filtros “pensamento/sentido”, deixando a entonação do herói entrar no texto.",
+      "slots": {
+        "sl1": {
+          "before": "Em vez de “ele achou que o terno não lhe servia bem e era caro”:",
+          "options": [
+            "Ele pensou: essa jaqueta é muito cara e mal feita.",
+            "A jaqueta era justa nos ombros e custava tanto quanto uma bicicleta decente. E é para isso que serve todo o circo?",
+            "Ele estava vestindo um terno caro e desconfortável."
+          ],
+          "after": "",
+          "explanation": "Uma comparação viva e uma pergunta retórica são ouvidas na voz do herói sem um único “pensamento”."
+        },
+        "sl2": {
+          "before": "Em vez de “ela sentiu que a amiga estava se exibindo de novo”:",
+          "options": [
+            "Claro, Lena tem um marido ideal, e o mar é azul – muito menos para meros mortais.",
+            "Ela se sentiu um pouco irritada com as histórias da amiga.",
+            "Uma amiga falou detalhadamente sobre suas férias."
+          ],
+          "after": "",
+          "explanation": "A ironia oculta penetra direto na linha do autor - puro FID."
+        },
+        "sl3": {
+          "before": "Em vez de “ele percebeu que havia perdido a passagem de trem”:",
+          "options": [
+            "Ele percebeu o fato de não ter documento de viagem.",
+            "O bolso estava vazio. Mas em dez minutos a plataforma fechará.",
+            "Ele achou que a passagem devia ter caído em casa."
+          ],
+          "after": "",
+          "explanation": "Um soco curto e uma pergunta interna criam uma presença instantânea na cabeça do herói."
+        }
+      }
+    },
+    "prac-rw-adaptation": {
+      "title": "Traduza a prosa interna para o idioma da tela",
+      "skillLabel": "Adaptação de mídia",
+      "instruction": "Escolha um roteiro que transmita a mesma emoção apenas por meio de ação e som visíveis.",
+      "summaryRule": "A câmera não captura pensamentos – o sentimento abstrato é substituído por gestos, contrastes ou sons precisos.",
+      "slots": {
+        "sl1": {
+          "before": "Em vez de “Mark finalmente perdoou seu pai, mas ficou um gosto residual”:",
+          "options": [
+            "Mark pensa que perdoa o pai, embora o ressentimento ainda esteja vivo.",
+            "Mark abraça o pai, mas na saída não tira do bolso a chave velha com um estalo.",
+            "Mark sente emoções confusas e tristeza."
+          ],
+          "after": "",
+          "explanation": "O contraste entre o abraço e a chave escondida é lido instantaneamente pela câmera."
+        },
+        "sl2": {
+          "before": "Em vez de “Ninguém na casa está feliz há muito tempo”:",
+          "options": [
+            "Fotos de família empoeiradas estão penduradas na parede; a única faixa transparente é onde o quadro maior foi removido.",
+            "A narração explica que a família se separou há muitos anos.",
+            "A sala parece muito triste e vazia."
+          ],
+          "after": "",
+          "explanation": "O traço do quadro removido fala do intervalo sem uma única palavra do locutor."
+        },
+        "sl3": {
+          "before": "Em vez de “Ela estava com muito medo de se atrasar para a apresentação”:",
+          "options": [
+            "Ela sente extrema ansiedade e medo de se atrasar.",
+            "Ela verifica o fecho pela terceira vez e aciona o cronômetro na tela do telefone.",
+            "Ela decide que precisa se apressar."
+          ],
+          "after": "",
+          "explanation": "A ação nervosa repetitiva mostra a ansiedade com mais precisão do que um adjetivo."
         }
       }
     }

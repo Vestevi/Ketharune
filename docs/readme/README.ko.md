@@ -4,11 +4,11 @@
 
 ![Ketharune](../../public/Ketharune%20icon.png)
 
-Ketharune은 작가, 시나리오 작가, 연구원, 월드 빌더를 위한 로컬 최초의 데스크탑 및 모바일 작업 공간입니다.
+Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로컬 우선 데스크톱 및 모바일 작업 공간입니다.
 
 모든 프로젝트, 설정 및 오디오 파일은 컴퓨터나 휴대폰에만 엄격하게 보관됩니다. 클라우드도, 구독도, 원격 측정도 없습니다.
 
-버전: **v0.1.0** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
+버전: **v0.1.5** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
 
 ## 안에 무엇이 들어있나요?
 
@@ -19,15 +19,18 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드 빌더를 위한 로
 - **타임라인** — 템플릿을 사용한 이벤트 연대기 및 스토리 구성(3막 구조, 영웅의 여정, Kishōtenketsu).
 - **연구** — 인용 형식(GOST, APA, MLA, Chicago, BibTeX)이 포함된 문자, 위치, 항목, 출처 및 메모의 데이터베이스입니다.
 - **마인드 맵** — 색상, 실행 취소/다시 실행 내역 및 내보내기가 포함된 연관 아이디어 맵입니다.
-- **2D/3D 지식 그래프** — 수천 개의 노드에 대한 고속 그래프(공간 해시 그리드), 가져온 좌표를 유지하는 기본 사용자 정의 레이아웃(`.md` YAML, `.canvas`, JSON), 전용 다중 행성 시스템(무제한 행성 및 고리, 사전 설정, 폴더/문서 행성 코어, 노드별 영역 할당), 클러스터링, 힘, 방사형 및 계층적 레이아웃, 선택 윤곽 상자 선택 (`Shift + Drag`), 실행 취소/다시 실행을 통한 그룹 드래그, 방향 화살표, 3D 카메라 사전 설정, 3D 마우스 드래그 반전 토글, PageRank, 중심성 측정항목, 최단 경로 및 SVG/PNG/JSON 내보내기.
+- **범용 파일 및 표시되는 확장자** — 양방향 자동 감지(형식을 선택하면 품질 및 범용 호환성을 위한 최적의 확장자가 자동 선택되고 확장자를 선택/입력하면 해당 형식이 자동 감지됨) 및 정품 사양에 맞는 바이너리 스타터(`.docx`, `.xlsx`, `.pptx`, `.odt`, `.epub`, `.pdf`, `.png`, `.jpg`, `.webp`, `.gif`, `.bmp`, `.ico`, `.wav`, `.mp3`, `.mp4`, `.zip`, `.sqlite`). **Ketharune 내부의 모든 파일 읽기**: 이미지/SVG(확대/축소 및 회전), 오디오/비디오(속도 제어), PDF, Office 및 E-Book(`.docx`/`.odt`/`.pptx`/`.epub`/`.fb2`/`.rtf`), 스프레드시트(`.xlsx`/`.ods`), SQLite 데이터베이스, 아카이브(`.zip`/`.jar`/`.apk`/`.cbz`), 글꼴(실시간 표본 미리보기), 코드/JSON/CSV/HTML, UTF-8 텍스트/매직 바이트 서명/16진수 및 ASCII 덤프/알 수 없는 임의 바이너리에 대한 인쇄 가능한 문자열. 표시되는 확장은 OS 드래그 앤 드롭 가져오기를 통해 바인더, 탭, 편집기, 코르크보드, 개요 및 검사기 전반에 걸쳐 깔끔하게 표시됩니다.
+- **2D/3D 지식 그래프** — 수천 개의 노드에 대한 고속 그래프(공간 해시 그리드), **Vault 모드 대 전체 Ketharune 모드** 토글(가져온 Markdown-vault 링크 의미 및 좌표 유지), Hand/Pan 도구(`H`, `Space`, `Alt+Drag` 또는 오른쪽 드래그) 실수로 노드를 드래그하지 않도록 함, 구조적 종속성 계층 역할이 있는 중복되지 않는 2D 레이아웃 (`Root / Hub / Bridge / Branch / Leaf / Isolated`) 및 링/계층/클러스터 배경, 전용 다중 행성 시스템(무제한 행성 및 고리, 사전 설정, 폴더/문서 행성 코어, 노드별 영역 할당), 클러스터링, 힘, 방사형 및 계층적 레이아웃, 선택 윤곽 상자 선택(`Shift + Drag`), 실행 취소/다시 실행을 통한 그룹 드래그, 방향 화살표, 3D 카메라 사전 설정, 3D 마우스 드래그 반전 토글, PageRank, 중심성 측정항목, 최단 경로 및 SVG/PNG/JSON 내보내기.
 - **데이터베이스 및 SQL** — 내장된 SQLite 3, 시각적 스키마 디자이너, SQL 쿼리 콘솔, 4개의 보기(`Table`, `Kanban`, `Cards`, `Summary`), 필터, 정렬 및 CSV 내보내기.
 - **분석** — 가독성 점수, 텍스트 복잡성, 대화 비율, 반복, 속도, 쓰기 세션 통계 및 연속.
-- **Writing Academy** — 맞춤형 코스 작성기(역할, 형식, 깊이): 모듈 30개, 강의 138개, 용어집 61개, 목표 교정이 포함된 퀴즈 및 시험 26개, 즉각적인 로컬 채점이 포함된 실습 32개. 기본적으로 홈 화면에서 액세스할 수 있으며 프로젝트 내에서 선택적인 토글을 사용할 수 있습니다.
+- **대화형 앱 튜토리얼** — Ketharune의 모든 기능을 다루는 실시간 TOC 검색이 포함된 9개 모듈에 걸쳐 내장된 39단계 가이드입니다.
+- **Writing Academy** — 맞춤형 코스 작성기(역할, 형식, 깊이): 모듈 38개(코어 24개 + 형식 14개), 강의 170개, 용어집 용어 85개, 큐레이트된 퀴즈 질문 42개(목표 수정이 포함된 동적 용어 시험 포함), 즉각적인 로컬 결정론적 채점이 가능한 실습 44개. 기본적으로 홈 화면에서 액세스할 수 있으며 프로젝트 내에서 선택적인 토글을 사용할 수 있습니다.
 - **음악 및 주변 플레이어** — Lofi 힙합 재생 목록(트랙 50개), 10분 길이의 주변 녹음 3개(비, 카페, 벽난로), 딥 포커스 노이즈 및 타자기 소리가 번들로 제공됩니다. 자신만의 음악(MP3, WAV, OGG, FLAC, M4A), 즐겨찾기, 사용자 정의 재생 목록, 다음 재생 목록, ±10초 탐색, 3밴드 EQ 사전 설정, 페이드 아웃 기능이 있는 절전 타이머, 볼륨 비율 및 드래그 가능한 부동 창을 업로드하세요.
 - **로컬 AI 공동 작성자(선택 사항)** — 로컬 Ollama(시작 시 자동 감지), LM Studio, OpenAI, OpenRouter, Groq 또는 모든 OpenAI 호환 API에 연결됩니다. 모델로 전송된 프로젝트 컨텍스트를 수동으로 보고 편집할 수 있습니다.
 
 ## 모양 및 글꼴
 
+- **전체 액체 유리 UI 모드** — 조정 가능한 깊이/흐림(25~100%), 5가지 굴절 색조(`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), 반사 림 및 미묘한 포인터 반응 가성 하이라이트를 갖춘 5가지 디자인과 3가지 테마 전체에 대한 선택적인 광학 반투명 유리 인터페이스입니다.
 - 다양한 구조, 창 및 플레이어 디자인을 갖춘 5가지 UI 레이아웃(Classic, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit).
 - 3가지 테마(밝음, 어두움, 세피아) 및 20가지 색상 사전 설정.
 - UI 텍스트, 제목, 고정 폭 숫자/코드에 대한 독립적인 글꼴 설정 - 작성 글꼴과 별개입니다.
@@ -44,19 +47,19 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드 빌더를 위한 로
 ## 수출 및 수입
 
 - **내보내기:** DOCX, PDF, EPUB, HTML, Markdown, Fountain, ODT, RTF, LaTeX, FDX(`.fdx`), 원고 아카이브(`.scriv`), 지도, 그래프 및 데이터베이스용 CSV, OPML 2.0, SVG, PNG 및 JSON.
-- **가져오기:** 마크다운 폴더(그래프 좌표 보존 및 `.canvas` 포함 `.md`), 원고 아카이브(`.scriv`), `.json`, `.txt`, `.md`.
+- **가져오기:** 바인더 또는 드래그 앤 드롭을 통한 모든 파일 유형/확장자, 마크다운 폴더(모든 확장자, 바이너리 자산, `.canvas` 및 그래프 좌표 보존), 원고 아카이브(`.scriv`), `.json`, `.txt`, `.md`.
 
 ## 설치
 
-사전 빌드된 `v0.1.0` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
+사전 빌드된 `v0.1.5` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
 
 ### 윈도우즈(10/11, x64)
 
 | 옵션 | 파일 | 메모 |
 |---|---|---|
 | 설치 프로그램(NSIS) | `Ketharune-setup.exe` | 언어 선택 및 기존 버전 감지 |
-| 설치 프로그램(MSI) | `Ketharune_0.1.0_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
-| 가지고 다닐 수 있는 | `Ketharune portable windows 0.1.0/Ketharune.exe` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
+| 설치 프로그램(MSI) | `Ketharune_0.1.5_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
+| 가지고 다닐 수 있는 | `Ketharune portable windows 0.1.5/Ketharune.exe` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
 
 ### 리눅스(x64)
 
@@ -64,21 +67,21 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드 빌더를 위한 로
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.0_amd64.deb
+sudo dpkg -i ketharune_0.1.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.0_amd64.AppImage && ./ketharune_0.1.0_amd64.AppImage
+chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
 ```
 
-### 안드로이드(8.0+)
+### Android(8.0 이상, 서명된 릴리스 APK)
 
-- `app-arm64-release-unsigned.apk`(가장 최신 장치)
-- `app-arm-release-unsigned.apk` (ARMv7)
-- `app-x86_64-release-unsigned.apk` / `app-x86-release-unsigned.apk`(x86 태블릿 및 에뮬레이터)
-- `app-universal-release-unsigned.apk`(범용 APK)
+- `ketharune-0.1.5-arm64-v8a.apk`(가장 최신 장치)
+- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk`(x86 태블릿 및 에뮬레이터)
+- `ketharune-0.1.5-universal.apk`(범용 APK)
 
 ## 키보드 단축키
 

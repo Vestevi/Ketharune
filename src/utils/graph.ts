@@ -34,6 +34,8 @@ export interface GraphModel {
 export interface BuildOptions {
   includeTags: boolean;
   includeGhosts: boolean;
+  includeFolders?: boolean;
+  includeNesting?: boolean;
 }
 
 const LINK_RE = /\[\[([^\]]+)\]\]/g;
@@ -93,10 +95,18 @@ function walk(nodes: Node[], trail: string[], folderId: string | null, parentDoc
 }
 
 const graphCacheAll = new WeakMap<readonly Node[], GraphModel>();
+const graphCacheVault = new WeakMap<readonly Node[], GraphModel>();
 
 export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
-  if (opts.includeTags && opts.includeGhosts) {
+  const includeFolders = opts.includeFolders !== false;
+  const includeNesting = opts.includeNesting !== false;
+  const isFullAll = opts.includeTags && opts.includeGhosts && includeFolders && includeNesting;
+  const isVaultOnly = !opts.includeTags && opts.includeGhosts && !includeFolders && !includeNesting;
+  if (isFullAll) {
     const cached = graphCacheAll.get(binder);
+    if (cached) return cached;
+  } else if (isVaultOnly) {
+    const cached = graphCacheVault.get(binder);
     if (cached) return cached;
   }
   const docs: DocEntry[] = [];
@@ -113,9 +123,11 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
     byId.set(n.id, n);
   };
 
-  for (let i = 0; i < folders.length; i++) {
-    const f = folders[i];
-    pushNode({ id: f.id, title: f.title, kind: 'folder', tags: [], folder: f.folder, degree: 0, x: 0, y: 0 });
+  if (includeFolders) {
+    for (let i = 0; i < folders.length; i++) {
+      const f = folders[i];
+      pushNode({ id: f.id, title: f.title, kind: 'folder', tags: [], folder: f.folder, degree: 0, x: 0, y: 0 });
+    }
   }
 
   for (let i = 0; i < docs.length; i++) {
@@ -129,9 +141,11 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
     } else {
       tags = Array.from(new Set([...node.tags, ...inlineTags]));
     }
+    const rawExt = (node.fileExt || '').trim().replace(/^\.+/, '').toLowerCase();
+    const displayBase = node.title || 'Без названия';
     const gn: GNode = {
       id: node.id,
-      title: node.title || 'Без названия',
+      title: displayBase,
       kind: 'doc',
       docId: node.id,
       tags,
@@ -144,13 +158,25 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
       y: 0,
     };
     pushNode(gn);
-    const key = normalizeTitle(gn.title);
-    let bucket = titleMap.get(key);
-    if (!bucket) {
-      bucket = [];
-      titleMap.set(key, bucket);
+    const registerTitleKey = (rawKey: string) => {
+      const k = normalizeTitle(rawKey);
+      if (!k) return;
+      let bucket = titleMap.get(k);
+      if (!bucket) {
+        bucket = [];
+        titleMap.set(k, bucket);
+      }
+      if (!bucket.includes(node.id)) bucket.push(node.id);
+    };
+    registerTitleKey(gn.title);
+    if (rawExt) {
+      const lower = gn.title.toLowerCase();
+      if (!lower.endsWith(`.${rawExt}`)) {
+        registerTitleKey(`${gn.title}.${rawExt}`);
+      } else {
+        registerTitleKey(gn.title.slice(0, gn.title.length - rawExt.length - 1));
+      }
     }
-    bucket.push(node.id);
   }
 
   const edgeSeen = new Set<string>();
@@ -168,15 +194,15 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
 
   for (let i = 0; i < docs.length; i++) {
     const { node, folderId, parentDoc } = docs[i];
-    if (parentDoc) addEdge(node.id, parentDoc, 'nest');
-    else if (folderId) addEdge(node.id, folderId, 'folder');
+    if (includeNesting && parentDoc) addEdge(node.id, parentDoc, 'nest');
+    else if (includeFolders && folderId) addEdge(node.id, folderId, 'folder');
     const gn = byId.get(node.id)!;
     if (node.content && node.content.indexOf('[[') !== -1) {
       const links = extractLinks(node.content);
       for (let li = 0; li < links.length; li++) {
         const target = links[li];
         const normTarget = normalizeTitle(target);
-        const ids = titleMap.get(normTarget);
+        const ids = titleMap.get(normTarget) || (normTarget.endsWith('.md') ? titleMap.get(normTarget.slice(0, -3)) : undefined);
         if (ids && ids.length) {
           for (let j = 0; j < ids.length; j++) addEdge(node.id, ids[j], 'link');
         } else if (opts.includeGhosts) {
@@ -201,8 +227,10 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
   }
 
   const result: GraphModel = { nodes, edges, byId };
-  if (opts.includeTags && opts.includeGhosts) {
+  if (isFullAll) {
     graphCacheAll.set(binder, result);
+  } else if (isVaultOnly) {
+    graphCacheVault.set(binder, result);
   }
   return result;
 }
@@ -444,67 +472,454 @@ export function analyze(model: GraphModel, communities: Map<string, number>): An
 export type LayoutKind = 'custom' | 'planet' | 'clustered' | 'force' | 'radial' | 'hierarchical';
 export type LayoutResult = Record<string, { x: number; y: number }>;
 
-function bfsDepth(model: GraphModel, start: string): Map<string, number> {
-  const adj = new Map<string, string[]>();
-  for (const n of model.nodes) adj.set(n.id, []);
-  for (const e of model.edges) { adj.get(e.source)?.push(e.target); adj.get(e.target)?.push(e.source); }
-  const dist = new Map<string, number>([[start, 0]]);
-  const q = [start];
-  for (let head = 0; head < q.length; head++) {
-    const cur = q[head];
-    for (const nb of adj.get(cur) || []) if (!dist.has(nb)) { dist.set(nb, dist.get(cur)! + 1); q.push(nb); }
-  }
-  return dist;
+export type NodeStructuralRole = 'root' | 'hub' | 'bridge' | 'branch' | 'leaf' | 'isolated';
+
+export interface NodeStructureInfo {
+  role: NodeStructuralRole;
+  tier: number;
+  inDegree: number;
+  outDegree: number;
+  totalDegree: number;
+  authorityScore: number;
+  parentId: string | null;
+  rootId: string | null;
+  childCount: number;
 }
 
-export function computeLayout(model: GraphModel, kind: LayoutKind, w: number, h: number, centerId: string | null, communities: Map<string, number>): LayoutResult {
+export interface GraphLayoutMeta {
+  kind: LayoutKind;
+  structure: Map<string, NodeStructureInfo>;
+  centerX: number;
+  centerY: number;
+  rings?: Array<{ tier: number; radius: number; count: number; isolated?: boolean }>;
+  tiers?: Array<{ tier: number; y: number; count: number; minX: number; maxX: number; isolated?: boolean }>;
+  clusters?: Array<{ id: number; cx: number; cy: number; radius: number; label: string; count: number; colorIndex: number }>;
+}
+
+/**
+ * Computes structural hierarchy & dependency roles for every node so users can immediately
+ * understand WHY a node sits at the center (root/hub), middle (bridge/branch), or end (leaf).
+ */
+export function computeGraphStructure(
+  model: GraphModel,
+  centerId: string | null = null,
+  communities?: Map<string, number>,
+): Map<string, NodeStructureInfo> {
+  const out = new Map<string, NodeStructureInfo>();
+  if (model.nodes.length === 0) return out;
+
+  const inDeg = new Map<string, number>();
+  const outDeg = new Map<string, number>();
+  const outAdj = new Map<string, string[]>();
+  const biAdj = new Map<string, string[]>();
+  for (const n of model.nodes) {
+    inDeg.set(n.id, 0);
+    outDeg.set(n.id, 0);
+    outAdj.set(n.id, []);
+    biAdj.set(n.id, []);
+  }
+  for (const e of model.edges) {
+    outDeg.set(e.source, (outDeg.get(e.source) ?? 0) + 1);
+    inDeg.set(e.target, (inDeg.get(e.target) ?? 0) + 1);
+    outAdj.get(e.source)?.push(e.target);
+    biAdj.get(e.source)?.push(e.target);
+    biAdj.get(e.target)?.push(e.source);
+  }
+
+  const authority = (n: GNode) => {
+    const id = n.id;
+    const ind = inDeg.get(id) ?? 0;
+    const outd = outDeg.get(id) ?? 0;
+    const total = ind + outd;
+    return ind * 2 + total + (n.kind === 'folder' ? 4 : 0);
+  };
+
+  const visited = new Set<string>();
+  const tierMap = new Map<string, number>();
+  const parentMap = new Map<string, string | null>();
+  const rootMap = new Map<string, string | null>();
+  const childCount = new Map<string, number>();
+
+  // First determine connected components so each component gets its own logical root
+  const comps: GNode[][] = [];
+  for (const n of model.nodes) {
+    if (visited.has(n.id)) continue;
+    const comp: GNode[] = [];
+    const q: string[] = [n.id];
+    visited.add(n.id);
+    for (let h = 0; h < q.length; h++) {
+      const cur = q[h];
+      const gn = model.byId.get(cur);
+      if (gn) comp.push(gn);
+      for (const nb of biAdj.get(cur) || []) {
+        if (!visited.has(nb)) {
+          visited.add(nb);
+          q.push(nb);
+        }
+      }
+    }
+    comps.push(comp);
+  }
+
+  for (const comp of comps) {
+    if (comp.length === 1) {
+      const sole = comp[0];
+      tierMap.set(sole.id, -1);
+      parentMap.set(sole.id, null);
+      rootMap.set(sole.id, sole.id);
+      continue;
+    }
+    let rootNode: GNode | undefined;
+    if (centerId) rootNode = comp.find((n) => n.id === centerId);
+    if (!rootNode) {
+      // Prefer real docs/folders with highest structural authority (incoming links + degree)
+      const candidates = [...comp].sort((a, b) => {
+        const scoreDiff = authority(b) - authority(a);
+        if (scoreDiff !== 0) return scoreDiff;
+        const docDiff = (b.kind === 'doc' || b.kind === 'folder' ? 1 : 0) - (a.kind === 'doc' || a.kind === 'folder' ? 1 : 0);
+        if (docDiff !== 0) return docDiff;
+        return a.title.localeCompare(b.title);
+      });
+      // For pure directed chains (e.g. a->b->c with max degree 2 and a clear zero-in-degree source), start at source!
+      const maxDeg = Math.max(...comp.map((x) => (inDeg.get(x.id) ?? 0) + (outDeg.get(x.id) ?? 0)));
+      if (maxDeg <= 2) {
+        const source = candidates.find((x) => (inDeg.get(x.id) ?? 0) === 0 && (outDeg.get(x.id) ?? 0) > 0);
+        if (source) rootNode = source;
+      }
+      if (!rootNode) rootNode = candidates[0];
+    }
+
+    const compSeen = new Set<string>([rootNode.id]);
+    const queue: string[] = [rootNode.id];
+    tierMap.set(rootNode.id, 0);
+    parentMap.set(rootNode.id, null);
+    rootMap.set(rootNode.id, rootNode.id);
+
+    for (let h = 0; h < queue.length; h++) {
+      const cur = queue[h];
+      const curTier = tierMap.get(cur) ?? 0;
+      // Traverse outgoing dependencies first, then undirected neighbors so every connected node gets a tier
+      const orderedNbs = [...(outAdj.get(cur) || []), ...(biAdj.get(cur) || [])];
+      orderedNbs.sort((a, b) => (model.byId.get(b)?.degree ?? 0) - (model.byId.get(a)?.degree ?? 0));
+      for (const nb of orderedNbs) {
+        if (compSeen.has(nb)) continue;
+        compSeen.add(nb);
+        tierMap.set(nb, curTier + 1);
+        parentMap.set(nb, cur);
+        rootMap.set(nb, rootNode.id);
+        childCount.set(cur, (childCount.get(cur) ?? 0) + 1);
+        queue.push(nb);
+      }
+    }
+  }
+
+  for (const n of model.nodes) {
+    const ind = inDeg.get(n.id) ?? 0;
+    const outd = outDeg.get(n.id) ?? 0;
+    const total = ind + outd;
+    const auth = authority(n);
+    const tier = tierMap.get(n.id) ?? -1;
+    const children = childCount.get(n.id) ?? 0;
+    const myComm = communities?.get(n.id);
+    let touchesOtherComm = false;
+    if (communities && myComm !== undefined) {
+      for (const nb of biAdj.get(n.id) || []) {
+        const oc = communities.get(nb);
+        if (oc !== undefined && oc !== myComm) {
+          touchesOtherComm = true;
+          break;
+        }
+      }
+    }
+    let role: NodeStructuralRole;
+    if (total === 0) role = 'isolated';
+    else if (tier === 0) role = 'root';
+    else if (total >= 4 && (ind >= 2 || children >= 2)) role = 'hub';
+    else if (touchesOtherComm && total >= 2) role = 'bridge';
+    else if (children === 0 && (total === 1 || outd === 0)) role = 'leaf';
+    else role = 'branch';
+
+    out.set(n.id, {
+      role,
+      tier,
+      inDegree: ind,
+      outDegree: outd,
+      totalDegree: total,
+      authorityScore: auth,
+      parentId: parentMap.get(n.id) ?? null,
+      rootId: rootMap.get(n.id) ?? null,
+      childCount: children,
+    });
+  }
+  return out;
+}
+
+/**
+ * Fast O(N) spatial-grid collision relaxation pass so 2D nodes never overlap each other or their labels.
+ */
+export function resolveOverlaps2D(
+  nodes: GNode[],
+  pos: LayoutResult,
+  minGap = 46,
+  iterations = 10,
+): void {
+  const n = nodes.length;
+  if (n < 2) return;
+  const maxIter = n > 4000 ? 3 : n > 1200 ? 6 : iterations;
+  const cellSize = 110;
+  const radiusOfLocal = (g: GNode) => (g.kind === 'folder' ? 18 : g.kind === 'tag' || g.kind === 'ghost' ? 7 : 10) + Math.min(8, Math.sqrt(g.degree) * 1.8);
+
+  const radii = new Float32Array(n);
+  for (let i = 0; i < n; i++) radii[i] = radiusOfLocal(nodes[i]);
+
+  for (let iter = 0; iter < maxIter; iter++) {
+    const grid = new Map<number, number[]>();
+    for (let i = 0; i < n; i++) {
+      const p = pos[nodes[i].id];
+      if (!p) continue;
+      const gx = Math.floor(p.x / cellSize);
+      const gy = Math.floor(p.y / cellSize);
+      const key = (gx + 32768) * 65536 + (gy + 32768);
+      let bucket = grid.get(key);
+      if (!bucket) { bucket = []; grid.set(key, bucket); }
+      bucket.push(i);
+    }
+
+    let movedAny = false;
+    for (let i = 0; i < n; i++) {
+      const ni = nodes[i];
+      const pi = pos[ni.id];
+      if (!pi) continue;
+      const gx = Math.floor(pi.x / cellSize);
+      const gy = Math.floor(pi.y / cellSize);
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const key = (gx + dx + 32768) * 65536 + (gy + dy + 32768);
+          const bucket = grid.get(key);
+          if (!bucket) continue;
+          for (let bi = 0; bi < bucket.length; bi++) {
+            const j = bucket[bi];
+            if (j <= i) continue;
+            const pj = pos[nodes[j].id];
+            if (!pj) continue;
+            const vx = pj.x - pi.x;
+            const vy = pj.y - pi.y;
+            const distSq = vx * vx + vy * vy;
+            const minDist = radii[i] + radii[j] + minGap;
+            if (distSq < minDist * minDist) {
+              const dist = Math.sqrt(distSq) || 0.001;
+              const push = (minDist - dist) * 0.52;
+              const ux = vx / dist || ((i % 2 === 0 ? 1 : -1) * 0.7);
+              const uy = vy / dist || ((j % 2 === 0 ? 1 : -1) * 0.7);
+              pi.x -= ux * push;
+              pi.y -= uy * push;
+              pj.x += ux * push;
+              pj.y += uy * push;
+              movedAny = true;
+            }
+          }
+        }
+      }
+    }
+    if (!movedAny) break;
+  }
+}
+
+export function computeLayoutWithMeta(
+  model: GraphModel,
+  kind: LayoutKind,
+  w: number,
+  h: number,
+  centerId: string | null,
+  communities: Map<string, number>,
+): { positions: LayoutResult; meta: GraphLayoutMeta } {
   const out: LayoutResult = {};
-  const cx = w / 2; const cy = h / 2;
-  const total = model.nodes.length;
-  const scaleFactor = total > 80 ? Math.max(1, Math.sqrt(total / 60)) : 1;
-  const sw = w * scaleFactor;
-  const sh = h * scaleFactor;
-  const docs = model.nodes.filter((n) => n.kind === 'doc');
-  if (kind === 'force' || kind === 'custom' || kind === 'planet') return out;
-  if (kind === 'radial' || kind === 'hierarchical') {
-    const start = centerId && model.byId.has(centerId) ? centerId : docs[0]?.id;
-    const dist = start ? bfsDepth(model, start) : new Map<string, number>();
-    let maxD = 1;
-    for (const v of dist.values()) if (v > maxD) maxD = v;
+  const cx = w / 2;
+  const cy = h / 2;
+  const structure = computeGraphStructure(model, centerId, communities);
+  const meta: GraphLayoutMeta = { kind, structure, centerX: cx, centerY: cy };
+  if (kind === 'force' || kind === 'custom' || kind === 'planet' || model.nodes.length === 0) {
+    return { positions: out, meta };
+  }
+
+  const GOLDEN_ANGLE = 2.399963229728653;
+
+  if (kind === 'radial') {
     const groups = new Map<number, GNode[]>();
+    const isolated: GNode[] = [];
+    let maxTier = 0;
     for (const n of model.nodes) {
-      const d = dist.get(n.id) ?? maxD + 1;
-      let bucket = groups.get(d);
-      if (!bucket) { bucket = []; groups.set(d, bucket); }
+      const info = structure.get(n.id);
+      if (!info || info.tier < 0) {
+        isolated.push(n);
+        continue;
+      }
+      if (info.tier > maxTier) maxTier = info.tier;
+      let bucket = groups.get(info.tier);
+      if (!bucket) { bucket = []; groups.set(info.tier, bucket); }
       bucket.push(n);
     }
-    if (kind === 'radial') {
-      const maxR = Math.min(sw, sh) * 0.44;
-      for (const [d, arr] of groups) {
-        const baseR = (d / (maxD + 1)) * maxR;
-        const ringCap = Math.max(12, Math.floor((2 * Math.PI * Math.max(40, baseR)) / 28));
-        arr.forEach((n, i) => {
-          const ringOffset = Math.floor(i / ringCap) * 26;
-          const r = baseR + ringOffset;
-          const a = ((i % ringCap) / Math.max(1, Math.min(arr.length, ringCap))) * Math.PI * 2 + (ringOffset * 0.02);
-          out[n.id] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
-        });
+
+    const angleOf = new Map<string, number>();
+    const rings: Array<{ tier: number; radius: number; count: number; isolated?: boolean }> = [];
+    let prevR = 0;
+
+    // Tier 0 (root/core hubs)
+    const roots = groups.get(0) || [];
+    roots.sort((a, b) => (structure.get(b.id)?.authorityScore ?? 0) - (structure.get(a.id)?.authorityScore ?? 0));
+    if (roots.length === 1) {
+      out[roots[0].id] = { x: cx, y: cy };
+      angleOf.set(roots[0].id, 0);
+      rings.push({ tier: 0, radius: 52, count: 1 });
+      prevR = 52;
+    } else if (roots.length > 1) {
+      const r0 = Math.max(95, (roots.length * 105) / (2 * Math.PI));
+      roots.forEach((n, i) => {
+        const a = (i / roots.length) * Math.PI * 2 - Math.PI / 2;
+        out[n.id] = { x: cx + Math.cos(a) * r0, y: cy + Math.sin(a) * r0 };
+        angleOf.set(n.id, a);
+      });
+      rings.push({ tier: 0, radius: r0, count: roots.length });
+      prevR = r0;
+    }
+
+    for (let tIdx = 1; tIdx <= maxTier; tIdx++) {
+      const arr = groups.get(tIdx);
+      if (!arr || arr.length === 0) continue;
+      // Order children by their parent's angle on the previous ring so branches stay untangled!
+      arr.sort((a, b) => {
+        const pa = structure.get(a.id)?.parentId;
+        const pb = structure.get(b.id)?.parentId;
+        const aa = pa ? (angleOf.get(pa) ?? 0) : 0;
+        const ab = pb ? (angleOf.get(pb) ?? 0) : 0;
+        if (Math.abs(aa - ab) > 1e-4) return aa - ab;
+        return (structure.get(b.id)?.authorityScore ?? 0) - (structure.get(a.id)?.authorityScore ?? 0);
+      });
+      const r = Math.max(prevR + 145, (arr.length * 100) / (2 * Math.PI));
+      arr.forEach((n, i) => {
+        const a = (i / arr.length) * Math.PI * 2;
+        out[n.id] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        angleOf.set(n.id, a);
+      });
+      rings.push({ tier: tIdx, radius: r, count: arr.length });
+      prevR = r;
+    }
+
+    if (isolated.length > 0) {
+      const rIso = Math.max(prevR + 165, (isolated.length * 90) / (2 * Math.PI));
+      isolated.forEach((n, i) => {
+        const a = (i / isolated.length) * Math.PI * 2 - Math.PI / 2;
+        out[n.id] = { x: cx + Math.cos(a) * rIso, y: cy + Math.sin(a) * rIso };
+      });
+      rings.push({ tier: maxTier + 1, radius: rIso, count: isolated.length, isolated: true });
+    }
+
+    meta.rings = rings;
+    return { positions: out, meta };
+  }
+
+  if (kind === 'hierarchical') {
+    const groups = new Map<number, GNode[]>();
+    const isolated: GNode[] = [];
+    let maxTier = 0;
+    for (const n of model.nodes) {
+      const info = structure.get(n.id);
+      if (!info || info.tier < 0) {
+        isolated.push(n);
+        continue;
       }
-    } else {
-      const levels = [...groups.keys()].sort((a, b) => a - b);
-      const y0 = cy - sh * 0.45;
-      const x0 = cx - sw * 0.45;
-      for (const d of levels) {
-        const arr = groups.get(d)!;
-        const y = y0 + (d / Math.max(1, maxD + 1)) * (sh * 0.9);
+      if (info.tier > maxTier) maxTier = info.tier;
+      let bucket = groups.get(info.tier);
+      if (!bucket) { bucket = []; groups.set(info.tier, bucket); }
+      bucket.push(n);
+    }
+
+    const colGap = 135;
+    const rowGap = 165;
+    const adj = new Map<string, string[]>();
+    for (const n of model.nodes) adj.set(n.id, []);
+    for (const e of model.edges) { adj.get(e.source)?.push(e.target); adj.get(e.target)?.push(e.source); }
+
+    const activeLevels = [...groups.keys()].sort((a, b) => a - b);
+    const totalRows = activeLevels.length + (isolated.length > 0 ? 1 : 0);
+    const startY = cy - ((Math.max(1, totalRows) - 1) * rowGap) / 2;
+    const xPos = new Map<string, number>();
+
+    // Initial ordering by authority, then place evenly around center
+    activeLevels.forEach((tier, rowIdx) => {
+      const arr = groups.get(tier)!;
+      arr.sort((a, b) => (structure.get(b.id)?.authorityScore ?? 0) - (structure.get(a.id)?.authorityScore ?? 0));
+      const rowW = (arr.length - 1) * colGap;
+      const y = startY + rowIdx * rowGap;
+      arr.forEach((n, i) => {
+        const x = cx - rowW / 2 + i * colGap;
+        out[n.id] = { x, y };
+        xPos.set(n.id, x);
+      });
+    });
+
+    // Two-pass barycenter sweep to minimize crossing edges and keep dependent children under their parents!
+    for (let pass = 0; pass < 2; pass++) {
+      for (let r = 1; r < activeLevels.length; r++) {
+        const arr = groups.get(activeLevels[r])!;
+        const y = startY + r * rowGap;
+        arr.sort((a, b) => {
+          const avg = (node: GNode) => {
+            const p = structure.get(node.id)?.parentId;
+            if (p && xPos.has(p)) return xPos.get(p)!;
+            const nbs = (adj.get(node.id) || []).filter((id) => xPos.has(id));
+            if (nbs.length === 0) return xPos.get(node.id) ?? cx;
+            return nbs.reduce((s, id) => s + (xPos.get(id) ?? cx), 0) / nbs.length;
+          };
+          return avg(a) - avg(b);
+        });
+        const rowW = (arr.length - 1) * colGap;
         arr.forEach((n, i) => {
-          out[n.id] = { x: x0 + ((i + 0.5) / arr.length) * (sw * 0.9), y };
+          const x = cx - rowW / 2 + i * colGap;
+          out[n.id] = { x, y };
+          xPos.set(n.id, x);
         });
       }
     }
-    return out;
+
+    const tiersMeta: Array<{ tier: number; y: number; count: number; minX: number; maxX: number; isolated?: boolean }> = [];
+    activeLevels.forEach((tier, rowIdx) => {
+      const arr = groups.get(tier)!;
+      const y = startY + rowIdx * rowGap;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      for (const n of arr) {
+        const px = out[n.id]?.x ?? cx;
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+      }
+      tiersMeta.push({ tier, y, count: arr.length, minX: minX - 70, maxX: maxX + 70 });
+    });
+
+    if (isolated.length > 0) {
+      const cols = Math.max(4, Math.min(12, Math.ceil(Math.sqrt(isolated.length * 2))));
+      const isoStartY = startY + activeLevels.length * rowGap + 30;
+      const gridW = (Math.min(isolated.length, cols) - 1) * colGap;
+      isolated.forEach((n, i) => {
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+        out[n.id] = { x: cx - gridW / 2 + col * colGap, y: isoStartY + row * 105 };
+      });
+      tiersMeta.push({
+        tier: maxTier + 1,
+        y: isoStartY,
+        count: isolated.length,
+        minX: cx - gridW / 2 - 70,
+        maxX: cx + gridW / 2 + 70,
+        isolated: true,
+      });
+    }
+
+    meta.tiers = tiersMeta;
+    return { positions: out, meta };
   }
-  // clustered — golden-angle phyllotaxis inside each cluster & spiral packing for many clusters
+
+  // 'clustered' — structural community islands with hub at center, branches mid-ring, leaves on perimeter!
   const clusters = new Map<number, GNode[]>();
   for (const n of model.nodes) {
     const c = communities.get(n.id) ?? 0;
@@ -513,49 +928,98 @@ export function computeLayout(model: GraphModel, kind: LayoutKind, w: number, h:
     bucket.push(n);
   }
   const entries = [...clusters.entries()].sort((a, b) => b[1].length - a[1].length);
-  const GOLDEN_ANGLE = 2.399963229728653;
-  if (entries.length <= 16) {
-    const R = Math.min(sw, sh) * 0.34;
-    entries.forEach(([, arr], ci) => {
-      const ca = (ci / Math.max(1, entries.length)) * Math.PI * 2;
-      const ccx = entries.length === 1 ? cx : cx + Math.cos(ca) * R;
-      const ccy = entries.length === 1 ? cy : cy + Math.sin(ca) * R;
-      if (arr.length <= 24) {
-        const rr = Math.max(30, Math.min(110, 26 + arr.length * 3));
-        arr.forEach((n, i) => {
-          const a = (i / Math.max(1, arr.length)) * Math.PI * 2;
-          out[n.id] = { x: ccx + Math.cos(a) * rr, y: ccy + Math.sin(a) * rr };
-        });
-      } else {
-        const spacing = 22;
-        arr.forEach((n, i) => {
-          const r = spacing * Math.sqrt(i + 1);
-          const a = i * GOLDEN_ANGLE;
-          out[n.id] = { x: ccx + Math.cos(a) * r, y: ccy + Math.sin(a) * r };
-        });
-      }
-    });
-  } else {
-    // Pack many communities cleanly on a spiral grid without overlap
-    const clusterSpacing = Math.max(90, Math.min(260, 42 * Math.sqrt(total / entries.length + 1)));
-    entries.forEach(([, arr], ci) => {
-      const cr = clusterSpacing * Math.sqrt(ci + 0.5);
-      const ca = ci * GOLDEN_ANGLE;
-      const ccx = cx + Math.cos(ca) * cr;
-      const ccy = cy + Math.sin(ca) * cr;
-      const spacing = 18;
-      arr.forEach((n, i) => {
-        if (arr.length === 1) {
-          out[n.id] = { x: ccx, y: ccy };
-        } else {
-          const r = spacing * Math.sqrt(i + 0.5);
-          const a = i * GOLDEN_ANGLE;
-          out[n.id] = { x: ccx + Math.cos(a) * r, y: ccy + Math.sin(a) * r };
+  const clusterRadii = entries.map(([, arr]) => (arr.length === 1 ? 58 : Math.max(105, 62 + Math.sqrt(arr.length) * 52)));
+  const clusterCenters: Array<{ x: number; y: number; r: number }> = [];
+
+  for (let ci = 0; ci < entries.length; ci++) {
+    const r = clusterRadii[ci];
+    if (ci === 0) {
+      clusterCenters.push({ x: cx, y: cy, r });
+      continue;
+    }
+    let bestX = cx;
+    let bestY = cy;
+    let step = r + 140;
+    let found = false;
+    for (let k = 0; k < 280; k++) {
+      const a = k * GOLDEN_ANGLE + ci * 0.5;
+      const dist = step + Math.sqrt(k) * 58;
+      const tx = cx + Math.cos(a) * dist;
+      const ty = cy + Math.sin(a) * dist;
+      let ok = true;
+      for (let j = 0; j < clusterCenters.length; j++) {
+        const other = clusterCenters[j];
+        const minD = r + other.r + 140;
+        if ((tx - other.x) ** 2 + (ty - other.y) ** 2 < minD * minD) {
+          ok = false;
+          break;
         }
-      });
-    });
+      }
+      if (ok) {
+        bestX = tx;
+        bestY = ty;
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      const a = ci * GOLDEN_ANGLE;
+      const dist = (clusterCenters[0].r + r + 160) * Math.sqrt(ci + 1);
+      bestX = cx + Math.cos(a) * dist;
+      bestY = cy + Math.sin(a) * dist;
+    }
+    clusterCenters.push({ x: bestX, y: bestY, r });
   }
-  return out;
+
+  const clusterMetas: Array<{ id: number; cx: number; cy: number; radius: number; label: string; count: number; colorIndex: number }> = [];
+  entries.forEach(([cid, arr], ci) => {
+    const cc = clusterCenters[ci];
+    // Sort highest structural authority to center -> leaves toward outer perimeter!
+    arr.sort((a, b) => (structure.get(b.id)?.authorityScore ?? 0) - (structure.get(a.id)?.authorityScore ?? 0));
+    const hub = arr[0];
+    if (arr.length === 1) {
+      out[hub.id] = { x: cc.x, y: cc.y };
+    } else if (arr.length <= 7) {
+      out[hub.id] = { x: cc.x, y: cc.y };
+      const ringR = Math.max(92, Math.min(135, 68 + arr.length * 11));
+      for (let i = 1; i < arr.length; i++) {
+        const a = ((i - 1) / (arr.length - 1)) * Math.PI * 2 - Math.PI / 2;
+        out[arr[i].id] = { x: cc.x + Math.cos(a) * ringR, y: cc.y + Math.sin(a) * ringR };
+      }
+    } else {
+      out[hub.id] = { x: cc.x, y: cc.y };
+      const innerSpacing = 54;
+      for (let i = 1; i < arr.length; i++) {
+        const rr = Math.max(82, innerSpacing * Math.sqrt(i + 0.8));
+        const a = i * GOLDEN_ANGLE;
+        out[arr[i].id] = { x: cc.x + Math.cos(a) * rr, y: cc.y + Math.sin(a) * rr };
+      }
+    }
+    clusterMetas.push({
+      id: cid,
+      cx: cc.x,
+      cy: cc.y,
+      radius: cc.r,
+      label: hub?.title || `Cluster ${ci + 1}`,
+      count: arr.length,
+      colorIndex: cid,
+    });
+  });
+
+  resolveOverlaps2D(model.nodes, out, 46, 8);
+  meta.clusters = clusterMetas;
+  return { positions: out, meta };
+}
+
+export function computeLayout(
+  model: GraphModel,
+  kind: LayoutKind,
+  w: number,
+  h: number,
+  centerId: string | null,
+  communities: Map<string, number>,
+): LayoutResult {
+  return computeLayoutWithMeta(model, kind, w, h, centerId, communities).positions;
 }
 
 export interface DegreeInfo { in: number; out: number; total: number }

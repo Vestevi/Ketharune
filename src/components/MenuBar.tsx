@@ -62,7 +62,6 @@ export function MenuBar({
   const toggleSidebar = useStore((s) => s.toggleSidebar);
   const toggleInspector = useStore((s) => s.toggleInspector);
   const toggleFocusMode = useStore((s) => s.toggleFocusMode);
-  const closeProject = useStore((s) => s.closeProject);
   const lang = useStore((s) => s.language);
   const showTutorialButton = useStore((s) => s.showTutorialButton);
   const showBreadcrumbs = useStore((s) => s.showBreadcrumbs);
@@ -134,20 +133,15 @@ export function MenuBar({
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'sepia' ? BookMarked : Sun;
 
   return (
-    <div className="classic-menubar h-12 border-b border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface flex items-center px-3 gap-2 no-select">
-      {/* Logo */}
-      <button
-        onClick={closeProject}
-        title={t(lang, 'Выйти в главное меню')}
-        aria-label={t(lang, 'Выйти в главное меню')}
-        className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated transition-colors shrink-0"
-      >
-        <img src={emblem} alt="Ketharune" className="w-5 h-5 object-contain" />
-        <span className="text-[15px] font-semibold tracking-tight hidden sm:inline">Ketharune</span>
-      </button>
+    <div className="classic-menubar relative z-[45] h-12 border-b border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface flex items-center px-3 gap-2 no-select">
+      {/* Subtle non-duplicate Ketharune brand emblem (Main Menu lives exclusively in the top bar) */}
+      <div className="flex items-center gap-2 px-2 py-1 rounded-lg shrink-0 select-none">
+        <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" draggable={false} />
+        <span className="text-[14px] font-semibold tracking-tight hidden sm:inline">Ketharune</span>
+      </div>
 
       {/* Back / Forward Navigation History */}
-      <div className="classic-tool-group shrink-0">
+      <div data-tutorial="quick-controls" className="classic-tool-group keth-fluid-cluster shrink-0">
         <button
           onClick={goBackNode}
           disabled={!canGoBack}
@@ -209,7 +203,7 @@ export function MenuBar({
       {/* Grouped Actions */}
       <div className="flex items-center gap-1.5 shrink-0">
         {/* Create & Project Tools */}
-        <div className="classic-tool-group">
+        <div className="classic-tool-group keth-fluid-cluster">
           {showQuickActions && (
             <button
               onClick={createQuickDoc}
@@ -243,7 +237,7 @@ export function MenuBar({
         </div>
 
         {/* Atmosphere & Focus */}
-        <div className="classic-tool-group">
+        <div className="classic-tool-group keth-fluid-cluster">
           <div ref={ambientRef} className="relative">
             <button
               onClick={() => setAmbientOpen((v) => !v)}
@@ -259,7 +253,7 @@ export function MenuBar({
               {ambientActive && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500" />}
             </button>
             {ambientOpen && (
-              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-3.5 bg-paper dark:bg-dark-bg z-50">
+              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-3.5 bg-paper dark:bg-dark-bg z-50 max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
                 <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
               </div>
             )}
@@ -287,7 +281,7 @@ export function MenuBar({
         </div>
 
         {/* Panels & File */}
-        <div className="classic-tool-group">
+        <div className="classic-tool-group keth-fluid-cluster">
           <button
             onClick={toggleSidebar}
             className={`p-1.5 rounded-md transition-colors ${sidebarVisible ? 'text-ink dark:text-dark-text hover:bg-paper-elevated dark:hover:bg-dark-elevated' : 'text-ink-tertiary hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
@@ -340,7 +334,7 @@ export function MenuBar({
         </div>
 
         {/* View & App Settings */}
-        <div className="classic-tool-group">
+        <div className="classic-tool-group keth-fluid-cluster">
           <button
             onClick={toggleFocusMode}
             className="p-1.5 rounded-md text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated dark:hover:bg-dark-elevated transition-colors"

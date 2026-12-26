@@ -8,7 +8,16 @@ Ketharune é um espaço de trabalho local e móvel para escritores, roteiristas,
 
 Todos os projetos, configurações e arquivos de áudio ficam estritamente no seu computador ou telefone. Sem nuvem, sem assinaturas e sem telemetria.
 
-Versão: **v0.1.5** | Licença: **GPL-3.0** | Autor: **Vestevi**
+Versão: **v0.2.0** | Licença: **GPL-3.0** | Autor: **Vestevi**
+
+## Novidades na v0.2.0
+
+- **Estúdio de tela gráfica (Artboard)** — crie capas, rascunhos e mapas de mundo com camadas, modos de mesclagem, pincéis, recorte, filtros, 14 carimbos vetoriais de mapa, 12 ornamentos editoriais e exportação rápida PNG / JPEG / WebP.
+- **Tela visual infinita (`.canvas`)** — organize cartões, grupos e conexões com suavidade, criando vínculos automáticos no Grafo 2D / 3D.
+- **Verificador de continuidade e cânone** — detecção offline de contradições de aparência, anomalias de linha do tempo, variações de grafia, nomes recorrentes sem ficha e **Matriz de presença por capítulo**.
+- **Ornamentos tipográficos de livro** — 12 divisores vetoriais originais exibidos no modo Leitura, comandos `/ornament` e `/asterism` e prévia de exportação.
+- **Arrastar e soltar em todo o cartão** — mova e reordene cartões clicando em qualquer área no **Quadro** e no **Banco de dados**.
+- **Crystal Glass aprimorado e interface serena** — removidos contornos saltitantes ao passar o mouse nos 5 designs, alternador de **Brilho do cursor**, inicialização escura com progresso e paleta `Ctrl+K` expandida.
 
 ## O que há dentro
 
@@ -30,7 +39,7 @@ Versão: **v0.1.5** | Licença: **GPL-3.0** | Autor: **Vestevi**
 
 ## Aparência e fontes
 
-- **Modo UI Full Liquid Glass** — interface óptica de vidro fosco opcional em todos os 5 designs e 3 temas com profundidade/desfoque ajustáveis ​​(25–100%), 5 tons de refração (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), aros especulares e realces cáusticos sutis reativos ao ponteiro.
+- **Modo UI Crystal Glass** — interface óptica de vidro fosco opcional em todos os 5 designs e 3 temas com profundidade/desfoque ajustáveis ​​(25–100%), 5 tons de refração (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), aros especulares e realces cáusticos sutis reativos ao ponteiro.
 - 5 layouts de UI distintos (Classic, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) com diferentes estruturas, janelas e designs de player.
 - 3 temas (claro, escuro, sépia) e 20 predefinições de cores.
 - Configurações de fonte independentes para texto da interface do usuário, títulos e números/códigos monoespaçados — separadas da fonte de escrita.
@@ -51,15 +60,15 @@ Interface, mensagens de back-end, modelos e a Writing Academy são traduzidos em
 
 ## Instalação
 
-Os binários `v0.1.5` pré-construídos são publicados em [Lançamentos do GitHub](https://github.com/Vestevi/Ketharune/releases). As somas de verificação de integridade estão em [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Os binários `v0.2.0` pré-construídos são publicados em [Lançamentos do GitHub](https://github.com/Vestevi/Ketharune/releases). As somas de verificação de integridade estão em [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Janelas (10/11, x64)
 
 | Opção | Arquivo | Notas |
 |---|---|---|
 | Instalador (NSIS) | `Ketharune-setup.exe` | Seleção de idioma e detecção de versão existente |
-| Instalador (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Pacote padrão do Windows Installer |
-| Portátil | `Ketharune portable windows 0.1.5/Ketharune.exe` | Não é necessária instalação; `portable.txt` armazena dados em `KetharuneData` próximo ao exe |
+| Instalador (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Pacote padrão do Windows Installer |
+| Portátil | `Ketharune portable windows 0.2.0/Ketharune.exe` | Não é necessária instalação; `portable.txt` armazena dados em `KetharuneData` próximo ao exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Os pacotes são construídos por [linux-build.yml](../../.github/workflows/linux
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, APKs de lançamento assinados)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (dispositivos mais modernos)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tablets e emuladores x86)
-- `ketharune-0.1.5-universal.apk` (APK universal)
+- `ketharune-0.2.0-arm64-v8a.apk` (dispositivos mais modernos)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablets e emuladores x86)
+- `ketharune-0.2.0-universal.apk` (APK universal)
 
 ## Atalhos de teclado
 

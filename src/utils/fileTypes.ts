@@ -157,7 +157,7 @@ const BINARY_EXT_MIMES: Record<string, string> = {
   otf: 'font/otf',
   woff: 'font/woff',
   woff2: 'font/woff2',
-  psd: 'image/vnd.adobe.photoshop',
+  psd: 'application/octet-stream',
   ai: 'application/postscript',
   blend: 'application/octet-stream',
   obj: 'text/plain',
@@ -224,6 +224,7 @@ export function classifyExtension(rawExt: string): FileTypeInfo {
 
 export function getNodeFileExt(node: Node): string {
   if (node.kind === 'folder') return '';
+  if (node.mediaKind === 'artboard') return '';
   const explicit = normalizeExt(node.fileExt);
   if (explicit) return explicit;
   const fromTitle = extractExtFromFileName(node.title);
@@ -316,8 +317,40 @@ export function isTextCodeExtension(ext: string): boolean {
   return Boolean(cat?.isText);
 }
 
+export interface DescribedFileType {
+  /** True for human-authored prose/text/script documents whose literary genre dropdown makes sense */
+  isProseDoc: boolean;
+  /** Accurate human-readable file type label (e.g. "Canvas", "JSON", "Изображение") */
+  badge: string;
+  /** Normalized file extension without leading dot */
+  ext: string;
+}
+
+export function describeNodeFileType(node: Node): DescribedFileType {
+  const ext = getNodeFileExt(node);
+  const mk = getNodeMediaKind(node);
+  if (mk === 'artboard') return { isProseDoc: false, badge: 'Графический холст', ext: '' };
+  if (ext === 'canvas') return { isProseDoc: false, badge: 'Canvas', ext };
+  if (ext === 'json' || ext === 'geojson') return { isProseDoc: false, badge: 'JSON', ext };
+  if (ext === 'csv' || ext === 'tsv') return { isProseDoc: false, badge: ext.toUpperCase(), ext };
+  if (ext === 'pdf') return { isProseDoc: false, badge: 'PDF', ext };
+  if (mk === 'image' || ext === 'svg') return { isProseDoc: false, badge: 'Изображение', ext };
+  if (mk === 'audio') return { isProseDoc: false, badge: 'Аудио', ext };
+  if (mk === 'video') return { isProseDoc: false, badge: 'Видео', ext };
+  if (ARCHIVE_EXTS.has(ext)) return { isProseDoc: false, badge: 'Архив', ext };
+  if (SPREADSHEET_EXTS.has(ext)) return { isProseDoc: false, badge: 'Таблица', ext };
+  if (FONT_EXTS.has(ext)) return { isProseDoc: false, badge: 'Шрифт', ext };
+  if (ext === 'sqlite' || ext === 'db') return { isProseDoc: false, badge: 'База данных', ext };
+  if (ext === 'docx' || ext === 'doc' || ext === 'odt' || ext === 'rtf' || ext === 'epub' || ext === 'fb2') {
+    return { isProseDoc: false, badge: ext.toUpperCase(), ext };
+  }
+  if (mk === 'code' || (ext in CODE_DATA_EXTS)) return { isProseDoc: false, badge: ext ? ext.toUpperCase() : 'Код', ext };
+  if (mk === 'binary') return { isProseDoc: false, badge: ext ? ext.toUpperCase() : 'Бинарный', ext };
+  return { isProseDoc: true, badge: ext ? ext.toUpperCase() : 'MD', ext };
+}
+
 export const COMMON_DOC_EXTENSIONS = [
-  'md', 'txt', 'fountain', 'tex', 'json', 'csv', 'tsv', 'html', 'xml', 'yaml', 'sql', 'js', 'ts', 'py', 'rs', 'css',
+  'md', 'txt', 'canvas', 'fountain', 'tex', 'json', 'csv', 'tsv', 'html', 'xml', 'yaml', 'sql', 'js', 'ts', 'py', 'rs', 'css',
 ] as const;
 
 export function base64ToUint8Array(base64: string): Uint8Array {

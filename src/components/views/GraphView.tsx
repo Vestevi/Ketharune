@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 import { HelpTip } from '../HelpTip';
+import { CrystalTabRail } from '../CrystalTabRail';
 import type { Node } from '../../types';
 import { buildGraph, localGraph, localDepths, neighbors, detectCommunities, shortestPath, analyze, computeLayout, computeLayoutWithMeta, computeGraphStructure, degreeStats, betweennessAdaptive, harmonicCloseness, commonNeighbors, normalizeTitle, diagnose } from '../../utils/graph';
 import type { GNode, GEdge, GraphModel, LayoutKind, GraphLayoutMeta, NodeStructuralRole } from '../../utils/graph';
@@ -55,7 +56,7 @@ import {
   type PlanetarySystemConfig,
   type PlanetarySystemVisualMeta,
 } from '../../utils/planetaryLayout';
-import { statusMeta, displayTitleStr } from '../../utils/nodes';
+import { statusMeta, displayTitleStr, nodeOwnWordCount } from '../../utils/nodes';
 import { sanitizeView, serializeView, VIEW_SCHEMA_VERSION } from '../../utils/savedViews';
 import { buildSearchIndex, searchIndex, updateSearchIndex } from '../../utils/search';
 import type { SearchIndex } from '../../utils/search';
@@ -123,6 +124,41 @@ function shapeEl(shape: NodeShape, r: number, color: string, ghost: boolean) {
   }
 }
 
+function shapeOutlineEl(
+  shape: NodeShape,
+  r: number,
+  stroke: string,
+  strokeWidth: number,
+  opacity = 0.85,
+  strokeDasharray?: string,
+) {
+  switch (shape) {
+    case 'square':
+      return <rect x={-r} y={-r} width={r * 2} height={r * 2} rx={3} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeDasharray={strokeDasharray} opacity={opacity} />;
+    case 'diamond':
+      return <polygon points={`0,${-r * 1.25} ${r * 1.25},0 0,${r * 1.25} ${-r * 1.25},0`} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" strokeDasharray={strokeDasharray} opacity={opacity} />;
+    case 'hexagon': {
+      const p = Array.from({ length: 6 }, (_, i) => {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        return `${Math.cos(a) * r * 1.15},${Math.sin(a) * r * 1.15}`;
+      }).join(' ');
+      return <polygon points={p} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" strokeDasharray={strokeDasharray} opacity={opacity} />;
+    }
+    case 'triangle':
+      return <polygon points={`0,${-r * 1.3} ${r * 1.2},${r} ${-r * 1.2},${r}`} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" strokeDasharray={strokeDasharray} opacity={opacity} />;
+    case 'star': {
+      const p = Array.from({ length: 10 }, (_, i) => {
+        const a = (Math.PI / 5) * i - Math.PI / 2;
+        const rr = i % 2 === 0 ? r * 1.35 : r * 0.55;
+        return `${Math.cos(a) * rr},${Math.sin(a) * rr}`;
+      }).join(' ');
+      return <polygon points={p} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" strokeDasharray={strokeDasharray} opacity={opacity} />;
+    }
+    default:
+      return <circle r={r} fill="none" stroke={stroke} strokeWidth={strokeWidth} strokeDasharray={strokeDasharray} opacity={opacity} />;
+  }
+}
+
 const PALETTE = ['#d97706', '#2563eb', '#059669', '#dc2626', '#7c3aed', '#db2777', '#0891b2', '#ca8a04', '#4f46e5', '#0d9488'];
 const TYPE_COLORS: Record<string, string> = {
   prose: '#2563eb', poem: '#7c3aed', prosePoem: '#a855f7', screenplay: '#dc2626',
@@ -136,7 +172,44 @@ function hashColor(s: string): string {
   return PALETTE[Math.abs(h) % PALETTE.length];
 }
 
-function colorOf(n: GNode, by: ColorBy, community?: number): string {
+interface GraphColorGroup {
+  id: string;
+  query: string;
+  color: string;
+}
+
+function matchesColorGroup(n: GNode, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return false;
+  if (q.startsWith('tag:') || q.startsWith('#')) {
+    const tq = q.replace(/^(tag:|#)/, '').trim();
+    return Boolean(tq && n.tags.some((tg) => tg.toLowerCase().includes(tq)));
+  }
+  if (q.startsWith('path:')) {
+    const pq = q.slice(5).trim();
+    return Boolean(pq && (n.folder || '').toLowerCase().includes(pq));
+  }
+  if (q.startsWith('ext:')) {
+    const eq = q.slice(4).trim().replace(/^\./, '');
+    return Boolean(eq && n.title.toLowerCase().endsWith(`.${eq}`));
+  }
+  if (q.startsWith('status:')) {
+    const sq = q.slice(7).trim();
+    return Boolean(sq && (n.status || '').toLowerCase() === sq);
+  }
+  return (
+    n.title.toLowerCase().includes(q) ||
+    (n.folder || '').toLowerCase().includes(q) ||
+    n.tags.some((tg) => tg.toLowerCase().includes(q))
+  );
+}
+
+function colorOf(n: GNode, by: ColorBy, community?: number, groups?: GraphColorGroup[]): string {
+  if (groups && groups.length > 0 && n.kind === 'doc') {
+    for (let i = 0; i < groups.length; i++) {
+      if (matchesColorGroup(n, groups[i].query)) return groups[i].color;
+    }
+  }
   if (n.kind === 'tag') return '#0d9488';
   if (n.kind === 'ghost') return '#94a3b8';
   if (n.kind === 'folder') return hashColor(n.title || 'root');
@@ -258,6 +331,37 @@ export function GraphView() {
   const hasSavedCam3DRef = useRef(false);
 
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const colorGroupsKey = `ketharune.graphGroups.${currentProject?.id || 'none'}`;
+  const [colorGroups, setColorGroups] = useState<GraphColorGroup[]>(() => {
+    try {
+      const raw = localStorage.getItem(`ketharune.graphGroups.${currentProject?.id || 'none'}`);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((g) => g && typeof g.id === 'string' && typeof g.query === 'string' && typeof g.color === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+  const colorGroupsRef = useRef<GraphColorGroup[]>(colorGroups);
+  colorGroupsRef.current = colorGroups;
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(colorGroupsKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      setColorGroups(Array.isArray(arr) ? arr.filter((g) => g && typeof g.id === 'string' && typeof g.query === 'string' && typeof g.color === 'string') : []);
+    } catch {
+      setColorGroups([]);
+    }
+  }, [colorGroupsKey]);
+  const updateColorGroups = useCallback((next: GraphColorGroup[]) => {
+    setColorGroups(next);
+    colorGroupsRef.current = next;
+    try { localStorage.setItem(colorGroupsKey, JSON.stringify(next)); } catch { /* ignore */ }
+    requestAnimationFrame(() => {
+      drawCanvasRef.current();
+      drawMinimapRef.current();
+    });
+  }, [colorGroupsKey]);
   const deferredQuery = useDeferredValue(filters.query);
   const [mode, setMode] = useState<'global' | 'local'>('global');
   const [localCenter, setLocalCenter] = useState<string | null>(null);
@@ -267,6 +371,7 @@ export function GraphView() {
   const [hover, setHover] = useState<string | null>(null);
   const [camera, setCamera] = useState({ x: 0, y: 0, k: 1 });
   const [running, setRunning] = useState(false);
+  const [simGeneration, setSimGeneration] = useState(0);
   const [showSettings, setShowSettings] = useState(false);
   const [nodeShape, setNodeShape] = useState<NodeShape>('circle');
   const [shapeById, setShapeById] = useState<Record<string, NodeShape>>({});
@@ -276,7 +381,7 @@ export function GraphView() {
   const [canvasMenu, setCanvasMenu] = useState<{ x: number; y: number; wx: number; wy: number } | null>(null);
   const marqueeRef = useRef<{ sx: number; sy: number; cx: number; cy: number } | null>(null);
   const [marqueeRect, setMarqueeRect] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const [physics, setPhysics] = useState({ repulsion: 9000, link: 90, gravity: 0.03 });
+  const [physics, setPhysics] = useState({ repulsion: 9000, link: 90, linkStrength: 0.35, gravity: 0.03 });
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [pathMode, setPathMode] = useState(false);
   const [pathStart, setPathStart] = useState<string | null>(null);
@@ -795,6 +900,8 @@ export function GraphView() {
       if (Object.keys(posRef.current).length === 0 && hydrateFromProjectGraphPositions()) {
         setLayout('custom');
         needsAutoFitRef.current = true;
+      } else if (Object.keys(posRef.current).length === 0 && currentProject?.graphLinkMode === 'vault') {
+        setLayout('force');
       }
 
       const rawViews = localStorage.getItem(`ketharune.graph.views.${projectId || 'none'}`);
@@ -960,6 +1067,37 @@ export function GraphView() {
         const ps = computePlanetarySystem(model, communities, planetarySystemRef.current);
         planetaryMetaRef.current = ps.meta;
         res = ps.positions2D;
+      } else if (layout === 'force') {
+        // Warm up vault / force graphs instantly so star clusters appear organized right away
+        const cx = size.w / 2;
+        const cy = size.h / 2;
+        const nCount = model.nodes.length;
+        const init: Record<string, Pt> = {};
+        const golden = 2.399963229728653;
+        for (let i = 0; i < nCount; i++) {
+          const r = 120 + Math.sqrt(i + 1) * 32;
+          const a = i * golden;
+          init[model.nodes[i].id] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        }
+        const ids = model.nodes.map((n) => n.id);
+        const warmSteps = nCount > 1500 ? 0 : nCount > 400 ? 20 : 65;
+        for (let s = 0; s < warmSteps; s++) {
+          stepForceSimulation(ids, model.edges, init, {
+            repulsion: physicsRef.current.repulsion,
+            linkLength: physicsRef.current.link,
+            gravity: physicsRef.current.gravity,
+            centerX: cx,
+            centerY: cy,
+          });
+        }
+        posRef.current = init;
+        spatialDirtyRef.current = true;
+        fitBounds2D(init);
+        alphaRef.current = 0.85;
+        setRunning(true);
+        setSimGeneration((g) => g + 1);
+        force();
+        return;
       } else if (layout === 'clustered') {
         const lm = computeLayoutWithMeta(model, 'clustered', size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
         res = lm.positions;
@@ -1174,11 +1312,12 @@ export function GraphView() {
         fixed: fixedArr,
         repulsion: physicsRef.current.repulsion,
         linkLength: physicsRef.current.link,
+        linkStrength: physicsRef.current.linkStrength,
         gravity: physicsRef.current.gravity,
         centerX: sz.w / 2,
         centerY: sz.h / 2,
-        alpha: Math.max(0.25, alphaRef.current),
-        maxIterations: n > 3000 ? 180 : 420,
+        alpha: Math.max(0.35, alphaRef.current),
+        maxIterations: n > 3000 ? 220 : 520,
         targetFps,
       });
       return () => {
@@ -1219,7 +1358,7 @@ export function GraphView() {
     };
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [running, model]);
+  }, [running, model, simGeneration]);
 
   // Terminate worker cleanly on unmount
   useEffect(() => () => {
@@ -1233,12 +1372,33 @@ export function GraphView() {
     workerRef.current.update({
       repulsion: physics.repulsion,
       linkLength: physics.link,
+      linkStrength: physics.linkStrength,
       gravity: physics.gravity,
       centerX: size.w / 2,
       centerY: size.h / 2,
-      alpha: 0.7,
+      alpha: 0.9,
     });
   }, [physics, size.w, size.h, running]);
+
+  const reheatForce = useCallback((nextPatch?: Partial<typeof physics>) => {
+    const merged = nextPatch ? { ...physicsRef.current, ...nextPatch } : physicsRef.current;
+    if (nextPatch) setPhysics(merged);
+    alphaRef.current = 1;
+    if (workerRef.current && running) {
+      workerRef.current.update({
+        repulsion: merged.repulsion,
+        linkLength: merged.link,
+        linkStrength: merged.linkStrength,
+        gravity: merged.gravity,
+        centerX: sizeRef.current.w / 2,
+        centerY: sizeRef.current.h / 2,
+        alpha: 1,
+      });
+    } else {
+      setRunning(true);
+      setSimGeneration((g) => g + 1);
+    }
+  }, [running]);
 
   const visibleModel: GraphModel = useMemo(() => {
     if (mode === 'local' && localCenter && model.byId.has(localCenter)) {
@@ -1259,9 +1419,7 @@ export function GraphView() {
     const walkMeta = (list: Node[]) => {
       for (const d of list) {
         if (d.kind === 'document') {
-          const text = d.content || '';
-          const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-          map.set(d.id, { synopsis: (d.synopsis || '').trim(), words });
+          map.set(d.id, { synopsis: (d.synopsis || '').trim(), words: nodeOwnWordCount(d) });
         }
         if (d.children?.length) walkMeta(d.children);
       }
@@ -1321,7 +1479,7 @@ export function GraphView() {
       for (let i = 0; i < count; i++) items.push({ label: t(lang, 'Кластер {n}', { n: i + 1 }), color: PALETTE[i % PALETTE.length] });
     }
     return items;
-  }, [filters.colorBy, allFolders, allTypes, communities]);
+  }, [filters.colorBy, allFolders, allTypes, communities, lang]);
 
   // Lazy search index: only tokenize project documents when user actually types a graph search query!
   const searchIdxRef = useRef<SearchIndex | null>(null);
@@ -1340,7 +1498,7 @@ export function GraphView() {
     indexedBinderRef.current = binder;
     setSearchVersion((v) => v + 1);
   }, [hasSearchQuery, currentProject?.binder]);
-  const hits = useMemo(() => (hasSearchQuery && searchIdxRef.current ? searchIndex(searchIdxRef.current, deferredQuery, 60) : []), [searchVersion, hasSearchQuery, deferredQuery]);
+  const hits = useMemo(() => (hasSearchQuery && searchVersion >= 0 && searchIdxRef.current ? searchIndex(searchIdxRef.current, deferredQuery, 60) : []), [searchVersion, hasSearchQuery, deferredQuery]);
   const hitScore = useMemo(() => new Map(hits.map((h) => [h.id, h.score] as const)), [hits]);
   const visibleNodes = useMemo(() => {
     const arr = visibleModel.nodes.filter((n) => visibleIds.has(n.id));
@@ -1837,13 +1995,26 @@ export function GraphView() {
     const hasFocusDim = dimOthers && neighborIds !== null;
     const edgeBaseAlpha = hasFocusDim ? 0.1 : isHuge ? 0.28 : 0.42;
 
-    // 1. Draw edges — fast batched straight lines for large graphs, curved beziers for small graphs
+    // 1. Draw edges — batched for large graphs, respecting user's straight/curved preference
     if (isLarge) {
-      const highlightEdges: GEdge[] = [];
-      const pathEdges: GEdge[] = [];
+      const highlightEdges: Array<[GEdge, number]> = [];
+      const pathEdges: Array<[GEdge, number]> = [];
       const linkColor = theme === 'dark' ? '#64748b' : '#94a3b8';
       const maxBgEdges = Math.max(6000, Math.round(45000 * (ramLimit / 100)));
       const stride = edgesToDraw.length > maxBgEdges ? Math.ceil(edgesToDraw.length / maxBgEdges) : 1;
+      const batchStraight = filters.straightEdges || edgesToDraw.length > 4000;
+      const trace2D = (ax: number, ay: number, bx: number, by: number, ei: number) => {
+        ctx.moveTo(ax, ay);
+        if (batchStraight) {
+          ctx.lineTo(bx, by);
+        } else {
+          const dx = bx - ax;
+          const dy = by - ay;
+          const len = Math.hypot(dx, dy) || 1;
+          const bend = ((ei & 1) === 0 ? 1 : -1) * Math.min(28, len * 0.12);
+          ctx.quadraticCurveTo((ax + bx) * 0.5 - (dy / len) * bend, (ay + by) * 0.5 + (dx / len) * bend, bx, by);
+        }
+      };
 
       // Batch normal link/folder/nest edges in ONE path + ONE stroke!
       ctx.beginPath();
@@ -1856,12 +2027,11 @@ export function GraphView() {
         // Viewport AABB cull
         if ((a.x < vx0 && b.x < vx0) || (a.x > vx1 && b.x > vx1) || (a.y < vy0 && b.y < vy0) || (a.y > vy1 && b.y > vy1)) continue;
         const onPath = pathEdgeSet.size > 0 && pathEdgeSet.has(`${e.source}|${e.target}`);
-        if (onPath) { pathEdges.push(e); continue; }
-        if (focus !== null && (e.source === focus || e.target === focus)) { highlightEdges.push(e); continue; }
+        if (onPath) { pathEdges.push([e, ei]); continue; }
+        if (focus !== null && (e.source === focus || e.target === focus)) { highlightEdges.push([e, ei]); continue; }
         if (e.kind === 'tag') continue;
         if (stride > 1 && (ei % stride) !== 0) continue;
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        trace2D(a.x, a.y, b.x, b.y, ei);
         linkCount++;
       }
       if (linkCount > 0) {
@@ -1883,8 +2053,7 @@ export function GraphView() {
           if (!a || !b) continue;
           if ((a.x < vx0 && b.x < vx0) || (a.x > vx1 && b.x > vx1) || (a.y < vy0 && b.y < vy0) || (a.y > vy1 && b.y > vy1)) continue;
           if (focus !== null && (e.source === focus || e.target === focus)) continue;
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          trace2D(a.x, a.y, b.x, b.y, ei);
           tagCount++;
         }
         if (tagCount > 0) {
@@ -1898,12 +2067,11 @@ export function GraphView() {
       if (highlightEdges.length > 0) {
         ctx.beginPath();
         for (let i = 0; i < highlightEdges.length; i++) {
-          const e = highlightEdges[i];
+          const [e, ei] = highlightEdges[i];
           const a = posMap[e.source];
           const b = posMap[e.target];
           if (!a || !b) continue;
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          trace2D(a.x, a.y, b.x, b.y, ei);
         }
         ctx.globalAlpha = 0.95;
         ctx.strokeStyle = '#d97706';
@@ -1914,12 +2082,11 @@ export function GraphView() {
       if (pathEdges.length > 0) {
         ctx.beginPath();
         for (let i = 0; i < pathEdges.length; i++) {
-          const e = pathEdges[i];
+          const [e, ei] = pathEdges[i];
           const a = posMap[e.source];
           const b = posMap[e.target];
           if (!a || !b) continue;
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          trace2D(a.x, a.y, b.x, b.y, ei);
         }
         ctx.globalAlpha = 1;
         ctx.strokeStyle = '#dc2626';
@@ -2009,7 +2176,7 @@ export function GraphView() {
           continue;
         }
 
-        const color = colorOf(n, filters.colorBy, communities.get(n.id));
+        const color = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
         const isDim = hasFocusDim && neighborIds !== null && !neighborIds.has(n.id);
         const mapTarget = isDim && dimByColor ? dimByColor : normalByColor;
         let bucket = mapTarget.get(color);
@@ -2064,7 +2231,7 @@ export function GraphView() {
       const isHover = hoverRef.current === n.id;
       const isNb = neighborIds?.has(n.id) && !isSel;
       const dim = hasFocusDim && neighborIds ? !neighborIds.has(n.id) : false;
-      const color = colorOf(n, filters.colorBy, communities.get(n.id));
+      const color = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
       const isPath = pathSet.has(n.id);
       const isMulti = multi.has(n.id);
       const isPinned = pinnedSet.has(n.id);
@@ -2073,30 +2240,30 @@ export function GraphView() {
 
       ctx.globalAlpha = (dim && !isPath ? 0.25 : 1) * depthOpacity;
 
+      const shape = shapeById[n.id] ?? nodeShape;
+      ctx.lineJoin = 'round';
+
       if (isSel || isHover || isNb || isPath || isMulti || isPinned || depthVal === 0) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2);
+        traceCanvasShape(ctx, shape, p.x, p.y, r + 5);
         ctx.strokeStyle = isPath ? '#dc2626' : isMulti ? '#7c3aed' : isPinned ? '#4f46e5' : (isSel || depthVal === 0) ? '#d97706' : color;
         ctx.lineWidth = isSel || isPath || isMulti || isPinned || depthVal === 0 ? 2 : 1;
         ctx.stroke();
       }
       if (depthVal === 0) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 9, 0, Math.PI * 2);
+        traceCanvasShape(ctx, shape, p.x, p.y, r + 9);
         ctx.strokeStyle = 'rgba(217,119,6,0.5)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
       if (n.kind === 'folder') {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 3.2, 0, Math.PI * 2);
+        traceCanvasShape(ctx, shape, p.x, p.y, r + 3.2);
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
 
-      traceCanvasShape(ctx, shapeById[n.id] ?? nodeShape, p.x, p.y, r);
+      traceCanvasShape(ctx, shape, p.x, p.y, r);
       if (n.kind === 'ghost') ctx.globalAlpha *= 0.55;
       ctx.fillStyle = color;
       ctx.fill();
@@ -2163,7 +2330,7 @@ export function GraphView() {
     }
 
     ctx.restore();
-  }, [theme, selected, dimOthers, neighborIds, pathEdgeSet, pathSet, multi, mode, dir, model.byId, filters, communities, localDepthMap, shapeById, nodeShape, lang, ramLimit, layout, customSubLayout, planetarySystem]);
+  }, [theme, selected, dimOthers, neighborIds, pathEdgeSet, pathSet, multi, mode, dir, model.byId, filters, communities, localDepthMap, shapeById, nodeShape, lang, ramLimit, layout, customSubLayout]);
 
   const canvasCapNodes = visibleNodes.length;
 
@@ -2205,6 +2372,7 @@ export function GraphView() {
         showLabels: filters.showLabels,
         showTags: filters.showTags,
         showArrows: filters.showArrows,
+        straightEdges: filters.straightEdges,
         sizeByDegree: filters.sizeByDegree,
         nodeShape,
         shapeById,
@@ -2212,7 +2380,7 @@ export function GraphView() {
         planetConfig,
         planetaryMeta: (layout3D === 'planet' || (layout3D === 'custom3d' && customSubLayout3D === 'planet')) ? planetaryMetaRef.current : null,
         ramLimit,
-        getNodeColor: (n) => colorOf(n, filters.colorBy, communities.get(n.id)),
+        getNodeColor: (n) => colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current),
         getNodeRadius: (n) => radiusOf(n, filters.sizeByDegree),
         getNodeTitle: (n) => displayTitleStr(n.title, lang),
         traceShape: traceCanvasShape,
@@ -2282,7 +2450,7 @@ export function GraphView() {
       const n = ns[i];
       const p = map[n.id];
       if (!p) continue;
-      ctx.fillStyle = colorOf(n, filters.colorBy, communities.get(n.id));
+      ctx.fillStyle = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
       ctx.fillRect(p.x * sc + ox - dotR * 0.5, p.y * sc + oy - dotR * 0.5, dotR, dotR);
     }
 
@@ -2568,9 +2736,20 @@ export function GraphView() {
       }
       spatialDirtyRef.current = true;
       const wIdx = workerIdxByIdRef.current.get(d.id);
+      const forceModeActive = layout === 'force' || (layout === 'custom' && customSubLayout === 'force');
       if (wIdx !== undefined && workerRef.current) {
         const lead = posRef.current[d.id];
-        if (lead) workerRef.current.update({ dragIdx: wIdx, dragX: lead.x, dragY: lead.y });
+        if (lead) {
+          workerRef.current.update({
+            dragIdx: wIdx,
+            dragX: lead.x,
+            dragY: lead.y,
+            ...(forceModeActive ? { alpha: 0.45 } : {}),
+          });
+        }
+      } else if (forceModeActive && !running) {
+        setRunning(true);
+        setSimGeneration((g) => g + 1);
       }
       if (!moveRaf.current) {
         moveRaf.current = requestAnimationFrame(() => {
@@ -2879,8 +3058,7 @@ export function GraphView() {
       return;
     }
     if (customSubLayout === 'force') {
-      alphaRef.current = 1;
-      setRunning(true);
+      reheatForce();
       return;
     }
     const targetKind: LayoutKind = customSubLayout === 'custom' ? 'clustered' : customSubLayout;
@@ -3001,7 +3179,7 @@ export function GraphView() {
     }
     setLayout(kind);
     setMulti(new Set());
-    if (kind === 'force') { planetaryMetaRef.current = null; alphaRef.current = 1; setRunning(true); force(); return; }
+    if (kind === 'force') { planetaryMetaRef.current = null; reheatForce(); force(); return; }
     if (kind === 'custom') {
       if (customSubLayout === 'planet') {
         const ps = computePlanetarySystem(model, communities, planetarySystemRef.current);
@@ -3370,7 +3548,7 @@ export function GraphView() {
         const x = buf.sx[idx];
         const y = buf.sy[idx];
         const r = Math.max(1.5, buf.rad[idx]);
-        const fill = colorOf(n, filters.colorBy, communities.get(n.id));
+        const fill = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
         const label = filters.showLabels && buf.count <= 300
           ? `<text x="${x.toFixed(1)}" y="${(y + r + 11).toFixed(1)}" text-anchor="middle" font-size="10" fill="#64748b">${escXml(displayTitleStr(n.title, lang))}</text>`
           : '';
@@ -3400,7 +3578,7 @@ export function GraphView() {
         const p = posRef.current[n.id];
         if (!p) return '';
         const r = radiusOf(n, filters.sizeByDegree);
-        const fill = colorOf(n, filters.colorBy, communities.get(n.id));
+        const fill = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
         const label = filters.showLabels ? `<text x="${p.x}" y="${p.y + r + 13}" text-anchor="middle" font-size="11" fill="#64748b">${escXml(displayTitleStr(n.title, lang))}</text>` : '';
         return `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" />${label}`;
       }).join('');
@@ -3485,12 +3663,12 @@ export function GraphView() {
         pos3D: pos3DRef.current, buf: createProjected3DBuffer(), theme, withBackground: true,
         selected, hover: null, dimOthers, neighborIds, pathSet, pathEdgeSet, multi,
         pinned: pinnedRef.current, showLabels: filters.showLabels, showTags: filters.showTags, showArrows: filters.showArrows,
-        sizeByDegree: filters.sizeByDegree, nodeShape, shapeById,
+        straightEdges: filters.straightEdges, sizeByDegree: filters.sizeByDegree, nodeShape, shapeById,
         planetMeta: null,
         planetConfig,
         planetaryMeta: (layout3D === 'planet' || (layout3D === 'custom3d' && customSubLayout3D === 'planet')) ? planetaryMetaRef.current : null,
         ramLimit,
-        getNodeColor: (n) => colorOf(n, filters.colorBy, communities.get(n.id)),
+        getNodeColor: (n) => colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current),
         getNodeRadius: (n) => radiusOf(n, filters.sizeByDegree),
         getNodeTitle: (n) => displayTitleStr(n.title, lang),
         traceShape: traceCanvasShape,
@@ -3622,8 +3800,11 @@ export function GraphView() {
       else if (e.code === 'Space') {
         e.preventDefault();
         if (dimModeRef.current === '3d') {
-          updatePlanetConfig({ autoRotate: !(planetarySystemRef.current.autoRotate || planetConfig.autoRotate) }, false);
-        } else {
+          if (!e.repeat) {
+            updatePlanetConfig({ autoRotate: !(planetarySystemRef.current.autoRotate || planetConfig.autoRotate) }, false);
+          }
+        } else if (!e.repeat) {
+          spacePanRef.current = true;
           setRunning((r) => !r);
         }
       }
@@ -3650,9 +3831,6 @@ export function GraphView() {
       }
       else if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && dimModeRef.current === '2d') {
         setPanTool((v) => !v);
-      }
-      else if (e.code === 'Space' && !e.repeat && dimModeRef.current === '2d') {
-        spacePanRef.current = true;
       }
       else if (e.code === 'KeyM' && !e.ctrlKey && !e.metaKey && dimModeRef.current === '2d') {
         setShowMinimap((v) => !v);
@@ -3700,6 +3878,14 @@ export function GraphView() {
     else containerRef.current?.requestFullscreen?.();
   };
 
+  const resetFilters = useCallback(() => {
+    setFilters(
+      graphLinkMode === 'vault'
+        ? { ...DEFAULT_FILTERS, showFolders: false, showTags: false }
+        : DEFAULT_FILTERS,
+    );
+  }, [graphLinkMode]);
+
   if (!currentProject) return null;
 
   const selNode = selected ? model.byId.get(selected) || null : null;
@@ -3714,10 +3900,15 @@ export function GraphView() {
   const renderNodes = useCanvas ? [] : (allRenderNodes.length > MAX_RENDER_NODES ? allRenderNodes.slice(0, MAX_RENDER_NODES) : allRenderNodes);
   const renderIds = useCanvas ? null : new Set(renderNodes.map((n) => n.id));
   const renderEdges = useCanvas || !renderIds ? [] : visibleEdges.filter((e) => renderIds.has(e.source) || renderIds.has(e.target)).slice(0, MAX_RENDER_NODES * 2);
+
   const activeFilterCount =
     filters.tags.length + filters.folders.length + filters.types.length + filters.statuses.length +
     (filters.query.trim() ? 1 : 0) +
-    (filters.showIsolated ? 0 : 1) + (filters.showTags ? 0 : 1) + (filters.showGhosts ? 0 : 1) + (filters.showFolders ? 0 : 1) + (filters.showLabels ? 0 : 1);
+    (filters.showIsolated ? 0 : 1) +
+    (graphLinkMode === 'vault' ? 0 : (filters.showTags ? 0 : 1)) +
+    (filters.showGhosts ? 0 : 1) +
+    (graphLinkMode === 'vault' ? 0 : (filters.showFolders ? 0 : 1)) +
+    (filters.showLabels ? 0 : 1);
 
   const minimap = () => {
     const ns = visibleNodes;
@@ -4092,8 +4283,10 @@ export function GraphView() {
             <button onClick={() => { setMode('global'); setLocalCenter(null); }} title={t(lang, 'Общий граф')} className={`p-1.5 ${mode === 'global' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><MapIcon className="w-4 h-4" /></button>
             <button onClick={() => { const c = selected || currentNode?.id || null; setLocalCenter(c); setMode('local'); }} title={t(lang, 'Локальный граф выбранной заметки')} className={`p-1.5 ${mode === 'local' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><Crosshair className="w-4 h-4" /></button>
           </div>
-          <div className="flex items-center rounded overflow-hidden border border-border-light dark:border-dark-border text-[11px] font-medium">
+          <CrystalTabRail activeKey={graphLinkMode} className="p-0.5 gap-0.5 rounded-lg border border-border-light dark:border-dark-border text-[11px] font-medium">
             <button
+              data-cg-item="true"
+              data-cg-active={graphLinkMode === 'vault' ? 'true' : undefined}
               onClick={() => {
                 setGraphLinkMode('vault');
                 setFilters((f) => ({ ...f, showFolders: false, showTags: false }));
@@ -4101,11 +4294,13 @@ export function GraphView() {
                 setToast(t(lang, 'Режим заметок: только реальные связи [[...]]'));
               }}
               title={t(lang, 'Только заметки и вики-ссылки (без узлов папок и тегов)')}
-              className={`px-2 py-1 transition-colors ${graphLinkMode === 'vault' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+              className={`px-2 py-1 transition-colors rounded-md ${graphLinkMode === 'vault' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               {t(lang, 'Заметки и ссылки')}
             </button>
             <button
+              data-cg-item="true"
+              data-cg-active={graphLinkMode === 'full' ? 'true' : undefined}
               onClick={() => {
                 setGraphLinkMode('full');
                 setFilters((f) => ({ ...f, showFolders: true, showTags: true }));
@@ -4113,11 +4308,11 @@ export function GraphView() {
                 setToast(t(lang, 'Полный граф: заметки, папки и теги'));
               }}
               title={t(lang, 'Полный режим: папки, теги, иерархия и планеты')}
-              className={`px-2 py-1 transition-colors ${graphLinkMode === 'full' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+              className={`px-2 py-1 transition-colors rounded-md ${graphLinkMode === 'full' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               {t(lang, 'Полный Ketharune')}
             </button>
-          </div>
+          </CrystalTabRail>
           {dimMode === '2d' && (
             <button
               onClick={() => setPanTool((v) => !v)}
@@ -4127,8 +4322,10 @@ export function GraphView() {
               <Hand className="w-4 h-4" />
             </button>
           )}
-          <div className="flex items-center rounded overflow-hidden border border-border-light dark:border-dark-border text-[11px] font-semibold">
+          <CrystalTabRail activeKey={dimMode} className="p-0.5 gap-0.5 rounded-lg border border-border-light dark:border-dark-border text-[11px] font-semibold">
             <button
+              data-cg-item="true"
+              data-cg-active={dimMode === '2d' ? 'true' : undefined}
               onClick={() => {
                 if (dimMode === '3d') {
                   persist3DNow(layout3D, planetConfig, camera3DRef.current);
@@ -4137,11 +4334,13 @@ export function GraphView() {
                 }
               }}
               title={t(lang, '2D-режим графа')}
-              className={`px-2 py-1 transition-colors ${dimMode === '2d' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+              className={`px-2 py-1 transition-colors rounded-md ${dimMode === '2d' ? 'text-accent dark:text-dark-accent' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               2D
             </button>
             <button
+              data-cg-item="true"
+              data-cg-active={dimMode === '3d' ? 'true' : undefined}
               onClick={() => {
                 if (dimMode !== '3d') {
                   setRunning(false);
@@ -4149,11 +4348,11 @@ export function GraphView() {
                 }
               }}
               title={t(lang, 'Переключить граф в 3D-режим')}
-              className={`px-2 py-1 flex items-center gap-1 transition-colors ${dimMode === '3d' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'}`}
+              className={`px-2 py-1 flex items-center gap-1 transition-colors rounded-md ${dimMode === '3d' ? 'text-accent dark:text-dark-accent' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               <Box className="w-3.5 h-3.5" /> 3D
             </button>
-          </div>
+          </CrystalTabRail>
           {currentNode && model.byId.has(currentNode.id) && (
             <button onClick={() => { setSelected(currentNode.id); setMode('global'); setLocalCenter(null); focusNode(currentNode.id); }} title={t(lang, 'К текущей заметке')} className="p-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated"><LocateFixed className="w-4 h-4" /></button>
           )}
@@ -4165,7 +4364,7 @@ export function GraphView() {
                 {visibleNodes.length === 0 && <div className="px-2 py-1.5 text-ink-tertiary">{t(lang, 'Ничего не найдено')}</div>}
                 {visibleNodes.slice(0, 12).map((n) => (
                   <button key={n.id} onClick={() => { setSelected(n.id); focusNode(n.id); setFilters((f) => ({ ...f, query: '' })); }} className="w-full text-left px-2 py-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full shrink-0" style={{ background: colorOf(n, filters.colorBy, communities.get(n.id)) }} />
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ background: colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current) }} />
                     <span className="truncate" data-i18n-ignore>{displayTitleStr(n.title, lang)}</span>
                   </button>
                 ))}
@@ -4178,8 +4377,10 @@ export function GraphView() {
               if (dimMode === '3d') {
                 if (layout3D !== 'force3d') applyLayout3D('force3d');
                 else setRunning3D((r) => !r);
+              } else if (running) {
+                setRunning(false);
               } else {
-                setRunning((r) => !r);
+                reheatForce();
               }
             }}
             title={(dimMode === '3d' ? running3D : running) ? t(lang, 'Остановить раскладку') : t(lang, 'Запустить раскладку')}
@@ -4370,7 +4571,7 @@ export function GraphView() {
             {filters.folders.length > 0 && <span className="px-1 rounded bg-amber-500/20">{t(lang, 'папки: {n}', { n: filters.folders.length })}</span>}
             {filters.types.length > 0 && <span className="px-1 rounded bg-amber-500/20">{t(lang, 'типы: {n}', { n: filters.types.length })}</span>}
             {filters.statuses.length > 0 && <span className="px-1 rounded bg-amber-500/20">{t(lang, 'статусы: {n}', { n: filters.statuses.length })}</span>}
-            <button onClick={() => setFilters(DEFAULT_FILTERS)} className="ml-auto text-[11px] px-2 py-0.5 rounded bg-amber-500 text-white">{t(lang, 'Сбросить всё')}</button>
+            <button onClick={resetFilters} className="ml-auto text-[11px] px-2 py-0.5 rounded bg-amber-500 text-white">{t(lang, 'Сбросить всё')}</button>
           </div>
         )}
 
@@ -4490,7 +4691,7 @@ export function GraphView() {
                 const isHover = hover === n.id;
                 const isNb = neighborIds?.has(n.id) && !isSel;
                 const dim = dimOthers && neighborIds ? !neighborIds.has(n.id) : false;
-                const color = colorOf(n, filters.colorBy, communities.get(n.id));
+                const color = colorOf(n, filters.colorBy, communities.get(n.id), colorGroupsRef.current);
                 const isPath = pathSet.has(n.id);
                 const isMulti = multi.has(n.id);
                 const isPinned = pinnedNodes.has(n.id);
@@ -4519,11 +4720,18 @@ export function GraphView() {
                     onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, id: n.id }); }}
                     style={{ cursor: 'pointer' }}>
                     <title>{displayTitleStr(n.title, lang)}</title>
-                    {(isSel || isHover || isNb || isPath || isMulti || depth === 0) && <circle r={r + 5} fill="none" stroke={isPath ? '#dc2626' : isMulti ? '#7c3aed' : (isSel || depth === 0) ? '#d97706' : color} strokeWidth={isSel || isPath || isMulti || depth === 0 ? 2 : 1} opacity={0.85} />}
-                    {isPinned && <circle r={r + 3} fill="none" stroke="#0d9488" strokeWidth={1.5} strokeDasharray="3 2" opacity={0.9} />}
-                    {n.kind === 'folder' && <circle r={r + 3.2} fill="none" stroke={color} strokeWidth={1.5} opacity={0.85} />}
-                    {depth === 0 && <circle r={r + 9} fill="none" stroke="#d97706" strokeWidth={1} opacity={0.5} />}
-                    {shapeEl(shapeById[n.id] ?? nodeShape, r, color, n.kind === 'ghost')}
+                    {(() => {
+                      const sh = shapeById[n.id] ?? nodeShape;
+                      return (
+                        <>
+                          {(isSel || isHover || isNb || isPath || isMulti || depth === 0) && shapeOutlineEl(sh, r + 5, isPath ? '#dc2626' : isMulti ? '#7c3aed' : (isSel || depth === 0) ? '#d97706' : color, isSel || isPath || isMulti || depth === 0 ? 2 : 1, 0.85)}
+                          {isPinned && shapeOutlineEl(sh, r + 3, '#0d9488', 1.5, 0.9, '3 2')}
+                          {n.kind === 'folder' && shapeOutlineEl(sh, r + 3.2, color, 1.5, 0.85)}
+                          {depth === 0 && shapeOutlineEl(sh, r + 9, '#d97706', 1, 0.5)}
+                          {shapeEl(sh, r, color, n.kind === 'ghost')}
+                        </>
+                      );
+                    })()}
                     {showLabel && (
                       <text x={0} y={r + 13} textAnchor="middle" fontSize={11 / Math.max(0.7, camera.k)} fill="currentColor" className="text-ink dark:text-dark-text pointer-events-none select-none" style={{ paintOrder: 'stroke', stroke: theme === 'dark' ? 'rgba(18,16,14,0.8)' : theme === 'sepia' ? 'rgba(244,236,216,0.88)' : 'rgba(251,247,240,0.88)', strokeWidth: 3 / Math.max(0.7, camera.k), strokeLinejoin: 'round' }}>
                         {displayTitleStr(n.title, lang).length > 28 ? displayTitleStr(n.title, lang).slice(0, 27) + '…' : displayTitleStr(n.title, lang)}
@@ -4551,12 +4759,27 @@ export function GraphView() {
               <button onClick={() => animateCamera3D({ ...camera3DRef.current, yaw: 0, pitch: 0, panX: 0, panY: 0 })} className="px-1.5 py-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'Спереди')}</button>
               <button onClick={() => animateCamera3D({ ...camera3DRef.current, yaw: Math.PI / 2, pitch: 0, panX: 0, panY: 0 })} className="px-1.5 py-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated">{t(lang, 'Сбоку')}</button>
               <span className="w-px h-3 bg-border-light dark:bg-dark-border mx-0.5" />
-              <button onClick={() => animateCamera3D({ ...DEFAULT_CAMERA_3D, dist: camera3DRef.current.dist })} className="px-1.5 py-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-accent dark:text-dark-accent">{t(lang, 'Сброс вида')}</button>
+              <button
+                onClick={() => {
+                  const pts = Object.values(pos3DRef.current);
+                  let maxR = 160;
+                  for (const p of pts) {
+                    const r = Math.hypot(p.x, p.y, p.z);
+                    if (r > maxR) maxR = r;
+                  }
+                  const minDim = Math.max(240, Math.min(size.w, size.h));
+                  const fitDist = Math.max(260, Math.min(12000, (maxR * DEFAULT_CAMERA_3D.fov) / (minDim * 0.36) + maxR * 0.35));
+                  animateCamera3D({ ...DEFAULT_CAMERA_3D, dist: fitDist });
+                }}
+                className="px-1.5 py-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-accent dark:text-dark-accent"
+              >
+                {t(lang, 'Сброс вида')}
+              </button>
             </div>
           )}
 
           {hoverNode && !pathMode && !menu && !canvasMenu && (() => {
-            const color = colorOf(hoverNode, filters.colorBy, communities.get(hoverNode.id));
+            const color = colorOf(hoverNode, filters.colorBy, communities.get(hoverNode.id), colorGroupsRef.current);
             const cardW = 224;
             const left = Math.max(8, Math.min(pointer.x + 14, size.w - cardW - 8));
             const top = Math.max(8, Math.min(pointer.y + 14, size.h - 150));
@@ -4636,7 +4859,7 @@ export function GraphView() {
               ) : (
                 <>
                   <span>{t(lang, 'Нет заметок, удовлетворяющих фильтрам.')}</span>
-                  {activeFilterCount > 0 && <button onClick={() => setFilters(DEFAULT_FILTERS)} className="pointer-events-auto text-xs px-2 py-1 rounded bg-accent text-white">{t(lang, 'Сбросить фильтры')}</button>}
+                  {activeFilterCount > 0 && <button onClick={resetFilters} className="pointer-events-auto text-xs px-2 py-1 rounded bg-accent text-white">{t(lang, 'Сбросить фильтры')}</button>}
                 </>
               )}
             </div>
@@ -4696,7 +4919,7 @@ export function GraphView() {
       {showSettings && <div className="w-72 border-l border-border-light dark:border-dark-border flex flex-col graph-settings-panel">
         <div className="p-2 border-b border-border-light dark:border-dark-border flex items-center justify-between">
           <span className="text-sm font-medium">{t(lang, 'Настройки графа')}</span>
-          <button onClick={() => { setFilters(DEFAULT_FILTERS); setPhysics({ repulsion: 9000, link: 90, gravity: 0.03 }); setNodeShape('circle'); setRenderMode('auto'); alphaRef.current = 1; }} title={t(lang, 'Сбросить')} className="p-1"><RotateCcw className="w-4 h-4" /></button>
+          <button onClick={() => { resetFilters(); setNodeShape('circle'); setRenderMode('auto'); reheatForce({ repulsion: 9000, link: 90, linkStrength: 0.35, gravity: 0.03 }); }} title={t(lang, 'Сбросить')} className="p-1"><RotateCcw className="w-4 h-4" /></button>
         </div>
         <div className="flex-1 overflow-auto custom-scrollbar p-3 space-y-4 text-xs">
           <div>
@@ -4709,7 +4932,25 @@ export function GraphView() {
             <label className="flex items-center gap-2 py-0.5"><input type="checkbox" checked={filters.showFolders} onChange={(e) => setFilters((f) => ({ ...f, showFolders: e.target.checked }))} /> {t(lang, 'Узлы-папки')}</label>
             <label className="flex items-center gap-2 py-0.5"><input type="checkbox" checked={filters.showGhosts} onChange={(e) => setFilters((f) => ({ ...f, showGhosts: e.target.checked }))} /> {t(lang, 'Неразрешённые ссылки')}</label>
             <label className="flex items-center gap-2 py-0.5"><input type="checkbox" checked={filters.showArrows} onChange={(e) => setFilters((f) => ({ ...f, showArrows: e.target.checked }))} /> {t(lang, 'Стрелки связей')}</label>
-            <label className="flex items-center gap-2 py-0.5"><input type="checkbox" checked={filters.straightEdges} onChange={(e) => setFilters((f) => ({ ...f, straightEdges: e.target.checked }))} /> {t(lang, 'Прямые связи')}</label>
+            <div className="flex items-center justify-between gap-2 py-1">
+              <span className="text-ink-secondary dark:text-dark-text-secondary">{t(lang, 'Линии связей')}</span>
+              <div className="inline-flex rounded-md border border-border-light dark:border-dark-border p-0.5 bg-paper dark:bg-dark-bg">
+                <button
+                  type="button"
+                  onClick={() => setFilters((f) => ({ ...f, straightEdges: false }))}
+                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${!filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+                >
+                  {t(lang, 'Изогнутые')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilters((f) => ({ ...f, straightEdges: true }))}
+                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+                >
+                  {t(lang, 'Ровные')}
+                </button>
+              </div>
+            </div>
             <label className="flex items-center gap-2 py-0.5 mt-1">{t(lang, 'Цвет по')}
               <select value={filters.colorBy} onChange={(e) => setFilters((f) => ({ ...f, colorBy: e.target.value as ColorBy }))} className="input text-xs w-auto">
                 <option value="folder">{t(lang, 'Папке')}</option>
@@ -4719,6 +4960,47 @@ export function GraphView() {
                 <option value="community">{t(lang, 'Сообществу')}</option>
               </select>
             </label>
+            <div className="mt-1.5 p-2 rounded border border-border-light dark:border-dark-border bg-paper-elevated/60 dark:bg-dark-elevated/60 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-ink-secondary dark:text-dark-text-secondary">{t(lang, 'Цветовые группы')}</span>
+                <button
+                  type="button"
+                  onClick={() => updateColorGroups([...colorGroups, { id: `cg-${Date.now().toString(36)}`, query: '', color: PALETTE[colorGroups.length % PALETTE.length] }])}
+                  className="text-[10px] px-1.5 py-0.5 rounded bg-accent/15 text-accent dark:text-dark-accent hover:bg-accent/25 flex items-center gap-0.5"
+                >
+                  <Plus className="w-3 h-3" /> {t(lang, 'Группа')}
+                </button>
+              </div>
+              {colorGroups.length === 0 ? (
+                <div className="text-[10px] text-ink-tertiary">{t(lang, 'Правила: tag:герой, path:Папка, ext:canvas, status:done')}</div>
+              ) : (
+                <div className="space-y-1">
+                  {colorGroups.map((cg) => (
+                    <div key={cg.id} className="flex items-center gap-1">
+                      <input
+                        type="color"
+                        value={cg.color}
+                        onChange={(e) => updateColorGroups(colorGroups.map((x) => (x.id === cg.id ? { ...x, color: e.target.value } : x)))}
+                        className="w-5 h-5 rounded cursor-pointer border-0 bg-transparent shrink-0"
+                      />
+                      <input
+                        value={cg.query}
+                        onChange={(e) => updateColorGroups(colorGroups.map((x) => (x.id === cg.id ? { ...x, query: e.target.value } : x)))}
+                        placeholder="tag: / path: / ext:"
+                        className="input text-[11px] py-0.5 px-1.5 flex-1 min-w-0 font-mono"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => updateColorGroups(colorGroups.filter((x) => x.id !== cg.id))}
+                        className="p-0.5 text-rose-500 hover:bg-rose-500/10 rounded"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
             <label className="flex items-center gap-2 py-0.5 mt-1">{t(lang, 'Раскладка')} <HelpTip text={t(lang, 'Настраиваемая — сохраняет позиции, расставленные пользователем, и позволяет применять под-раскладки (включая планетарную). Планетарная — отдельные планеты, кольца и спутники. Кластерная — группы по сообществам графа. Силовая — физическая модель. Радиальная — кольца вокруг центра. Иерархическая — уровни от корня.')} /></label>
             <label className="flex items-center gap-2 py-0.5 mt-1">
               <select
@@ -4771,19 +5053,29 @@ export function GraphView() {
               </div>
             )}
             {(layout === 'planet' || (layout === 'custom' && customSubLayout === 'planet')) && renderPlanetaryEditor()}
-            {layout === 'force' && (
-              <div className="mt-1 p-2 rounded border border-border-light dark:border-dark-border bg-paper-elevated dark:bg-dark-elevated space-y-1">
+            {(layout === 'force' || (layout === 'custom' && customSubLayout === 'force')) && (
+              <div className="mt-1 p-2 rounded border border-border-light dark:border-dark-border bg-paper-elevated dark:bg-dark-elevated space-y-1.5">
                 <div className="text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">{t(lang, 'Силовая раскладка')}</div>
                 <div className="text-[10px] text-ink-tertiary dark:text-dark-text-tertiary">{t(lang, 'Физическая модель: узлы отталкиваются, связи притягивают, центр притягивает.')}</div>
                 <label className="block py-0.5">{t(lang, 'Отталкивание')} <span className="text-ink-tertiary">{physics.repulsion}</span>
-                  <input type="range" min={2000} max={20000} step={500} value={physics.repulsion} onChange={(e) => { setPhysics((p) => ({ ...p, repulsion: parseInt(e.target.value) })); alphaRef.current = 1; setRunning(true); }} className="w-full" />
+                  <input type="range" min={2000} max={25000} step={500} value={physics.repulsion} onChange={(e) => reheatForce({ repulsion: parseInt(e.target.value, 10) })} className="w-full" />
                 </label>
                 <label className="block py-0.5">{t(lang, 'Длина связей')} <span className="text-ink-tertiary">{physics.link}</span>
-                  <input type="range" min={40} max={220} step={5} value={physics.link} onChange={(e) => { setPhysics((p) => ({ ...p, link: parseInt(e.target.value) })); alphaRef.current = 1; setRunning(true); }} className="w-full" />
+                  <input type="range" min={35} max={240} step={5} value={physics.link} onChange={(e) => reheatForce({ link: parseInt(e.target.value, 10) })} className="w-full" />
                 </label>
-                <label className="block py-0.5">{t(lang, 'Притяжение к центру')} <span className="text-ink-tertiary">{physics.gravity.toFixed(2)}</span>
-                  <input type="range" min={0} max={0.12} step={0.005} value={physics.gravity} onChange={(e) => { setPhysics((p) => ({ ...p, gravity: parseFloat(e.target.value) })); alphaRef.current = 1; setRunning(true); }} className="w-full" />
+                <label className="block py-0.5">{t(lang, 'Сила связей')} <span className="text-ink-tertiary">{physics.linkStrength.toFixed(2)}</span>
+                  <input type="range" min={0.05} max={1} step={0.05} value={physics.linkStrength} onChange={(e) => reheatForce({ linkStrength: parseFloat(e.target.value) })} className="w-full" />
                 </label>
+                <label className="block py-0.5">{t(lang, 'Притяжение к центру')} <span className="text-ink-tertiary">{physics.gravity.toFixed(3)}</span>
+                  <input type="range" min={0} max={0.14} step={0.005} value={physics.gravity} onChange={(e) => reheatForce({ gravity: parseFloat(e.target.value) })} className="w-full" />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => reheatForce()}
+                  className="w-full py-1 px-2 rounded bg-accent/15 text-accent dark:text-dark-accent hover:bg-accent/25 text-[10px] font-medium"
+                >
+                  {t(lang, 'Перезапустить физику')}
+                </button>
               </div>
             )}
             {layout === 'radial' && (
@@ -5144,7 +5436,7 @@ export function GraphView() {
           { label: t(lang, 'Экспорт в PNG'), run: () => exportPng(2) },
           { label: t(lang, 'Экспорт в JSON'), run: exportJson },
           { label: t(lang, 'Импорт JSON…'), run: () => fileRef.current?.click() },
-          { label: t(lang, 'Сбросить фильтры'), run: () => setFilters(DEFAULT_FILTERS) },
+          { label: t(lang, 'Сбросить фильтры'), run: resetFilters },
           { label: t(lang, 'Общий граф'), run: () => { setMode('global'); setLocalCenter(null); } },
           ...(currentNode ? [{ label: t(lang, 'К текущей заметке: {title}', { title: displayTitleStr(currentNode.title, lang) }), run: () => focusNode(currentNode.id) }] : []),
         ];

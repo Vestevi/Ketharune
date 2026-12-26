@@ -857,7 +857,7 @@ export function runLocalProofreading(
 
     // 2b. Wrong keyboard layout check (e.g. "ghbdtn" -> "привет", "руддщ" -> "hello")
     if (raw.length >= 3) {
-      if (/^[a-zA-Z\[\];',.`]+$/.test(raw)) {
+      if (/^[a-zA-Z[\];',.`]+$/.test(raw)) {
         const asRu = convertKeyboardLayout(raw, 'en2ru');
         if (asRu && COMMON_RU_LAYOUT_WORDS.has(asRu.toLowerCase())) {
           push({

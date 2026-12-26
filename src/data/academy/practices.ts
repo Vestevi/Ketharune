@@ -36,6 +36,13 @@ export interface PracticeEvaluation {
   lessonId: string;
 }
 
+export interface DraftCriterion {
+  id: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+}
+
 export interface LocalDraftEvaluation {
   wordCount: number;
   goalWords?: number;
@@ -49,6 +56,11 @@ export interface LocalDraftEvaluation {
   criteriaPassed: number;
   criteriaTotal: number;
   overallPassed: boolean;
+  criteria: DraftCriterion[];
+  lexicalDiversity: number;
+  isSpamOrRepetitive: boolean;
+  promptCoveragePct: number;
+  scorePercent: number;
 }
 
 export const ACADEMY_PRACTICES: AcademyPractice[] = [
@@ -1702,9 +1714,19 @@ export function evaluatePractice(
   };
 }
 
+const DRAFT_STOP_WORDS = new Set([
+  'что', 'это', 'как', 'так', 'его', 'её', 'они', 'она', 'оно', 'мы', 'вы', 'для', 'или',
+  'при', 'над', 'под', 'про', 'без', 'уже', 'ещё', 'еще', 'вот', 'где', 'там', 'тут', 'когда',
+  'было', 'быть', 'есть', 'были', 'была', 'себя', 'себе', 'если', 'чтобы', 'только', 'очень',
+  'все', 'всё', 'всю', 'всех', 'может', 'будет', 'этого', 'этом', 'этой', 'того', 'том',
+  'the', 'and', 'that', 'with', 'for', 'this', 'from', 'have', 'they', 'were', 'been', 'their',
+  'there', 'what', 'when', 'which', 'would', 'could', 'into', 'about', 'only', 'your', 'write',
+]);
+
 /**
- * Deterministic local free-draft analyzer (zero AI) for lesson exercise boxes.
- * Evaluates word count goal, sentence rhythm, local proofreading issues, and checklist progress.
+ * Deterministic local semantic + stylistic draft analyzer (zero AI) for lesson exercise boxes.
+ * Catches repetitive spam ("word. word. word..."), measures lexical diversity, prompt coverage,
+ * sentence structure, word-count goal (with soft 85% tolerance), proofreading, and checklist progress.
  */
 export function evaluateLessonDraftLocally(
   text: string,
@@ -1713,11 +1735,15 @@ export function evaluateLessonDraftLocally(
     checklistDone?: number;
     checklistTotal?: number;
     language?: 'ru' | 'en' | 'auto';
+    prompt?: string;
+    lessonTitle?: string;
   } = {},
 ): LocalDraftEvaluation {
   const trimmed = text.trim();
-  const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
-  const wordCount = words.length;
+  const rawTokens = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+  const wordCount = rawTokens.length;
+  const wordTokens = trimmed ? (trimmed.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) : [];
+
   const sentences = trimmed
     ? trimmed
         .split(/[.!?…]+/)
@@ -1727,36 +1753,209 @@ export function evaluateLessonDraftLocally(
   const sentenceCount = Math.max(wordCount > 0 ? 1 : 0, sentences.length);
   const avgWordsPerSentence = sentenceCount > 0 ? Math.round((wordCount / sentenceCount) * 10) / 10 : 0;
 
+  // 1. Spam / Repetitiveness & Lexical Diversity check
+  const freq = new Map<string, number>();
+  let maxConsecutiveRepeat = 1;
+  let curRun = 1;
+  for (let i = 0; i < wordTokens.length; i++) {
+    const w = wordTokens[i];
+    freq.set(w, (freq.get(w) || 0) + 1);
+    if (i > 0 && w === wordTokens[i - 1]) {
+      curRun++;
+      if (curRun > maxConsecutiveRepeat) maxConsecutiveRepeat = curRun;
+    } else {
+      curRun = 1;
+    }
+  }
+  const uniqueWords = freq.size;
+  const lexicalDiversity = wordTokens.length > 0 ? Math.round((uniqueWords / wordTokens.length) * 100) : 0;
+  let maxWordShare = 0;
+  let topRepeatedWord = '';
+  for (const [w, cnt] of freq.entries()) {
+    if (DRAFT_STOP_WORDS.has(w) || w.length < 3) continue;
+    const share = cnt / Math.max(1, wordTokens.length);
+    if (share > maxWordShare) {
+      maxWordShare = share;
+      topRepeatedWord = w;
+    }
+  }
+  const uniqueSentences = new Set(sentences.map((s) => s.toLowerCase().replace(/\s+/g, ' '))).size;
+  const dupSentenceRatio = sentences.length >= 3 ? 1 - uniqueSentences / sentences.length : 0;
+
+  // Gibberish / keyboard-mash detector (checks consonant clusters, vowel-less tokens, common keyboard rows)
+  const KEYBOARD_MASH_RE = /(фыва|вапр|апро|прол|ролдж|йцук|цуке|укен|кенг|ячсм|чсми|смит|митб|qwer|wert|erty|asdf|sdfg|dfgh|zxcv|xcvb|cvbn)/i;
+  const VOWEL_RE = /[аеёиоуыэюяaeiouy]/i;
+  const LONG_CONSONANT_RE = /[бвгджзйклмнпрстфхцчшщbcdfghjklmnpqrstvwxz]{6,}/i;
+  let gibberishTokens = 0;
+  let checkedAlphaTokens = 0;
+  for (const w of wordTokens) {
+    if (!/^\p{L}+$/u.test(w) || w.length < 4) continue;
+    checkedAlphaTokens++;
+    if (
+      KEYBOARD_MASH_RE.test(w) ||
+      LONG_CONSONANT_RE.test(w) ||
+      (!VOWEL_RE.test(w) && w.length >= 4) ||
+      /(.)\1{3,}/u.test(w)
+    ) {
+      gibberishTokens++;
+    }
+  }
+  const gibberishRatio = checkedAlphaTokens >= 3 ? gibberishTokens / checkedAlphaTokens : 0;
+  const isGibberish = checkedAlphaTokens >= 3 && gibberishRatio >= 0.35;
+
+  const isSpamOrRepetitive =
+    isGibberish ||
+    (wordCount >= 12 &&
+      (maxConsecutiveRepeat >= 3 ||
+        (wordTokens.length >= 15 && maxWordShare > 0.18) ||
+        (wordTokens.length >= 25 && lexicalDiversity < 42) ||
+        dupSentenceRatio > 0.45));
+
+  // 2. Soft word count goal (>= 85% counts as met so 156/160 passes fairly!)
   const goalWords = options.goalWords;
-  const goalMet = goalWords ? wordCount >= goalWords : wordCount >= 15;
+  const minAcceptedWords = goalWords ? Math.max(5, Math.floor(goalWords * 0.85)) : 15;
+  const goalMet = wordCount >= minAcceptedWords;
 
-  const issues = trimmed
-    ? runLocalProofreading(trimmed, {
-        profile: 'standard',
-        language: options.language ?? 'auto',
-      })
-    : [];
+  // 3. Semantic prompt coverage (checks numbered parts, stems of key prompt words, narrative markers)
+  const promptText = `${options.lessonTitle ?? ''} ${options.prompt ?? ''}`.toLowerCase();
+  const numberedSubparts = (options.prompt ?? '').match(/\b[1-9]\)\s*/g)?.length ?? 0;
+  const draftParagraphsOrLines = trimmed ? trimmed.split(/\r?\n/).filter((l) => l.trim().length > 0).length : 0;
+  const promptTokens = Array.from(
+    new Set(
+      (promptText.match(/\p{L}{4,}/gu) || []).filter((w) => !DRAFT_STOP_WORDS.has(w)),
+    ),
+  );
+  const promptStems = promptTokens.map((w) => w.slice(0, Math.min(5, w.length)));
+  const draftLower = trimmed.toLowerCase();
 
+  let promptCoveragePct = 0;
+  if (promptStems.length === 0) {
+    promptCoveragePct = wordCount >= 10 && !isSpamOrRepetitive ? 100 : 0;
+  } else {
+    let matched = 0;
+    for (const stem of promptStems) {
+      if (stem.length >= 4 && draftLower.includes(stem)) matched++;
+    }
+    const stemRatio = matched / promptStems.length;
+    // Also credit rich multi-sentence narrative prose answering conceptual prompts indirectly (e.g., character bio showing desire/flaw/scene without echoing prompt words verbatim!)
+    const hasNarrativeMarkers =
+      /(?:^|[^\p{L}])(хочет|мечтает|цел[ьиюя]|страх|боит|верит|ошиб|понял|понима|друг|жив[её]т|матер|отц|тратит|работ|привыч|поступ|сцен|решил|геро|want|fear|believ|friend|lives|goal|mistake|learns|scene|action)/iu.test(
+        draftLower,
+      );
+    const hasStructureParts =
+      sentences.length >= Math.max(wordCount >= 50 ? 4 : 2, numberedSubparts) &&
+      uniqueWords >= Math.min(25, Math.max(12, Math.floor(wordCount * 0.45)));
+    const multiPartBonus =
+      numberedSubparts >= 2 && (draftParagraphsOrLines >= numberedSubparts || sentences.length >= numberedSubparts)
+        ? 15
+        : 0;
+    const rawPct = Math.round(
+      Math.min(
+        100,
+        stemRatio * 140 + (hasNarrativeMarkers ? 35 : 0) + (hasStructureParts ? 20 : 0) + multiPartBonus,
+      ),
+    );
+    promptCoveragePct = isSpamOrRepetitive ? Math.min(15, rawPct) : rawPct;
+  }
+
+  // 4. Sentence structure & rhythm
+  const structureOk = !isSpamOrRepetitive && sentences.length >= (wordCount >= 40 ? 3 : 1) && avgWordsPerSentence >= 4.5 && avgWordsPerSentence <= 28;
   let rhythmNote = 'Сбалансированный ритм предложений.';
   if (wordCount === 0) {
     rhythmNote = 'Текст пока пуст.';
-  } else if (avgWordsPerSentence > 24) {
+  } else if (isGibberish) {
+    rhythmNote = 'Обнаружен бессмысленный набор букв — напишите связный осмысленный ответ по заданию.';
+  } else if (isSpamOrRepetitive) {
+    rhythmNote = 'Обнаружен бессмысленный повтор слов или фраз — напишите связный осмысленный текст.';
+  } else if (avgWordsPerSentence > 26) {
     rhythmNote = 'Предложения длинноваты — попробуйте разбить самые сложные.';
   } else if (avgWordsPerSentence < 5 && sentenceCount >= 3) {
     rhythmNote = 'Очень короткие фразы — для спокойной прозы добавьте связок.';
   }
 
+  // 5. Proofreading & style (ignore strict 0-issue limit on long drafts: allow 1 minor note)
+  const issues = trimmed && !isSpamOrRepetitive
+    ? runLocalProofreading(trimmed, {
+        profile: 'standard',
+        language: options.language ?? 'auto',
+      })
+    : [];
+  const allowedIssues = wordCount >= 100 ? 2 : 0;
+  const proofOk = !isSpamOrRepetitive && issues.length <= allowedIssues;
+
+  // 6. Lexical richness criterion
+  const richnessOk = !isSpamOrRepetitive && (wordCount < 20 ? uniqueWords >= Math.ceil(wordCount * 0.6) : lexicalDiversity >= 48);
+
+  const semanticOk = !isSpamOrRepetitive && promptCoveragePct >= 45;
+
+  const criteria: DraftCriterion[] = [
+    {
+      id: 'meaning',
+      label: 'Осмысленность (без спама и повторов)',
+      passed: wordCount > 0 && !isSpamOrRepetitive,
+      detail:
+        wordCount === 0
+          ? 'Добавьте текст ответа.'
+          : isSpamOrRepetitive
+            ? topRepeatedWord
+              ? `Слишком частый повтор «${topRepeatedWord}» (разнообразие ${lexicalDiversity}%).`
+              : `Повторяющиеся предложения или слова (разнообразие ${lexicalDiversity}%).`
+            : `Словарь разнообразен (${lexicalDiversity}% уникальных слов).`,
+    },
+    {
+      id: 'volume',
+      label: 'Объём',
+      passed: goalMet,
+      detail: goalWords
+        ? `${wordCount} / ${goalWords} слов${wordCount >= minAcceptedWords && wordCount < goalWords ? ' (в пределах допуска)' : ''}`
+        : `${wordCount} слов`,
+    },
+    {
+      id: 'semantic',
+      label: 'Соответствие заданию',
+      passed: semanticOk,
+      detail: semanticOk
+        ? `Охват темы: ${promptCoveragePct}%`
+        : `Слабая связь с заданием (${promptCoveragePct}%). Раскройте пункты упражнения конкретными деталями.`,
+    },
+    {
+      id: 'structure',
+      label: 'Структура и ритм',
+      passed: structureOk,
+      detail: `${sentenceCount} предл., в среднем ${avgWordsPerSentence} сл.`,
+    },
+    {
+      id: 'richness',
+      label: 'Лексическое разнообразие',
+      passed: richnessOk,
+      detail: `${lexicalDiversity}% уникальных слов`,
+    },
+    {
+      id: 'proof',
+      label: 'Орфография и стиль',
+      passed: proofOk,
+      detail: isSpamOrRepetitive
+        ? 'Сначала исправьте бессмысленные повторы.'
+        : issues.length === 0
+          ? 'Ошибок не найдено'
+          : `${issues.length} замечаний`,
+    },
+  ];
+
   const checklistDone = options.checklistDone ?? 0;
   const checklistTotal = options.checklistTotal ?? 0;
-  const criteria: boolean[] = [
-    goalMet,
-    issues.length === 0,
-  ];
   if (checklistTotal > 0) {
-    criteria.push(checklistDone === checklistTotal);
+    criteria.push({
+      id: 'checklist',
+      label: 'Чек-лист урока',
+      passed: checklistDone === checklistTotal,
+      detail: `${checklistDone} / ${checklistTotal}`,
+    });
   }
-  const criteriaPassed = criteria.filter(Boolean).length;
+
+  const criteriaPassed = criteria.filter((c) => c.passed).length;
   const criteriaTotal = criteria.length;
+  const scorePercent = criteriaTotal > 0 ? Math.round((criteriaPassed / criteriaTotal) * 100) : 0;
 
   return {
     wordCount,
@@ -1770,6 +1969,11 @@ export function evaluateLessonDraftLocally(
     checklistTotal,
     criteriaPassed,
     criteriaTotal,
-    overallPassed: wordCount > 0 && criteriaPassed === criteriaTotal,
+    overallPassed: wordCount > 0 && !isSpamOrRepetitive && goalMet && semanticOk && structureOk && (criteriaPassed >= criteriaTotal - 1),
+    criteria,
+    lexicalDiversity,
+    isSpamOrRepetitive,
+    promptCoveragePct,
+    scorePercent,
   };
 }

@@ -9,6 +9,7 @@ import { LANGUAGES, installLanguageObserver, isRtlLanguage, loadUiLocale, subscr
 import { TitleBar } from './components/TitleBar';
 import { DialogHost } from './components/DialogHost';
 import { isNativeMobilePlatform } from './utils/useIsMobile';
+import { ambientAudio } from './utils/ambientAudio';
 import { SplashScreen } from './components/SplashScreen';
 import { LanguagePicker } from './components/LanguagePicker';
 
@@ -52,6 +53,7 @@ const WINDOW_TITLES: Record<Language, string> = {
 
 function App() {
   const hasProject = useStore((s) => s.currentProject !== null);
+  const activeProjectId = useStore((s) => s.currentProject?.id ?? null);
   const loadProjects = useStore((s) => s.loadProjects);
   const theme = useStore((s) => s.theme);
   const accent = useStore((s) => s.accent);
@@ -85,9 +87,10 @@ function App() {
   const editorPaddingX = useStore((s) => s.editorPaddingX);
   const animationSpeed = useStore((s) => s.animationSpeed);
   const contrastBoost = useStore((s) => s.contrastBoost);
-  const liquidGlass = useStore((s) => s.liquidGlass);
-  const liquidGlassStrength = useStore((s) => s.liquidGlassStrength);
-  const liquidGlassTint = useStore((s) => s.liquidGlassTint);
+  const crystalGlass = useStore((s) => s.crystalGlass);
+  const crystalGlassStrength = useStore((s) => s.crystalGlassStrength);
+  const crystalGlassTint = useStore((s) => s.crystalGlassTint);
+  const cursorGlow = useStore((s) => s.cursorGlow);
   const customCss = useStore((s) => s.customCss);
   const [, setLocaleTick] = useState(0);
   const reduceMotion = useStore((s) => s.reduceMotion);
@@ -102,32 +105,112 @@ function App() {
   const closeSettings = useStore((s) => s.closeSettings);
   const toggleSettings = useStore((s) => s.toggleSettings);
 
-  // Global Settings shortcut (Ctrl+, / Cmd+,) and Escape to close from anywhere in the app
+  // Global Settings shortcut (Ctrl+, / Cmd+,), Escape to close, global Ctrl+Shift+Z Redo fallback,
+  // and global realistic mechanical typewriter audio across the ENTIRE app (every input/textarea/editor).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'Comma') {
         e.preventDefault();
         toggleSettings();
-      } else if (e.key === 'Escape' && useStore.getState().settingsOpen) {
+        return;
+      }
+      if (e.key === 'Escape' && useStore.getState().settingsOpen) {
         e.preventDefault();
         e.stopPropagation();
         closeSettings();
+        return;
+      }
+      // Realistic typewriter clicks everywhere in the app (skip modifiers/shortcuts/F-keys/arrows)
+      const amb = ambientAudio.getState();
+      if (amb.typewriterClicks && !amb.muted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === 'Enter') {
+          ambientAudio.playKeyClick('enter');
+        } else if (e.key === ' ') {
+          ambientAudio.playKeyClick('space');
+        } else if (e.key === 'Backspace' || e.key === 'Delete') {
+          ambientAudio.playKeyClick('backspace');
+        } else if (e.key.length === 1 || e.key === 'Tab') {
+          ambientAudio.playKeyClick('char');
+        }
+      }
+    };
+    const onRedoBubble = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.shiftKey && e.code === 'KeyZ' && !e.defaultPrevented) {
+        const ae = document.activeElement as HTMLElement | null;
+        const isEditable =
+          ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT' || ae.isContentEditable);
+        if (isEditable) {
+          e.preventDefault();
+          try {
+            document.execCommand('redo');
+          } catch {
+            // ignore unsupported execCommand
+          }
+        }
       }
     };
     window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
+    window.addEventListener('keydown', onRedoBubble, false);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('keydown', onRedoBubble, false);
+    };
   }, [toggleSettings, closeSettings]);
 
   const showTitleBar = !isNativeMobilePlatform();
+  const [bootComplete, setBootComplete] = useState(false);
   const [showSplash, setShowSplash] = useState(showSplashSetting);
   const [showLangPicker, setShowLangPicker] = useState(false);
   const [showTutorialPrompt, setShowTutorialPrompt] = useState(false);
   const [showAutosavePrompt, setShowAutosavePrompt] = useState(false);
   const initLangCheckRef = useRef<Promise<void> | null>(null);
+  const bootStartedRef = useRef(false);
 
+  const advanceOnboarding = useCallback((langDone: boolean, tutDone: boolean) => {
+    if (!langDone) {
+      setShowLangPicker(true);
+    } else if (!tutDone) {
+      setShowTutorialPrompt(true);
+    } else if (!localStorage.getItem('ketharune.autosaveAsked')) {
+      setShowAutosavePrompt(true);
+    }
+  }, []);
+
+  // Read initial language from Windows installer, load projects, complete boot loader 0%->100%,
+  // and ONLY AFTER loading completes, either play SplashScreen (if enabled) or open Main Menu / onboarding.
   useEffect(() => {
-    loadProjects();
-  }, [loadProjects]);
+    if (bootStartedRef.current) return;
+    bootStartedRef.current = true;
+    const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+    const check = isTauri
+      ? invoke<string | null>('read_initial_language')
+          .then((lang) => {
+            if (lang && LANGUAGES.some((l) => l.id === lang)) {
+              void loadUiLocale(lang);
+              updateSettings({ language: lang as Language, languageChosen: true });
+            }
+          })
+          .catch(() => {})
+      : Promise.resolve();
+    initLangCheckRef.current = check;
+
+    window.__kethBoot?.setProgress(86);
+    Promise.allSettled([check, Promise.resolve(loadProjects())]).finally(() => {
+      const onBootDone = () => {
+        setBootComplete(true);
+        if (!showSplashSetting) {
+          const st = useStore.getState();
+          advanceOnboarding(st.languageChosen, st.tutorialCompleted);
+        }
+      };
+      if (window.__kethBoot) {
+        window.__kethBoot.finish(undefined, onBootDone);
+      } else {
+        onBootDone();
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Automatic AI connection check on startup + live Ollama auto-discovery & auto-connect watcher.
   useEffect(() => {
@@ -176,37 +259,6 @@ function App() {
     };
   }, []);
 
-  const advanceOnboarding = useCallback((langDone: boolean, tutDone: boolean) => {
-    if (!langDone) {
-      setShowLangPicker(true);
-    } else if (!tutDone) {
-      setShowTutorialPrompt(true);
-    } else if (!localStorage.getItem('ketharune.autosaveAsked')) {
-      setShowAutosavePrompt(true);
-    }
-  }, []);
-
-  // Read initial language from Windows installer BEFORE running first onboarding check
-  useEffect(() => {
-    const check = invoke<string | null>('read_initial_language')
-      .then((lang) => {
-        if (lang && LANGUAGES.some((l) => l.id === lang)) {
-          void loadUiLocale(lang);
-          updateSettings({ language: lang as Language, languageChosen: true });
-        }
-      })
-      .catch(() => {});
-    initLangCheckRef.current = check;
-
-    if (!showSplashSetting) {
-      void check.then(() => {
-        const st = useStore.getState();
-        advanceOnboarding(st.languageChosen, st.tutorialCompleted);
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   useEffect(() => {
     document.documentElement.style.setProperty('--titlebar-h', showTitleBar ? '2.25rem' : '0px');
   }, [showTitleBar]);
@@ -224,7 +276,7 @@ function App() {
       uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
       editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
       editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
-      liquidGlass, liquidGlassStrength, liquidGlassTint, customCss,
+      crystalGlass, crystalGlassStrength, crystalGlassTint, cursorGlow, customCss,
     });
   }, [
     theme, accent, customBg, customFg, customSurface, customBorder,
@@ -234,27 +286,36 @@ function App() {
     uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
     editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
     editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
-    liquidGlass, liquidGlassStrength, liquidGlassTint, customCss, design,
+    crystalGlass, crystalGlassStrength, crystalGlassTint, cursorGlow, customCss, design,
   ]);
 
-  // Subtle pointer-reactive caustic specular highlight for Liquid Glass mode (rAF-throttled)
+  // GPU-only subtle ambient crystal glow orb + lightweight specular cursor reflection on hovered surfaces
+  const cgOrbRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!liquidGlass || reduceMotion) {
-      document.documentElement.style.removeProperty('--lg-mx');
-      document.documentElement.style.removeProperty('--lg-my');
-      return;
-    }
+    if (!crystalGlass || reduceMotion || !cursorGlow) return;
     let raf = 0;
-    let lastX = 50;
-    let lastY = 20;
+    let px = window.innerWidth * 0.5;
+    let py = window.innerHeight * 0.2;
+    let hoveredCard: HTMLElement | null = null;
     const onMove = (e: PointerEvent) => {
-      lastX = (e.clientX / Math.max(1, window.innerWidth)) * 100;
-      lastY = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+      px = e.clientX;
+      py = e.clientY;
+      const t = e.target as HTMLElement | null;
+      hoveredCard = t?.closest<HTMLElement>('.card, .nd-sheet, .keth-fluid-btn') ?? null;
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
-        document.documentElement.style.setProperty('--lg-mx', `${lastX.toFixed(1)}%`);
-        document.documentElement.style.setProperty('--lg-my', `${lastY.toFixed(1)}%`);
+        const el = cgOrbRef.current;
+        if (el) {
+          el.style.transform = `translate3d(${px - 260}px, ${py - 260}px, 0)`;
+        }
+        if (hoveredCard) {
+          const r = hoveredCard.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            hoveredCard.style.setProperty('--keth-mx', `${Math.round(px - r.left)}px`);
+            hoveredCard.style.setProperty('--keth-my', `${Math.round(py - r.top)}px`);
+          }
+        }
       });
     };
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -262,7 +323,7 @@ function App() {
       window.removeEventListener('pointermove', onMove);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, [liquidGlass, reduceMotion]);
+  }, [crystalGlass, reduceMotion, cursorGlow]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
@@ -291,7 +352,13 @@ function App() {
   useEffect(() => {
     const title = WINDOW_TITLES[language] || WINDOW_TITLES.ru;
     document.title = title;
-    getCurrentWindow().setTitle(title).catch(() => {});
+    if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+      try {
+        getCurrentWindow().setTitle(title).catch(() => {});
+      } catch {
+        // ignore outside Tauri window context
+      }
+    }
   }, [language]);
 
   const handleSplashDone = useCallback(() => {
@@ -319,7 +386,19 @@ function App() {
 
   return (
     <>
-      {showSplashSetting && showSplash && <SplashScreen onDone={handleSplashDone} />}
+      {crystalGlass && cursorGlow && !reduceMotion && (
+        <div
+          ref={cgOrbRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed top-0 left-0 z-0 w-[520px] h-[520px] rounded-full opacity-22 dark:opacity-18"
+          style={{
+            transform: 'translate3d(30vw, 10vh, 0)',
+            background: 'radial-gradient(circle, rgb(var(--accent-rgb) / 0.36) 0%, transparent 68%)',
+            willChange: 'transform',
+          }}
+        />
+      )}
+      {bootComplete && showSplashSetting && showSplash && <SplashScreen onDone={handleSplashDone} />}
       {showLangPicker && <LanguagePicker onDone={handleLangDone} />}
       {showTutorialPrompt && (
         <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 backdrop-blur-sm">
@@ -366,7 +445,10 @@ function App() {
         className="h-[100dvh] overflow-hidden"
         style={{ paddingTop: showTitleBar ? 'var(--titlebar-h, 2.25rem)' : 0 }}
       >
-        <div className="h-full overflow-hidden">
+        <div
+          key={hasProject ? `proj-${activeProjectId}-${design}` : `welcome-${design}`}
+          className="h-full overflow-hidden keth-stage-enter"
+        >
           {!hasProject ? (
             <WelcomeScreen onStartTutorial={startTutorial} />
           ) : (

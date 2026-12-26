@@ -11,8 +11,8 @@ export type UiDensity = 'compact' | 'comfortable' | 'spacious';
 export type BgPattern = 'none' | 'dots' | 'grid' | 'lined' | 'parchment' | 'aurora' | 'diagonal' | 'stars';
 export type EditorTextAlign = 'left' | 'justify';
 export type AnimationSpeed = 'off' | 'fast' | 'normal' | 'smooth';
-export type LiquidGlassTint = 'auto' | 'crystal' | 'aurora' | 'warm' | 'prism';
-export const LIQUID_GLASS_TINTS: LiquidGlassTint[] = ['auto', 'crystal', 'aurora', 'warm', 'prism'];
+export type CrystalGlassTint = 'auto' | 'crystal' | 'aurora' | 'warm' | 'prism';
+export const CRYSTAL_GLASS_TINTS: CrystalGlassTint[] = ['auto', 'crystal', 'aurora', 'warm', 'prism'];
 
 export const BG_PATTERN_OPTIONS: BgPattern[] = [
   'none', 'dots', 'grid', 'lined', 'parchment', 'aurora', 'diagonal', 'stars',
@@ -67,9 +67,10 @@ export interface Appearance {
   editorPaddingX?: number;
   animationSpeed?: AnimationSpeed;
   contrastBoost?: boolean;
-  liquidGlass?: boolean;
-  liquidGlassStrength?: number;
-  liquidGlassTint?: LiquidGlassTint;
+  crystalGlass?: boolean;
+  crystalGlassStrength?: number;
+  crystalGlassTint?: CrystalGlassTint;
+  cursorGlow?: boolean;
   customCss?: string;
 }
 
@@ -479,12 +480,20 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
   const animationSpeed: AnimationSpeed = a?.animationSpeed && ['off', 'fast', 'normal', 'smooth'].includes(a.animationSpeed)
     ? a.animationSpeed
     : 'normal';
-  const liquidGlassStrength = typeof a?.liquidGlassStrength === 'number' && Number.isFinite(a.liquidGlassStrength)
-    ? Math.min(1, Math.max(0.25, a.liquidGlassStrength))
+  const legacy = a as Record<string, unknown> | undefined;
+  const rawCgStrength = typeof a?.crystalGlassStrength === 'number'
+    ? a.crystalGlassStrength
+    : typeof legacy?.liquidGlassStrength === 'number'
+      ? (legacy.liquidGlassStrength as number)
+      : undefined;
+  const crystalGlassStrength = typeof rawCgStrength === 'number' && Number.isFinite(rawCgStrength)
+    ? Math.min(1, Math.max(0.25, rawCgStrength))
     : 0.72;
-  const liquidGlassTint: LiquidGlassTint = a?.liquidGlassTint && LIQUID_GLASS_TINTS.includes(a.liquidGlassTint)
-    ? a.liquidGlassTint
+  const rawCgTint = (a?.crystalGlassTint ?? legacy?.liquidGlassTint) as CrystalGlassTint | undefined;
+  const crystalGlassTint: CrystalGlassTint = rawCgTint && CRYSTAL_GLASS_TINTS.includes(rawCgTint)
+    ? rawCgTint
     : 'auto';
+  const crystalGlass = Boolean(a?.crystalGlass ?? legacy?.liquidGlass);
   const uiFont = typeof a?.uiFont === 'string' && a.uiFont.trim() ? a.uiFont.trim().slice(0, 80) : 'auto';
   const headingFont = typeof a?.headingFont === 'string' && a.headingFont.trim() ? a.headingFont.trim().slice(0, 80) : 'auto';
   const monoFont = typeof a?.monoFont === 'string' && a.monoFont.trim() ? a.monoFont.trim().slice(0, 80) : 'auto';
@@ -519,9 +528,10 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
     editorPaddingX,
     animationSpeed,
     contrastBoost: Boolean(a?.contrastBoost),
-    liquidGlass: Boolean(a?.liquidGlass),
-    liquidGlassStrength,
-    liquidGlassTint,
+    crystalGlass,
+    crystalGlassStrength,
+    crystalGlassTint,
+    cursorGlow: a?.cursorGlow !== false,
     customCss: typeof a?.customCss === 'string' ? a.customCss.slice(0, 12000) : '',
   };
 }
@@ -644,32 +654,33 @@ export function applyAppearance(a: Appearance): void {
   root.dataset.animSpeed = safe.animationSpeed || 'normal';
   root.dataset.contrastBoost = safe.contrastBoost ? '1' : '0';
 
-  // Full Liquid Glass mode tokens (optical refraction, specular rim, translucent frosted planes)
-  const lgOn = Boolean(safe.liquidGlass);
-  const lgStrength = safe.liquidGlassStrength ?? 0.72;
-  root.dataset.liquidGlass = lgOn ? '1' : '0';
-  root.dataset.liquidTint = safe.liquidGlassTint || 'auto';
-  if (lgOn) {
-    root.style.setProperty('--lg-strength', String(lgStrength));
-    root.style.setProperty('--lg-blur', `${Math.round(14 + lgStrength * 22)}px`);
-    root.style.setProperty('--lg-sat', `${Math.round(145 + lgStrength * 75)}%`);
+  // Ketharune Crystal Glass mode tokens (frosted depth, diamond edge highlight, translucent panels)
+  const cgOn = Boolean(safe.crystalGlass);
+  const cgStrength = safe.crystalGlassStrength ?? 0.72;
+  root.dataset.crystalGlass = cgOn ? '1' : '0';
+  root.dataset.crystalTint = safe.crystalGlassTint || 'auto';
+  root.dataset.cursorGlow = safe.cursorGlow !== false ? '1' : '0';
+  if (cgOn) {
+    root.style.setProperty('--cg-strength', String(cgStrength));
+    root.style.setProperty('--cg-blur', `${Math.round(14 + cgStrength * 22)}px`);
+    root.style.setProperty('--cg-sat', `${Math.round(140 + cgStrength * 65)}%`);
     const surfAlpha = dark
-      ? Math.max(0.32, 0.72 - lgStrength * 0.34)
+      ? Math.max(0.32, 0.72 - cgStrength * 0.34)
       : sepia
-        ? Math.max(0.42, 0.80 - lgStrength * 0.32)
-        : Math.max(0.36, 0.76 - lgStrength * 0.34);
+        ? Math.max(0.42, 0.80 - cgStrength * 0.32)
+        : Math.max(0.36, 0.76 - cgStrength * 0.34);
     const sheetAlpha = Math.min(0.92, surfAlpha + 0.16);
     const chromeAlpha = Math.max(0.28, surfAlpha - 0.06);
-    root.style.setProperty('--lg-surface-alpha', surfAlpha.toFixed(2));
-    root.style.setProperty('--lg-sheet-alpha', sheetAlpha.toFixed(2));
-    root.style.setProperty('--lg-chrome-alpha', chromeAlpha.toFixed(2));
+    root.style.setProperty('--cg-surface-alpha', surfAlpha.toFixed(2));
+    root.style.setProperty('--cg-sheet-alpha', sheetAlpha.toFixed(2));
+    root.style.setProperty('--cg-chrome-alpha', chromeAlpha.toFixed(2));
   } else {
-    root.style.removeProperty('--lg-strength');
-    root.style.removeProperty('--lg-blur');
-    root.style.removeProperty('--lg-sat');
-    root.style.removeProperty('--lg-surface-alpha');
-    root.style.removeProperty('--lg-sheet-alpha');
-    root.style.removeProperty('--lg-chrome-alpha');
+    root.style.removeProperty('--cg-strength');
+    root.style.removeProperty('--cg-blur');
+    root.style.removeProperty('--cg-sat');
+    root.style.removeProperty('--cg-surface-alpha');
+    root.style.removeProperty('--cg-sheet-alpha');
+    root.style.removeProperty('--cg-chrome-alpha');
   }
 
   const setRgb = (name: string, hex: string) => {

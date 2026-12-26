@@ -12,6 +12,7 @@ export interface WorkerSimInit {
   fixed: Uint8Array;
   repulsion: number;
   linkLength: number;
+  linkStrength?: number;
   gravity: number;
   centerX: number;
   centerY: number;
@@ -23,6 +24,7 @@ export interface WorkerSimInit {
 export interface WorkerSimUpdate {
   repulsion?: number;
   linkLength?: number;
+  linkStrength?: number;
   gravity?: number;
   centerX?: number;
   centerY?: number;
@@ -46,8 +48,11 @@ const WORKER_SOURCE = `
 let N = 0;
 let xs = new Float32Array(0);
 let ys = new Float32Array(0);
+let vx = new Float32Array(0);
+let vy = new Float32Array(0);
 let fx = new Float32Array(0);
 let fy = new Float32Array(0);
+let deg = new Int32Array(0);
 let edgeSrc = new Int32Array(0);
 let edgeDst = new Int32Array(0);
 let fixed = new Uint8Array(0);
@@ -161,14 +166,15 @@ function insertBody(rootId, idx, bx, by) {
 
 let repulsion = 9000;
 let linkLength = 90;
+let linkStrength = 0.35;
 let gravity = 0.03;
 let centerX = 400;
 let centerY = 300;
 let alpha = 1;
 let iteration = 0;
-let maxIterations = 360;
+let maxIterations = 480;
 let dragIdx = -1;
-let targetIntervalMs = 24;
+let targetIntervalMs = 16;
 let running = false;
 let timer = 0;
 
@@ -230,20 +236,26 @@ function stepOnce() {
           dy = Math.sin(angle);
           d2 = 1;
         }
-        const invD = 1 / Math.sqrt(d2);
-        const f = (repulsion * mass) / d2;
-        afx += dx * invD * f;
-        afy += dy * invD * f;
+        const dist = Math.sqrt(d2);
+        const f = (repulsion * mass) / (d2 + 80);
+        afx += (dx / dist) * f;
+        afy += (dy / dist) * f;
+        // Soft collision push prevents overlapping nodes at close range
+        if (dist < 28) {
+          const push = (28 - dist) * 0.45;
+          afx += (dx / dist) * push;
+          afy += (dy / dist) * push;
+        }
         continue;
       }
 
       const w = qtHalf[cell] * 2;
       if (w * w < thetaSq * d2) {
         if (d2 < 0.04) d2 = 1;
-        const invD = 1 / Math.sqrt(d2);
-        const f = (repulsion * mass) / d2;
-        afx += dx * invD * f;
-        afy += dy * invD * f;
+        const dist = Math.sqrt(d2);
+        const f = (repulsion * mass) / (d2 + 80);
+        afx += (dx / dist) * f;
+        afy += (dy / dist) * f;
       } else {
         if (sp + 4 >= qtStack.length) {
           const nextStack = new Int32Array(qtStack.length * 2);
@@ -260,7 +272,7 @@ function stepOnce() {
     fy[i] = afy;
   }
 
-  // Edge springs
+  // Degree-weighted link springs (crisp symmetrical star clusters & stable chains)
   const E = edgeSrc.length;
   for (let i = 0; i < E; i++) {
     const si = edgeSrc[i];
@@ -269,23 +281,34 @@ function stepOnce() {
     const dx = xs[ti] - xs[si];
     const dy = ys[ti] - ys[si];
     const d = Math.hypot(dx, dy) || 0.01;
-    const force = (d - linkLength) * 0.02;
+    const minDeg = Math.max(1, Math.min(deg[si] || 1, deg[ti] || 1));
+    const k = (linkStrength * 0.14) / Math.sqrt(minDeg);
+    const force = (d - linkLength) * k;
     const sfx = (dx / d) * force;
     const sfy = (dy / d) * force;
     if (!fixed[si] && si !== dragIdx) { fx[si] += sfx; fy[si] += sfy; }
     if (!fixed[ti] && ti !== dragIdx) { fx[ti] -= sfx; fy[ti] -= sfy; }
   }
 
-  // Integrate with damping and max-step clamp
-  const maxStep = 40 * Math.max(0.15, Math.min(1, alpha * 1.4));
+  // Velocity-damped D3-style integration (smooth motion, zero dead-point jitter)
+  const stepAlpha = Math.max(0.08, Math.min(1, alpha));
+  const maxStep = 36 * Math.max(0.2, stepAlpha);
   for (let i = 0; i < N; i++) {
-    if (fixed[i] || i === dragIdx) continue;
-    const vx = (fx[i] + (centerX - xs[i]) * gravity) * 0.82;
-    const vy = (fy[i] + (centerY - ys[i]) * gravity) * 0.82;
-    const mag = Math.hypot(vx, vy);
-    const scale = mag > maxStep ? maxStep / mag : 1;
-    xs[i] += vx * scale;
-    ys[i] += vy * scale;
+    if (fixed[i] || i === dragIdx) { vx[i] = 0; vy[i] = 0; continue; }
+    const cxForce = (centerX - xs[i]) * gravity;
+    const cyForce = (centerY - ys[i]) * gravity;
+    let nvx = (vx[i] + (fx[i] + cxForce) * stepAlpha) * 0.62;
+    let nvy = (vy[i] + (fy[i] + cyForce) * stepAlpha) * 0.62;
+    const mag = Math.hypot(nvx, nvy);
+    if (mag > maxStep) {
+      const s = maxStep / mag;
+      nvx *= s;
+      nvy *= s;
+    }
+    vx[i] = nvx;
+    vy[i] = nvy;
+    xs[i] += nvx;
+    ys[i] += nvy;
   }
 }
 
@@ -294,11 +317,11 @@ function scheduleNext() {
   const t0 = performance.now();
   stepOnce();
   iteration++;
-  alpha *= (N > 3000 ? 0.968 : 0.984);
+  alpha *= (N > 3000 ? 0.972 : 0.986);
 
   const outX = new Float32Array(xs);
   const outY = new Float32Array(ys);
-  const done = alpha <= 0.02 || iteration >= maxIterations;
+  const done = alpha <= 0.008 || iteration >= maxIterations;
   self.postMessage({ type: 'frame', xs: outX, ys: outY, alpha, done }, [outX.buffer, outY.buffer]);
 
   if (done) {
@@ -318,19 +341,28 @@ self.onmessage = function(ev) {
     N = msg.nodeCount | 0;
     xs = new Float32Array(msg.xs);
     ys = new Float32Array(msg.ys);
+    vx = new Float32Array(N);
+    vy = new Float32Array(N);
     fx = new Float32Array(N);
     fy = new Float32Array(N);
+    deg = new Int32Array(N);
     edgeSrc = new Int32Array(msg.edgeSources);
     edgeDst = new Int32Array(msg.edgeTargets);
+    for (let i = 0; i < edgeSrc.length; i++) {
+      const s = edgeSrc[i], t = edgeDst[i];
+      if (s >= 0 && s < N) deg[s]++;
+      if (t >= 0 && t < N) deg[t]++;
+    }
     fixed = new Uint8Array(msg.fixed);
     repulsion = msg.repulsion;
     linkLength = msg.linkLength;
+    linkStrength = msg.linkStrength !== undefined ? msg.linkStrength : 0.35;
     gravity = msg.gravity;
     centerX = msg.centerX;
     centerY = msg.centerY;
     alpha = msg.alpha;
-    maxIterations = msg.maxIterations || 360;
-    targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(5, msg.targetFps || 30)));
+    maxIterations = msg.maxIterations || 480;
+    targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(10, msg.targetFps || 45)));
     iteration = 0;
     dragIdx = -1;
     running = true;
@@ -338,20 +370,23 @@ self.onmessage = function(ev) {
   } else if (msg.type === 'update') {
     if (msg.repulsion !== undefined) repulsion = msg.repulsion;
     if (msg.linkLength !== undefined) linkLength = msg.linkLength;
+    if (msg.linkStrength !== undefined) linkStrength = msg.linkStrength;
     if (msg.gravity !== undefined) gravity = msg.gravity;
     if (msg.centerX !== undefined) centerX = msg.centerX;
     if (msg.centerY !== undefined) centerY = msg.centerY;
-    if (msg.alpha !== undefined) { alpha = msg.alpha; iteration = 0; }
-    if (msg.targetFps !== undefined) targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(5, msg.targetFps)));
+    if (msg.alpha !== undefined) { alpha = Math.max(0.15, msg.alpha); iteration = 0; }
+    if (msg.targetFps !== undefined) targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(10, msg.targetFps)));
     if (msg.fixed) fixed = new Uint8Array(msg.fixed);
     if (msg.dragIdx !== undefined) {
       dragIdx = msg.dragIdx;
       if (dragIdx >= 0 && dragIdx < N && msg.dragX !== undefined && msg.dragY !== undefined) {
         xs[dragIdx] = msg.dragX;
         ys[dragIdx] = msg.dragY;
+        vx[dragIdx] = 0;
+        vy[dragIdx] = 0;
       }
     }
-    if (!running && msg.alpha !== undefined && msg.alpha > 0.02 && N > 0) {
+    if (!running && msg.alpha !== undefined && msg.alpha > 0.008 && N > 0) {
       running = true;
       scheduleNext();
     }
@@ -404,6 +439,7 @@ export function createGraphPhysicsWorker(
           fixed: fixCopy,
           repulsion: init.repulsion,
           linkLength: init.linkLength,
+          linkStrength: init.linkStrength ?? 0.35,
           gravity: init.gravity,
           centerX: init.centerX,
           centerY: init.centerY,

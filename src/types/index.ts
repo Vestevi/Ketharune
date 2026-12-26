@@ -86,7 +86,7 @@ export interface Snapshot {
   created: string;
 }
 
-export type MediaKind = 'text' | 'code' | 'image' | 'audio' | 'video' | 'pdf' | 'binary';
+export type MediaKind = 'text' | 'code' | 'image' | 'artboard' | 'audio' | 'video' | 'pdf' | 'binary';
 
 export interface Node {
   id: string;

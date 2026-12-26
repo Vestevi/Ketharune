@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   GraduationCap,
   CheckCircle2,
@@ -39,9 +40,17 @@ import {
   FlaskConical,
   Settings,
   X,
+  Brain,
+  Loader2,
+  Play,
+  Wifi,
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
+import { aiChat, aiDownloadOllama, aiStartOllama, buildConfig, friendlyAiError } from '../../utils/ai';
+import { CrystalTabRail } from '../CrystalTabRail';
+import { handleTextareaProShortcut } from '../../utils/textHotkeys';
 import { t, type Language } from '../../i18n';
+import { isNativeMobilePlatform } from '../../utils/useIsMobile';
 import { showConfirm } from '../../utils/dialog';
 import { downloadTextFile } from '../../utils/exportOutline';
 import type { Node } from '../../types';
@@ -209,6 +218,16 @@ export function AcademyView({ onClose }: AcademyViewProps) {
   const [pendingExam, setPendingExam] = useState<ActiveExamRequest | null>(null);
   const [pendingPracticeId, setPendingPracticeId] = useState<string | null>(null);
   const [draftEvaluations, setDraftEvaluations] = useState<Record<string, LocalDraftEvaluation>>({});
+  const [aiDraftReviews, setAiDraftReviews] = useState<Record<string, string>>({});
+  const [aiReviewBusy, setAiReviewBusy] = useState<Record<string, boolean>>({});
+  const [aiReviewErrors, setAiReviewErrors] = useState<Record<string, string>>({});
+  const [aiPromptModalOpen, setAiPromptModalOpen] = useState(false);
+  const [aiSetupModalOpen, setAiSetupModalOpen] = useState(false);
+  const [aiSetupBusy, setAiSetupBusy] = useState<string | null>(null);
+  const [aiSetupNotice, setAiSetupNotice] = useState('');
+  const [draftBaseUrl, setDraftBaseUrl] = useState(() => useStore.getState().aiBaseUrl);
+  const [draftApiKey, setDraftApiKey] = useState(() => useStore.getState().aiApiKey);
+  const [draftModel, setDraftModel] = useState(() => useStore.getState().aiModel);
   const [deepDiveOpen, setDeepDiveOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [syllabusFilter, setSyllabusFilter] = useState<'all' | 'todo' | 'review' | 'bookmarked'>('all');
@@ -549,10 +568,65 @@ export function AcademyView({ onClose }: AcademyViewProps) {
         checklistDone,
         checklistTotal,
         language: lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : 'auto',
+        prompt: lessonItem.exercise?.prompt,
+        lessonTitle: lessonItem.title,
       });
       setDraftEvaluations((prev) => ({ ...prev, [lessonItem.id]: ev }));
     },
     [progress.notes, progress.checkedItems, lang],
+  );
+
+  const handleAiEvaluateLessonDraft = useCallback(
+    async (lessonItem: AcademyLesson) => {
+      let st = useStore.getState();
+      if (st.aiConnection.status === 'idle') {
+        try {
+          await st.checkAiConnection({ autoConnectOllama: true, silent: true });
+        } catch {
+          // treat failed probe as disconnected
+        }
+        st = useStore.getState();
+      }
+      if (st.aiConnection.status !== 'connected') {
+        setDraftBaseUrl(st.aiBaseUrl);
+        setDraftApiKey(st.aiApiKey);
+        setDraftModel(st.aiModel);
+        setAiSetupNotice('');
+        setAiPromptModalOpen(true);
+        return;
+      }
+      const text = (progress.notes[lessonItem.id] ?? '').trim();
+      if (!text) {
+        setAiReviewErrors((prev) => ({ ...prev, [lessonItem.id]: t(lang, 'Сначала напишите черновик для проверки.') }));
+        return;
+      }
+      setAiReviewBusy((prev) => ({ ...prev, [lessonItem.id]: true }));
+      setAiReviewErrors((prev) => ({ ...prev, [lessonItem.id]: '' }));
+      try {
+        const cfg = buildConfig({
+          aiBaseUrl: st.aiBaseUrl,
+          aiApiKey: st.aiApiKey,
+          aiModel: st.aiModel,
+          aiTemperature: 0.35,
+          aiMaxTokens: Math.min(st.aiMaxTokens || 1200, 1400),
+          aiSystem:
+            lang === 'ru'
+              ? 'Ты опытный и строгий редактор и преподаватель писательского мастерства. Оценивай строго по смыслу: отвергай спам, повторы и текст не по теме. Отвечай структурированно на русском языке.'
+              : 'You are a rigorous writing instructor and editor. Evaluate strictly by meaning, reject spam/repetitions/off-topic text, and answer concisely in the user language.',
+        });
+        const userMsg =
+          lang === 'ru'
+            ? `Урок: ${lessonItem.title}\nЗадание: ${lessonItem.exercise?.prompt ?? ''}\nЦелевой объём: ~${lessonItem.exercise?.goalWords ?? 100} слов.\n\nТекст ученика:\n"""\n${text}\n"""\n\nРазбери строго по пунктам:\n1. Оценка по смыслу (0–100%) и зачёт/незачёт.\n2. Насколько точно раскрыт каждый пункт задания.\n3. Сильные стороны.\n4. Конкретные ошибки и слабые места.\n5. Как улучшить текст.`
+            : `Lesson: ${lessonItem.title}\nPrompt: ${lessonItem.exercise?.prompt ?? ''}\nTarget length: ~${lessonItem.exercise?.goalWords ?? 100} words.\n\nStudent draft:\n"""\n${text}\n"""\n\nGive a structured review:\n1. Semantic score (0-100%) and pass/fail.\n2. Prompt coverage for each point.\n3. Strengths.\n4. Weaknesses/errors.\n5. Concrete ways to improve.`;
+        const reply = await aiChat(cfg, [{ role: 'user', content: userMsg }]);
+        setAiDraftReviews((prev) => ({ ...prev, [lessonItem.id]: reply }));
+      } catch (err) {
+        setAiReviewErrors((prev) => ({ ...prev, [lessonItem.id]: friendlyAiError(err, lang) }));
+      } finally {
+        setAiReviewBusy((prev) => ({ ...prev, [lessonItem.id]: false }));
+      }
+    },
+    [progress.notes, lang],
   );
 
   const handleLaunchModuleTest = useCallback(
@@ -617,6 +691,7 @@ export function AcademyView({ onClose }: AcademyViewProps) {
     }
   };
 
+  const showInnerExitBtn = !onClose || isNativeMobilePlatform();
   const exitLabel = onClose ? t(lang, 'На главную') : t(lang, 'В редактор');
   const exitTooltip = onClose ? t(lang, 'Вернуться на главный экран') : t(lang, 'Вернуться в редактор');
 
@@ -871,10 +946,22 @@ export function AcademyView({ onClose }: AcademyViewProps) {
   <text x="480" y="346" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="18">${esc(t(lang, 'Профиль автора: {role} · Программа: {scope}', { role: compiledCourse.role.title, scope: scopeName }))}</text>
   <text x="480" y="392" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16">${esc(t(lang, 'Пройдено модулей: {modules} · Уроков: {done}/{total} (100%) · Объём: ~{dur}', { modules: compiledCourse.modules.length, done: stats.totalCount, total: stats.totalCount, dur: formatDuration(compiledCourse.totalMinutes, lang) }))}</text>
   <text x="480" y="510" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="15">${esc(t(lang, 'Дата выдачи: {date}', { date: dateStr }))}</text>
-  <text x="480" y="546" text-anchor="middle" fill="#71717a" font-family="system-ui, sans-serif" font-size="12">Ketharune v0.1.0 · ${esc(t(lang, 'Персональная Академия письма'))}</text>
+  <text x="480" y="546" text-anchor="middle" fill="#71717a" font-family="system-ui, sans-serif" font-size="12">Ketharune v0.2.0 · ${esc(t(lang, 'Персональная Академия письма'))}</text>
 </svg>`;
     downloadTextFile(`ketharune-certificate-${compiledCourse.format.id}.svg`, svg, 'image/svg+xml;charset=utf-8');
   };
+
+  // Escape closes AI modals
+  useEffect(() => {
+    if (!aiPromptModalOpen && !aiSetupModalOpen) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (aiSetupModalOpen) setAiSetupModalOpen(false);
+      else if (aiPromptModalOpen) setAiPromptModalOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [aiPromptModalOpen, aiSetupModalOpen]);
 
   // Alt+Left / Alt+Right lesson navigation inside course workspace
   useEffect(() => {
@@ -945,17 +1032,20 @@ export function AcademyView({ onClose }: AcademyViewProps) {
         {/* Wizard Top Bar — clear Back Arrow on the FAR LEFT, never an X */}
         <div className="shrink-0 border-b border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface px-4 md:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <button
-              onClick={handleExitAcademy}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg hover:border-accent dark:hover:border-dark-accent hover:text-accent dark:hover:text-dark-accent transition-colors shrink-0"
-              title={exitTooltip}
-              aria-label={exitTooltip}
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{exitLabel}</span>
-            </button>
-
-            <div className="w-px h-6 bg-border-light dark:bg-dark-border shrink-0" />
+            {showInnerExitBtn && (
+              <>
+                <button
+                  onClick={handleExitAcademy}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg hover:border-accent dark:hover:border-dark-accent hover:text-accent dark:hover:text-dark-accent transition-colors shrink-0"
+                  title={exitTooltip}
+                  aria-label={exitTooltip}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>{exitLabel}</span>
+                </button>
+                <div className="w-px h-6 bg-border-light dark:bg-dark-border shrink-0" />
+              </>
+            )}
 
             <div className="w-8 h-8 rounded-xl bg-accent/15 text-accent dark:bg-dark-accent/15 dark:text-dark-accent flex items-center justify-center shrink-0">
               <GraduationCap className="w-4 h-4" />
@@ -1482,18 +1572,20 @@ export function AcademyView({ onClose }: AcademyViewProps) {
       {/* Clean 2-Zone Top Course Header — Back Arrow on FAR LEFT, NO X button */}
       <div className="shrink-0 border-b border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface px-3 md:px-5 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          {/* Primary Back Navigation Arrow */}
-          <button
-            onClick={handleExitAcademy}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg hover:border-accent dark:hover:border-dark-accent hover:text-accent dark:hover:text-dark-accent transition-colors shrink-0"
-            title={exitTooltip}
-            aria-label={exitTooltip}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{exitLabel}</span>
-          </button>
-
-          <div className="w-px h-5 bg-border-light dark:bg-dark-border shrink-0" />
+          {showInnerExitBtn && (
+            <>
+              <button
+                onClick={handleExitAcademy}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg hover:border-accent dark:hover:border-dark-accent hover:text-accent dark:hover:text-dark-accent transition-colors shrink-0"
+                title={exitTooltip}
+                aria-label={exitTooltip}
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>{exitLabel}</span>
+              </button>
+              <div className="w-px h-5 bg-border-light dark:bg-dark-border shrink-0" />
+            </>
+          )}
 
           {/* Clear Syllabus Toggle (only in Lessons tab) */}
           {workspaceTab === 'lessons' && (
@@ -1524,12 +1616,17 @@ export function AcademyView({ onClose }: AcademyViewProps) {
         </div>
 
         {/* Center Workspace Mode Switcher: Lessons / Practice / Tests / Glossary */}
-        <div className="inline-flex items-center p-0.5 rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg shrink-0">
+        <CrystalTabRail
+          activeKey={workspaceTab}
+          className="inline-flex items-center gap-0.5 p-1 rounded-full border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg shrink-0"
+        >
           <button
+            data-cg-item="true"
+            data-cg-active={workspaceTab === 'lessons' ? 'true' : undefined}
             onClick={() => setWorkspaceTab('lessons')}
-            className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               workspaceTab === 'lessons'
-                ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-sm'
+                ? 'text-accent dark:text-dark-accent font-semibold'
                 : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
             }`}
           >
@@ -1537,59 +1634,53 @@ export function AcademyView({ onClose }: AcademyViewProps) {
             <span>{t(lang, 'Уроки')}</span>
           </button>
           <button
+            data-cg-item="true"
+            data-cg-active={workspaceTab === 'practice' ? 'true' : undefined}
             onClick={() => setWorkspaceTab('practice')}
-            className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               workspaceTab === 'practice'
-                ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-sm'
+                ? 'text-accent dark:text-dark-accent font-semibold'
                 : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
             }`}
           >
             <FlaskConical className="w-3.5 h-3.5" />
             <span>{t(lang, 'Практикум')}</span>
-            <span
-              className={`hidden sm:inline px-1.5 py-0.2 rounded-full text-[10px] font-bold tabular-nums ${
-                workspaceTab === 'practice'
-                  ? 'bg-white/25 text-white dark:bg-dark-bg/30 dark:text-dark-bg'
-                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-              }`}
-            >
+            <span className="hidden sm:inline px-1.5 py-0.2 rounded-full text-[10px] font-bold tabular-nums bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
               {practicesPassedCount}/{localizedPractices.length}
             </span>
           </button>
           <button
+            data-cg-item="true"
+            data-cg-active={workspaceTab === 'tests' ? 'true' : undefined}
             onClick={() => setWorkspaceTab('tests')}
-            className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               workspaceTab === 'tests'
-                ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-sm'
+                ? 'text-accent dark:text-dark-accent font-semibold'
                 : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
             }`}
           >
             <ClipboardList className="w-3.5 h-3.5" />
             <span>{t(lang, 'Тесты')}</span>
             {needsReviewSet.size > 0 && (
-              <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                  workspaceTab === 'tests'
-                    ? 'bg-white/25 text-white dark:bg-dark-bg/30 dark:text-dark-bg'
-                    : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                }`}
-              >
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">
                 {needsReviewSet.size}
               </span>
             )}
           </button>
           <button
+            data-cg-item="true"
+            data-cg-active={workspaceTab === 'glossary' ? 'true' : undefined}
             onClick={() => setWorkspaceTab('glossary')}
-            className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               workspaceTab === 'glossary'
-                ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-sm'
+                ? 'text-accent dark:text-dark-accent font-semibold'
                 : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
             }`}
           >
             <BookMarked className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{t(lang, 'Справочник')}</span>
           </button>
-        </div>
+        </CrystalTabRail>
 
         {/* Right Actions: Focused, Self-Explanatory */}
         <div className="flex items-center gap-2 shrink-0">
@@ -2474,6 +2565,11 @@ export function AcademyView({ onClose }: AcademyViewProps) {
                         <textarea
                           value={progress.notes[lesson.id] ?? ''}
                           onChange={(e) => setLessonNote(lesson.id, e.target.value)}
+                          onKeyDown={(e) => {
+                            handleTextareaProShortcut(e, progress.notes[lesson.id] ?? '', (nextVal) =>
+                              setLessonNote(lesson.id, nextVal),
+                            );
+                          }}
                           rows={5}
                           placeholder={t(lang, 'Выполните упражнение прямо здесь или перенесите его в документ вашего проекта...')}
                           className="w-full p-3 rounded-lg text-sm leading-relaxed bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border focus:outline-none focus:border-accent dark:focus:border-dark-accent resize-y"
@@ -2488,6 +2584,15 @@ export function AcademyView({ onClose }: AcademyViewProps) {
                         >
                           <ClipboardCheck className="w-4 h-4" />
                           <span>{t(lang, 'Подвести итоги')}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleAiEvaluateLessonDraft(lesson)}
+                          disabled={Boolean(aiReviewBusy[lesson.id])}
+                          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-violet-500/45 bg-violet-500/12 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 disabled:opacity-50 transition-colors"
+                        >
+                          {aiReviewBusy[lesson.id] ? <Loader2 className="w-4 h-4 animate-spin" /> : <Brain className="w-4 h-4" />}
+                          <span>{t(lang, 'Проверить нейросетью')}</span>
                         </button>
                         {(() => {
                           const linkedPractice = localizedPractices.find((p) => p.lessonId === lesson.id);
@@ -2545,40 +2650,43 @@ export function AcademyView({ onClose }: AcademyViewProps) {
                                   <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                                 )}
                                 <span>
-                                  {draftEv.overallPassed
-                                    ? t(lang, 'Черновик прошёл все локальные критерии!')
-                                    : t(lang, 'Локальная проверка нашла зоны для улучшения')}
+                                  {draftEv.isSpamOrRepetitive
+                                    ? t(lang, 'Обнаружены бессмысленные повторы — практика не зачтена')
+                                    : draftEv.overallPassed
+                                      ? t(lang, 'Черновик прошёл локальную проверку!')
+                                      : t(lang, 'Локальная проверка нашла зоны для улучшения')}
                                 </span>
                               </div>
                               <span className="font-semibold tabular-nums">
-                                {t(lang, 'Критериев')}: {draftEv.criteriaPassed}/{draftEv.criteriaTotal}
+                                {t(lang, 'Критериев')}: {draftEv.criteriaPassed}/{draftEv.criteriaTotal} ({draftEv.scorePercent}%)
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                              <div className="p-2 rounded-lg bg-paper/80 dark:bg-dark-bg/80 border border-border-light/70 dark:border-dark-border/70">
-                                <div className="text-[10px] text-ink-tertiary dark:text-dark-text-tertiary">{t(lang, 'Объём')}</div>
-                                <div className={`font-bold ${draftEv.goalMet ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
-                                  {draftEv.wordCount} {draftEv.goalWords ? `/ ${draftEv.goalWords}` : ''} {t(lang, 'слов')}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {draftEv.criteria.map((cr) => (
+                                <div
+                                  key={cr.id}
+                                  className={`p-2 rounded-lg border flex items-start gap-2 ${
+                                    cr.passed
+                                      ? 'bg-paper/80 dark:bg-dark-bg/80 border-emerald-500/35'
+                                      : 'bg-paper/80 dark:bg-dark-bg/80 border-rose-500/35'
+                                  }`}
+                                >
+                                  {cr.passed ? (
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                  ) : (
+                                    <XCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                                  )}
+                                  <div className="min-w-0">
+                                    <div className="font-semibold text-[11px] text-ink dark:text-dark-text">{t(lang, cr.label)}</div>
+                                    <div className="text-[10.5px] text-ink-secondary dark:text-dark-text-secondary leading-snug">{cr.detail}</div>
+                                  </div>
                                 </div>
-                              </div>
-                              <div className="p-2 rounded-lg bg-paper/80 dark:bg-dark-bg/80 border border-border-light/70 dark:border-dark-border/70">
-                                <div className="text-[10px] text-ink-tertiary dark:text-dark-text-tertiary">{t(lang, 'Средняя длина фразы')}</div>
-                                <div className="font-bold text-ink dark:text-dark-text">
-                                  {draftEv.avgWordsPerSentence} {t(lang, 'сл.')} ({draftEv.sentenceCount})
-                                </div>
-                              </div>
-                              <div className="p-2 rounded-lg bg-paper/80 dark:bg-dark-bg/80 border border-border-light/70 dark:border-dark-border/70">
-                                <div className="text-[10px] text-ink-tertiary dark:text-dark-text-tertiary">{t(lang, 'Орфография и стиль')}</div>
-                                <div className={`font-bold ${draftEv.issues.length === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-                                  {draftEv.issues.length === 0 ? t(lang, 'Ошибок нет') : `${draftEv.issues.length} ${t(lang, 'замечаний')}`}
-                                </div>
-                              </div>
+                              ))}
                             </div>
 
                             <div className="text-[11px] text-ink-secondary dark:text-dark-text-secondary">
                               {t(lang, draftEv.rhythmNote)}
-                              {draftEv.checklistTotal > 0 && ` · ${t(lang, 'Чек-лист')}: ${draftEv.checklistDone}/${draftEv.checklistTotal}`}
                             </div>
 
                             {draftEv.issues.length > 0 && (
@@ -2596,6 +2704,24 @@ export function AcademyView({ onClose }: AcademyViewProps) {
                           </div>
                         );
                       })()}
+
+                      {aiReviewErrors[lesson.id] && (
+                        <div className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-xs text-rose-700 dark:text-rose-300">
+                          {aiReviewErrors[lesson.id]}
+                        </div>
+                      )}
+
+                      {aiDraftReviews[lesson.id] && (
+                        <div className="p-4 rounded-xl border border-violet-500/40 bg-violet-500/10 space-y-2 text-xs leading-relaxed">
+                          <div className="font-bold text-violet-800 dark:text-violet-200 flex items-center gap-1.5">
+                            <Brain className="w-4 h-4" />
+                            <span>{t(lang, 'Разбор от нейросети')}</span>
+                          </div>
+                          <div className="whitespace-pre-wrap text-ink dark:text-dark-text">
+                            {aiDraftReviews[lesson.id]}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -2821,6 +2947,219 @@ export function AcademyView({ onClose }: AcademyViewProps) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* AI Connection Proposal Modal — EXACTLY 3 controls: top-left X, «Подключить», «Отмена» */}
+      {aiPromptModalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-x-0 bottom-0 z-[10070] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+          style={{ top: 'var(--titlebar-h, 0px)' }}
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setAiPromptModalOpen(false); }}
+        >
+          <div className="keth-modal bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-light dark:border-dark-border flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setAiPromptModalOpen(false)}
+                aria-label={t(lang, 'Закрыть')}
+                title={t(lang, 'Закрыть')}
+                className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-2 font-bold text-sm min-w-0">
+                <Brain className="w-4 h-4 text-violet-500 shrink-0" />
+                <span className="truncate">{t(lang, 'Подключите нейросеть для проверки')}</span>
+              </div>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm leading-relaxed text-ink-secondary dark:text-dark-text-secondary">
+                {t(lang, 'Нейросеть сейчас не подключена. Подключите локальную Ollama или облачную модель, чтобы получать глубокий разбор смысла, логики и стиля ваших практик.')}
+              </p>
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAiPromptModalOpen(false)}
+                  className="px-4 py-2 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border hover:bg-paper-elevated dark:hover:bg-dark-elevated transition-colors"
+                >
+                  {t(lang, 'Отмена')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAiPromptModalOpen(false);
+                    setAiSetupModalOpen(true);
+                  }}
+                  className="px-4 py-2 rounded-lg text-xs font-bold bg-accent text-white dark:bg-dark-accent dark:text-dark-bg hover:opacity-90 transition-opacity"
+                >
+                  {t(lang, 'Подключить')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+
+      {/* Step-by-step AI Connection Guide Modal */}
+      {aiSetupModalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-x-0 bottom-0 z-[10075] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          style={{ top: 'var(--titlebar-h, 0px)' }}
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setAiSetupModalOpen(false); }}
+        >
+          <div className="keth-modal bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border rounded-2xl shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-light dark:border-dark-border flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setAiSetupModalOpen(false)}
+                aria-label={t(lang, 'Закрыть')}
+                className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-2 font-bold text-sm">
+                <Wifi className="w-4 h-4 text-accent dark:text-dark-accent" />
+                <span>{t(lang, 'Пошаговое подключение нейросети')}</span>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-4 text-xs">
+              <div className="p-3.5 rounded-xl bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border space-y-2">
+                <div className="font-bold text-sm">{t(lang, 'Шаг 1. Бесплатный локальный вариант (Ollama)')}</div>
+                <p className="text-ink-secondary dark:text-dark-text-secondary leading-relaxed">
+                  {t(lang, 'Модель работает прямо на вашем компьютере без интернета и API-ключей. Нажмите кнопку ниже, чтобы скачать или запустить Ollama — Ketharune найдёт её автоматически.')}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    disabled={Boolean(aiSetupBusy)}
+                    onClick={async () => {
+                      setAiSetupBusy('download');
+                      setAiSetupNotice('');
+                      try {
+                        await aiDownloadOllama();
+                        setAiSetupNotice(t(lang, 'Загрузка/установка Ollama запущена. После установки нажмите «Запустить Ollama».'));
+                      } catch (e) {
+                        setAiSetupNotice(String(e));
+                      } finally {
+                        setAiSetupBusy(null);
+                      }
+                    }}
+                    className="btn btn-secondary text-xs flex items-center gap-1.5"
+                  >
+                    {aiSetupBusy === 'download' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                    <span>{t(lang, 'Скачать Ollama')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(aiSetupBusy)}
+                    onClick={async () => {
+                      setAiSetupBusy('start');
+                      setAiSetupNotice('');
+                      try {
+                        await aiStartOllama();
+                        const st = useStore.getState();
+                        await st.checkAiConnection({ autoConnectOllama: true });
+                        setAiSetupNotice(t(lang, 'Ollama запущена — проверка подключения выполнена.'));
+                      } catch (e) {
+                        setAiSetupNotice(String(e));
+                      } finally {
+                        setAiSetupBusy(null);
+                      }
+                    }}
+                    className="btn btn-secondary text-xs flex items-center gap-1.5"
+                  >
+                    {aiSetupBusy === 'start' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+                    <span>{t(lang, 'Запустить Ollama')}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border space-y-2.5">
+                <div className="font-bold text-sm">{t(lang, 'Шаг 2. Или подключите облачный / OpenAI-совместимый API')}</div>
+                <label className="block space-y-1">
+                  <span className="text-ink-secondary">{t(lang, 'Base URL')}</span>
+                  <input
+                    type="text"
+                    value={draftBaseUrl}
+                    onChange={(e) => setDraftBaseUrl(e.target.value)}
+                    placeholder="http://127.0.0.1:11434/v1"
+                    className="input text-xs w-full font-mono"
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <span className="text-ink-secondary">{t(lang, 'API-ключ (для локальной Ollama оставьте пустым)')}</span>
+                  <input
+                    type="password"
+                    value={draftApiKey}
+                    onChange={(e) => setDraftApiKey(e.target.value)}
+                    placeholder="sk-..."
+                    className="input text-xs w-full font-mono"
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <span className="text-ink-secondary">{t(lang, 'Модель')}</span>
+                  <input
+                    type="text"
+                    value={draftModel}
+                    onChange={(e) => setDraftModel(e.target.value)}
+                    placeholder="qwen3:0.6b"
+                    className="input text-xs w-full font-mono"
+                  />
+                </label>
+              </div>
+
+              {aiSetupNotice && (
+                <div className="p-3 rounded-xl bg-accent/10 border border-accent/30 text-ink dark:text-dark-text">
+                  {aiSetupNotice}
+                </div>
+              )}
+            </div>
+
+            <div className="px-5 py-3 border-t border-border-light dark:border-dark-border flex items-center justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setAiSetupModalOpen(false)}
+                className="px-4 py-2 rounded-lg text-xs font-medium border border-border-light dark:border-dark-border hover:bg-paper-elevated dark:hover:bg-dark-elevated"
+              >
+                {t(lang, 'Отмена')}
+              </button>
+              <button
+                type="button"
+                disabled={Boolean(aiSetupBusy)}
+                onClick={async () => {
+                  setAiSetupBusy('check');
+                  setAiSetupNotice('');
+                  try {
+                    const st = useStore.getState();
+                    st.updateSettings({
+                      aiBaseUrl: draftBaseUrl.trim(),
+                      aiApiKey: draftApiKey.trim(),
+                      aiModel: draftModel.trim(),
+                    });
+                    const res = await st.checkAiConnection({ autoConnectOllama: true });
+                    if (res.status === 'connected') {
+                      setAiSetupNotice(t(lang, 'Успешно подключено!'));
+                      setTimeout(() => setAiSetupModalOpen(false), 500);
+                    } else {
+                      setAiSetupNotice(res.detail || t(lang, 'Не удалось подключиться. Проверьте адрес, модель или запустите Ollama.'));
+                    }
+                  } catch (e) {
+                    setAiSetupNotice(String(e));
+                  } finally {
+                    setAiSetupBusy(null);
+                  }
+                }}
+                className="px-4 py-2 rounded-lg text-xs font-bold bg-accent text-white dark:bg-dark-accent dark:text-dark-bg hover:opacity-90 flex items-center gap-1.5"
+              >
+                {aiSetupBusy === 'check' && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>{t(lang, 'Проверить и подключить')}</span>
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

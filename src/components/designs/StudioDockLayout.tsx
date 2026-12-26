@@ -1,10 +1,11 @@
 import {
-  ChevronLeft, ArrowLeft, ArrowRight, PanelLeft, PanelRight, FilePlus, FolderPlus,
+  ArrowLeft, ArrowRight, PanelLeft, PanelRight, FilePlus, FolderPlus,
   Search, Command, Settings2, StickyNote, Headphones, Timer, Download, Maximize2,
   Sun, Moon, BookMarked, Keyboard, GraduationCap, Settings, Sparkles,
   AlignVerticalJustifyCenter, Target, CheckCircle2, FileText, Clock,
 } from 'lucide-react';
 import emblem from '../../assets/emblem.png';
+import { CrystalTabRail } from '../CrystalTabRail';
 import { Binder } from '../Binder';
 import { Editor } from '../Editor';
 import { Inspector } from '../Inspector';
@@ -62,16 +63,11 @@ export function StudioDockLayout() {
     <div className={`h-full flex flex-col nd-chrome ${s.densityClass} overflow-hidden`}>
       {/* Literary Running Header */}
       <header className="h-11 px-3 flex items-center justify-between gap-3 border-b nd-border flex-shrink-0 no-select" style={{ backgroundColor: 'var(--nd-surface)' }}>
-        {/* Left: Home, Binder, History, Quick Create */}
-        <div className="flex items-center gap-1 min-w-0 flex-1">
-          <button
-            onClick={() => void s.closeProject()}
-            title={t(s.lang, 'Выйти в главное меню')}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-lg nd-hover transition-colors shrink-0"
-          >
-            <ChevronLeft className="w-3.5 h-3.5 opacity-60" />
-            <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" />
-          </button>
+        {/* Left: Brand, Binder, History, Quick Create */}
+        <div data-tutorial="quick-controls" className="flex items-center gap-1 min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 px-1.5 py-1 rounded-lg shrink-0 select-none">
+            <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" draggable={false} />
+          </div>
 
           <button
             onClick={s.toggleSidebar}
@@ -243,36 +239,43 @@ export function StudioDockLayout() {
           )}
         </div>
 
-        {/* Center: Floating Glassmorphic Pill Dock */}
+        {/* Center: Single Sleek Floating Glassmorphic Pill Dock (ZERO double borders!) */}
         <nav
           data-tutorial="view-nav"
-          className="flex items-center gap-0.5 px-2 py-1 rounded-full nd-sheet shadow-lg overflow-x-auto max-w-[70vw] custom-scrollbar"
+          className="flex items-center overflow-x-auto max-w-[70vw] no-scrollbar py-0.5"
         >
-          {s.visibleViews.map((v, idx) => {
-            const Icon = v.icon;
-            const active = s.view === v.id;
-            const prevGroup = idx > 0 ? s.visibleViews[idx - 1].group : v.group;
-            return (
-              <div key={v.id} className="flex items-center shrink-0">
-                {idx > 0 && prevGroup !== v.group && (
-                  <div className="w-px h-4 mx-1" style={{ backgroundColor: 'var(--nd-border)' }} />
-                )}
-                <button
-                  onClick={() => switchViewSmooth(v.id)}
-                  title={t(s.lang, v.label)}
-                  className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all ${
-                    active
-                      ? 'bg-accent text-white shadow-sm'
-                      : 'nd-hover'
-                  }`}
-                  style={active ? undefined : { color: 'var(--nd-ink-2)' }}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  {s.showViewLabels && active && <span className="hidden md:inline whitespace-nowrap">{t(s.lang, v.label)}</span>}
-                </button>
-              </div>
-            );
-          })}
+          <CrystalTabRail
+            activeKey={`${s.view}:${s.visibleViews.length}:${s.showViewLabels}`}
+            className="studio-dock nd-sheet shadow-lg p-1 gap-0.5 rounded-full"
+          >
+            {s.visibleViews.map((v, idx) => {
+              const Icon = v.icon;
+              const active = s.view === v.id;
+              const prevGroup = idx > 0 ? s.visibleViews[idx - 1].group : v.group;
+              return (
+                <div key={v.id} className="flex items-center shrink-0">
+                  {idx > 0 && prevGroup !== v.group && (
+                    <div className="w-px h-4 mx-1" style={{ backgroundColor: 'var(--nd-border)' }} />
+                  )}
+                  <button
+                    data-cg-item="true"
+                    data-cg-active={active ? 'true' : undefined}
+                    onClick={() => switchViewSmooth(v.id)}
+                    title={t(s.lang, v.label)}
+                    className={`studio-dock-btn relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      active
+                        ? 'text-accent dark:text-dark-accent font-semibold'
+                        : 'nd-hover'
+                    }`}
+                    style={active ? undefined : { color: 'var(--nd-ink-2)' }}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    {s.showViewLabels && active && <span className="hidden md:inline whitespace-nowrap">{t(s.lang, v.label)}</span>}
+                  </button>
+                </div>
+              );
+            })}
+          </CrystalTabRail>
         </nav>
 
         {/* Right: Doc Stats + Typewriter */}

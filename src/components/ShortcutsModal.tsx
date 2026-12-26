@@ -8,6 +8,7 @@ const GROUPS: Array<{ title: string; items: Array<{ keys: string; desc: string }
     items: [
       { keys: 'Ctrl + S', desc: 'Сохранить проект' },
       { keys: 'Ctrl + K', desc: 'Палитра команд и быстрый переход к документу' },
+      { keys: 'Ctrl + O', desc: 'Быстрый переключатель заметок и создание новой' },
       { keys: 'Ctrl + Shift + F', desc: 'Поиск и замена по всему проекту' },
       { keys: 'Ctrl + Shift + N', desc: 'Открыть быстрый блокнот' },
       { keys: 'Ctrl + ,', desc: 'Открыть настройки из любого раздела' },
@@ -18,8 +19,18 @@ const GROUPS: Array<{ title: string; items: Array<{ keys: string; desc: string }
   {
     title: 'Редактор и форматирование',
     items: [
+      { keys: 'Ctrl + Z / Ctrl + Shift + Z', desc: 'Отменить / вернуть действие (везде)' },
       { keys: 'Ctrl + F / Ctrl + H', desc: 'Поиск / Замена в текущем документе' },
       { keys: 'Ctrl + B / Ctrl + I', desc: 'Жирный / Курсив' },
+      { keys: 'Ctrl + U / Ctrl + Shift + X', desc: 'Выделение (==) / Зачёркнутый (~~)' },
+      { keys: 'Ctrl + E / Ctrl + `', desc: 'Строчный код (`)' },
+      { keys: 'Ctrl + 0..6', desc: 'Уровень заголовка (H1–H6 / обычный)' },
+      { keys: 'Ctrl + L / Ctrl + Shift + Q', desc: 'Чек-лист (- [ ]) / Цитата (>)' },
+      { keys: 'Ctrl + D / Ctrl + Shift + D', desc: 'Выделить слово / Дублировать строку' },
+      { keys: 'Ctrl + Shift + K', desc: 'Удалить текущую строку' },
+      { keys: 'Alt + ↑ / ↓', desc: 'Переместить строку выше / ниже' },
+      { keys: 'Ctrl + Enter / Shift+Enter', desc: 'Новая строка ниже / выше' },
+      { keys: 'Tab / Shift + Tab', desc: 'Отступ / убрать отступ у строк' },
       { keys: '[[', desc: 'Автодополнение вики-ссылок на любой документ' },
       { keys: '/', desc: 'Слэш-команды и вставка блоков' },
       { keys: 'F11 / Esc', desc: 'Войти / выйти из режима фокуса' },

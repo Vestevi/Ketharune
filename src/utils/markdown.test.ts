@@ -116,3 +116,13 @@ test('transformCase converts upper, lower, sentence, and title case', () => {
   assert.equal(transformCase('HELLO. WORLD!', 'sentence'), 'Hello. World!');
   assert.equal(transformCase('war and peace', 'title'), 'War And Peace');
 });
+
+test('renderMarkdownBlocks recognizes typographic book ornament dividers', () => {
+  const blocks = renderMarkdownBlocks('First scene.\n\n❦\n\nSecond scene.\n\n✦ ✧ ✦\n\n⁂\n\n---');
+  const hrs = blocks.filter((b) => b.type === 'hr');
+  assert.equal(hrs.length, 4);
+  assert.equal(hrs[0].type === 'hr' ? hrs[0].ornamentId : null, 'aldus');
+  assert.equal(hrs[1].type === 'hr' ? hrs[1].ornamentId : null, 'celestial');
+  assert.equal(hrs[2].type === 'hr' ? hrs[2].ornamentId : null, 'asterism');
+  assert.equal(hrs[3].type === 'hr' ? hrs[3].ornamentId : null, undefined);
+});

@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import { useShallow } from 'zustand/react/shallow';
 import { X, Settings as SettingsIcon, Type, BarChart3, Download, Cpu, RotateCcw, LayoutGrid, Brain, RefreshCw, CheckCircle2, Palette, GraduationCap, Upload, BookOpen, Feather, Terminal, Code2, Wifi, WifiOff, Loader2, AlertTriangle, Wand2, BookmarkPlus, Trash2, Sparkles } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { LANGUAGES, t, trBackend, type Language } from '../i18n';
 import { showAlert, showConfirm } from '../utils/dialog';
 import {
-  ACCENT_PRESETS, BG_PATTERN_OPTIONS, LIQUID_GLASS_TINTS, SEPIA_ACCENT_PRESETS, STUDIO_THEME_PRESETS,
+  ACCENT_PRESETS, BG_PATTERN_OPTIONS, CRYSTAL_GLASS_TINTS, SEPIA_ACCENT_PRESETS, STUDIO_THEME_PRESETS,
   contrastFgForBg, contrastRatio, generateHarmoniousPalette,
   loadCustomizationProfiles, saveCustomizationProfiles,
-  type AnimationSpeed, type BgPattern, type EditorPageStyle, type EditorTextAlign,
-  type LiquidGlassTint, type SavedCustomizationProfile, type ScrollbarStyle, type SidebarPosition,
+  type AnimationSpeed, type BgPattern, type CrystalGlassTint, type EditorPageStyle, type EditorTextAlign,
+  type SavedCustomizationProfile, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
 import {
@@ -20,6 +21,7 @@ import {
   getFontFamilyCss,
 } from '../utils/fonts';
 import { FontGalleryPicker } from './FontGalleryPicker';
+import { CrystalTabRail } from './CrystalTabRail';
 import { docTypeLabel, statusLabel } from '../utils/labels';
 import { aiPullModel, aiDownloadOllama, aiStartOllama } from '../utils/ai';
 import type { LocalStatus } from '../types';
@@ -99,7 +101,122 @@ function CommitRange({ value, min, max, step, onCommit, formatValue }: { value: 
 
 export function SettingsDialog({ onClose }: Props) {
   const [tab, setTab] = useState<Tab>('appearance');
-  const s = useStore();
+  const s = useStore(useShallow((st) => ({
+    accent: st.accent,
+    aiApiKey: st.aiApiKey,
+    aiBaseUrl: st.aiBaseUrl,
+    aiConnection: st.aiConnection,
+    aiMaxTokens: st.aiMaxTokens,
+    aiModel: st.aiModel,
+    aiSystem: st.aiSystem,
+    aiTemperature: st.aiTemperature,
+    analysisCreative: st.analysisCreative,
+    analysisLanguage: st.analysisLanguage,
+    analysisScripted: st.analysisScripted,
+    animationSpeed: st.animationSpeed,
+    appBg: st.appBg,
+    appBgBlur: st.appBgBlur,
+    appBgOpacity: st.appBgOpacity,
+    autosave: st.autosave,
+    autosaveSeconds: st.autosaveSeconds,
+    bgPattern: st.bgPattern,
+    bgPatternOpacity: st.bgPatternOpacity,
+    checkAiConnection: st.checkAiConnection,
+    contentWidth: st.contentWidth,
+    contrastBoost: st.contrastBoost,
+    corkCardSize: st.corkCardSize,
+    corkColumns: st.corkColumns,
+    corkShowStatus: st.corkShowStatus,
+    corkShowSynopsis: st.corkShowSynopsis,
+    cpuLimit: st.cpuLimit,
+    customBg: st.customBg,
+    customBorder: st.customBorder,
+    customCaret: st.customCaret,
+    customCss: st.customCss,
+    customEditorBg: st.customEditorBg,
+    customFg: st.customFg,
+    customHeadingColor: st.customHeadingColor,
+    customSelection: st.customSelection,
+    customSurface: st.customSurface,
+    defaultDocType: st.defaultDocType,
+    defaultStatus: st.defaultStatus,
+    density: st.density,
+    design: st.design,
+    editorFont: st.editorFont,
+    editorFontSize: st.editorFontSize,
+    editorLetterSpacing: st.editorLetterSpacing,
+    editorPaddingX: st.editorPaddingX,
+    editorPageStyle: st.editorPageStyle,
+    editorParagraphIndent: st.editorParagraphIndent,
+    editorParagraphSpacing: st.editorParagraphSpacing,
+    editorTextAlign: st.editorTextAlign,
+    expChapterNewPage: st.expChapterNewPage,
+    expIndent: st.expIndent,
+    expPageNumbers: st.expPageNumbers,
+    expSceneSeparator: st.expSceneSeparator,
+    expToc: st.expToc,
+    exportFont: st.exportFont,
+    exportFormat: st.exportFormat,
+    exportLineSpacing: st.exportLineSpacing,
+    exportMargin: st.exportMargin,
+    exportPageSize: st.exportPageSize,
+    focusDefaultMode: st.focusDefaultMode,
+    focusMinutes: st.focusMinutes,
+    focusWords: st.focusWords,
+    headingFont: st.headingFont,
+    homeBlockOrder: st.homeBlockOrder,
+    inspectorWidth: st.inspectorWidth,
+    language: st.language,
+    lineHeight: st.lineHeight,
+    crystalGlass: st.crystalGlass,
+    crystalGlassStrength: st.crystalGlassStrength,
+    crystalGlassTint: st.crystalGlassTint,
+    cursorGlow: st.cursorGlow,
+    mindColor: st.mindColor,
+    mindGrid: st.mindGrid,
+    mindNodeWidth: st.mindNodeWidth,
+    monoFont: st.monoFont,
+    outlineShowSynopsis: st.outlineShowSynopsis,
+    outlineShowWords: st.outlineShowWords,
+    ramLimit: st.ramLimit,
+    reduceMotion: st.reduceMotion,
+    resetSettings: st.resetSettings,
+    scrollbarStyle: st.scrollbarStyle,
+    searchCase: st.searchCase,
+    searchRegex: st.searchRegex,
+    searchWhole: st.searchWhole,
+    setDesign: st.setDesign,
+    setEditorFont: st.setEditorFont,
+    setEditorFontSize: st.setEditorFontSize,
+    setHomeBlockOrder: st.setHomeBlockOrder,
+    setTheme: st.setTheme,
+    showAcademyInProject: st.showAcademyInProject,
+    showBreadcrumbs: st.showBreadcrumbs,
+    showComplexity: st.showComplexity,
+    showProductivity: st.showProductivity,
+    showQuickActions: st.showQuickActions,
+    showReadability: st.showReadability,
+    showSplash: st.showSplash,
+    showStatusBar: st.showStatusBar,
+    showTutorialButton: st.showTutorialButton,
+    showViewLabels: st.showViewLabels,
+    showWordGoalInBar: st.showWordGoalInBar,
+    sidebarPosition: st.sidebarPosition,
+    sidebarWidth: st.sidebarWidth,
+    spellcheck: st.spellcheck,
+    startTutorial: st.startTutorial,
+    theme: st.theme,
+    timelineDefaultArc: st.timelineDefaultArc,
+    timelineSortAsc: st.timelineSortAsc,
+    typewriter: st.typewriter,
+    uiBorderStyle: st.uiBorderStyle,
+    uiFont: st.uiFont,
+    uiRadius: st.uiRadius,
+    uiScale: st.uiScale,
+    uiShadow: st.uiShadow,
+    updateSettings: st.updateSettings,
+    useGrammarEngine: st.useGrammarEngine,
+  })));
   const [local, setLocal] = useState<LocalStatus>({ running: false, models: [] });
   const [pulling, setPulling] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
@@ -148,9 +265,10 @@ export function SettingsDialog({ onClose }: Props) {
         editorPaddingX: s.editorPaddingX,
         animationSpeed: s.animationSpeed,
         contrastBoost: s.contrastBoost,
-        liquidGlass: s.liquidGlass,
-        liquidGlassStrength: s.liquidGlassStrength,
-        liquidGlassTint: s.liquidGlassTint,
+        crystalGlass: s.crystalGlass,
+        crystalGlassStrength: s.crystalGlassStrength,
+        crystalGlassTint: s.crystalGlassTint,
+        cursorGlow: s.cursorGlow,
         editorFont: s.editorFont,
         editorFontSize: s.editorFontSize,
         lineHeight: s.lineHeight,
@@ -217,9 +335,10 @@ export function SettingsDialog({ onClose }: Props) {
       editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed,
       contrastBoost: s.contrastBoost,
-      liquidGlass: s.liquidGlass,
-      liquidGlassStrength: s.liquidGlassStrength,
-      liquidGlassTint: s.liquidGlassTint,
+      crystalGlass: s.crystalGlass,
+      crystalGlassStrength: s.crystalGlassStrength,
+      crystalGlassTint: s.crystalGlassTint,
+      cursorGlow: s.cursorGlow,
       customCss: s.customCss,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -243,10 +362,14 @@ export function SettingsDialog({ onClose }: Props) {
         for (const k of ['accent', 'customBg', 'customSurface', 'customBorder', 'customFg', 'customEditorBg', 'customSelection', 'customCaret', 'customHeadingColor', 'uiFont', 'headingFont', 'monoFont', 'customCss']) {
           if (typeof parsed[k] === 'string') next[k] = parsed[k];
         }
-        for (const k of ['uiScale', 'appBgOpacity', 'appBgBlur', 'bgPatternOpacity', 'editorLetterSpacing', 'editorParagraphSpacing', 'editorPaddingX', 'liquidGlassStrength']) {
+        for (const k of ['uiScale', 'appBgOpacity', 'appBgBlur', 'bgPatternOpacity', 'editorLetterSpacing', 'editorParagraphSpacing', 'editorPaddingX', 'crystalGlassStrength']) {
           if (typeof parsed[k] === 'number' && Number.isFinite(parsed[k])) next[k] = parsed[k];
         }
-        if (LIQUID_GLASS_TINTS.includes(parsed.liquidGlassTint)) next.liquidGlassTint = parsed.liquidGlassTint;
+        if (typeof next.crystalGlassStrength !== 'number' && typeof parsed.liquidGlassStrength === 'number' && Number.isFinite(parsed.liquidGlassStrength)) {
+          next.crystalGlassStrength = parsed.liquidGlassStrength;
+        }
+        const importedTint = parsed.crystalGlassTint ?? parsed.liquidGlassTint;
+        if (CRYSTAL_GLASS_TINTS.includes(importedTint)) next.crystalGlassTint = importedTint;
         if (BG_PATTERN_OPTIONS.includes(parsed.bgPattern)) next.bgPattern = parsed.bgPattern;
         if (['left', 'justify'].includes(parsed.editorTextAlign)) next.editorTextAlign = parsed.editorTextAlign;
         if (['off', 'fast', 'normal', 'smooth'].includes(parsed.animationSpeed)) next.animationSpeed = parsed.animationSpeed;
@@ -257,8 +380,11 @@ export function SettingsDialog({ onClose }: Props) {
         if (['compact', 'comfortable', 'spacious'].includes(parsed.density)) next.density = parsed.density;
         if (['left', 'right'].includes(parsed.sidebarPosition)) next.sidebarPosition = parsed.sidebarPosition;
         if (['seamless', 'paper', 'framed'].includes(parsed.editorPageStyle)) next.editorPageStyle = parsed.editorPageStyle;
-        for (const k of ['showViewLabels', 'showStatusBar', 'showBreadcrumbs', 'showQuickActions', 'showWordGoalInBar', 'editorParagraphIndent', 'contrastBoost', 'liquidGlass']) {
+        for (const k of ['showViewLabels', 'showStatusBar', 'showBreadcrumbs', 'showQuickActions', 'showWordGoalInBar', 'editorParagraphIndent', 'contrastBoost', 'crystalGlass', 'cursorGlow']) {
           if (typeof parsed[k] === 'boolean') next[k] = parsed[k];
+        }
+        if (typeof next.crystalGlass !== 'boolean' && typeof parsed.liquidGlass === 'boolean') {
+          next.crystalGlass = parsed.liquidGlass;
         }
         s.updateSettings(next);
         void showAlert(t(s.language, 'Оформление успешно импортировано.'));
@@ -343,7 +469,7 @@ export function SettingsDialog({ onClose }: Props) {
             <SettingsIcon className={`text-accent dark:text-dark-accent ${s.design === 'cyber' ? 'w-5 h-5' : 'w-6 h-6'}`} />
             <h2 className={s.design === 'cyber' ? 'text-base font-bold' : s.design === 'studio' ? 'text-2xl font-bold' : 'text-xl font-semibold'}>
               {s.design === 'cyber'
-                ? `[ ${t(s.language, 'Настройки и кастомизация')} // v0.1.5 ]`
+                ? `[ ${t(s.language, 'Настройки и кастомизация')} // v0.2.0 ]`
                 : t(s.language, 'Настройки и кастомизация')}
             </h2>
           </div>
@@ -360,38 +486,50 @@ export function SettingsDialog({ onClose }: Props) {
         <div className={`flex-1 flex overflow-hidden ${s.design === 'new' || s.design === 'zen' ? 'flex-col' : 'flex-row'}`}>
           {s.design === 'new' || s.design === 'zen' ? (
             <div
-              className={`shrink-0 flex items-center gap-1.5 overflow-x-auto custom-scrollbar ${
+              className={`shrink-0 overflow-x-auto no-scrollbar ${
                 s.design === 'new'
                   ? 'px-6 py-3 border-b border-border-light/60 dark:border-dark-border/60 bg-paper-surface/40 dark:bg-dark-surface/40'
-                  : 'px-7 pb-2 pt-1 border-b border-border-light/50 dark:border-dark-border/50 justify-center'
+                  : 'px-7 pb-2 pt-1 border-b border-border-light/50 dark:border-dark-border/50 flex justify-center'
               }`}
             >
-              {tabs.map((item) => {
-                const Icon = item.icon;
-                const active = tab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setTab(item.id)}
-                    className={`flex items-center gap-2 whitespace-nowrap transition-all shrink-0 ${
-                      s.design === 'new'
-                        ? `px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-                            active
-                              ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-sm'
-                              : 'bg-paper-elevated/55 dark:bg-dark-elevated/55 text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
-                          }`
-                        : `px-3 py-1.5 text-xs font-medium border-b-2 ${
-                            active
-                              ? 'border-accent dark:border-dark-accent text-accent dark:text-dark-accent'
-                              : 'border-transparent text-ink-tertiary hover:text-ink dark:hover:text-dark-text'
-                          }`
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{t(s.language, item.label)}</span>
-                  </button>
-                );
-              })}
+              <CrystalTabRail
+                seamless={s.design === 'zen'}
+                activeKey={`${tab}:${s.design}`}
+                className={
+                  s.design === 'new'
+                    ? 'p-1 gap-1 rounded-full border border-border-light/60 dark:border-dark-border/60 bg-paper/60 dark:bg-dark-bg/40'
+                    : 'gap-1.5'
+                }
+              >
+                {tabs.map((item) => {
+                  const Icon = item.icon;
+                  const active = tab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      data-cg-item="true"
+                      data-cg-active={active ? 'true' : undefined}
+                      onClick={() => setTab(item.id)}
+                      className={`keth-fluid-btn flex items-center gap-2 whitespace-nowrap transition-colors shrink-0 ${
+                        s.design === 'new'
+                          ? `px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                              active
+                                ? 'text-accent dark:text-dark-accent'
+                                : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
+                            }`
+                          : `px-3 py-1.5 rounded-full text-xs font-medium ${
+                              active
+                                ? 'text-accent dark:text-dark-accent font-semibold'
+                                : 'text-ink-tertiary hover:text-ink dark:hover:text-dark-text'
+                            }`
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{t(s.language, item.label)}</span>
+                    </button>
+                  );
+                })}
+              </CrystalTabRail>
             </div>
           ) : (
             <div
@@ -399,48 +537,52 @@ export function SettingsDialog({ onClose }: Props) {
                 s.design === 'cyber' ? 'w-48 font-mono bg-paper-surface/40 dark:bg-dark-bg/40' : s.design === 'studio' ? 'w-48 bg-paper-surface/50 dark:bg-dark-surface/50' : 'w-44'
               }`}
             >
-              {tabs.map((item, idx) => {
-                const Icon = item.icon;
-                const active = tab === item.id;
-                const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][idx] ?? String(idx + 1);
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setTab(item.id)}
-                    className={`w-full flex items-center gap-2.5 transition-colors text-left mb-1 ${
-                      s.design === 'cyber'
-                        ? `px-2.5 py-2 rounded-sm text-xs border ${
-                            active
-                              ? 'border-accent bg-accent/15 text-accent dark:text-dark-accent font-bold'
-                              : 'border-transparent hover:border-accent/30 hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'
-                          }`
-                        : s.design === 'studio'
-                          ? `px-3 py-2.5 rounded-md text-sm border-l-2 ${
+              <CrystalTabRail seamless activeKey={`${tab}:${s.design}`} className="flex-col items-stretch gap-1 w-full">
+                {tabs.map((item, idx) => {
+                  const Icon = item.icon;
+                  const active = tab === item.id;
+                  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][idx] ?? String(idx + 1);
+                  return (
+                    <button
+                      key={item.id}
+                      data-cg-item="true"
+                      data-cg-active={active ? 'true' : undefined}
+                      onClick={() => setTab(item.id)}
+                      className={`keth-fluid-btn w-full flex items-center gap-2.5 transition-colors text-left ${
+                        s.design === 'cyber'
+                          ? `px-2.5 py-2 rounded-sm text-xs ${
                               active
-                                ? 'border-accent dark:border-dark-accent bg-accent/8 text-accent dark:text-dark-accent font-semibold'
-                                : 'border-transparent hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70'
+                                ? 'text-accent dark:text-dark-accent font-bold'
+                                : 'hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'
                             }`
-                          : `p-3 rounded-lg text-sm ${
-                              active ? 'bg-accent/10 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'
-                            }`
-                    }`}
-                  >
-                    {s.design === 'cyber' ? (
-                      <span className="text-[10px] opacity-70 shrink-0">[{String(idx + 1).padStart(2, '0')}]</span>
-                    ) : s.design === 'studio' ? (
-                      <span className="w-5 font-serif text-xs opacity-65 shrink-0">{roman}.</span>
-                    ) : (
-                      <Icon className="w-5 h-5 shrink-0" />
-                    )}
-                    <span className={`${s.design === 'cyber' ? 'uppercase tracking-wider text-[11px]' : 'font-medium'} truncate`}>
-                      {t(s.language, item.label)}
-                    </span>
-                  </button>
-                );
-              })}
+                          : s.design === 'studio'
+                            ? `px-3 py-2.5 rounded-md text-sm ${
+                                active
+                                  ? 'text-accent dark:text-dark-accent font-semibold'
+                                  : 'hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70'
+                              }`
+                            : `p-3 rounded-lg text-sm ${
+                                active ? 'text-accent dark:text-dark-accent font-semibold' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'
+                              }`
+                      }`}
+                    >
+                      {s.design === 'cyber' ? (
+                        <span className="text-[10px] opacity-70 shrink-0">[{String(idx + 1).padStart(2, '0')}]</span>
+                      ) : s.design === 'studio' ? (
+                        <span className="w-5 font-serif text-xs opacity-65 shrink-0">{roman}.</span>
+                      ) : (
+                        <Icon className="w-5 h-5 shrink-0" />
+                      )}
+                      <span className={`${s.design === 'cyber' ? 'uppercase tracking-wider text-[11px]' : 'font-medium'} truncate`}>
+                        {t(s.language, item.label)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </CrystalTabRail>
             </div>
           )}
-          <div className={`flex-1 overflow-y-auto custom-scrollbar ${s.design === 'zen' ? 'px-8 py-5' : 'p-6'}`}>
+          <div key={tab} className={`keth-view-enter flex-1 overflow-y-auto custom-scrollbar ${s.design === 'zen' ? 'px-8 py-5' : 'p-6'}`}>
             {tab === 'appearance' && (
               <div className="space-y-2">
                 {/* Layout designs */}
@@ -603,7 +745,7 @@ export function SettingsDialog({ onClose }: Props) {
                   </div>
                 </div>
 
-                {/* 1B. FULL LIQUID GLASS MODE */}
+                {/* 1B. CRYSTAL GLASS MODE (original Ketharune faceted glassmorphism) */}
                 <div className="py-3 border-b border-border-light dark:border-dark-border space-y-2.5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -611,9 +753,9 @@ export function SettingsDialog({ onClose }: Props) {
                         <Sparkles className="w-4 h-4 text-accent dark:text-dark-accent" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold">{t(s.language, 'Liquid Glass (Жидкое стекло)')}</div>
+                        <div className="text-sm font-semibold">{t(s.language, 'Кристальное стекло (Crystal Glass)')}</div>
                         <div className="text-xs text-ink-secondary dark:text-dark-text-secondary">
-                          {t(s.language, 'Полупрозрачный жидкий интерфейс с преломлением, бликами и матовыми панелями во всём приложении')}
+                          {t(s.language, 'Оригинальный полупрозрачный кристаллический интерфейс Ketharune с матовым стеклом, граневыми бликами и мягкой глубиной')}
                         </div>
                       </div>
                     </div>
@@ -621,14 +763,14 @@ export function SettingsDialog({ onClose }: Props) {
                       <input
                         type="checkbox"
                         className="sr-only peer"
-                        checked={s.liquidGlass}
-                        onChange={(e) => s.updateSettings({ liquidGlass: e.target.checked })}
+                        checked={s.crystalGlass}
+                        onChange={(e) => s.updateSettings({ crystalGlass: e.target.checked })}
                       />
                       <div className="w-11 h-6 bg-border-light dark:bg-dark-border rounded-full peer peer-checked:bg-accent transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-transform peer-checked:after:translate-x-5" />
                     </label>
                   </div>
 
-                  {s.liquidGlass && (
+                  {s.crystalGlass && (
                     <div className="p-3 rounded-xl border border-border-light dark:border-dark-border bg-paper-surface/60 dark:bg-dark-surface/60 space-y-3">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-xs font-medium">{t(s.language, 'Глубина и размытие стекла')}</span>
@@ -638,15 +780,15 @@ export function SettingsDialog({ onClose }: Props) {
                             min={0.25}
                             max={1}
                             step={0.05}
-                            value={s.liquidGlassStrength}
-                            onChange={(e) => s.updateSettings({ liquidGlassStrength: parseFloat(e.target.value) })}
+                            value={s.crystalGlassStrength}
+                            onChange={(e) => s.updateSettings({ crystalGlassStrength: parseFloat(e.target.value) })}
                             className="w-32"
                           />
-                          <span className="text-xs font-mono tabular-nums w-9 text-right">{Math.round(s.liquidGlassStrength * 100)}%</span>
+                          <span className="text-xs font-mono tabular-nums w-9 text-right">{Math.round(s.crystalGlassStrength * 100)}%</span>
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                        <span className="text-xs font-medium block">{t(s.language, 'Оттенок преломления')}</span>
+                        <span className="text-xs font-medium block">{t(s.language, 'Оттенок кристалла')}</span>
                         <div className="flex flex-wrap gap-1.5">
                           {([
                             ['auto', 'Авто'],
@@ -654,13 +796,13 @@ export function SettingsDialog({ onClose }: Props) {
                             ['aurora', 'Аврора'],
                             ['warm', 'Тёплый'],
                             ['prism', 'Призма'],
-                          ] as Array<[LiquidGlassTint, string]>).map(([tintId, label]) => {
-                            const active = s.liquidGlassTint === tintId;
+                          ] as Array<[CrystalGlassTint, string]>).map(([tintId, label]) => {
+                            const active = s.crystalGlassTint === tintId;
                             return (
                               <button
                                 key={tintId}
                                 type="button"
-                                onClick={() => s.updateSettings({ liquidGlassTint: tintId })}
+                                onClick={() => s.updateSettings({ crystalGlassTint: tintId })}
                                 className={`px-2.5 py-1 rounded-lg border text-xs transition-all ${
                                   active
                                     ? 'bg-accent text-white border-accent font-semibold shadow-sm'
@@ -675,6 +817,13 @@ export function SettingsDialog({ onClose }: Props) {
                       </div>
                     </div>
                   )}
+
+                  <Row
+                    label="Подсветка вокруг курсора"
+                    hint="Мягкое свечение и блик на кнопках и карточках, следующие за курсором мыши"
+                  >
+                    <Toggle on={s.cursorGlow} onChange={(v) => s.updateSettings({ cursorGlow: v })} />
+                  </Row>
                 </div>
 
                 {/* 2. ONE-CLICK MOOD PRESETS (20 themes) + SMART PALETTE GENERATOR */}
@@ -1792,6 +1941,13 @@ export function SettingsDialog({ onClose }: Props) {
                     className="btn btn-secondary text-sm flex items-center gap-2">
                     <RotateCcw className="w-4 h-4" /> {t(s.language, 'Сбросить настройки')}
                   </button>
+                </div>
+                <div className="pt-4 mt-4 border-t border-border-light dark:border-dark-border text-xs text-ink-secondary dark:text-dark-text-secondary space-y-1">
+                  <div className="font-semibold text-ink dark:text-dark-text">Ketharune v0.2.0</div>
+                  <div>{t(s.language, 'Автор и правообладатель: Vestevi')} · GNU GPLv3</div>
+                  <div className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary">
+                    {t(s.language, 'Все используемые сторонние open-source библиотеки и шрифты указаны в файле THIRD_PARTY_LICENSES.md.')}
+                  </div>
                 </div>
               </div>
             )}

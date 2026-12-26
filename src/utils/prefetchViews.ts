@@ -5,32 +5,38 @@ import type { ViewMode } from '../types';
 let prefetched = false;
 
 /**
- * Warms up lazy-loaded view chunks during browser idle time so switching
- * between Editor, Graph, Database, Corkboard, Outline, etc. has 0ms chunk-load delay.
+ * Gently warms up the most common workspace views ONE chunk per idle slice
+ * so opening a project stays 0ms snappy with zero main-thread parse spikes.
  */
 export function prefetchAllViews(): void {
   if (prefetched || typeof window === 'undefined') return;
   prefetched = true;
-  const load = () => {
-    void import('../components/views/GraphView');
-    void import('../components/views/DatabaseView');
-    void import('../components/views/CorkboardView');
-    void import('../components/views/OutlineView');
-    void import('../components/views/TimelineView');
-    void import('../components/views/ResearchView');
-    void import('../components/views/MindMapView');
-    void import('../components/views/AnalyticsView');
-    void import('../components/views/AIView');
-    void import('../components/views/AcademyView');
-    void import('../components/SearchPanel');
-    void import('../components/CommandPalette');
-  };
+  const queue: Array<() => Promise<unknown>> = [
+    () => import('../components/CommandPalette'),
+    () => import('../components/SearchPanel'),
+    () => import('../components/views/CorkboardView'),
+    () => import('../components/views/OutlineView'),
+    () => import('../components/views/GraphView'),
+    () => import('../components/views/DatabaseView'),
+    () => import('../components/views/ResearchView'),
+    () => import('../components/views/TimelineView'),
+    () => import('../components/views/MindMapView'),
+    () => import('../components/views/AnalyticsView'),
+    () => import('../components/views/AIView'),
+  ];
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-  if (typeof ric === 'function') {
-    ric(load, { timeout: 1500 });
-  } else {
-    setTimeout(load, 400);
-  }
+  let idx = 0;
+  const pump = () => {
+    if (idx >= queue.length) return;
+    const job = queue[idx++];
+    void job().catch(() => {});
+    if (idx < queue.length) {
+      if (typeof ric === 'function') ric(pump, { timeout: 2500 });
+      else setTimeout(pump, 350);
+    }
+  };
+  if (typeof ric === 'function') ric(pump, { timeout: 1800 });
+  else setTimeout(pump, 700);
 }
 
 /**

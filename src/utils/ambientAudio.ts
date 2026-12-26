@@ -118,6 +118,8 @@ type RunningChannel = RunningSynthChannel | RunningMp3Channel;
 class AmbientAudioEngine {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private clickNoiseBuf: AudioBuffer | null = null;
+  private lastClickMs = 0;
   private channels = new Map<AmbientChannelId, RunningChannel>();
   private state: AmbientState = loadAmbientState();
   private listeners = new Set<() => void>();
@@ -481,23 +483,153 @@ class AmbientAudioEngine {
     this.emit();
   }
 
-  playKeyClick(isEnter = false): void {
+  private ensureClickNoiseBuffer(ctx: AudioContext): AudioBuffer {
+    if (this.clickNoiseBuf && this.clickNoiseBuf.sampleRate === ctx.sampleRate) {
+      return this.clickNoiseBuf;
+    }
+    const len = Math.floor(ctx.sampleRate * 0.16);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    this.clickNoiseBuf = buf;
+    return buf;
+  }
+
+  playKeyClick(kind: 'char' | 'space' | 'backspace' | 'enter' | boolean = 'char'): void {
     if (!this.state.typewriterClicks || this.state.muted) return;
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (nowMs - this.lastClickMs < 24) return;
+    this.lastClickMs = nowMs;
+
     const ctx = this.ensureContext();
     if (!ctx) return;
+
+    const mode: 'char' | 'space' | 'backspace' | 'enter' =
+      typeof kind === 'boolean' ? (kind ? 'enter' : 'char') : kind;
+
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = isEnter ? 'sine' : 'triangle';
-    osc.frequency.setValueAtTime(isEnter ? 620 : 1200 + Math.random() * 260, now);
-    osc.frequency.exponentialRampToValueAtTime(isEnter ? 220 : 280, now + (isEnter ? 0.07 : 0.022));
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.exponentialRampToValueAtTime(isEnter ? 0.08 : 0.045, now + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + (isEnter ? 0.075 : 0.026));
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + (isEnter ? 0.08 : 0.03));
+    const noiseBuf = this.ensureClickNoiseBuffer(ctx);
+    const volScale = Math.max(0.35, Math.min(1, this.state.masterVolume));
+
+    const out = ctx.createGain();
+    out.gain.value = volScale;
+    out.connect(ctx.destination);
+
+    const playNoiseBurst = (
+      offset: number,
+      duration: number,
+      filterType: BiquadFilterType,
+      freqStart: number,
+      freqEnd: number,
+      q: number,
+      gainPeak: number,
+    ) => {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(freqStart, now + offset);
+      if (freqEnd !== freqStart) {
+        filter.frequency.exponentialRampToValueAtTime(Math.max(80, freqEnd), now + offset + duration);
+      }
+      filter.Q.value = q;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now + offset);
+      g.gain.linearRampToValueAtTime(gainPeak, now + offset + 0.0012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + duration);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(out);
+      const startOffset = Math.random() * Math.max(0.01, noiseBuf.duration - duration - 0.01);
+      src.start(now + offset, startOffset, duration + 0.01);
+      src.stop(now + offset + duration + 0.012);
+    };
+
+    const playThud = (
+      offset: number,
+      duration: number,
+      freqStart: number,
+      freqEnd: number,
+      gainPeak: number,
+      type: OscillatorType = 'triangle',
+    ) => {
+      const osc = ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqStart, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), now + offset + duration);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now + offset);
+      g.gain.linearRampToValueAtTime(gainPeak, now + offset + 0.0018);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + duration);
+      osc.connect(g);
+      g.connect(out);
+      osc.start(now + offset);
+      osc.stop(now + offset + duration + 0.008);
+    };
+
+    if (mode === 'enter') {
+      // Warm, cushioned vintage typewriter carriage return (pleasant woody thump + gentle damped chime, never piercing)
+      const j = 0.95 + Math.random() * 0.10;
+      playNoiseBurst(0, 0.016, 'bandpass', 1150 * j, 680 * j, 1.15, 0.12);
+      playThud(0, 0.032, 152 * j, 58, 0.17, 'triangle');
+
+      // Warm low-passed mechanical bell resonance (soft and mellow, zero harsh high frequencies)
+      const warmFilter = ctx.createBiquadFilter();
+      warmFilter.type = 'lowpass';
+      warmFilter.frequency.setValueAtTime(1950, now);
+      warmFilter.Q.value = 0.7;
+      warmFilter.connect(out);
+
+      const bellPartials: Array<[number, number, number]> = [
+        [1360 + (Math.random() - 0.5) * 24, 0.034, 0.22],
+        [2710 + (Math.random() - 0.5) * 36, 0.009, 0.11],
+      ];
+      for (const [freq, amp, dur] of bellPartials) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + 0.010);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + 0.010);
+        g.gain.linearRampToValueAtTime(amp, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.010 + dur);
+        osc.connect(g);
+        g.connect(warmFilter);
+        osc.start(now + 0.010);
+        osc.stop(now + 0.02 + dur);
+      }
+
+      // Soft damped carriage glide + cushioned stop thud
+      playNoiseBurst(0.045, 0.080, 'bandpass', 880 * j, 1380 * j, 1.5, 0.055);
+      playNoiseBurst(0.130, 0.014, 'bandpass', 1050 * j, 620 * j, 1.2, 0.09);
+      playThud(0.130, 0.026, 126 * j, 52, 0.12, 'triangle');
+      return;
+    }
+
+    if (mode === 'space') {
+      // Heavy hollow wooden/metal spacebar clunk
+      const jitter = 0.92 + Math.random() * 0.16;
+      playNoiseBurst(0, 0.020, 'bandpass', 1280 * jitter, 680 * jitter, 1.1, 0.20);
+      playThud(0, 0.036, 146 * jitter, 58, 0.24, 'triangle');
+      playNoiseBurst(0.030, 0.010, 'highpass', 2400 * jitter, 2400 * jitter, 0.9, 0.07);
+      return;
+    }
+
+    if (mode === 'backspace') {
+      // Crisp escapement ratchet reverse click
+      const jitter = 0.93 + Math.random() * 0.14;
+      playNoiseBurst(0, 0.011, 'bandpass', 3100 * jitter, 2200 * jitter, 2.2, 0.19);
+      playThud(0, 0.020, 310 * jitter, 132, 0.11, 'triangle');
+      return;
+    }
+
+    // Regular mechanical keystroke: 3-layer strike (metal typebar + platen thud + spring return)
+    const j = 0.88 + Math.random() * 0.24;
+    const amp = 0.86 + Math.random() * 0.26;
+    playNoiseBurst(0, 0.011, 'bandpass', 3200 * j, 1900 * j, 1.85, 0.26 * amp);
+    playThud(0, 0.024, 228 * j, 76, 0.18 * amp, 'triangle');
+    playNoiseBurst(0.021, 0.008, 'highpass', 3700 * j, 3700 * j, 0.9, 0.08 * amp);
   }
 }
 

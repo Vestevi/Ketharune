@@ -70,6 +70,7 @@ export interface Render3DOptions {
   showLabels: boolean;
   showTags: boolean;
   showArrows?: boolean;
+  straightEdges?: boolean;
   sizeByDegree: boolean;
   nodeShape: NodeShape;
   shapeById: Record<string, NodeShape>;
@@ -662,7 +663,7 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
   const {
     ctx, w, h, dpr, cam, nodes, edges, pos3D, buf, theme, withBackground,
     selected, hover, dimOthers, neighborIds, pathSet, pathEdgeSet, multi, pinned,
-    showLabels, showTags, showArrows, nodeShape, shapeById, planetMeta, planetConfig, planetaryMeta, ramLimit,
+    showLabels, showTags, showArrows, straightEdges, nodeShape, shapeById, planetMeta, planetConfig, planetaryMeta, ramLimit,
     getNodeColor, getNodeRadius, getNodeTitle, traceShape,
   } = opts;
 
@@ -742,15 +743,34 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
     drawPlanetBackdrop(ctx, w, h, cx, cy, cam, planetMeta, planetConfig, theme);
   }
 
-  // 3. Draw 3D edges (batched for 60 FPS on huge graphs!)
+  // 3. Draw 3D edges (batched for 60 FPS on huge graphs; supports both straight and curved quadratic arcs!)
   const focus = hover || selected;
   const hasFocusDim = dimOthers && neighborIds !== null;
   const isHuge = n > 2000 || edges.length > 6000;
+  const useStraight = Boolean(straightEdges) || isHuge;
   const maxBgEdges = Math.max(6000, Math.round(40000 * (ramLimit / 100)));
   const stride = edges.length > maxBgEdges ? Math.ceil(edges.length / maxBgEdges) : 1;
   const linkColor = theme === 'dark' ? '#64748b' : '#94a3b8';
-  const highlightEdges: Array<[number, number]> = [];
-  const pathEdges: Array<[number, number]> = [];
+  const highlightEdges: Array<[number, number, number]> = [];
+  const pathEdges: Array<[number, number, number]> = [];
+
+  const curveControl3D = (ax: number, ay: number, bx: number, by: number, ei: number): [number, number] => {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len = Math.hypot(dx, dy) || 1;
+    const bend = ((ei & 1) === 0 ? 1 : -1) * Math.min(36, len * 0.15);
+    return [(ax + bx) * 0.5 - (dy / len) * bend, (ay + by) * 0.5 + (dx / len) * bend];
+  };
+
+  const traceEdge3D = (ax: number, ay: number, bx: number, by: number, ei: number) => {
+    ctx.moveTo(ax, ay);
+    if (useStraight) {
+      ctx.lineTo(bx, by);
+    } else {
+      const [cpx, cpy] = curveControl3D(ax, ay, bx, by, ei);
+      ctx.quadraticCurveTo(cpx, cpy, bx, by);
+    }
+  };
 
   ctx.beginPath();
   let bgEdgeCount = 0;
@@ -764,13 +784,12 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
     if ((ax < -60 && bx < -60) || (ax > w + 60 && bx > w + 60) || (ay < -60 && by < -60) || (ay > h + 60 && by > h + 60)) continue;
 
     const onPath = pathEdgeSet.size > 0 && pathEdgeSet.has(`${e.source}|${e.target}`);
-    if (onPath) { pathEdges.push([si, ti]); continue; }
-    if (focus !== null && (e.source === focus || e.target === focus)) { highlightEdges.push([si, ti]); continue; }
+    if (onPath) { pathEdges.push([si, ti, ei]); continue; }
+    if (focus !== null && (e.source === focus || e.target === focus)) { highlightEdges.push([si, ti, ei]); continue; }
     if (e.kind === 'tag') continue;
     if (stride > 1 && (ei % stride) !== 0) continue;
 
-    ctx.moveTo(ax, ay);
-    ctx.lineTo(bx, by);
+    traceEdge3D(ax, ay, bx, by, ei);
     bgEdgeCount++;
   }
   if (bgEdgeCount > 0) {
@@ -790,8 +809,7 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
       const ti = buf.idToIdx.get(e.target);
       if (si === undefined || ti === undefined || !buf.vis[si] || !buf.vis[ti]) continue;
       if (focus !== null && (e.source === focus || e.target === focus)) continue;
-      ctx.moveTo(buf.sx[si], buf.sy[si]);
-      ctx.lineTo(buf.sx[ti], buf.sy[ti]);
+      traceEdge3D(buf.sx[si], buf.sy[si], buf.sx[ti], buf.sy[ti], ei);
       tagEdges++;
     }
     if (tagEdges > 0) {
@@ -805,9 +823,8 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
   if (highlightEdges.length > 0) {
     ctx.beginPath();
     for (let i = 0; i < highlightEdges.length; i++) {
-      const [si, ti] = highlightEdges[i];
-      ctx.moveTo(buf.sx[si], buf.sy[si]);
-      ctx.lineTo(buf.sx[ti], buf.sy[ti]);
+      const [si, ti, ei] = highlightEdges[i];
+      traceEdge3D(buf.sx[si], buf.sy[si], buf.sx[ti], buf.sy[ti], ei);
     }
     ctx.globalAlpha = 0.92;
     ctx.strokeStyle = '#d97706';
@@ -818,9 +835,8 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
   if (pathEdges.length > 0) {
     ctx.beginPath();
     for (let i = 0; i < pathEdges.length; i++) {
-      const [si, ti] = pathEdges[i];
-      ctx.moveTo(buf.sx[si], buf.sy[si]);
-      ctx.lineTo(buf.sx[ti], buf.sy[ti]);
+      const [si, ti, ei] = pathEdges[i];
+      traceEdge3D(buf.sx[si], buf.sy[si], buf.sx[ti], buf.sy[ti], ei);
     }
     ctx.globalAlpha = 1;
     ctx.strokeStyle = '#dc2626';
@@ -830,15 +846,21 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
 
   // Optional directional arrowheads on 3D edges
   if (showArrows) {
-    const drawArrow3D = (si: number, ti: number, color: string, alpha: number, sz: number) => {
+    const drawArrow3D = (si: number, ti: number, ei: number, color: string, alpha: number, sz: number) => {
       const ax = buf.sx[si], ay = buf.sy[si];
       const bx = buf.sx[ti], by = buf.sy[ti];
-      const dx = bx - ax;
-      const dy = by - ay;
-      const len = Math.hypot(dx, dy);
-      if (len < buf.rad[ti] + 8) return;
-      const ux = dx / len;
-      const uy = dy / len;
+      const straightLen = Math.hypot(bx - ax, by - ay);
+      if (straightLen < buf.rad[ti] + 8) return;
+      let tx = bx - ax;
+      let ty = by - ay;
+      if (!useStraight) {
+        const [cpx, cpy] = curveControl3D(ax, ay, bx, by, ei);
+        tx = bx - cpx;
+        ty = by - cpy;
+      }
+      const tLen = Math.hypot(tx, ty) || 1;
+      const ux = tx / tLen;
+      const uy = ty / tLen;
       const tipX = bx - ux * (buf.rad[ti] + 2);
       const tipY = by - uy * (buf.rad[ti] + 2);
       ctx.globalAlpha = alpha;
@@ -859,14 +881,14 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
         if (si === undefined || ti === undefined || !buf.vis[si] || !buf.vis[ti]) continue;
         if (pathEdgeSet.size > 0 && pathEdgeSet.has(`${e.source}|${e.target}`)) continue;
         if (focus !== null && (e.source === focus || e.target === focus)) continue;
-        drawArrow3D(si, ti, linkColor, hasFocusDim ? 0.1 : 0.42, 6);
+        drawArrow3D(si, ti, ei, linkColor, hasFocusDim ? 0.1 : 0.42, 6);
       }
     }
     for (let i = 0; i < highlightEdges.length; i++) {
-      drawArrow3D(highlightEdges[i][0], highlightEdges[i][1], '#d97706', 0.95, 7.5);
+      drawArrow3D(highlightEdges[i][0], highlightEdges[i][1], highlightEdges[i][2], '#d97706', 0.95, 7.5);
     }
     for (let i = 0; i < pathEdges.length; i++) {
-      drawArrow3D(pathEdges[i][0], pathEdges[i][1], '#dc2626', 1, 8.5);
+      drawArrow3D(pathEdges[i][0], pathEdges[i][1], pathEdges[i][2], '#dc2626', 1, 8.5);
     }
   }
 
@@ -917,40 +939,54 @@ export function paintGraph3DCanvas(opts: Render3DOptions): void {
       ctx.fill();
     }
 
+    const shape = shapeById[node.id] ?? nodeShape;
+
+    // Outer highlight / selection / hover / path / pinned outline matches the exact node shape!
     if (isSel || isHover || isNb || isPath || isMulti || isPinned) {
-      ctx.beginPath();
-      ctx.arc(sx, sy, r + 4.5, 0, Math.PI * 2);
+      ctx.lineJoin = 'round';
+      traceShape(ctx, shape, sx, sy, r + 4.5);
       ctx.strokeStyle = isPath ? '#dc2626' : isMulti ? '#7c3aed' : isPinned ? '#4f46e5' : isSel ? '#d97706' : color;
       ctx.lineWidth = isSel || isPath || isMulti || isPinned ? 2 : 1.1;
       ctx.stroke();
     }
 
-    // Crisp outer double-ring for folder hubs so folders stand out in 3D
+    // Crisp outer double-border for folder hubs matching the exact node shape
     if (node.kind === 'folder') {
-      ctx.beginPath();
-      ctx.arc(sx, sy, r + 3.2, 0, Math.PI * 2);
+      ctx.lineJoin = 'round';
+      traceShape(ctx, shape, sx, sy, r + 3.2);
       ctx.strokeStyle = color;
       ctx.lineWidth = Math.max(1, Math.min(2, r * 0.14));
       ctx.stroke();
     }
 
-    const shape = shapeById[node.id] ?? nodeShape;
     traceShape(ctx, shape, sx, sy, r);
     if (node.kind === 'ghost') ctx.globalAlpha *= 0.55;
     ctx.fillStyle = color;
     ctx.fill();
 
-    // Subtle 3D specular highlight dot on closer nodes (stronger for folders)
-    if (r >= 4 && nearT > 0.3 && shape === 'circle') {
-      ctx.beginPath();
-      ctx.arc(sx - r * 0.28, sy - r * 0.28, Math.max(1, r * (node.kind === 'folder' ? 0.32 : 0.26)), 0, Math.PI * 2);
-      ctx.fillStyle = node.kind === 'folder' ? 'rgba(255,255,255,0.56)' : 'rgba(255,255,255,0.42)';
+    // Smooth 3D spherical lighting gradient (no hard dot artifact!)
+    if (r >= 5 && nearT > 0.25 && shape === 'circle' && node.kind !== 'ghost') {
+      const shadeGrad = ctx.createRadialGradient(
+        sx - r * 0.34,
+        sy - r * 0.34,
+        r * 0.08,
+        sx,
+        sy,
+        r * 1.05,
+      );
+      shadeGrad.addColorStop(0, 'rgba(255,255,255,0.34)');
+      shadeGrad.addColorStop(0.45, 'rgba(255,255,255,0.06)');
+      shadeGrad.addColorStop(0.78, 'rgba(0,0,0,0.06)');
+      shadeGrad.addColorStop(1, 'rgba(0,0,0,0.26)');
+      ctx.fillStyle = shadeGrad;
       ctx.fill();
     }
 
+    // Re-trace the actual outer node perimeter cleanly before stroking
     if (r >= 3.2 || isSel || isHover || isPath || isPinned || node.kind === 'ghost') {
+      traceShape(ctx, shape, sx, sy, r);
       ctx.lineWidth = Math.max(0.8, Math.min(1.6, r * 0.16));
-      ctx.strokeStyle = node.kind === 'ghost' ? '#64748b' : 'rgba(255,255,255,0.82)';
+      ctx.strokeStyle = node.kind === 'ghost' ? '#64748b' : 'rgba(255,255,255,0.45)';
       if (node.kind === 'ghost') ctx.setLineDash([3, 2]);
       ctx.stroke();
       if (node.kind === 'ghost') ctx.setLineDash([]);

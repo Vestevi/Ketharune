@@ -242,7 +242,7 @@ export function OutlineView() {
             <input
               value={node.synopsis}
               onChange={(e) => updateNode(node.id, { synopsis: e.target.value })}
-              placeholder={t(lang, 'Синопсис...')}
+              placeholder={t(lang, 'Краткое содержание...')}
               className="w-full text-xs bg-transparent border-none outline-none text-ink-secondary dark:text-dark-text-secondary mt-0.5"
             />
           )}

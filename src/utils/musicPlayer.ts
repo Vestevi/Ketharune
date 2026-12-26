@@ -3,8 +3,13 @@ import { ambientAudio } from './ambientAudio.ts';
 
 export type PlaylistId = 'lofi' | 'favorites' | 'custom' | `pl:${string}`;
 export type RepeatMode = 'all' | 'one' | 'off';
-export type EqPreset = 'flat' | 'bass' | 'vocal' | 'warm' | 'night';
+export type EqPreset = 'flat' | 'bass' | 'vocal' | 'warm' | 'night' | 'lofi' | 'concert' | 'custom';
 export type SleepTimerMode = 'off' | '15' | '30' | '45' | '60' | 'track_end';
+export type EqBands5 = [number, number, number, number, number];
+
+export const EQ_BAND_FREQS = [60, 250, 1000, 4000, 12000] as const;
+export const EQ_BAND_LABELS = ['60', '250', '1k', '4k', '12k'] as const;
+export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
 
 export interface CustomPlaylist {
   id: string;
@@ -13,12 +18,14 @@ export interface CustomPlaylist {
   createdAt: number;
 }
 
-export const EQ_PRESETS: Array<{ id: EqPreset; label: string; low: number; mid: number; high: number }> = [
-  { id: 'flat', label: 'Плоский', low: 0, mid: 0, high: 0 },
-  { id: 'bass', label: 'Бас', low: 6, mid: -1, high: 1.5 },
-  { id: 'vocal', label: 'Вокал', low: -2, mid: 4.5, high: 2 },
-  { id: 'warm', label: 'Тёплый', low: 3.5, mid: 1, high: -3 },
-  { id: 'night', label: 'Ночной', low: -3, mid: 1.5, high: -5 },
+export const EQ_PRESETS: Array<{ id: Exclude<EqPreset, 'custom'>; label: string; low: number; mid: number; high: number; bands: EqBands5 }> = [
+  { id: 'flat', label: 'Плоский', low: 0, mid: 0, high: 0, bands: [0, 0, 0, 0, 0] },
+  { id: 'bass', label: 'Бас', low: 6, mid: -1, high: 1.5, bands: [6.5, 4, -1, 0.5, 1.5] },
+  { id: 'vocal', label: 'Вокал', low: -2, mid: 4.5, high: 2, bands: [-2.5, 0.5, 4.5, 3, 1.5] },
+  { id: 'warm', label: 'Тёплый', low: 3.5, mid: 1, high: -3, bands: [3.5, 2.5, 1, -1.5, -3] },
+  { id: 'night', label: 'Ночной', low: -3, mid: 1.5, high: -5, bands: [-3, -1, 1.5, -2.5, -5] },
+  { id: 'lofi', label: 'Лоу-фай', low: 2.5, mid: 2, high: -6, bands: [2.5, 3, 2, -3.5, -6] },
+  { id: 'concert', label: 'Концерт', low: 4, mid: 1.5, high: 4, bands: [4.5, 1.5, 1, 3, 4.5] },
 ];
 
 export const SLEEP_TIMER_OPTIONS: Array<{ id: SleepTimerMode; label: string }> = [
@@ -58,6 +65,9 @@ export interface MusicPlayerState {
   customPlaylists: CustomPlaylist[];
   upNextIds: string[];
   eqPreset: EqPreset;
+  eqBands: EqBands5;
+  loopA: number | null;
+  loopB: number | null;
   sleepTimerMode: SleepTimerMode;
   sleepTimerRemainingSec: number | null;
   loading: boolean;
@@ -75,6 +85,7 @@ interface PersistedPlayerPrefs {
   favoriteIds: string[];
   customPlaylists: CustomPlaylist[];
   eqPreset: EqPreset;
+  eqBands?: EqBands5;
 }
 
 interface StoredCustomRecord {
@@ -99,7 +110,24 @@ function isValidPlaylistId(val: unknown): val is PlaylistId {
 }
 
 function isValidEqPreset(val: unknown): val is EqPreset {
-  return val === 'flat' || val === 'bass' || val === 'vocal' || val === 'warm' || val === 'night';
+  return (
+    val === 'flat' ||
+    val === 'bass' ||
+    val === 'vocal' ||
+    val === 'warm' ||
+    val === 'night' ||
+    val === 'lofi' ||
+    val === 'concert' ||
+    val === 'custom'
+  );
+}
+
+function sanitizeEqBands(val: unknown, preset: EqPreset): EqBands5 {
+  if (Array.isArray(val) && val.length === 5 && val.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+    return val.map((n) => Math.max(-12, Math.min(12, n))) as EqBands5;
+  }
+  const found = EQ_PRESETS.find((p) => p.id === preset);
+  return found ? [...found.bands] as EqBands5 : [0, 0, 0, 0, 0];
 }
 
 function loadPrefs(): PersistedPlayerPrefs {
@@ -140,10 +168,11 @@ function loadPrefs(): PersistedPlayerPrefs {
       muted: Boolean(p.muted),
       shuffle: Boolean(p.shuffle),
       repeat: p.repeat === 'one' || p.repeat === 'off' ? p.repeat : 'all',
-      playbackRate: typeof p.playbackRate === 'number' && [0.75, 1, 1.25, 1.5].includes(p.playbackRate) ? p.playbackRate : 1,
+      playbackRate: typeof p.playbackRate === 'number' && (PLAYBACK_RATES as readonly number[]).includes(p.playbackRate) ? p.playbackRate : 1,
       favoriteIds,
       customPlaylists,
       eqPreset: isValidEqPreset(p.eqPreset) ? p.eqPreset : 'flat',
+      eqBands: sanitizeEqBands(p.eqBands, isValidEqPreset(p.eqPreset) ? p.eqPreset : 'flat'),
     };
   } catch {
     return defaults;
@@ -164,6 +193,7 @@ function savePrefs(state: MusicPlayerState): void {
       favoriteIds: state.favoriteIds,
       customPlaylists: state.customPlaylists,
       eqPreset: state.eqPreset,
+      eqBands: state.eqBands,
     };
     window.localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify(payload));
   } catch {
@@ -333,12 +363,15 @@ export function getBuiltinLofiTracks(): MusicTrack[] {
 class MusicPlayerEngine {
   private audio: HTMLAudioElement | null = null;
   private audioCtx: AudioContext | null = null;
-  private eqFilters: { low: BiquadFilterNode; mid: BiquadFilterNode; high: BiquadFilterNode } | null = null;
+  private eqNodes: BiquadFilterNode[] | null = null;
+  private analyser: AnalyserNode | null = null;
   private mediaSourceAttached = false;
   private sleepInterval: ReturnType<typeof setInterval> | null = null;
   private sleepBaseVolume: number | null = null;
   private mediaSessionWired = false;
   private objectUrls = new Map<string, string>();
+  private builtinBlobUrls = new Map<string, string>();
+  private pendingSeekSec: number | null = null;
   private shuffleHistory: number[] = [];
   private listeners = new Set<() => void>();
   private loadedTrackId: string | null = null;
@@ -363,6 +396,9 @@ class MusicPlayerEngine {
       customPlaylists: prefs.customPlaylists,
       upNextIds: [],
       eqPreset: prefs.eqPreset,
+      eqBands: prefs.eqBands ?? sanitizeEqBands(undefined, prefs.eqPreset),
+      loopA: null,
+      loopB: null,
       sleepTimerMode: 'off',
       sleepTimerRemainingSec: null,
       loading: false,
@@ -435,6 +471,20 @@ class MusicPlayerEngine {
       a.playbackRate = this.state.playbackRate;
 
       a.addEventListener('timeupdate', () => {
+        const cur = a.currentTime || 0;
+        // Seamless A-B section loop repeat
+        if (
+          this.state.loopA !== null &&
+          this.state.loopB !== null &&
+          this.state.loopB > this.state.loopA + 0.4 &&
+          cur >= this.state.loopB
+        ) {
+          try {
+            a.currentTime = this.state.loopA;
+          } catch {
+            /* ignore */
+          }
+        }
         this.state = {
           ...this.state,
           currentTime: a.currentTime || 0,
@@ -443,11 +493,19 @@ class MusicPlayerEngine {
         this.emit(false);
       });
       a.addEventListener('loadedmetadata', () => {
-        this.state = {
-          ...this.state,
-          duration: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : this.state.duration,
-          loading: false,
-        };
+        const dur = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : this.state.duration;
+        if (this.pendingSeekSec !== null) {
+          const target = Math.max(0, dur > 0 ? Math.min(dur - 0.1, this.pendingSeekSec) : this.pendingSeekSec);
+          this.pendingSeekSec = null;
+          try {
+            a.currentTime = target;
+          } catch {
+            /* ignore */
+          }
+          this.state = { ...this.state, currentTime: target, duration: dur, loading: false };
+        } else {
+          this.state = { ...this.state, duration: dur, loading: false };
+        }
         this.emit(false);
       });
       a.addEventListener('playing', () => {
@@ -516,45 +574,77 @@ class MusicPlayerEngine {
     }
   }
 
-  private applyEqToAudio(preset: EqPreset): void {
-    const def = EQ_PRESETS.find((e) => e.id === preset) || EQ_PRESETS[0];
-    if (!this.audio) return;
-    if (preset === 'flat' && !this.mediaSourceAttached) return;
+  private ensureWebAudioChain(): void {
+    if (!this.audio || this.mediaSourceAttached) return;
     try {
-      if (!this.mediaSourceAttached) {
-        const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!AC) return;
-        const ctx = this.audioCtx || new AC();
-        this.audioCtx = ctx;
-        const source = ctx.createMediaElementSource(this.audio);
-        const low = ctx.createBiquadFilter();
-        low.type = 'lowshelf';
-        low.frequency.value = 120;
-        const mid = ctx.createBiquadFilter();
-        mid.type = 'peaking';
-        mid.frequency.value = 1000;
-        mid.Q.value = 1.0;
-        const high = ctx.createBiquadFilter();
-        high.type = 'highshelf';
-        high.frequency.value = 8000;
-        source.connect(low);
-        low.connect(mid);
-        mid.connect(high);
-        high.connect(ctx.destination);
-        this.eqFilters = { low, mid, high };
-        this.mediaSourceAttached = true;
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      const ctx = this.audioCtx || new AC();
+      this.audioCtx = ctx;
+      const source = ctx.createMediaElementSource(this.audio);
+      const filters: BiquadFilterNode[] = EQ_BAND_FREQS.map((freq, idx) => {
+        const f = ctx.createBiquadFilter();
+        f.type = idx === 0 ? 'lowshelf' : idx === EQ_BAND_FREQS.length - 1 ? 'highshelf' : 'peaking';
+        f.frequency.value = freq;
+        f.Q.value = idx === 0 || idx === EQ_BAND_FREQS.length - 1 ? 0.7 : 1.1;
+        f.gain.value = this.state.eqBands[idx] ?? 0;
+        return f;
+      });
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      let prev: AudioNode = source;
+      for (const f of filters) {
+        prev.connect(f);
+        prev = f;
       }
-      if (this.audioCtx?.state === 'suspended') {
-        void this.audioCtx.resume().catch(() => {});
-      }
-      if (this.eqFilters && this.audioCtx) {
-        const t = this.audioCtx.currentTime;
-        this.eqFilters.low.gain.setTargetAtTime(def.low, t, 0.05);
-        this.eqFilters.mid.gain.setTargetAtTime(def.mid, t, 0.05);
-        this.eqFilters.high.gain.setTargetAtTime(def.high, t, 0.05);
-      }
+      prev.connect(analyser);
+      analyser.connect(ctx.destination);
+      this.eqNodes = filters;
+      this.analyser = analyser;
+      this.mediaSourceAttached = true;
     } catch {
       // Gracefully ignore CORS/WebAudio restrictions so playback never breaks
+    }
+  }
+
+  private applyEqBandsToAudio(bands: EqBands5): void {
+    if (!this.audio) return;
+    const isAllZero = bands.every((g) => Math.abs(g) < 0.05);
+    if (isAllZero && !this.mediaSourceAttached) return;
+    this.ensureWebAudioChain();
+    if (this.audioCtx?.state === 'suspended') {
+      void this.audioCtx.resume().catch(() => {});
+    }
+    if (this.eqNodes && this.audioCtx) {
+      const t = this.audioCtx.currentTime;
+      for (let i = 0; i < this.eqNodes.length; i++) {
+        this.eqNodes[i].gain.setTargetAtTime(bands[i] ?? 0, t, 0.04);
+      }
+    }
+  }
+
+  private applyEqToAudio(preset: EqPreset): void {
+    const def = EQ_PRESETS.find((e) => e.id === preset);
+    const bands: EqBands5 = def ? [...def.bands] as EqBands5 : this.state.eqBands;
+    this.applyEqBandsToAudio(bands);
+  }
+
+  /**
+   * Reads real-time FFT frequency magnitudes (0..255) into `out` for live spectrum rendering.
+   * Connects the analyser lazily only while actively playing.
+   */
+  getFrequencyData(out: Uint8Array<ArrayBuffer>): boolean {
+    if (!this.state.playing || !this.audio) return false;
+    if (!this.analyser && this.audio.src.startsWith('blob:')) {
+      this.ensureWebAudioChain();
+    }
+    if (!this.analyser) return false;
+    try {
+      this.analyser.getByteFrequencyData(out);
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -581,7 +671,39 @@ class MusicPlayerEngine {
 
   private async resolveTrackUrl(track: MusicTrack): Promise<string | null> {
     if (track.source === 'builtin') {
-      return track.src || null;
+      if (!track.src) return null;
+      // Convert bundled MP3s into local blob: URLs (6-track LRU cache) so scrubbing/seeking works
+      // instantaneously in Tauri WebView2 & Android WebView even without HTTP 206 Range responses!
+      const cachedBlob = this.builtinBlobUrls.get(track.id);
+      if (cachedBlob) {
+        this.builtinBlobUrls.delete(track.id);
+        this.builtinBlobUrls.set(track.id, cachedBlob);
+        return cachedBlob;
+      }
+      if (typeof fetch === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        try {
+          const resp = await fetch(track.src);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            this.builtinBlobUrls.set(track.id, blobUrl);
+            if (this.builtinBlobUrls.size > 6) {
+              const oldestKey = this.builtinBlobUrls.keys().next().value;
+              if (oldestKey) {
+                const oldUrl = this.builtinBlobUrls.get(oldestKey);
+                this.builtinBlobUrls.delete(oldestKey);
+                if (oldUrl) {
+                  try { URL.revokeObjectURL(oldUrl); } catch { /* ignore */ }
+                }
+              }
+            }
+            return blobUrl;
+          }
+        } catch {
+          // fall back to direct URL
+        }
+      }
+      return track.src;
     }
     const cached = this.objectUrls.get(track.id);
     if (cached) return cached;
@@ -592,15 +714,23 @@ class MusicPlayerEngine {
     return url;
   }
 
-  private async loadTrack(track: MusicTrack, autoPlay: boolean): Promise<void> {
+  private async loadTrack(track: MusicTrack, autoPlay: boolean, preserveSeek = false): Promise<void> {
     const audio = this.ensureAudio();
     if (!audio) return;
+    const keepTime = preserveSeek ? (this.pendingSeekSec ?? this.state.currentTime ?? 0) : 0;
+    if (!preserveSeek) {
+      this.pendingSeekSec = null;
+    } else if (keepTime > 0) {
+      this.pendingSeekSec = keepTime;
+    }
     this.state = {
       ...this.state,
       loading: true,
       error: null,
-      currentTime: 0,
+      currentTime: keepTime,
       duration: track.duration || 0,
+      loopA: preserveSeek ? this.state.loopA : null,
+      loopB: preserveSeek ? this.state.loopB : null,
     };
     this.emit(true);
 
@@ -615,13 +745,24 @@ class MusicPlayerEngine {
       this.loadedTrackId = track.id;
       audio.src = url;
       audio.load();
+    } else if (keepTime > 0 && Number.isFinite(audio.duration)) {
+      try { audio.currentTime = Math.min(audio.duration, keepTime); } catch { /* ignore */ }
+      this.pendingSeekSec = null;
     }
     audio.volume = this.state.muted ? 0 : this.state.volume;
     audio.playbackRate = this.state.playbackRate;
 
     if (autoPlay) {
       try {
+        if (this.audioCtx?.state === 'suspended') {
+          void this.audioCtx.resume().catch(() => {});
+        }
         await audio.play();
+        if (this.pendingSeekSec !== null && Number.isFinite(audio.duration) && audio.duration > 0) {
+          const t = Math.max(0, Math.min(audio.duration - 0.1, this.pendingSeekSec));
+          this.pendingSeekSec = null;
+          try { audio.currentTime = t; } catch { /* ignore */ }
+        }
         this.state = { ...this.state, playing: true, loading: false, error: null };
       } catch {
         this.state = { ...this.state, playing: false, loading: false };
@@ -716,8 +857,11 @@ class MusicPlayerEngine {
     const audio = this.ensureAudio();
     if (!audio) return;
     if (this.loadedTrackId !== track.id || !audio.src) {
-      await this.loadTrack(track, true);
+      await this.loadTrack(track, true, this.state.currentTime > 0 || this.pendingSeekSec !== null);
       return;
+    }
+    if (this.audioCtx?.state === 'suspended') {
+      void this.audioCtx.resume().catch(() => {});
     }
     audio.volume = this.state.muted ? 0 : this.state.volume;
     audio.playbackRate = this.state.playbackRate;
@@ -816,11 +960,18 @@ class MusicPlayerEngine {
   seek(seconds: number): void {
     const maxDur = this.state.duration > 0 ? this.state.duration : this.getCurrentTrack()?.duration || 0;
     const clamped = Math.max(0, maxDur > 0 ? Math.min(maxDur, seconds) : seconds);
-    if (this.audio && Number.isFinite(this.audio.duration)) {
+    if (this.audio && this.audio.readyState >= 1 && Number.isFinite(this.audio.duration) && this.audio.duration > 0) {
       try {
-        this.audio.currentTime = clamped;
+        this.audio.currentTime = Math.min(this.audio.duration, clamped);
+        this.pendingSeekSec = null;
       } catch {
-        /* ignore */
+        this.pendingSeekSec = clamped;
+      }
+    } else {
+      this.pendingSeekSec = clamped;
+      const track = this.getCurrentTrack();
+      if (track && typeof window !== 'undefined' && typeof Audio !== 'undefined' && (!this.audio || !this.audio.src)) {
+        void this.loadTrack(track, false, true);
       }
     }
     this.state = { ...this.state, currentTime: clamped };
@@ -829,6 +980,26 @@ class MusicPlayerEngine {
 
   seekBy(deltaSeconds: number): void {
     this.seek((this.state.currentTime || 0) + deltaSeconds);
+  }
+
+  setLoopA(sec?: number): void {
+    const t = Math.max(0, sec ?? this.state.currentTime ?? 0);
+    const nextB = this.state.loopB !== null && this.state.loopB <= t + 0.5 ? null : this.state.loopB;
+    this.state = { ...this.state, loopA: t, loopB: nextB };
+    this.emit(false);
+  }
+
+  setLoopB(sec?: number): void {
+    const t = Math.max(0, sec ?? this.state.currentTime ?? 0);
+    const a = this.state.loopA ?? 0;
+    if (t <= a + 0.5) return;
+    this.state = { ...this.state, loopA: a, loopB: t };
+    this.emit(false);
+  }
+
+  clearABLoop(): void {
+    this.state = { ...this.state, loopA: null, loopB: null };
+    this.emit(false);
   }
 
   isFavorite(trackId: string): boolean {
@@ -915,6 +1086,21 @@ class MusicPlayerEngine {
     this.emit(false);
   }
 
+  removeFromQueue(trackId: string): void {
+    this.state = { ...this.state, upNextIds: this.state.upNextIds.filter((id) => id !== trackId) };
+    this.emit(false);
+  }
+
+  moveInQueue(trackId: string, dir: -1 | 1): void {
+    const arr = [...this.state.upNextIds];
+    const idx = arr.indexOf(trackId);
+    const target = idx + dir;
+    if (idx < 0 || target < 0 || target >= arr.length) return;
+    [arr[idx], arr[target]] = [arr[target], arr[idx]];
+    this.state = { ...this.state, upNextIds: arr };
+    this.emit(false);
+  }
+
   clearQueue(): void {
     this.state = { ...this.state, upNextIds: [] };
     this.emit(false);
@@ -922,8 +1108,20 @@ class MusicPlayerEngine {
 
   setEqPreset(preset: EqPreset): void {
     if (!isValidEqPreset(preset)) return;
-    this.state = { ...this.state, eqPreset: preset };
-    this.applyEqToAudio(preset);
+    const def = EQ_PRESETS.find((e) => e.id === preset);
+    const nextBands: EqBands5 = def ? [...def.bands] as EqBands5 : this.state.eqBands;
+    this.state = { ...this.state, eqPreset: preset, eqBands: nextBands };
+    this.applyEqBandsToAudio(nextBands);
+    this.emit(true);
+  }
+
+  setEqBand(bandIdx: number, gainDb: number): void {
+    if (bandIdx < 0 || bandIdx >= 5 || !Number.isFinite(gainDb)) return;
+    const clamped = Math.max(-12, Math.min(12, Math.round(gainDb * 2) / 2));
+    const nextBands = [...this.state.eqBands] as EqBands5;
+    nextBands[bandIdx] = clamped;
+    this.state = { ...this.state, eqPreset: 'custom', eqBands: nextBands };
+    this.applyEqBandsToAudio(nextBands);
     this.emit(true);
   }
 
@@ -1021,7 +1219,7 @@ class MusicPlayerEngine {
   }
 
   setPlaybackRate(rate: number): void {
-    const safe = [0.75, 1, 1.25, 1.5].includes(rate) ? rate : 1;
+    const safe = (PLAYBACK_RATES as readonly number[]).includes(rate) ? rate : 1;
     if (this.audio) {
       this.audio.playbackRate = safe;
     }

@@ -120,7 +120,7 @@ export function MindMapView() {
   const seededKey = currentProject ? `ketharune.mind.seeded.${currentProject.id}` : '';
   const metaKey = `ketharune.mind.meta.${pid || 'none'}`;
 
-  const nodes = currentProject?.mind || [];
+  const nodes = useMemo(() => currentProject?.mind || [], [currentProject?.mind]);
   const commitNodes = (next: MindNode[], recordHistory = true) => {
     if (!currentProject) return;
     if (recordHistory) {
@@ -220,6 +220,7 @@ export function MindMapView() {
   }, [nodes]);
   const roots = useMemo(() => nodes.filter((n) => !n.parentId || !nodeById.has(n.parentId)), [nodes, nodeById]);
 
+  const projectBinder = currentProject?.binder;
   const findDoc = useMemo(() => {
     const walk = (list: Node[], id: string): Node | null => {
       for (const n of list) {
@@ -228,8 +229,8 @@ export function MindMapView() {
       }
       return null;
     };
-    return (id: string): Node | null => currentProject ? walk(currentProject.binder, id) : null;
-  }, [currentProject?.binder]);
+    return (id: string): Node | null => (projectBinder ? walk(projectBinder, id) : null);
+  }, [projectBinder]);
 
   const visibleIds = useMemo(() => {
     const vis = new Set<string>();
@@ -244,6 +245,18 @@ export function MindMapView() {
     return vis;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, collapsed]);
+
+  // Compute dynamic SVG bounds so canvas never clips large maps
+  const bounds = useMemo(() => {
+    let minX = 0, minY = 0, maxX = 2200, maxY = 1500;
+    for (const n of nodes) {
+      minX = Math.min(minX, n.x - 100);
+      minY = Math.min(minY, n.y - 100);
+      maxX = Math.max(maxX, n.x + mindNodeWidth + 200);
+      maxY = Math.max(maxY, n.y + 200);
+    }
+    return { minX, minY, w: maxX - minX, h: maxY - minY };
+  }, [nodes, mindNodeWidth]);
 
   if (!currentProject) return null;
 
@@ -522,18 +535,6 @@ export function MindMapView() {
 
   const sel = nodes.find((n) => n.id === selected) || null;
   const maxDepth = (() => { let m = 0; const walk = (id: string, d: number, seen = new Set<string>()) => { if (seen.has(id)) return; seen.add(id); m = Math.max(m, d); childrenOf(id).forEach((c) => walk(c.id, d + 1, seen)); }; roots.forEach((r) => walk(r.id, 0)); return m; })();
-
-  // Compute dynamic SVG bounds so canvas never clips large maps
-  const bounds = useMemo(() => {
-    let minX = 0, minY = 0, maxX = 2200, maxY = 1500;
-    for (const n of nodes) {
-      minX = Math.min(minX, n.x - 100);
-      minY = Math.min(minY, n.y - 100);
-      maxX = Math.max(maxX, n.x + mindNodeWidth + 200);
-      maxY = Math.max(maxY, n.y + 200);
-    }
-    return { minX, minY, w: maxX - minX, h: maxY - minY };
-  }, [nodes, mindNodeWidth]);
 
   return (
     <div data-tutorial="mindmap-view" className="h-full flex flex-col bg-paper dark:bg-dark-bg" tabIndex={0} onKeyDown={onKey}>

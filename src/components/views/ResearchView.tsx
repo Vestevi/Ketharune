@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore } from '../../store/useStore';
-import type { Character, Place, Artifact, Source } from '../../types';
+import type { Character, Place, Artifact, Source, Node as ProjectNode } from '../../types';
 import { displayTitle, flattenDocuments, uid } from '../../utils/nodes';
 import { formatBibliography, formatCitation, type CitationFormat } from '../../utils/citations';
 import { downloadTextFile, exportStoryBibleToMarkdown } from '../../utils/exportOutline';
+import { clipHtmlToMarkdown } from '../../utils/webClipper';
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
+import { CrystalTabRail } from '../CrystalTabRail';
 import { t } from '../../i18n';
 import {
   Copy,
@@ -18,6 +21,8 @@ import {
   BookOpen,
   ChevronsUpDown,
   CornerUpLeft,
+  Globe,
+  X,
 } from 'lucide-react';
 
 function AutoTextarea({ value, onChange, className, placeholder }: { value: string; onChange: (v: string) => void; className?: string; placeholder?: string }) {
@@ -200,12 +205,19 @@ function SourceTagsInput({ value, onCommit, placeholder, className }: { value: s
 export function ResearchView() {
   const currentProject = useStore((s) => s.currentProject);
   const updateProject = useStore((s) => s.updateProject);
+  const addChild = useStore((s) => s.addChild);
   const selectNode = useStore((s) => s.selectNode);
   const setView = useStore((s) => s.setView);
   const insertIntoActiveDoc = useStore((s) => s.insertIntoActiveDoc);
   const lang = useStore((s) => s.language);
 
   const [tab, setTab] = useState<Tab>('characters');
+  const [clipperOpen, setClipperOpen] = useState(false);
+  const [clipTitle, setClipTitle] = useState('');
+  const [clipUrl, setClipUrl] = useState('');
+  const [clipTags, setClipTags] = useState('');
+  const [clipRaw, setClipRaw] = useState('');
+  const [clipAddSource, setClipAddSource] = useState(true);
   const [charView, setCharView] = useState<'cards' | 'matrix'>('cards');
   const [compactCards, setCompactCards] = useState(false);
   const [custom, setCustom] = useState<CustomObj[]>([]);
@@ -257,19 +269,24 @@ export function ResearchView() {
     return () => clearTimeout(timer);
   }, [custom, details, removed, relations, storeKey]);
 
+  const projectBinder = currentProject?.binder;
+  const projectCharacters = currentProject?.characters;
+  const projectPlaces = currentProject?.places;
+  const projectArtifacts = currentProject?.artifacts;
+
   const allDocs = useMemo(
-    () => (currentProject ? flattenDocuments(currentProject.binder) : []),
-    [currentProject?.binder],
+    () => (projectBinder ? flattenDocuments(projectBinder) : []),
+    [projectBinder],
   );
 
   // Auto-scanned scene mentions (capped for instant performance on huge vaults)
   const mentionMap = useMemo(() => {
     const map = new Map<string, Array<{ id: string; title: string; count: number }>>();
-    if (!currentProject || allDocs.length > 1500) return map;
+    if (!projectCharacters || !projectPlaces || !projectArtifacts || allDocs.length > 1500) return map;
     const names = [
-      ...currentProject.characters.map((c) => c.name),
-      ...currentProject.places.map((pl) => pl.name),
-      ...currentProject.artifacts.map((a) => a.name),
+      ...projectCharacters.map((c) => c.name),
+      ...projectPlaces.map((pl) => pl.name),
+      ...projectArtifacts.map((a) => a.name),
     ].filter((n) => n && n.trim().length >= 2);
     const uniqueNames = Array.from(new Set(names));
 
@@ -289,7 +306,7 @@ export function ResearchView() {
       if (hits.length > 0) map.set(name, hits);
     }
     return map;
-  }, [currentProject?.characters, currentProject?.places, currentProject?.artifacts, allDocs, lang]);
+  }, [projectCharacters, projectPlaces, projectArtifacts, allDocs, lang]);
 
   if (!currentProject) return null;
   const p = currentProject;
@@ -473,33 +490,118 @@ export function ResearchView() {
 
   const slug = (p.title || 'bible').replace(/[^\p{L}\p{N}_-]+/gu, '_');
 
+  const handleSaveClip = () => {
+    if (!clipRaw.trim() && !clipTitle.trim()) return;
+    const tagList = Array.from(new Set(clipTags.split(',').map((s) => s.trim()).filter(Boolean)));
+    const title = clipTitle.trim() || t(lang, 'Веб-вырезка');
+    const markdown = clipHtmlToMarkdown(clipRaw, {
+      title,
+      sourceUrl: clipUrl.trim() || undefined,
+      tags: tagList,
+    });
+    const newDoc: ProjectNode = {
+      id: uid('clip'),
+      title,
+      kind: 'document',
+      docType: 'markdown',
+      fileExt: 'md',
+      mimeType: 'text/markdown',
+      mediaKind: 'text',
+      status: 'idea',
+      label: 'blue',
+      synopsis: clipUrl.trim() ? `${t(lang, 'Источник')}: ${clipUrl.trim()}` : '',
+      notes: '',
+      content: markdown,
+      tags: tagList,
+      comments: [],
+      snapshots: [],
+      children: [],
+      wordTarget: 0,
+      include: true,
+      origin: 'web-clipper',
+    };
+    addChild(null, newDoc);
+    if (clipAddSource && (clipUrl.trim() || title)) {
+      updateProject({
+        sources: [
+          ...p.sources,
+          {
+            id: uid('src'),
+            citekey: '',
+            kind: 'web',
+            authors: '',
+            year: String(new Date().getFullYear()),
+            title,
+            container: '',
+            publisher: '',
+            place: '',
+            url: clipUrl.trim(),
+            accessed: new Date().toISOString().slice(0, 10),
+            abstractText: '',
+            excerpt: clipRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260),
+            tags: tagList,
+          } as Source,
+        ],
+      });
+    }
+    setClipperOpen(false);
+    setClipTitle('');
+    setClipUrl('');
+    setClipTags('');
+    setClipRaw('');
+    selectNode(newDoc);
+    setView('editor');
+  };
+
   return (
     <div data-tutorial="research-view" className="h-full flex flex-col bg-paper dark:bg-dark-bg">
       <div className="p-3 border-b border-border-light dark:border-dark-border flex items-center gap-2 flex-wrap bg-paper-surface/60 dark:bg-dark-surface/60">
-        {tabs.map((tb) => (
-          <button
-            key={tb.id}
-            onClick={() => setTab(tb.id)}
-            className={`px-3 py-1 rounded-md text-xs font-medium ${tab === tb.id ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
-          >
-            {t(lang, tb.label)}
-          </button>
-        ))}
+        <CrystalTabRail activeKey={tab} className="inline-flex items-center gap-0.5 rounded-lg p-0.5 border border-border-light/70 dark:border-dark-border/70">
+          {tabs.map((tb) => (
+            <button
+              key={tb.id}
+              data-cg-item="true"
+              data-cg-active={tab === tb.id ? 'true' : undefined}
+              onClick={() => setTab(tb.id)}
+              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${tab === tb.id ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
+            >
+              {t(lang, tb.label)}
+            </button>
+          ))}
+        </CrystalTabRail>
 
         {tab === 'characters' && (
-          <div className="flex items-center rounded-lg border border-border-light dark:border-dark-border p-0.5 ml-1">
-            <button onClick={() => setCharView('cards')} className={`px-2 py-0.5 rounded text-xs flex items-center gap-1 ${charView === 'cards' ? 'bg-accent text-white' : 'text-ink-secondary'}`}>
+          <CrystalTabRail activeKey={charView} className="flex items-center gap-0.5 rounded-lg border border-border-light dark:border-dark-border p-0.5 ml-1">
+            <button
+              data-cg-item="true"
+              data-cg-active={charView === 'cards' ? 'true' : undefined}
+              onClick={() => setCharView('cards')}
+              className={`px-2 py-0.5 rounded-md text-xs font-medium flex items-center gap-1 transition-colors ${charView === 'cards' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
+            >
               <LayoutGrid className="w-3 h-3" /> {t(lang, 'Карточки')}
             </button>
-            <button onClick={() => setCharView('matrix')} className={`px-2 py-0.5 rounded text-xs flex items-center gap-1 ${charView === 'matrix' ? 'bg-accent text-white' : 'text-ink-secondary'}`}>
+            <button
+              data-cg-item="true"
+              data-cg-active={charView === 'matrix' ? 'true' : undefined}
+              onClick={() => setCharView('matrix')}
+              className={`px-2 py-0.5 rounded-md text-xs font-medium flex items-center gap-1 transition-colors ${charView === 'matrix' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
+            >
               <Network className="w-3 h-3" /> {t(lang, 'Связи')}
             </button>
-          </div>
+          </CrystalTabRail>
         )}
 
         <div className="flex-1" />
 
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(lang, 'Поиск по всем полям...')} className="input text-xs w-44 py-1" />
+
+        <button
+          onClick={() => setClipperOpen(true)}
+          className="text-xs px-2 py-1 rounded border border-border-light dark:border-dark-border hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-1"
+          title={t(lang, 'Сохранить веб-страницу или HTML в Markdown')}
+        >
+          <Globe className="w-3 h-3 text-accent dark:text-dark-accent" /> {t(lang, 'Веб-клиппер')}
+        </button>
 
         <button
           onClick={() => setCompactCards((v) => !v)}
@@ -831,6 +933,70 @@ export function ResearchView() {
           </div>
         )}
       </div>
+
+      {clipperOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-x-0 bottom-0 z-[10065] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+          style={{ top: 'var(--titlebar-h, 0px)' }}
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setClipperOpen(false); }}
+        >
+          <div className="keth-modal bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border rounded-2xl shadow-2xl w-full max-w-xl max-h-[86vh] flex flex-col overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-light dark:border-dark-border flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 font-bold text-sm">
+                <Globe className="w-4 h-4 text-accent dark:text-dark-accent" />
+                <span>{t(lang, 'Веб-клиппер (HTML → Markdown)')}</span>
+              </div>
+              <button type="button" onClick={() => setClipperOpen(false)} className="p-1 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label className="space-y-1">
+                  <span className="text-ink-secondary">{t(lang, 'Название заметки')}</span>
+                  <input value={clipTitle} onChange={(e) => setClipTitle(e.target.value)} placeholder={t(lang, 'Например, Статья об орбитах')} className="input text-xs w-full" />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-ink-secondary">{t(lang, 'URL источника')}</span>
+                  <input value={clipUrl} onChange={(e) => setClipUrl(e.target.value)} placeholder="https://..." className="input text-xs w-full font-mono" />
+                </label>
+              </div>
+              <label className="block space-y-1">
+                <span className="text-ink-secondary">{t(lang, 'Теги (через запятую)')}</span>
+                <input value={clipTags} onChange={(e) => setClipTags(e.target.value)} placeholder={t(lang, 'исследование, лор, источник')} className="input text-xs w-full" />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-ink-secondary">{t(lang, 'HTML или текст статьи')}</span>
+                <textarea
+                  value={clipRaw}
+                  onChange={(e) => setClipRaw(e.target.value)}
+                  rows={7}
+                  placeholder={t(lang, 'Вставьте HTML-фрагмент или текст с веб-страницы — Ketharune очистит теги и сохранит заметку в Markdown с YAML-шапкой.')}
+                  className="textarea text-xs w-full font-mono"
+                />
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" checked={clipAddSource} onChange={(e) => setClipAddSource(e.target.checked)} className="accent-accent" />
+                <span>{t(lang, 'Также добавить в список источников проекта')}</span>
+              </label>
+            </div>
+            <div className="px-4 py-3 border-t border-border-light dark:border-dark-border flex items-center justify-end gap-2 shrink-0">
+              <button type="button" onClick={() => setClipperOpen(false)} className="px-3.5 py-1.5 rounded-lg text-xs border border-border-light dark:border-dark-border hover:bg-paper-elevated dark:hover:bg-dark-elevated">
+                {t(lang, 'Отмена')}
+              </button>
+              <button
+                type="button"
+                disabled={!clipRaw.trim() && !clipTitle.trim()}
+                onClick={handleSaveClip}
+                className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white dark:bg-dark-accent dark:text-dark-bg hover:opacity-90 disabled:opacity-40"
+              >
+                {t(lang, 'Сохранить заметку')}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }

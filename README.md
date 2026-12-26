@@ -8,7 +8,16 @@ Ketharune is a local-first desktop and mobile workspace for writers, screenwrite
 
 All projects, settings, and audio files stay strictly on your computer or phone. No cloud, no subscriptions, and no telemetry.
 
-Version: **v0.1.5** | License: **GPL-3.0** | Author: **Vestevi**
+Version: **v0.2.0** | License: **GPL-3.0** | Author: **Vestevi**
+
+## What’s New in v0.2.0
+
+- **Graphic Artboard Studio** — create layered illustrations, covers, and world maps with brushes, shapes, crop/rotate, image filters, 14 vector cartography stamps, 12 book ornaments, and quick PNG / JPEG / WebP export.
+- **Infinite Visual Canvas (`.canvas`)** — arrange note cards, groups, media, and connections smoothly on an infinite board that links directly into the 2D / 3D Knowledge Graph.
+- **Continuity & Story Canon Checker** — offline detector for appearance contradictions (eye/hair color), timeline death anomalies, name spelling drift, uncatalogued recurring names (1-click add to Research), and a **Chapter Presence Matrix**.
+- **Typographic Book Ornaments** — 12 original vector chapter dividers rendered directly in Reader mode, `/ornament` & `/asterism` slash commands, and Export book previews.
+- **Full-Card Drag-and-Drop** — grab and reorder cards from anywhere on their surface in **Corkboard** and **Database** views with crisp live drop indicators.
+- **Polished Crystal Glass & Calm UI** — eliminated jumping hover outlines across all 5 designs, added a **Cursor Glow** toggle in Appearance settings, refined dark-theme startup with progress screen, and expanded the `Ctrl+K` Command Palette.
 
 ## What's Inside
 
@@ -30,7 +39,7 @@ Version: **v0.1.5** | License: **GPL-3.0** | Author: **Vestevi**
 
 ## Appearance & Fonts
 
-- **Full Liquid Glass UI mode** — optional optical frosted-glass interface across all 5 designs and 3 themes with adjustable depth/blur (25–100%), 5 refraction tints (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), specular rims, and subtle pointer-reactive caustic highlights.
+- **Crystal Glass UI mode** — optional optical frosted-glass interface across all 5 designs and 3 themes with adjustable depth/blur (25–100%), 5 crystal tints (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), specular rims, and subtle pointer-reactive caustic highlights.
 - 5 distinct UI layouts (Classic, Minimal, Book Studio, Zen Focus, Cyber Cockpit) with different structures, windows, and player designs.
 - 3 themes (light, dark, sepia) and 20 color presets.
 - Independent font settings for UI text, headings, and monospace numbers/code — separate from your writing font.
@@ -51,15 +60,15 @@ Interface, backend messages, templates, and the Writing Academy are translated i
 
 ## Installation
 
-Prebuilt `v0.1.5` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
+Prebuilt `v0.2.0` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ### Windows (10 / 11, x64)
 
 | Option | File | Notes |
 |---|---|---|
 | Installer (NSIS) | `Ketharune-setup.exe` | Language selection and existing-version detection |
-| Installer (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standard Windows Installer package |
-| Portable | `Ketharune portable windows 0.1.5/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
+| Installer (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standard Windows Installer package |
+| Portable | `Ketharune portable windows 0.2.0/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
 
 ### Linux (x64)
 
@@ -67,28 +76,29 @@ Packages are built by [linux-build.yml](.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, signed release APKs)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (most modern devices)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 tablets and emulators)
-- `ketharune-0.1.5-universal.apk` (universal APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (most modern devices)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 tablets and emulators)
+- `ketharune-0.2.0-universal.apk` (universal APK)
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |---|---|
 | `Ctrl + ,` | Open / close settings from any view |
-| `Ctrl + K` | Command palette |
+| `Ctrl + K` | Command palette (commands, workspaces, templates) |
+| `Ctrl + O` | Quick note switcher & instant creation |
 | `Ctrl + S` | Save project |
 | `Ctrl + Shift + F` | Find and replace across the whole project |
 | `Ctrl + F` / `Ctrl + H` | Find / replace in current document |
@@ -149,5 +159,6 @@ Workflow and checks are described in [CONTRIBUTING.md](CONTRIBUTING.md). Bug rep
 
 ## Author & License
 
-Author: [Vestevi](https://github.com/Vestevi)  
-License: [GNU GPLv3](LICENSE) — © 2026 Vestevi
+Author & copyright holder: [Vestevi](https://github.com/Vestevi)  
+License: [GNU GPLv3](LICENSE) — © 2026 Vestevi  
+Third-party open-source notices: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)

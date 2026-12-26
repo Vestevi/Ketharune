@@ -9,7 +9,7 @@ import {
 import {
   applyAppearance, isValidDesign, repairLegacyAppearance,
   type AnimationSpeed, type BgPattern, type EditorPageStyle, type EditorTextAlign,
-  type LiquidGlassTint, type ScrollbarStyle, type SidebarPosition,
+  type CrystalGlassTint, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
 import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr } from '../utils/nodes';
@@ -157,9 +157,10 @@ interface Persisted {
   editorPaddingX: number;
   animationSpeed: AnimationSpeed;
   contrastBoost: boolean;
-  liquidGlass: boolean;
-  liquidGlassStrength: number;
-  liquidGlassTint: LiquidGlassTint;
+  crystalGlass: boolean;
+  crystalGlassStrength: number;
+  crystalGlassTint: CrystalGlassTint;
+  cursorGlow: boolean;
   sidebarPosition: SidebarPosition;
   showStatusBar: boolean;
   showBreadcrumbs: boolean;
@@ -273,7 +274,7 @@ function normalizeProjectTitle(title: string): string {
 }
 
 const defaults: Persisted = {
-  theme: 'light',
+  theme: 'dark',
   editorFont: 'serif',
   editorFontSize: 18,
   lineHeight: 1.8,
@@ -312,9 +313,10 @@ const defaults: Persisted = {
   editorPaddingX: 32,
   animationSpeed: 'normal',
   contrastBoost: false,
-  liquidGlass: false,
-  liquidGlassStrength: 0.72,
-  liquidGlassTint: 'auto',
+  crystalGlass: false,
+  crystalGlassStrength: 0.72,
+  crystalGlassTint: 'auto',
+  cursorGlow: true,
   sidebarPosition: 'left',
   showStatusBar: true,
   showBreadcrumbs: true,
@@ -431,9 +433,10 @@ function loadPersisted(): Persisted {
     merged.editorPaddingX = appearance.editorPaddingX ?? 32;
     merged.animationSpeed = appearance.animationSpeed || 'normal';
     merged.contrastBoost = Boolean(appearance.contrastBoost);
-    merged.liquidGlass = Boolean(appearance.liquidGlass);
-    merged.liquidGlassStrength = appearance.liquidGlassStrength ?? 0.72;
-    merged.liquidGlassTint = appearance.liquidGlassTint || 'auto';
+    merged.crystalGlass = Boolean(appearance.crystalGlass);
+    merged.crystalGlassStrength = appearance.crystalGlassStrength ?? 0.72;
+    merged.crystalGlassTint = appearance.crystalGlassTint || 'auto';
+    merged.cursorGlow = appearance.cursorGlow !== false;
     merged.customCss = appearance.customCss || '';
     if (merged.sidebarPosition !== 'left' && merged.sidebarPosition !== 'right') merged.sidebarPosition = 'left';
     if (!['compact', 'comfortable', 'spacious'].includes(merged.density)) merged.density = 'comfortable';
@@ -442,9 +445,9 @@ function loadPersisted(): Persisted {
     merged.showQuickActions = merged.showQuickActions !== false;
     merged.showWordGoalInBar = merged.showWordGoalInBar !== false;
     merged.showAcademyInProject = merged.showAcademyInProject === true;
-    if (legacyRed) merged.theme = 'light';
+    if (legacyRed) merged.theme = 'dark';
     merged.appBg = typeof merged.appBg === 'string' && merged.appBg.startsWith('data:image/') && merged.appBg.length < 4 * 1024 * 1024 ? merged.appBg : '';
-    if (merged.theme !== 'dark' && merged.theme !== 'sepia') merged.theme = 'light';
+    if (merged.theme !== 'light' && merged.theme !== 'sepia') merged.theme = 'dark';
     if (!LANGUAGES.some((l) => l.id === merged.language)) merged.language = 'ru';
     if (!isValidDesign(merged.design)) merged.design = 'current';
     merged.cpuLimit = typeof merged.cpuLimit === 'number' && merged.cpuLimit >= 10 && merged.cpuLimit <= 100 ? merged.cpuLimit : 50;
@@ -463,9 +466,25 @@ function loadPersisted(): Persisted {
   }
 }
 
+export interface OpenProjectSession {
+  project: Project;
+  currentNodeId: string | null;
+  openTabIds: string[];
+  view: ViewMode;
+  dirtyVersion: number;
+  savedVersion: number;
+  isDirty: boolean;
+  sessionStartWords: number;
+  lastSavedAt: number | null;
+  navHistory: string[];
+  navHistoryIndex: number;
+  splitDocId: string | null;
+}
+
 interface AppState extends Persisted {
   // Projects
   projects: ProjectSummary[];
+  openProjects: OpenProjectSession[];
   currentProject: Project | null;
   currentNode: Node | null;
   dirtyVersion: number;
@@ -485,6 +504,7 @@ interface AppState extends Persisted {
   focusMode: boolean;
   scratchpadOpen: boolean;
   settingsOpen: boolean;
+  standaloneAcademyOpen: boolean;
   playerPinned: boolean;
   openTabIds: string[];
   view: ViewMode;
@@ -505,6 +525,13 @@ interface AppState extends Persisted {
   importMarkdownVault: () => Promise<void>;
   importManuscriptArchive: () => Promise<void>;
   deleteProject: (id: string) => Promise<void>;
+  hideToMainMenu: () => void;
+  goToMainMenu: () => void;
+  openStandaloneAcademy: () => void;
+  closeStandaloneAcademy: () => void;
+  activateOpenProject: (id: string) => void;
+  closeOpenProject: (id?: string) => Promise<void>;
+  closeAllOpenProjects: () => Promise<void>;
   closeProject: () => Promise<void>;
 
   selectNode: (node: Node) => void;
@@ -526,6 +553,18 @@ interface AppState extends Persisted {
   duplicateNode: (nodeId: string) => void;
   importFilesToBinder: (parentId: string | null, pathsOrFiles: string[] | File[]) => Promise<number>;
   createTypedFileInBinder: (parentId: string | null, fileName: string, initialText?: string) => Promise<Node | null>;
+  createArtboardInBinder: (
+    parentId: string | null,
+    name: string,
+    opts?: {
+      width?: number;
+      height?: number;
+      bgMode?: 'transparent' | 'white' | 'black' | 'custom';
+      bgColor?: string;
+      exportFormat?: 'png' | 'jpeg' | 'webp';
+      exportQuality?: number;
+    },
+  ) => Node | null;
   emptyTrash: () => void;
   toggleScratchpad: () => void;
   openSettings: () => void;
@@ -540,7 +579,7 @@ interface AppState extends Persisted {
   updateProject: (updates: Partial<Project>) => void;
   addChild: (parentId: string | null, node: Node) => void;
   addChildren: (nodes: Node[]) => void;
-  moveNode: (dragId: string, targetId: string) => void;
+  moveNode: (dragId: string, targetId: string, placement?: 'before' | 'after') => void;
   swapSibling: (id: string, dir: -1 | 1) => void;
   reparent: (dragId: string, targetId: string) => void;
   moveToRoot: (dragId: string) => void;
@@ -579,6 +618,9 @@ function containsId(list: Node[], id: string): boolean {
   return false;
 }
 
+const isTauriRuntime = () =>
+  typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+
 export const useStore = create<AppState>((set, get) => {
   const persisted = loadPersisted();
   let saveInFlight: Promise<void> | null = null;
@@ -608,7 +650,7 @@ export const useStore = create<AppState>((set, get) => {
       editorLetterSpacing: s.editorLetterSpacing, editorParagraphSpacing: s.editorParagraphSpacing,
       editorTextAlign: s.editorTextAlign, editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed, contrastBoost: s.contrastBoost,
-      liquidGlass: s.liquidGlass, liquidGlassStrength: s.liquidGlassStrength, liquidGlassTint: s.liquidGlassTint,
+      crystalGlass: s.crystalGlass, crystalGlassStrength: s.crystalGlassStrength, crystalGlassTint: s.crystalGlassTint, cursorGlow: s.cursorGlow,
       sidebarPosition: s.sidebarPosition,
       showStatusBar: s.showStatusBar, showBreadcrumbs: s.showBreadcrumbs,
       showQuickActions: s.showQuickActions, showWordGoalInBar: s.showWordGoalInBar,
@@ -682,9 +724,60 @@ export const useStore = create<AppState>((set, get) => {
     });
   };
 
+  const snapshotCurrentIntoOpen = (s: AppState): OpenProjectSession[] => {
+    if (!s.currentProject || s.tutorialDemoMode) return s.openProjects;
+    const snap: OpenProjectSession = {
+      project: s.currentProject,
+      currentNodeId: s.currentNode?.id ?? null,
+      openTabIds: s.openTabIds,
+      view: s.view,
+      dirtyVersion: s.dirtyVersion,
+      savedVersion: s.savedVersion,
+      isDirty: s.isDirty,
+      sessionStartWords: s.sessionStartWords,
+      lastSavedAt: s.lastSavedAt,
+      navHistory: s.navHistory,
+      navHistoryIndex: s.navHistoryIndex,
+      splitDocId: s.splitDocId,
+    };
+    const idx = s.openProjects.findIndex((p) => p.project.id === snap.project.id);
+    if (idx >= 0) {
+      const next = [...s.openProjects];
+      next[idx] = snap;
+      return next;
+    }
+    return [...s.openProjects, snap];
+  };
+
+  const makeSessionForProject = (project: Project, first: Node | null, words: number, now: number): OpenProjectSession => ({
+    project,
+    currentNodeId: first?.id ?? null,
+    openTabIds: first ? [first.id] : [],
+    view: 'editor',
+    dirtyVersion: 0,
+    savedVersion: 0,
+    isDirty: false,
+    sessionStartWords: words,
+    lastSavedAt: now,
+    navHistory: first ? [first.id] : [],
+    navHistoryIndex: first ? 0 : -1,
+    splitDocId: null,
+  });
+
+  const upsertOpenSession = (list: OpenProjectSession[], session: OpenProjectSession): OpenProjectSession[] => {
+    const idx = list.findIndex((p) => p.project.id === session.project.id);
+    if (idx >= 0) {
+      const next = [...list];
+      next[idx] = session;
+      return next;
+    }
+    return [...list, session];
+  };
+
   return {
     // Projects
     projects: [],
+    openProjects: [],
     currentProject: null,
     currentNode: null,
     dirtyVersion: 0,
@@ -711,6 +804,7 @@ export const useStore = create<AppState>((set, get) => {
     focusMode: false,
     scratchpadOpen: false,
     settingsOpen: false,
+    standaloneAcademyOpen: false,
     playerPinned: false,
     openTabIds: [],
     aiConnection: { ...INITIAL_AI_CONNECTION },
@@ -886,6 +980,7 @@ export const useStore = create<AppState>((set, get) => {
     }
   },
   loadProjects: async () => {
+    if (!isTauriRuntime()) return;
     try {
       const projects = await invoke<ProjectSummary[]>('list_projects');
       set({ projects: projects.map((p) => ({ ...p, title: normalizeProjectTitle(p.title) })) });
@@ -895,6 +990,11 @@ export const useStore = create<AppState>((set, get) => {
   },
   
   loadProject: async (id: string) => {
+    const existing = get().openProjects.find((p) => p.project.id === id);
+    if (existing) {
+      get().activateOpenProject(id);
+      return;
+    }
     try {
       const project = await invoke<Project>('load_project', { id });
       const title = normalizeProjectTitle(project.title);
@@ -902,18 +1002,28 @@ export const useStore = create<AppState>((set, get) => {
         ? project
         : await invoke<Project>('save_project', { project: { ...project, title } }).catch(() => ({ ...project, title }));
       set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
         const first = firstDocument(loaded.binder);
+        const now = Date.now();
+        const words = projectWordCount(loaded.binder);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(loaded, first, words, now));
         return {
+          openProjects: nextOpen,
           currentProject: loaded,
           currentNode: first,
           openTabIds: first ? [first.id] : [],
-          sessionStartWords: projectWordCount(loaded.binder),
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
           dirtyVersion: 0,
           savedVersion: 0,
           isDirty: false,
           isSaving: false,
           binderStructureVersion: s.binderStructureVersion + 1,
-          lastSavedAt: Date.now(),
+          lastSavedAt: now,
         };
       });
     } catch (error) {
@@ -923,6 +1033,10 @@ export const useStore = create<AppState>((set, get) => {
   
   saveProject: async () => {
     if (get().tutorialDemoMode) return;
+    if (!isTauriRuntime()) {
+      set((s) => ({ savedVersion: s.dirtyVersion, isDirty: false, isSaving: false, lastSavedAt: Date.now() }));
+      return;
+    }
     if (saveInFlight) {
       saveAgainRequested = true;
       await saveInFlight;
@@ -985,52 +1099,246 @@ export const useStore = create<AppState>((set, get) => {
     await saveInFlight;
   },
 
-  closeProject: async () => {
+  hideToMainMenu: () => {
     if (get().tutorialDemoMode) {
       get().closeTutorial(false);
       return;
     }
-    try {
-      if (get().isDirty || saveInFlight) {
-        await get().saveProject();
-      }
-    } catch (error) {
-      console.error('Failed to save before close:', error);
-    }
-    set({
-      currentProject: null,
-      currentNode: null,
-      view: 'editor',
-      sessionStartWords: 0,
-      navHistory: [],
-      navHistoryIndex: -1,
-      editorSelection: null,
-      splitDocId: null,
-      openTabIds: [],
-      dirtyVersion: 0,
-      savedVersion: 0,
-      isDirty: false,
-      isSaving: false,
-      lastSavedAt: null,
-    });
-    await get().loadProjects();
-  },
-  
-  createProject: async () => {
-    try {
-      let project = await invoke<Project>('create_blank_project', { title: DEFAULT_PROJECT_TITLE });
-      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
-      if (!project.title) project.title = DEFAULT_PROJECT_TITLE;
-      const saved = await invoke<Project>('save_project', { project });
-      set({
-        currentProject: saved,
-        currentNode: firstDocument(saved.binder),
-        sessionStartWords: projectWordCount(saved.binder),
+    set((s) => {
+      const openProjects = snapshotCurrentIntoOpen(s);
+      return {
+        openProjects,
+        currentProject: null,
+        currentNode: null,
+        view: 'editor',
+        sessionStartWords: 0,
+        navHistory: [],
+        navHistoryIndex: -1,
+        editorSelection: null,
+        splitDocId: null,
+        openTabIds: [],
         dirtyVersion: 0,
         savedVersion: 0,
         isDirty: false,
         isSaving: false,
-        lastSavedAt: Date.now(),
+        lastSavedAt: null,
+      };
+    });
+    void get().loadProjects();
+  },
+
+  openStandaloneAcademy: () => set({ standaloneAcademyOpen: true, settingsOpen: false }),
+  closeStandaloneAcademy: () => set({ standaloneAcademyOpen: false }),
+  goToMainMenu: () => {
+    const st = get();
+    if (st.settingsOpen) set({ settingsOpen: false });
+    if (st.standaloneAcademyOpen) set({ standaloneAcademyOpen: false });
+    if (st.currentProject) {
+      get().hideToMainMenu();
+    }
+  },
+
+  activateOpenProject: (id: string) => {
+    const st = get();
+    if (st.standaloneAcademyOpen || st.settingsOpen) {
+      set({ standaloneAcademyOpen: false, settingsOpen: false });
+    }
+    if (st.currentProject?.id === id) return;
+    if (st.tutorialDemoMode) {
+      get().closeTutorial(false);
+    }
+    set((s) => {
+      const preserved = snapshotCurrentIntoOpen(s);
+      const target = preserved.find((p) => p.project.id === id);
+      if (!target) return {};
+      const node = (target.currentNodeId && findNode(target.project.binder, target.currentNodeId)) || firstDocument(target.project.binder);
+      return {
+        openProjects: preserved,
+        currentProject: target.project,
+        currentNode: node,
+        openTabIds: target.openTabIds.length > 0 ? target.openTabIds : (node ? [node.id] : []),
+        view: target.view,
+        dirtyVersion: target.dirtyVersion,
+        savedVersion: target.savedVersion,
+        isDirty: target.isDirty,
+        isSaving: false,
+        sessionStartWords: target.sessionStartWords,
+        lastSavedAt: target.lastSavedAt,
+        navHistory: target.navHistory,
+        navHistoryIndex: target.navHistoryIndex,
+        splitDocId: target.splitDocId,
+        editorSelection: null,
+        binderStructureVersion: s.binderStructureVersion + 1,
+      };
+    });
+  },
+
+  closeOpenProject: async (id?: string) => {
+    if (get().tutorialDemoMode && (!id || get().currentProject?.id === id)) {
+      get().closeTutorial(false);
+      return;
+    }
+    const targetId = id ?? get().currentProject?.id;
+    if (!targetId) return;
+
+    const isActive = get().currentProject?.id === targetId;
+    if (isActive) {
+      try {
+        if (get().isDirty || saveInFlight) {
+          await get().saveProject();
+        }
+      } catch (error) {
+        console.error('Failed to save before close:', error);
+      }
+    } else {
+      const bg = get().openProjects.find((p) => p.project.id === targetId);
+      if (bg && bg.isDirty && isTauriRuntime()) {
+        try {
+          const sanitized: Project = { ...bg.project, binder: sanitizeNodes(bg.project.binder) };
+          await invoke<Project>('save_project', { project: sanitized });
+        } catch (error) {
+          console.error('Failed to save background project before close:', error);
+        }
+      }
+    }
+
+    set((s) => {
+      const remaining = s.openProjects.filter((p) => p.project.id !== targetId);
+      if (s.currentProject?.id !== targetId) {
+        return { openProjects: remaining };
+      }
+      if (remaining.length > 0) {
+        const nextSess = remaining[remaining.length - 1];
+        const node = (nextSess.currentNodeId && findNode(nextSess.project.binder, nextSess.currentNodeId)) || firstDocument(nextSess.project.binder);
+        return {
+          openProjects: remaining,
+          currentProject: nextSess.project,
+          currentNode: node,
+          openTabIds: nextSess.openTabIds.length > 0 ? nextSess.openTabIds : (node ? [node.id] : []),
+          view: nextSess.view,
+          dirtyVersion: nextSess.dirtyVersion,
+          savedVersion: nextSess.savedVersion,
+          isDirty: nextSess.isDirty,
+          isSaving: false,
+          sessionStartWords: nextSess.sessionStartWords,
+          lastSavedAt: nextSess.lastSavedAt,
+          navHistory: nextSess.navHistory,
+          navHistoryIndex: nextSess.navHistoryIndex,
+          splitDocId: nextSess.splitDocId,
+          editorSelection: null,
+          binderStructureVersion: s.binderStructureVersion + 1,
+        };
+      }
+      return {
+        openProjects: [],
+        currentProject: null,
+        currentNode: null,
+        view: 'editor',
+        sessionStartWords: 0,
+        navHistory: [],
+        navHistoryIndex: -1,
+        editorSelection: null,
+        splitDocId: null,
+        openTabIds: [],
+        dirtyVersion: 0,
+        savedVersion: 0,
+        isDirty: false,
+        isSaving: false,
+        lastSavedAt: null,
+      };
+    });
+    await get().loadProjects();
+  },
+
+  closeAllOpenProjects: async () => {
+    const ids = Array.from(new Set([
+      ...(get().currentProject && !get().tutorialDemoMode ? [get().currentProject!.id] : []),
+      ...get().openProjects.map((p) => p.project.id),
+    ]));
+    for (const pid of ids) {
+      await get().closeOpenProject(pid);
+    }
+  },
+
+  closeProject: async () => {
+    await get().closeOpenProject();
+  },
+
+  createProject: async () => {
+    if (!isTauriRuntime()) {
+      const demo = createTutorialDemoProject(get().language);
+      const count = get().openProjects.length + (get().currentProject && !get().openProjects.some((p) => p.project.id === get().currentProject?.id) ? 1 : 0);
+      if (count > 0) {
+        demo.id = `demo-${Date.now().toString(36)}-${count + 1}`;
+        demo.title = `${demo.title} #${count + 1}`;
+      }
+      const first = firstDocument(demo.binder);
+      const now = Date.now();
+      const words = projectWordCount(demo.binder);
+      set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(demo, first, words, now));
+        const summaryEntry: ProjectSummary = {
+          id: demo.id,
+          title: demo.title,
+          author: demo.author,
+          workKind: demo.workKind,
+          modified: demo.modified,
+          words,
+          wordGoal: demo.wordGoal,
+        };
+        const nextProjects = [summaryEntry, ...s.projects.filter((p) => p.id !== demo.id)];
+        return {
+          projects: nextProjects,
+          openProjects: nextOpen,
+          currentProject: demo,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: now,
+        };
+      });
+      return;
+    }
+    try {
+      const project = await invoke<Project>('create_blank_project', { title: DEFAULT_PROJECT_TITLE });
+      if (!project.id) project.id = `proj${Date.now().toString(36)}`;
+      if (!project.title) project.title = DEFAULT_PROJECT_TITLE;
+      const saved = await invoke<Project>('save_project', { project });
+      set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
+        const first = firstDocument(saved.binder);
+        const now = Date.now();
+        const words = projectWordCount(saved.binder);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(saved, first, words, now));
+        return {
+          openProjects: nextOpen,
+          currentProject: saved,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: now,
+        };
       });
       await get().loadProjects();
     } catch (error) {
@@ -1052,15 +1360,30 @@ export const useStore = create<AppState>((set, get) => {
       if (!project.id) project.id = `proj${Date.now().toString(36)}`;
       if (!project.title) project.title = DEFAULT_PROJECT_TITLE;
       const saved = await invoke<Project>('save_project', { project });
-      set({
-        currentProject: saved,
-        currentNode: firstDocument(saved.binder),
-        sessionStartWords: projectWordCount(saved.binder),
-        dirtyVersion: 0,
-        savedVersion: 0,
-        isDirty: false,
-        isSaving: false,
-        lastSavedAt: Date.now(),
+      set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
+        const first = firstDocument(saved.binder);
+        const now = Date.now();
+        const words = projectWordCount(saved.binder);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(saved, first, words, now));
+        return {
+          openProjects: nextOpen,
+          currentProject: saved,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: now,
+        };
       });
       await get().loadProjects();
     } catch (error) {
@@ -1076,18 +1399,32 @@ export const useStore = create<AppState>((set, get) => {
       const project = await invoke<Project>('import_markdown_vault', { dir });
       if (!project.id) project.id = `proj${Date.now().toString(36)}`;
       project.title = normalizeProjectTitle(project.title);
-      set((s) => ({
-        currentProject: project,
-        currentNode: firstDocument(project.binder),
-        sessionStartWords: projectWordCount(project.binder),
-        dirtyVersion: 0,
-        savedVersion: 0,
-        isDirty: false,
-        isSaving: false,
-        isImporting: false,
-        binderStructureVersion: s.binderStructureVersion + 1,
-        lastSavedAt: Date.now(),
-      }));
+      set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
+        const first = firstDocument(project.binder);
+        const now = Date.now();
+        const words = projectWordCount(project.binder);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(project, first, words, now));
+        return {
+          openProjects: nextOpen,
+          currentProject: project,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          isImporting: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: now,
+        };
+      });
       void get().loadProjects();
     } catch (error) {
       set({ isImporting: false });
@@ -1104,18 +1441,32 @@ export const useStore = create<AppState>((set, get) => {
       const project = await invoke<Project>('import_manuscript_archive', { path });
       if (!project.id) project.id = `proj${Date.now().toString(36)}`;
       project.title = normalizeProjectTitle(project.title);
-      set((s) => ({
-        currentProject: project,
-        currentNode: firstDocument(project.binder),
-        sessionStartWords: projectWordCount(project.binder),
-        dirtyVersion: 0,
-        savedVersion: 0,
-        isDirty: false,
-        isSaving: false,
-        isImporting: false,
-        binderStructureVersion: s.binderStructureVersion + 1,
-        lastSavedAt: Date.now(),
-      }));
+      set((s) => {
+        const preserved = snapshotCurrentIntoOpen(s);
+        const first = firstDocument(project.binder);
+        const now = Date.now();
+        const words = projectWordCount(project.binder);
+        const nextOpen = upsertOpenSession(preserved, makeSessionForProject(project, first, words, now));
+        return {
+          openProjects: nextOpen,
+          currentProject: project,
+          currentNode: first,
+          openTabIds: first ? [first.id] : [],
+          view: 'editor',
+          navHistory: first ? [first.id] : [],
+          navHistoryIndex: first ? 0 : -1,
+          editorSelection: null,
+          splitDocId: null,
+          sessionStartWords: words,
+          dirtyVersion: 0,
+          savedVersion: 0,
+          isDirty: false,
+          isSaving: false,
+          isImporting: false,
+          binderStructureVersion: s.binderStructureVersion + 1,
+          lastSavedAt: now,
+        };
+      });
       void get().loadProjects();
     } catch (error) {
       set({ isImporting: false });
@@ -1126,12 +1477,20 @@ export const useStore = create<AppState>((set, get) => {
 
   deleteProject: async (id: string) => {
     try {
-      await invoke('delete_project', { id });
+      if (isTauriRuntime()) {
+        await invoke('delete_project', { id });
+      }
       await get().loadProjects();
-      
-      const { currentProject } = get();
-      if (currentProject?.id === id) {
-        set({
+
+      set((s) => {
+        const remainingOpen = s.openProjects.filter((p) => p.project.id !== id);
+        const nextProjects = s.projects.filter((p) => p.id !== id);
+        if (s.currentProject?.id !== id) {
+          return { projects: nextProjects, openProjects: remainingOpen };
+        }
+        return {
+          projects: nextProjects,
+          openProjects: remainingOpen,
           currentProject: null,
           currentNode: null,
           sessionStartWords: 0,
@@ -1140,8 +1499,8 @@ export const useStore = create<AppState>((set, get) => {
           isDirty: false,
           isSaving: false,
           lastSavedAt: null,
-        });
-      }
+        };
+      });
     } catch (error) {
       console.error('Failed to delete project:', error);
     }
@@ -1370,12 +1729,26 @@ export const useStore = create<AppState>((set, get) => {
           } else {
             const buf = await file.arrayBuffer();
             const b64 = arrayBufferToBase64(buf);
-            const res = await invoke<ImportedPayload>('import_project_asset_bytes', {
-              projectId: project.id,
-              fileName: file.name,
-              base64Data: b64,
-            });
-            imported.push(res);
+            try {
+              const res = await invoke<ImportedPayload>('import_project_asset_bytes', {
+                projectId: project.id,
+                fileName: file.name,
+                base64Data: b64,
+              });
+              imported.push(res);
+            } catch {
+              const info = classifyExtension(ext);
+              const mime = file.type || info.mimeType || 'application/octet-stream';
+              imported.push({
+                title: file.name.replace(/\.[^.]+$/, '') || file.name,
+                fileExt: ext,
+                mimeType: mime,
+                mediaKind: info.mediaKind,
+                fileSize: file.size,
+                content: '',
+                assetPath: `data:${mime};base64,${b64}`,
+              });
+            }
           }
         }
       }
@@ -1483,6 +1856,69 @@ export const useStore = create<AppState>((set, get) => {
       void showAlert(trBackend(get().language, String(error)));
       return null;
     }
+  },
+
+  createArtboardInBinder: (parentId, name, opts) => {
+    const project = get().currentProject;
+    if (!project) return null;
+    const cleanName = name.trim() || 'Новый графический холст';
+    const layerId = `layer_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const width = Math.max(32, Math.min(4096, Math.round(opts?.width ?? 1280)));
+    const height = Math.max(32, Math.min(4096, Math.round(opts?.height ?? 720)));
+    const bgMode = opts?.bgMode ?? 'white';
+    const bgColor = opts?.bgColor ?? '#ffffff';
+    const exportFormat = opts?.exportFormat ?? 'png';
+    const exportQuality = Math.max(10, Math.min(100, Math.round(opts?.exportQuality ?? 92)));
+    const initialDoc = {
+      version: 1,
+      width,
+      height,
+      bgMode,
+      bgColor,
+      exportFormat,
+      exportQuality,
+      activeLayerId: layerId,
+      layers: [
+        {
+          id: layerId,
+          name: 'Слой 1',
+          visible: true,
+          opacity: 1,
+          blendMode: 'source-over',
+          locked: false,
+          x: 0,
+          y: 0,
+          width,
+          height,
+          dataUrl: '',
+        },
+      ],
+    };
+    const newNode: Node = {
+      id: `art_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      title: cleanName,
+      kind: 'document',
+      docType: 'prose',
+      status: safeStatus(get().defaultStatus),
+      label: 'none',
+      synopsis: `${width} × ${height} px`,
+      notes: '',
+      content: JSON.stringify(initialDoc),
+      tags: [],
+      comments: [],
+      snapshots: [],
+      children: [],
+      wordTarget: 0,
+      include: false,
+      origin: '',
+      fileExt: '',
+      mimeType: 'application/x-ketharune-artboard',
+      mediaKind: 'artboard',
+    };
+    get().addChild(parentId, newNode);
+    get().selectNode(newNode);
+    set({ view: 'editor' });
+    return newNode;
   },
 
   emptyTrash: () => {
@@ -1759,23 +2195,23 @@ export const useStore = create<AppState>((set, get) => {
     });
   },
 
-  moveNode: (dragId: string, targetId: string) => {
+  moveNode: (dragId: string, targetId: string, placement: 'before' | 'after' = 'after') => {
     set((s) => {
       if (!s.currentProject || dragId === targetId) return s;
       if (!findNode(s.currentProject.binder, targetId)) return s;
       if (containsId(findNode(s.currentProject.binder, dragId)?.children ?? [], targetId)) return s;
       const { list, removed } = extractNode(s.currentProject.binder, dragId);
       if (!removed) return s;
-      const insertAfter = (nodes: Node[]): Node[] => {
+      const insertAtTarget = (nodes: Node[]): Node[] => {
         const idx = nodes.findIndex((n) => n.id === targetId);
         if (idx >= 0) {
           const copy = [...nodes];
-          copy.splice(idx + 1, 0, removed as Node);
+          copy.splice(placement === 'before' ? idx : idx + 1, 0, removed as Node);
           return copy;
         }
-        return nodes.map((n) => (n.children.length ? { ...n, children: insertAfter(n.children) } : n));
+        return nodes.map((n) => (n.children.length ? { ...n, children: insertAtTarget(n.children) } : n));
       };
-      const next = insertAfter(list);
+      const next = insertAtTarget(list);
       if (!findNode(next, dragId)) next.push(removed as Node);
       return { currentProject: { ...s.currentProject, binder: next }, binderStructureVersion: s.binderStructureVersion + 1, ...markDirty(s) };
     });

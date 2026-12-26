@@ -302,3 +302,73 @@ test('findUnlinkedMentions finds plain mentions and skips existing wiki-links', 
   assert.equal(mentions.length, 1);
   assert.equal(mentions[0].sourceId, 'd2');
 });
+
+test('buildGraph connects .canvas files to referenced vault notes, edges, markdown links, and aliases', () => {
+  const canvasContent = JSON.stringify({
+    nodes: [
+      { id: 'c1', type: 'file', file: 'Предистория/Койперский бильярд/Второй астероид.md', x: -300, y: -70, width: 400, height: 400 },
+      { id: 'c2', type: 'file', file: 'Предистория/Политика/ООН.md', x: 1035, y: -1080, width: 400, height: 400 },
+      { id: 'c3', type: 'text', text: 'См. [договор](Предистория/Политика/ООН.md) и [[Старое имя]]', x: 0, y: 0, width: 200, height: 100 },
+    ],
+    edges: [
+      { id: 'e1', fromNode: 'c1', toNode: 'c2' },
+    ],
+  });
+  const binder = [
+    {
+      id: 'fld_pre',
+      title: 'Предистория',
+      kind: 'folder',
+      children: [
+        {
+          id: 'fld_kb',
+          title: 'Койперский бильярд',
+          kind: 'folder',
+          children: [
+            { id: 'ast', title: 'Второй астероид', fileExt: 'md', kind: 'document', content: 'Текст', tags: [], children: [] },
+          ],
+        },
+        {
+          id: 'fld_pol',
+          title: 'Политика',
+          kind: 'folder',
+          children: [
+            { id: 'un', title: 'ООН', fileExt: 'md', kind: 'document', notes: 'aliases: Старое имя, UN', content: 'См. [астероид](Второй%20астероид.md)', tags: [], children: [] },
+          ],
+        },
+      ],
+    },
+    { id: 'cv', title: 'Кали-Юга', fileExt: 'canvas', kind: 'document', content: canvasContent, tags: [], children: [] },
+  ] as any;
+  const g = buildGraph(binder, { includeTags: false, includeGhosts: false, includeFolders: false, includeNesting: false });
+  assert.equal(g.byId.get('cv')?.title, 'Кали-Юга.canvas');
+  const edges = g.edges.map((e) => `${e.source}->${e.target}`);
+  assert.ok(edges.includes('cv->ast'), 'canvas connects to asteroid file');
+  assert.ok(edges.includes('cv->un'), 'canvas connects to UN file');
+  assert.ok(edges.includes('ast->un'), 'canvas card edge links asteroid to UN');
+  assert.ok(edges.includes('un->ast'), 'markdown link connects UN to asteroid');
+});
+
+test('buildGraph connects same-stem .canvas to .md file cleanly without self-loop', () => {
+  const canvasContent = JSON.stringify({
+    nodes: [
+      { id: 'c1', type: 'file', file: 'Предистория/Кали-Юга.md', x: 0, y: 0, width: 320, height: 240 },
+    ],
+    edges: [],
+  });
+  const binder = [
+    {
+      id: 'fld',
+      title: 'Предистория',
+      kind: 'folder',
+      children: [
+        { id: 'ky_md', title: 'Кали-Юга', fileExt: 'md', kind: 'document', content: 'Статья о Кали-Юге', tags: [], children: [] },
+      ],
+    },
+    { id: 'ky_cv', title: 'Кали-Юга', fileExt: 'canvas', kind: 'document', content: canvasContent, tags: [], children: [] },
+  ] as any;
+  const g = buildGraph(binder, { includeTags: false, includeGhosts: false, includeFolders: false, includeNesting: false });
+  const edges = g.edges.map((e) => `${e.source}->${e.target}`);
+  assert.ok(edges.includes('ky_cv->ky_md'), 'canvas links to same-stem markdown file');
+  assert.ok(!edges.includes('ky_cv->ky_cv'), 'canvas must not self-loop');
+});

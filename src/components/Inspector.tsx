@@ -23,7 +23,7 @@ import {
 import type { DocType, Status, Label, Snapshot } from '../types';
 import { t, formatDateTime } from '../i18n';
 import { showConfirm } from '../utils/dialog';
-import { COMMON_DOC_EXTENSIONS, classifyExtension, formatFileSize, getNodeFileExt } from '../utils/fileTypes';
+import { COMMON_DOC_EXTENSIONS, classifyExtension, describeNodeFileType, formatFileSize, getNodeFileExt } from '../utils/fileTypes';
 
 const DOC_TYPE_LABELS: Record<DocType, string> = {
   prose: 'Проза',
@@ -338,32 +338,64 @@ export function Inspector() {
             />
           </div>
 
-          {currentNode.kind === 'document' && (
+          {currentNode.kind === 'document' && (() => {
+            if (currentNode.mediaKind === 'artboard') {
+              return (
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">
+                    {t(lang, 'Формат файла')}
+                  </label>
+                  <div className="input text-xs flex items-center justify-between gap-2 bg-paper-surface/70 dark:bg-dark-surface/70 text-amber-600 dark:text-amber-400 font-medium">
+                    <span className="truncate">{t(lang, 'Графический холст')}</span>
+                    <span className="text-[10px] opacity-80 shrink-0">{t(lang, 'Без расширения до экспорта')}</span>
+                  </div>
+                </div>
+              );
+            }
+            const ft = describeNodeFileType(currentNode);
+            return (
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
                   <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
-                    {t(lang, 'Тип')}
+                    {ft.isProseDoc ? t(lang, 'Тип') : t(lang, 'Формат файла')}
                   </label>
-                  <select
-                    value={currentNode.docType}
-                    onChange={(e) => updateNode(currentNode.id, { docType: e.target.value as DocType })}
-                    className="input text-sm"
-                  >
-                    {DOC_TYPES.map((dt) => (
-                      <option key={dt} value={dt}>
-                        {t(lang, DOC_TYPE_LABELS[dt])}
-                      </option>
-                    ))}
-                  </select>
+                  {ft.isProseDoc ? (
+                    <select
+                      aria-label={t(lang, 'Тип')}
+                      value={currentNode.docType}
+                      onChange={(e) => updateNode(currentNode.id, { docType: e.target.value as DocType })}
+                      className="input text-sm"
+                    >
+                      {DOC_TYPES.map((dt) => (
+                        <option key={dt} value={dt}>
+                          {t(lang, DOC_TYPE_LABELS[dt])}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <div className="input text-sm flex items-center gap-1.5 bg-paper-surface/70 dark:bg-dark-surface/70 text-accent dark:text-dark-accent font-medium truncate">
+                      <span>{t(lang, ft.badge)}</span>
+                      {ft.ext && <span className="font-mono text-xs opacity-75">(.{ft.ext})</span>}
+                    </div>
+                  )}
                 </div>
-                <div className="w-24 shrink-0">
+                <div className="w-32 shrink-0">
                   <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
                     {t(lang, 'Расширение')}
                   </label>
                   <select
+                    aria-label={t(lang, 'Расширение')}
                     value={getNodeFileExt(currentNode)}
-                    onChange={(e) => updateNode(currentNode.id, { fileExt: e.target.value })}
+                    onChange={(e) => {
+                      const nextExt = e.target.value;
+                      const info = classifyExtension(nextExt);
+                      if (!currentNode.assetPath) {
+                        updateNode(currentNode.id, { fileExt: nextExt, mimeType: info.mimeType, mediaKind: info.mediaKind });
+                      } else {
+                        updateNode(currentNode.id, { fileExt: nextExt, mimeType: info.mimeType });
+                      }
+                    }}
                     className="input text-sm font-mono"
                   >
                     {!COMMON_DOC_EXTENSIONS.includes(getNodeFileExt(currentNode) as typeof COMMON_DOC_EXTENSIONS[number]) && getNodeFileExt(currentNode) && (
@@ -382,13 +414,15 @@ export function Inspector() {
                 </div>
               )}
             </div>
-          )}
+            );
+          })()}
 
           <div>
             <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
               {t(lang, 'Статус')}
             </label>
             <select
+              aria-label={t(lang, 'Статус')}
               value={currentNode.status}
               onChange={(e) => updateNode(currentNode.id, { status: e.target.value as Status })}
               className="input text-sm"
@@ -473,7 +507,7 @@ export function Inspector() {
                 {currentNode.tags.map((tg) => (
                   <span key={tg} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-accent/12 text-accent dark:bg-dark-accent/15 dark:text-dark-accent">
                     #{tg}
-                    <button type="button" onClick={() => removeTag(tg)} className="hover:text-red-500"><X className="w-2.5 h-2.5" /></button>
+                    <button type="button" aria-label={t(lang, 'Удалить')} onClick={() => removeTag(tg)} className="hover:text-red-500"><X className="w-2.5 h-2.5" /></button>
                   </span>
                 ))}
               </div>
@@ -518,7 +552,7 @@ export function Inspector() {
       </Section>
 
       {/* Synopsis */}
-      <Section id="synopsis" open={openSections.has('synopsis')} onToggle={toggleSection} title={t(lang, 'Синопсис')}>
+      <Section id="synopsis" open={openSections.has('synopsis')} onToggle={toggleSection} title={t(lang, 'Краткое содержание')}>
         <textarea
           value={currentNode.synopsis}
           onChange={(e) => updateNode(currentNode.id, { synopsis: e.target.value })}
@@ -589,6 +623,7 @@ export function Inspector() {
                       </button>
                       <button
                         type="button"
+                        aria-label={t(lang, 'Удалить')}
                         onClick={() =>
                           updateNode(currentNode.id, {
                             comments: currentNode.comments.filter((x) => x.id !== c.id),
@@ -782,6 +817,7 @@ export function Inspector() {
                     className="input text-[11px] py-1 flex-1 min-w-0"
                   />
                   <select
+                    aria-label={t(lang, 'Тип свойства')}
                     value={newPropKind}
                     onChange={(e) => setNewPropKind(e.target.value as PropertyKind)}
                     className="input text-[11px] py-1 w-20"

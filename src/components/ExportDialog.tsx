@@ -5,6 +5,7 @@ import { t, trBackend } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { invoke } from '@tauri-apps/api/core';
 import { FONT_OPTIONS } from '../utils/fonts';
+import { BOOK_ORNAMENTS } from '../utils/bookOrnaments';
 import type { Project, Node } from '../types';
 import { displayTitle, flattenDocuments, countWords } from '../utils/nodes';
 
@@ -66,7 +67,10 @@ export function ExportDialog({ onClose, project, node }: ExportDialogProps) {
   const lang = useStore((s) => s.language);
 
   const base = project ?? currentProject;
-  const target = node && base ? { ...base, title: displayTitle(node, lang).trim() || base.title, binder: [node] } : base;
+  const target = useMemo(
+    () => (node && base ? { ...base, title: displayTitle(node, lang).trim() || base.title, binder: [node] } : base),
+    [node, base, lang],
+  );
 
   const [activeTab, setActiveTab] = useState<'settings' | 'preview'>('settings');
   const [format, setFormat] = useState<Fmt>((exportFormat as Fmt) || 'pdf');
@@ -255,9 +259,22 @@ export function ExportDialog({ onClose, project, node }: ExportDialogProps) {
                       {para}
                     </p>
                   ))}
-                  {idx < Math.min(2, includedDocs.length - 1) && expSceneSeparator && (
-                    <div className="text-center my-6 opacity-60">{expSceneSeparator}</div>
-                  )}
+                  {idx < Math.min(2, includedDocs.length - 1) && expSceneSeparator && (() => {
+                    const matchedOrn = BOOK_ORNAMENTS.find((o) => o.unicode && o.unicode === expSceneSeparator.trim());
+                    if (matchedOrn) {
+                      return (
+                        <div className="flex justify-center my-6 opacity-75 text-[#1c1917]">
+                          <svg
+                            viewBox={matchedOrn.viewBox}
+                            className="w-44 h-7"
+                            aria-hidden="true"
+                            dangerouslySetInnerHTML={{ __html: matchedOrn.svgInner }}
+                          />
+                        </div>
+                      );
+                    }
+                    return <div className="text-center my-6 opacity-60">{expSceneSeparator}</div>;
+                  })()}
                 </div>
               ))}
               {includedDocs.length > 3 && (
@@ -350,6 +367,29 @@ export function ExportDialog({ onClose, project, node }: ExportDialogProps) {
               <div>
                 <label className="block text-[11px] font-medium mb-1 text-ink-secondary">{t(lang, 'Колонтитул')}</label>
                 <input value={headerText} onChange={(e) => setHeaderText(e.target.value)} className="input text-xs w-full py-1.5" placeholder={target?.title || ''} />
+              </div>
+              <div className="col-span-2 sm:col-span-4">
+                <label className="block text-[11px] font-medium mb-1 text-ink-secondary">{t(lang, 'Книжные орнаменты-разделители')}</label>
+                <div className="flex flex-wrap gap-1.5">
+                  {BOOK_ORNAMENTS.slice(0, 8).map((orn) => {
+                    const active = expSceneSeparator.trim() === (orn.unicode || '');
+                    return (
+                      <button
+                        key={orn.id}
+                        type="button"
+                        onClick={() => updateSettings({ expSceneSeparator: orn.unicode || '* * *' })}
+                        title={t(lang, orn.label)}
+                        className={`px-2 py-1 rounded-md border text-xs transition-colors flex items-center gap-1.5 ${
+                          active
+                            ? 'border-accent dark:border-dark-accent bg-accent/15 text-accent dark:text-dark-accent font-semibold'
+                            : 'border-border-light dark:border-dark-border hover:border-accent/50 bg-paper dark:bg-dark-bg'
+                        }`}
+                      >
+                        <svg viewBox={orn.viewBox} className="w-12 h-3 shrink-0" aria-hidden="true" dangerouslySetInnerHTML={{ __html: orn.svgInner }} />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <div className="col-span-2 sm:col-span-4">
                 <label className="block text-[11px] font-medium mb-1 text-ink-secondary">{t(lang, 'Нижний колонтитул / копирайт')}</label>

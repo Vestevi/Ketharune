@@ -8,7 +8,16 @@ Ketharune là không gian làm việc dành cho máy tính để bàn và thiế
 
 Tất cả các dự án, cài đặt và tệp âm thanh đều nằm hoàn toàn trên máy tính hoặc điện thoại của bạn. Không có đám mây, không có đăng ký và không có phép đo từ xa.
 
-Phiên bản: **v0.1.5** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
+Phiên bản: **v0.2.0** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
+
+## Có gì mới trong v0.2.0
+
+- **Xưởng vẽ đồ họa (Artboard Studio)** — tạo bìa sách, bản phác thảo và bản đồ thế giới với lớp, chế độ hòa trộn, cọ vẽ, cắt ảnh, bộ lọc, 14 tem bản đồ vector, 12 họa tiết sách và xuất nhanh PNG / JPEG / WebP.
+- **Bảng vẽ trực quan vô hạn (`.canvas`)** — sắp xếp thẻ ghi chú, nhóm và liên kết mượt mà, tự động kết nối với Đồ thị tri thức 2D / 3D.
+- **Kiểm tra tính nhất quán & cốt truyện** — phát hiện ngoại tuyến mâu thuẫn ngoại hình, lỗi dòng thời gian, sai lệch chính tả tên nhân vật, tên lặp lại chưa lập hồ sơ và **Ma trận xuất hiện theo chương**.
+- **Họa tiết phân tách chương** — 12 họa tiết vector gốc hiển thị trong chế độ Đọc, lệnh `/ornament` & `/asterism` và bản xem trước xuất bản.
+- **Kéo thả toàn bộ thẻ** — giữ và kéo thẻ từ bất kỳ vị trí nào trong **Bảng thẻ** và **Cơ sở dữ liệu** với chỉ báo vị trí rõ ràng.
+- **Crystal Glass tinh gọn & giao diện ổn định** — loại bỏ khung viền nhảy khi di chuột trên cả 5 giao diện, thêm công tắc **Ánh sáng quanh con trỏ**, màn hình tải tối có thanh tiến độ và mở rộng bảng lệnh `Ctrl+K`.
 
 ## Có gì bên trong
 
@@ -51,15 +60,15 @@ Giao diện, thông báo phụ trợ, mẫu và Học viện Viết được d�
 
 ## Cài đặt
 
-Các tệp nhị phân `v0.1.5` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn có trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Các tệp nhị phân `v0.2.0` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn có trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Lựa chọn | Tài liệu | Ghi chú |
 |---|---|---|
 | Trình cài đặt (NSIS) | `Ketharune-setup.exe` | Lựa chọn ngôn ngữ và phát hiện phiên bản hiện có |
-| Trình cài đặt (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
-| Cầm tay | `Ketharune portable windows 0.1.5/Ketharune.exe` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
+| Trình cài đặt (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
+| Cầm tay | `Ketharune portable windows 0.2.0/Ketharune.exe` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Các gói được xây dựng bởi [linux-build.yml](../../.github/workflows/l
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, APK phát hành có chữ ký)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (thiết bị hiện đại nhất)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (máy tính bảng và trình mô phỏng x86)
-- `ketharune-0.1.5-universal.apk` (APK phổ quát)
+- `ketharune-0.2.0-arm64-v8a.apk` (thiết bị hiện đại nhất)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (máy tính bảng và trình mô phỏng x86)
+- `ketharune-0.2.0-universal.apk` (APK phổ quát)
 
 ## Phím tắt
 

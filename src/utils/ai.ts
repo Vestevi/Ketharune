@@ -2,11 +2,17 @@ import { invoke } from '@tauri-apps/api/core';
 import type { AiConfig, AiConnectionCheck, AiMessage, LocalStatus } from '../types';
 import { trBackend, type Language } from '../i18n';
 
+const hasTauri = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+
 export async function aiLocalStatus(): Promise<LocalStatus> {
+  if (!hasTauri()) return { running: false, models: [] };
   return invoke<LocalStatus>('ai_local_status');
 }
 
 export async function aiTestConnection(config: AiConfig): Promise<AiConnectionCheck> {
+  if (!hasTauri()) {
+    return { ok: false, status: 'unreachable', provider: 'ollama', model: config.model, latencyMs: 0, detail: '', models: [] };
+  }
   return invoke<AiConnectionCheck>('ai_test_connection', { config });
 }
 

@@ -8,7 +8,16 @@ Ketharune ýazyjylar, ssenaristler, gözlegçiler we dünýä gurluşykçylary �
 
 Projectshli taslamalar, sazlamalar we ses faýllary kompýuteriňizde ýa-da telefonyňyzda berk saklanýar. Bulut ýok, abuna ýazylmaýar we telemetriýa ýok.
 
-Wersiýa: ** v0.1.5 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
+Wersiýa: ** v0.2.0 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
+
+## v0.2.0 täzelikleri
+
+- **Grafiki kagyz studiýasy (Artboard)** — gatlaklar, garyşyk režimleri, çotgalar, kesmek, süzgüçler, 14 sany wektor karta möhüri, 12 sany kitap bezegi we çalt PNG / JPEG / WebP eksporty.
+- **Çäksiz wizual kagyz (`.canvas`)** — 2D / 3D bilim grafy bilen awtomatiki baglanyşýan kartoçkalar, toparlar we baglanyşyklar.
+- **Sýužet yzygiderliligi we kanon barlagy** — daşky görnüş gapma-garşylyklaryny, hronologiki ýalňyşlyklary, at ýazylyş tapawutlaryny we **Bölümlerde gatnaşyk matrisasyny** oflaýn seljerýär.
+- **Kitap bezeg bölüjileri** — okaýyş režiminde, `/ornament` we `/asterism` buýruklarynda hem-de eksport öňünden gözden geçirişinde 12 sany özboluşly wektor bölüji.
+- **Kartoçkany islendik ýerinden süýşürmek** — **Kartoçkalar** we **Maglumat bazasy** bölümlerinde takyk görkezijiler bilen tertiplemek.
+- **Kämilleşdirilen Crystal Glass we rahat UI** — 5 dizaýnyň hemmesinde bökýän çyzgylar aýryldy, **Kursoryň daşyndaky şöhle** açary goşuldy we `Ctrl+K` palitrasy giňeldildi.
 
 ## Içinde näme
 
@@ -51,15 +60,15 @@ Interfeýs, arka habarlar, şablonlar we itingazuw akademiýasy 26 dile terjime 
 
 ## Gurnama
 
-Öňünden gurlan `v0.1.5` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Öňünden gurlan `v0.2.0` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Wariant | Faýl | Bellikler |
 |---|---|---|
 | Gurnaýjy (NSIS) | `Ketharune-setup.exe` | Dil saýlamak we bar bolan wersiýany kesgitlemek |
-| Gurnaýjy (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
-| Göçme | `Ketharune portable windows 0.1.5/Ketharune.exe` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
+| Gurnaýjy (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
+| Göçme | `Ketharune portable windows 0.2.0/Ketharune.exe` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarapyndan g
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, gol çekilen APK-lar)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planşetler we emulýatorlar)
-- `ketharune-0.1.5-universal.apk` (uniwersal APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 planşetler we emulýatorlar)
+- `ketharune-0.2.0-universal.apk` (uniwersal APK)
 
 ## Klawiatura gysga ýollary
 

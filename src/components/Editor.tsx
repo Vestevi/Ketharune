@@ -13,7 +13,7 @@ import {
   removeWordFromPersonalDictionary,
   type SpellProfile,
 } from '../utils/spellcheckPro';
-import { ambientAudio } from '../utils/ambientAudio';
+import { CrystalTabRail } from './CrystalTabRail';
 import type { StyleReport } from '../types';
 import { countWords, displayTitle, displayTitleStr, findNodeInTree, flattenDocuments, uid } from '../utils/nodes';
 import {
@@ -30,13 +30,25 @@ import {
 } from '../utils/markdown';
 import { computeWordDiff } from '../utils/wordDiff';
 import { normalizeTitle } from '../utils/graph';
+import {
+  deleteCurrentLines,
+  duplicateSelectionOrLine,
+  indentLines,
+  insertLineRelative,
+  moveLines,
+  selectWordAtCursor,
+  toggleHeadingLevel,
+} from '../utils/textHotkeys';
 import { aiChat, buildConfig, isAiConfigured } from '../utils/ai';
 import { t, trBackend } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { checkGrammar, type GrammarIssue } from '../utils/grammarEngine';
 import { getFontFamilyCss } from '../utils/fonts';
 import { UniversalFileViewer } from './UniversalFileViewer';
+import { ArtboardEditor } from './ArtboardEditor';
 import { COMMON_DOC_EXTENSIONS, displayFileName, getNodeFileExt, isBinaryMediaNode, isRawCodeOrDataNode } from '../utils/fileTypes';
+import { isArtboardNode } from '../utils/artboardModel';
+import { findVectorAsset } from '../utils/bookOrnaments';
 
 function buildByteToCharMap(text: string): Int32Array {
   let totalBytes = 0;
@@ -173,7 +185,45 @@ export function Editor() {
   const [personalDict, setPersonalDict] = useState<string[]>(() => loadPersonalDictionary());
   const [ignoredWords, setIgnoredWords] = useState<string[]>([]);
   const [spellTick, setSpellTick] = useState(0);
+  const [hoverPreview, setHoverPreview] = useState<{ x: number; y: number; doc: NonNullable<typeof currentNode> } | null>(null);
   const musicState = useMusicPlayerState();
+
+  // Reliable per-document Undo/Redo stack (guarantees Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y everywhere in the editor)
+  const docHistRef = useRef<Map<string, { past: Array<{ text: string; start: number; end: number }>; future: Array<{ text: string; start: number; end: number }>; lastTs: number }>>(new Map());
+  const getDocHist = (docId: string) => {
+    let h = docHistRef.current.get(docId);
+    if (!h) {
+      h = { past: [], future: [], lastTs: 0 };
+      docHistRef.current.set(docId, h);
+    }
+    return h;
+  };
+  const pushDocSnapshot = (docId: string, text: string, start: number, end: number, forcePush = false) => {
+    const h = getDocHist(docId);
+    const now = Date.now();
+    const top = h.past[h.past.length - 1];
+    if (top && top.text === text) return;
+    if (forcePush || !top || now - h.lastTs > 650) {
+      h.past.push({ text, start, end });
+      if (h.past.length > 140) h.past.shift();
+      h.lastTs = now;
+    }
+    h.future = [];
+  };
+  const applyTextEditResult = (docId: string, nextText: string, selStart: number, selEnd: number) => {
+    const ta = textareaRef.current;
+    const prevText = ta ? ta.value : (useStore.getState().currentNode?.content ?? '');
+    const prevS = ta ? ta.selectionStart : selStart;
+    const prevE = ta ? ta.selectionEnd : selEnd;
+    pushDocSnapshot(docId, prevText, prevS, prevE, true);
+    updateNode(docId, { content: nextText });
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(selStart, selEnd);
+    });
+  };
 
   const aiReady = isAiConfigured({ aiBaseUrl, aiApiKey, aiModel });
 
@@ -509,6 +559,23 @@ export function Editor() {
     };
   }, [typewriter, editorFontSize, lineHeight]);
 
+  const slashItems = useMemo(
+    () => (slashQuery ? filterSlashCommands(slashQuery.query, lang) : []),
+    [slashQuery, lang],
+  );
+
+  const headingsOutline = useMemo(
+    () => (outlineOpen && currentNode?.kind === 'document' ? extractHeadings(currentNode.content) : []),
+    [outlineOpen, currentNode?.kind, currentNode?.content],
+  );
+
+  const isTrackingChanges = Boolean(trackBaseline && currentNode && trackBaseline.nodeId === currentNode.id);
+  const trackDiff = useMemo(() => {
+    if (!isTrackingChanges || !trackBaseline || !currentNode) return null;
+    const res = computeWordDiff(trackBaseline.text, currentNode.content);
+    return { chunks: res.segments, added: res.addedWords, removed: res.removedWords };
+  }, [isTrackingChanges, trackBaseline, currentNode]);
+
   if (!currentNode) {
     return (
       <div className="h-full flex items-center justify-center text-ink-secondary dark:text-dark-text-secondary" data-tutorial="editor">
@@ -535,6 +602,8 @@ export function Editor() {
   };
 
   const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const prevText = currentNode.content;
+    pushDocSnapshot(currentNode.id, prevText, e.target.selectionStart, e.target.selectionEnd, false);
     updateNode(currentNode.id, { content: e.target.value });
     syncWikiAutocomplete(e.target.value, e.target.selectionStart);
     const sq = extractActiveSlashQuery(e.target.value, e.target.selectionStart);
@@ -544,6 +613,9 @@ export function Editor() {
 
   const replaceRange = (start: number, end: number, inserted: string, selStart: number, selEnd: number) => {
     const ta = textareaRef.current;
+    if (currentNode.kind === 'document') {
+      pushDocSnapshot(currentNode.id, ta ? ta.value : currentNode.content, start, end, true);
+    }
     if (ta && currentNode.kind === 'document') {
       ta.focus();
       ta.setSelectionRange(start, end);
@@ -647,23 +719,6 @@ export function Editor() {
     splitNodeAtOffset(currentNode.id, offset);
   };
 
-  const slashItems = useMemo(
-    () => (slashQuery ? filterSlashCommands(slashQuery.query, lang) : []),
-    [slashQuery, lang],
-  );
-
-  const headingsOutline = useMemo(
-    () => (outlineOpen && currentNode?.kind === 'document' ? extractHeadings(currentNode.content) : []),
-    [outlineOpen, currentNode?.kind, currentNode?.content],
-  );
-
-  const isTrackingChanges = Boolean(trackBaseline && currentNode && trackBaseline.nodeId === currentNode.id);
-  const trackDiff = useMemo(() => {
-    if (!isTrackingChanges || !trackBaseline || !currentNode) return null;
-    const res = computeWordDiff(trackBaseline.text, currentNode.content);
-    return { chunks: res.segments, added: res.addedWords, removed: res.removedWords };
-  }, [isTrackingChanges, trackBaseline, currentNode?.content]);
-
   const insertSlashCommand = (cmd: SlashCommandItem) => {
     if (!slashQuery || currentNode.kind !== 'document') return;
     const ta = textareaRef.current;
@@ -740,17 +795,117 @@ export function Editor() {
         return;
       }
     }
-    if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace')) {
-      ambientAudio.playKeyClick(e.key === 'Enter');
+    const ta = e.currentTarget;
+    const val = ta.value;
+    const s = ta.selectionStart;
+    const en = ta.selectionEnd;
+
+    // Tab / Shift+Tab line indentation (when selection spans lines or at line start / list item)
+    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey && currentNode.kind === 'document') {
+      const lineStart = val.lastIndexOf('\n', Math.max(0, s - 1)) + 1;
+      const line = val.slice(lineStart, val.indexOf('\n', s) === -1 ? val.length : val.indexOf('\n', s));
+      const multiLine = val.slice(s, en).includes('\n');
+      if (multiLine || e.shiftKey || /^\s*([-*+]|\d+\.)\s/.test(line)) {
+        e.preventDefault();
+        const res = indentLines(val, s, en, e.shiftKey);
+        applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
+        return;
+      }
     }
+
+    // Alt + Up / Down — move current line(s)
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && currentNode.kind === 'document') {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const res = moveLines(val, s, en, e.key === 'ArrowUp' ? -1 : 1);
+        if (res) applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
+        return;
+      }
+    }
+
     const mod = e.ctrlKey || e.metaKey;
     if (!mod || currentNode.kind !== 'document') return;
-    if (e.code === 'KeyB') {
+
+    // Undo / Redo (Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y)
+    if (e.code === 'KeyZ' && !e.shiftKey && !e.altKey) {
+      const h = getDocHist(currentNode.id);
+      if (h.past.length > 0) {
+        e.preventDefault();
+        const prev = h.past.pop()!;
+        h.future.push({ text: val, start: s, end: en });
+        updateNode(currentNode.id, { content: prev.text });
+        requestAnimationFrame(() => {
+          const el = textareaRef.current;
+          if (!el) return;
+          el.focus();
+          el.setSelectionRange(Math.min(prev.start, prev.text.length), Math.min(prev.end, prev.text.length));
+        });
+      }
+      return;
+    }
+    if (((e.code === 'KeyZ' && e.shiftKey) || (e.code === 'KeyY' && !e.shiftKey)) && !e.altKey) {
+      const h = getDocHist(currentNode.id);
+      if (h.future.length > 0) {
+        e.preventDefault();
+        const next = h.future.pop()!;
+        h.past.push({ text: val, start: s, end: en });
+        updateNode(currentNode.id, { content: next.text });
+        requestAnimationFrame(() => {
+          const el = textareaRef.current;
+          if (!el) return;
+          el.focus();
+          el.setSelectionRange(Math.min(next.start, next.text.length), Math.min(next.end, next.text.length));
+        });
+      } else {
+        e.preventDefault();
+        try { document.execCommand('redo'); } catch { /* ignore */ }
+      }
+      return;
+    }
+
+    // Formatting shortcuts
+    if (e.code === 'KeyB' && !e.shiftKey) {
       e.preventDefault();
       applyWrap('**', '**', t(lang, 'текст'));
-    } else if (e.code === 'KeyI') {
+    } else if (e.code === 'KeyI' && !e.shiftKey) {
       e.preventDefault();
       applyWrap('*', '*', t(lang, 'текст'));
+    } else if (e.code === 'KeyU' && !e.shiftKey) {
+      e.preventDefault();
+      applyWrap('==', '==', t(lang, 'текст'));
+    } else if (e.code === 'KeyX' && e.shiftKey) {
+      e.preventDefault();
+      applyWrap('~~', '~~', t(lang, 'текст'));
+    } else if ((e.code === 'KeyE' || e.code === 'Backquote') && !e.shiftKey) {
+      e.preventDefault();
+      applyWrap('`', '`', t(lang, 'код'));
+    } else if (e.code === 'KeyL' && !e.shiftKey) {
+      e.preventDefault();
+      applyLinePrefix('- [ ] ');
+    } else if (e.code === 'KeyQ' && e.shiftKey) {
+      e.preventDefault();
+      applyLinePrefix('> ');
+    } else if (e.code === 'KeyD' && e.shiftKey) {
+      e.preventDefault();
+      const res = duplicateSelectionOrLine(val, s, en);
+      applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
+    } else if (e.code === 'KeyD' && !e.shiftKey) {
+      e.preventDefault();
+      const w = selectWordAtCursor(val, s);
+      ta.setSelectionRange(w.selectionStart, w.selectionEnd);
+    } else if (e.code === 'KeyK' && e.shiftKey) {
+      e.preventDefault();
+      const res = deleteCurrentLines(val, s, en);
+      applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const res = insertLineRelative(val, s, e.shiftKey);
+      applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
+    } else if (/^Digit[0-6]$/.test(e.code) && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      const level = parseInt(e.code.slice(5), 10);
+      const res = toggleHeadingLevel(val, s, level);
+      applyTextEditResult(currentNode.id, res.text, res.selectionStart, res.selectionEnd);
     }
   };
 
@@ -872,8 +1027,17 @@ export function Editor() {
         <button
           key={key}
           type="button"
-          onClick={() => { if (targetDoc) selectNode(targetDoc); }}
-          title={targetDoc ? displayTitle(targetDoc, lang) : t(lang, 'Неразрешённая ссылка')}
+          onClick={() => { setHoverPreview(null); if (targetDoc) selectNode(targetDoc); }}
+          onMouseEnter={(e) => {
+            if (!targetDoc) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            setHoverPreview({
+              x: Math.max(12, Math.min(rect.left, window.innerWidth - 332)),
+              y: Math.min(rect.bottom + 8, window.innerHeight - 190),
+              doc: targetDoc,
+            });
+          }}
+          onMouseLeave={() => setHoverPreview(null)}
           className={`inline underline decoration-dotted underline-offset-2 px-0.5 rounded ${targetDoc ? 'text-accent dark:text-dark-accent hover:bg-accent/10 cursor-pointer' : 'text-ink-tertiary dark:text-dark-text-tertiary cursor-default'}`}
         >
           {tok.label}
@@ -920,6 +1084,24 @@ export function Editor() {
 
   const renderMarkdownBlockNode = (b: MarkdownBlock, bi: number): React.ReactNode => {
     if (b.type === 'hr') {
+      const orn = b.ornamentId ? findVectorAsset(b.ornamentId) : undefined;
+      if (orn) {
+        return (
+          <div
+            key={bi}
+            role="separator"
+            aria-label={t(lang, orn.label)}
+            className="my-6 flex justify-center text-ink-secondary/75 dark:text-dark-text-secondary/75"
+          >
+            <svg
+              viewBox={orn.viewBox}
+              className="w-48 h-7"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: orn.svgInner }}
+            />
+          </div>
+        );
+      }
       return <hr key={bi} className="my-5 border-border-light dark:border-dark-border w-24 mx-auto" />;
     }
     if (b.type === 'heading') {
@@ -1159,7 +1341,8 @@ export function Editor() {
     win.document.close();
   };
 
-  const isUniversalViewerNode = currentNode.kind === 'document' && (isBinaryMediaNode(currentNode) || isRawCodeOrDataNode(currentNode));
+  const isArtboardDoc = isArtboardNode(currentNode);
+  const isUniversalViewerNode = !isArtboardDoc && currentNode.kind === 'document' && (isBinaryMediaNode(currentNode) || isRawCodeOrDataNode(currentNode));
   const currentFileExt = getNodeFileExt(currentNode);
 
   return (
@@ -1202,7 +1385,11 @@ export function Editor() {
           })}
         </div>
       )}
-      {isUniversalViewerNode ? (
+      {isArtboardDoc ? (
+        <div className="flex-1 min-h-0">
+          <ArtboardEditor node={currentNode} />
+        </div>
+      ) : isUniversalViewerNode ? (
         <div className="flex-1 min-h-0">
           <UniversalFileViewer node={currentNode} />
         </div>
@@ -1227,22 +1414,40 @@ export function Editor() {
             {analysisCreative && (
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent mr-1">{t(lang, 'Творческий')}</span>
             )}
-            <button
-              onClick={() => {
-                const nextMode = previewMode === 'edit' ? 'split' : previewMode === 'split' ? 'read' : 'edit';
-                setPreviewMode(nextMode);
-                setPreviewOpen(nextMode !== 'edit');
-                setStyleHighlightOpen(false);
-                if (nextMode !== 'edit') setSplitDocId(null);
-              }}
-              className={`px-2 py-1.5 rounded-lg flex items-center gap-1 text-[11px] font-medium hover:bg-paper-elevated dark:hover:bg-dark-elevated ${previewOpen ? 'text-accent dark:text-dark-accent bg-accent/10' : ''}`}
-              title={t(lang, 'Режим просмотра: Редактор / Сплит / Чтение')}
+            <CrystalTabRail
+              activeKey={previewMode}
+              className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-paper-surface/80 dark:bg-dark-surface/80 border border-border-light/70 dark:border-dark-border/70 mr-1"
             >
-              <Eye className="w-4 h-4" />
-              <span className="hidden lg:inline">
-                {previewMode === 'edit' ? '' : previewMode === 'split' ? t(lang, 'Сплит') : t(lang, 'Чтение')}
-              </span>
-            </button>
+              {(
+                [
+                  { id: 'edit', label: t(lang, 'Редактор') },
+                  { id: 'split', label: t(lang, 'Сплит') },
+                  { id: 'read', label: t(lang, 'Чтение') },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  data-cg-item="true"
+                  data-cg-active={previewMode === m.id ? 'true' : undefined}
+                  onClick={() => {
+                    setPreviewMode(m.id);
+                    setPreviewOpen(m.id !== 'edit');
+                    setStyleHighlightOpen(false);
+                    if (m.id !== 'edit') setSplitDocId(null);
+                  }}
+                  className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors flex items-center gap-1 ${
+                    previewMode === m.id
+                      ? 'text-accent dark:text-dark-accent font-semibold'
+                      : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
+                  }`}
+                  title={t(lang, 'Режим просмотра: Редактор / Сплит / Чтение')}
+                >
+                  {m.id === 'read' && <Eye className="w-3.5 h-3.5" />}
+                  <span>{m.label}</span>
+                </button>
+              ))}
+            </CrystalTabRail>
             {currentNode.kind === 'document' && (
               <button
                 onClick={() => setOutlineOpen((v) => !v)}
@@ -1393,7 +1598,7 @@ export function Editor() {
             )}
           </div>
           {ambientOpen && (
-            <div ref={ambientRef} className="keth-popover keth-player-shell absolute right-4 top-12 z-40 p-3.5 bg-paper dark:bg-dark-bg">
+            <div ref={ambientRef} className="keth-popover keth-player-shell absolute right-4 top-12 z-40 p-3.5 bg-paper dark:bg-dark-bg max-h-[calc(100vh-96px)] overflow-y-auto custom-scrollbar">
               <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
             </div>
           )}
@@ -1944,6 +2149,33 @@ export function Editor() {
         </div>
       )}
         </>
+      )}
+      {hoverPreview && (
+        <div
+          style={{ left: hoverPreview.x, top: hoverPreview.y }}
+          className="keth-popover fixed z-[10055] w-80 max-w-[calc(100vw-24px)] p-3.5 rounded-xl border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg shadow-2xl pointer-events-none space-y-1.5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-accent dark:text-dark-accent truncate">
+              {displayTitle(hoverPreview.doc, lang)}
+            </span>
+            <span className="text-[10px] text-ink-tertiary tabular-nums shrink-0">
+              {countWords(hoverPreview.doc.content || '')} {t(lang, 'сл.')}
+            </span>
+          </div>
+          {hoverPreview.doc.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {hoverPreview.doc.tags.slice(0, 4).map((tg) => (
+                <span key={tg} className="px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent text-[10px]">
+                  #{tg}
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="text-[11px] text-ink-secondary dark:text-dark-text-secondary whitespace-pre-wrap line-clamp-5 leading-relaxed">
+            {(hoverPreview.doc.content || '').slice(0, 320) || t(lang, 'Пустой документ')}
+          </div>
+        </div>
       )}
     </div>
   );

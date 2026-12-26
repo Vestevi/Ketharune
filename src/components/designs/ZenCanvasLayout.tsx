@@ -1,15 +1,17 @@
 import {
-  Home, PanelLeft, PanelRight, FilePlus, Search, Command, Settings2,
+  PanelLeft, PanelRight, FilePlus, Save, Search, Command, Settings2,
   StickyNote, Headphones, Timer, Download, Maximize2, Sun, Moon, BookMarked,
   Keyboard, GraduationCap, Settings, AlignVerticalJustifyCenter,
   ArrowLeft, ArrowRight, Sparkles,
 } from 'lucide-react';
+import { CrystalTabRail } from '../CrystalTabRail';
 import { Binder } from '../Binder';
 import { Editor } from '../Editor';
 import { Inspector } from '../Inspector';
 import { AmbientSoundControls } from '../AmbientSoundPopover';
 import { switchViewSmooth } from '../../utils/prefetchViews';
 import { formatNumber, t } from '../../i18n';
+import { useStore } from '../../store/useStore';
 import { useStudioShell } from './useStudioShell';
 
 /**
@@ -20,6 +22,14 @@ import { useStudioShell } from './useStudioShell';
  */
 export function ZenCanvasLayout() {
   const s = useStudioShell();
+  const currentNode = useStore((st) => st.currentNode);
+  const hideFloatingPill =
+    s.view === 'editor' &&
+    Boolean(
+      currentNode &&
+        (currentNode.mediaKind === 'artboard' ||
+          currentNode.fileExt?.toLowerCase() === 'canvas'),
+    );
 
   if (s.focusMode) return <div className="focus-mode"><Editor /></div>;
   if (s.isMobile) return s.mobileLayout;
@@ -61,10 +71,10 @@ export function ZenCanvasLayout() {
       {/* Floating Top Pill Bar */}
       <header className="px-3 pt-2.5 pb-1 flex items-center justify-between gap-2 flex-shrink-0 no-select">
         {/* Left Floating Capsule */}
-        <div className="flex items-center gap-0.5 px-1.5 py-1 rounded-full nd-sheet shrink-0">
-          <button onClick={() => void s.closeProject()} title={t(s.lang, 'Выйти в главное меню')} className="p-1.5 rounded-full nd-hover">
-            <Home className="w-3.5 h-3.5" />
-          </button>
+        <div
+          data-tutorial="quick-controls"
+          className="keth-fluid-cluster flex items-center gap-0.5 px-1.5 py-1 rounded-full nd-sheet shrink-0"
+        >
           <button
             onClick={s.toggleSidebar}
             title={s.sidebarVisible ? t(s.lang, 'Скрыть левую панель') : t(s.lang, 'Показать левую панель')}
@@ -85,38 +95,58 @@ export function ZenCanvasLayout() {
           )}
           <button
             onClick={() => void s.saveProject()}
-            title={t(s.lang, 'Сохранить (Ctrl+S)')}
-            className="px-2 py-0.5 rounded-full text-[10px] font-medium flex items-center gap-1 nd-hover"
-            style={{ color: 'var(--nd-ink-2)' }}
+            title={s.isDirty ? t(s.lang, 'Сохранить (Ctrl+S)') : `${t(s.lang, 'Сохранено')} (Ctrl+S)`}
+            className={`relative p-1.5 rounded-full text-[10px] font-medium flex items-center gap-1.5 transition-colors ${
+              s.isDirty ? 'text-accent dark:text-dark-accent hover:bg-accent/10' : 'nd-hover'
+            }`}
+            style={s.isDirty ? undefined : { color: 'var(--nd-ink-2)' }}
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${s.isSaving ? 'bg-amber-400 animate-pulse' : s.isDirty ? 'bg-accent dark:bg-dark-accent' : 'bg-emerald-500'}`} />
-            {s.showBreadcrumbs && <span data-i18n-ignore className="max-w-[90px] truncate hidden 2xl:inline">{s.projectTitle || t(s.lang, 'Без названия')}</span>}
+            <Save className="w-3.5 h-3.5 shrink-0" />
+            <span
+              className={`absolute top-1 right-1 w-1.5 h-1.5 rounded-full ${
+                s.isSaving ? 'bg-amber-400 animate-pulse' : s.isDirty ? 'bg-amber-500' : 'bg-emerald-500'
+              }`}
+            />
+            {s.showBreadcrumbs && (
+              <span data-i18n-ignore className="max-w-[90px] truncate hidden 2xl:inline pr-1">
+                {s.projectTitle || t(s.lang, 'Без названия')}
+              </span>
+            )}
           </button>
         </div>
 
-        {/* Center: Floating Translucent View Pill Switcher */}
+        {/* Center: Single Sleek Floating View Pill Switcher (ZERO double borders!) */}
         <nav
           data-tutorial="view-nav"
-          className="flex items-center gap-0.5 px-1.5 py-1 rounded-full nd-sheet overflow-x-auto custom-scrollbar min-w-0"
+          className="flex items-center overflow-x-auto no-scrollbar min-w-0 max-w-full py-0.5"
         >
-          {s.visibleViews.map((v) => {
-            const Icon = v.icon;
-            const active = s.view === v.id;
-            return (
-              <button
-                key={v.id}
-                onClick={() => switchViewSmooth(v.id)}
-                title={t(s.lang, v.label)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-all ${
-                  active ? 'bg-accent text-white shadow-sm' : 'nd-hover'
-                }`}
-                style={active ? undefined : { color: 'var(--nd-ink-2)' }}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                {s.showViewLabels && <span className="hidden lg:inline">{t(s.lang, v.label)}</span>}
-              </button>
-            );
-          })}
+          <CrystalTabRail
+            activeKey={`${s.view}:${s.visibleViews.length}:${s.showViewLabels}`}
+            className="zen-pill-bar nd-sheet p-1 gap-0.5 rounded-full"
+          >
+            {s.visibleViews.map((v) => {
+              const Icon = v.icon;
+              const active = s.view === v.id;
+              return (
+                <button
+                  key={v.id}
+                  data-cg-item="true"
+                  data-cg-active={active ? 'true' : undefined}
+                  onClick={() => switchViewSmooth(v.id)}
+                  title={t(s.lang, v.label)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active ? 'text-accent dark:text-dark-accent font-semibold' : 'nd-hover'
+                  }`}
+                  style={active ? undefined : { color: 'var(--nd-ink-2)' }}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  {s.showViewLabels && (
+                    <span className={active ? 'inline' : 'hidden 2xl:inline'}>{t(s.lang, v.label)}</span>
+                  )}
+                </button>
+              );
+            })}
+          </CrystalTabRail>
         </nav>
 
         {/* Right Floating Capsule */}
@@ -196,8 +226,8 @@ export function ZenCanvasLayout() {
             {s.renderView()}
           </div>
 
-          {/* Floating Bottom-Right Zen Status Pill */}
-          {s.showStatusBar && (
+          {/* Floating Bottom-Right Zen Status Pill (hidden on interactive Artboard/Canvas studio views so it never overlaps studio controls) */}
+          {s.showStatusBar && !hideFloatingPill && (
             <div ref={s.goalRef} className="absolute bottom-3 right-4 z-30">
               <div
                 data-tutorial="statusbar"

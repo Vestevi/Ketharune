@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useStore } from '../../store/useStore';
 import type { FocusSession, StyleReport, ReadabilityMetrics } from '../../types';
-import { flattenDocuments, countWords, displayTitle } from '../../utils/nodes';
+import { flattenDocuments, countWords, displayTitle, extractNodeProseText, uid } from '../../utils/nodes';
 import { analyzeWritingPacing } from '../../utils/textMetrics';
+import { analyzeProjectContinuity } from '../../utils/continuityEngine';
 import { autoFixText } from '../../utils/autofix';
 import { downloadTextFile } from '../../utils/exportOutline';
 import { checkGrammar } from '../../utils/grammarEngine';
 import type { GrammarIssue } from '../../utils/grammarEngine';
-import { Wand2, Crosshair, Download, Check, EyeOff, BarChart3, Flame, Users } from 'lucide-react';
+import { Wand2, Crosshair, Download, Check, EyeOff, BarChart3, Flame, Users, ShieldCheck, AlertTriangle, Plus } from 'lucide-react';
 import { t, trBackend, formatNumber } from '../../i18n';
 
 function buildByteToCharMap(text: string): Int32Array {
@@ -106,6 +107,56 @@ export function AnalyticsView() {
   const jumpTo = useStore((s) => s.jumpTo);
   const lang = useStore((s) => s.language);
 
+  const continuity = useMemo(
+    () => (currentProject ? analyzeProjectContinuity(currentProject) : null),
+    [currentProject],
+  );
+
+  const addUncataloguedCharacter = (name: string) => {
+    if (!currentProject) return;
+    if (currentProject.characters.some((c) => c.name.toLowerCase() === name.toLowerCase())) return;
+    updateProject({
+      characters: [
+        ...currentProject.characters,
+        {
+          id: uid('char'),
+          name,
+          role: '',
+          pronouns: '',
+          goal: '',
+          need: '',
+          flaw: '',
+          fear: '',
+          arc: '',
+          appearance: '',
+          voice: '',
+          backstory: '',
+          relations: '',
+          notes: '',
+          color: '#d97706',
+        },
+      ],
+    });
+  };
+
+  const addUncataloguedPlace = (name: string) => {
+    if (!currentProject) return;
+    if (currentProject.places.some((p) => p.name.toLowerCase() === name.toLowerCase())) return;
+    updateProject({
+      places: [
+        ...currentProject.places,
+        {
+          id: uid('place'),
+          name,
+          atmosphere: '',
+          purpose: '',
+          description: '',
+          notes: '',
+        },
+      ],
+    });
+  };
+
   const [style, setStyle] = useState<StyleReport | null>(null);
   const [readability, setReadability] = useState<ReadabilityMetrics | null>(null);
   const [complexity, setComplexity] = useState<TextComplexity | null>(null);
@@ -160,17 +211,18 @@ export function AnalyticsView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scope, currentNode?.id, currentNode?.content, useGrammarEngine, analysisLanguage]);
 
+  const projectBinder = currentProject?.binder;
   const pacing = useMemo(() => {
     const MAX_PACING_CHARS = 250_000;
     let raw = '';
     if (scope === 'node') {
-      raw = (currentNode?.content || '').slice(0, MAX_PACING_CHARS);
-    } else if (currentProject) {
-      const docs = flattenDocuments(currentProject.binder);
+      raw = currentNode ? extractNodeProseText(currentNode).slice(0, MAX_PACING_CHARS) : '';
+    } else if (projectBinder) {
+      const docs = flattenDocuments(projectBinder);
       const parts: string[] = [];
       let total = 0;
       for (let i = 0; i < docs.length && total < MAX_PACING_CHARS; i++) {
-        const c = docs[i].content;
+        const c = extractNodeProseText(docs[i]);
         if (!c) continue;
         const take = c.slice(0, MAX_PACING_CHARS - total);
         parts.push(take);
@@ -179,14 +231,14 @@ export function AnalyticsView() {
       raw = parts.join('\n\n');
     }
     return analyzeWritingPacing(raw);
-  }, [scope, currentNode?.content, currentProject?.binder]);
+  }, [scope, currentNode, projectBinder]);
 
   const visualMetrics = useMemo(() => {
     const docs = currentProject ? flattenDocuments(currentProject.binder) : [];
     const chapterBars = docs.slice(0, 24).map((d) => ({
       id: d.id,
       title: displayTitle(d, lang) || t(lang, 'Без названия'),
-      words: countWords(d.content),
+      words: countWords(extractNodeProseText(d)),
       target: d.wordTarget || 0,
       doc: d,
     }));
@@ -194,7 +246,7 @@ export function AnalyticsView() {
 
     const entityCounts: Array<{ name: string; count: number; color: string }> = [];
     if (currentProject && docs.length <= 1500) {
-      const joinedLower = docs.map((d) => d.content).join('\n').toLowerCase();
+      const joinedLower = docs.map((d) => extractNodeProseText(d)).join('\n').toLowerCase();
       const entities = [
         ...currentProject.characters.map((c) => ({ name: c.name, color: c.color || '#d97706' })),
         ...currentProject.places.map((pl) => ({ name: pl.name, color: '#0891b2' })),
@@ -211,8 +263,8 @@ export function AnalyticsView() {
 
     const activeText =
       scope === 'node'
-        ? (currentNode?.content || '').slice(0, 250_000)
-        : docs.map((d) => d.content).join('\n').slice(0, 250_000);
+        ? (currentNode ? extractNodeProseText(currentNode).slice(0, 250_000) : '')
+        : docs.map((d) => extractNodeProseText(d)).join('\n').slice(0, 250_000);
     const buckets = [
       { label: '1–7', count: 0 },
       { label: '8–14', count: 0 },
@@ -248,7 +300,7 @@ export function AnalyticsView() {
     const maxHeat = Math.max(1, ...heatmap.map((h) => h.words));
 
     return { chapterBars, maxChapterWords, entityCounts: entityCounts.slice(0, 12), buckets, maxBucket, heatmap, maxHeat };
-  }, [currentProject, currentNode?.content, scope, sessions, lang]);
+  }, [currentProject, currentNode, scope, sessions, lang]);
 
   if (!currentProject) return null;
 
@@ -749,6 +801,178 @@ export function AnalyticsView() {
           </div>
         )}
       </div>
+
+      {/* Local Continuity & Story Canon Checker */}
+      {continuity && (
+        <div className="card mt-4 space-y-3" data-tutorial="continuity-checker">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-sm font-semibold flex items-center gap-2">
+              {continuity.issues.length > 0 ? (
+                <AlertTriangle className="w-4 h-4 text-amber-500" />
+              ) : (
+                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              )}
+              <span>{t(lang, 'Непрерывность и канон сюжета')}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className={`px-2 py-0.5 rounded-full font-medium ${continuity.issues.length > 0 ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'}`}>
+                {continuity.issues.length > 0
+                  ? `${t(lang, 'Противоречий')}: ${continuity.issues.length}`
+                  : t(lang, 'Противоречий не найдено')}
+              </span>
+              {continuity.uncatalogued.length > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-accent/12 text-accent dark:text-dark-accent">
+                  {t(lang, 'Новых имён')}: {continuity.uncatalogued.length}
+                </span>
+              )}
+              {continuity.unusedCanon.length > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-paper-elevated dark:bg-dark-elevated text-ink-secondary">
+                  {t(lang, 'Не упомянуто')}: {continuity.unusedCanon.length}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {continuity.issues.length > 0 && (
+            <div className="space-y-2.5">
+              {continuity.issues.map((iss) => (
+                <div key={iss.id} className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/[0.04] space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-amber-700 dark:text-amber-300">
+                      {iss.entity} · {t(lang, iss.attribute)}
+                    </span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 uppercase">
+                      {iss.kind === 'trait-conflict'
+                        ? t(lang, 'Внешность')
+                        : iss.kind === 'timeline-death'
+                          ? t(lang, 'Хронология')
+                          : t(lang, 'Написание')}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                    {[iss.first, iss.second].map((p, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        disabled={!p.docId}
+                        onClick={() => { if (p.docId) jumpTo(p.docId, p.offset, p.offset + p.length); }}
+                        className={`text-left p-2 rounded-md border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg space-y-1 transition-colors ${p.docId ? 'hover:border-accent cursor-pointer' : 'cursor-default opacity-85'}`}
+                      >
+                        <div className="flex items-center justify-between gap-1 text-[11px]">
+                          <span className="font-medium truncate">{t(lang, p.docTitle)}</span>
+                          <span className="px-1.5 py-0.5 rounded bg-accent/12 text-accent dark:text-dark-accent text-[10px] shrink-0">
+                            {p.value}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-ink-secondary dark:text-dark-text-secondary line-clamp-2 italic">
+                          «{p.quote}»
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {continuity.uncatalogued.length > 0 && (
+            <div className="space-y-1.5 pt-1 border-t border-border-light/70 dark:border-dark-border/70">
+              <div className="text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">
+                {t(lang, 'Частые имена в тексте (нет в «Исследованиях»)')}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {continuity.uncatalogued.slice(0, 10).map((u) => (
+                  <div
+                    key={u.name}
+                    className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => jumpTo(u.sampleDocId, u.sampleOffset, u.sampleOffset + u.name.length)}
+                      className="font-medium hover:text-accent"
+                      title={`${u.sampleDocTitle} (${u.count}×)`}
+                    >
+                      {u.name} <span className="text-[10px] text-ink-tertiary">×{u.count}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => addUncataloguedCharacter(u.name)}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-accent/12 text-accent dark:text-dark-accent hover:bg-accent/20 inline-flex items-center gap-0.5"
+                      title={t(lang, 'Добавить как персонажа')}
+                    >
+                      <Plus className="w-2.5 h-2.5" /> {t(lang, 'Персонаж')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => addUncataloguedPlace(u.name)}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/15 text-ink-secondary inline-flex items-center gap-0.5"
+                      title={t(lang, 'Добавить как локацию')}
+                    >
+                      <Plus className="w-2.5 h-2.5" /> {t(lang, 'Локация')}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {continuity.presence.length > 0 && (
+            <div className="space-y-1.5 pt-1 border-t border-border-light/70 dark:border-dark-border/70">
+              <div className="text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">
+                {t(lang, 'Матрица присутствия в главах')}
+              </div>
+              <div className="space-y-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-1">
+                {continuity.presence.slice(0, 12).map((ent) => (
+                  <div
+                    key={`${ent.kind}:${ent.id}`}
+                    className="flex flex-wrap items-center gap-1.5 text-xs py-1 border-b border-border-light/50 dark:border-dark-border/50 last:border-0"
+                  >
+                    <span className="inline-flex items-center gap-1.5 w-36 shrink-0 truncate font-medium">
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ent.color }} />
+                      <span className="truncate">{ent.name}</span>
+                      <span className="text-[10px] text-ink-tertiary tabular-nums">({ent.totalMentions})</span>
+                    </span>
+                    <div className="flex flex-wrap gap-1 flex-1 min-w-0">
+                      {ent.docMentions.slice(0, 10).map((dm) => (
+                        <button
+                          key={dm.docId}
+                          type="button"
+                          onClick={() => jumpTo(dm.docId, 0, 0)}
+                          title={`${dm.docTitle}: ${dm.count}×`}
+                          className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/15 hover:text-accent dark:hover:text-dark-accent text-[10px] transition-colors truncate max-w-[140px]"
+                        >
+                          {dm.docTitle} <span className="opacity-70 tabular-nums">×{dm.count}</span>
+                        </button>
+                      ))}
+                      {ent.docMentions.length > 10 && (
+                        <span className="text-[10px] text-ink-tertiary px-1">+{ent.docMentions.length - 10}</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {continuity.unusedCanon.length > 0 && (
+            <div className="space-y-1 pt-1 border-t border-border-light/70 dark:border-dark-border/70">
+              <div className="text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">
+                {t(lang, 'Карточки «Исследований» без упоминаний в рукописи')}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {continuity.unusedCanon.slice(0, 14).map((u) => (
+                  <span
+                    key={`${u.kind}:${u.id}`}
+                    className="text-[11px] px-2 py-0.5 rounded-full bg-paper-elevated dark:bg-dark-elevated text-ink-secondary"
+                  >
+                    {u.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Filterable Style Issues with Dismiss */}
       {style && style.issues.length > 0 && (() => {

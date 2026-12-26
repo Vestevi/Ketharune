@@ -11,6 +11,7 @@ export interface SimEdge {
 export interface ForceOptions {
   repulsion: number;
   linkLength: number;
+  linkStrength?: number;
   gravity: number;
   centerX: number;
   centerY: number;
@@ -141,10 +142,13 @@ export class BarnesHutTree {
           dy = Math.sin(angle);
           d2 = 1;
         }
-        const invD = 1 / Math.sqrt(d2);
-        const f = (repulsion * node.mass) / d2;
-        fx[idx] += dx * invD * f;
-        fy[idx] += dy * invD * f;
+        const dist = Math.sqrt(d2);
+        const invD = 1 / dist;
+        // Softened Coulomb repulsion + short-range collision push so nodes never stick or explode
+        const f = (repulsion * node.mass) / (d2 + 80);
+        const collide = dist < 28 ? ((28 - dist) / 28) * 18 : 0;
+        fx[idx] += dx * invD * (f + collide);
+        fy[idx] += dy * invD * (f + collide);
         continue;
       }
 
@@ -152,7 +156,7 @@ export class BarnesHutTree {
       if ((width * width) < thetaSq * d2) {
         if (d2 < 0.01) d2 = 1;
         const invD = 1 / Math.sqrt(d2);
-        const f = (repulsion * node.mass) / d2;
+        const f = (repulsion * node.mass) / (d2 + 80);
         fx[idx] += dx * invD * f;
         fy[idx] += dy * invD * f;
       } else {
@@ -203,7 +207,16 @@ export function stepForceSimulation(
     tree.applyRepulsion(i, xs[i], ys[i], opts.repulsion, theta, fx, fy);
   }
 
-  // Edge springs
+  // Degree-weighted edge springs matching graphWorker
+  const degree = new Uint32Array(n);
+  for (let i = 0; i < edges.length; i++) {
+    const si = indexOf.get(edges[i].source);
+    const ti = indexOf.get(edges[i].target);
+    if (si === undefined || ti === undefined || si === ti) continue;
+    degree[si]++;
+    degree[ti]++;
+  }
+  const strength = Math.max(0.05, Math.min(1.5, opts.linkStrength ?? 0.35));
   for (let i = 0; i < edges.length; i++) {
     const e = edges[i];
     const si = indexOf.get(e.source);
@@ -212,7 +225,9 @@ export function stepForceSimulation(
     const dx = xs[ti] - xs[si];
     const dy = ys[ti] - ys[si];
     const d = Math.hypot(dx, dy) || 0.01;
-    const force = (d - opts.linkLength) * 0.02;
+    const minDeg = Math.max(1, Math.min(degree[si], degree[ti]));
+    const weight = 1 / Math.sqrt(minDeg);
+    const force = (d - opts.linkLength) * 0.08 * strength * weight;
     const sfx = (dx / d) * force;
     const sfy = (dy / d) * force;
     if (!fixed[si]) {

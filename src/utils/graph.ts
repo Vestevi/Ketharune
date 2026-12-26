@@ -1,5 +1,6 @@
 import type { Node } from '../types';
 import { t, type Language } from '../i18n.ts';
+import { extractCanvasGraphLinks } from './canvasModel.ts';
 
 export type GKind = 'doc' | 'tag' | 'ghost' | 'folder';
 
@@ -38,8 +39,44 @@ export interface BuildOptions {
   includeNesting?: boolean;
 }
 
-const LINK_RE = /\[\[([^\]]+)\]\]/g;
+const LINK_RE = /!?\[\[([^\]]+)\]\]/g;
+const MD_LINK_RE = /!?\[[^\]]*\]\(([^)]+)\)/g;
 const TAG_RE = /(^|[\s(])#([^\s#.,;:!?()[\]{}]+)/g;
+
+export function extractMarkdownLinks(content: string): string[] {
+  const out: string[] = [];
+  if (!content || content.indexOf('](') === -1) return out;
+  let m: RegExpExecArray | null;
+  MD_LINK_RE.lastIndex = 0;
+  while ((m = MD_LINK_RE.exec(content))) {
+    let raw = m[1].trim().replace(/^<|>$/g, '');
+    if (!raw || raw.startsWith('#') || /^(https?:|mailto:|tel:|data:|file:)/i.test(raw)) continue;
+    raw = raw.split('#')[0].split('?')[0].trim();
+    try { raw = decodeURIComponent(raw); } catch { /* keep raw */ }
+    if (raw) out.push(raw);
+  }
+  return out;
+}
+
+function normVaultPath(s: string): string {
+  return normalizeTitle(s.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\s*\/\s*/g, '/'));
+}
+
+function extractNoteAliases(notes?: string): string[] {
+  if (!notes) return [];
+  const out: string[] = [];
+  const lines = notes.split(/\r?\n/);
+  for (const line of lines) {
+    const m = line.match(/^\s*aliases\s*:\s*(.+)$/i);
+    if (!m) continue;
+    const raw = m[1].trim().replace(/^\[|\]$/g, '');
+    for (const part of raw.split(',')) {
+      const cleaned = part.trim().replace(/^["']|["']$/g, '');
+      if (cleaned) out.push(cleaned);
+    }
+  }
+  return out;
+}
 
 export function normalizeTitle(s: string): string {
   return s.replace(/\u200B/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -142,7 +179,11 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
       tags = Array.from(new Set([...node.tags, ...inlineTags]));
     }
     const rawExt = (node.fileExt || '').trim().replace(/^\.+/, '').toLowerCase();
-    const displayBase = node.title || 'Без названия';
+    const rawBase = node.title || 'Без названия';
+    const displayBase =
+      rawExt === 'canvas' && !rawBase.toLowerCase().endsWith('.canvas')
+        ? `${rawBase}.canvas`
+        : rawBase;
     const gn: GNode = {
       id: node.id,
       title: displayBase,
@@ -159,7 +200,7 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
     };
     pushNode(gn);
     const registerTitleKey = (rawKey: string) => {
-      const k = normalizeTitle(rawKey);
+      const k = normVaultPath(rawKey);
       if (!k) return;
       let bucket = titleMap.get(k);
       if (!bucket) {
@@ -168,16 +209,44 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
       }
       if (!bucket.includes(node.id)) bucket.push(node.id);
     };
+    const relFolder = folder ? folder.replace(/\s*\/\s*/g, '/') : '';
+    const stemBase = rawExt && rawBase.toLowerCase().endsWith(`.${rawExt}`)
+      ? rawBase.slice(0, rawBase.length - rawExt.length - 1)
+      : rawBase;
     registerTitleKey(gn.title);
+    registerTitleKey(rawBase);
+    registerTitleKey(stemBase);
     if (rawExt) {
-      const lower = gn.title.toLowerCase();
-      if (!lower.endsWith(`.${rawExt}`)) {
-        registerTitleKey(`${gn.title}.${rawExt}`);
-      } else {
-        registerTitleKey(gn.title.slice(0, gn.title.length - rawExt.length - 1));
-      }
+      registerTitleKey(`${stemBase}.${rawExt}`);
     }
+    if (relFolder) {
+      registerTitleKey(`${relFolder}/${stemBase}`);
+      registerTitleKey(`${relFolder}/${rawBase}`);
+      if (rawExt) registerTitleKey(`${relFolder}/${stemBase}.${rawExt}`);
+    }
+    const aliases = extractNoteAliases(node.notes);
+    for (const alias of aliases) registerTitleKey(alias);
   }
+
+  const resolveTargetIds = (rawTarget: string): string[] | undefined => {
+    let cleaned = rawTarget.replace(/\\/g, '/').replace(/^\.\//, '').split('#')[0].split('^')[0].trim();
+    try { cleaned = decodeURIComponent(cleaned); } catch { /* keep raw */ }
+    if (!cleaned) return undefined;
+    const normFull = normVaultPath(cleaned);
+    const hitFull = titleMap.get(normFull);
+    if (hitFull && hitFull.length) return hitFull;
+    const noExtFull = normFull.replace(/\.(md|markdown|txt|canvas)$/i, '');
+    const hitNoExtFull = titleMap.get(noExtFull);
+    if (hitNoExtFull && hitNoExtFull.length) return hitNoExtFull;
+    const baseName = cleaned.split('/').pop() || cleaned;
+    const normBase = normVaultPath(baseName);
+    const hitBase = titleMap.get(normBase);
+    if (hitBase && hitBase.length) return hitBase;
+    const noExtBase = normBase.replace(/\.(md|markdown|txt|canvas)$/i, '');
+    const hitNoExtBase = titleMap.get(noExtBase);
+    if (hitNoExtBase && hitNoExtBase.length) return hitNoExtBase;
+    return undefined;
+  };
 
   const edgeSeen = new Set<string>();
   const addEdge = (source: string, target: string, kind: 'link' | 'tag' | 'folder' | 'nest') => {
@@ -197,21 +266,43 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
     if (includeNesting && parentDoc) addEdge(node.id, parentDoc, 'nest');
     else if (includeFolders && folderId) addEdge(node.id, folderId, 'folder');
     const gn = byId.get(node.id)!;
-    if (node.content && node.content.indexOf('[[') !== -1) {
-      const links = extractLinks(node.content);
-      for (let li = 0; li < links.length; li++) {
-        const target = links[li];
-        const normTarget = normalizeTitle(target);
-        const ids = titleMap.get(normTarget) || (normTarget.endsWith('.md') ? titleMap.get(normTarget.slice(0, -3)) : undefined);
-        if (ids && ids.length) {
-          for (let j = 0; j < ids.length; j++) addEdge(node.id, ids[j], 'link');
-        } else if (opts.includeGhosts) {
-          const gid = `ghost:${normTarget}`;
-          if (!byId.has(gid)) {
-            pushNode({ id: gid, title: target, kind: 'ghost', tags: [], folder: '', degree: 0, x: 0, y: 0 });
-          }
-          addEdge(node.id, gid, 'link');
+    const linkTarget = (target: string, allowGhost = opts.includeGhosts) => {
+      const normTarget = normVaultPath(target);
+      const ids = resolveTargetIds(target);
+      if (ids && ids.length) {
+        for (let j = 0; j < ids.length; j++) addEdge(node.id, ids[j], 'link');
+      } else if (allowGhost && normTarget) {
+        const gid = `ghost:${normTarget}`;
+        if (!byId.has(gid)) {
+          pushNode({ id: gid, title: target.split('/').pop() || target, kind: 'ghost', tags: [], folder: '', degree: 0, x: 0, y: 0 });
         }
+        addEdge(node.id, gid, 'link');
+      }
+    };
+    const nodeExt = (node.fileExt || '').trim().replace(/^\.+/, '').toLowerCase();
+    if (nodeExt === 'canvas' && node.content) {
+      const canvasLinks = extractCanvasGraphLinks(node.content);
+      for (const fRef of canvasLinks.fileRefs) {
+        linkTarget(fRef, opts.includeGhosts);
+      }
+      for (const [srcFile, dstFile] of canvasLinks.filePairs) {
+        const sIds = resolveTargetIds(srcFile);
+        const dIds = resolveTargetIds(dstFile);
+        if (sIds && dIds) {
+          for (const sid of sIds) for (const did of dIds) addEdge(sid, did, 'link');
+        }
+      }
+      for (const wl of canvasLinks.textWikilinks) {
+        linkTarget(wl, opts.includeGhosts);
+      }
+    } else {
+      if (node.content && node.content.indexOf('[[') !== -1) {
+        const links = extractLinks(node.content);
+        for (let li = 0; li < links.length; li++) linkTarget(links[li], opts.includeGhosts);
+      }
+      if (node.content && node.content.indexOf('](') !== -1) {
+        const mdLinks = extractMarkdownLinks(node.content);
+        for (let li = 0; li < mdLinks.length; li++) linkTarget(mdLinks[li], false);
       }
     }
     if (opts.includeTags && gn.tags.length > 0) {
@@ -939,7 +1030,7 @@ export function computeLayoutWithMeta(
     }
     let bestX = cx;
     let bestY = cy;
-    let step = r + 140;
+    const step = r + 140;
     let found = false;
     for (let k = 0; k < 280; k++) {
       const a = k * GOLDEN_ANGLE + ci * 0.5;

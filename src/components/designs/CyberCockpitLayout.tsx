@@ -1,5 +1,5 @@
 import {
-  ChevronLeft, ArrowLeft, ArrowRight, PanelLeft, PanelRight, FilePlus, FolderPlus,
+  ArrowLeft, ArrowRight, PanelLeft, PanelRight, FilePlus, FolderPlus,
   Search, Settings2, StickyNote, Headphones, Timer, Download, Maximize2,
   Sun, Moon, BookMarked, Keyboard, GraduationCap, Settings, Sparkles,
   AlignVerticalJustifyCenter, Target, Terminal, ChevronRight,
@@ -12,6 +12,7 @@ import { AmbientSoundControls } from '../AmbientSoundPopover';
 import { displayTitleStr } from '../../utils/nodes';
 import { switchViewSmooth } from '../../utils/prefetchViews';
 import { formatNumber, t } from '../../i18n';
+import { CrystalTabRail } from '../CrystalTabRail';
 import { useStudioShell } from './useStudioShell';
 
 /**
@@ -68,12 +69,11 @@ export function CyberCockpitLayout() {
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {/* Pro IDE Monospace Telemetry Header */}
         <header className="h-10 px-2.5 border-b nd-border flex items-center justify-between gap-2 flex-shrink-0 no-select" style={{ backgroundColor: 'var(--nd-surface)' }}>
-          {/* Left: Home, Binder, Breadcrumb, Save LED */}
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
-            <button onClick={() => void s.closeProject()} title={t(s.lang, 'Выйти в главное меню')} className="flex items-center gap-1.5 px-2 py-1 rounded nd-hover shrink-0">
-              <ChevronLeft className="w-3.5 h-3.5 text-accent dark:text-dark-accent" />
-              <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" />
-            </button>
+          {/* Left: Brand, Binder, Breadcrumb, Save LED */}
+          <div data-tutorial="quick-controls" className="flex items-center gap-1.5 min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 px-1.5 py-1 rounded shrink-0 select-none">
+              <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" draggable={false} />
+            </div>
 
             <button
               onClick={s.toggleSidebar}
@@ -149,7 +149,7 @@ export function CyberCockpitLayout() {
           </div>
 
           {/* Right: Cockpit Tool Cluster */}
-          <div className="flex items-center gap-1 flex-shrink-0">
+          <div className="keth-fluid-cluster flex items-center gap-1 flex-shrink-0">
             {s.showQuickActions && (
               <>
                 <button onClick={s.createDoc} title={t(s.lang, 'Новый документ')} className="p-1.5 rounded text-accent dark:text-dark-accent hover:bg-accent/15">
@@ -256,7 +256,7 @@ export function CyberCockpitLayout() {
               >
                 <AlignVerticalJustifyCenter className="w-3 h-3" />
               </button>
-              <span className="text-[10px]">KETHARUNE//1.1</span>
+              <span className="text-[10px]">KETHARUNE//0.2.0</span>
             </div>
 
             {s.goalPopover}
@@ -270,30 +270,34 @@ export function CyberCockpitLayout() {
         className="w-12 border-l nd-border flex-shrink-0 flex flex-col items-center justify-between py-2 select-none"
         style={{ backgroundColor: 'var(--nd-surface)' }}
       >
-        <div className="flex flex-col items-center gap-1 overflow-y-auto custom-scrollbar w-full px-1">
-          {s.visibleViews.map((v, idx) => {
-            const Icon = v.icon;
-            const active = s.view === v.id;
-            const prevGroup = idx > 0 ? s.visibleViews[idx - 1].group : v.group;
-            return (
-              <div key={v.id} className="w-full flex flex-col items-center">
-                {idx > 0 && prevGroup !== v.group && (
-                  <div className="w-5 h-px my-1" style={{ backgroundColor: 'var(--nd-border)' }} />
-                )}
-                <button
-                  onClick={() => switchViewSmooth(v.id)}
-                  title={t(s.lang, v.label)}
-                  className={`relative w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
-                    active ? 'bg-accent/15 text-accent dark:text-dark-accent cyber-glow' : 'nd-hover'
-                  }`}
-                  style={active ? undefined : { color: 'var(--nd-ink-2)' }}
-                >
-                  {active && <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-l-full bg-accent dark:bg-dark-accent" />}
-                  <Icon className="w-4 h-4" />
-                </button>
-              </div>
-            );
-          })}
+        <div className="flex-1 overflow-y-auto custom-scrollbar w-full px-1">
+          <CrystalTabRail seamless activeKey={`${s.view}:${s.visibleViews.length}`} className="flex-col items-center gap-1 w-full">
+            {s.visibleViews.map((v, idx) => {
+              const Icon = v.icon;
+              const active = s.view === v.id;
+              const prevGroup = idx > 0 ? s.visibleViews[idx - 1].group : v.group;
+              return (
+                <div key={v.id} className="w-full flex flex-col items-center">
+                  {idx > 0 && prevGroup !== v.group && (
+                    <div className="w-5 h-px my-1" style={{ backgroundColor: 'var(--nd-border)' }} />
+                  )}
+                  <button
+                    data-cg-item="true"
+                    data-cg-active={active ? 'true' : undefined}
+                    onClick={() => switchViewSmooth(v.id)}
+                    title={t(s.lang, v.label)}
+                    className={`keth-fluid-btn relative w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
+                      active ? 'bg-accent/15 text-accent dark:text-dark-accent cyber-glow' : 'nd-hover'
+                    }`}
+                    style={active ? undefined : { color: 'var(--nd-ink-2)' }}
+                  >
+                    {active && <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-l-full bg-accent dark:bg-dark-accent" />}
+                    <Icon className="w-4 h-4" />
+                  </button>
+                </div>
+              );
+            })}
+          </CrystalTabRail>
         </div>
 
         {/* Bottom Right Rail Utilities */}

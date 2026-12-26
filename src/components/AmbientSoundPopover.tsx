@@ -46,7 +46,9 @@ import {
 import {
   musicPlayer,
   formatTrackTime,
+  EQ_BAND_LABELS,
   EQ_PRESETS,
+  PLAYBACK_RATES,
   SLEEP_TIMER_OPTIONS,
   type EqPreset,
   type MusicPlayerState,
@@ -64,9 +66,70 @@ const CHANNELS: Array<{ id: AmbientChannelId; label: string; icon: React.Element
   { id: 'brown', label: 'Глубокий фокус-шум', icon: Waves },
 ];
 
-const RATES = [0.75, 1, 1.25, 1.5];
+const RATES: readonly number[] = PLAYBACK_RATES;
 const EQ_DELAYS = [0, 0.18, 0.36, 0.12, 0.28, 0.08, 0.42];
 const EQ_HEIGHTS = [0.65, 1, 0.78, 0.92, 0.55, 0.85, 0.6];
+
+function LiveSpectrumCanvas({ playing }: { playing: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const bars = 20;
+    const freqBuf = new Uint8Array(new ArrayBuffer(32));
+    const smooth = new Float32Array(bars);
+    let raf = 0;
+
+    const paint = (ts: number) => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const hasLive = playing ? musicPlayer.getFrequencyData(freqBuf) : false;
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d97706';
+      ctx.fillStyle = accent;
+
+      const gap = 3;
+      const bw = Math.max(2, (w - gap * (bars - 1)) / bars);
+      for (let i = 0; i < bars; i++) {
+        let target = 0.08;
+        if (playing) {
+          if (hasLive) {
+            const raw = freqBuf[Math.min(freqBuf.length - 1, i)] / 255;
+            target = Math.max(0.12, raw);
+          } else {
+            const wave = Math.sin(ts * 0.006 + i * 0.65) * 0.35 + Math.cos(ts * 0.0035 - i * 0.4) * 0.25 + 0.5;
+            target = Math.max(0.12, Math.min(0.95, wave));
+          }
+        }
+        smooth[i] += (target - smooth[i]) * (playing ? 0.28 : 0.2);
+        const bh = Math.max(2, smooth[i] * h);
+        ctx.globalAlpha = playing ? 0.45 + smooth[i] * 0.55 : 0.22;
+        ctx.fillRect(i * (bw + gap), h - bh, bw, bh);
+      }
+      ctx.globalAlpha = 1;
+      if (playing) raf = requestAnimationFrame(paint);
+    };
+
+    paint(performance.now());
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [playing]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={280}
+      height={26}
+      className="w-full h-[22px] block rounded"
+      aria-hidden="true"
+    />
+  );
+}
 
 export function useAmbientState(): AmbientState {
   const [state, setState] = useState<AmbientState>(() => ambientAudio.getState());
@@ -215,9 +278,12 @@ export function AmbientSoundControls({
   const music = useMusicPlayerState();
 
   const [tab, setTab] = useState<'player' | 'ambient'>('player');
-  const [showList, setShowList] = useState(false);
+  const [showList, setShowList] = useState(true);
+  const [showQueue, setShowQueue] = useState(false);
   const [showAudioTools, setShowAudioTools] = useState(false);
   const [showRemaining, setShowRemaining] = useState(false);
+  const [seekDraft, setSeekDraft] = useState<number | null>(null);
+  const [sortBy, setSortBy] = useState<'order' | 'title' | 'duration'>('order');
   const [trackQuery, setTrackQuery] = useState('');
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -227,6 +293,8 @@ export function AmbientSoundControls({
   const [newPlaylistName, setNewPlaylistName] = useState('');
   const [playlistMenuTrackId, setPlaylistMenuTrackId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const trackListRef = useRef<HTMLDivElement>(null);
+  const activeRowRef = useRef<HTMLDivElement>(null);
 
   const anyAmbientOn = Object.values(ambient.volumes).some((v) => v > 0.01);
   const lofiTracks = useMemo(() => musicPlayer.getTracks('lofi'), []);
@@ -242,10 +310,35 @@ export function AmbientSoundControls({
 
   const filteredTracks = useMemo(() => {
     const q = trackQuery.trim().toLowerCase();
-    return activeTracks
+    const list = activeTracks
       .map((tr, originalIdx) => ({ tr, originalIdx }))
       .filter(({ tr }) => !q || tr.title.toLowerCase().includes(q) || tr.artist.toLowerCase().includes(q));
-  }, [activeTracks, trackQuery]);
+    if (sortBy === 'title') {
+      list.sort((a, b) => a.tr.title.localeCompare(b.tr.title));
+    } else if (sortBy === 'duration') {
+      list.sort((a, b) => (a.tr.duration || 0) - (b.tr.duration || 0));
+    }
+    return list;
+  }, [activeTracks, trackQuery, sortBy]);
+
+  const totalPlaylistSec = useMemo(
+    () => activeTracks.reduce((sum, tr) => sum + (tr.duration || 0), 0),
+    [activeTracks],
+  );
+
+  const queuedTracks = useMemo(() => {
+    const map = new Map(musicPlayer.getAllTracksMap());
+    for (const ct of music.customTracks) {
+      map.set(ct.id, ct);
+    }
+    return music.upNextIds
+      .map((id) => map.get(id))
+      .filter((tr): tr is NonNullable<typeof tr> => Boolean(tr));
+  }, [music.upNextIds, music.customTracks]);
+
+  const scrollToActiveTrack = () => {
+    activeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
 
   const handleUploadFiles = async (files: FileList | File[] | null) => {
     if (!files || files.length === 0) return;
@@ -290,15 +383,18 @@ export function AmbientSoundControls({
   };
 
   const safeDuration = music.duration > 0 ? music.duration : currentTrack?.duration || 0;
-  const progressPct = safeDuration > 0 ? Math.min(100, (music.currentTime / safeDuration) * 100) : 0;
-  const remainingSec = Math.max(0, safeDuration - music.currentTime);
+  const shownTime = seekDraft !== null ? seekDraft : music.currentTime;
+  const progressPct = safeDuration > 0 ? Math.min(100, (shownTime / safeDuration) * 100) : 0;
+  const remainingSec = Math.max(0, safeDuration - shownTime);
 
   const cycleRate = () => {
-    const next = RATES[(RATES.indexOf(music.playbackRate) + 1) % RATES.length];
+    const idx = RATES.indexOf(music.playbackRate);
+    const next = RATES[(idx >= 0 ? idx + 1 : 2) % RATES.length];
     musicPlayer.setPlaybackRate(next);
   };
 
-  const activeEqDef = EQ_PRESETS.find((e) => e.id === music.eqPreset) || EQ_PRESETS[0];
+  const activeEqDef = EQ_PRESETS.find((e) => e.id === music.eqPreset);
+  const activeEqLabel = activeEqDef ? t(lang, activeEqDef.label) : t(lang, 'Свой');
 
   const repeatTitle =
     music.repeat === 'one'
@@ -394,15 +490,16 @@ export function AmbientSoundControls({
     </div>
   );
 
-  // Collapsible EQ + Sleep Timer panel
+  // Collapsible 5-Band EQ + A-B Loop + Sleep Timer panel
   const renderAudioToolsDrawer = () => {
     if (!showAudioTools) return null;
     return (
-      <div className={`p-2.5 space-y-2 border border-border-light/70 dark:border-dark-border/70 bg-paper-surface/70 dark:bg-dark-surface/70 ${cardRadius}`}>
-        <div className="space-y-1">
+      <div className={`p-2.5 space-y-2.5 border border-border-light/70 dark:border-dark-border/70 bg-paper-surface/70 dark:bg-dark-surface/70 ${cardRadius}`}>
+        {/* 5-Band Graphic Equalizer */}
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-ink-tertiary font-medium">
             <span>{t(lang, 'Эквалайзер')}</span>
-            <span className="text-accent dark:text-dark-accent">{t(lang, activeEqDef.label)}</span>
+            <span className="text-accent dark:text-dark-accent">{activeEqLabel}</span>
           </div>
           <div className="flex flex-wrap gap-1">
             {EQ_PRESETS.map((eq) => {
@@ -422,7 +519,77 @@ export function AmbientSoundControls({
               );
             })}
           </div>
+          <div className="space-y-1.5 pt-1.5">
+            {EQ_BAND_LABELS.map((freqLbl, bIdx) => {
+              const db = music.eqBands[bIdx] ?? 0;
+              return (
+                <div key={freqLbl} className="flex items-center gap-2">
+                  <span className="w-9 text-[10px] font-mono text-ink-secondary shrink-0 text-right">{freqLbl} Hz</span>
+                  <input
+                    type="range"
+                    min={-12}
+                    max={12}
+                    step={0.5}
+                    value={db}
+                    onChange={(e) => musicPlayer.setEqBand(bIdx, parseFloat(e.target.value))}
+                    className="flex-1 h-1.5 accent-accent dark:accent-dark-accent cursor-pointer"
+                    aria-label={`${freqLbl} Hz`}
+                  />
+                  <span className="w-10 text-[10px] tabular-nums text-ink-tertiary shrink-0 text-right">
+                    {db > 0 ? `+${db}` : db} dB
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        {/* A-B Section Loop */}
+        <div className="space-y-1 pt-1.5 border-t border-border-light/60 dark:border-dark-border/60">
+          <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-ink-tertiary font-medium">
+            <span>{t(lang, 'Повтор отрезка A–B')}</span>
+            {(music.loopA !== null || music.loopB !== null) && (
+              <span className="text-accent dark:text-dark-accent tabular-nums">
+                {music.loopA !== null ? formatTrackTime(music.loopA) : '--'} → {music.loopB !== null ? formatTrackTime(music.loopB) : '--'}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => musicPlayer.setLoopA()}
+              className={`px-2 py-0.5 text-[10px] font-semibold border transition-colors ${btnRadius} ${
+                music.loopA !== null
+                  ? 'bg-accent text-white border-accent dark:bg-dark-accent dark:text-dark-bg'
+                  : 'border-border-light dark:border-dark-border text-ink-secondary hover:border-accent/50'
+              }`}
+            >
+              A {music.loopA !== null ? `(${formatTrackTime(music.loopA)})` : ''}
+            </button>
+            <button
+              type="button"
+              onClick={() => musicPlayer.setLoopB()}
+              className={`px-2 py-0.5 text-[10px] font-semibold border transition-colors ${btnRadius} ${
+                music.loopB !== null
+                  ? 'bg-accent text-white border-accent dark:bg-dark-accent dark:text-dark-bg'
+                  : 'border-border-light dark:border-dark-border text-ink-secondary hover:border-accent/50'
+              }`}
+            >
+              B {music.loopB !== null ? `(${formatTrackTime(music.loopB)})` : ''}
+            </button>
+            {(music.loopA !== null || music.loopB !== null) && (
+              <button
+                type="button"
+                onClick={() => musicPlayer.clearABLoop()}
+                className={`px-2 py-0.5 text-[10px] text-rose-500 hover:bg-rose-500/10 ${btnRadius}`}
+              >
+                {t(lang, 'Сброс')}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Sleep Timer */}
         <div className="space-y-1 pt-1.5 border-t border-border-light/60 dark:border-dark-border/60">
           <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-ink-tertiary font-medium">
             <span className="flex items-center gap-1">
@@ -453,32 +620,65 @@ export function AmbientSoundControls({
     );
   };
 
-  // Shared seek bar with clickable remaining/total time
-  const renderSeekBar = (timeClass = 'text-[10px] tabular-nums text-ink-tertiary') => (
-    <div className="space-y-1">
-      <input
-        type="range"
-        min={0}
-        max={safeDuration || 1}
-        step={0.5}
-        value={Math.min(music.currentTime, safeDuration || 1)}
-        onChange={(e) => musicPlayer.seek(parseFloat(e.target.value))}
-        className="w-full h-1.5 accent-accent dark:accent-dark-accent cursor-pointer"
-        aria-label={t(lang, 'Перемотка')}
-      />
-      <div className={`flex items-center justify-between ${timeClass}`}>
-        <span>{formatTrackTime(music.currentTime)}</span>
-        <button
-          type="button"
-          onClick={() => setShowRemaining((v) => !v)}
-          className="hover:text-ink dark:hover:text-dark-text transition-colors tabular-nums"
-          title={t(lang, 'Переключить оставшееся / общее время')}
-        >
-          {showRemaining ? `-${formatTrackTime(remainingSec)}` : formatTrackTime(safeDuration)}
-        </button>
+  // Shared drag-safe seek bar with clickable track, A-B loop indicator, and remaining/total toggle
+  const renderSeekBar = (timeClass = 'text-[10px] tabular-nums text-ink-tertiary') => {
+    const loopLeftPct = safeDuration > 0 && music.loopA !== null ? Math.min(100, (music.loopA / safeDuration) * 100) : null;
+    const loopRightPct = safeDuration > 0 && music.loopB !== null ? Math.min(100, (music.loopB / safeDuration) * 100) : null;
+    return (
+      <div className="space-y-1">
+        <div className="relative flex items-center h-4">
+          <div className="absolute inset-x-0 h-1.5 rounded-full bg-border-light/70 dark:bg-dark-border/70 overflow-hidden pointer-events-none">
+            <div
+              className="h-full bg-accent dark:bg-dark-accent rounded-full transition-[width] duration-75"
+              style={{ width: `${progressPct}%` }}
+            />
+            {loopLeftPct !== null && loopRightPct !== null && loopRightPct > loopLeftPct && (
+              <div
+                className="absolute top-0 bottom-0 bg-emerald-400/55"
+                style={{ left: `${loopLeftPct}%`, width: `${loopRightPct - loopLeftPct}%` }}
+              />
+            )}
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={safeDuration || 1}
+            step={0.25}
+            value={Math.min(shownTime, safeDuration || 1)}
+            onPointerDown={() => setSeekDraft(music.currentTime)}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              setSeekDraft(v);
+              musicPlayer.seek(v);
+            }}
+            onPointerUp={(e) => {
+              const v = parseFloat((e.currentTarget as HTMLInputElement).value);
+              musicPlayer.seek(v);
+              setSeekDraft(null);
+            }}
+            onPointerCancel={() => setSeekDraft(null)}
+            onBlur={() => setSeekDraft(null)}
+            className="relative z-10 w-full h-4 accent-accent dark:accent-dark-accent cursor-pointer opacity-90"
+            aria-label={t(lang, 'Перемотка')}
+          />
+        </div>
+        <div className={`flex items-center justify-between ${timeClass}`}>
+          <span>{formatTrackTime(shownTime)}</span>
+          <span className="text-[9.5px] opacity-70 tabular-nums">
+            {activeTracks.length > 0 ? `#${music.trackIndex + 1} / ${activeTracks.length}` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowRemaining((v) => !v)}
+            className="hover:text-ink dark:hover:text-dark-text transition-colors tabular-nums"
+            title={t(lang, 'Переключить оставшееся / общее время')}
+          >
+            {showRemaining ? `-${formatTrackTime(remainingSec)}` : formatTrackTime(safeDuration)}
+          </button>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   // Full transport row: Shuffle, Prev, -10s, Play/Pause, +10s, Next, Repeat
   const renderTransport = (centerPlayClass: string) => (
@@ -549,10 +749,19 @@ export function AmbientSoundControls({
     </div>
   );
 
-  // Shared playlist bar + upload + queue toggle + custom playlist creation
+  // Shared playlist bar + upload + queue toggle + custom playlist creation (wheel-scrollable!)
   const renderPlaylistBar = () => (
     <div className="space-y-1.5">
-      <div className="flex items-center gap-1 overflow-x-auto custom-scrollbar pb-0.5">
+      <div
+        onWheel={(e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.currentTarget.scrollLeft += e.deltaY;
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+        className="flex items-center gap-1 overflow-x-auto custom-scrollbar pb-0.5"
+      >
         <button
           onClick={() => switchPlaylist('lofi')}
           className={`px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors border shrink-0 ${btnRadius} ${
@@ -643,11 +852,15 @@ export function AmbientSoundControls({
           </button>
           {music.upNextIds.length > 0 && (
             <button
-              onClick={() => musicPlayer.clearQueue()}
-              className={`px-2 py-1 text-[10px] font-medium bg-accent/10 text-accent dark:text-dark-accent ${btnRadius}`}
-              title={t(lang, 'Очистить очередь')}
+              onClick={() => setShowQueue((v) => !v)}
+              className={`px-2 py-1 text-[10px] font-medium transition-colors ${btnRadius} ${
+                showQueue
+                  ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg'
+                  : 'bg-accent/10 text-accent dark:text-dark-accent'
+              }`}
+              title={t(lang, 'Очередь воспроизведения')}
             >
-              {t(lang, 'Далее')}: {music.upNextIds.length} ×
+              {t(lang, 'Очередь')}: {music.upNextIds.length}
             </button>
           )}
         </div>
@@ -675,15 +888,41 @@ export function AmbientSoundControls({
           </button>
         </div>
       </div>
+      {showQueue && queuedTracks.length > 0 && (
+        <div className={`p-2 border border-border-light/80 dark:border-dark-border/80 bg-paper-surface/70 dark:bg-dark-surface/70 space-y-1 ${cardRadius}`}>
+          <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-ink-tertiary font-medium px-1">
+            <span>{t(lang, 'Очередь воспроизведения')} ({queuedTracks.length})</span>
+            <button
+              type="button"
+              onClick={() => { musicPlayer.clearQueue(); setShowQueue(false); }}
+              className="text-rose-500 hover:underline normal-case"
+            >
+              {t(lang, 'Очистить')}
+            </button>
+          </div>
+          <div className="max-h-28 overflow-y-auto custom-scrollbar space-y-0.5">
+            {queuedTracks.map((qt, qi) => (
+              <div key={`${qt.id}-${qi}`} className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70 text-[11px]">
+                <span className="text-[10px] text-ink-tertiary w-4 tabular-nums">{qi + 1}.</span>
+                <span className="flex-1 truncate">{qt.title}</span>
+                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, -1)} disabled={qi === 0} className="p-0.5 text-ink-tertiary hover:text-ink disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
+                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, 1)} disabled={qi === queuedTracks.length - 1} className="p-0.5 text-ink-tertiary hover:text-ink disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
+                <button type="button" onClick={() => musicPlayer.removeFromQueue(qt.id)} className="p-0.5 text-rose-500 hover:bg-rose-500/10 rounded"><X className="w-3 h-3" /></button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 
-  // Shared Track List Drawer with favorites, up-next queue, add-to-playlist, rename/reorder/delete
+  // Shared Track List Drawer with guaranteed smooth scroll, sort, scroll-to-current, favorites, queue, rename/reorder/delete
   const renderTrackList = () => {
     if (!showList) return null;
     return (
       <div
         className={`border border-border-light dark:border-dark-border bg-paper-surface/65 dark:bg-dark-surface/65 overflow-hidden ${cardRadius}`}
+        onWheel={(e) => e.stopPropagation()}
         onDragOver={(e) => {
           e.preventDefault();
           setDragOver(true);
@@ -702,8 +941,26 @@ export function AmbientSoundControls({
             value={trackQuery}
             onChange={(e) => setTrackQuery(e.target.value)}
             placeholder={t(lang, 'Поиск трека...')}
-            className="w-full bg-transparent text-xs outline-none placeholder:text-ink-tertiary"
+            className="w-full bg-transparent text-xs outline-none placeholder:text-ink-tertiary min-w-0"
           />
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'order' | 'title' | 'duration')}
+            className="bg-transparent text-[10px] text-ink-tertiary outline-none cursor-pointer shrink-0"
+            title={t(lang, 'Сортировка треков')}
+          >
+            <option value="order">#</option>
+            <option value="title">A–Z</option>
+            <option value="duration">⏱</option>
+          </select>
+          <button
+            type="button"
+            onClick={scrollToActiveTrack}
+            className="text-[10px] text-accent dark:text-dark-accent hover:underline whitespace-nowrap shrink-0"
+            title={t(lang, 'Прокрутить к текущему треку')}
+          >
+            #{music.trackIndex + 1}
+          </button>
           {music.playlistId === 'custom' && music.customTracks.length > 0 && (
             <button
               onClick={() => void musicPlayer.clearCustomTracks()}
@@ -715,7 +972,10 @@ export function AmbientSoundControls({
           )}
         </div>
 
-        <div className={`max-h-52 overflow-y-auto custom-scrollbar divide-y divide-border-light/40 dark:divide-dark-border/40 ${dragOver ? 'ring-2 ring-inset ring-accent bg-accent/5' : ''}`}>
+        <div
+          ref={trackListRef}
+          className={`max-h-56 overflow-y-auto overscroll-contain custom-scrollbar divide-y divide-border-light/40 dark:divide-dark-border/40 ${dragOver ? 'ring-2 ring-inset ring-accent bg-accent/5' : ''}`}
+        >
           {filteredTracks.length === 0 ? (
             <div className="p-4 text-center space-y-2">
               <p className="text-[11px] text-ink-tertiary">
@@ -743,6 +1003,7 @@ export function AmbientSoundControls({
               return (
                 <div
                   key={`${tr.id}-${originalIdx}`}
+                  ref={isActive ? activeRowRef : undefined}
                   className={`relative group flex items-center gap-1.5 px-2 py-1.5 text-xs transition-colors ${
                     isActive
                       ? 'bg-accent/12 text-accent dark:bg-dark-accent/18 dark:text-dark-accent font-medium'
@@ -881,6 +1142,12 @@ export function AmbientSoundControls({
             })
           )}
         </div>
+        {activeTracks.length > 0 && (
+          <div className="px-2.5 py-1 border-t border-border-light/60 dark:border-dark-border/60 flex items-center justify-between text-[10px] text-ink-tertiary tabular-nums">
+            <span>{filteredTracks.length} / {activeTracks.length} {t(lang, 'треков')}</span>
+            <span>{totalPlaylistSec > 0 ? formatTrackTime(totalPlaylistSec) : ''}</span>
+          </div>
+        )}
       </div>
     );
   };
@@ -1184,6 +1451,7 @@ export function AmbientSoundControls({
           {renderFavButton()}
         </div>
 
+        <LiveSpectrumCanvas playing={music.playing} />
         {renderSeekBar()}
         {renderTransport('bg-accent text-white dark:bg-dark-accent dark:text-dark-bg hover:bg-accent/90')}
         {renderVolumeRow()}
@@ -1195,7 +1463,36 @@ export function AmbientSoundControls({
   };
 
   return (
-    <div className={compact ? 'space-y-2.5' : 'space-y-3'}>
+    <div
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        const ae = document.activeElement as HTMLElement | null;
+        if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+        if (e.code === 'Space') { e.preventDefault(); musicPlayer.togglePlay(); }
+        else if (e.key === 'ArrowRight' && e.shiftKey) { e.preventDefault(); void musicPlayer.next(); }
+        else if (e.key === 'ArrowLeft' && e.shiftKey) { e.preventDefault(); void musicPlayer.prev(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); musicPlayer.seekBy(5); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); musicPlayer.seekBy(-5); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); musicPlayer.setVolume(music.volume + 0.05); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); musicPlayer.setVolume(music.volume - 0.05); }
+        else if (e.code === 'KeyM') { e.preventDefault(); musicPlayer.setMuted(!music.muted); }
+      }}
+      onDragOver={(e) => {
+        if (Array.from(e.dataTransfer.types || []).includes('Files')) {
+          e.preventDefault();
+          setDragOver(true);
+        }
+      }}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={(e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          e.preventDefault();
+          setDragOver(false);
+          void handleUploadFiles(e.dataTransfer.files);
+        }
+      }}
+      className={compact ? 'space-y-2.5 outline-none' : 'space-y-3 outline-none'}
+    >
       {hiddenFileInput}
 
       {/* Top Mode Switcher + Actions */}

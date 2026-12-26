@@ -8,7 +8,16 @@ Ketharune est un espace de travail local et mobile pour les écrivains, les scé
 
 Tous les projets, paramètres et fichiers audio restent strictement sur votre ordinateur ou téléphone. Pas de cloud, pas d'abonnement et pas de télémétrie.
 
-Version : **v0.1.5** | Licence : **GPL-3.0** | Auteur : **Vestevi**
+Version : **v0.2.0** | Licence : **GPL-3.0** | Auteur : **Vestevi**
+
+## Nouveautés de la v0.2.0
+
+- **Atelier de toile graphique (Artboard)** — créez couvertures, schémas et cartes du monde avec calques, modes de fusion, pinceaux, recadrage, filtres, 14 tampons cartographiques vectoriels, 12 ornements de livre et export PNG / JPEG / WebP.
+- **Toile visuelle infinie (`.canvas`)** — organisez fluidement cartes, groupes et liens synchronisés automatiquement avec le Graphe de connaissances 2D / 3D.
+- **Vérificateur de continuité et de canon** — détection hors ligne des contradictions physiques, incohérences chronologiques, variantes orthographiques, noms fréquents non catalogués et **Matrice de présence par chapitre**.
+- **Ornements typographiques** — 12 séparateurs vectoriels originaux rendus dans le mode Lecture, les commandes `/ornament` et `/asterism` et l’aperçu d’exportation.
+- **Glisser-déposer sur toute la carte** — déplacez et réordonnez les cartes depuis n’importe quel point dans le **Tableau** et la **Base de données**.
+- **Crystal Glass affiné et survol apaisé** — suppression des contours mouvants au survol sur les 5 designs, interrupteur **Halo du curseur**, démarrage sombre avec progression et palette `Ctrl+K` enrichie.
 
 ## Qu'y a-t-il à l'intérieur
 
@@ -30,7 +39,7 @@ Version : **v0.1.5** | Licence : **GPL-3.0** | Auteur : **Vestevi**
 
 ## Apparence et polices
 
-- **Mode d'interface utilisateur Full Liquid Glass** — interface optique en verre dépoli en option sur les 5 designs et 3 thèmes avec profondeur/flou réglable (25 à 100 %), 5 teintes de réfraction (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), des bords spéculaires et de subtils reflets caustiques réactifs au pointeur.
+- **Mode d'interface utilisateur Crystal Glass** — interface optique en verre dépoli en option sur les 5 designs et 3 thèmes avec profondeur/flou réglable (25 à 100 %), 5 teintes de réfraction (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), des bords spéculaires et de subtils reflets caustiques réactifs au pointeur.
 - 5 présentations d'interface utilisateur distinctes (Classique, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) avec différentes structures, fenêtres et conceptions de lecteurs.
 - 3 thèmes (clair, foncé, sépia) et 20 préréglages de couleurs.
 - Paramètres de police indépendants pour le texte de l’interface utilisateur, les titres et les chiffres/codes à espacement fixe – distincts de votre police d’écriture.
@@ -51,15 +60,15 @@ L'interface, les messages backend, les modèles et la Writing Academy sont tradu
 
 ## Installation
 
-Les binaires `v0.1.5` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Les binaires `v0.2.0` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Déposer | Remarques |
 |---|---|---|
 | Installateur (NSIS) | `Ketharune-setup.exe` | Sélection de la langue et détection des versions existantes |
-| Installateur (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Package d'installation Windows standard |
-| Portable | `Ketharune portable windows 0.1.5/Ketharune.exe` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
+| Installateur (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Package d'installation Windows standard |
+| Portable | `Ketharune portable windows 0.2.0/Ketharune.exe` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Les packages sont construits par [linux-build.yml](../../.github/workflows/linux
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, versions APK signées)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (appareils les plus modernes)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tablettes et émulateurs x86)
-- `ketharune-0.1.5-universal.apk` (APK universel)
+- `ketharune-0.2.0-arm64-v8a.apk` (appareils les plus modernes)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablettes et émulateurs x86)
+- `ketharune-0.2.0-universal.apk` (APK universel)
 
 ## Raccourcis clavier
 

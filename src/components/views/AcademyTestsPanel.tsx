@@ -123,7 +123,7 @@ export function AcademyTestsPanel({
     onClearInitialExam?.();
   }, [initialExam, onClearInitialExam]);
 
-  const history = progress.assessmentHistory ?? [];
+  const history = useMemo(() => progress.assessmentHistory ?? [], [progress.assessmentHistory]);
   const needsReview = progress.needsReviewLessons ?? [];
 
   const bestByTarget = useMemo(() => {

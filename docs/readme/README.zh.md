@@ -8,7 +8,16 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 所有项目、设置和音频文件都严格保留在您的计算机或手机上。没有云，没有订阅，也没有遥测。
 
-版本：**v0.1.5** |许可证：**GPL-3.0** |作者：**Vestevi**
+版本：**v0.2.0** |许可证：**GPL-3.0** |作者：**Vestevi**
+
+## v0.2.0 更新亮点
+
+- **图形画板工作室（Artboard Studio）** — 支持图层、混合模式、画笔、裁剪旋转、滤镜、14 种矢量地图印章、12 种书籍装饰线以及快速导出 PNG / JPEG / WebP。
+- **无限视觉白板（`.canvas`）** — 流畅拖放笔记卡片、分组与连线，并自动同步至 2D / 3D 知识图谱。
+- **剧情连贯性与设定检查器** — 离线检测外貌（瞳色/发色）矛盾、角色退场后再现、人名拼写漂移、高频未归档名称（一键加入设定集）及**章节出场矩阵**。
+- **排版书籍装饰分隔线** — 12 种原创矢量装饰线，支持阅读模式渲染、`/ornament` 与 `/asterism` 斜杠命令及导出预览。
+- **全卡片自由拖拽排序** — 在**卡片板**与**数据库**视图中点击卡片任意位置即可精准拖拽排序。
+- **Crystal Glass 优化与稳重悬停交互** — 彻底消除 5 套界面风格中悬停边框跳动问题，新增**光标周围光晕**开关、暗色进度启动页，并扩展 `Ctrl+K` 命令面板。
 
 ## 里面有什么
 
@@ -51,15 +60,15 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ## 安装
 
-预构建的 `v0.1.5` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
+预构建的 `v0.2.0` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
 
 ### Windows（10 / 11，x64）
 
 | 选项 | 文件 | 笔记 |
 |---|---|---|
 | 安装程序（NSIS） | `Ketharune-setup.exe` | 语言选择和现有版本检测 |
-| 安装程序 (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | 标准 Windows 安装程序包 |
-| 便携的 | `Ketharune portable windows 0.1.5/Ketharune.exe` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
+| 安装程序 (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | 标准 Windows 安装程序包 |
+| 便携的 | `Ketharune portable windows 0.2.0/Ketharune.exe` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android（8.0+，已签名的发布 APK）
 
-- `ketharune-0.1.5-arm64-v8a.apk`（最现代的设备）
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk`（x86 平板电脑和模拟器）
-- `ketharune-0.1.5-universal.apk`（通用APK）
+- `ketharune-0.2.0-arm64-v8a.apk`（最现代的设备）
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk`（x86 平板电脑和模拟器）
+- `ketharune-0.2.0-universal.apk`（通用APK）
 
 ## 键盘快捷键
 

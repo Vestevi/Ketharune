@@ -127,13 +127,42 @@ test('evaluateLessonDraftLocally grades deterministically without AI', () => {
   assert.equal(empty.overallPassed, false);
 
   const clean = evaluateLessonDraftLocally(
-    'Тихий ветер прошёл по саду. На террасе скрипнула старая дверь. Марк отложил книгу и посмотрел на дорогу.',
-    { goalWords: 10, checklistDone: 2, checklistTotal: 2, language: 'ru' },
+    'Тихий ветер прошёл по саду. На террасе скрипнула старая дверь. Марк отложил книгу, понял свою ошибку и решил вернуться домой, чтобы поговорить с другом о своей цели.',
+    { goalWords: 15, checklistDone: 2, checklistTotal: 2, language: 'ru', prompt: 'Опишите героя, его цель и поступок.' },
   );
-  assert.ok(clean.wordCount >= 10);
+  assert.ok(clean.wordCount >= 15);
   assert.equal(clean.goalMet, true);
-  assert.equal(clean.issues.length, 0);
+  assert.equal(clean.isSpamOrRepetitive, false);
   assert.equal(clean.overallPassed, true);
+
+  // Repeated spam word MUST fail even if word count exceeds the goal!
+  const spam = evaluateLessonDraftLocally(
+    'Писюн. '.repeat(192),
+    { goalWords: 160, language: 'ru', prompt: 'Опишите главного героя, его цель, ошибку и сцену.' },
+  );
+  assert.equal(spam.isSpamOrRepetitive, true);
+  assert.equal(spam.overallPassed, false);
+
+  // Keyboard mash / gibberish MUST fail!
+  const gibberish = evaluateLessonDraftLocally(
+    'фывапролдж йцукенгшщз ячсмитьбю qwertyuiop asdfghjkl zxcvbnm фывап йцуке бвгджзклмн пкртсвмн фывап йцукен asdfgh qwerty zxcvbn.',
+    { goalWords: 12, language: 'ru', prompt: 'Опишите главного героя и его цель.' },
+  );
+  assert.equal(gibberish.isSpamOrRepetitive, true);
+  assert.equal(gibberish.overallPassed, false);
+
+  // Soft 85% tolerance lets meaningful 156/160 drafts pass
+  const bio =
+    'Молодой герой вырос в шумном портовом городе и с юности мечтал вырваться в далёкую столицу, чтобы доказать всем свою значимость. Он ошибочно верит, что уважение друзей покупается дорогими вещами, редкими трофеями и показной щедростью на каждом шагу. Поэтому парень тратит почти все случайные заработки на шумные развлечения, закуски, редкие компьютерные игры и мелкие подарки, пытаясь скрыть собственное внутреннее одиночество и страх оказаться никому не нужным. Его единственный близкий друг поддерживает это неровное общение лишь ради доступа к старому компьютеру и долгим вечерним посиделкам за экраном. Уставшая мать давно смирилась с леностью сына, но каждый вечер молча оставляет на кухонном столе короткую записку со списком насущных домашних дел. На самом деле герою нужно понять, что настоящая человеческая ценность рождается из ответственности, искренности и честного труда. В первой сцене он находит на столе неоплаченный счёт за квартиру и вместо привычного громкого спора впервые молча отдаёт все отложенные монеты, выбирая зрелый поступок вместо очередной пустой отговорки.';
+  const realDraft = evaluateLessonDraftLocally(bio, {
+    goalWords: 160,
+    language: 'ru',
+    prompt: 'Опишите своего главного героя в 4 строках: 1) Чего он хочет внешне? 2) Во что ошибочно верит? 3) Что ему нужно понять на самом деле? 4) Какая сцена в начале покажет это через поступок?',
+  });
+  assert.ok(realDraft.wordCount >= 145 && realDraft.wordCount < 160, `expected 145..159 words, got ${realDraft.wordCount}`);
+  assert.equal(realDraft.goalMet, true);
+  assert.equal(realDraft.isSpamOrRepetitive, false);
+  assert.equal(realDraft.overallPassed, true);
 
   const noisy = evaluateLessonDraftLocally(
     'Привет , это   черновик с ошибкой.',

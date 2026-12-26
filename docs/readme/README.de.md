@@ -8,7 +8,16 @@ Ketharune ist ein lokaler Desktop- und mobiler Arbeitsbereich für Autoren, Dreh
 
 Alle Projekte, Einstellungen und Audiodateien bleiben ausschließlich auf Ihrem Computer oder Telefon. Keine Cloud, keine Abonnements und keine Telemetrie.
 
-Version: **v0.1.5** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
+Version: **v0.2.0** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
+
+## Neu in v0.2.0
+
+- **Grafik-Zeichenfläche (Artboard Studio)** — erstelle Buchcover, Skizzen und Weltkarten mit Ebenen, Mischmodi, Pinseln, Zuschnitt, Filtern, 14 Vektor-Kartenstempeln, 12 Buchornamenten und schnellem PNG / JPEG / WebP-Export.
+- **Unendliche visuelle Leinwand (`.canvas`)** — ordne Karten, Gruppen und Verbindungen flüssig an; Verknüpfungen erscheinen automatisch im 2D-/3D-Wissensgraphen.
+- **Kontinuitäts- & Kanon-Prüfer** — erkennt offline Aussehens-Widersprüche, Zeitlinien-Fehler, Namensabweichungen, neue häufige Namen (1-Klick zur Recherche) und zeigt eine **Kapitel-Präsenzmatrix**.
+- **Typografische Buchornamente** — 12 originelle Vektor-Trenner direkt im Lesemodus, über `/ornament` & `/asterism` und in der Export-Vorschau.
+- **Vollflächen-Drag-and-Drop für Karten** — greife und sortiere Karten an beliebiger Stelle in **Pinnwand** und **Datenbank** mit präzisen Positionsmarkern.
+- **Verfeinertes Crystal Glass & ruhiges Hover-UI** — springende Hover-Rahmen in allen 5 Designs beseitigt, neuer Schalter für **Cursor-Leuchten**, dunkler Startbildschirm mit Fortschritt und erweiterte `Ctrl+K`-Befehlspalette.
 
 ## Was ist drin?
 
@@ -30,7 +39,7 @@ Version: **v0.1.5** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
 
 ## Aussehen und Schriftarten
 
-- **Full Liquid Glass UI-Modus** – optionale optische Milchglasoberfläche für alle 5 Designs und 3 Themen mit einstellbarer Tiefe/Unschärfe (25–100 %), 5 Brechungstönen (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), Spiegelrändern und subtilen, auf den Zeiger reagierenden ätzenden Glanzlichtern.
+- **Crystal Glass UI-Modus** – optionale optische Milchglasoberfläche für alle 5 Designs und 3 Themen mit einstellbarer Tiefe/Unschärfe (25–100 %), 5 Brechungstönen (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), Spiegelrändern und subtilen, auf den Zeiger reagierenden ätzenden Glanzlichtern.
 - 5 verschiedene UI-Layouts (Klassisch, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) mit unterschiedlichen Strukturen, Fenstern und Player-Designs.
 - 3 Themen (hell, dunkel, Sepia) und 20 Farbvoreinstellungen.
 - Unabhängige Schriftarteinstellungen für UI-Text, Überschriften und Monospace-Zahlen/Code – getrennt von Ihrer Schreibschrift.
@@ -51,15 +60,15 @@ Benutzeroberfläche, Backend-Nachrichten, Vorlagen und die Writing Academy sind 
 
 ## Installation
 
-Vorgefertigte `v0.1.5`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Vorgefertigte `v0.2.0`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Datei | Notizen |
 |---|---|---|
 | Installationsprogramm (NSIS) | `Ketharune-setup.exe` | Sprachauswahl und Erkennung vorhandener Versionen |
-| Installationsprogramm (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standard-Windows-Installer-Paket |
-| Tragbar | `Ketharune portable windows 0.1.5/Ketharune.exe` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
+| Installationsprogramm (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standard-Windows-Installer-Paket |
+| Tragbar | `Ketharune portable windows 0.2.0/Ketharune.exe` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Pakete werden von [linux-build.yml](../../.github/workflows/linux-build.yml) ers
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, signierte Release-APKs)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (die meisten modernen Geräte)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86-Tablets und Emulatoren)
-- `ketharune-0.1.5-universal.apk` (universelle APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (die meisten modernen Geräte)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86-Tablets und Emulatoren)
+- `ketharune-0.2.0-universal.apk` (universelle APK)
 
 ## Tastaturkürzel
 

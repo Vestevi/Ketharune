@@ -1,3 +1,5 @@
+import { stripFrontmatterAndCode } from './nodes.ts';
+
 export interface PacingStats {
   dialogueRatio: number;
   shortPct: number;
@@ -19,7 +21,8 @@ const STOP_WORDS = new Set([
 /**
  * Computes dialogue vs narration ratio, sentence length pacing buckets, and top repeated words.
  */
-export function analyzeWritingPacing(text: string): PacingStats {
+export function analyzeWritingPacing(rawText: string): PacingStats {
+  const text = stripFrontmatterAndCode(rawText || '');
   if (!text.trim()) {
     return {
       dialogueRatio: 0,

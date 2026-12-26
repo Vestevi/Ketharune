@@ -4,7 +4,7 @@ import { open, save } from '@tauri-apps/plugin-dialog';
 import { useStore } from '../store/useStore';
 import {
   Plus, FolderOpen, Search, Brain, Copy, Settings, Trash2, Download,
-  GraduationCap, Sun, Moon, BookMarked, ArrowRight, FileText, Layers,
+  GraduationCap, Sun, Moon, BookMarked, ArrowRight, FileText, Layers, X,
 } from 'lucide-react';
 import type { Project } from '../types';
 import { isAiConfigured } from '../utils/ai';
@@ -13,6 +13,7 @@ import { workKindLabels } from './ProjectSettingsDialog';
 import { trTemplate } from '../templateContent';
 import { showAlert } from '../utils/dialog';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { CrystalTabRail } from './CrystalTabRail';
 import emblem from '../assets/emblem.png';
 
 const ExportDialog = lazy(() => import('./ExportDialog').then((m) => ({ default: m.ExportDialog })));
@@ -28,6 +29,8 @@ interface Template {
 
 export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => void }) {
   const projects = useStore((s) => s.projects);
+  const openProjects = useStore((s) => s.openProjects);
+  const closeOpenProject = useStore((s) => s.closeOpenProject);
   const createProject = useStore((s) => s.createProject);
   const createProjectFromTemplate = useStore((s) => s.createProjectFromTemplate);
   const importMarkdownVault = useStore((s) => s.importMarkdownVault);
@@ -55,7 +58,10 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
   const openSettings = useStore((s) => s.openSettings);
   const setShowSettings = (v: boolean) => { if (v) openSettings(); else useStore.getState().closeSettings(); };
   const [showTemplateDialog, setShowTemplateDialog] = useState(false);
-  const [showAcademy, setShowAcademy] = useState(false);
+  const showAcademy = useStore((s) => s.standaloneAcademyOpen);
+  const openStandaloneAcademy = useStore((s) => s.openStandaloneAcademy);
+  const closeStandaloneAcademy = useStore((s) => s.closeStandaloneAcademy);
+  const setShowAcademy = (v: boolean) => { if (v) openStandaloneAcademy(); else closeStandaloneAcademy(); };
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [deleteStage, setDeleteStage] = useState(0);
   const [pendingTemplateDelete, setPendingTemplateDelete] = useState<string | null>(null);
@@ -168,6 +174,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
   }, [templates, effectiveTplQuery, lang]);
 
   const totalWords = projects.reduce((s, p) => s + (p.words || 0), 0);
+  const openProjectIds = useMemo(() => new Set(openProjects.map((s) => s.project.id)), [openProjects]);
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'sepia' ? BookMarked : Sun;
   const cycleTheme = () => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'sepia' : 'light');
 
@@ -177,10 +184,10 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
       {exportTarget && <ExportDialog project={exportTarget} onClose={() => setExportTarget(null)} />}
       {showAcademy && (
         <div
-          className="fixed inset-x-0 bottom-0 z-50 bg-paper dark:bg-dark-bg"
+          className="keth-page-enter fixed inset-x-0 bottom-0 z-50 bg-paper dark:bg-dark-bg"
           style={{ top: 'var(--titlebar-h, 0px)' }}
         >
-          <AcademyView onClose={() => setShowAcademy(false)} />
+          <AcademyView onClose={closeStandaloneAcademy} />
         </div>
       )}
     </Suspense>
@@ -210,8 +217,14 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                     <span className="text-[10px] leading-4 h-4 truncate uppercase tracking-wider text-accent dark:text-dark-accent font-medium w-full">
                       {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
                     </span>
-                    <h3 data-i18n-ignore className="text-[15px] leading-5 h-5 font-semibold truncate w-full group-hover:text-accent dark:group-hover:text-dark-accent transition-colors">
-                      {project.title}
+                    <h3 data-i18n-ignore className="text-[15px] leading-5 h-5 font-semibold truncate w-full group-hover:text-accent dark:group-hover:text-dark-accent transition-colors flex items-center gap-1.5">
+                      <span className="truncate">{project.title}</span>
+                      {openProjectIds.has(project.id) && (
+                        <span className="inline-flex items-center gap-1 text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          {tr(lang, 'Открыт')}
+                        </span>
+                      )}
                     </h3>
                     <p data-i18n-ignore className="text-xs leading-4 truncate w-full" style={{ color: 'var(--nd-ink-3)' }}>
                       {project.author || tr(lang, 'Без автора')}
@@ -349,14 +362,14 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
           </div>
 
           {/* Horizontal Import Strip */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <button onClick={openProject} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
+          <div className="keth-fluid-cluster flex items-center gap-2 flex-wrap">
+            <button onClick={openProject} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
               <FolderOpen className="w-3.5 h-3.5 text-accent" /> {isBusy ? tr(lang, 'Открытие...') : tr(lang, 'Открыть проект')}
             </button>
-            <button onClick={() => importMarkdownVault()} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
+            <button onClick={() => importMarkdownVault()} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
               <Download className="w-3.5 h-3.5 text-accent" /> {isImporting ? tr(lang, 'Импорт...') : tr(lang, 'Импорт папки Markdown (.md)')}
             </button>
-            <button onClick={() => importManuscriptArchive()} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
+            <button onClick={() => importManuscriptArchive()} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-2 disabled:opacity-50">
               <Download className="w-3.5 h-3.5 text-accent" /> {tr(lang, 'Импорт архива рукописи')}
             </button>
             <span className={`ml-auto text-[11px] px-3 py-1 rounded-full flex items-center gap-1.5 ${aiReady ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'nd-elevated'}`} style={aiReady ? undefined : { color: 'var(--nd-ink-2)' }}>
@@ -366,7 +379,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{studioTemplates}{studioProjects}</> : <>{studioProjects}{studioTemplates}</>}
           <div className="text-center pt-4 text-xs" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
           </div>
         </div>
         {modals}
@@ -489,20 +502,20 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 {projects.length} {tr(lang, 'проектов')} · {formatNumber(lang, totalWords)} {tr(lang, 'слов')}
               </p>
             </div>
-            <div className="flex items-center justify-center gap-2 flex-wrap pt-1">
-              <button onClick={createProject} className="btn-primary px-4 py-2 rounded-full text-xs font-medium flex items-center gap-1.5">
+            <div className="keth-fluid-cluster flex items-center justify-center gap-2 flex-wrap pt-1">
+              <button onClick={createProject} className="keth-fluid-btn btn-primary px-4 py-2 rounded-full text-xs font-medium flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5" /> {tr(lang, 'Новый проект')}
               </button>
-              <button onClick={openProject} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-1.5 disabled:opacity-50">
+              <button onClick={openProject} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium flex items-center gap-1.5 disabled:opacity-50">
                 <FolderOpen className="w-3.5 h-3.5 text-accent" /> {tr(lang, 'Открыть проект')}
               </button>
-              <button onClick={() => importMarkdownVault()} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium disabled:opacity-50">
+              <button onClick={() => importMarkdownVault()} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium disabled:opacity-50">
                 Markdown (.md)
               </button>
-              <button onClick={() => importManuscriptArchive()} disabled={isBusy} className="px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium disabled:opacity-50">
+              <button onClick={() => importManuscriptArchive()} disabled={isBusy} className="keth-fluid-btn px-3.5 py-2 rounded-full nd-sheet nd-hover text-xs font-medium disabled:opacity-50">
                 .scriv
               </button>
-              <button onClick={() => setShowAcademy(true)} className="px-3.5 py-2 rounded-full border border-accent/40 bg-accent/10 text-accent dark:text-dark-accent text-xs font-medium flex items-center gap-1.5 hover:bg-accent/15">
+              <button onClick={() => setShowAcademy(true)} className="keth-fluid-btn px-3.5 py-2 rounded-full border border-accent/40 bg-accent/10 text-accent dark:text-dark-accent text-xs font-medium flex items-center gap-1.5 hover:bg-accent/15">
                 <GraduationCap className="w-3.5 h-3.5" /> {tr(lang, 'Академия письма')}
               </button>
             </div>
@@ -514,7 +527,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{zenTemplates}{zenProjects}</> : <>{zenProjects}{zenTemplates}</>}
           <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
           </div>
         </div>
         {modals}
@@ -956,7 +969,10 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
         <main className="flex-1 min-w-0 rounded-2xl nd-sheet flex flex-col overflow-hidden">
           {/* Top Segmented Tabs + Unified Search */}
           <div className="px-5 py-3.5 border-b flex items-center justify-between gap-3 flex-wrap shrink-0" style={{ borderColor: 'var(--nd-border)' }}>
-            <div className="inline-flex items-center p-1 rounded-xl border nd-border" style={{ backgroundColor: 'var(--nd-surface)' }}>
+            <CrystalTabRail
+              activeKey={ndTab}
+              className="p-1 gap-0.5 rounded-xl border nd-border nd-surface"
+            >
               {([
                 { id: 'all', label: tr(lang, 'Все') },
                 { id: 'projects', label: `${tr(lang, 'Проекты')} (${projects.length})` },
@@ -964,10 +980,12 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
               ] as const).map((tab) => (
                 <button
                   key={tab.id}
+                  data-cg-item="true"
+                  data-cg-active={ndTab === tab.id ? 'true' : undefined}
                   onClick={() => setNdTab(tab.id)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                  className={`keth-fluid-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                     ndTab === tab.id
-                      ? 'bg-accent text-white shadow-sm'
+                      ? 'text-accent dark:text-dark-accent font-semibold'
                       : 'nd-hover'
                   }`}
                   style={ndTab === tab.id ? undefined : { color: 'var(--nd-ink-2)' }}
@@ -975,7 +993,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                   {tab.label}
                 </button>
               ))}
-            </div>
+            </CrystalTabRail>
 
             <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--nd-ink-3)' }} />
@@ -998,7 +1016,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 : <>{ndProjectsSection}{ndTemplatesSection}</>
             )}
             <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-              {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
+              {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
             </div>
           </div>
         </main>
@@ -1115,7 +1133,15 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
               <div key={project.id} className="card flex items-center justify-between p-5 hover:shadow-md hover:border-accent/50 dark:hover:border-dark-accent/50 transition-all">
                 <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <h3 data-i18n-ignore className="text-lg font-semibold tracking-tight mb-0.5 truncate">{project.title}</h3>
+                    <div className="flex items-center gap-2 mb-0.5 min-w-0">
+                      <h3 data-i18n-ignore className="text-lg font-semibold tracking-tight truncate">{project.title}</h3>
+                      {openProjectIds.has(project.id) && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          {tr(lang, 'Открыт')}
+                        </span>
+                      )}
+                    </div>
                     <p data-i18n-ignore className="text-sm text-ink-secondary dark:text-dark-text-secondary">
                       {project.author || tr(lang, 'Без автора')} · {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
                     </p>
@@ -1150,6 +1176,16 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                   </div>
                 ) : (
                   <div className="flex items-center gap-1 ml-4">
+                    {openProjectIds.has(project.id) && (
+                      <button
+                        onClick={() => void closeOpenProject(project.id)}
+                        title={tr(lang, 'Закрыть проект')}
+                        className="px-2 py-1.5 rounded-lg border border-border-light dark:border-dark-border hover:border-rose-500/40 hover:bg-rose-500/10 text-xs text-ink-secondary hover:text-rose-500 flex items-center gap-1 transition-colors"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">{tr(lang, 'Закрыть')}</span>
+                      </button>
+                    )}
                     <button
                       onClick={() => exportProject(project.id)}
                       title={tr(lang, 'Экспорт проекта')}
@@ -1281,7 +1317,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
         {homeBlockOrder === 'templates-first' ? <>{templatesBlock}{projectsBlock}</> : <>{projectsBlock}{templatesBlock}</>}
 
         <div className="text-center mt-10 text-xs text-ink-tertiary dark:text-dark-text-tertiary">
-          {tr(lang, 'Версия 0.1.5 · Open Source · Бесплатно · Данные хранятся локально')}
+          {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
         </div>
       </div>
       {modals}

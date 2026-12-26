@@ -23,6 +23,8 @@ import {
 import { displayTitle } from '../utils/nodes';
 import { t } from '../i18n';
 import { showAlert } from '../utils/dialog';
+import { CanvasEditor } from './CanvasEditor';
+import { CrystalTabRail } from './CrystalTabRail';
 
 interface Props {
   node: Node;
@@ -138,7 +140,7 @@ export function UniversalFileViewer({ node }: Props) {
   const [imgDims, setImgDims] = useState<{ w: number; h: number } | null>(null);
   const [mediaSpeed, setMediaSpeed] = useState(1);
   const [mode, setMode] = useState<'source' | 'preview'>(() => {
-    if (ext === 'svg' || ext === 'csv' || ext === 'tsv' || ext === 'html' || ext === 'htm') return 'preview';
+    if (ext === 'canvas' || ext === 'svg' || ext === 'csv' || ext === 'tsv' || ext === 'html' || ext === 'htm') return 'preview';
     return 'source';
   });
   const [wordWrap, setWordWrap] = useState(false);
@@ -156,12 +158,12 @@ export function UniversalFileViewer({ node }: Props) {
     setActiveDbIdx(0);
     setArchiveQuery('');
     setInspectTab('content');
-    if (ext === 'svg' || ext === 'csv' || ext === 'tsv' || ext === 'html' || ext === 'htm') {
+    if (ext === 'canvas' || ext === 'svg' || ext === 'csv' || ext === 'tsv' || ext === 'html' || ext === 'htm') {
       setMode('preview');
     } else {
       setMode('source');
     }
-  }, [node.id, ext]);
+  }, [node.id, ext, fullName]);
 
   // Load binary media blob (for images, audio, video, pdf, fonts)
   useEffect(() => {
@@ -173,6 +175,13 @@ export function UniversalFileViewer({ node }: Props) {
       setBlobUrl(null);
       setFontFamily(null);
       setLoading(false);
+      return;
+    }
+
+    if (node.assetPath.startsWith('data:')) {
+      setBlobUrl(node.assetPath);
+      setLoading(false);
+      setLoadError('');
       return;
     }
 
@@ -447,24 +456,31 @@ export function UniversalFileViewer({ node }: Props) {
 
         <div className="flex items-center gap-1.5 flex-wrap">
           {!isBinary && canPreviewCode && (
-            <div className="flex rounded-lg border border-border-light dark:border-dark-border overflow-hidden text-xs">
+            <CrystalTabRail
+              activeKey={mode}
+              className="flex p-0.5 gap-0.5 rounded-lg border border-border-light dark:border-dark-border text-xs"
+            >
               <button
                 type="button"
+                data-cg-item="true"
+                data-cg-active={mode === 'source' ? 'true' : undefined}
                 onClick={() => setMode('source')}
-                className={`px-2 py-1 flex items-center gap-1 ${mode === 'source' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
+                className={`px-2 py-1 rounded-md flex items-center gap-1 transition-colors ${mode === 'source' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
               >
                 <Code2 className="w-3.5 h-3.5" />
-                <span>{t(lang, 'Исходник')}</span>
+                <span>{ext === 'canvas' ? 'JSON' : t(lang, 'Исходник')}</span>
               </button>
               <button
                 type="button"
+                data-cg-item="true"
+                data-cg-active={mode === 'preview' ? 'true' : undefined}
                 onClick={() => setMode('preview')}
-                className={`px-2 py-1 flex items-center gap-1 ${mode === 'preview' ? 'bg-accent text-white' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated'}`}
+                className={`px-2 py-1 rounded-md flex items-center gap-1 transition-colors ${mode === 'preview' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>{t(lang, 'Просмотр')}</span>
+                <span>{ext === 'canvas' ? t(lang, 'Холст') : t(lang, 'Просмотр')}</span>
               </button>
-            </div>
+            </CrystalTabRail>
           )}
 
           {!isBinary && mode === 'source' && (
@@ -998,8 +1014,13 @@ export function UniversalFileViewer({ node }: Props) {
           </div>
         )}
 
+        {/* Interactive JSON Canvas 1.0 visual board */}
+        {!isBinary && mode === 'preview' && ext === 'canvas' && (
+          <CanvasEditor node={node} />
+        )}
+
         {/* JSON formatted preview */}
-        {!isBinary && mode === 'preview' && jsonCheck && (
+        {!isBinary && mode === 'preview' && ext !== 'canvas' && jsonCheck && (
           <div className="p-4">
             {jsonCheck.valid ? (
               <pre className="p-4 rounded-xl bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border font-mono text-xs overflow-auto leading-relaxed">

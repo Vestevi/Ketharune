@@ -372,6 +372,7 @@ fn build_project_internal(
         } else {
             parse_doctype(&f.properties)
         };
+        let include = matches!(file_ext.as_str(), "md" | "markdown" | "txt");
         let mut node = Node {
             id: doc_id.clone(),
             title: f.title.clone(),
@@ -380,6 +381,7 @@ fn build_project_internal(
             content: f.content.clone(),
             synopsis,
             notes,
+            include,
             word_target,
             tags: parse_tags(&f.properties),
             status: parse_status(&f.properties),
@@ -607,9 +609,9 @@ fn collect(dir: &Path, base: &Path, depth: usize, bundle: &mut VaultImportBundle
             } else if is_text_or_code_ext(&ext_low) && file_size <= MAX_INLINE_TEXT_BYTES {
                 if let Ok(bytes) = fs::read(&path) {
                     if let Ok(text) = String::from_utf8(bytes) {
-                        if ext_low == "canvas" {
-                            parse_canvas_positions(&text, &mut bundle.positions_by_path_or_title);
-                        } else if ext_low == "json" {
+                        // Do NOT import .canvas card board pixel coordinates into global graphPositions:
+                        // canvas cards have their own 2D board layout and connect as edges in the graph instead!
+                        if ext_low == "json" {
                             let fname = path
                                 .file_name()
                                 .map(|n| n.to_string_lossy().to_lowercase())
@@ -711,28 +713,24 @@ mod tests {
     }
 
     #[test]
-    fn extracts_canvas_node_positions() {
-        let mut positions = HashMap::new();
-        parse_canvas_positions(
-            r#"{"nodes":[{"id":"1","file":"Chapters/Intro.md","x":300,"y":150}]}"#,
-            &mut positions,
-        );
-        let files = vec![VaultFile {
-            path: "Chapters/Intro.md".into(),
-            title: "Intro".into(),
-            content: "Hello".into(),
-            properties: BTreeMap::new(),
-            file_ext: "md".into(),
-            mime_type: "text/markdown".into(),
-            media_kind: "text".into(),
-            file_size: 5,
-            source_path: None,
-        }];
-        let project = build_project_with_positions(&files, &positions, "Book".into());
-        let doc_id = &project.binder[0].children[0].id;
-        let gp = project.graph_positions.get(doc_id).expect("canvas coords preserved");
-        assert_eq!(gp.x, 300.0);
-        assert_eq!(gp.y, 150.0);
+    fn vault_import_keeps_canvas_json_and_excludes_board_coords_from_graph() {
+        let base = std::env::temp_dir().join(format!("ketharune-vault-canvas-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&base).unwrap();
+        fs::write(base.join("Intro.md"), "Hello").unwrap();
+        fs::write(
+            base.join("Board.canvas"),
+            r#"{"nodes":[{"id":"1","type":"file","file":"Intro.md","x":300,"y":150,"width":400,"height":400}],"edges":[]}"#,
+        )
+        .unwrap();
+        let bundle = import_vault(&base.to_string_lossy()).unwrap();
+        assert!(bundle.positions_by_path_or_title.is_empty());
+        let project = build_project_with_positions(&bundle.files, &bundle.positions_by_path_or_title, "Book".into());
+        assert!(project.graph_positions.is_empty());
+        let canvas_node = project.binder.iter().find(|n| n.file_ext == "canvas").expect("canvas node");
+        assert!(!canvas_node.include);
+        assert!(canvas_node.content.contains("Intro.md"));
+        let _ = fs::remove_dir_all(&base);
     }
 
     #[test]

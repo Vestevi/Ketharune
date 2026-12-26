@@ -84,14 +84,18 @@ export function StatusBar() {
     };
   }, [goalOpen, ambientOpen]);
 
+  const projectBinder = currentProject?.binder;
+  const projectWordGoal = currentProject?.wordGoal ?? 0;
+  const projectDailyGoal = currentProject?.dailyGoal ?? 0;
+
   const totalWords = useMemo(
-    () => (currentProject ? projectWordCount(currentProject.binder) : 0),
-    [currentProject?.binder],
+    () => (projectBinder ? projectWordCount(projectBinder) : 0),
+    [projectBinder],
   );
 
   const docCount = useMemo(
-    () => (currentProject ? flattenDocuments(currentProject.binder).length : 0),
-    [currentProject?.binder],
+    () => (projectBinder ? flattenDocuments(projectBinder).length : 0),
+    [projectBinder],
   );
 
   const activeDocWords = useMemo(
@@ -101,23 +105,23 @@ export function StatusBar() {
 
   const activeDocMinutes = activeDocWords !== null ? Math.max(1, Math.round(activeDocWords / 200)) : 0;
 
-  const progress = currentProject?.wordGoal
-    ? Math.min(100, (totalWords / currentProject.wordGoal) * 100)
+  const progress = projectWordGoal
+    ? Math.min(100, (totalWords / projectWordGoal) * 100)
     : 0;
 
   const sessionDelta = currentProject ? Math.max(0, totalWords - sessionStartWords) : 0;
   const liveTodayWords = todayWords + sessionDelta;
 
   const projectedFinish = useMemo(() => {
-    if (!currentProject || currentProject.wordGoal <= totalWords || currentProject.dailyGoal <= 0) return null;
-    const remaining = currentProject.wordGoal - totalWords;
-    const days = Math.ceil(remaining / currentProject.dailyGoal);
+    if (!projectWordGoal || projectWordGoal <= totalWords || projectDailyGoal <= 0) return null;
+    const remaining = projectWordGoal - totalWords;
+    const days = Math.ceil(remaining / projectDailyGoal);
     const finishDate = new Date(Date.now() + days * 86_400_000);
     return {
       days,
       dateStr: finishDate.toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang, { day: 'numeric', month: 'short', year: 'numeric' }),
     };
-  }, [currentProject?.wordGoal, currentProject?.dailyGoal, totalWords, lang]);
+  }, [projectWordGoal, projectDailyGoal, totalWords, lang]);
 
   const openGoalPopover = () => {
     if (!currentProject) return;
@@ -275,7 +279,7 @@ export function StatusBar() {
 
         <div className="w-px h-4 bg-border-light dark:bg-dark-border mx-1" />
 
-        <span className="text-[11px] opacity-75">v0.1.5</span>
+        <span className="text-[11px] opacity-75">v0.2.0</span>
       </div>
 
       {/* Goal Editor Popover */}
@@ -344,7 +348,7 @@ export function StatusBar() {
 
       {/* Ambient & Music Player Popover */}
       {ambientOpen && (
-        <div className="keth-popover keth-player-shell absolute bottom-9 right-3 p-3.5 bg-paper dark:bg-dark-bg z-50 text-ink dark:text-dark-text">
+        <div className="keth-popover keth-player-shell absolute bottom-9 right-3 p-3.5 bg-paper dark:bg-dark-bg z-50 text-ink dark:text-dark-text max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
           <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
         </div>
       )}

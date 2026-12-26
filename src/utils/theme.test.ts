@@ -83,13 +83,17 @@ test('sanitizeAppearance clamps deep customization fields safely', () => {
   assert.equal(a.editorParagraphIndent, true);
   assert.equal(a.uiFont, 'Fira Sans');
 
-  const lg = sanitizeAppearance({ liquidGlass: true, liquidGlassStrength: 2, liquidGlassTint: 'aurora' });
-  assert.equal(lg.liquidGlass, true);
-  assert.equal(lg.liquidGlassStrength, 1);
-  assert.equal(lg.liquidGlassTint, 'aurora');
+  const cg = sanitizeAppearance({ crystalGlass: true, crystalGlassStrength: 2, crystalGlassTint: 'aurora' });
+  assert.equal(cg.crystalGlass, true);
+  assert.equal(cg.crystalGlassStrength, 1);
+  assert.equal(cg.crystalGlassTint, 'aurora');
 
-  const lgDef = sanitizeAppearance({ liquidGlassStrength: -5, liquidGlassTint: 'bogus' as 'auto' });
-  assert.equal(lgDef.liquidGlass, false);
-  assert.equal(lgDef.liquidGlassStrength, 0.25);
-  assert.equal(lgDef.liquidGlassTint, 'auto');
+  const cgDef = sanitizeAppearance({ crystalGlassStrength: -5, crystalGlassTint: 'bogus' as 'auto' });
+  assert.equal(cgDef.crystalGlass, false);
+  assert.equal(cgDef.crystalGlassStrength, 0.25);
+  assert.equal(cgDef.crystalGlassTint, 'auto');
+  assert.equal(cgDef.cursorGlow, true);
+
+  const glowOff = sanitizeAppearance({ cursorGlow: false });
+  assert.equal(glowOff.cursorGlow, false);
 });

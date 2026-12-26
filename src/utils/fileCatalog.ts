@@ -310,15 +310,15 @@ export const FILE_EXTENSION_CATALOG: ExtensionSpec[] = [
   e('heif', 'image', 'image/heif', 'image', 'HEIF Photo', false),
   e('jxl', 'image', 'image/jxl', 'image', 'JPEG XL', false),
   e('jfif', 'image', 'image/jpeg', 'image', 'JFIF Image', false),
-  e('psd', 'image', 'image/vnd.adobe.photoshop', 'binary', 'Photoshop PSD', false),
-  e('psb', 'image', 'image/vnd.adobe.photoshop', 'binary', 'Photoshop Big', false),
+  e('psd', 'image', 'application/octet-stream', 'binary', 'Layered Raster PSD', false),
+  e('psb', 'image', 'application/octet-stream', 'binary', 'Large Layered Raster PSB', false),
   e('xcf', 'image', 'image/x-xcf', 'binary', 'Raster Layered Project', false),
   e('tga', 'image', 'image/x-tga', 'binary', 'Targa Image', false),
   e('dds', 'image', 'image/vnd-ms.dds', 'binary', 'DirectDraw Surface', false),
   e('exr', 'image', 'image/aces', 'binary', 'OpenEXR HDR', false),
   e('hdr', 'image', 'image/vnd.radiance', 'binary', 'Radiance HDR', false),
   e('raw', 'image', 'image/x-raw', 'binary', 'Camera RAW', false),
-  e('dng', 'image', 'image/x-adobe-dng', 'binary', 'Digital Negative', false),
+  e('dng', 'image', 'image/x-raw-dng', 'binary', 'Digital Negative', false),
 
   // Vector Graphics (10)
   e('svg', 'vector', 'image/svg+xml', 'image', 'SVG Vector', true, true),

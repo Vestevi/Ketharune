@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -80,6 +80,34 @@ const DIFF_META: Record<AcademyPractice['difficulty'], { label: string; cls: str
   deep: { label: 'Глубокий', cls: 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25' },
 };
 
+function buildCorrectedPassage(sp: SpotErrorsPractice): string {
+  const parts: string[] = [];
+  for (let i = 0; i < sp.segments.length; i++) {
+    const seg = sp.segments[i];
+    if (seg.isError && seg.fix) {
+      parts.push(seg.fix.trim());
+      // Skip the next non-error tail fragment when the replacement fix already ends as a complete sentence
+      // and the following segment starts lowercase (continuation of the replaced sentence, e.g. "на щиколотках.")
+      const next = sp.segments[i + 1];
+      if (
+        next &&
+        !next.isError &&
+        /[.!?…]$/.test(seg.fix.trim()) &&
+        /^[a-zа-яё]/u.test(next.text.trim())
+      ) {
+        i++;
+      }
+    } else {
+      parts.push(seg.text.trim());
+    }
+  }
+  return parts
+    .join(' ')
+    .replace(/\s+([,.;:!?…])/g, '$1')
+    .replace(/\.\s*\./g, '.')
+    .trim();
+}
+
 export function AcademyPracticePanel({
   lang,
   practices,
@@ -102,7 +130,7 @@ export function AcademyPracticePanel({
   const [rewriteChoices, setRewriteChoices] = useState<Record<string, number>>({});
   const [evaluation, setEvaluation] = useState<PracticeEvaluation | null>(null);
 
-  const results = progress.practiceResults ?? {};
+  const results = useMemo(() => progress.practiceResults ?? {}, [progress.practiceResults]);
 
   const moduleTitleMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -117,7 +145,7 @@ export function AcademyPracticePanel({
     [practices, selectedId],
   );
 
-  const resetInputsForPractice = (p: AcademyPractice) => {
+  const resetInputsForPractice = useCallback((p: AcademyPractice) => {
     setSelectedErrorIds([]);
     setClassifyMap({});
     setRewriteChoices({});
@@ -127,12 +155,12 @@ export function AcademyPracticePanel({
     } else {
       setSequenceOrder([]);
     }
-  };
+  }, []);
 
-  const openPractice = (p: AcademyPractice) => {
+  const openPractice = useCallback((p: AcademyPractice) => {
     setSelectedId(p.id);
     resetInputsForPractice(p);
-  };
+  }, [resetInputsForPractice]);
 
   useEffect(() => {
     if (!initialPracticeId) return;
@@ -141,7 +169,7 @@ export function AcademyPracticePanel({
       openPractice(found);
     }
     onClearInitialPractice?.();
-  }, [initialPracticeId, practices]);
+  }, [initialPracticeId, practices, openPractice, onClearInitialPractice]);
 
   const stats = useMemo(() => {
     let passed = 0;
@@ -307,42 +335,48 @@ export function AcademyPracticePanel({
               const sp = activePractice as SpotErrorsPractice;
               return (
                 <div className="space-y-3">
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-xs text-sky-900 dark:text-sky-200 leading-relaxed">
+                    <strong>{t(lang, 'Это единый связный текст')}:</strong>{' '}
+                    {t(lang, 'читайте все фрагменты подряд как один общий абзац и нажимайте только на те части, где допущена ошибка.')}
+                  </div>
                   <div className="text-xs text-ink-tertiary dark:text-dark-text-tertiary flex items-center justify-between gap-2">
                     <span>{t(lang, 'Нажимайте на проблемные фрагменты текста, чтобы выделить их')}</span>
                     <span className="font-semibold text-ink-secondary dark:text-dark-text-secondary tabular-nums">
                       {t(lang, 'Выделено')}: {selectedErrorIds.length}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2 leading-relaxed">
-                    {sp.segments.map((seg) => {
+                  <div className="p-4 rounded-xl bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border leading-[2.05] text-sm md:text-[15px]">
+                    {sp.segments.map((seg, idx) => {
                       const picked = selectedErrorIds.includes(seg.id);
                       const verdict = verdictById.get(seg.id);
                       let cls =
-                        'border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg hover:border-accent dark:hover:border-dark-accent text-ink dark:text-dark-text';
+                        'border-transparent bg-paper-elevated/55 dark:bg-dark-elevated/55 hover:border-accent/60 hover:bg-accent/10 text-ink dark:text-dark-text';
                       if (!evaluation && picked) {
                         cls =
-                          'border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-200 ring-1 ring-rose-500/40';
+                          'border-rose-500 bg-rose-500/18 text-rose-800 dark:text-rose-200 ring-1 ring-rose-500/40 font-medium';
                       } else if (evaluation && verdict) {
                         if (verdict.status === 'correct' && seg.isError) {
-                          cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200';
+                          cls = 'border-emerald-500 bg-emerald-500/18 text-emerald-800 dark:text-emerald-200 font-medium';
                         } else if (verdict.status === 'missed') {
-                          cls = 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-200';
+                          cls = 'border-amber-500 bg-amber-500/18 text-amber-800 dark:text-amber-200 font-medium';
                         } else if (verdict.status === 'wrong') {
-                          cls = 'border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-200';
+                          cls = 'border-rose-500 bg-rose-500/18 text-rose-800 dark:text-rose-200 font-medium';
                         } else {
-                          cls = 'border-border-light/70 dark:border-dark-border/70 bg-paper/70 dark:bg-dark-bg/70 text-ink-secondary dark:text-dark-text-secondary';
+                          cls = 'border-transparent bg-transparent text-ink-secondary dark:text-dark-text-secondary';
                         }
                       }
                       return (
-                        <button
-                          key={seg.id}
-                          type="button"
-                          onClick={() => handleToggleErrorSeg(seg.id)}
-                          disabled={Boolean(evaluation)}
-                          className={`text-left px-3 py-2 rounded-xl border text-sm transition-all ${cls} ${evaluation ? 'cursor-default' : 'cursor-pointer'}`}
-                        >
-                          {seg.text}
-                        </button>
+                        <span key={seg.id}>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleErrorSeg(seg.id)}
+                            disabled={Boolean(evaluation)}
+                            className={`inline text-left px-1.5 py-0.5 rounded-lg border transition-all align-baseline ${cls} ${evaluation ? 'cursor-default' : 'cursor-pointer'}`}
+                          >
+                            {seg.text}
+                          </button>
+                          {idx < sp.segments.length - 1 ? ' ' : ''}
+                        </span>
                       );
                     })}
                   </div>
@@ -602,6 +636,28 @@ export function AcademyPracticePanel({
                   <span className="font-bold text-accent dark:text-dark-accent">{t(lang, 'Главное правило')}: </span>
                   {evaluation.summaryRule}
                 </div>
+
+                {activePractice.kind === 'spot_errors' && (() => {
+                  const sp = activePractice as SpotErrorsPractice;
+                  const corrected = buildCorrectedPassage(sp);
+                  return (
+                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/35 space-y-2 text-xs md:text-sm">
+                      <div className="font-bold text-emerald-800 dark:text-emerald-200">
+                        {t(lang, 'Как написать весь этот текст правильно и почему')}
+                      </div>
+                      <p className="leading-relaxed text-ink dark:text-dark-text bg-paper/85 dark:bg-dark-bg/85 p-3 rounded-lg border border-border-light/60 dark:border-dark-border/60">
+                        {corrected}
+                      </p>
+                      <p className="text-xs leading-relaxed text-ink-secondary dark:text-dark-text-secondary">
+                        <strong>{t(lang, 'Почему именно так')}:</strong> {sp.summaryRule}{' '}
+                        {sp.segments
+                          .filter((s) => s.isError && s.reason)
+                          .map((s) => s.reason)
+                          .join(' ')}
+                      </p>
+                    </div>
+                  );
+                })()}
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button

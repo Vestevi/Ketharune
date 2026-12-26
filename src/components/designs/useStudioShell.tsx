@@ -64,6 +64,7 @@ export function useStudioShell() {
   const toggleFocusMode = useStore((s) => s.toggleFocusMode);
   const saveProject = useStore((s) => s.saveProject);
   const closeProject = useStore((s) => s.closeProject);
+  const hideToMainMenu = useStore((s) => s.hideToMainMenu);
   const updateProject = useStore((s) => s.updateProject);
   const view = useStore((s) => s.view);
   const setView = useStore((s) => s.setView);
@@ -136,6 +137,7 @@ export function useStudioShell() {
   const [showProjectSettings, setShowProjectSettings] = useState(false);
   const [showFocusTimer, setShowFocusTimer] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [commandPaletteMode, setCommandPaletteMode] = useState<'commands' | 'files'>('commands');
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [ambientOpen, setAmbientOpen] = useState(false);
   const [goalOpen, setGoalOpen] = useState(false);
@@ -285,7 +287,8 @@ export function useStudioShell() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
-      if (mod && e.code === 'KeyK') { e.preventDefault(); setShowCommandPalette((v) => !v); }
+      if (mod && e.code === 'KeyK') { e.preventDefault(); setCommandPaletteMode('commands'); setShowCommandPalette((v) => !v); }
+      if (mod && !e.shiftKey && e.code === 'KeyO') { e.preventDefault(); setCommandPaletteMode('files'); setShowCommandPalette(true); }
       if (mod && e.code === 'KeyS') { e.preventDefault(); saveProject(); }
       if (mod && e.shiftKey && e.code === 'KeyF') { e.preventDefault(); setShowSearch(true); }
       if (mod && e.shiftKey && e.code === 'KeyN') { e.preventDefault(); useStore.getState().toggleScratchpad(); }
@@ -312,7 +315,7 @@ export function useStudioShell() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [saveProject]);
+  }, [saveProject, setShowSettings]);
 
   useEffect(() => {
     if (!autosave || !projectId) return;
@@ -379,23 +382,26 @@ export function useStudioShell() {
     </div>
   );
 
-  const renderView = () => {
-    if (view === 'editor') return <Editor />;
-    return (
-      <Suspense fallback={viewFallback}>
-        {view === 'corkboard' && <CorkboardView />}
-        {view === 'outline' && <OutlineView />}
-        {view === 'timeline' && <TimelineView />}
-        {view === 'research' && <ResearchView />}
-        {view === 'mindmap' && <MindMapView />}
-        {view === 'graph' && <GraphView />}
-        {view === 'analytics' && <AnalyticsView />}
-        {view === 'ai' && <AIView />}
-        {view === 'database' && <DatabaseView />}
-        {view === 'academy' && <AcademyView />}
-      </Suspense>
-    );
-  };
+  const renderView = () => (
+    <div key={view} className="h-full min-h-0 keth-view-enter">
+      {view === 'editor' ? (
+        <Editor />
+      ) : (
+        <Suspense fallback={viewFallback}>
+          {view === 'corkboard' && <CorkboardView />}
+          {view === 'outline' && <OutlineView />}
+          {view === 'timeline' && <TimelineView />}
+          {view === 'research' && <ResearchView />}
+          {view === 'mindmap' && <MindMapView />}
+          {view === 'graph' && <GraphView />}
+          {view === 'analytics' && <AnalyticsView />}
+          {view === 'ai' && <AIView />}
+          {view === 'database' && <DatabaseView />}
+          {view === 'academy' && <AcademyView />}
+        </Suspense>
+      )}
+    </div>
+  );
 
   const dialogs = (
     <Suspense fallback={null}>
@@ -407,6 +413,7 @@ export function useStudioShell() {
       <ScratchpadModal />
       {showCommandPalette && (
         <CommandPalette
+          initialMode={commandPaletteMode}
           onClose={() => setShowCommandPalette(false)}
           onOpenSearch={() => { setShowCommandPalette(false); setShowSearch(true); }}
           onOpenExport={() => { setShowCommandPalette(false); setExportNode(null); setShowExport(true); }}
@@ -498,7 +505,7 @@ export function useStudioShell() {
   const densityClass = density === 'compact' ? 'text-[13px]' : density === 'spacious' ? 'text-[15px]' : '';
 
   return {
-    focusMode, toggleFocusMode, saveProject, closeProject, view, setView,
+    focusMode, toggleFocusMode, saveProject, closeProject, hideToMainMenu, view, setView,
     projectId, projectTitle, projectWordGoal, projectDailyGoal, isDirty, isSaving,
     currentNode, currentNodeId, currentNodeKind, currentNodeTitle, hasDocContent,
     lang, theme, cycleTheme, showTutorialButton, startTutorial,

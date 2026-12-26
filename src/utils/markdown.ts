@@ -21,7 +21,7 @@ export type MarkdownBlock =
   | { type: 'table'; headers: InlineToken[][]; rows: InlineToken[][][] }
   | { type: 'codeblock'; lang: string; code: string }
   | { type: 'footnoteDef'; id: string; tokens: InlineToken[] }
-  | { type: 'hr' }
+  | { type: 'hr'; ornamentId?: string }
   | { type: 'paragraph'; tokens: InlineToken[] };
 
 export interface HeadingOutlineItem {
@@ -44,6 +44,20 @@ const CALLOUT_DEFAULT_TITLE: Record<CalloutVariant, string> = {
   quote: 'Цитата',
   note: 'Заметка',
   danger: 'Предупреждение',
+};
+
+const ORNAMENT_UNICODE_TO_ID: Record<string, string> = {
+  '❦': 'aldus',
+  '⁂': 'asterism',
+  '✦ ✧ ✦': 'celestial',
+  '◆ ◇ ◆': 'diamond',
+  '— ✒ —': 'quill',
+  '❧ ❦ ☙': 'botanical',
+  '☽ ✦ ☾': 'crescent',
+  '— ♛ —': 'crown',
+  '∿ ∿ ∿': 'wave',
+  '❖ ◈ ❖': 'runic',
+  '— ✧ —': 'compass',
 };
 
 export function tokenizeInline(text: string): InlineToken[] {
@@ -211,7 +225,14 @@ export function renderMarkdownBlocks(text: string): MarkdownBlock[] {
       continue;
     }
 
-    // Horizontal rule / scene break
+    // Book ornament divider or standard horizontal rule / scene break
+    const normOrnament = trimmed.replace(/\s+/g, ' ');
+    const ornamentId = ORNAMENT_UNICODE_TO_ID[normOrnament];
+    if (ornamentId) {
+      blocks.push({ type: 'hr', ornamentId });
+      i += 1;
+      continue;
+    }
     if (/^(\*\s*\*\s*\*|-{3,}|∗\s*∗\s*∗)$/.test(trimmed)) {
       blocks.push({ type: 'hr' });
       i += 1;

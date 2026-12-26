@@ -87,12 +87,28 @@ describe('Music Player & Bundled Audio Assets', () => {
     assert.equal(musicPlayer.getState().currentTime, 25);
     musicPlayer.seek(0);
 
-    // EQ presets
-    assert.ok(EQ_PRESETS.length >= 5);
+    // EQ presets & 5-band manual custom EQ
+    assert.ok(EQ_PRESETS.length >= 7);
     musicPlayer.setEqPreset('warm');
     assert.equal(musicPlayer.getState().eqPreset, 'warm');
+    musicPlayer.setEqBand(0, 5.5);
+    assert.equal(musicPlayer.getState().eqPreset, 'custom');
+    assert.equal(musicPlayer.getState().eqBands[0], 5.5);
     musicPlayer.setEqPreset('flat');
     assert.equal(musicPlayer.getState().eqPreset, 'flat');
+
+    // A-B Loop & extended playback speeds
+    musicPlayer.setLoopA(10);
+    musicPlayer.setLoopB(25);
+    assert.equal(musicPlayer.getState().loopA, 10);
+    assert.equal(musicPlayer.getState().loopB, 25);
+    musicPlayer.clearABLoop();
+    assert.equal(musicPlayer.getState().loopA, null);
+    musicPlayer.setPlaybackRate(0.5);
+    assert.equal(musicPlayer.getState().playbackRate, 0.5);
+    musicPlayer.setPlaybackRate(2);
+    assert.equal(musicPlayer.getState().playbackRate, 2);
+    musicPlayer.setPlaybackRate(1);
 
     // Sleep timer
     assert.ok(SLEEP_TIMER_OPTIONS.length >= 6);

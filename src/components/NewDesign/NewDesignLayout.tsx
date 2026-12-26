@@ -52,7 +52,6 @@ export function NewDesignLayout() {
   const focusMode = useStore((s) => s.focusMode);
   const toggleFocusMode = useStore((s) => s.toggleFocusMode);
   const saveProject = useStore((s) => s.saveProject);
-  const closeProject = useStore((s) => s.closeProject);
   const updateProject = useStore((s) => s.updateProject);
   const view = useStore((s) => s.view);
   const setView = useStore((s) => s.setView);
@@ -113,10 +112,11 @@ export function NewDesignLayout() {
   const [exportNode, setExportNode] = useState<Node | null | undefined>(null);
   const openSettings = useStore((s) => s.openSettings);
   const closeSettings = useStore((s) => s.closeSettings);
-  const setShowSettings = (v: boolean) => { if (v) openSettings(); else closeSettings(); };
+  const setShowSettings = useCallback((v: boolean) => { if (v) openSettings(); else closeSettings(); }, [openSettings, closeSettings]);
   const [showProjectSettings, setShowProjectSettings] = useState(false);
   const [showFocusTimer, setShowFocusTimer] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [commandPaletteMode, setCommandPaletteMode] = useState<'commands' | 'files'>('commands');
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [ambientOpen, setAmbientOpen] = useState(false);
   const [goalOpen, setGoalOpen] = useState(false);
@@ -274,7 +274,8 @@ export function NewDesignLayout() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
-      if (mod && e.code === 'KeyK') { e.preventDefault(); setShowCommandPalette((v) => !v); }
+      if (mod && e.code === 'KeyK') { e.preventDefault(); setCommandPaletteMode('commands'); setShowCommandPalette((v) => !v); }
+      if (mod && !e.shiftKey && e.code === 'KeyO') { e.preventDefault(); setCommandPaletteMode('files'); setShowCommandPalette(true); }
       if (mod && e.code === 'KeyS') { e.preventDefault(); saveProject(); }
       if (mod && e.shiftKey && e.code === 'KeyF') { e.preventDefault(); setShowSearch(true); }
       if (mod && e.shiftKey && e.code === 'KeyN') { e.preventDefault(); useStore.getState().toggleScratchpad(); }
@@ -301,7 +302,7 @@ export function NewDesignLayout() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [saveProject]);
+  }, [saveProject, setShowSettings]);
 
   useEffect(() => {
     if (!autosave || !projectId) return;
@@ -368,23 +369,26 @@ export function NewDesignLayout() {
     </div>
   );
 
-  const renderView = () => {
-    if (view === 'editor') return <Editor />;
-    return (
-      <Suspense fallback={viewFallback}>
-        {view === 'corkboard' && <CorkboardView />}
-        {view === 'outline' && <OutlineView />}
-        {view === 'timeline' && <TimelineView />}
-        {view === 'research' && <ResearchView />}
-        {view === 'mindmap' && <MindMapView />}
-        {view === 'graph' && <GraphView />}
-        {view === 'analytics' && <AnalyticsView />}
-        {view === 'ai' && <AIView />}
-        {view === 'database' && <DatabaseView />}
-        {view === 'academy' && <AcademyView />}
-      </Suspense>
-    );
-  };
+  const renderView = () => (
+    <div key={view} className="h-full min-h-0 keth-view-enter">
+      {view === 'editor' ? (
+        <Editor />
+      ) : (
+        <Suspense fallback={viewFallback}>
+          {view === 'corkboard' && <CorkboardView />}
+          {view === 'outline' && <OutlineView />}
+          {view === 'timeline' && <TimelineView />}
+          {view === 'research' && <ResearchView />}
+          {view === 'mindmap' && <MindMapView />}
+          {view === 'graph' && <GraphView />}
+          {view === 'analytics' && <AnalyticsView />}
+          {view === 'ai' && <AIView />}
+          {view === 'database' && <DatabaseView />}
+          {view === 'academy' && <AcademyView />}
+        </Suspense>
+      )}
+    </div>
+  );
 
   const dialogs = (
     <Suspense fallback={null}>
@@ -396,6 +400,7 @@ export function NewDesignLayout() {
       <ScratchpadModal />
       {showCommandPalette && (
         <CommandPalette
+          initialMode={commandPaletteMode}
           onClose={() => setShowCommandPalette(false)}
           onOpenSearch={() => { setShowCommandPalette(false); setShowSearch(true); }}
           onOpenExport={() => { setShowCommandPalette(false); setExportNode(null); setShowExport(true); }}
@@ -481,7 +486,6 @@ export function NewDesignLayout() {
       <NewDesignNavRail
         expanded={railExpanded}
         onToggleExpand={toggleRailExpanded}
-        onHome={() => void closeProject()}
         onOpenSettings={() => setShowSettings(true)}
         onOpenShortcuts={() => setShowShortcuts(true)}
       />
@@ -491,7 +495,7 @@ export function NewDesignLayout() {
         {/* Airy Editorial Top Strip */}
         <header className="h-9 flex items-center justify-between gap-3 px-1 flex-shrink-0 no-select">
           {/* Left: Binder Toggle, History & Clean Breadcrumb */}
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div data-tutorial="quick-controls" className="flex items-center gap-1.5 min-w-0 flex-1">
             <button
               onClick={toggleSidebar}
               className={`h-8 px-2 rounded-lg flex items-center gap-1.5 text-xs transition-colors ${

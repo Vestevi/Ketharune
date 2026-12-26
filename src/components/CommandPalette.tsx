@@ -1,16 +1,19 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useState, useEffect, useMemo, useRef } from 'react';
 import {
   X, Command, FileText, Folder, Save, Download, Search, Settings, SunMoon,
   Maximize2, LayoutGrid, ListTree, GitBranch, Library, Network, BarChart3,
   Brain, LogOut, Database, StickyNote, Copy, GraduationCap, Palette, Keyboard,
   Columns, AlignVerticalJustifyCenter, CalendarPlus, Scissors, Wand2, Sparkles,
+  FilePlus2, Layers, LayoutTemplate, ShieldCheck, Brush, MousePointer2,
 } from 'lucide-react';
 import { generateCreativeNames } from '../utils/customProperties';
 import { smartTypograph } from '../utils/markdown';
-import { showAlert } from '../utils/dialog';
+import { showAlert, showPrompt } from '../utils/dialog';
 import { useStore } from '../store/useStore';
-import { flattenDocuments, displayTitle } from '../utils/nodes';
-import { t } from '../i18n';
+import { flattenDocuments, displayTitle, uid, safeDocType, safeStatus } from '../utils/nodes';
+import { BUILTIN_WORKSPACES, loadSavedWorkspaces, saveCustomWorkspaces, type WorkspaceSnapshot } from '../utils/workspaces';
+import { BUILTIN_NOTE_TEMPLATES, loadCustomNoteTemplates, renderTemplateVariables } from '../utils/noteTemplates';
+import { localeOf, t } from '../i18n';
 import { UI_DESIGNS } from '../utils/theme';
 
 interface CommandPaletteProps {
@@ -19,6 +22,7 @@ interface CommandPaletteProps {
   onOpenExport: () => void;
   onOpenSettings: () => void;
   onOpenShortcuts?: () => void;
+  initialMode?: 'commands' | 'files';
 }
 
 interface CommandItem {
@@ -35,11 +39,16 @@ export function CommandPalette({
   onOpenExport,
   onOpenSettings,
   onOpenShortcuts,
+  initialMode = 'commands',
 }: CommandPaletteProps) {
+  const [mode, setMode] = useState<'commands' | 'files'>(initialMode);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  useEffect(() => { setMode(initialMode); setSelectedIndex(0); }, [initialMode]);
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
   const lang = useStore((s) => s.language);
+  const projectId = useStore((s) => s.currentProject?.id ?? null);
+  const projectTitle = useStore((s) => s.currentProject?.title ?? '');
   const saveProject = useStore((s) => s.saveProject);
   const toggleFocusMode = useStore((s) => s.toggleFocusMode);
   const toggleSidebar = useStore((s) => s.toggleSidebar);
@@ -50,10 +59,14 @@ export function CommandPalette({
   const setTheme = useStore((s) => s.setTheme);
   const setView = useStore((s) => s.setView);
   const closeProject = useStore((s) => s.closeProject);
+  const hideToMainMenu = useStore((s) => s.hideToMainMenu);
   const importMarkdownVault = useStore((s) => s.importMarkdownVault);
   const binder = useStore((s) => s.currentProject?.binder);
   const currentNode = useStore((s) => s.currentNode);
   const selectNode = useStore((s) => s.selectNode);
+  const addChild = useStore((s) => s.addChild);
+  const defaultDocType = useStore((s) => s.defaultDocType);
+  const defaultStatus = useStore((s) => s.defaultStatus);
   const toggleScratchpad = useStore((s) => s.toggleScratchpad);
   const duplicateNode = useStore((s) => s.duplicateNode);
   const openOrCreateDailyNote = useStore((s) => s.openOrCreateDailyNote);
@@ -63,8 +76,82 @@ export function CommandPalette({
   const showAcademyInProject = useStore((s) => s.showAcademyInProject);
   const design = useStore((s) => s.design);
   const setDesign = useStore((s) => s.setDesign);
+  const crystalGlass = useStore((s) => s.crystalGlass);
+  const cursorGlow = useStore((s) => s.cursorGlow);
+  const updateSettings = useStore((s) => s.updateSettings);
+  const createArtboardInBinder = useStore((s) => s.createArtboardInBinder);
 
   const allDocs = useMemo(() => (binder ? flattenDocuments(binder) : []), [binder]);
+  const [savedWorkspaces, setSavedWorkspaces] = useState<WorkspaceSnapshot[]>(() => loadSavedWorkspaces(projectId));
+  const noteTemplates = useMemo(() => [...BUILTIN_NOTE_TEMPLATES, ...loadCustomNoteTemplates()], []);
+
+  const applyWorkspace = useCallback((ws: WorkspaceSnapshot) => {
+    const st = useStore.getState();
+    st.setView(ws.view);
+    if (st.sidebarVisible !== ws.sidebarVisible) st.toggleSidebar();
+    if (st.inspectorVisible !== ws.inspectorVisible) st.toggleInspector();
+    if (st.focusMode !== ws.focusMode) st.toggleFocusMode();
+    if (ws.splitDocId !== undefined) st.setSplitDocId(ws.splitDocId);
+    onClose();
+  }, [onClose]);
+
+  const saveCurrentWorkspace = useCallback(async () => {
+    const name = await showPrompt(t(lang, 'Название рабочего пространства'), t(lang, 'Моё пространство'));
+    if (!name || !name.trim()) return;
+    const st = useStore.getState();
+    const snap: WorkspaceSnapshot = {
+      id: uid('ws'),
+      name: name.trim().slice(0, 48),
+      view: st.view,
+      sidebarVisible: st.sidebarVisible,
+      inspectorVisible: st.inspectorVisible,
+      focusMode: st.focusMode,
+      splitDocId: st.splitDocId,
+      createdAt: Date.now(),
+    };
+    const next = [snap, ...savedWorkspaces.filter((w) => w.name.toLowerCase() !== snap.name.toLowerCase())];
+    setSavedWorkspaces(next);
+    saveCustomWorkspaces(projectId, next);
+    onClose();
+  }, [lang, savedWorkspaces, projectId, onClose]);
+
+  const insertNoteTemplate = useCallback((tplBody: string, tplName: string) => {
+    const title = currentNode ? displayTitle(currentNode, lang) : tplName;
+    const rendered = renderTemplateVariables(tplBody, {
+      title,
+      project: projectTitle,
+      locale: localeOf(lang),
+    });
+    if (currentNode && currentNode.kind === 'document') {
+      const sep = currentNode.content.trim() ? '\n\n' : '';
+      updateNode(currentNode.id, { content: `${currentNode.content}${sep}${rendered}` });
+      setView('editor');
+    } else {
+      const created = {
+        id: uid('doc'),
+        title: tplName,
+        kind: 'document' as const,
+        docType: safeDocType(defaultDocType),
+        fileExt: 'md',
+        status: safeStatus(defaultStatus),
+        label: 'none' as const,
+        synopsis: '',
+        notes: '',
+        content: rendered,
+        tags: [],
+        comments: [],
+        snapshots: [],
+        children: [],
+        wordTarget: 0,
+        include: true,
+        origin: 'template',
+      };
+      addChild(null, created);
+      selectNode(created);
+      setView('editor');
+    }
+    onClose();
+  }, [currentNode, lang, projectTitle, updateNode, setView, defaultDocType, defaultStatus, addChild, selectNode, onClose]);
 
   const commands: CommandItem[] = useMemo(() => [
     {
@@ -145,6 +232,21 @@ export function CommandPalette({
     { id: 'view-mindmap', label: t(lang, 'Интеллект-карта'), icon: Network, action: () => { setView('mindmap'); onClose(); }, keywords: ['mindmap', 'карта', 'ассоциации'] },
     { id: 'view-graph', label: t(lang, 'Граф фрагментов'), icon: Network, action: () => { setView('graph'); onClose(); }, keywords: ['graph', 'граф', 'связи'] },
     { id: 'view-analytics', label: t(lang, 'Аналитика текста'), icon: BarChart3, action: () => { setView('analytics'); onClose(); }, keywords: ['analytics', 'аналитика', 'анализ', 'стиль'] },
+    { id: 'view-continuity', label: t(lang, 'Непрерывность и канон сюжета'), icon: ShieldCheck, action: () => { setView('analytics'); onClose(); }, keywords: ['continuity', 'canon', 'канон', 'непрерывность', 'противоречия', 'ошибки', 'персонажи'] },
+    {
+      id: 'create-artboard',
+      label: t(lang, 'Новый графический холст'),
+      icon: Brush,
+      action: () => {
+        const created = createArtboardInBinder(null, t(lang, 'Новый графический холст'));
+        if (created) {
+          selectNode(created);
+          setView('editor');
+        }
+        onClose();
+      },
+      keywords: ['artboard', 'canvas', 'draw', 'paint', 'cover', 'map', 'холст', 'рисование', 'обложка', 'карта'],
+    },
     { id: 'view-ai', label: t(lang, 'ИИ-соавтор'), icon: Brain, action: () => { setView('ai'); onClose(); }, keywords: ['ai', 'ии', 'нейросеть', 'соавтор', 'ollama', 'chat'] },
     { id: 'view-database', label: t(lang, 'База данных'), icon: Database, action: () => { setView('database'); onClose(); }, keywords: ['database', 'база', 'данных', 'таблица', 'baza'] },
     ...(showAcademyInProject ? [{ id: 'view-academy', label: t(lang, 'Академия письма'), icon: GraduationCap, action: () => { setView('academy'); onClose(); }, keywords: ['academy', 'writing', 'course', 'академия', 'курс', 'письмо', 'учиться'] }] : []),
@@ -192,23 +294,65 @@ export function CommandPalette({
     ...(onOpenShortcuts ? [{ id: 'shortcuts', label: t(lang, 'Горячие клавиши'), icon: Keyboard, action: () => { onClose(); onOpenShortcuts(); }, keywords: ['shortcuts', 'hotkeys', 'keys', 'клавиши', 'горячие', 'справка'] }] : []),
     ...(currentNode ? [{ id: 'duplicate-doc', label: t(lang, 'Дублировать текущий документ'), icon: Copy, action: () => { duplicateNode(currentNode.id); onClose(); }, keywords: ['duplicate', 'copy', 'дублировать', 'копия'] }] : []),
     { id: 'design-toggle', label: t(lang, 'Переключить дизайн интерфейса'), icon: Palette, action: () => { const idx = UI_DESIGNS.indexOf(design); setDesign(UI_DESIGNS[(idx + 1) % UI_DESIGNS.length]); onClose(); }, keywords: ['design', 'ui', 'layout', 'дизайн', 'интерфейс'] },
+    {
+      id: 'toggle-crystal-glass',
+      label: crystalGlass ? t(lang, 'Выключить Crystal Glass') : t(lang, 'Включить Crystal Glass'),
+      icon: Sparkles,
+      action: () => { updateSettings({ crystalGlass: !crystalGlass }); onClose(); },
+      keywords: ['crystal', 'glass', 'стекло', 'хрусталь', 'эффект'],
+    },
+    {
+      id: 'toggle-cursor-glow',
+      label: cursorGlow ? t(lang, 'Выключить подсветку вокруг курсора') : t(lang, 'Включить подсветку вокруг курсора'),
+      icon: MousePointer2,
+      action: () => { updateSettings({ cursorGlow: !cursorGlow }); onClose(); },
+      keywords: ['cursor', 'glow', 'курсор', 'подсветка', 'свечение'],
+    },
+    ...(
+      [
+        ['current', 'Классический', ['classic', 'классический']],
+        ['new', 'Минимализм', ['minimal', 'минимализм']],
+        ['studio', 'Книжная студия', ['book', 'studio', 'книжная', 'студия']],
+        ['zen', 'Дзен-фокус', ['zen', 'дзен', 'фокус']],
+        ['cyber', 'Неон-студия', ['cyber', 'neon', 'неон', 'кокпит']],
+      ] as const
+    ).map(([id, labelKey, kws]) => ({
+      id: `design-${id}`,
+      label: `${t(lang, 'Дизайн')}: ${t(lang, labelKey)}`,
+      icon: Palette,
+      action: () => { setDesign(id); onClose(); },
+      keywords: ['design', 'ui', 'дизайн', ...kws],
+    })),
+    { id: 'ws-save', label: t(lang, 'Сохранить текущее рабочее пространство...'), icon: Layers, action: () => { void saveCurrentWorkspace(); }, keywords: ['workspace', 'layout', 'save', 'рабочее пространство', 'макет'] },
+    ...[...savedWorkspaces, ...BUILTIN_WORKSPACES].map((ws) => ({
+      id: `ws-${ws.id}`,
+      label: `${t(lang, 'Рабочее пространство')}: ${ws.builtin ? t(lang, ws.name) : ws.name}`,
+      icon: Layers,
+      action: () => applyWorkspace(ws),
+      keywords: ['workspace', 'layout', 'пространство', ws.name.toLowerCase()],
+    })),
+    ...noteTemplates.map((tpl) => ({
+      id: `ntpl-${tpl.id}`,
+      label: `${t(lang, 'Вставить шаблон')}: ${tpl.builtin ? t(lang, tpl.name) : tpl.name}`,
+      icon: LayoutTemplate,
+      action: () => insertNoteTemplate(tpl.body, tpl.builtin ? t(lang, tpl.name) : tpl.name),
+      keywords: ['template', 'snippet', 'шаблон', 'вставить', tpl.name.toLowerCase()],
+    })),
     { id: 'tutorial', label: t(lang, 'Пройти обучение'), icon: GraduationCap, action: () => { startTutorial(); onClose(); }, keywords: ['tutorial', 'guide', 'обучение', 'гид'] },
     { id: 'import-markdown', label: t(lang, 'Импорт папки Markdown (.md)'), icon: Download, action: () => { onClose(); importMarkdownVault(); }, keywords: ['import', 'markdown', 'md', 'импорт', 'папка', 'заметки'] },
-    { id: 'exit', label: t(lang, 'Выйти в главное меню'), icon: LogOut, action: () => { closeProject(); onClose(); }, keywords: ['exit', 'выход', 'меню', 'главная', 'close'] },
-  ], [lang, onClose, onOpenSearch, saveProject, onOpenExport, toggleFocusMode, toggleSidebar, toggleInspector, setTheme, onOpenSettings, setView, toggleScratchpad, openOrCreateDailyNote, splitNodeAtOffset, updateNode, splitDocId, setSplitDocId, allDocs, currentNode, toggleTypewriter, onOpenShortcuts, duplicateNode, design, setDesign, startTutorial, importMarkdownVault, closeProject]);
+    { id: 'home-hide', label: t(lang, 'Перейти в главное меню (проект останется открытым)'), icon: LogOut, action: () => { hideToMainMenu(); onClose(); }, keywords: ['home', 'menu', 'главное', 'меню', 'скрыть'] },
+    { id: 'exit', label: t(lang, 'Закрыть проект'), icon: X, action: () => { void closeProject(); onClose(); }, keywords: ['exit', 'close', 'закрыть', 'проект', 'выход'] },
+  ], [lang, onClose, onOpenSearch, saveProject, onOpenExport, toggleFocusMode, toggleSidebar, toggleInspector, setTheme, onOpenSettings, setView, showAcademyInProject, createArtboardInBinder, selectNode, toggleScratchpad, openOrCreateDailyNote, splitNodeAtOffset, updateNode, splitDocId, setSplitDocId, allDocs, currentNode, toggleTypewriter, onOpenShortcuts, duplicateNode, design, setDesign, crystalGlass, cursorGlow, updateSettings, savedWorkspaces, noteTemplates, applyWorkspace, saveCurrentWorkspace, insertNoteTemplate, startTutorial, importMarkdownVault, closeProject, hideToMainMenu]);
 
   const filteredCommands = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    const cmdMatches = commands.filter(
-      (cmd) => cmd.label.toLowerCase().includes(q) || cmd.keywords.some((kw) => kw.includes(q)),
-    );
     const docMatches: CommandItem[] = allDocs
       .filter((d) => {
+        if (!q) return mode === 'files';
         const title = displayTitle(d, lang).toLowerCase();
         return title.includes(q) || d.tags.some((tg) => tg.toLowerCase().includes(q));
       })
-      .slice(0, 8)
+      .slice(0, mode === 'files' ? 24 : 8)
       .map((d) => ({
         id: `doc-${d.id}`,
         label: displayTitle(d, lang),
@@ -216,8 +360,54 @@ export function CommandPalette({
         action: () => { selectNode(d); setView('editor'); onClose(); },
         keywords: [],
       }));
-    return [...cmdMatches, ...docMatches];
-  }, [query, commands, allDocs, lang, selectNode, setView, onClose]);
+
+    const exactExists = q.length > 0 && allDocs.some((d) => displayTitle(d, lang).toLowerCase() === q);
+    const createQuickItem: CommandItem[] =
+      q.length > 0 && !exactExists
+        ? [
+            {
+              id: 'quick-create-doc',
+              label: t(lang, 'Создать заметку «{title}»', { title: query.trim() }),
+              icon: FilePlus2,
+              action: () => {
+                const created = {
+                  id: uid('doc'),
+                  title: query.trim(),
+                  kind: 'document' as const,
+                  docType: safeDocType(defaultDocType),
+                  fileExt: 'md',
+                  status: safeStatus(defaultStatus),
+                  label: 'none' as const,
+                  synopsis: '',
+                  notes: '',
+                  content: '',
+                  tags: [],
+                  comments: [],
+                  snapshots: [],
+                  children: [],
+                  wordTarget: 0,
+                  include: true,
+                  origin: 'quick-switcher',
+                };
+                addChild(null, created);
+                selectNode(created);
+                setView('editor');
+                onClose();
+              },
+              keywords: [],
+            },
+          ]
+        : [];
+
+    if (mode === 'files') {
+      return [...docMatches, ...createQuickItem];
+    }
+    if (!q) return commands;
+    const cmdMatches = commands.filter(
+      (cmd) => cmd.label.toLowerCase().includes(q) || cmd.keywords.some((kw) => kw.includes(q)),
+    );
+    return [...cmdMatches, ...docMatches, ...createQuickItem];
+  }, [query, commands, allDocs, lang, mode, selectNode, setView, onClose, addChild, defaultDocType, defaultStatus]);
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -262,10 +452,26 @@ export function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t(lang, 'Введите команду...')}
+            placeholder={mode === 'files' ? t(lang, 'Быстрый переход к заметке или создание новой...') : t(lang, 'Введите команду...')}
             className="flex-1 bg-transparent border-none outline-none text-lg"
             autoFocus
           />
+          <div className="flex items-center rounded-lg border border-border-light dark:border-dark-border p-0.5 text-xs shrink-0">
+            <button
+              type="button"
+              onClick={() => { setMode('commands'); setSelectedIndex(0); }}
+              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'commands' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+            >
+              {t(lang, 'Команды')}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setMode('files'); setSelectedIndex(0); }}
+              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'files' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+            >
+              {t(lang, 'Заметки')}
+            </button>
+          </div>
           <button onClick={onClose} className="p-2 hover:bg-paper-elevated dark:hover:bg-dark-elevated rounded-lg">
             <X className="w-5 h-5" />
           </button>
@@ -310,7 +516,7 @@ export function CommandPalette({
             <span>{t(lang, 'Enter выбрать')}</span>
             <span>{t(lang, 'Esc закрыть')}</span>
           </div>
-          <span>Ctrl+K</span>
+          <span>{mode === 'files' ? 'Ctrl+O' : 'Ctrl+K'}</span>
         </div>
       </div>
     </div>

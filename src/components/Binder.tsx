@@ -4,8 +4,9 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { useStore } from '../store/useStore';
 import {
   ChevronRight, ChevronDown, FileText, Folder, Plus, Trash2, FilePlus, FolderPlus, Download, Pin, Copy, ChevronsUpDown, CheckSquare, Merge, X, CalendarPlus, BookmarkPlus,
-  Upload, FileImage, FileAudio, FileVideo, FileCode, FileSpreadsheet, FileArchive, File, Sparkles,
+  Upload, FileImage, FileAudio, FileVideo, FileCode, FileSpreadsheet, FileArchive, File, Sparkles, LayoutGrid, Hash, Pencil, Palette,
 } from 'lucide-react';
+import { buildTagTree, computeTagRenamePatches, type TagTreeNode } from '../utils/tagExplorer';
 import { CreateFileModal } from './CreateFileModal';
 import {
   BUILTIN_COLLECTIONS,
@@ -27,7 +28,7 @@ import {
   splitTitleAndExt,
 } from '../utils/fileTypes';
 import { formatNumber, t } from '../i18n';
-import { showConfirm } from '../utils/dialog';
+import { showConfirm, showPrompt } from '../utils/dialog';
 import { useVirtualWindow } from './VirtualList';
 
 const STATUS_DOT: Record<Status, string> = {
@@ -63,6 +64,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
   const [showAddMenu, setShowAddMenu] = useState(false);
   const [addMenuPos, setAddMenuPos] = useState<{ top: number; left: number; maxHeight: number } | null>(null);
   const [showCreateFileModal, setShowCreateFileModal] = useState(false);
+  const [createFileInitialMode, setCreateFileInitialMode] = useState<'file' | 'artboard'>('file');
 
   const updateAddMenuPosition = useCallback(() => {
     const wrap = addMenuWrapRef.current;
@@ -146,10 +148,29 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
   const [renameText, setRenameText] = useState('');
   const [batchMode, setBatchMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [showTagExplorer, setShowTagExplorer] = useState(false);
+  const [tagFilter, setTagFilter] = useState<string | null>(null);
 
-  const totalWordCount = useMemo(
-    () => (currentProject ? projectWordCount(currentProject.binder) : 0),
+  const tagTree = useMemo<TagTreeNode[]>(
+    () => (currentProject?.binder ? buildTagTree(currentProject.binder) : []),
     [currentProject?.binder],
+  );
+
+  const handleRenameTagGlobally = async (oldTag: string) => {
+    if (!currentProject) return;
+    const nextName = await showPrompt(t(lang, 'Переименовать тег во всём проекте'), oldTag);
+    if (!nextName || !nextName.trim()) return;
+    const patches = computeTagRenamePatches(currentProject.binder, oldTag, nextName.trim());
+    for (const p of patches) {
+      updateNode(p.id, { tags: p.tags });
+    }
+    if (tagFilter === oldTag) setTagFilter(nextName.trim().replace(/^#/, ''));
+  };
+
+  const projectBinder = currentProject?.binder;
+  const totalWordCount = useMemo(
+    () => (projectBinder ? projectWordCount(projectBinder) : 0),
+    [projectBinder],
   );
 
   // O(N) bottom-up subtree word rollup for folders
@@ -192,7 +213,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
     const q = deferredQuery.trim().toLowerCase();
     const out: Array<{ node: Node; depth: number; hasChildren: boolean; isExpanded: boolean }> = [];
 
-    if (!q && statusFilter === 'all' && activeCollectionId === 'all') {
+    if (!q && statusFilter === 'all' && activeCollectionId === 'all' && !tagFilter) {
       const walk = (list: Node[], depth: number) => {
         for (let i = 0; i < list.length; i++) {
           const n = list[i];
@@ -215,8 +236,9 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
       const cached = matchMemo.get(n.id);
       if (cached !== undefined) return cached;
       const statusOk = statusFilter === 'all' || (n.kind === 'document' && n.status === statusFilter);
+      const tagOk = !tagFilter || (n.kind === 'document' && n.tags.some((tg) => tg === tagFilter || tg.startsWith(`${tagFilter}/`)));
       const colOk = activeCollection.id === 'all' || matchesCollection(n, activeCollection, displayTitle(n, lang));
-      let ok = statusOk && colOk && (!q || displayTitle(n, lang).toLowerCase().includes(q) || (q.length >= 2 && Boolean(n.content && n.content.toLowerCase().includes(q))));
+      let ok = statusOk && tagOk && colOk && (!q || displayTitle(n, lang).toLowerCase().includes(q) || (q.length >= 2 && Boolean(n.content && n.content.toLowerCase().includes(q))));
       if (!ok && n.children.length > 0) {
         for (let i = 0; i < n.children.length; i++) {
           if (doesMatch(n.children[i])) { ok = true; break; }
@@ -236,7 +258,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
     };
     walkFiltered(binder, 0);
     return out;
-  }, [currentProject?.binder, expandedNodes, deferredQuery, statusFilter, activeCollectionId, customCollections, lang]);
+  }, [currentProject?.binder, expandedNodes, deferredQuery, statusFilter, activeCollectionId, customCollections, tagFilter, lang]);
 
   const { containerRef: listRef, onScroll: onListScroll, range: vRange } = useVirtualWindow(flatRows.length, 36, 12);
 
@@ -278,6 +300,22 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
     if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
   };
 
+  const createNewCanvas = () => {
+    const node: Node = {
+      ...makeNode('document'),
+      title: markDefaultTitle('Новый холст'),
+      fileExt: 'canvas',
+      mimeType: 'application/json',
+      mediaKind: 'code',
+      include: false,
+      content: '{\n  "nodes": [],\n  "edges": []\n}',
+    };
+    addChild(parentForNew, node);
+    selectNode(node);
+    setShowAddMenu(false);
+    if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));
+  };
+
   const createNewFolder = () => {
     const node = makeNode('folder');
     addChild(parentForNew, node);
@@ -306,6 +344,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
     if (n.kind === 'folder') return <Folder className={`${sizeClass} text-accent dark:text-dark-accent flex-shrink-0`} />;
     const mk = getNodeMediaKind(n);
     const ext = getNodeFileExt(n);
+    if (mk === 'artboard') return <Palette className={`${sizeClass} flex-shrink-0 text-amber-500 dark:text-amber-400`} />;
     if (mk === 'image') return <FileImage className={`${sizeClass} flex-shrink-0 text-emerald-600 dark:text-emerald-400`} />;
     if (mk === 'audio') return <FileAudio className={`${sizeClass} flex-shrink-0 text-violet-600 dark:text-violet-400`} />;
     if (mk === 'video') return <FileVideo className={`${sizeClass} flex-shrink-0 text-rose-600 dark:text-rose-400`} />;
@@ -386,7 +425,9 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         };
         return find(currentProject.binder);
       })() : null;
-      if (target && target.kind === 'document') {
+      if (target && target.kind === 'document' && target.mediaKind === 'artboard') {
+        updateNode(renamingId, { title: renameText.trim(), fileExt: '', mediaKind: 'artboard' });
+      } else if (target && target.kind === 'document') {
         const parsed = splitTitleAndExt(renameText, getNodeFileExt(target));
         const info = classifyExtension(parsed.fileExt);
         if (!target.assetPath) {
@@ -422,7 +463,12 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
       <div
         key={node.id}
         draggable={!renamingId}
-        onDragStart={(e) => { setDragId(node.id); e.dataTransfer.effectAllowed = 'move'; }}
+        onDragStart={(e) => {
+          setDragId(node.id);
+          e.dataTransfer.effectAllowed = 'copyMove';
+          e.dataTransfer.setData('application/x-ketharune-node', node.id);
+          e.dataTransfer.setData('text/plain', displayFileName(node, lang));
+        }}
         onDragEnd={() => { setDragId(null); setDropTarget(null); }}
         onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); if (dragId && dragId !== node.id) setDropTarget(node.id); }}
         onDragLeave={() => setDropTarget((t) => (t === node.id ? null : t))}
@@ -471,6 +517,8 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         )}
         {hasChildren ? (
           <button
+            type="button"
+            aria-label={isExpanded ? t(lang, 'Свернуть') : t(lang, 'Развернуть')}
             onClick={(e) => { e.stopPropagation(); toggleExpand(node.id); }}
             className="p-0.5 hover:bg-paper dark:hover:bg-dark-bg rounded"
           >
@@ -565,6 +613,13 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           <h2 className="font-semibold text-sm">{t(lang, 'Рукопись')}</h2>
           <div className="flex items-center gap-0.5 relative">
             <button
+              onClick={() => setShowTagExplorer((v) => !v)}
+              className={`p-1.5 rounded-lg transition-colors ${showTagExplorer || tagFilter ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary hover:text-accent dark:hover:text-dark-accent'}`}
+              title={t(lang, 'Обозреватель тегов')}
+            >
+              <Hash className="w-3.5 h-3.5" />
+            </button>
+            <button
               onClick={() => openOrCreateDailyNote()}
               className="p-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary hover:text-accent dark:hover:text-dark-accent"
               title={t(lang, 'Заметка дня (Daily Note)')}
@@ -613,9 +668,20 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                   <button type="button" onClick={createNewDocument} className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors">
                     <FilePlus className="w-4 h-4 shrink-0" /><span className="text-sm leading-snug">{t(lang, 'Новый документ')}</span>
                   </button>
+                  <button type="button" onClick={createNewCanvas} className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors">
+                    <LayoutGrid className="w-4 h-4 shrink-0 text-violet-500" /><span className="text-sm leading-snug">{t(lang, 'Новый холст (.canvas)')}</span>
+                  </button>
                   <button
                     type="button"
-                    onClick={() => { setShowAddMenu(false); setShowCreateFileModal(true); }}
+                    onClick={() => { setShowAddMenu(false); setCreateFileInitialMode('artboard'); setShowCreateFileModal(true); }}
+                    className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors"
+                  >
+                    <Palette className="w-4 h-4 shrink-0 text-amber-500" />
+                    <span className="text-sm leading-snug">{t(lang, 'Графический холст')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setShowAddMenu(false); setCreateFileInitialMode('file'); setShowCreateFileModal(true); }}
                     className="w-full px-3.5 py-2.5 text-left hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2.5 transition-colors"
                   >
                     <Sparkles className="w-4 h-4 shrink-0 text-accent dark:text-dark-accent" />
@@ -698,6 +764,62 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
             </button>
           )}
         </div>
+        {showTagExplorer && (
+          <div className="p-2 rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg space-y-1.5 max-h-44 overflow-y-auto custom-scrollbar">
+            <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-ink-tertiary">
+              <span>{t(lang, 'Обозреватель тегов')} ({tagTree.length})</span>
+              {tagFilter && (
+                <button
+                  type="button"
+                  onClick={() => setTagFilter(null)}
+                  className="text-accent hover:underline normal-case"
+                >
+                  {t(lang, 'Сбросить')}
+                </button>
+              )}
+            </div>
+            {tagTree.length === 0 ? (
+              <div className="text-[11px] text-ink-tertiary py-1">{t(lang, 'В проекте пока нет тегов')}</div>
+            ) : (
+              <div className="space-y-0.5">
+                {(() => {
+                  const renderTagBranch = (items: TagTreeNode[], depth = 0): React.ReactNode =>
+                    items.map((tg) => (
+                      <div key={tg.fullTag}>
+                        <div
+                          style={{ paddingLeft: depth * 12 }}
+                          className={`group flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] ${
+                            tagFilter === tg.fullTag
+                              ? 'bg-accent/15 text-accent dark:text-dark-accent font-medium'
+                              : 'hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-secondary dark:text-dark-text-secondary'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setTagFilter((cur) => (cur === tg.fullTag ? null : tg.fullTag))}
+                            className="flex-1 text-left truncate"
+                          >
+                            #{tg.segment}
+                          </button>
+                          <span className="text-[10px] opacity-65 tabular-nums">{tg.totalCount}</span>
+                          <button
+                            type="button"
+                            onClick={() => void handleRenameTagGlobally(tg.fullTag)}
+                            className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-paper dark:hover:bg-dark-bg text-ink-tertiary hover:text-accent"
+                            title={t(lang, 'Переименовать тег во всём проекте')}
+                          >
+                            <Pencil className="w-2.5 h-2.5" />
+                          </button>
+                        </div>
+                        {tg.children.length > 0 && renderTagBranch(tg.children, depth + 1)}
+                      </div>
+                    ));
+                  return renderTagBranch(tagTree);
+                })()}
+              </div>
+            )}
+          </div>
+        )}
         <div className="flex items-center gap-1 flex-wrap">
           {(['all', 'idea', 'plan', 'draft', 'revision', 'done'] as const).map((st) => (
             <button
@@ -880,6 +1002,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
       {showCreateFileModal && (
         <CreateFileModal
           parentId={parentForNew}
+          initialMode={createFileInitialMode}
           onClose={() => setShowCreateFileModal(false)}
           onCreated={() => {
             if (parentForNew) setExpandedNodes((s) => new Set(s).add(parentForNew));

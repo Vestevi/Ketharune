@@ -94,8 +94,8 @@ fn write_nodes(
             continue;
         }
         if node.kind == NodeKind::Document
-            && !node.asset_path.is_empty()
-            && node.content.trim().is_empty()
+            && (node.media_kind == "artboard"
+                || (!node.asset_path.is_empty() && node.content.trim().is_empty()))
         {
             continue;
         }
@@ -287,6 +287,12 @@ fn write_html_nodes(
             }
             write_html_nodes(&node.children, (depth + 1).min(4), project, options, out);
             last_doc = false;
+            continue;
+        }
+        if node.kind == NodeKind::Document
+            && (node.media_kind == "artboard"
+                || (!node.asset_path.is_empty() && node.content.trim().is_empty()))
+        {
             continue;
         }
         if last_doc {

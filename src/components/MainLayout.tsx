@@ -62,10 +62,11 @@ export function MainLayout() {
   const [exportNode, setExportNode] = useState<Node | null>(null);
   const openSettings = useStore((s) => s.openSettings);
   const closeSettings = useStore((s) => s.closeSettings);
-  const setShowSettings = (v: boolean) => { if (v) openSettings(); else closeSettings(); };
+  const setShowSettings = useCallback((v: boolean) => { if (v) openSettings(); else closeSettings(); }, [openSettings, closeSettings]);
   const [showProjectSettings, setShowProjectSettings] = useState(false);
   const [showFocusTimer, setShowFocusTimer] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [commandPaletteMode, setCommandPaletteMode] = useState<'commands' | 'files'>('commands');
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -170,7 +171,13 @@ export function MainLayout() {
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.code === 'KeyK') {
         e.preventDefault();
+        setCommandPaletteMode('commands');
         setShowCommandPalette((v) => !v);
+      }
+      if (mod && !e.shiftKey && e.code === 'KeyO') {
+        e.preventDefault();
+        setCommandPaletteMode('files');
+        setShowCommandPalette(true);
       }
       if (mod && e.code === 'KeyS') {
         e.preventDefault();
@@ -214,7 +221,7 @@ export function MainLayout() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [saveProject]);
+  }, [saveProject, setShowSettings]);
 
   useEffect(() => {
     if (!autosave || !projectId) return;
@@ -241,23 +248,26 @@ export function MainLayout() {
     </div>
   );
 
-  const renderView = () => {
-    if (view === 'editor') return <Editor />;
-    return (
-      <Suspense fallback={viewFallback}>
-        {view === 'corkboard' && <CorkboardView />}
-        {view === 'outline' && <OutlineView />}
-        {view === 'timeline' && <TimelineView />}
-        {view === 'research' && <ResearchView />}
-        {view === 'mindmap' && <MindMapView />}
-        {view === 'graph' && <GraphView />}
-        {view === 'analytics' && <AnalyticsView />}
-        {view === 'ai' && <AIView />}
-        {view === 'database' && <DatabaseView />}
-        {view === 'academy' && <AcademyView />}
-      </Suspense>
-    );
-  };
+  const renderView = () => (
+    <div key={view} className="h-full min-h-0 keth-view-enter">
+      {view === 'editor' ? (
+        <Editor />
+      ) : (
+        <Suspense fallback={viewFallback}>
+          {view === 'corkboard' && <CorkboardView />}
+          {view === 'outline' && <OutlineView />}
+          {view === 'timeline' && <TimelineView />}
+          {view === 'research' && <ResearchView />}
+          {view === 'mindmap' && <MindMapView />}
+          {view === 'graph' && <GraphView />}
+          {view === 'analytics' && <AnalyticsView />}
+          {view === 'ai' && <AIView />}
+          {view === 'database' && <DatabaseView />}
+          {view === 'academy' && <AcademyView />}
+        </Suspense>
+      )}
+    </div>
+  );
 
   const dialogs = (
     <Suspense fallback={null}>
@@ -269,6 +279,7 @@ export function MainLayout() {
       <ScratchpadModal />
       {showCommandPalette && (
         <CommandPalette
+          initialMode={commandPaletteMode}
           onClose={() => setShowCommandPalette(false)}
           onOpenSearch={() => { setShowCommandPalette(false); setShowSearch(true); }}
           onOpenExport={() => { setShowCommandPalette(false); setExportNode(null); setShowExport(true); }}
@@ -313,7 +324,7 @@ export function MainLayout() {
             onSettings={() => setShowSettings(true)}
             onProjectSettings={() => setShowProjectSettings(true)}
             onFocusTimer={() => setShowFocusTimer(true)}
-            onCommand={() => setShowCommandPalette(true)}
+            onCommand={() => { setCommandPaletteMode('commands'); setShowCommandPalette(true); }}
           />
         )}
         <MobileFAB onClick={createDoc} />
@@ -348,7 +359,7 @@ export function MainLayout() {
         onOpenSearch={() => setShowSearch(true)}
         onOpenExport={() => { setExportNode(null); setShowExport(true); }}
         onOpenSettings={() => setShowSettings(true)}
-        onOpenCommandPalette={() => setShowCommandPalette(true)}
+        onOpenCommandPalette={() => { setCommandPaletteMode('commands'); setShowCommandPalette(true); }}
         onOpenProjectSettings={() => setShowProjectSettings(true)}
         onToggleFocusTimer={() => setShowFocusTimer((v) => !v)}
         onOpenShortcuts={() => setShowShortcuts(true)}

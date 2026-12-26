@@ -719,6 +719,19 @@ async fn write_text_file(path: String, content: String) -> Result<(), String> {
 }
 
 #[tauri::command]
+async fn write_binary_file(path: String, base64_data: String) -> Result<(), String> {
+    run_blocking(move || {
+        let payload = base64_data
+            .split_once(',')
+            .map(|(_, b)| b)
+            .unwrap_or(&base64_data);
+        let bytes = store::base64_decode(payload.trim())?;
+        std::fs::write(&path, bytes).map_err(|e| format!("Ошибка записи файла: {}", e))
+    })
+    .await
+}
+
+#[tauri::command]
 async fn import_markdown_vault_files(dir: String) -> Result<Vec<markdown_vault::VaultFile>, String> {
     run_blocking(move || Ok(markdown_vault::import_vault(&dir)?.files)).await
 }
@@ -1323,12 +1336,48 @@ async fn db_sync_project(
     run_blocking(move || database::sync_project(&base, &project_id, &db_name, &project)).await
 }
 
+#[tauri::command]
+fn show_main_window(window: tauri::Window) {
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
+    #[cfg(target_os = "android")]
+    {
+        let _ = window;
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let _portable = configure_portable_env();
-    tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
+    let builder = tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init());
+
+    #[cfg(not(target_os = "android"))]
+    let builder = builder
+        .on_page_load(|webview, payload| {
+            if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
+                let _ = webview.window().show();
+            }
+        })
+        .setup(|app| {
+            let handle = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                std::thread::sleep(std::time::Duration::from_millis(450));
+                if let Some(win) = handle.get_webview_window("main") {
+                    if !win.is_visible().unwrap_or(true) {
+                        let _ = win.show();
+                    }
+                }
+            });
+            Ok(())
+        });
+
+    builder
         .invoke_handler(tauri::generate_handler![
+            show_main_window,
             list_projects,
             load_project,
             save_project,
@@ -1344,6 +1393,7 @@ pub fn run() {
             export_project_to,
             export_manuscript_archive_to,
             write_text_file,
+            write_binary_file,
             import_markdown_vault_files,
             import_markdown_vault,
             import_project_asset_files,

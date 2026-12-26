@@ -8,7 +8,16 @@ Ketharune este un spațiu de lucru desktop și mobil pentru scriitori, scenariș
 
 Toate proiectele, setările și fișierele audio rămân strict pe computer sau pe telefon. Fără cloud, fără abonamente și fără telemetrie.
 
-Versiune: **v0.1.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
+Versiune: **v0.2.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
+
+## Noutăți în v0.2.0
+
+- **Studio pânză grafică (Artboard)** — creează coperte, schițe și hărți cu straturi, moduri de amestecare, pensule, decupare, filtre, 14 ștampile vectoriale cartografice, 12 ornamente editoriale și export rapid PNG / JPEG / WebP.
+- **Pânză vizuală infinită (`.canvas`)** — aranjează fluid carduri, grupuri și conexiuni sincronizate automat cu Graful 2D / 3D.
+- **Verificator de continuitate și canon** — detectează offline contradicții de aspect, anomalii cronologice, variante de scriere a numelor, nume frecvente necatalogate și **Matricea prezenței pe capitole**.
+- **Ornamente tipografice de carte** — 12 separatoare vectoriale originale afișate în modul Citire, comenzile `/ornament` și `/asterism` și previzualizarea exportului.
+- **Tragere de pe întreaga suprafață a cardului** — reordonează cardurile de oriunde din **Tablou** și **Bază de date** cu indicatori clari de poziție.
+- **Crystal Glass rafinat și UI calm** — eliminate contururile săltărețe la hover în toate cele 5 designuri, comutator nou pentru **Strălucirea cursorului**, pornire întunecată cu bară de progres și paletă `Ctrl+K` extinsă.
 
 ## Ce este înăuntru
 
@@ -30,7 +39,7 @@ Versiune: **v0.1.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
 
 ## Aspect și fonturi
 
-- **Modul interfață de utilizare Full Liquid Glass** — interfață opțională opțională din sticlă mată pentru toate cele 5 modele și 3 teme cu adâncime/neclaritate reglabilă (25–100%), 5 nuanțe de refracție (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), evidențieri subpunctuale, evidențieri de punct specular și subactiv.
+- **Modul interfață de utilizare Crystal Glass** — interfață opțională opțională din sticlă mată pentru toate cele 5 modele și 3 teme cu adâncime/neclaritate reglabilă (25–100%), 5 nuanțe de refracție (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), evidențieri subpunctuale, evidențieri de punct specular și subactiv.
 - 5 layout-uri distincte ale interfeței de utilizare (Classic, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) cu diferite structuri, ferestre și design de player.
 - 3 teme (luminoasă, întunecată, sepia) și 20 de culori presetate.
 - Setări independente de font pentru textul interfeței de utilizare, titlurile și numerele/codurile monospațiu – separate de fontul de scriere.
@@ -51,15 +60,15 @@ Interfața, mesajele backend, șabloanele și Academia de Scriere sunt traduse �
 
 ## Instalare
 
-Binarele `v0.1.5` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Binarele `v0.2.0` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opţiune | Fişier | Note |
 |---|---|---|
 | Instalator (NSIS) | `Ketharune-setup.exe` | Selectarea limbii și detectarea versiunii existente |
-| Instalator (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Pachetul standard Windows Installer |
-| Portabil | `Ketharune portable windows 0.1.5/Ketharune.exe` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
+| Instalator (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Pachetul standard Windows Installer |
+| Portabil | `Ketharune portable windows 0.2.0/Ketharune.exe` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Pachetele sunt construite de [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, versiuni APK-uri semnate)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (cele mai moderne dispozitive)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tablete x86 și emulatori)
-- `ketharune-0.1.5-universal.apk` (APK universal)
+- `ketharune-0.2.0-arm64-v8a.apk` (cele mai moderne dispozitive)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablete x86 și emulatori)
+- `ketharune-0.2.0-universal.apk` (APK universal)
 
 ## Comenzi rapide de la tastatură
 

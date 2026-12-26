@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/useStore';
 import type { Node, Status, Label } from '../../types';
 import {
@@ -16,6 +16,7 @@ import { t as translate } from '../../i18n';
 import { Plus, LayoutGrid, Columns, Rows, Search, Copy, Eye, EyeOff } from 'lucide-react';
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
 import { getNodeFileExt } from '../../utils/fileTypes';
+import { useCardDrag } from '../useCardDrag';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -51,12 +52,24 @@ const LABEL_TINT: Record<Label, string> = {
 
 type BoardMode = 'grid' | 'kanban' | 'swimlanes';
 
+interface CorkDragMeta {
+  index: number;
+  title: string;
+  synopsis: string;
+  status: Status;
+  label: Label;
+  words: number;
+  ext: string;
+}
+
 export function CorkboardView() {
   const currentProject = useStore((s) => s.currentProject);
   const updateNode = useStore((s) => s.updateNode);
   const selectNode = useStore((s) => s.selectNode);
   const setView = useStore((s) => s.setView);
   const moveNode = useStore((s) => s.moveNode);
+  const reparent = useStore((s) => s.reparent);
+  const moveToRoot = useStore((s) => s.moveToRoot);
   const addChild = useStore((s) => s.addChild);
   const duplicateNode = useStore((s) => s.duplicateNode);
   const deleteNode = useStore((s) => s.deleteNode);
@@ -70,15 +83,12 @@ export function CorkboardView() {
   const lang = useStore((s) => s.language);
 
   const [boardMode, setBoardMode] = useState<BoardMode>('grid');
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
-  const [dropColumn, setDropColumn] = useState<Status | null>(null);
-  const [editingCardId, setEditingCardId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Status | 'All'>('All');
   const [labelFilter, setLabelFilter] = useState<Label | 'All'>('All');
   const [query, setQuery] = useState('');
   const [targetFolderId, setTargetFolderId] = useState<string>('');
   const [visibleLimit, setVisibleLimit] = useState(60);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setVisibleLimit(60);
@@ -144,32 +154,66 @@ export function CorkboardView() {
     return lanes;
   }, [currentProject, boardMode, docs, query, lang]);
 
+  // Quick lookup for live drop indicator label (#index + zone name)
+  const cardIndexById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (boardMode === 'kanban') {
+      for (const st of statuses) {
+        const col = docs.filter((d) => d.status === st);
+        col.forEach((d, i) => map.set(d.id, i + 1));
+      }
+    } else if (boardMode === 'swimlanes') {
+      for (const lane of swimlanes) {
+        lane.docs.forEach((d, i) => map.set(d.id, i + 1));
+      }
+    } else {
+      docs.forEach((d, i) => map.set(d.id, i + 1));
+    }
+    return map;
+  }, [boardMode, docs, swimlanes]);
+
+  const { activeDrag, startCardPointerDown, shouldSuppressClick } = useCardDrag<CorkDragMeta>({
+    axis: boardMode === 'kanban' ? 'vertical' : 'horizontal',
+    scrollContainerRef,
+    onCommit: ({ dragId, meta, sourceZoneId, targetId, targetPlacement, targetZoneId }) => {
+      if (boardMode === 'kanban') {
+        if (targetZoneId?.startsWith('kanban:')) {
+          const destStatus = targetZoneId.slice(7) as Status;
+          if (destStatus !== meta.status) {
+            updateNode(dragId, { status: destStatus });
+          }
+        }
+        if (targetId && targetPlacement && targetId !== dragId) {
+          moveNode(dragId, targetId, targetPlacement);
+        }
+        return;
+      }
+
+      if (boardMode === 'swimlanes') {
+        if (targetId && targetPlacement && targetId !== dragId) {
+          moveNode(dragId, targetId, targetPlacement);
+          return;
+        }
+        if (targetZoneId?.startsWith('lane:') && targetZoneId !== sourceZoneId) {
+          const destLaneId = targetZoneId.slice(5);
+          if (destLaneId === '__root__') moveToRoot(dragId);
+          else reparent(dragId, destLaneId);
+        }
+        return;
+      }
+
+      // Grid mode
+      if (targetId && targetPlacement && targetId !== dragId) {
+        moveNode(dragId, targetId, targetPlacement);
+      }
+    },
+  });
+
   if (!currentProject) return null;
 
   const openInEditor = (node: Node) => {
     selectNode(node);
     setView('editor');
-  };
-
-  const onDropCard = (targetId: string, kanbanStatus?: Status) => {
-    if (dragId) {
-      if (boardMode === 'kanban' && kanbanStatus) {
-        updateNode(dragId, { status: kanbanStatus });
-      }
-      if (dragId !== targetId) moveNode(dragId, targetId);
-    }
-    setDragId(null);
-    setDropTargetId(null);
-    setDropColumn(null);
-  };
-
-  const onDropKanbanColumn = (st: Status) => {
-    if (dragId) {
-      updateNode(dragId, { status: st });
-    }
-    setDragId(null);
-    setDropTargetId(null);
-    setDropColumn(null);
   };
 
   const addScene = (statusOverride?: Status, folderIdOverride?: string | null) => {
@@ -198,31 +242,99 @@ export function CorkboardView() {
     addChild(parentId, node);
   };
 
-  const renderCard = (doc: Node, idx: number, compact = false, kanbanStatus?: Status) => {
+  const getDropHintBadge = (): string | null => {
+    if (!activeDrag) return null;
+    const { targetId, targetPlacement, targetZoneId, sourceZoneId } = activeDrag;
+    const isVert = boardMode === 'kanban';
+
+    if (targetId && targetPlacement) {
+      const targetNum = cardIndexById.get(targetId);
+      const numStr = targetNum ? `#${targetNum}` : '';
+      let extra = '';
+      if (boardMode === 'kanban' && targetZoneId?.startsWith('kanban:') && targetZoneId !== sourceZoneId) {
+        const destStatus = targetZoneId.slice(7) as Status;
+        extra = ` · ${translate(lang, statusMeta[destStatus]?.label ?? destStatus)}`;
+      }
+      if (targetPlacement === 'before') {
+        return `${isVert ? '↑' : '←'} ${translate(lang, 'Перед')} ${numStr}${extra}`.trim();
+      }
+      return `${translate(lang, 'После')} ${numStr} ${isVert ? '↓' : '→'}${extra}`.trim();
+    }
+
+    if (targetZoneId && targetZoneId !== sourceZoneId) {
+      if (targetZoneId.startsWith('kanban:')) {
+        const destStatus = targetZoneId.slice(7) as Status;
+        return `→ ${translate(lang, statusMeta[destStatus]?.label ?? destStatus)}`;
+      }
+      if (targetZoneId.startsWith('lane:')) {
+        const destLaneId = targetZoneId.slice(5);
+        const lane = swimlanes.find((l) => l.id === destLaneId);
+        if (lane) return `→ ${lane.title}`;
+      }
+    }
+    return null;
+  };
+
+  const renderCard = (doc: Node, idx: number, zoneId: string, compact = false) => {
     const wc = nodeOwnWordCount(doc);
     const pct = doc.wordTarget > 0 ? Math.min(100, Math.round((wc / doc.wordTarget) * 100)) : 0;
+    const isDragged = activeDrag?.dragId === doc.id;
+    const isTarget = activeDrag?.targetId === doc.id && activeDrag.targetPlacement !== null;
+    const placement = isTarget ? activeDrag.targetPlacement : null;
+    const isVert = boardMode === 'kanban';
+    const ext = getNodeFileExt(doc);
+    const titleStr = displayTitle(doc, lang);
+
+    const edgeGlow =
+      isTarget && !isVert
+        ? placement === 'before'
+          ? 'shadow-[-8px_0_20px_-8px_rgb(var(--accent-rgb)/0.55)] border-l-accent/70 dark:border-l-dark-accent/70'
+          : 'shadow-[8px_0_20px_-8px_rgb(var(--accent-rgb)/0.55)] border-r-accent/70 dark:border-r-dark-accent/70'
+        : isTarget && isVert
+          ? placement === 'before'
+            ? 'shadow-[0_-8px_20px_-8px_rgb(var(--accent-rgb)/0.55)]'
+            : 'shadow-[0_8px_20px_-8px_rgb(var(--accent-rgb)/0.55)]'
+          : '';
 
     return (
       <div
         key={doc.id}
-        draggable={editingCardId !== doc.id}
-        onDragStart={() => setDragId(doc.id)}
-        onDragEnd={() => { setDragId(null); setDropTargetId(null); setDropColumn(null); }}
-        onDragOver={(e) => {
-          e.preventDefault();
-          if (dragId && dragId !== doc.id) setDropTargetId(doc.id);
+        data-drag-card-id={doc.id}
+        onPointerDown={(e) =>
+          startCardPointerDown(e, doc.id, zoneId, {
+            index: idx + 1,
+            title: titleStr || translate(lang, 'Без названия'),
+            synopsis: doc.synopsis,
+            status: doc.status,
+            label: doc.label,
+            words: wc,
+            ext,
+          })
+        }
+        onClick={() => {
+          if (shouldSuppressClick()) return;
+          openInEditor(doc);
         }}
-        onDragLeave={() => setDropTargetId((cur) => (cur === doc.id ? null : cur))}
-        onDrop={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          onDropCard(doc.id, kanbanStatus);
-        }}
-        onClick={() => openInEditor(doc)}
-        className={`card cursor-pointer flex flex-col gap-2 transition-all hover:shadow-md border-t-4 ${LABEL_TOP_BORDER[doc.label]} ${LABEL_TINT[doc.label]} ${
-          dragId === doc.id ? 'opacity-40' : ''
-        } ${dropTargetId === doc.id ? 'ring-2 ring-accent dark:ring-dark-accent' : ''}`}
+        className={`relative card cursor-grab active:cursor-grabbing flex flex-col gap-2 transition-all hover:shadow-md border-t-4 select-none ${LABEL_TOP_BORDER[doc.label]} ${LABEL_TINT[doc.label]} ${
+          isDragged
+            ? 'opacity-30 scale-[0.98] border-dashed border-accent/60 dark:border-dark-accent/60'
+            : ''
+        } ${edgeGlow}`}
       >
+        {/* Exact glowing insertion indicator bar */}
+        {isTarget && !isVert && placement === 'before' && (
+          <div className="keth-drop-line-v -left-2.5" aria-hidden="true" />
+        )}
+        {isTarget && !isVert && placement === 'after' && (
+          <div className="keth-drop-line-v -right-2.5" aria-hidden="true" />
+        )}
+        {isTarget && isVert && placement === 'before' && (
+          <div className="keth-drop-line-h -top-1.5" aria-hidden="true" />
+        )}
+        {isTarget && isVert && placement === 'after' && (
+          <div className="keth-drop-line-h -bottom-1.5" aria-hidden="true" />
+        )}
+
         <div className="flex items-center justify-between gap-1">
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="text-[10px] font-mono text-ink-tertiary">#{idx + 1}</span>
@@ -248,29 +360,37 @@ export function CorkboardView() {
 
         <div className="flex items-center gap-1 min-w-0">
           <input
-            value={displayTitle(doc, lang)}
-            onClick={(e) => e.stopPropagation()}
-            onFocus={() => setEditingCardId(doc.id)}
-            onBlur={() => setEditingCardId((cur) => (cur === doc.id ? null : cur))}
+            value={titleStr}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (shouldSuppressClick()) {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             onChange={(e) => updateNode(doc.id, { title: e.target.value })}
             placeholder={translate(lang, 'Без названия')}
-            className="font-semibold text-sm leading-snug bg-transparent border-none outline-none flex-1 min-w-0"
+            className="font-semibold text-sm leading-snug bg-transparent border-none outline-none flex-1 min-w-0 cursor-grab focus:cursor-text"
           />
           <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-paper-elevated/80 dark:bg-dark-elevated/80 text-ink-tertiary shrink-0">
-            .{getNodeFileExt(doc)}
+            .{ext}
           </span>
         </div>
 
         {corkShowSynopsis && (
           <textarea
             value={doc.synopsis}
-            onClick={(e) => e.stopPropagation()}
-            onFocus={() => setEditingCardId(doc.id)}
-            onBlur={() => setEditingCardId((cur) => (cur === doc.id ? null : cur))}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (shouldSuppressClick()) {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             onChange={(e) => updateNode(doc.id, { synopsis: e.target.value })}
-            placeholder={translate(lang, 'Синопсис сцены...')}
+            placeholder={translate(lang, 'Краткое содержание...')}
             rows={compact ? 2 : 3}
-            className="text-xs text-ink-secondary dark:text-dark-text-secondary bg-transparent border-none outline-none resize-none w-full"
+            className="text-xs text-ink-secondary dark:text-dark-text-secondary bg-transparent border-none outline-none resize-none w-full cursor-grab focus:cursor-text"
           />
         )}
 
@@ -324,6 +444,8 @@ export function CorkboardView() {
       </div>
     );
   };
+
+  const dropHint = getDropHintBadge();
 
   return (
     <div data-tutorial="corkboard-view" className="h-full flex flex-col bg-paper dark:bg-dark-bg">
@@ -447,19 +569,20 @@ export function CorkboardView() {
 
       {/* Main Content */}
       {boardMode === 'kanban' ? (
-        <div className="flex-1 overflow-x-auto overflow-y-hidden p-4 flex gap-3">
+        <div ref={scrollContainerRef} className="flex-1 overflow-x-auto overflow-y-hidden p-4 flex gap-3">
           {statuses.map((st) => {
+            const zoneId = `kanban:${st}`;
             const colDocs = docs.filter((d) => d.status === st);
             const colWords = colDocs.reduce((acc, d) => acc + nodeOwnWordCount(d), 0);
+            const isZoneHover = activeDrag?.targetZoneId === zoneId && activeDrag.sourceZoneId !== zoneId;
             return (
               <div
                 key={st}
-                onDragOver={(e) => { e.preventDefault(); setDropColumn(st); }}
-                onDragLeave={() => setDropColumn((c) => (c === st ? null : c))}
-                onDrop={(e) => { e.preventDefault(); onDropKanbanColumn(st); }}
+                data-drag-zone={zoneId}
+                data-drag-axis="vertical"
                 className={`w-72 shrink-0 flex flex-col rounded-xl border bg-paper-surface/70 dark:bg-dark-surface/70 transition-colors ${
-                  dropColumn === st
-                    ? 'border-accent dark:border-dark-accent ring-2 ring-accent/25'
+                  isZoneHover
+                    ? 'border-accent dark:border-dark-accent ring-2 ring-accent/25 bg-accent/[0.04]'
                     : 'border-border-light dark:border-dark-border'
                 }`}
               >
@@ -480,9 +603,13 @@ export function CorkboardView() {
                   </button>
                 </div>
                 <div className="flex-1 overflow-y-auto custom-scrollbar p-2.5 space-y-2.5">
-                  {colDocs.map((doc, idx) => renderCard(doc, idx, true, st))}
+                  {colDocs.map((doc, idx) => renderCard(doc, idx, zoneId, true))}
                   {colDocs.length === 0 && (
-                    <div className="text-center py-8 text-xs text-ink-tertiary">
+                    <div className={`text-center py-8 text-xs rounded-lg border border-dashed transition-colors ${
+                      isZoneHover
+                        ? 'border-accent text-accent dark:border-dark-accent dark:text-dark-accent bg-accent/5'
+                        : 'border-transparent text-ink-tertiary'
+                    }`}>
                       {translate(lang, 'Перетащите карточку сюда')}
                     </div>
                   )}
@@ -495,35 +622,53 @@ export function CorkboardView() {
           })}
         </div>
       ) : boardMode === 'swimlanes' ? (
-        <div className="flex-1 overflow-auto custom-scrollbar p-4 space-y-6">
-          {swimlanes.map((lane) => (
-            <div key={lane.id} className="space-y-2.5">
-              <div className="flex items-center justify-between border-b border-border-light dark:border-dark-border pb-1.5">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold">{lane.title}</h3>
-                  <span className="text-xs text-ink-tertiary">
-                    ({lane.docs.length} · {lane.docs.reduce((s, d) => s + nodeOwnWordCount(d), 0)} {translate(lang, 'слов')})
-                  </span>
+        <div ref={scrollContainerRef} className="flex-1 overflow-auto custom-scrollbar p-4 space-y-6">
+          {swimlanes.map((lane) => {
+            const zoneId = `lane:${lane.id}`;
+            const isZoneHover = activeDrag?.targetZoneId === zoneId && activeDrag.sourceZoneId !== zoneId;
+            return (
+              <div
+                key={lane.id}
+                data-drag-zone={zoneId}
+                data-drag-axis="horizontal"
+                className={`space-y-2.5 rounded-xl p-2 -mx-2 transition-colors ${
+                  isZoneHover ? 'bg-accent/[0.04] ring-1 ring-accent/35' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between border-b border-border-light dark:border-dark-border pb-1.5">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-semibold">{lane.title}</h3>
+                    <span className="text-xs text-ink-tertiary">
+                      ({lane.docs.length} · {lane.docs.reduce((s, d) => s + nodeOwnWordCount(d), 0)} {translate(lang, 'слов')})
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => addScene(undefined, lane.id === '__root__' ? null : lane.id)}
+                    className="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent flex items-center gap-1"
+                  >
+                    <Plus className="w-3 h-3" /> {translate(lang, 'Сцена')}
+                  </button>
                 </div>
-                <button
-                  onClick={() => addScene(undefined, lane.id === '__root__' ? null : lane.id)}
-                  className="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent flex items-center gap-1"
-                >
-                  <Plus className="w-3 h-3" /> {translate(lang, 'Сцена')}
-                </button>
+                {lane.docs.length === 0 ? (
+                  <div className={`text-xs py-3 px-3 rounded-lg border border-dashed transition-colors ${
+                    isZoneHover
+                      ? 'border-accent text-accent dark:border-dark-accent dark:text-dark-accent bg-accent/5'
+                      : 'border-border-light/50 dark:border-dark-border/50 text-ink-tertiary'
+                  }`}>
+                    {isZoneHover ? translate(lang, 'Перетащите карточку сюда') : translate(lang, 'В этой главе пока нет сцен.')}
+                  </div>
+                ) : (
+                  <div className="grid gap-4" style={gridStyle}>
+                    {lane.docs.map((doc, idx) => renderCard(doc, idx, zoneId))}
+                  </div>
+                )}
               </div>
-              {lane.docs.length === 0 ? (
-                <div className="text-xs text-ink-tertiary py-2">{translate(lang, 'В этой главе пока нет сцен.')}</div>
-              ) : (
-                <div className="grid gap-3" style={gridStyle}>
-                  {lane.docs.map((doc, idx) => renderCard(doc, idx))}
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div
+          ref={scrollContainerRef}
           className="flex-1 overflow-auto custom-scrollbar p-4"
           onScroll={(e) => {
             const el = e.currentTarget;
@@ -538,8 +683,8 @@ export function CorkboardView() {
             </div>
           ) : (
             <>
-              <div className="grid gap-4" style={gridStyle}>
-                {docs.slice(0, visibleLimit).map((doc, idx) => renderCard(doc, idx))}
+              <div data-drag-zone="grid" data-drag-axis="horizontal" className="grid gap-4" style={gridStyle}>
+                {docs.slice(0, visibleLimit).map((doc, idx) => renderCard(doc, idx, 'grid'))}
               </div>
               {visibleLimit < docs.length && (
                 <div className="text-center mt-4">
@@ -550,6 +695,53 @@ export function CorkboardView() {
               )}
             </>
           )}
+        </div>
+      )}
+
+      {/* Floating tactile drag preview under cursor */}
+      {activeDrag && (
+        <div
+          aria-hidden="true"
+          className="fixed top-0 left-0 z-[10080] pointer-events-none"
+          style={{
+            width: Math.min(activeDrag.cardWidth, 360),
+            transform: `translate3d(${Math.round(activeDrag.x - activeDrag.grabOffsetX)}px, ${Math.round(activeDrag.y - activeDrag.grabOffsetY)}px, 0) scale(1.02)`,
+            willChange: 'transform',
+          }}
+        >
+          {dropHint && (
+            <div className="absolute -top-3 right-2 z-10 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-lg whitespace-nowrap">
+              {dropHint}
+            </div>
+          )}
+          <div
+            className={`card flex flex-col gap-1.5 border-t-4 border-accent/70 dark:border-dark-accent/70 ring-2 ring-accent/45 dark:ring-dark-accent/45 shadow-2xl opacity-95 bg-paper dark:bg-dark-surface ${LABEL_TOP_BORDER[activeDrag.meta.label]}`}
+          >
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[10px] font-mono text-ink-tertiary">#{activeDrag.meta.index}</span>
+              <span className={`w-2 h-2 rounded-full shrink-0 ${labelColor[activeDrag.meta.label]}`} />
+              {corkShowStatus && (
+                <span className="text-[10px] uppercase tracking-wide text-ink-tertiary dark:text-dark-text-tertiary truncate">
+                  {statusMeta[activeDrag.meta.status]?.label}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1 min-w-0">
+              <span className="font-semibold text-sm leading-snug truncate flex-1">{activeDrag.meta.title}</span>
+              <span className="text-[10px] font-mono px-1 rounded bg-paper-elevated/80 dark:bg-dark-elevated/80 text-ink-tertiary shrink-0">
+                .{activeDrag.meta.ext}
+              </span>
+            </div>
+            {corkShowSynopsis && activeDrag.meta.synopsis.trim() && (
+              <div className="text-xs text-ink-secondary dark:text-dark-text-secondary line-clamp-2">
+                {activeDrag.meta.synopsis}
+              </div>
+            )}
+            <div className="flex items-center justify-between pt-1 border-t border-border-light/50 dark:border-dark-border/50 text-[11px] text-ink-tertiary">
+              <span>{statusMeta[activeDrag.meta.status]?.label}</span>
+              <span className="tabular-nums">{activeDrag.meta.words} {translate(lang, 'слов')}</span>
+            </div>
+          </div>
         </div>
       )}
     </div>

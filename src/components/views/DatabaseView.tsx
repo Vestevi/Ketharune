@@ -8,10 +8,13 @@ import { Search, ArrowUpDown, LayoutGrid, Table as TableIcon, ChevronDown, Chevr
 import { OBJECT_TYPES, inferDefaultObjectType, loadProjectProperties } from '../../utils/customProperties';
 import { downloadTextFile } from '../../utils/exportOutline';
 import { HelpTip } from '../HelpTip';
+import { CrystalTabRail } from '../CrystalTabRail';
 import { showConfirm } from '../../utils/dialog';
 import { localeOf, t, type Language } from '../../i18n';
 import { SqlDatabaseStudio } from './SqlDatabaseStudio';
 import { useVirtualWindow } from '../VirtualList';
+import { describeNodeFileType, displayFileName } from '../../utils/fileTypes';
+import { useCardDrag } from '../useCardDrag';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -31,9 +34,22 @@ const docTypeLabels: Record<string, string> = {
   essay: 'Эссе', letter: 'Письмо', markdown: 'Markdown',
 };
 
-type SortKey = 'title' | 'status' | 'words' | 'type';
+type SortKey = 'order' | 'title' | 'status' | 'words' | 'type';
 type GroupBy = 'none' | 'status' | 'docType' | 'label' | 'folder';
 type Mode = 'table' | 'board' | 'cards' | 'summary';
+
+interface DbDragMeta {
+  index: number;
+  title: string;
+  typeLabel: string;
+  badge: string;
+  isProseDoc: boolean;
+  status: Status;
+  label: Label;
+  words: number;
+  wordTarget: number;
+  path: string;
+}
 
 const groupOptions: Array<{ id: GroupBy; label: string }> = [
   { id: 'none', label: 'Без группировки' },
@@ -43,9 +59,30 @@ const groupOptions: Array<{ id: GroupBy; label: string }> = [
   { id: 'folder', label: 'По папке' },
 ];
 
+const sortOptions: Array<{ id: SortKey; label: string }> = [
+  { id: 'order', label: 'Порядок в проекте' },
+  { id: 'title', label: 'По названию' },
+  { id: 'status', label: 'По статусу' },
+  { id: 'words', label: 'По словам' },
+  { id: 'type', label: 'По типу' },
+];
+
+function docTypeDisplayKey(node: Node): string {
+  const ft = describeNodeFileType(node);
+  return ft.isProseDoc ? node.docType : `file:${ft.badge}`;
+}
+
+function docTypeDisplayLabel(node: Node, lang: Language): string {
+  const ft = describeNodeFileType(node);
+  if (!ft.isProseDoc) {
+    return ft.ext ? `${t(lang, ft.badge)} (.${ft.ext})` : t(lang, ft.badge);
+  }
+  return t(lang, docTypeLabels[node.docType] ?? node.docType);
+}
+
 function groupKeyOf(e: DocEntry, by: GroupBy): string {
   if (by === 'status') return e.node.status;
-  if (by === 'docType') return e.node.docType;
+  if (by === 'docType') return docTypeDisplayKey(e.node);
   if (by === 'label') return e.node.label;
   if (by === 'folder') return e.path.length ? e.path.join(' / ') : 'Корень';
   return '';
@@ -53,14 +90,39 @@ function groupKeyOf(e: DocEntry, by: GroupBy): string {
 
 function groupLabelOf(key: string, by: GroupBy, lang: Language): string {
   if (by === 'status') return t(lang, statusMeta[key]?.label ?? key);
-  if (by === 'docType') return t(lang, docTypeLabels[key] ?? key);
+  if (by === 'docType') {
+    if (key.startsWith('file:')) return t(lang, key.slice(5));
+    return t(lang, docTypeLabels[key] ?? key);
+  }
   if (by === 'label') return t(lang, labelNames[key as Label] ?? key);
   return key === 'Корень' ? t(lang, 'Корень') : key;
+}
+
+function findFolderIdByPath(binder: Node[], targetPath: string): string | null {
+  let found: string | null = null;
+  const walk = (nodes: Node[], prefix: string[]) => {
+    for (const n of nodes) {
+      if (n.kind === 'folder') {
+        const nextPath = [...prefix, n.title];
+        if (nextPath.join(' / ') === targetPath) {
+          found = n.id;
+          return;
+        }
+        walk(n.children, nextPath);
+        if (found) return;
+      }
+    }
+  };
+  walk(binder, []);
+  return found;
 }
 
 export function DatabaseView() {
   const currentProject = useStore((s) => s.currentProject);
   const updateNode = useStore((s) => s.updateNode);
+  const moveNode = useStore((s) => s.moveNode);
+  const reparent = useStore((s) => s.reparent);
+  const moveToRoot = useStore((s) => s.moveToRoot);
   const selectNode = useStore((s) => s.selectNode);
   const setView = useStore((s) => s.setView);
   const addChild = useStore((s) => s.addChild);
@@ -73,7 +135,7 @@ export function DatabaseView() {
   const deferredQ = useDeferredValue(q);
   const [filter, setFilter] = useState<Status | 'All'>('All');
   const [labelFilter, setLabelFilter] = useState<Label | 'All'>('All');
-  const [sort, setSort] = useState<SortKey>('title');
+  const [sort, setSort] = useState<SortKey>('order');
   const [asc, setAsc] = useState(true);
   const [mode, setMode] = useState<Mode>('table');
   const [section, setSection] = useState<'sql' | 'docs'>('sql');
@@ -95,17 +157,21 @@ export function DatabaseView() {
     const query = deferredQ.trim().toLowerCase();
     if (query) {
       list = list.filter((e) =>
+        displayFileName(e.node, lang).toLowerCase().includes(query) ||
         displayTitle(e.node, lang).toLowerCase().includes(query) ||
         e.node.tags.some((tag) => tag.toLowerCase().includes(query)),
       );
+    }
+    if (sort === 'order') {
+      return asc ? list : [...list].reverse();
     }
     const dir = asc ? 1 : -1;
     const loc = localeOf(lang);
     return [...list].sort((a, b) => {
       if (sort === 'status') return dir * (statuses.indexOf(a.node.status) - statuses.indexOf(b.node.status));
       if (sort === 'words') return dir * (nodeOwnWordCount(a.node) - nodeOwnWordCount(b.node));
-      if (sort === 'type') return dir * a.node.docType.localeCompare(b.node.docType, loc);
-      return dir * displayTitle(a.node, lang).localeCompare(displayTitle(b.node, lang), loc);
+      if (sort === 'type') return dir * docTypeDisplayLabel(a.node, lang).localeCompare(docTypeDisplayLabel(b.node, lang), loc);
+      return dir * displayFileName(a.node, lang).localeCompare(displayFileName(b.node, lang), loc);
     });
   }, [currentProject, section, deferredQ, filter, labelFilter, sort, asc, lang]);
 
@@ -148,6 +214,71 @@ export function DatabaseView() {
     14,
     mode === 'table' && section === 'docs',
   );
+
+  // Quick lookup for clear destination hint badge during drag
+  const cardIndexById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (mode === 'board') {
+      for (const st of statuses) {
+        entries.filter((e) => e.node.status === st).forEach((e, i) => map.set(e.node.id, i + 1));
+      }
+    } else if (mode === 'cards') {
+      for (const g of groups) {
+        g.items.forEach((e, i) => map.set(e.node.id, i + 1));
+      }
+    }
+    return map;
+  }, [entries, groups, mode]);
+
+  const { activeDrag, startCardPointerDown, shouldSuppressClick } = useCardDrag<DbDragMeta>({
+    axis: mode === 'board' ? 'vertical' : 'horizontal',
+    scrollContainerRef: tableScrollRef,
+    onCommit: ({ dragId, meta, sourceZoneId, targetId, targetPlacement, targetZoneId }) => {
+      if (mode === 'board') {
+        if (targetZoneId?.startsWith('db-board:')) {
+          const destStatus = targetZoneId.slice(9) as Status;
+          if (destStatus !== meta.status) {
+            updateNode(dragId, { status: destStatus });
+          }
+        }
+        if (targetId && targetPlacement && targetId !== dragId) {
+          if (sort !== 'order' || !asc) {
+            setSort('order');
+            setAsc(true);
+          }
+          moveNode(dragId, targetId, targetPlacement);
+        }
+        return;
+      }
+
+      if (mode === 'cards') {
+        if (groupBy !== 'none' && targetZoneId?.startsWith('db-cards:') && targetZoneId !== sourceZoneId) {
+          const destGroupKey = targetZoneId.slice(9);
+          if (groupBy === 'status' && statuses.includes(destGroupKey as Status)) {
+            updateNode(dragId, { status: destGroupKey as Status });
+          } else if (groupBy === 'label' && labels.includes(destGroupKey as Label)) {
+            updateNode(dragId, { label: destGroupKey as Label });
+          } else if (groupBy === 'docType' && meta.isProseDoc && !destGroupKey.startsWith('file:') && destGroupKey in docTypeLabels) {
+            updateNode(dragId, { docType: destGroupKey as DocType });
+          } else if (groupBy === 'folder' && !targetId && currentProject) {
+            if (destGroupKey === 'Корень') {
+              moveToRoot(dragId);
+            } else {
+              const folderId = findFolderIdByPath(currentProject.binder, destGroupKey);
+              if (folderId) reparent(dragId, folderId);
+            }
+          }
+        }
+        if (targetId && targetPlacement && targetId !== dragId) {
+          if (sort !== 'order' || !asc) {
+            setSort('order');
+            setAsc(true);
+          }
+          moveNode(dragId, targetId, targetPlacement);
+        }
+      }
+    },
+  });
 
   if (!currentProject) return null;
 
@@ -219,13 +350,48 @@ export function DatabaseView() {
 
   const tagChips = (d: Node) => (
     <div className="flex flex-wrap gap-1">
-      {d.tags.slice(0, 3).map((t) => (
-        <span key={t} className="px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent text-[10px]">#{t}</span>
+      {d.tags.slice(0, 3).map((tag) => (
+        <span key={tag} className="px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent text-[10px]">#{tag}</span>
       ))}
       {d.tags.length > 3 && <span className="text-[10px] text-ink-tertiary">+{d.tags.length - 3}</span>}
       {d.tags.length === 0 && <span className="text-ink-tertiary">—</span>}
     </div>
   );
+
+  const getDropHintBadge = (): string | null => {
+    if (!activeDrag) return null;
+    const { targetId, targetPlacement, targetZoneId, sourceZoneId } = activeDrag;
+    const isVert = mode === 'board';
+
+    if (targetId && targetPlacement) {
+      const targetNum = cardIndexById.get(targetId);
+      const numStr = targetNum ? `#${targetNum}` : '';
+      let extra = '';
+      if (mode === 'board' && targetZoneId?.startsWith('db-board:') && targetZoneId !== sourceZoneId) {
+        const destStatus = targetZoneId.slice(9) as Status;
+        extra = ` · ${t(lang, statusMeta[destStatus]?.label ?? destStatus)}`;
+      }
+      if (targetPlacement === 'before') {
+        return `${isVert ? '↑' : '←'} ${t(lang, 'Перед')} ${numStr}${extra}`.trim();
+      }
+      return `${t(lang, 'После')} ${numStr} ${isVert ? '↓' : '→'}${extra}`.trim();
+    }
+
+    if (targetZoneId && targetZoneId !== sourceZoneId) {
+      if (targetZoneId.startsWith('db-board:')) {
+        const destStatus = targetZoneId.slice(9) as Status;
+        return `→ ${t(lang, statusMeta[destStatus]?.label ?? destStatus)}`;
+      }
+      if (targetZoneId.startsWith('db-cards:')) {
+        const destKey = targetZoneId.slice(9);
+        const grp = groups.find((g) => (g.key || 'all') === destKey);
+        if (grp && grp.label) return `→ ${grp.label}`;
+      }
+    }
+    return null;
+  };
+
+  const dropHint = getDropHintBadge();
 
   return (
     <div data-tutorial="database-view" className="h-full flex flex-col bg-paper dark:bg-dark-bg">
@@ -234,20 +400,24 @@ export function DatabaseView() {
           <Database className="w-4 h-4 text-accent dark:text-dark-accent" />
           {t(lang, 'База данных')}
         </span>
-        <div className="flex items-center rounded-lg p-0.5 bg-paper-elevated dark:bg-dark-elevated border border-border-light dark:border-dark-border">
+        <CrystalTabRail activeKey={section} className="rounded-lg p-0.5 gap-0.5 bg-paper-elevated dark:bg-dark-elevated border border-border-light dark:border-dark-border">
           <button
+            data-cg-item="true"
+            data-cg-active={section === 'sql' ? 'true' : undefined}
             onClick={() => setSection('sql')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'sql' ? 'bg-paper dark:bg-dark-bg text-accent dark:text-dark-accent shadow-sm' : 'text-ink-secondary hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'sql' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary hover:text-ink'}`}
           >
             <Database className="w-3.5 h-3.5" /> {t(lang, 'SQL База данных')}
           </button>
           <button
+            data-cg-item="true"
+            data-cg-active={section === 'docs' ? 'true' : undefined}
             onClick={() => setSection('docs')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'docs' ? 'bg-paper dark:bg-dark-bg text-accent dark:text-dark-accent shadow-sm' : 'text-ink-secondary hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'docs' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary hover:text-ink'}`}
           >
             <FileText className="w-3.5 h-3.5" /> {t(lang, 'Документы проекта')}
           </button>
-        </div>
+        </CrystalTabRail>
       </div>
 
       {section === 'sql' ? (
@@ -266,12 +436,24 @@ export function DatabaseView() {
         <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as GroupBy)} className="input text-xs w-auto">
           {groupOptions.map((g) => <option key={g.id} value={g.id}>{t(lang, g.label)}</option>)}
         </select>
-        <div className="flex items-center rounded overflow-hidden border border-border-light dark:border-dark-border">
-          <button onClick={() => setMode('table')} title={t(lang, 'Таблица')} className={`p-1.5 ${mode === 'table' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><TableIcon className="w-4 h-4" /></button>
-          <button onClick={() => setMode('board')} title={t(lang, 'Канбан-доска')} className={`p-1.5 ${mode === 'board' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><Columns className="w-4 h-4" /></button>
-          <button onClick={() => setMode('cards')} title={t(lang, 'Карточки')} className={`p-1.5 ${mode === 'cards' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><LayoutGrid className="w-4 h-4" /></button>
-          <button onClick={() => setMode('summary')} title={t(lang, 'Сводка и аналитика')} className={`p-1.5 ${mode === 'summary' ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}><BarChart2 className="w-4 h-4" /></button>
-        </div>
+        {(mode === 'cards' || mode === 'board') && (
+          <select
+            value={sort}
+            onChange={(e) => { setSort(e.target.value as SortKey); setAsc(true); }}
+            className="input text-xs w-auto"
+            title={t(lang, 'Сортировка')}
+          >
+            {sortOptions.map((opt) => (
+              <option key={opt.id} value={opt.id}>{t(lang, opt.label)}</option>
+            ))}
+          </select>
+        )}
+        <CrystalTabRail activeKey={mode} className="p-0.5 gap-0.5 rounded-lg border border-border-light dark:border-dark-border">
+          <button data-cg-item="true" data-cg-active={mode === 'table' ? 'true' : undefined} onClick={() => setMode('table')} title={t(lang, 'Таблица')} className={`p-1.5 rounded-md ${mode === 'table' ? 'text-accent dark:text-dark-accent' : ''}`}><TableIcon className="w-4 h-4" /></button>
+          <button data-cg-item="true" data-cg-active={mode === 'board' ? 'true' : undefined} onClick={() => setMode('board')} title={t(lang, 'Канбан-доска')} className={`p-1.5 rounded-md ${mode === 'board' ? 'text-accent dark:text-dark-accent' : ''}`}><Columns className="w-4 h-4" /></button>
+          <button data-cg-item="true" data-cg-active={mode === 'cards' ? 'true' : undefined} onClick={() => setMode('cards')} title={t(lang, 'Карточки')} className={`p-1.5 rounded-md ${mode === 'cards' ? 'text-accent dark:text-dark-accent' : ''}`}><LayoutGrid className="w-4 h-4" /></button>
+          <button data-cg-item="true" data-cg-active={mode === 'summary' ? 'true' : undefined} onClick={() => setMode('summary')} title={t(lang, 'Сводка и аналитика')} className={`p-1.5 rounded-md ${mode === 'summary' ? 'text-accent dark:text-dark-accent' : ''}`}><BarChart2 className="w-4 h-4" /></button>
+        </CrystalTabRail>
         <div className="flex items-center gap-2">
           {addDocOpen ? (
             <>
@@ -306,7 +488,7 @@ export function DatabaseView() {
             const esc = (v: unknown) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
             const csv = [
               'Title,DocType,Status,Label,Words,WordTarget,Include,Tags,Path',
-              ...entries.map((e) => [displayTitle(e.node, lang), e.node.docType, e.node.status, e.node.label, nodeOwnWordCount(e.node), e.node.wordTarget, e.node.include, e.node.tags.join('; '), e.path.join('/')].map(esc).join(',')),
+              ...entries.map((e) => [displayFileName(e.node, lang), docTypeDisplayLabel(e.node, lang), e.node.status, e.node.label, nodeOwnWordCount(e.node), e.node.wordTarget, e.node.include, e.node.tags.join('; '), e.path.join('/')].map(esc).join(',')),
             ].join('\n');
             downloadTextFile(`${(currentProject.title || 'docs').replace(/[^\p{L}\p{N}_-]+/gu, '_')}-docs.csv`, csv, 'text/csv;charset=utf-8');
           }}
@@ -319,8 +501,8 @@ export function DatabaseView() {
           onClick={() => {
             const json = JSON.stringify(entries.map((e) => ({
               id: e.node.id,
-              title: displayTitle(e.node, lang),
-              docType: e.node.docType,
+              title: displayFileName(e.node, lang),
+              docType: docTypeDisplayLabel(e.node, lang),
               status: e.node.status,
               label: e.node.label,
               words: nodeOwnWordCount(e.node),
@@ -384,16 +566,29 @@ export function DatabaseView() {
                 ) : (
                   <tr key={row.entry.node.id} className="hover:bg-paper-elevated dark:hover:bg-dark-elevated h-[37px]">
                     <td className="p-2 border-b border-border-light dark:border-dark-border">
-                      <button onClick={() => openDoc(row.entry.node)} className="text-left hover:text-accent dark:hover:text-dark-accent truncate max-w-[280px] block" data-i18n-ignore>{displayTitle(row.entry.node, lang) || t(lang, 'Без названия')}</button>
+                      <button onClick={() => openDoc(row.entry.node)} className="text-left hover:text-accent dark:hover:text-dark-accent truncate max-w-[280px] block" data-i18n-ignore>{displayFileName(row.entry.node, lang) || t(lang, 'Без названия')}</button>
                     </td>
                     <td className="p-2 border-b border-border-light dark:border-dark-border text-ink-secondary dark:text-dark-text-secondary">
-                      <select
-                        value={row.entry.node.docType}
-                        onChange={(e) => updateNode(row.entry.node.id, { docType: e.target.value as DocType })}
-                        className="bg-transparent border-none outline-none text-xs cursor-pointer"
-                      >
-                        {Object.entries(docTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                      </select>
+                      {(() => {
+                        const ft = describeNodeFileType(row.entry.node);
+                        if (!ft.isProseDoc) {
+                          return (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent text-[11px] font-medium whitespace-nowrap">
+                              {t(lang, ft.badge)}
+                              {ft.ext && <span className="font-mono opacity-75">.{ft.ext}</span>}
+                            </span>
+                          );
+                        }
+                        return (
+                          <select
+                            value={row.entry.node.docType}
+                            onChange={(e) => updateNode(row.entry.node.id, { docType: e.target.value as DocType })}
+                            className="bg-transparent border-none outline-none text-xs cursor-pointer"
+                          >
+                            {Object.entries(docTypeLabels).map(([k, v]) => <option key={k} value={k}>{t(lang, v)}</option>)}
+                          </select>
+                        );
+                      })()}
                     </td>
                     <td className="p-2 border-b border-border-light dark:border-dark-border">{statusSelect(row.entry.node)}</td>
                     <td className="p-2 border-b border-border-light dark:border-dark-border">{labelSelect(row.entry.node)}</td>
@@ -424,10 +619,21 @@ export function DatabaseView() {
           <div className="p-3 h-full overflow-x-auto">
             <div className="flex gap-3 min-w-max h-full items-start">
               {statuses.map((st) => {
+                const zoneId = `db-board:${st}`;
                 const colItems = entries.filter((e) => e.node.status === st);
                 const nextStatus = statuses[(statuses.indexOf(st) + 1) % statuses.length];
+                const isZoneHover = activeDrag?.targetZoneId === zoneId && activeDrag.sourceZoneId !== zoneId;
                 return (
-                  <div key={st} className="w-64 shrink-0 rounded-xl border border-border-light dark:border-dark-border bg-paper-surface/70 dark:bg-dark-surface/70 p-2.5 space-y-2">
+                  <div
+                    key={st}
+                    data-drag-zone={zoneId}
+                    data-drag-axis="vertical"
+                    className={`w-64 shrink-0 rounded-xl border bg-paper-surface/70 dark:bg-dark-surface/70 p-2.5 space-y-2 transition-colors ${
+                      isZoneHover
+                        ? 'border-accent dark:border-dark-accent ring-2 ring-accent/25 bg-accent/[0.04]'
+                        : 'border-border-light dark:border-dark-border'
+                    }`}
+                  >
                     <div className="flex items-center justify-between px-1">
                       <span className="text-xs font-bold flex items-center gap-1.5">
                         <span className={`w-2 h-2 rounded-full ${statusMeta[st].color}`} />
@@ -435,24 +641,101 @@ export function DatabaseView() {
                       </span>
                       <span className="text-[11px] text-ink-tertiary tabular-nums">{colItems.length}</span>
                     </div>
-                    <div className="space-y-2 max-h-[65vh] overflow-y-auto custom-scrollbar pr-0.5">
-                      {colItems.map((e) => (
-                        <div key={e.node.id} className="p-2.5 rounded-lg border border-border-light dark:border-dark-border bg-paper dark:bg-dark-bg space-y-1.5 hover:border-accent/60 transition-colors">
-                          <button onClick={() => openDoc(e.node)} className="w-full text-left text-xs font-semibold hover:text-accent truncate">
-                            {displayTitle(e.node, lang) || t(lang, 'Без названия')}
-                          </button>
-                          <div className="flex items-center justify-between text-[10px] text-ink-tertiary">
-                            <span>{nodeOwnWordCount(e.node)} {t(lang, 'слов')}</span>
-                            <button
-                              onClick={() => updateNode(e.node.id, { status: nextStatus })}
-                              className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/15 text-ink-secondary"
-                              title={t(lang, 'Перенести дальше')}
-                            >
-                              → {t(lang, statusMeta[nextStatus].label)}
-                            </button>
+                    <div className="space-y-2 max-h-[65vh] overflow-y-auto custom-scrollbar py-1.5 px-1">
+                      {colItems.map((e, idx) => {
+                        const ft = describeNodeFileType(e.node);
+                        const wc = nodeOwnWordCount(e.node);
+                        const titleText = displayFileName(e.node, lang) || t(lang, 'Без названия');
+                        const isDragged = activeDrag?.dragId === e.node.id;
+                        const isTarget = activeDrag?.targetId === e.node.id && activeDrag.targetPlacement !== null;
+                        const placement = isTarget ? activeDrag.targetPlacement : null;
+
+                        return (
+                          <div
+                            key={e.node.id}
+                            data-drag-card-id={e.node.id}
+                            onPointerDown={(ev) =>
+                              startCardPointerDown(ev, e.node.id, zoneId, {
+                                index: idx + 1,
+                                title: titleText,
+                                typeLabel: docTypeDisplayLabel(e.node, lang),
+                                badge: ft.isProseDoc ? '' : t(lang, ft.badge),
+                                isProseDoc: ft.isProseDoc,
+                                status: e.node.status,
+                                label: e.node.label,
+                                words: wc,
+                                wordTarget: e.node.wordTarget,
+                                path: e.path.join(' / '),
+                              })
+                            }
+                            onClick={() => {
+                              if (shouldSuppressClick()) return;
+                              openDoc(e.node);
+                            }}
+                            className={`relative p-2.5 rounded-lg border bg-paper dark:bg-dark-bg space-y-1.5 cursor-grab active:cursor-grabbing select-none transition-all hover:border-accent/60 ${
+                              isDragged
+                                ? 'opacity-30 scale-[0.98] border-dashed border-accent/60 dark:border-dark-accent/60'
+                                : 'border-border-light dark:border-dark-border'
+                            } ${
+                              isTarget && placement === 'before'
+                                ? 'shadow-[0_-8px_20px_-8px_rgb(var(--accent-rgb)/0.55)]'
+                                : isTarget && placement === 'after'
+                                  ? 'shadow-[0_8px_20px_-8px_rgb(var(--accent-rgb)/0.55)]'
+                                  : ''
+                            }`}
+                          >
+                            {isTarget && placement === 'before' && (
+                              <div className="keth-drop-line-h -top-1.5" aria-hidden="true" />
+                            )}
+                            {isTarget && placement === 'after' && (
+                              <div className="keth-drop-line-h -bottom-1.5" aria-hidden="true" />
+                            )}
+
+                            <div className="flex items-center justify-between gap-1.5">
+                              <button
+                                type="button"
+                                data-drag-allow="true"
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  if (shouldSuppressClick()) return;
+                                  openDoc(e.node);
+                                }}
+                                className="flex-1 text-left text-xs font-semibold hover:text-accent truncate cursor-grab active:cursor-grabbing"
+                              >
+                                {titleText}
+                              </button>
+                              {!ft.isProseDoc && (
+                                <span className="text-[9px] px-1 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent shrink-0 font-mono">
+                                  {t(lang, ft.badge)}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center justify-between text-[10px] text-ink-tertiary">
+                              <span>{wc} {t(lang, 'слов')}</span>
+                              <button
+                                type="button"
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  updateNode(e.node.id, { status: nextStatus });
+                                }}
+                                className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/15 text-ink-secondary cursor-pointer"
+                                title={t(lang, 'Перенести дальше')}
+                              >
+                                → {t(lang, statusMeta[nextStatus].label)}
+                              </button>
+                            </div>
                           </div>
+                        );
+                      })}
+                      {colItems.length === 0 && (
+                        <div className={`text-center py-6 text-[11px] rounded-lg border border-dashed transition-colors ${
+                          isZoneHover
+                            ? 'border-accent text-accent dark:border-dark-accent dark:text-dark-accent bg-accent/5'
+                            : 'border-transparent text-ink-tertiary'
+                        }`}>
+                          {t(lang, 'Перетащите карточку сюда')}
                         </div>
-                      ))}
+                      )}
                     </div>
                   </div>
                 );
@@ -517,14 +800,21 @@ export function DatabaseView() {
             );
           })()
         ) : (
-          <div className="p-3 space-y-4">
+          <div className="p-4 space-y-4">
             {(() => {
               let remaining = cardsLimit;
               return groups.map((g) => {
                 const slice = remaining > 0 ? g.items.slice(0, remaining) : [];
                 if (!collapsed.has(g.key)) remaining -= slice.length;
+                const zoneId = `db-cards:${g.key || 'all'}`;
+                const isZoneHover = activeDrag?.targetZoneId === zoneId && activeDrag.sourceZoneId !== zoneId;
                 return (
-                  <div key={g.key || 'all'}>
+                  <div
+                    key={g.key || 'all'}
+                    data-drag-zone={zoneId}
+                    data-drag-axis="horizontal"
+                    className={`rounded-xl transition-colors ${isZoneHover ? 'bg-accent/[0.04] ring-1 ring-accent/35 p-2 -m-2' : ''}`}
+                  >
                     {groupBy !== 'none' && (
                       <button onClick={() => toggleGroup(g.key)} className="flex items-center gap-1 text-sm font-medium mb-2">
                         {collapsed.has(g.key) ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -532,24 +822,93 @@ export function DatabaseView() {
                       </button>
                     )}
                     {!collapsed.has(g.key) && slice.length > 0 && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {slice.map((e) => (
-                          <div key={e.node.id} className="card p-3 flex flex-col items-stretch justify-start gap-2 hover:shadow-md transition-shadow">
-                            <button onClick={() => openDoc(e.node)} className="w-full text-left font-medium leading-5 h-5 hover:text-accent dark:hover:text-dark-accent truncate" data-i18n-ignore>{displayTitle(e.node, lang) || t(lang, 'Без названия')}</button>
-                            <div className="flex items-center gap-2 text-[11px] text-ink-secondary dark:text-dark-text-secondary">
-                              <span className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated">{docTypeLabels[e.node.docType] ?? e.node.docType}</span>
-                              <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${statusMeta[e.node.status].color}`} />{statusMeta[e.node.status].label}</span>
-                              <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${labelColor[e.node.label]}`} /></span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {slice.map((e, idx) => {
+                          const ft = describeNodeFileType(e.node);
+                          const wc = nodeOwnWordCount(e.node);
+                          const titleText = displayFileName(e.node, lang) || t(lang, 'Без названия');
+                          const isDragged = activeDrag?.dragId === e.node.id;
+                          const isTarget = activeDrag?.targetId === e.node.id && activeDrag.targetPlacement !== null;
+                          const placement = isTarget ? activeDrag.targetPlacement : null;
+                          const edgeGlow =
+                            isTarget && placement === 'before'
+                              ? 'shadow-[-8px_0_20px_-8px_rgb(var(--accent-rgb)/0.55)] border-l-accent/70 dark:border-l-dark-accent/70'
+                              : isTarget && placement === 'after'
+                                ? 'shadow-[8px_0_20px_-8px_rgb(var(--accent-rgb)/0.55)] border-r-accent/70 dark:border-r-dark-accent/70'
+                                : '';
+
+                          return (
+                            <div
+                              key={e.node.id}
+                              data-drag-card-id={e.node.id}
+                              onPointerDown={(ev) =>
+                                startCardPointerDown(ev, e.node.id, zoneId, {
+                                  index: idx + 1,
+                                  title: titleText,
+                                  typeLabel: docTypeDisplayLabel(e.node, lang),
+                                  badge: ft.isProseDoc ? '' : t(lang, ft.badge),
+                                  isProseDoc: ft.isProseDoc,
+                                  status: e.node.status,
+                                  label: e.node.label,
+                                  words: wc,
+                                  wordTarget: e.node.wordTarget,
+                                  path: e.path.join(' / '),
+                                })
+                              }
+                              onClick={() => {
+                                if (shouldSuppressClick()) return;
+                                openDoc(e.node);
+                              }}
+                              className={`relative card p-3 cursor-grab active:cursor-grabbing select-none flex flex-col items-stretch justify-start gap-2 hover:shadow-md transition-all ${
+                                isDragged
+                                  ? 'opacity-30 scale-[0.98] border-dashed border-accent/60 dark:border-dark-accent/60'
+                                  : ''
+                              } ${edgeGlow}`}
+                            >
+                              {isTarget && placement === 'before' && (
+                                <div className="keth-drop-line-v -left-2.5" aria-hidden="true" />
+                              )}
+                              {isTarget && placement === 'after' && (
+                                <div className="keth-drop-line-v -right-2.5" aria-hidden="true" />
+                              )}
+
+                              <button
+                                type="button"
+                                data-drag-allow="true"
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  if (shouldSuppressClick()) return;
+                                  openDoc(e.node);
+                                }}
+                                className="w-full text-left font-medium leading-5 h-5 hover:text-accent dark:hover:text-dark-accent truncate cursor-grab active:cursor-grabbing"
+                                data-i18n-ignore
+                              >
+                                {titleText}
+                              </button>
+                              <div className="flex items-center gap-2 text-[11px] text-ink-secondary dark:text-dark-text-secondary">
+                                <span className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated">{docTypeDisplayLabel(e.node, lang)}</span>
+                                <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${statusMeta[e.node.status].color}`} />{t(lang, statusMeta[e.node.status].label)}</span>
+                                <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${labelColor[e.node.label]}`} /></span>
+                              </div>
+                              {tagChips(e.node)}
+                              {e.path.length > 0 && <div className="text-[10px] text-ink-tertiary truncate">{e.path.join(' / ')}</div>}
+                              <div className="flex items-center justify-between text-[11px] text-ink-tertiary mt-auto">
+                                <span>{wc} {t(lang, 'слов')}</span>
+                                <span>{t(lang, 'цель')} {e.node.wordTarget}</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  void removeDoc(e.node.id);
+                                }}
+                                className="text-[10px] px-1.5 py-0.5 rounded text-red-500 hover:bg-red-500/10 self-start cursor-pointer"
+                              >
+                                {t(lang, 'Удалить документ')}
+                              </button>
                             </div>
-                            {tagChips(e.node)}
-                            {e.path.length > 0 && <div className="text-[10px] text-ink-tertiary truncate">{e.path.join(' / ')}</div>}
-                            <div className="flex items-center justify-between text-[11px] text-ink-tertiary mt-auto">
-                              <span>{nodeOwnWordCount(e.node)} {t(lang, 'слов')}</span>
-                              <span>{t(lang, 'цель')} {e.node.wordTarget}</span>
-                            </div>
-                            <button onClick={() => removeDoc(e.node.id)} className="text-[10px] px-1.5 py-0.5 rounded text-red-500 hover:bg-red-500/10 self-start">{t(lang, 'Удалить документ')}</button>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -567,6 +926,46 @@ export function DatabaseView() {
           </div>
         )}
       </div>
+
+      {/* Floating tactile drag preview under cursor */}
+      {activeDrag && (
+        <div
+          aria-hidden="true"
+          className="fixed top-0 left-0 z-[10080] pointer-events-none"
+          style={{
+            width: Math.min(activeDrag.cardWidth, 340),
+            transform: `translate3d(${Math.round(activeDrag.x - activeDrag.grabOffsetX)}px, ${Math.round(activeDrag.y - activeDrag.grabOffsetY)}px, 0) scale(1.02)`,
+            willChange: 'transform',
+          }}
+        >
+          {dropHint && (
+            <div className="absolute -top-3 right-2 z-10 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-accent text-white dark:bg-dark-accent dark:text-dark-bg shadow-lg whitespace-nowrap">
+              {dropHint}
+            </div>
+          )}
+          <div className="card p-3 flex flex-col gap-1.5 border-accent/70 dark:border-dark-accent/70 ring-2 ring-accent/45 dark:ring-dark-accent/45 shadow-2xl opacity-95 bg-paper dark:bg-dark-surface">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="font-semibold text-xs truncate flex-1">{activeDrag.meta.title}</span>
+              {activeDrag.meta.badge && (
+                <span className="text-[9px] px-1 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent shrink-0 font-mono">
+                  {activeDrag.meta.badge}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2 text-[11px] text-ink-secondary dark:text-dark-text-secondary">
+              <span className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated">{activeDrag.meta.typeLabel}</span>
+              <span className="flex items-center gap-1">
+                <span className={`w-2 h-2 rounded-full ${statusMeta[activeDrag.meta.status].color}`} />
+                {t(lang, statusMeta[activeDrag.meta.status].label)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[10px] text-ink-tertiary pt-1 border-t border-border-light/50 dark:border-dark-border/50">
+              <span className="tabular-nums">{activeDrag.meta.words} {t(lang, 'слов')}</span>
+              {activeDrag.meta.path && <span className="truncate max-w-[140px]">{activeDrag.meta.path}</span>}
+            </div>
+          </div>
+        </div>
+      )}
       </>
       )}
     </div>

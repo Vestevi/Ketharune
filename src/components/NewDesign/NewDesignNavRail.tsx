@@ -4,10 +4,11 @@ import emblem from '../../assets/emblem.png';
 import {
   PenLine, LayoutGrid, ListTree, GitBranch, Library, Network, Share2,
   BarChart3, Brain, Database, GraduationCap, Sun, Moon, BookMarked,
-  Keyboard, Settings, PanelLeftOpen, PanelLeftClose, Home,
+  Keyboard, Settings, PanelLeftOpen, PanelLeftClose,
 } from 'lucide-react';
 import type { ViewMode } from '../../types';
 import { switchViewSmooth } from '../../utils/prefetchViews';
+import { CrystalTabRail } from '../CrystalTabRail';
 
 interface RailSection {
   title: string;
@@ -46,7 +47,6 @@ const RAIL_SECTIONS: RailSection[] = [
 interface NewDesignNavRailProps {
   expanded: boolean;
   onToggleExpand: () => void;
-  onHome: () => void;
   onOpenSettings: () => void;
   onOpenShortcuts: () => void;
 }
@@ -54,7 +54,6 @@ interface NewDesignNavRailProps {
 export function NewDesignNavRail({
   expanded,
   onToggleExpand,
-  onHome,
   onOpenSettings,
   onOpenShortcuts,
 }: NewDesignNavRailProps) {
@@ -79,74 +78,77 @@ export function NewDesignNavRail({
         expanded ? 'w-48' : 'w-[54px]'
       }`}
     >
-      {/* Top: Brand / Home */}
+      {/* Top: Brand & Rail Expand/Collapse */}
       <div className="flex flex-col gap-3 min-h-0 flex-1">
         <button
-          onClick={onHome}
-          title={t(lang, 'Выйти в главное меню')}
-          aria-label={t(lang, 'Выйти в главное меню')}
-          className={`h-9 rounded-xl flex items-center gap-2.5 transition-colors nd-hover ${
+          onClick={onToggleExpand}
+          title={expanded ? t(lang, 'Свернуть панель') : t(lang, 'Развернуть панель')}
+          className={`h-9 rounded-xl border border-border-light/60 dark:border-dark-border/60 flex items-center gap-2 transition-all hover:border-accent/50 hover:bg-accent/10 ${
             expanded ? 'px-2.5 justify-start' : 'justify-center'
           }`}
         >
-          <div className="w-7 h-7 rounded-lg bg-accent/12 dark:bg-dark-accent/15 flex items-center justify-center shrink-0">
-            <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" />
+          <div className="w-6 h-6 rounded-lg bg-accent/12 dark:bg-dark-accent/15 flex items-center justify-center shrink-0">
+            <img src={emblem} alt="Ketharune" className="w-4 h-4 object-contain" draggable={false} />
           </div>
-          {expanded && (
+          {expanded ? (
             <div className="flex items-center justify-between flex-1 min-w-0">
-              <span className="text-xs font-semibold tracking-tight truncate">Ketharune</span>
-              <Home className="w-3.5 h-3.5 opacity-45 shrink-0" />
+              <span className="text-xs font-semibold leading-tight tracking-tight truncate">Ketharune</span>
+              <PanelLeftClose className="w-3.5 h-3.5 text-ink-secondary dark:text-dark-text-secondary shrink-0" />
             </div>
-          )}
+          ) : null}
         </button>
 
         {/* Grouped Views */}
-        <nav className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2.5 pr-0.5">
-          {RAIL_SECTIONS.map((section, sIdx) => (
-            <div key={section.title} className="flex flex-col gap-0.5">
-              {sIdx > 0 && !expanded && (
-                <div className="h-px mx-2 my-1" style={{ backgroundColor: 'var(--nd-border)' }} />
-              )}
-              {expanded && (
-                <div
-                  className="px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--nd-ink-3)' }}
-                >
-                  {t(lang, section.title)}
-                </div>
-              )}
-              {section.items
-                .filter((v) => showAcademyInProject || v.id !== 'academy')
-                .map((v) => {
-                const Icon = v.icon;
-                const active = view === v.id;
-                return (
-                  <button
-                    key={v.id}
-                    onClick={() => switchViewSmooth(v.id)}
-                    title={expanded ? undefined : t(lang, v.label)}
-                    aria-label={t(lang, v.label)}
-                    className={`relative h-9 rounded-xl flex items-center gap-2.5 transition-all ${
-                      expanded ? 'px-2.5 justify-start' : 'justify-center'
-                    } ${
-                      active
-                        ? 'bg-accent/12 dark:bg-dark-accent/15 text-accent dark:text-dark-accent font-medium'
-                        : 'hover:text-ink dark:hover:text-dark-text nd-hover'
-                    }`}
-                    style={active ? undefined : { color: 'var(--nd-ink-2)' }}
+        <nav className="flex-1 overflow-y-auto custom-scrollbar pr-0.5">
+          <CrystalTabRail seamless activeKey={`${view}:${expanded}:${showAcademyInProject}`} className="flex-col items-stretch gap-2.5 w-full">
+            {RAIL_SECTIONS.map((section, sIdx) => (
+              <div key={section.title} className="flex flex-col gap-0.5 w-full">
+                {sIdx > 0 && !expanded && (
+                  <div className="h-px mx-2 my-1" style={{ backgroundColor: 'var(--nd-border)' }} />
+                )}
+                {expanded && (
+                  <div
+                    className="px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                    style={{ color: 'var(--nd-ink-3)' }}
                   >
-                    {active && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-accent dark:bg-dark-accent" />
-                    )}
-                    <Icon className={`w-[17px] h-[17px] shrink-0 ${active ? 'stroke-[2.2]' : 'stroke-[1.75]'}`} />
-                    {expanded && (
-                      <span className="text-[12.5px] truncate">{t(lang, v.label)}</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+                    {t(lang, section.title)}
+                  </div>
+                )}
+                {section.items
+                  .filter((v) => showAcademyInProject || v.id !== 'academy')
+                  .map((v) => {
+                  const Icon = v.icon;
+                  const active = view === v.id;
+                  return (
+                    <button
+                      key={v.id}
+                      data-cg-item="true"
+                      data-cg-active={active ? 'true' : undefined}
+                      onClick={() => switchViewSmooth(v.id)}
+                      title={expanded ? undefined : t(lang, v.label)}
+                      aria-label={t(lang, v.label)}
+                      className={`keth-fluid-btn relative h-9 rounded-xl flex items-center gap-2.5 transition-all w-full ${
+                        expanded ? 'px-2.5 justify-start' : 'justify-center'
+                      } ${
+                        active
+                          ? 'bg-accent/12 dark:bg-dark-accent/15 text-accent dark:text-dark-accent font-medium'
+                          : 'hover:text-ink dark:hover:text-dark-text nd-hover'
+                      }`}
+                      style={active ? undefined : { color: 'var(--nd-ink-2)' }}
+                    >
+                      {active && (
+                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-accent dark:bg-dark-accent" />
+                      )}
+                      <Icon className={`w-[17px] h-[17px] shrink-0 ${active ? 'stroke-[2.2]' : 'stroke-[1.75]'}`} />
+                      {expanded && (
+                        <span className="text-[12.5px] truncate">{t(lang, v.label)}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </CrystalTabRail>
         </nav>
       </div>
 

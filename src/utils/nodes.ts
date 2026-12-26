@@ -1,5 +1,6 @@
 import type { Node } from '../types/index.ts';
 import { t as translate, type Language } from '../i18n.ts';
+import { extractCanvasUserText } from './canvasModel.ts';
 
 /** Zero-width space prefix marks a default title that should be translated until user interacts */
 const DEFAULT_PREFIX = '\u200B';
@@ -112,11 +113,51 @@ export function countWords(text: string): number {
   return count;
 }
 
+const NON_PROSE_EXTS = new Set([
+  'canvas', 'json', 'geojson', 'csv', 'tsv', 'xml', 'opml', 'html', 'htm', 'xhtml',
+  'css', 'scss', 'sass', 'less', 'js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'tsx',
+  'py', 'rs', 'c', 'h', 'cc', 'cpp', 'cxx', 'hpp', 'java', 'kt', 'kts', 'go',
+  'rb', 'php', 'cs', 'swift', 'lua', 'sql', 'yaml', 'yml', 'toml', 'ini', 'cfg',
+  'conf', 'env', 'properties', 'gradle', 'sh', 'bash', 'zsh', 'ps1', 'bat', 'cmd',
+  'svg', 'proto', 'graphql', 'gql', 'diff', 'patch', 'bib',
+]);
+
+/**
+ * Strips leading YAML frontmatter (`--- ... ---`) and fenced code blocks so analytics
+ * and word counts reflect ONLY human-written prose rather than schema/code parameters.
+ */
+export function stripFrontmatterAndCode(text: string): string {
+  if (!text) return '';
+  let out = text.replace(/^\uFEFF/, '');
+  out = out.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+  out = out.replace(/```[\s\S]*?```/g, ' ');
+  return out;
+}
+
+/**
+ * Extracts ONLY user-authored prose text from any project node.
+ * - For `.canvas` files: extracts text cards, group labels, and edge labels (zero JSON keys).
+ * - For binary / code / data / config files: returns empty string for prose analytics.
+ * - For Markdown/text documents: strips YAML frontmatter and fenced code blocks.
+ */
+export function extractNodeProseText(node: Node): string {
+  if (node.kind !== 'document') return '';
+  if (node.mediaKind === 'artboard') return '';
+  if (node.assetPath && !node.content) return '';
+  const rawExt = (node.fileExt || '').trim().replace(/^\.+/, '').toLowerCase();
+  if (rawExt === 'canvas') {
+    return extractCanvasUserText(node.content || '');
+  }
+  if (rawExt && NON_PROSE_EXTS.has(rawExt)) {
+    return '';
+  }
+  return stripFrontmatterAndCode(node.content || '');
+}
+
 export function nodeOwnWordCount(node: Node): number {
   const cached = nodeOwnWordsCache.get(node);
   if (cached !== undefined) return cached;
-  const isBinary = Boolean(node.assetPath) && !node.content;
-  const count = node.kind === 'document' && !isBinary ? countWords(node.content) : 0;
+  const count = node.kind === 'document' ? countWords(extractNodeProseText(node)) : 0;
   nodeOwnWordsCache.set(node, count);
   return count;
 }

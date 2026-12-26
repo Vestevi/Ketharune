@@ -8,7 +8,16 @@ Ketharune es un espacio de trabajo móvil y de escritorio local para escritores,
 
 Todos los proyectos, configuraciones y archivos de audio permanecen estrictamente en su computadora o teléfono. Sin nube, sin suscripciones y sin telemetría.
 
-Versión: **v0.1.5** | Licencia: **GPL-3.0** | Autor: **Vestevi**
+Versión: **v0.2.0** | Licencia: **GPL-3.0** | Autor: **Vestevi**
+
+## Novedades en v0.2.0
+
+- **Estudio de lienzo gráfico (Artboard)** — crea portadas, bocetos y mapas con capas, modos de fusión, pinceles, recorte, filtros, 14 sellos vectoriales de cartografía, 12 ornamentos editoriales y exportación rápida a PNG / JPEG / WebP.
+- **Lienzo visual infinito (`.canvas`)** — organiza tarjetas, grupos y conexiones con fluidez; los enlaces se sincronizan automáticamente con el Grafo de conocimiento 2D / 3D.
+- **Verificador de continuidad y canon** — detecta sin conexión contradicciones de apariencia, anomalías cronológicas, variaciones de nombres, nombres frecuentes sin ficha y una **Matriz de presencia por capítulos**.
+- **Ornamentos tipográficos de libro** — 12 separadores vectoriales originales visibles en el modo Lectura, comandos `/ornament` y `/asterism` y vista previa de exportación.
+- **Arrastre completo de tarjetas** — arrastra y reordena tarjetas desde cualquier punto en **Tablero** y **Base de datos** con indicadores claros de inserción.
+- **Crystal Glass refinado e interfaz estable** — eliminados los contornos saltarines al pasar el cursor en los 5 diseños, nuevo interruptor de **Brillo del cursor**, inicio oscuro con barra de progreso y paleta `Ctrl+K` ampliada.
 
 ## ¿Qué hay dentro?
 
@@ -51,15 +60,15 @@ La interfaz, los mensajes de backend, las plantillas y la Academia de Escritura 
 
 ## Instalación
 
-Los archivos binarios `v0.1.5` prediseñados se publican en [Versiones de GitHub](https://github.com/Vestevi/Ketharune/releases). Las sumas de verificación de integridad se encuentran en [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Los archivos binarios `v0.2.0` prediseñados se publican en [Versiones de GitHub](https://github.com/Vestevi/Ketharune/releases). Las sumas de verificación de integridad se encuentran en [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Ventanas (10/11, x64)
 
 | Opción | Archivo | Notas |
 |---|---|---|
 | Instalador (NSIS) | `Ketharune-setup.exe` | Selección de idioma y detección de versión existente |
-| Instalador (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Paquete estándar de Windows Installer |
-| Portátil | `Ketharune portable windows 0.1.5/Ketharune.exe` | No se requiere instalación; `portable.txt` almacena datos en `KetharuneData` al lado del exe |
+| Instalador (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Paquete estándar de Windows Installer |
+| Portátil | `Ketharune portable windows 0.2.0/Ketharune.exe` | No se requiere instalación; `portable.txt` almacena datos en `KetharuneData` al lado del exe |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Los paquetes son creados por [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, APK de lanzamiento firmado)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (la mayoría de los dispositivos modernos)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (tabletas y emuladores x86)
-- `ketharune-0.1.5-universal.apk` (APK universal)
+- `ketharune-0.2.0-arm64-v8a.apk` (la mayoría de los dispositivos modernos)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tabletas y emuladores x86)
+- `ketharune-0.2.0-universal.apk` (APK universal)
 
 ## Atajos de teclado
 

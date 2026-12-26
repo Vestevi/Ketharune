@@ -1612,7 +1612,7 @@ export function SqlDatabaseStudio() {
                 const tableNamesLower = new Map(tables.map((tb) => [tb.name.toLowerCase(), tb.name]));
                 const edges: Array<{ from: string; to: string; label: string }> = [];
                 for (const tb of tables) {
-                  const refMatches = Array.from((tb.sql || '').matchAll(/REFERENCES\s+["`\[]?([\p{L}\p{N}_-]+)["`\]]?/giu));
+                  const refMatches = Array.from((tb.sql || '').matchAll(/REFERENCES\s+["`[]?([\p{L}\p{N}_-]+)["`\]]?/giu));
                   for (const m of refMatches) {
                     const target = tableNamesLower.get(m[1].toLowerCase());
                     if (target && target !== tb.name) edges.push({ from: tb.name, to: target, label: 'FK' });

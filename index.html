@@ -1,25 +1,262 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/Ketharune icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ketharune — Писательская Мастерская</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #141210;
+      }
+      html:not(.dark):not(.sepia), html:not(.dark):not(.sepia) body {
+        background: #faf7f2;
+      }
+      html.sepia, html.sepia body {
+        background: #f4ecd8;
+      }
+      #keth-boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #faf7f2;
+        color: #1f1b16;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        user-select: none;
+      }
+      html.dark #keth-boot-loader {
+        background: radial-gradient(circle at 50% 42%, #23201d 0%, #141210 100%);
+        color: #f4efe8;
+      }
+      html.sepia #keth-boot-loader {
+        background: radial-gradient(circle at 50% 42%, #f8f1df 0%, #ece0c4 100%);
+        color: #3b2d1f;
+      }
+      #keth-boot-loader.keth-boot-done {
+        opacity: 0;
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+      .keth-boot-logo-wrap {
+        position: relative;
+        width: 92px;
+        height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .keth-boot-logo-glow {
+        position: absolute;
+        inset: -14px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, var(--keth-boot-accent, #d97706) 0%, transparent 70%);
+        opacity: 0.24;
+        filter: blur(12px);
+      }
+      .keth-boot-logo {
+        position: relative;
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+        object-fit: contain;
+        box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.35);
+      }
+      .keth-boot-title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-top: -4px;
+      }
+      .keth-boot-bar-wrap {
+        width: min(300px, 76vw);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .keth-boot-track {
+        position: relative;
+        width: 100%;
+        height: 7px;
+        border-radius: 9999px;
+        background: rgba(128, 120, 110, 0.22);
+        overflow: hidden;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+      }
+      .keth-boot-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, var(--keth-boot-accent, #d97706), #f59e0b);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--keth-boot-accent, #d97706) 55%, transparent);
+        transition: width 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .keth-boot-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        opacity: 0.78;
+      }
+      .keth-boot-pct {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        color: var(--keth-boot-accent, #d97706);
+      }
+    </style>
     <script>
       try {
+        const root = document.documentElement;
         const raw = localStorage.getItem('ketharune.settings');
         if (raw) {
           const s = JSON.parse(raw);
-          const root = document.documentElement;
           if (['current', 'new', 'studio', 'zen', 'cyber'].includes(s.design)) root.dataset.design = s.design;
-          if (s.theme === 'dark') root.classList.add('dark');
-          else if (s.theme === 'sepia') root.classList.add('sepia');
+          root.classList.remove('dark', 'sepia');
+          if (s.theme === 'light') {
+            /* light explicitly chosen */
+          } else if (s.theme === 'sepia') {
+            root.classList.add('sepia');
+          } else {
+            root.classList.add('dark');
+          }
           if (typeof s.language === 'string' && s.language) root.lang = s.language;
+          if (typeof s.accent === 'string' && /^#[0-9a-fA-F]{3,6}$/.test(s.accent)) {
+            root.style.setProperty('--keth-boot-accent', s.accent);
+          }
+        } else {
+          root.classList.add('dark');
         }
       } catch {}
     </script>
   </head>
   <body>
+    <div id="keth-boot-loader" role="status" aria-live="polite">
+      <div class="keth-boot-logo-wrap">
+        <div class="keth-boot-logo-glow"></div>
+        <img class="keth-boot-logo" src="/Ketharune icon.png" alt="Ketharune" />
+      </div>
+      <div class="keth-boot-title">Ketharune</div>
+      <div class="keth-boot-bar-wrap">
+        <div class="keth-boot-track">
+          <div id="keth-boot-fill" class="keth-boot-fill"></div>
+        </div>
+        <div class="keth-boot-meta">
+          <span id="keth-boot-stage">Загрузка...</span>
+          <span id="keth-boot-pct" class="keth-boot-pct">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var target = 12;
+        var current = 0;
+        var finished = false;
+        var doneCallbacks = [];
+        var doneFired = false;
+        var raf = 0;
+        var fillEl = document.getElementById('keth-boot-fill');
+        var pctEl = document.getElementById('keth-boot-pct');
+        var stageEl = document.getElementById('keth-boot-stage');
+        var rootEl = document.getElementById('keth-boot-loader');
+        var lang = (document.documentElement.lang || 'ru').slice(0, 2);
+        var defaultStages = {
+          ru: 'Запуск Ketharune...',
+          en: 'Starting Ketharune...',
+          uk: 'Запуск Ketharune...',
+          de: 'Ketharune wird gestartet...',
+          fr: 'Démarrage de Ketharune...',
+          es: 'Iniciando Ketharune...',
+        };
+        if (stageEl && defaultStages[lang]) stageEl.textContent = defaultStages[lang];
+
+        function notifyDone() {
+          if (doneFired) return;
+          doneFired = true;
+          var cbs = doneCallbacks.slice();
+          doneCallbacks.length = 0;
+          for (var i = 0; i < cbs.length; i++) {
+            try { cbs[i](); } catch {}
+          }
+        }
+
+        function render() {
+          raf = 0;
+          if (current < target) {
+            var step = Math.max(1, (target - current) * 0.22);
+            current = Math.min(target, current + step);
+          }
+          var rounded = Math.round(current);
+          if (fillEl) fillEl.style.width = rounded + '%';
+          if (pctEl) pctEl.textContent = rounded + '%';
+          if (current < target) {
+            raf = requestAnimationFrame(render);
+          } else if (finished && rootEl && !rootEl.classList.contains('keth-boot-done')) {
+            setTimeout(function () {
+              notifyDone();
+              if (!rootEl) return;
+              rootEl.classList.add('keth-boot-done');
+              setTimeout(function () {
+                if (rootEl && rootEl.parentNode) rootEl.parentNode.removeChild(rootEl);
+              }, 340);
+            }, 140);
+          }
+        }
+
+        function kick() {
+          if (!raf) raf = requestAnimationFrame(render);
+        }
+
+        window.__kethBoot = {
+          setProgress: function (pct, label) {
+            if (typeof pct === 'number' && pct > target) {
+              target = Math.max(0, Math.min(100, pct));
+            }
+            if (typeof label === 'string' && label && stageEl) {
+              stageEl.textContent = label;
+            }
+            kick();
+          },
+          finish: function (label, onDone) {
+            if (typeof onDone === 'function') {
+              if (doneFired) {
+                try { onDone(); } catch {}
+              } else {
+                doneCallbacks.push(onDone);
+              }
+            }
+            finished = true;
+            target = 100;
+            if (typeof label === 'string' && label && stageEl) {
+              stageEl.textContent = label;
+            }
+            kick();
+          },
+        };
+
+        // Reveal desktop window right after boot loader paints (zero transparent/blank flash)
+        requestAnimationFrame(function () {
+          try {
+            var tauri = window.__TAURI_INTERNALS__;
+            if (tauri && typeof tauri.invoke === 'function') {
+              tauri.invoke('show_main_window').catch(function () {});
+            }
+          } catch {}
+        });
+
+        // Gentle initial climb while JS modules load
+        kick();
+        setTimeout(function () { if (!finished && target < 28) window.__kethBoot.setProgress(28); }, 180);
+        // Hard safety ceiling so boot overlay can never get stuck
+        setTimeout(function () { if (!finished) window.__kethBoot.finish(); }, 6000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

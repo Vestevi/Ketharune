@@ -8,7 +8,16 @@ Ketharune yazıçılar, ssenaristlər, tədqiqatçılar və dünya qurucuları �
 
 Bütün layihələr, parametrlər və audio faylları ciddi şəkildə kompüterinizdə və ya telefonunuzda qalır. Bulud yoxdur, abunə yoxdur və telemetriya yoxdur.
 
-Versiya: **v0.1.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
+Versiya: **v0.2.0** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
+
+## v0.2.0 yenilikləri
+
+- **Qrafik kətan studiyası (Artboard)** — qatlar, qarışdırma rejimləri, fırçalar, kəsmə, filtrlər, 14 vektor xəritə möhürü, 12 kitab ornamenti və sürətli PNG / JPEG / WebP ixracı.
+- **Sonsuz vizual kətan (`.canvas`)** — qeyd kartları, qruplar və 2D / 3D bilik qrafı ilə avtomatik əlaqələnən xətlər.
+- **Süjet ardıcıllığı və kanon yoxlayıcısı** — görünüş ziddiyyətləri, xronoloji səhvlər, ad yazılış fərqləri, yeni tez-tez rast gəlinən adlar və **Fəsillərdə iştirak matrisi**.
+- **Kitab ornament ayırıcıları** — oxu rejimində, `/ornament` və `/asterism` əmrlərində və ixrac önizləməsində 12 orijinal vektor ayırıcı.
+- **Tam kart sürükləmə** — **Kartlar** və **Verilənlər bazası** bölmələrində kartı istənilən yerindən tutub dəqiq sıralayın.
+- **Təkmilləşdirilmiş Crystal Glass və sakit interfeys** — bütün 5 dizaynda hover zamanı sıçrayan çərçivələr aradan qaldırıldı, **Kursor ətrafındakı işıq** açarı əlavə olundu və `Ctrl+K` palitrası genişləndirildi.
 
 ## İçində nə var
 
@@ -30,7 +39,7 @@ Versiya: **v0.1.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 
 ## Görünüş və Şriftlər
 
-- **Full Liquid Glass UI rejimi** — tənzimlənən dərinlik/bulanıqlıq (25-100%), 5 refraksiya çalarları (`Auto`, `Crystal`, `Aurora`, @@T3@activ, sub-point@), bütün 5 dizayn və 3 mövzu üzrə isteğe bağlı optik buzlu şüşə interfeysi vurğulayır.
+- **Crystal Glass UI rejimi** — tənzimlənən dərinlik/bulanıqlıq (25-100%), 5 refraksiya çalarları (`Auto`, `Crystal`, `Aurora`, @@T3@activ, sub-point@), bütün 5 dizayn və 3 mövzu üzrə isteğe bağlı optik buzlu şüşə interfeysi vurğulayır.
 - Fərqli strukturlar, pəncərələr və oyunçu dizaynları ilə 5 fərqli UI tərtibatı (Klassik, Minimal, Kitab Studio, Zen Fokus, Kiber Kokpit).
 - 3 mövzu (açıq, tünd, sepiya) və 20 rəng hazırlığı.
 - UI mətni, başlıqlar və monospace nömrələr/kod üçün müstəqil şrift parametrləri — yazı şriftinizdən ayrı.
@@ -51,15 +60,15 @@ Versiya: **v0.1.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 
 ## Quraşdırma
 
-Əvvəlcədən qurulmuş `v0.1.5` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
+Əvvəlcədən qurulmuş `v0.2.0` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
 
 ### Windows (10/11, x64)
 
 | Seçim | Fayl | Qeydlər |
 |---|---|---|
 | Quraşdırıcı (NSIS) | `Ketharune-setup.exe` | Dil seçimi və mövcud versiyanın aşkarlanması |
-| Quraşdırıcı (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
-| Portativ | `Ketharune portable windows 0.1.5/Ketharune.exe` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
+| Quraşdırıcı (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
+| Portativ | `Ketharune portable windows 0.2.0/Ketharune.exe` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Paketlər [linux-build.yml](../../.github/workflows/linux-build.yml) tərəfind�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, imzalanmış buraxılış APK)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (ən müasir cihazlar)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planşet və emulyatorlar)
-- `ketharune-0.1.5-universal.apk` (universal APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (ən müasir cihazlar)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 planşet və emulyatorlar)
+- `ketharune-0.2.0-universal.apk` (universal APK)
 
 ## Klaviatura Qısayolları
 

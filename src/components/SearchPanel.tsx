@@ -169,7 +169,7 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
       }
     }, 120);
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [query, currentProject, caseSensitive, regex, wholeWord, searchContent, searchTitles, searchSynopses, searchNotes]);
+  }, [query, currentProject, caseSensitive, regex, wholeWord, searchContent, searchTitles, searchSynopses, searchNotes, lang]);
 
   const jumpToHit = (node: Node, hit: HitDetail) => {
     saveRecent(query);

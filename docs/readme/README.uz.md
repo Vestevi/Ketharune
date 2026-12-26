@@ -8,7 +8,16 @@ Ketharune yozuvchilar, ssenariynavislar, tadqiqotchilar va dunyo quruvchilar uch
 
 Barcha loyihalar, sozlamalar va audio fayllar kompyuteringizda yoki telefoningizda qoladi. Na bulut, na obuna va na telemetriya.
 
-Versiya: **v0.1.5** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
+Versiya: **v0.2.0** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
+
+## v0.2.0 da nimalar yangi
+
+- **Grafik xolst studiyasi (Artboard)** — qatlamlar, aralashtirish rejimlari, mo‘yqalamlar, kesish, filtrlar, 14 ta vektor xarita shtampi, 12 ta kitob bezagi va tezkor PNG / JPEG / WebP eksporti.
+- **Cheksiz vizual xolst (`.canvas`)** — eslatma kartalari, guruhlar va 2D / 3D bilim grafiga avtomatik ulanadigan bog‘lanishlar.
+- **Syujet uzluksizligi va kanon tekshiruvi** — tashqi ko‘rinish ziddiyatlari, xronologik xatolar, ism imlosi farqlari, yangi takroriy ismlar va **Boblardagi ishtirok matritsasi**.
+- **Kitob bezak ajratgichlari** — o‘qish rejimida, `/ornament` va `/asterism` buyruqlarida hamda eksport ko‘rinishida 12 ta original vektor bezak.
+- **Kartani istalgan joyidan sudrash** — **Kartalar** va **Ma’lumotlar bazasi** bo‘limlarida aniq joylashuv ko‘rsatkichlari bilan tartiblash.
+- **Sayqallangan Crystal Glass va barqaror UI** — barcha 5 dizaynda sichqoncha olib borilganda sakraydigan chiziqlar yo‘qotildi, **Kursor atrofidagi yorug‘lik** tugmasi qo‘shildi va `Ctrl+K` palitrasi kengaytirildi.
 
 ## Ichkarida nima bor
 
@@ -30,7 +39,7 @@ Versiya: **v0.1.5** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
 
 ## Tashqi ko'rinish va shriftlar
 
-- **Full Liquid Glass UI rejimi** — 5 ta dizayn va 3 ta mavzu bo‘yicha ixtiyoriy optik muzli shisha interfeysi sozlanishi chuqurlik/xiralash (25–100%), 5 ta sinishi ranglari (`Auto`, `Crystal`, `Aurora`, @@T3@activ, @@T4@e, sub-nuqta@s) diqqatga sazovor joylar.
+- **Crystal Glass UI rejimi** — 5 ta dizayn va 3 ta mavzu bo‘yicha ixtiyoriy optik muzli shisha interfeysi sozlanishi chuqurlik/xiralash (25–100%), 5 ta sinishi ranglari (`Auto`, `Crystal`, `Aurora`, @@T3@activ, @@T4@e, sub-nuqta@s) diqqatga sazovor joylar.
 - Turli tuzilmalar, oynalar va pleyer dizaynlari bilan 5 ta alohida UI tartibi (Klassik, Minimal, Kitob studiyasi, Zen Fokus, Cyber ​​Cockpit).
 - 3 ta mavzu (yorug'lik, quyuq, sepiya) va 20 ta rang sozlamalari.
 - UI matni, sarlavhalar va monofazoli raqamlar/kod uchun mustaqil shrift sozlamalari — yozish shriftingizdan alohida.
@@ -51,15 +60,15 @@ Interfeys, backend xabarlari, andozalar va Writing akademiyasi 26 tilga tarjima 
 
 ## O'rnatish
 
-Oldindan tuzilgan `v0.1.5` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
+Oldindan tuzilgan `v0.2.0` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
 
 ### Windows (10/11, x64)
 
 | Variant | Fayl | Eslatmalar |
 |---|---|---|
 | O'rnatuvchi (NSIS) | `Ketharune-setup.exe` | Til tanlash va mavjud versiyani aniqlash |
-| O'rnatuvchi (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | Standart Windows Installer paketi |
-| Portativ | `Ketharune portable windows 0.1.5/Ketharune.exe` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
+| O'rnatuvchi (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standart Windows Installer paketi |
+| Portativ | `Ketharune portable windows 0.2.0/Ketharune.exe` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Paketlar [linux-build.yml](../../.github/workflows/linux-build.yml) tomonidan qu
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0+, imzolangan versiya APK)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (eng zamonaviy qurilmalar)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 planshetlar va emulyatorlar)
-- `ketharune-0.1.5-universal.apk` (universal APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (eng zamonaviy qurilmalar)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 planshetlar va emulyatorlar)
+- `ketharune-0.2.0-universal.apk` (universal APK)
 
 ## Klaviatura yorliqlari
 

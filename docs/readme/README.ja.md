@@ -8,7 +8,16 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 すべてのプロジェクト、設定、オーディオ ファイルはコンピューターまたは携帯電話上に厳密に保存されます。クラウド、サブスクリプション、テレメトリはありません。
 
-バージョン: **v0.1.5** |ライセンス: **GPL-3.0** |作成者: **Vestevi**
+バージョン: **v0.2.0** |ライセンス: **GPL-3.0** |作成者: **Vestevi**
+
+## v0.2.0 の新機能
+
+- **グラフィック・アートボードスタジオ** — レイヤー、描画モード、ブラシ、トリミング、フィルター、14種のベクター地図スタンプ、12種の書籍オーナメント、PNG / JPEG / WebP クイック書き出しを搭載。
+- **無限ビジュアルキャンバス（`.canvas`）** — カード、グループ、接続線を滑らかに配置でき、2D / 3D ナレッジグラフと自動連携。
+- **整合性・ストーリーカノンチェッカー** — 外見（瞳・髪の色）の矛盾、退場後の再登場、名前の表記ゆれ、未登録の頻出固有名詞のワンクリック登録、**章ごとの登場マトリクス**をオフライン解析。
+- **タイポグラフィ書籍オーナメント** — リーダー表示、`/ornament`・`/asterism` コマンド、エクスポートプレビューで12種のオリジナル装飾区切りを描画。
+- **カード全面ドラッグ＆ドロップ** — **コルクボード**と**データベース**でカード上のどこからでも掴んで直感的に並べ替え可能。
+- **Crystal Glass の洗練と落ち着いたホバーUI** — 全5デザインでホバー時の枠線ジャンプを解消し、**カーソル周囲の光彩**トグル、進捗バー付きダーク起動画面、拡張 `Ctrl+K` コマンドパレットを追加。
 
 ## 何が入っているのか
 
@@ -51,15 +60,15 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 ## インストール
 
-事前に構築された `v0.1.5` バイナリは [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) で公開されています。整合性チェックサムは [SHA256SUMS.txt](../../SHA256SUMS.txt) にあります。
+事前に構築された `v0.2.0` バイナリは [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) で公開されています。整合性チェックサムは [SHA256SUMS.txt](../../SHA256SUMS.txt) にあります。
 
 ### Windows (10 / 11、x64)
 
 | オプション | ファイル | 注意事項 |
 |---|---|---|
 | インストーラー (NSIS) | `Ketharune-setup.exe` | 言語の選択と既存のバージョンの検出 |
-| インストーラー (MSI) | `Ketharune_0.1.5_x64_en-US.msi` | 標準の Windows インストーラー パッケージ |
-| ポータブル | `Ketharune portable windows 0.1.5/Ketharune.exe` | インストールは必要ありません。 `portable.txt` は、exe の隣の `KetharuneData` にデータを保存します |
+| インストーラー (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | 標準の Windows インストーラー パッケージ |
+| ポータブル | `Ketharune portable windows 0.2.0/Ketharune.exe` | インストールは必要ありません。 `portable.txt` は、exe の隣の `KetharuneData` にデータを保存します |
 
 ### Linux (x64)
 
@@ -67,21 +76,21 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.1.5_amd64.deb
+sudo dpkg -i ketharune_0.2.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.1.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.1.5_amd64.AppImage && ./ketharune_0.1.5_amd64.AppImage
+chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
 ```
 
 ### Android (8.0 以降、署名済みリリース APK)
 
-- `ketharune-0.1.5-arm64-v8a.apk` (最新のデバイス)
-- `ketharune-0.1.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.1.5-x86_64.apk` / `ketharune-0.1.5-x86.apk` (x86 タブレットおよびエミュレーター)
-- `ketharune-0.1.5-universal.apk` (ユニバーサル APK)
+- `ketharune-0.2.0-arm64-v8a.apk` (最新のデバイス)
+- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 タブレットおよびエミュレーター)
+- `ketharune-0.2.0-universal.apk` (ユニバーサル APK)
 
 ## キーボードショートカット
 

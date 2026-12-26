@@ -865,16 +865,19 @@ export function TimelineView() {
         </div>
         <div className="flex flex-wrap gap-2 mb-3">
           {arcOptions.map((o) => (
-            <button
+            <div
               key={o.id}
-              onClick={() => loadArc(o.id)}
-              className="text-xs px-2 py-1 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/10 flex items-center gap-1"
+              className="text-xs px-2 py-1 rounded bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/10 inline-flex items-center gap-1"
             >
-              {trArcLabel(lang, o.label)}
-              <span onClick={(e) => e.stopPropagation()}>
-                <HelpTip text={ARC_HELP[o.id] || 'Структурный шаблон сюжета.'} />
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => loadArc(o.id)}
+                className="text-left"
+              >
+                {trArcLabel(lang, o.label)}
+              </button>
+              <HelpTip text={ARC_HELP[o.id] || 'Структурный шаблон сюжета.'} />
+            </div>
           ))}
         </div>
         {arc && (

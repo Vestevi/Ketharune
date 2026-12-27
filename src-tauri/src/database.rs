@@ -271,7 +271,15 @@ fn open_db(path: &Path) -> Result<Connection, String> {
     let conn = Connection::open(path).map_err(|e| e.to_string())?;
     conn.busy_timeout(Duration::from_millis(3000))
         .map_err(|e| e.to_string())?;
-    let _ = conn.execute_batch("PRAGMA foreign_keys = ON;");
+    // High-throughput local SQLite tuning: WAL journal, 32MB page cache, in-memory temp tables, 128MB mmap
+    let _ = conn.execute_batch(
+        "PRAGMA journal_mode = WAL;\
+         PRAGMA synchronous = NORMAL;\
+         PRAGMA cache_size = -32000;\
+         PRAGMA temp_store = MEMORY;\
+         PRAGMA mmap_size = 134217728;\
+         PRAGMA foreign_keys = ON;",
+    );
     Ok(conn)
 }
 
@@ -1321,6 +1329,11 @@ pub fn sync_project(
                 .ok()
                 .and_then(|v| v.as_str().map(String::from))
                 .unwrap_or_else(|| "none".into());
+            let doc_words = if doc.media_kind == "artboard" {
+                0
+            } else {
+                i64::from(words(&doc.content))
+            };
             stmt.execute(rusqlite::params![
                 doc.id,
                 title,
@@ -1328,7 +1341,7 @@ pub fn sync_project(
                 dt,
                 st,
                 lb,
-                i64::from(words(&doc.content)),
+                doc_words,
                 i64::from(doc.word_target),
                 i64::from(doc.include),
                 doc.tags.join(", "),

@@ -1,6 +1,7 @@
 import type { Node } from '../types/index.ts';
 import { t as translate, type Language } from '../i18n.ts';
 import { extractCanvasUserText } from './canvasModel.ts';
+import { documentTreeManager } from '../core/DocumentTreeManager.ts';
 
 /** Zero-width space prefix marks a default title that should be translated until user interacts */
 const DEFAULT_PREFIX = '\u200B';
@@ -40,38 +41,17 @@ export function displayTitleStr(title: string, lang: Language): string {
   return title;
 }
 
-const flatDocsCache = new WeakMap<readonly Node[], Node[]>();
 const flatWithPathCache = new WeakMap<readonly Node[], DocEntry[]>();
 const nodeOwnWordsCache = new WeakMap<Node, number>();
 const nodeSubtreeWordsCache = new WeakMap<Node, number>();
 const projectWordsCache = new WeakMap<readonly Node[], number>();
 
 export function flattenDocuments(nodes: Node[]): Node[] {
-  const cached = flatDocsCache.get(nodes);
-  if (cached) return cached;
-  const out: Node[] = [];
-  const walk = (list: Node[]) => {
-    for (let i = 0; i < list.length; i++) {
-      const n = list[i];
-      if (n.kind === 'document') out.push(n);
-      if (n.children.length) walk(n.children);
-    }
-  };
-  walk(nodes);
-  flatDocsCache.set(nodes, out);
-  return out;
+  return documentTreeManager.flattenDocuments(nodes);
 }
 
 export function findNodeInTree(nodes: Node[], id: string): Node | null {
-  for (let i = 0; i < nodes.length; i++) {
-    const n = nodes[i];
-    if (n.id === id) return n;
-    if (n.children.length > 0) {
-      const hit = findNodeInTree(n.children, id);
-      if (hit) return hit;
-    }
-  }
-  return null;
+  return documentTreeManager.findById(nodes, id);
 }
 
 export interface DocEntry {

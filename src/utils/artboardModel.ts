@@ -25,14 +25,31 @@ export interface ArtboardLayer {
   opacity: number;
   blendMode: ArtboardBlendMode;
   locked?: boolean;
+  /** Lock transparent pixels so painting/shading stays strictly inside existing opaque pixels */
+  alphaLock?: boolean;
   x: number;
   y: number;
   width: number;
   height: number;
   /** Optional layer rotation in degrees (-180..180) */
   rotation?: number;
-  /** Lossless PNG data URL of this layer's pixel buffer, or empty string for blank layer */
+  /** Binary PNG asset filename stored in `<projectId>_assets/` on desktop (keeps project JSON tiny & zero-freeze!) */
+  assetPath?: string;
+  /** Monotonic revision counter bumped whenever the deterministic `assetPath` file is updated on disk */
+  assetRev?: number;
+  /** Lossless PNG data URL of this layer's pixel buffer (used in web mode / legacy projects), or empty string */
   dataUrl: string;
+}
+
+export function getLayerSourceKey(layer: Pick<ArtboardLayer, 'assetPath' | 'assetRev' | 'dataUrl'>): string {
+  if (layer.assetPath) {
+    return `asset:${layer.assetPath}#${layer.assetRev ?? 0}`;
+  }
+  return layer.dataUrl || '';
+}
+
+export function layerHasPixelSource(layer: Pick<ArtboardLayer, 'assetPath' | 'dataUrl'>): boolean {
+  return Boolean(layer.assetPath || layer.dataUrl);
 }
 
 export interface ArtboardDocument {
@@ -185,6 +202,7 @@ export function createEmptyArtboardDocument(opts?: {
         opacity: 1,
         blendMode: 'source-over',
         locked: false,
+        alphaLock: false,
         x: 0,
         y: 0,
         width,
@@ -221,6 +239,7 @@ export function parseArtboardJson(raw: string): ArtboardDocument {
           : 1,
         blendMode: normalizeBlendMode(l.blendMode),
         locked: Boolean(l.locked),
+        alphaLock: Boolean(l.alphaLock),
         x: typeof l.x === 'number' && Number.isFinite(l.x) ? Math.round(l.x) : 0,
         y: typeof l.y === 'number' && Number.isFinite(l.y) ? Math.round(l.y) : 0,
         width: clampArtboardDimension(Number(l.width ?? width), width),
@@ -228,6 +247,12 @@ export function parseArtboardJson(raw: string): ArtboardDocument {
         rotation: typeof l.rotation === 'number' && Number.isFinite(l.rotation)
           ? Math.max(-180, Math.min(180, Math.round(l.rotation)))
           : 0,
+        ...(typeof l.assetPath === 'string' && l.assetPath.trim()
+          ? {
+              assetPath: l.assetPath.trim(),
+              assetRev: typeof l.assetRev === 'number' && Number.isFinite(l.assetRev) ? Math.max(0, Math.round(l.assetRev)) : 1,
+            }
+          : {}),
         dataUrl: typeof l.dataUrl === 'string' ? l.dataUrl : '',
       }));
 

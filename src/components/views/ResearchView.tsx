@@ -290,18 +290,22 @@ export function ResearchView() {
     ].filter((n) => n && n.trim().length >= 2);
     const uniqueNames = Array.from(new Set(names));
 
+    const lowerDocs = allDocs
+      .filter((doc) => doc.mediaKind !== 'artboard' && Boolean(doc.content))
+      .map((doc) => ({ id: doc.id, title: displayTitle(doc, lang), hay: doc.content.toLowerCase() }));
+
     for (const name of uniqueNames) {
       const lower = name.trim().toLowerCase();
       const hits: Array<{ id: string; title: string; count: number }> = [];
-      for (const doc of allDocs) {
-        const hay = doc.content.toLowerCase();
+      for (const doc of lowerDocs) {
+        const hay = doc.hay;
         let idx = hay.indexOf(lower);
         let count = 0;
         while (idx >= 0) {
           count++;
           idx = hay.indexOf(lower, idx + lower.length);
         }
-        if (count > 0) hits.push({ id: doc.id, title: displayTitle(doc, lang), count });
+        if (count > 0) hits.push({ id: doc.id, title: doc.title, count });
       }
       if (hits.length > 0) map.set(name, hits);
     }

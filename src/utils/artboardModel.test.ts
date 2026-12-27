@@ -12,7 +12,9 @@ import {
   estimateDataUrlBytes,
   exportExtForFormat,
   exportMimeForFormat,
+  getLayerSourceKey,
   isArtboardNode,
+  layerHasPixelSource,
   parseArtboardJson,
   resolveArtboardBgFill,
   serializeArtboardJson,
@@ -101,4 +103,19 @@ test('12 blend modes, layer rotation roundtrip, and aspect crop constraints work
 
   const free = constrainCropRectAspect({ x: 50, y: 40, width: 320, height: 210 }, null, 1000, 800);
   assert.deepEqual(free, { x: 50, y: 40, width: 320, height: 210 });
+});
+
+test('asset-backed artboard layers roundtrip assetPath and assetRev cleanly', () => {
+  const doc = createEmptyArtboardDocument({ width: 1920, height: 1080 });
+  assert.equal(layerHasPixelSource(doc.layers[0]), false);
+  assert.equal(getLayerSourceKey(doc.layers[0]), '');
+
+  doc.layers[0].assetPath = 'art_layer_1_r3.png';
+  doc.layers[0].assetRev = 3;
+  doc.layers[0].dataUrl = '';
+  const restored = parseArtboardJson(serializeArtboardJson(doc));
+  assert.equal(restored.layers[0].assetPath, 'art_layer_1_r3.png');
+  assert.equal(restored.layers[0].assetRev, 3);
+  assert.equal(layerHasPixelSource(restored.layers[0]), true);
+  assert.equal(getLayerSourceKey(restored.layers[0]), 'asset:art_layer_1_r3.png#3');
 });

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { t } from '../../i18n';
 import { showConfirm } from '../../utils/dialog';
+import { contextMenuManager, copyTextToClipboard } from '../../core/ContextMenuManager';
 
 const PALETTE = ['#d97706', '#2563eb', '#059669', '#dc2626', '#7c3aed', '#db2777', '#0891b2', '#ca8a04'];
 
@@ -633,6 +634,42 @@ export function MindMapView() {
             commitNodes([...nodes, node]);
             setSelected(node.id);
           }}
+          onContextMenu={(e) => {
+            if ((e.target as HTMLElement).closest('[data-mind-node]')) return;
+            const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+            const wx = (e.clientX - rect.left - pan.x) / zoom;
+            const wy = (e.clientY - rect.top - pan.y) / zoom;
+            contextMenuManager.openFromEvent(
+              e,
+              [
+                {
+                  id: 'mm-new-here',
+                  label: t(lang, 'Добавить идею сюда'),
+                  icon: Plus,
+                  onSelect: () => {
+                    const node: MindNode = {
+                      id: uid('mn'),
+                      parentId: '',
+                      text: t(lang, 'Новая идея'),
+                      x: wx,
+                      y: wy,
+                      color: mindColor,
+                    };
+                    commitNodes([...nodes, node]);
+                    setSelected(node.id);
+                  },
+                },
+                { type: 'separator' },
+                { id: 'mm-fit', label: t(lang, 'Поместить всё в экран'), icon: Maximize, onSelect: () => fitToContent() },
+                { id: 'mm-zin', label: t(lang, 'Приблизить'), icon: ZoomIn, onSelect: () => setZoom((z) => Math.min(2, Number((z * 1.2).toFixed(2)))) },
+                { id: 'mm-zout', label: t(lang, 'Отдалить'), icon: ZoomOut, onSelect: () => setZoom((z) => Math.max(0.3, Number((z / 1.2).toFixed(2)))) },
+                { type: 'separator' },
+                { id: 'mm-lay-right', label: t(lang, 'Раскладка: дерево'), onSelect: () => applyLayout('right') },
+                { id: 'mm-lay-radial', label: t(lang, 'Раскладка: радиальная'), onSelect: () => applyLayout('radial') },
+              ],
+              { title: t(lang, 'Интеллект-карта') },
+            );
+          }}
           className="relative flex-1 overflow-hidden select-none"
           style={{
             backgroundImage: mindGrid ? 'radial-gradient(circle, rgba(150,140,120,0.25) 1px, transparent 1px)' : 'none',
@@ -708,6 +745,43 @@ export function MindMapView() {
                   data-mind-node
                   onPointerDown={(e) => onPointerDown(e, n)}
                   onDoubleClick={(e) => { e.stopPropagation(); addNode(n.id); }}
+                  onContextMenu={(e) => {
+                    setSelected(n.id);
+                    contextMenuManager.openFromEvent(
+                      e,
+                      [
+                        { id: 'mmn-child', label: t(lang, 'Добавить потомка'), icon: Plus, shortcut: 'Tab', onSelect: () => addNode(n.id) },
+                        { id: 'mmn-sibling', label: t(lang, 'Добавить соседа'), icon: Plus, shortcut: 'Enter', onSelect: () => addSibling(n.id) },
+                        { id: 'mmn-link', label: t(lang, 'Связать с другим узлом'), icon: Link2, onSelect: () => setLinkingFrom(n.id) },
+                        {
+                          id: 'mmn-color-sub',
+                          label: t(lang, 'Цвет узла'),
+                          icon: Palette,
+                          submenu: PALETTE.map((col, idx) => ({
+                            id: `mmn-col-${idx}`,
+                            label: col.toUpperCase(),
+                            colorDot: col,
+                            checked: n.color === col,
+                            onSelect: () => updateNode(n.id, { color: col }, true),
+                          })),
+                        },
+                        {
+                          id: 'mmn-copy',
+                          label: t(lang, 'Копировать текст'),
+                          onSelect: () => { void copyTextToClipboard(n.text); },
+                        },
+                        { type: 'separator' },
+                        {
+                          id: 'mmn-delete',
+                          label: t(lang, 'Удалить узел'),
+                          icon: Trash2,
+                          danger: true,
+                          onSelect: () => { void removeNode(n.id); },
+                        },
+                      ],
+                      { title: n.text || t(lang, 'Идея') },
+                    );
+                  }}
                   className="absolute rounded-xl shadow-md px-3 py-2 cursor-move select-none transition-shadow"
                   style={{
                     left: posX,

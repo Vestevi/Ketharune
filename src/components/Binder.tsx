@@ -30,6 +30,8 @@ import {
 import { formatNumber, t } from '../i18n';
 import { showConfirm, showPrompt } from '../utils/dialog';
 import { useVirtualWindow } from './VirtualList';
+import { contextMenuManager } from '../core/ContextMenuManager';
+import { buildNodeContextMenu } from '../utils/contextMenus';
 
 const STATUS_DOT: Record<Status, string> = {
   idea: 'bg-yellow-400',
@@ -168,12 +170,13 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
   };
 
   const projectBinder = currentProject?.binder;
+  const deferredBinder = useDeferredValue(projectBinder);
   const totalWordCount = useMemo(
-    () => (projectBinder ? projectWordCount(projectBinder) : 0),
-    [projectBinder],
+    () => (deferredBinder ? projectWordCount(deferredBinder) : 0),
+    [deferredBinder],
   );
 
-  // O(N) bottom-up subtree word rollup for folders
+  // O(N) bottom-up subtree word rollup for folders (deferred so rapid typing never blocks on 2,000+ nodes!)
   const subtreeWords = useMemo(() => {
     const map = new Map<string, number>();
     const walk = (list: Node[]): number => {
@@ -185,9 +188,9 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
       }
       return sum;
     };
-    if (currentProject?.binder) walk(currentProject.binder);
+    if (deferredBinder) walk(deferredBinder);
     return map;
-  }, [currentProject?.binder]);
+  }, [deferredBinder]);
 
   const pinSet = useMemo(() => new Set(currentProject?.pins || []), [currentProject?.pins]);
   const pinnedNodes = useMemo(() => {
@@ -238,7 +241,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
       const statusOk = statusFilter === 'all' || (n.kind === 'document' && n.status === statusFilter);
       const tagOk = !tagFilter || (n.kind === 'document' && n.tags.some((tg) => tg === tagFilter || tg.startsWith(`${tagFilter}/`)));
       const colOk = activeCollection.id === 'all' || matchesCollection(n, activeCollection, displayTitle(n, lang));
-      let ok = statusOk && tagOk && colOk && (!q || displayTitle(n, lang).toLowerCase().includes(q) || (q.length >= 2 && Boolean(n.content && n.content.toLowerCase().includes(q))));
+      let ok = statusOk && tagOk && colOk && (!q || displayTitle(n, lang).toLowerCase().includes(q) || (q.length >= 2 && n.mediaKind !== 'artboard' && Boolean(n.content && n.content.toLowerCase().includes(q))));
       if (!ok && n.children.length > 0) {
         for (let i = 0; i < n.children.length; i++) {
           if (doesMatch(n.children[i])) { ok = true; break; }
@@ -504,6 +507,61 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           e.stopPropagation();
           setRenamingId(node.id);
           setRenameText(displayFileName(node, lang));
+        }}
+        onContextMenu={(e) => {
+          const allFolderIds: string[] = [];
+          const collectFolders = (list: Node[]) => {
+            for (const item of list) {
+              if (item.children.length > 0) {
+                allFolderIds.push(item.id);
+                collectFolders(item.children);
+              }
+            }
+          };
+          collectFolders(currentProject.binder);
+          contextMenuManager.openFromEvent(
+            e,
+            buildNodeContextMenu(node, lang, {
+              onRename: (n) => {
+                setRenamingId(n.id);
+                setRenameText(displayFileName(n, lang));
+              },
+              onExport: onExportNode,
+              onCreateDocInside: (pid) => {
+                const doc = makeNode('document');
+                addChild(pid, doc);
+                selectNode(doc);
+                setExpandedNodes((s) => new Set(s).add(pid));
+              },
+              onCreateFolderInside: (pid) => {
+                const fld = makeNode('folder');
+                addChild(pid, fld);
+                selectNode(fld);
+                setExpandedNodes((s) => new Set(s).add(pid));
+              },
+              onCreateArtboardInside: (pid) => {
+                useStore.getState().createArtboardInBinder(pid, t(lang, 'Новый графический холст'), { width: 1280, height: 720, bgMode: 'white', bgColor: '#ffffff', exportFormat: 'png', exportQuality: 92 });
+                setExpandedNodes((s) => new Set(s).add(pid));
+              },
+              onCreateCanvasInside: (pid) => {
+                const cv: Node = {
+                  ...makeNode('document'),
+                  title: markDefaultTitle('Новый холст'),
+                  fileExt: 'canvas',
+                  mimeType: 'application/json',
+                  mediaKind: 'code',
+                  include: false,
+                  content: '{\n  "nodes": [],\n  "edges": []\n}',
+                };
+                addChild(pid, cv);
+                selectNode(cv);
+                setExpandedNodes((s) => new Set(s).add(pid));
+              },
+              onExpandAll: () => setExpandedNodes(new Set(allFolderIds)),
+              onCollapseAll: () => setExpandedNodes(new Set()),
+            }),
+            { title: displayFileName(node, lang) || t(lang, 'Без названия') },
+          );
         }}
       >
         {batchMode && (
@@ -889,6 +947,59 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
         onScroll={onListScroll}
         className="flex-1 overflow-y-auto custom-scrollbar py-1"
         onDragOver={(e) => e.preventDefault()}
+        onContextMenu={(e) => {
+          const allFolderIds: string[] = [];
+          const collectFolders = (list: Node[]) => {
+            for (const item of list) {
+              if (item.children.length > 0) {
+                allFolderIds.push(item.id);
+                collectFolders(item.children);
+              }
+            }
+          };
+          collectFolders(currentProject.binder);
+          contextMenuManager.openFromEvent(
+            e,
+            [
+              { id: 'binder-new-doc', label: t(lang, 'Новый документ'), icon: FilePlus, onSelect: createNewDocument },
+              { id: 'binder-new-folder', label: t(lang, 'Новая папка'), icon: FolderPlus, onSelect: createNewFolder },
+              {
+                id: 'binder-new-artboard',
+                label: t(lang, 'Новый графический холст'),
+                icon: Palette,
+                onSelect: () => {
+                  useStore.getState().createArtboardInBinder(parentForNew, t(lang, 'Новый графический холст'), { width: 1280, height: 720, bgMode: 'white', bgColor: '#ffffff', exportFormat: 'png', exportQuality: 92 });
+                },
+              },
+              { id: 'binder-new-canvas', label: t(lang, 'Новый бесконечный холст'), icon: LayoutGrid, onSelect: createNewCanvas },
+              {
+                id: 'binder-create-any',
+                label: t(lang, 'Создать файл любого формата...'),
+                icon: Plus,
+                onSelect: () => setShowCreateFileModal(true),
+              },
+              { type: 'separator' },
+              { id: 'binder-import', label: t(lang, 'Импортировать файлы...'), icon: Upload, onSelect: () => { void handleImportFiles(); } },
+              { id: 'binder-daily', label: t(lang, 'Заметка дня (Daily Note)'), icon: CalendarPlus, onSelect: () => openOrCreateDailyNote() },
+              { type: 'separator' },
+              { id: 'binder-expand-all', label: t(lang, 'Развернуть все папки'), icon: ChevronsUpDown, onSelect: () => setExpandedNodes(new Set(allFolderIds)) },
+              { id: 'binder-collapse-all', label: t(lang, 'Свернуть все папки'), icon: ChevronsUpDown, onSelect: () => setExpandedNodes(new Set()) },
+              ...(currentProject.trash.length > 0
+                ? [
+                    { type: 'separator' as const },
+                    {
+                      id: 'binder-empty-trash',
+                      label: `${t(lang, 'Очистить корзину')} (${currentProject.trash.length})`,
+                      icon: Trash2,
+                      danger: true,
+                      onSelect: () => emptyTrash(),
+                    },
+                  ]
+                : []),
+            ],
+            { title: t(lang, 'Рукопись') },
+          );
+        }}
         onDrop={(e) => {
           e.preventDefault();
           if (e.dataTransfer.files && e.dataTransfer.files.length > 0 && !dragId) {

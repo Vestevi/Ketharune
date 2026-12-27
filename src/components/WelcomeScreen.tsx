@@ -14,6 +14,8 @@ import { trTemplate } from '../templateContent';
 import { showAlert } from '../utils/dialog';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { CrystalTabRail } from './CrystalTabRail';
+import { appConfig } from '../core/AppConfig';
+import { contextMenuManager, copyTextToClipboard } from '../core/ContextMenuManager';
 import emblem from '../assets/emblem.png';
 
 const ExportDialog = lazy(() => import('./ExportDialog').then((m) => ({ default: m.ExportDialog })));
@@ -193,6 +195,58 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
     </Suspense>
   );
 
+  const openProjectCardMenu = (
+    e: React.MouseEvent,
+    project: { id: string; title: string },
+  ) => {
+    const isOpen = openProjectIds.has(project.id);
+    contextMenuManager.openFromEvent(
+      e,
+      [
+        {
+          id: 'wp-open',
+          label: tr(lang, 'Открыть проект'),
+          icon: FolderOpen,
+          onSelect: () => { void loadProject(project.id); },
+        },
+        ...(isOpen
+          ? [
+              {
+                id: 'wp-close-tab',
+                label: tr(lang, 'Закрыть проект'),
+                icon: X,
+                onSelect: () => { void closeOpenProject(project.id); },
+              },
+            ]
+          : []),
+        {
+          id: 'wp-export',
+          label: tr(lang, 'Экспорт проекта'),
+          icon: Download,
+          onSelect: () => { void exportProject(project.id); },
+        },
+        {
+          id: 'wp-copy-title',
+          label: tr(lang, 'Копировать название'),
+          icon: Copy,
+          onSelect: () => { void copyTextToClipboard(project.title); },
+        },
+        { type: 'separator' },
+        {
+          id: 'wp-delete',
+          label: tr(lang, 'Удалить проект'),
+          icon: Trash2,
+          danger: true,
+          onSelect: () => {
+            setPendingDelete(project.id);
+            setDeleteStage(1);
+          },
+        },
+      ],
+      { title: project.title },
+    );
+  };
+
   // BOOK STUDIO WELCOME SCREEN — Publishing Atelier Magazine Hero
   if (design === 'studio') {
     const studioProjects = (
@@ -212,7 +266,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
             {filtered.map((project) => {
               const pct = project.wordGoal > 0 ? Math.min(100, Math.round((project.words / project.wordGoal) * 100)) : 0;
               return (
-                <div key={project.id} className="group rounded-xl nd-sheet p-4 border-l-4 border-l-accent/70 hover:border-l-accent transition-all flex flex-col justify-between gap-3">
+                <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="group rounded-xl nd-sheet p-4 border-l-4 border-l-accent/70 hover:border-l-accent transition-all flex flex-col justify-between gap-3">
                   <button onClick={() => loadProject(project.id)} className="w-full flex flex-col items-start justify-start text-left gap-1 min-w-0">
                     <span className="text-[10px] leading-4 h-4 truncate uppercase tracking-wider text-accent dark:text-dark-accent font-medium w-full">
                       {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
@@ -379,7 +433,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{studioTemplates}{studioProjects}</> : <>{studioProjects}{studioTemplates}</>}
           <div className="text-center pt-4 text-xs" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, appConfig.welcomeFooterKey)}
           </div>
         </div>
         {modals}
@@ -399,7 +453,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
         ) : (
           <div className="space-y-2">
             {filtered.map((project) => (
-              <div key={project.id} className="rounded-2xl nd-sheet px-5 py-3.5 flex items-center justify-between gap-4 hover:border-accent/50 transition-all">
+              <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="rounded-2xl nd-sheet px-5 py-3.5 flex items-center justify-between gap-4 hover:border-accent/50 transition-all">
                 <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div data-i18n-ignore className="font-semibold text-sm truncate">{project.title}</div>
@@ -527,7 +581,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
 
           {homeBlockOrder === 'templates-first' ? <>{zenTemplates}{zenProjects}</> : <>{zenProjects}{zenTemplates}</>}
           <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-            {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
+            {tr(lang, appConfig.welcomeFooterKey)}
           </div>
         </div>
         {modals}
@@ -596,7 +650,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 <div className="py-12 text-center text-xs font-mono" style={{ color: 'var(--nd-ink-3)' }}>{tr(lang, 'Проектов пока нет. Создайте первый.')}</div>
               ) : (
                 filtered.map((project) => (
-                  <div key={project.id} className="rounded-lg border nd-border px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-accent/60 transition-all" style={{ backgroundColor: 'var(--nd-surface)' }}>
+                  <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="rounded-lg border nd-border px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-accent/60 transition-all" style={{ backgroundColor: 'var(--nd-surface)' }}>
                     <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div data-i18n-ignore className="text-sm font-semibold truncate">{project.title}</div>
@@ -685,6 +739,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
               return (
                 <div
                   key={project.id}
+                  onContextMenu={(e) => openProjectCardMenu(e, project)}
                   className="group rounded-xl border nd-border p-4 transition-all hover:border-accent/60 dark:hover:border-dark-accent/60 flex flex-col justify-between gap-3"
                   style={{ backgroundColor: 'var(--nd-surface)' }}
                 >
@@ -1016,7 +1071,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 : <>{ndProjectsSection}{ndTemplatesSection}</>
             )}
             <div className="text-center pt-4 text-[11px]" style={{ color: 'var(--nd-ink-3)' }}>
-              {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
+              {tr(lang, appConfig.welcomeFooterKey)}
             </div>
           </div>
         </main>
@@ -1130,7 +1185,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
           {filtered.map((project) => {
             const pct = project.wordGoal > 0 ? Math.min(100, Math.round((project.words / project.wordGoal) * 100)) : 0;
             return (
-              <div key={project.id} className="card flex items-center justify-between p-5 hover:shadow-md hover:border-accent/50 dark:hover:border-dark-accent/50 transition-all">
+              <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="card flex items-center justify-between p-5 hover:shadow-md hover:border-accent/50 dark:hover:border-dark-accent/50 transition-all">
                 <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-0.5 min-w-0">
@@ -1317,7 +1372,7 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
         {homeBlockOrder === 'templates-first' ? <>{templatesBlock}{projectsBlock}</> : <>{projectsBlock}{templatesBlock}</>}
 
         <div className="text-center mt-10 text-xs text-ink-tertiary dark:text-dark-text-tertiary">
-          {tr(lang, 'Версия 0.2.0 · Open Source · Бесплатно · Данные хранятся локально')}
+          {tr(lang, appConfig.welcomeFooterKey)}
         </div>
       </div>
       {modals}

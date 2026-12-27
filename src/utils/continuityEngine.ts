@@ -204,12 +204,24 @@ function isLikelyRussianInflectionPair(a: string, b: string): boolean {
   return stemA.length >= 3 && stemA === stemB;
 }
 
+function fastWordCount(text: string): number {
+  let count = 0;
+  let inWord = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    const ws = c === 32 || c === 10 || c === 13 || c === 9 || c === 160;
+    if (ws) inWord = false;
+    else if (!inWord) { inWord = true; count++; }
+  }
+  return count;
+}
+
 export function analyzeProjectContinuity(project: Project): ContinuityReport {
   const docs = collectProseDocs(project.binder || []);
 
   let scannedWords = 0;
-  for (const d of docs) {
-    scannedWords += d.text.split(/\s+/).filter(Boolean).length;
+  for (let i = 0; i < docs.length; i++) {
+    scannedWords += fastWordCount(docs[i].text);
   }
 
   const issues: ContinuityIssue[] = [];
@@ -238,11 +250,25 @@ export function analyzeProjectContinuity(project: Project): ContinuityReport {
   for (const pl of project.places || []) registerCanonName(pl.name);
   for (const ar of project.artifacts || []) registerCanonName(ar.name);
 
-  // Build sentence cache once per doc
-  const docSentences = docs.map((d) => ({
-    ...d,
-    sentences: splitSentencesWithOffsets(d.text),
-  }));
+  // Lazy sentence cache: only split documents that actually mention a tracked character!
+  const sentenceCache = new Array<ReturnType<typeof splitSentencesWithOffsets> | null>(docs.length).fill(null);
+  const getDocSentences = (docIdx: number) => {
+    let cached = sentenceCache[docIdx];
+    if (!cached) {
+      cached = splitSentencesWithOffsets(docs[docIdx].text);
+      sentenceCache[docIdx] = cached;
+    }
+    return cached;
+  };
+  const docLowerCache = new Array<string | null>(docs.length).fill(null);
+  const getDocLower = (docIdx: number) => {
+    let cached = docLowerCache[docIdx];
+    if (cached === null) {
+      cached = docs[docIdx].text.toLowerCase();
+      docLowerCache[docIdx] = cached;
+    }
+    return cached;
+  };
 
   // 2. Character trait consistency + post-death check + mention presence
   for (const ch of project.characters || []) {
@@ -285,12 +311,29 @@ export function analyzeProjectContinuity(project: Project): ContinuityReport {
       }
     }
 
-    for (let docIdx = 0; docIdx < docSentences.length; docIdx++) {
-      const doc = docSentences[docIdx];
+    const quickNeedles = names
+      .map((n) => {
+        const first = n.split(/\s+/)[0]?.toLowerCase() || '';
+        return first.length >= 4 ? first.slice(0, first.length - 1) : first;
+      })
+      .filter((s) => s.length >= 2);
+
+    for (let docIdx = 0; docIdx < docs.length; docIdx++) {
+      const doc = docs[docIdx];
+      // Fast C++ substring prefilter before splitting document into sentences!
+      if (quickNeedles.length > 0) {
+        const low = getDocLower(docIdx);
+        let maybeHit = false;
+        for (let ni = 0; ni < quickNeedles.length; ni++) {
+          if (low.indexOf(quickNeedles[ni]) !== -1) { maybeHit = true; break; }
+        }
+        if (!maybeHit) continue;
+      }
       let docCount = 0;
       const isFlashbackDoc = FLASHBACK_CUE.test(doc.title) || FLASHBACK_CUE.test(doc.node.synopsis || '');
+      const sentences = getDocSentences(docIdx);
 
-      for (const sent of doc.sentences) {
+      for (const sent of sentences) {
         let hit = false;
         let hitCount = 0;
         for (const re of regexes) {
@@ -454,15 +497,15 @@ export function analyzeProjectContinuity(project: Project): ContinuityReport {
       const word = m[1];
       const lower = word.toLowerCase();
       if (STOP_PROPER_WORDS.has(lower)) continue;
-      const wordOffset = m.index + m[0].length - word.length;
-      const quoteStart = Math.max(0, wordOffset - 40);
-      const quoteEnd = Math.min(doc.text.length, wordOffset + word.length + 50);
-      const quote = doc.text.slice(quoteStart, quoteEnd).replace(/\s+/g, ' ').trim();
       const cur = propMap.get(lower);
       if (cur) {
         cur.count++;
         cur.docs.add(doc.node.id);
       } else {
+        const wordOffset = m.index + m[0].length - word.length;
+        const quoteStart = Math.max(0, wordOffset - 40);
+        const quoteEnd = Math.min(doc.text.length, wordOffset + word.length + 50);
+        const quote = doc.text.slice(quoteStart, quoteEnd).replace(/\s+/g, ' ').trim();
         propMap.set(lower, {
           canonical: word,
           count: 1,

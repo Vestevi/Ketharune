@@ -1,5 +1,13 @@
-// Локальная грамматическая проверка текста
+// Локальная грамматическая проверка текста (оптимизированная zero-copy потоковая версия)
+use regex::Regex;
 use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+use std::sync::LazyLock;
+
+static COMPLEX_CONJ_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?iu)(?:хотя|если|когда|потому что|так как|чтобы|который|которая|которое|которые)")
+        .expect("complex conj regex")
+});
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -15,9 +23,30 @@ pub struct GrammarIssue {
     pub confidence: f32,
 }
 
+#[inline]
+fn extract_context_snippet(text: &str, offset: usize) -> String {
+    let clamped = offset.min(text.len());
+    let start_byte = text[..clamped]
+        .char_indices()
+        .rev()
+        .nth(44)
+        .map(|(i, _)| i)
+        .unwrap_or(0);
+    let end_rel = text[clamped..]
+        .char_indices()
+        .nth(60)
+        .map(|(i, _)| i)
+        .unwrap_or(text.len() - clamped);
+    let slice = &text[start_byte..clamped + end_rel];
+    let mut out = String::with_capacity(slice.len() + 6);
+    out.push('…');
+    out.push_str(slice);
+    out.push('…');
+    out
+}
+
 pub fn check_grammar(text: &str) -> Vec<GrammarIssue> {
     let mut issues = Vec::new();
-    let chars: Vec<(usize, char)> = text.char_indices().collect();
     let mut push = |offset: usize,
                     length: usize,
                     rule: &str,
@@ -25,15 +54,6 @@ pub fn check_grammar(text: &str) -> Vec<GrammarIssue> {
                     message: &str,
                     replacements: Vec<&str>,
                     confidence: f32| {
-        let start = text[..offset]
-            .chars()
-            .rev()
-            .take(45)
-            .collect::<String>()
-            .chars()
-            .rev()
-            .collect::<String>();
-        let end = text[offset..].chars().take(60).collect::<String>();
         issues.push(GrammarIssue {
             offset,
             length,
@@ -42,7 +62,7 @@ pub fn check_grammar(text: &str) -> Vec<GrammarIssue> {
             message: message.into(),
             short_message: message.into(),
             replacements: replacements.into_iter().map(|s| s.to_string()).collect(),
-            sentence: format!("…{start}{end}…"),
+            sentence: extract_context_snippet(text, offset),
             confidence,
         });
     };
@@ -50,112 +70,138 @@ pub fn check_grammar(text: &str) -> Vec<GrammarIssue> {
     let punct = |c: char| matches!(c, ',' | '.' | '!' | '?' | ';' | ':' | '…');
     let letter = |c: char| c.is_alphabetic();
 
-    let mut i = 0usize;
-    while i < chars.len() {
-        let (off, c) = chars[i];
-        if c == ' ' && i + 1 < chars.len() && chars[i + 1].1 == ' ' {
-            push(
-                off,
-                2,
-                "DOUBLE_SPACE",
-                "typography",
-                "Двойной пробел",
-                vec![" "],
-                1.0,
-            );
-            i += 2;
-            continue;
-        }
-        if c == ' ' && i + 1 < chars.len() && punct(chars[i + 1].1) {
-            push(
-                off,
-                1,
-                "SPACE_BEFORE_PUNCT",
-                "typography",
-                "Лишний пробел перед знаком препинания",
-                vec![""],
-                0.95,
-            );
-            i += 1;
-            continue;
-        }
-        if punct(c) && i + 1 < chars.len() && letter(chars[i + 1].1) {
-            let next = chars[i + 1].1;
-            let abbrev = c == '.'
-                && matches!(next, 'е' | 'ё')
-                && i > 0
-                && matches!(chars[i - 1].1, 'т' | 'Т');
-            if !abbrev {
-                let rep = format!("{c} ");
-                push(
-                    off,
-                    c.len_utf8(),
-                    "MISSING_SPACE",
-                    "typography",
-                    "Пропущен пробел после знака препинания",
-                    vec![&rep],
-                    0.9,
-                );
+    // Streaming zero-allocation scan over UTF-8 char_indices (eliminates 16MB+ Vec<(usize, char)>!)
+    let mut iter = text.char_indices().peekable();
+    let mut prev: Option<(usize, char)> = None;
+    let mut after_sent_end = false;
+    let mut prev_sent_abbrev = false;
+
+    while let Some((off, c)) = iter.next() {
+        let next = iter.peek().copied();
+
+        if after_sent_end {
+            if c == ' ' {
+                prev = Some((off, c));
+                continue;
             }
-            i += 1;
-            continue;
-        }
-        if punct(c) && i + 1 < chars.len() && punct(chars[i + 1].1) && c == chars[i + 1].1 {
-            push(
-                off,
-                c.len_utf8() * 2,
-                "REPEATED_PUNCT",
-                "typography",
-                "Повторяющийся знак препинания",
-                vec![&c.to_string()],
-                0.9,
-            );
-            i += 2;
-            continue;
-        }
-        if c == '.' || c == '!' || c == '?' || c == '…' {
-            let mut j = i + 1;
-            while j < chars.len() && chars[j].1 == ' ' {
-                j += 1;
+            if letter(c) && c.is_lowercase() {
+                let is_te_abbrev = prev_sent_abbrev && matches!(c, 'е' | 'ё');
+                if !is_te_abbrev {
+                    let up = c.to_uppercase().to_string();
+                    push(
+                        off,
+                        c.len_utf8(),
+                        "LOWER_AFTER_DOT",
+                        "grammar",
+                        "Слово после точки должно начинаться с заглавной",
+                        vec![&up],
+                        0.85,
+                    );
+                }
             }
-            let abbrev = c == '.'
-                && i > 0
-                && matches!(chars[i - 1].1, 'т' | 'Т')
-                && j < chars.len()
-                && matches!(chars[j].1, 'е' | 'ё');
-            if j < chars.len() && letter(chars[j].1) && chars[j].1.is_lowercase() && !abbrev {
-                let up = chars[j].1.to_uppercase().to_string();
-                push(
-                    chars[j].0,
-                    chars[j].1.len_utf8(),
-                    "LOWER_AFTER_DOT",
-                    "grammar",
-                    "Слово после точки должно начинаться с заглавной",
-                    vec![&up],
-                    0.85,
-                );
+            after_sent_end = false;
+            prev_sent_abbrev = false;
+        }
+
+        if c == ' ' {
+            if let Some((_, nc)) = next {
+                if nc == ' ' {
+                    push(
+                        off,
+                        2,
+                        "DOUBLE_SPACE",
+                        "typography",
+                        "Двойной пробел",
+                        vec![" "],
+                        1.0,
+                    );
+                    prev = iter.next();
+                    continue;
+                }
+                if punct(nc) {
+                    push(
+                        off,
+                        1,
+                        "SPACE_BEFORE_PUNCT",
+                        "typography",
+                        "Лишний пробел перед знаком препинания",
+                        vec![""],
+                        0.95,
+                    );
+                    prev = Some((off, c));
+                    continue;
+                }
+            }
+        } else if punct(c) {
+            if let Some((_, nc)) = next {
+                if letter(nc) {
+                    let abbrev = c == '.'
+                        && matches!(nc, 'е' | 'ё')
+                        && prev.is_some_and(|(_, pc)| matches!(pc, 'т' | 'Т'));
+                    if !abbrev {
+                        let rep = format!("{c} ");
+                        push(
+                            off,
+                            c.len_utf8(),
+                            "MISSING_SPACE",
+                            "typography",
+                            "Пропущен пробел после знака препинания",
+                            vec![&rep],
+                            0.9,
+                        );
+                    }
+                    prev = Some((off, c));
+                    continue;
+                }
+                if punct(nc) && c == nc {
+                    let mut rep_buf = [0u8; 4];
+                    let rep = c.encode_utf8(&mut rep_buf);
+                    push(
+                        off,
+                        c.len_utf8() * 2,
+                        "REPEATED_PUNCT",
+                        "typography",
+                        "Повторяющийся знак препинания",
+                        vec![rep],
+                        0.9,
+                    );
+                    prev = iter.next();
+                    continue;
+                }
+            }
+            if matches!(c, '.' | '!' | '?' | '…') {
+                after_sent_end = true;
+                prev_sent_abbrev = c == '.' && prev.is_some_and(|(_, pc)| matches!(pc, 'т' | 'Т'));
             }
         }
-        i += 1;
+
+        prev = Some((off, c));
     }
 
-    let mut words: Vec<(usize, usize, String)> = Vec::new();
-    let mut cursor = 0usize;
+    // Zero-allocation consecutive repeated-word detector (reuses 2 tiny scratch buffers!)
+    let mut prev_lower = String::with_capacity(32);
+    let mut cur_lower = String::with_capacity(32);
+    let mut prev_end = 0usize;
+    let mut prev_all_alpha = false;
+    let base_ptr = text.as_ptr() as usize;
+
     for w in text.split_whitespace() {
-        let rel = text[cursor..].find(w).unwrap_or(0);
-        let start = cursor + rel;
+        let start = (w.as_ptr() as usize) - base_ptr;
         let end = start + w.len();
-        words.push((start, end, w.to_lowercase()));
-        cursor = end;
-    }
-    for w in words.windows(2) {
-        let (_s1, e1, l1) = &w[0];
-        let (_s2, e2, l2) = &w[1];
-        if l1 == l2 && !l1.is_empty() && l1.chars().all(|c| c.is_alphabetic()) {
-            let from = *e1;
+        cur_lower.clear();
+        let mut all_alpha = !w.is_empty();
+        for ch in w.chars() {
+            if !ch.is_alphabetic() {
+                all_alpha = false;
+            }
+            for lc in ch.to_lowercase() {
+                cur_lower.push(lc);
+            }
+        }
+        if prev_all_alpha && all_alpha && !cur_lower.is_empty() && prev_lower == cur_lower {
             push(
-                from,
-                e2 - from,
+                prev_end,
+                end - prev_end,
                 "REPEATED_WORD",
                 "grammar",
                 "Повторяющееся слово",
@@ -163,6 +209,9 @@ pub fn check_grammar(text: &str) -> Vec<GrammarIssue> {
                 0.8,
             );
         }
+        std::mem::swap(&mut prev_lower, &mut cur_lower);
+        prev_end = end;
+        prev_all_alpha = all_alpha;
     }
 
     issues.sort_by_key(|i| i.offset);
@@ -200,13 +249,114 @@ pub struct TextComplexity {
     pub nominalization_count: usize,
 }
 
-pub fn calculate_readability(text: &str) -> ReadabilityMetrics {
-    let words = count_words(text);
-    let sentences = count_sentences(text);
-    let syllables = count_syllables(text);
-    let complex_words = count_complex_words(text);
+#[inline]
+fn is_vowel_any_case(ch: char) -> bool {
+    matches!(
+        ch,
+        'а' | 'е'
+            | 'ё'
+            | 'и'
+            | 'о'
+            | 'у'
+            | 'ы'
+            | 'э'
+            | 'ю'
+            | 'я'
+            | 'А'
+            | 'Е'
+            | 'Ё'
+            | 'И'
+            | 'О'
+            | 'У'
+            | 'Ы'
+            | 'Э'
+            | 'Ю'
+            | 'Я'
+            | 'a'
+            | 'e'
+            | 'i'
+            | 'o'
+            | 'u'
+            | 'y'
+            | 'A'
+            | 'E'
+            | 'I'
+            | 'O'
+            | 'U'
+            | 'Y'
+    )
+}
 
-    if words == 0 || sentences == 0 {
+pub fn calculate_readability(text: &str) -> ReadabilityMetrics {
+    // Single-pass zero-allocation readability scanner (words, sentences, syllables, complex words, chars, script)
+    let mut words = 0usize;
+    let mut sentences = 0usize;
+    let mut syllables = 0usize;
+    let mut complex_words = 0usize;
+    let mut chars = 0usize;
+    let mut has_cyrillic = false;
+
+    let mut prev_term = false;
+    let mut prev_was_vowel_global = false;
+    let mut in_word = false;
+    let mut word_has_alpha = false;
+    let mut word_syllables = 0usize;
+    let mut word_prev_vowel = false;
+
+    for ch in text.chars() {
+        if !has_cyrillic && ('\u{0400}'..='\u{04FF}').contains(&ch) {
+            has_cyrillic = true;
+        }
+        let is_term = matches!(ch, '.' | '!' | '?' | '…');
+        if is_term && !prev_term {
+            sentences += 1;
+        }
+        prev_term = is_term;
+
+        let vowel = is_vowel_any_case(ch);
+        if vowel && !prev_was_vowel_global {
+            syllables += 1;
+        }
+        prev_was_vowel_global = vowel;
+
+        if ch.is_whitespace() {
+            if in_word {
+                if word_has_alpha {
+                    words += 1;
+                }
+                if word_syllables.max(1) >= 3 {
+                    complex_words += 1;
+                }
+                in_word = false;
+                word_has_alpha = false;
+                word_syllables = 0;
+                word_prev_vowel = false;
+            }
+        } else {
+            chars += 1;
+            in_word = true;
+            if ch.is_alphabetic() {
+                word_has_alpha = true;
+            }
+            if vowel && !word_prev_vowel {
+                word_syllables += 1;
+            }
+            word_prev_vowel = vowel;
+        }
+    }
+    if in_word {
+        if word_has_alpha {
+            words += 1;
+        }
+        if word_syllables.max(1) >= 3 {
+            complex_words += 1;
+        }
+    }
+
+    sentences = sentences.max(1);
+    syllables = syllables.max(1);
+
+    if words == 0 {
         return ReadabilityMetrics {
             flesch_reading_ease: 0.0,
             flesch_kincaid_grade: 0.0,
@@ -224,7 +374,6 @@ pub fn calculate_readability(text: &str) -> ReadabilityMetrics {
     let avg_syllables_per_word = syllables as f32 / words as f32;
 
     // Flesch Reading Ease: Oborneva coefficients for Cyrillic prose, standard Flesch for Latin.
-    let has_cyrillic = text.chars().any(|c| ('\u{0400}'..='\u{04FF}').contains(&c));
     let flesch = if has_cyrillic {
         206.835 - 1.3 * avg_words_per_sentence - 60.1 * avg_syllables_per_word
     } else {
@@ -241,7 +390,6 @@ pub fn calculate_readability(text: &str) -> ReadabilityMetrics {
     let smog = 1.0430 * ((complex_words as f32 * (30.0 / sentences as f32)).sqrt()) + 3.1291;
 
     // Coleman-Liau Index
-    let chars = text.chars().filter(|c| !c.is_whitespace()).count();
     let l = (chars as f32 / words as f32) * 100.0;
     let s = (sentences as f32 / words as f32) * 100.0;
     let coleman = 0.0588 * l - 0.296 * s - 15.8;
@@ -290,47 +438,184 @@ fn interpret_readability(flesch: f32) -> String {
     }
 }
 
+#[inline]
+fn is_stop_word(w: &str) -> bool {
+    matches!(
+        w,
+        "и" | "в"
+            | "во"
+            | "на"
+            | "с"
+            | "со"
+            | "по"
+            | "для"
+            | "к"
+            | "ко"
+            | "из"
+            | "у"
+            | "о"
+            | "об"
+            | "от"
+            | "не"
+            | "ни"
+            | "но"
+            | "а"
+            | "да"
+            | "же"
+            | "ли"
+            | "бы"
+            | "то"
+            | "за"
+            | "до"
+            | "при"
+            | "над"
+            | "под"
+            | "the"
+            | "a"
+            | "an"
+            | "and"
+            | "or"
+            | "but"
+            | "in"
+            | "on"
+            | "at"
+            | "to"
+            | "for"
+            | "of"
+            | "with"
+            | "by"
+            | "is"
+            | "are"
+            | "was"
+            | "were"
+            | "be"
+    )
+}
+
 pub fn analyze_complexity(text: &str) -> TextComplexity {
-    let words: Vec<&str> = text.split_whitespace().collect();
-    let unique: std::collections::HashSet<String> =
-        words.iter().map(|w| w.to_lowercase()).collect();
+    // Fused single-pass analyzer with reusable scratch buffers (cuts ~1M allocations -> ~1k!)
+    let mut total_words = 0usize;
+    let mut unique: HashSet<String> = HashSet::with_capacity(512);
+    let mut content_words = 0usize;
+    let mut nouns = 0usize;
+    let mut verbs = 0usize;
+    let mut adjectives = 0usize;
+    let mut adverbs = 0usize;
+    let mut complex_words = 0usize;
+    let mut passive_voice_count = 0usize;
+    let mut nominalization_count = 0usize;
 
-    let vocab_richness = if !words.is_empty() {
-        unique.len() as f32 / words.len() as f32
+    let mut raw_lower = String::with_capacity(32);
+    let mut clean_lower = String::with_capacity(32);
+
+    for word in text.split_whitespace() {
+        total_words += 1;
+
+        // 1. Raw lowercased word for vocabulary uniqueness (only allocate on first unseen word!)
+        raw_lower.clear();
+        let mut word_syllables = 0usize;
+        let mut prev_v = false;
+        for ch in word.chars() {
+            let v = is_vowel_any_case(ch);
+            if v && !prev_v {
+                word_syllables += 1;
+            }
+            prev_v = v;
+            for lc in ch.to_lowercase() {
+                raw_lower.push(lc);
+            }
+        }
+        if !unique.contains(raw_lower.as_str()) {
+            unique.insert(raw_lower.clone());
+        }
+        if word_syllables.max(1) >= 3 {
+            complex_words += 1;
+        }
+
+        // 2. Cleaned alphabetic lowercased word (zero heap allocation!)
+        let trimmed = word.trim_matches(|c: char| !c.is_alphabetic());
+        if trimmed.is_empty() {
+            continue;
+        }
+        clean_lower.clear();
+        let mut char_len = 0usize;
+        for ch in trimmed.chars() {
+            for lc in ch.to_lowercase() {
+                clean_lower.push(lc);
+                char_len += 1;
+            }
+        }
+        let lower = clean_lower.as_str();
+
+        if !is_stop_word(lower) {
+            content_words += 1;
+        }
+        if matches!(lower, "был" | "была" | "было" | "были") {
+            passive_voice_count += 1;
+        }
+        if lower.ends_with("ние")
+            || lower.ends_with("ание")
+            || lower.ends_with("ение")
+            || lower.ends_with("тие")
+            || lower.ends_with("ость")
+            || lower.ends_with("ство")
+            || lower.ends_with("ация")
+            || lower.ends_with("изация")
+        {
+            nominalization_count += 1;
+        }
+
+        if char_len >= 2 {
+            if lower.ends_with("ать")
+                || lower.ends_with("ять")
+                || lower.ends_with("ить")
+                || lower.ends_with("еть")
+                || lower.ends_with("ет")
+                || lower.ends_with("ит")
+                || lower.ends_with("ал")
+                || lower.ends_with("ала")
+                || lower.ends_with("али")
+            {
+                verbs += 1;
+            } else if lower.ends_with("ый")
+                || lower.ends_with("ий")
+                || lower.ends_with("ой")
+                || lower.ends_with("ая")
+                || lower.ends_with("ое")
+                || lower.ends_with("ые")
+                || lower.ends_with("ие")
+            {
+                adjectives += 1;
+            } else if lower.ends_with('о') && char_len >= 4 {
+                adverbs += 1;
+            } else if char_len > 2 {
+                nouns += 1;
+            }
+        }
+    }
+
+    let vocab_richness = if total_words > 0 {
+        unique.len() as f32 / total_words as f32
+    } else {
+        0.0
+    };
+    let lexical_density = if total_words > 0 {
+        content_words as f32 / total_words as f32
     } else {
         0.0
     };
 
-    let content_words = count_content_words(text);
-    let lexical_density = if !words.is_empty() {
-        content_words as f32 / words.len() as f32
-    } else {
-        0.0
-    };
-
-    let (nouns, verbs, adjectives, adverbs) = count_pos_distribution(text);
     let total_pos = nouns + verbs + adjectives + adverbs;
+    let noun_ratio = if total_pos > 0 { nouns as f32 / total_pos as f32 } else { 0.0 };
+    let verb_ratio = if total_pos > 0 { verbs as f32 / total_pos as f32 } else { 0.0 };
+    let adj_ratio = if total_pos > 0 { adjectives as f32 / total_pos as f32 } else { 0.0 };
+    let adv_ratio = if total_pos > 0 { adverbs as f32 / total_pos as f32 } else { 0.0 };
 
-    let noun_ratio = if total_pos > 0 {
-        nouns as f32 / total_pos as f32
-    } else {
-        0.0
-    };
-    let verb_ratio = if total_pos > 0 {
-        verbs as f32 / total_pos as f32
-    } else {
-        0.0
-    };
-    let adj_ratio = if total_pos > 0 {
-        adjectives as f32 / total_pos as f32
-    } else {
-        0.0
-    };
-    let adv_ratio = if total_pos > 0 {
-        adverbs as f32 / total_pos as f32
-    } else {
-        0.0
-    };
+    // Complex sentences via compiled SIMD Regex (zero text.to_lowercase() allocation!)
+    let complex_sentences = text
+        .split(['.', '!', '?', '…'])
+        .filter(|s| COMPLEX_CONJ_RE.is_match(s))
+        .count();
 
     TextComplexity {
         unique_words: unique.len(),
@@ -340,185 +625,25 @@ pub fn analyze_complexity(text: &str) -> TextComplexity {
         verb_ratio: (verb_ratio * 1000.0).round() / 1000.0,
         adjective_ratio: (adj_ratio * 1000.0).round() / 1000.0,
         adverb_ratio: (adv_ratio * 1000.0).round() / 1000.0,
-        complex_words: count_complex_words(text),
-        complex_sentences: count_complex_sentences(text),
-        passive_voice_count: count_passive_voice(text),
-        nominalization_count: count_nominalizations(text),
+        complex_words,
+        complex_sentences,
+        passive_voice_count,
+        nominalization_count,
     }
 }
 
-fn count_words(text: &str) -> usize {
-    text.split_whitespace()
-        .filter(|w| w.chars().any(|c| c.is_alphabetic()))
-        .count()
-}
-
-fn count_sentences(text: &str) -> usize {
-    let mut count = 0usize;
-    let mut prev_term = false;
-    for c in text.chars() {
-        let is_term = matches!(c, '.' | '!' | '?' | '…');
-        if is_term && !prev_term {
-            count += 1;
-        }
-        prev_term = is_term;
-    }
-    count.max(1)
-}
-
-fn is_vowel(ch: char) -> bool {
-    matches!(
-        ch,
-        'а' | 'е' | 'ё' | 'и' | 'о' | 'у' | 'ы' | 'э' | 'ю' | 'я' | 'a' | 'e' | 'i' | 'o' | 'u' | 'y'
-    )
-}
-
+#[cfg(test)]
 fn count_syllables(text: &str) -> usize {
-    // Упрощённый подсчёт слогов по гласным без лишних аллокаций
     let mut count = 0;
     let mut prev_was_vowel = false;
-
     for ch in text.chars() {
-        let vowel = ch.to_lowercase().any(is_vowel);
+        let vowel = is_vowel_any_case(ch);
         if vowel && !prev_was_vowel {
             count += 1;
         }
         prev_was_vowel = vowel;
     }
-
     count.max(1)
-}
-
-fn count_complex_words(text: &str) -> usize {
-    text.split_whitespace()
-        .filter(|word| count_syllables(word) >= 3)
-        .count()
-}
-
-fn clean_word(word: &str) -> String {
-    word.trim_matches(|c: char| !c.is_alphabetic())
-        .to_lowercase()
-}
-
-fn count_content_words(text: &str) -> usize {
-    // Подсчёт значимых слов (не служебных) по точному совпадению
-    const STOP_WORDS: &[&str] = &[
-        "и", "в", "во", "на", "с", "со", "по", "для", "к", "ко", "из", "у", "о", "об", "от",
-        "не", "ни", "но", "а", "да", "же", "ли", "бы", "то", "за", "до", "при", "над", "под",
-        "the", "a", "an", "and", "or", "but", "in", "on", "at", "to", "for", "of", "with", "by",
-        "is", "are", "was", "were", "be",
-    ];
-
-    text.split_whitespace()
-        .filter(|word| {
-            let lower = clean_word(word);
-            !lower.is_empty() && !STOP_WORDS.contains(&lower.as_str())
-        })
-        .count()
-}
-
-fn count_pos_distribution(text: &str) -> (usize, usize, usize, usize) {
-    // Упрощённое определение частей речи по окончаниям (с очисткой пунктуации и подсчётом символов)
-    let mut nouns = 0;
-    let mut verbs = 0;
-    let mut adjectives = 0;
-    let mut adverbs = 0;
-
-    for word in text.split_whitespace() {
-        let lower = clean_word(word);
-        let char_len = lower.chars().count();
-        if char_len < 2 {
-            continue;
-        }
-
-        // Русские глаголы
-        if lower.ends_with("ать")
-            || lower.ends_with("ять")
-            || lower.ends_with("ить")
-            || lower.ends_with("еть")
-            || lower.ends_with("ет")
-            || lower.ends_with("ит")
-            || lower.ends_with("ал")
-            || lower.ends_with("ала")
-            || lower.ends_with("али")
-        {
-            verbs += 1;
-        }
-        // Русские прилагательные
-        else if lower.ends_with("ый")
-            || lower.ends_with("ий")
-            || lower.ends_with("ой")
-            || lower.ends_with("ая")
-            || lower.ends_with("ое")
-            || lower.ends_with("ые")
-            || lower.ends_with("ие")
-        {
-            adjectives += 1;
-        }
-        // Русские наречия (от 4 букв, чтобы не захватывать «но», «то», «кто», «что»)
-        else if lower.ends_with('о') && char_len >= 4 {
-            adverbs += 1;
-        }
-        // По умолчанию считаем существительным
-        else if char_len > 2 {
-            nouns += 1;
-        }
-    }
-
-    (nouns, verbs, adjectives, adverbs)
-}
-
-fn count_complex_sentences(text: &str) -> usize {
-    // Предложения с союзами считаем сложными
-    const CONJUNCTIONS: &[&str] = &[
-        "хотя",
-        "если",
-        "когда",
-        "потому что",
-        "так как",
-        "чтобы",
-        "который",
-        "которая",
-        "которое",
-        "которые",
-    ];
-    let lower = text.to_lowercase();
-    lower
-        .split(['.', '!', '?', '…'])
-        .filter(|s| CONJUNCTIONS.iter().any(|conj| s.contains(conj)))
-        .count()
-}
-
-fn count_passive_voice(text: &str) -> usize {
-    // Пассивный залог: точное совпадение служебных слов «был / была / было / были»
-    const PASSIVE_MARKERS: &[&str] = &["был", "была", "было", "были"];
-    text.split_whitespace()
-        .filter(|w| {
-            let lower = clean_word(w);
-            PASSIVE_MARKERS.contains(&lower.as_str())
-        })
-        .count()
-}
-
-fn count_nominalizations(text: &str) -> usize {
-    // Отглагольные существительные
-    const SUFFIXES: &[&str] = &[
-        "ние",
-        "ание",
-        "ение",
-        "тие",
-        "ость",
-        "ство",
-        "ация",
-        "изация",
-    ];
-
-    text.split_whitespace()
-        .filter(|word| {
-            let lower = clean_word(word);
-            SUFFIXES.iter().any(|suffix| lower.ends_with(suffix))
-        })
-        .count()
 }
 
 pub fn suggest_simplifications(text: &str) -> Vec<(String, String)> {

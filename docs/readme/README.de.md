@@ -8,16 +8,15 @@ Ketharune ist ein lokaler Desktop- und mobiler Arbeitsbereich für Autoren, Dreh
 
 Alle Projekte, Einstellungen und Audiodateien bleiben ausschließlich auf Ihrem Computer oder Telefon. Keine Cloud, keine Abonnements und keine Telemetrie.
 
-Version: **v0.2.0** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
+Version: **v0.2.5** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
 
-## Neu in v0.2.0
+## Neu in v0.2.5
 
-- **Grafik-Zeichenfläche (Artboard Studio)** — erstelle Buchcover, Skizzen und Weltkarten mit Ebenen, Mischmodi, Pinseln, Zuschnitt, Filtern, 14 Vektor-Kartenstempeln, 12 Buchornamenten und schnellem PNG / JPEG / WebP-Export.
-- **Unendliche visuelle Leinwand (`.canvas`)** — ordne Karten, Gruppen und Verbindungen flüssig an; Verknüpfungen erscheinen automatisch im 2D-/3D-Wissensgraphen.
-- **Kontinuitäts- & Kanon-Prüfer** — erkennt offline Aussehens-Widersprüche, Zeitlinien-Fehler, Namensabweichungen, neue häufige Namen (1-Klick zur Recherche) und zeigt eine **Kapitel-Präsenzmatrix**.
-- **Typografische Buchornamente** — 12 originelle Vektor-Trenner direkt im Lesemodus, über `/ornament` & `/asterism` und in der Export-Vorschau.
-- **Vollflächen-Drag-and-Drop für Karten** — greife und sortiere Karten an beliebiger Stelle in **Pinnwand** und **Datenbank** mit präzisen Positionsmarkern.
-- **Verfeinertes Crystal Glass & ruhiges Hover-UI** — springende Hover-Rahmen in allen 5 Designs beseitigt, neuer Schalter für **Cursor-Leuchten**, dunkler Startbildschirm mit Fortschritt und erweiterte `Ctrl+K`-Befehlspalette.
+- **Thematische Rechtsklick-Kontextmenüs in der gesamten App** — maßgeschneiderte Aktionen und Untermenüs in Manuskriptbaum, Editor, Tabs, Grafik-Studio (Leinwand & Ebenen), Endlos-Canvas, Pinnwand, Gliederung, Datenbank, Mindmap, Zeitlinie, Graph, Inspektor und Startbildschirm im Design des aktiven Themes und **Crystal Glass**.
+- **Ruckel- und einfrierfreies Grafik-Studio** — vollständige Beseitigung von WebView2-Hängern selbst bei 4K-Leinwänden und wenig RAM durch binäre Off-Thread-Loopback-DataPipe und asynchrones PNG-Speichern.
+- **Hand-Werkzeug, flüssiger Zoom & 1:1-pixelgenauer Pinsel** — neue Werkzeuge **Hand (`H`)** und **Zoom (`Z`)**, direkter Mausrad-Zoom auf den Cursor (`5%–3200%`), Zoom-Regler mit Pixelraster und verzögerungsfreies `1 px`-Pixelzeichnen.
+- **Rust + x86_64 AVX2/SSE4.2 Assembler-Engine (24 ASM-Kernel)** — kombinierte 1-Pass-Farbmatrix, Q16-Vertikalunschärfe, Vignette, Dirty-Rect-Scanner, 2D/3D-Graphphysik, allokationsfreie Suche, UTF-8-Metriken und Hardware-CRC32C.
+- **Modulare OOP-Kernarchitektur & 26 Sprachen** — sauber strukturierter `src/core/`-Kern und vollständige Übersetzung aller neuen Menüs und Werkzeuge in alle 26 Sprachen.
 
 ## Was ist drin?
 
@@ -60,15 +59,15 @@ Benutzeroberfläche, Backend-Nachrichten, Vorlagen und die Writing Academy sind 
 
 ## Installation
 
-Vorgefertigte `v0.2.0`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Vorgefertigte `v0.2.5`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Datei | Notizen |
 |---|---|---|
 | Installationsprogramm (NSIS) | `Ketharune-setup.exe` | Sprachauswahl und Erkennung vorhandener Versionen |
-| Installationsprogramm (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standard-Windows-Installer-Paket |
-| Tragbar | `Ketharune portable windows 0.2.0/Ketharune.exe` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
+| Installationsprogramm (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standard-Windows-Installer-Paket |
+| Tragbar | `Ketharune portable windows v0.2.5.zip` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ Pakete werden von [linux-build.yml](../../.github/workflows/linux-build.yml) ers
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, signierte Release-APKs)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (die meisten modernen Geräte)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86-Tablets und Emulatoren)
-- `ketharune-0.2.0-universal.apk` (universelle APK)
+- `ketharune-0.2.5-arm64-v8a.apk` (die meisten modernen Geräte)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86-Tablets und Emulatoren)
+- `ketharune-0.2.5-universal.apk` (universelle APK)
 
 ## Tastaturkürzel
 

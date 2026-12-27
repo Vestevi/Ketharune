@@ -1,10 +1,8 @@
-eaf5f178d2ec08fe496b8a903b5023b3e14d1452f051c07f866f444b285c0755  Ketharune.exe
-f64904b897303ff21eb8b87f67ff37be1279ca835b6064c2343f2549d5008a8b  Ketharune-setup.exe
-392480aa0fa505b10ca0c1cf48a7787e70899223bf77bba2bae3cd41dec721b6  Ketharune_0.2.0_x64_en-US.msi
-eaf5f178d2ec08fe496b8a903b5023b3e14d1452f051c07f866f444b285c0755  Ketharune portable windows 0.2.0/Ketharune.exe
-9d3f9defe7cee4cd1b80051b29e49307f2bed4786ee8d2557cb9e2eb37cc9f85  Ketharune portable windows v0.2.0.zip
-a4f6e844702737a33bc44ec20f13fd3cd5281c3571bb146d03ff83dc364aa637  android-apks/ketharune-0.2.0-arm64-v8a.apk
-d3e5b312749d856de7e179e8f6a87daef6c8af3a5c34d7dd087c796c7933210d  android-apks/ketharune-0.2.0-armeabi-v7a.apk
-9cccac3b3f9c9c6f0ce8b19a4e90164109602a1a0a8bb0caaa593b2403623527  android-apks/ketharune-0.2.0-x86.apk
-b773478cb9aa6a2dbe344a1990bcdc403fe47a9c0fecba6279c693b42df36b5d  android-apks/ketharune-0.2.0-x86_64.apk
-80b5667b56aa25cdcfaa54ec7780811009c9d8d4e20910a824a3baf9bfcaf6ad  android-apks/ketharune-0.2.0-universal.apk
+0d908bfdf5b8a90790770c128a089eb3d4aab82c333ae72208dc3940a1272863  Ketharune-setup.exe
+ded86afd2c2f229ed77766d41b96ae8357e17b014d06285b91ccf870e7fc29d6  Ketharune_0.2.5_x64_en-US.msi
+1cb25bca01c5c2e78b3f31c229690c04c51014788a77f99baebd726f185bf106  Ketharune portable windows v0.2.5.zip
+44230b83b9d407f3712c6f2eaf9577e2896ff722f27d466dd76edc0c430df973  android-apks/ketharune-0.2.5-arm64-v8a.apk
+758d438c97d8c2bb2fa54db1b1c24f2b6fd6dee090a763badf94bc676758a731  android-apks/ketharune-0.2.5-armeabi-v7a.apk
+23544e47fb91fe2d478c3546d650db8e8e8ecb98d597e1b20005524d740b7529  android-apks/ketharune-0.2.5-x86.apk
+e3cf4b5ef82bdc6d756c87598c27fc0182f258c7d57d30aea16a2a045481ad64  android-apks/ketharune-0.2.5-x86_64.apk
+288343bcc2961efc5b40c4cd2af8a897a54fac584180f65e38ba7ce59cba78de  android-apks/ketharune-0.2.5-universal.apk

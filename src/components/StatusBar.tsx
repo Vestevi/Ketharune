@@ -4,10 +4,11 @@ import {
   Flame, Save, Target, CheckCircle2, Headphones, AlignVerticalJustifyCenter,
   Maximize2, FileText, Clock, Calendar, X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { flattenDocuments, projectWordCount, nodeOwnWordCount } from '../utils/nodes';
 import { AmbientSoundControls, MiniMusicStatusPill, useAmbientState, useMusicPlayerState } from './AmbientSoundPopover';
+import { appConfig } from '../core/AppConfig';
 import type { FocusSession } from '../types';
 
 function isToday(iso: string): boolean {
@@ -85,22 +86,24 @@ export function StatusBar() {
   }, [goalOpen, ambientOpen]);
 
   const projectBinder = currentProject?.binder;
+  const deferredBinder = useDeferredValue(projectBinder);
+  const deferredNode = useDeferredValue(currentNode);
   const projectWordGoal = currentProject?.wordGoal ?? 0;
   const projectDailyGoal = currentProject?.dailyGoal ?? 0;
 
   const totalWords = useMemo(
-    () => (projectBinder ? projectWordCount(projectBinder) : 0),
-    [projectBinder],
+    () => (deferredBinder ? projectWordCount(deferredBinder) : 0),
+    [deferredBinder],
   );
 
   const docCount = useMemo(
-    () => (projectBinder ? flattenDocuments(projectBinder).length : 0),
-    [projectBinder],
+    () => (deferredBinder ? flattenDocuments(deferredBinder).length : 0),
+    [deferredBinder],
   );
 
   const activeDocWords = useMemo(
-    () => (currentNode && currentNode.kind === 'document' ? nodeOwnWordCount(currentNode) : null),
-    [currentNode],
+    () => (deferredNode && deferredNode.kind === 'document' ? nodeOwnWordCount(deferredNode) : null),
+    [deferredNode],
   );
 
   const activeDocMinutes = activeDocWords !== null ? Math.max(1, Math.round(activeDocWords / 200)) : 0;
@@ -279,7 +282,7 @@ export function StatusBar() {
 
         <div className="w-px h-4 bg-border-light dark:bg-dark-border mx-1" />
 
-        <span className="text-[11px] opacity-75">v0.2.0</span>
+        <span className="text-[11px] opacity-75">{appConfig.versionTag}</span>
       </div>
 
       {/* Goal Editor Popover */}

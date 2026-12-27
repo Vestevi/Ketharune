@@ -4,9 +4,10 @@ import { useStore } from '../../store/useStore';
 import { t } from '../../i18n';
 import { uid, flattenDocuments, displayTitle } from '../../utils/nodes';
 import { downloadTextFile } from '../../utils/exportOutline';
-import { ChevronUp, ChevronDown, ArrowUpDown, Download, ExternalLink, List, GanttChart, Rows, Search, CheckCircle2, Circle } from 'lucide-react';
+import { ChevronUp, ChevronDown, ArrowUpDown, Download, ExternalLink, List, GanttChart, Rows, Search, CheckCircle2, Circle, Plus, Copy, Trash2 } from 'lucide-react';
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
 import { HelpTip } from '../HelpTip';
+import { contextMenuManager } from '../../core/ContextMenuManager';
 
 const ARC_HELP: Record<string, string> = {
   three_act: 'Трёхактная структура — классическая схема из трёх частей: Акт I (завязка), Акт II (развитие и конфликт), Акт III (развязка). Проста и универсальна.',
@@ -616,7 +617,31 @@ export function TimelineView() {
                         const dateStr = [ev.date.year, ev.date.month, ev.date.day].filter((x) => x != null).join('.') || '—';
                         const linkedFirst = ev.linkedScenes[0] ? docById.get(ev.linkedScenes[0]) : undefined;
                         return (
-                          <div key={ev.id} className="w-60 shrink-0 p-2.5 rounded-lg bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border border-t-4 space-y-1" style={{ borderTopColor: ev.color }}>
+                          <div
+                            key={ev.id}
+                            onContextMenu={(e) => {
+                              contextMenuManager.openFromEvent(
+                                e,
+                                [
+                                  ...(linkedFirst
+                                    ? [{ id: 'tl-open-scene', label: t(lang, 'Открыть связанную сцену'), icon: ExternalLink, onSelect: () => openScene(linkedFirst.id) }]
+                                    : []),
+                                  {
+                                    id: 'tl-dup',
+                                    label: t(lang, 'Дублировать событие'),
+                                    icon: Copy,
+                                    onSelect: () => persist([...events, { ...ev, id: uid('ev'), title: `${ev.title} (${t(lang, 'копия')})` }]),
+                                  },
+                                  { id: 'tl-add', label: t(lang, 'Добавить событие'), icon: Plus, onSelect: addEvent },
+                                  { type: 'separator' },
+                                  { id: 'tl-del', label: t(lang, 'Удалить событие'), icon: Trash2, danger: true, onSelect: () => deleteEvent(ev.id) },
+                                ],
+                                { title: ev.title || t(lang, 'Событие') },
+                              );
+                            }}
+                            className="w-60 shrink-0 p-2.5 rounded-lg bg-paper dark:bg-dark-bg border border-border-light dark:border-dark-border border-t-4 space-y-1"
+                            style={{ borderTopColor: ev.color }}
+                          >
                             <div className="flex items-center justify-between gap-1 text-[10px] text-ink-tertiary">
                               <span>{dateStr} {ev.date.era}</span>
                               {ev.durationDays > 0 && <span>{ev.durationDays}д</span>}
@@ -640,7 +665,33 @@ export function TimelineView() {
         ) : (
           <div className="relative pl-4 border-l-2 border-border-light dark:border-dark-border space-y-4">
             {sorted.map((ev) => (
-              <div key={ev.id} className="relative">
+              <div
+                key={ev.id}
+                onContextMenu={(e) => {
+                  const linkedFirst = ev.linkedScenes[0] ? docById.get(ev.linkedScenes[0]) : undefined;
+                  contextMenuManager.openFromEvent(
+                    e,
+                    [
+                      ...(linkedFirst
+                        ? [{ id: 'tll-open-scene', label: t(lang, 'Открыть связанную сцену'), icon: ExternalLink, onSelect: () => openScene(linkedFirst.id) }]
+                        : []),
+                      {
+                        id: 'tll-dup',
+                        label: t(lang, 'Дублировать событие'),
+                        icon: Copy,
+                        onSelect: () => persist([...events, { ...ev, id: uid('ev'), title: `${ev.title} (${t(lang, 'копия')})` }]),
+                      },
+                      { id: 'tll-up', label: t(lang, 'Переместить выше'), icon: ChevronUp, disabled: hasFilters, onSelect: () => moveEvent(ev.id, -1) },
+                      { id: 'tll-down', label: t(lang, 'Переместить ниже'), icon: ChevronDown, disabled: hasFilters, onSelect: () => moveEvent(ev.id, 1) },
+                      { type: 'separator' },
+                      { id: 'tll-add', label: t(lang, 'Добавить событие'), icon: Plus, onSelect: addEvent },
+                      { id: 'tll-del', label: t(lang, 'Удалить событие'), icon: Trash2, danger: true, onSelect: () => deleteEvent(ev.id) },
+                    ],
+                    { title: ev.title || t(lang, 'Событие') },
+                  );
+                }}
+                className="relative"
+              >
                 <span
                   className="absolute -left-[21px] top-2 w-3 h-3 rounded-full border-2 border-paper dark:border-dark-bg"
                   style={{ background: ev.color }}

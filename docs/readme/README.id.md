@@ -8,16 +8,15 @@ Ketharune adalah ruang kerja desktop dan seluler lokal pertama untuk penulis, pe
 
 Semua proyek, pengaturan, dan file audio tetap ada di komputer atau ponsel Anda. Tanpa cloud, tanpa langganan, dan tanpa telemetri.
 
-Versi: **v0.2.0** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
+Versi: **v0.2.5** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
 
-## Yang Baru di v0.2.0
+## Yang Baru di v0.2.5
 
-- **Studio Kanvas Grafis (Artboard)** — buat sampul, sketsa, dan peta dunia dengan layer, mode blend, kuas, potong, filter, 14 stempel peta vektor, 12 ornamen buku, dan ekspor cepat PNG / JPEG / WebP.
-- **Kanvas Visual Tak Terbatas (`.canvas`)** — susun kartu catatan, grup, dan koneksi dengan mulus yang langsung terhubung ke Grafik Pengetahuan 2D / 3D.
-- **Pemeriksa Kontinuitas & Kanon Cerita** — deteksi offline kontradiksi penampilan, anomali linimasa, variasi ejaan nama, nama berulang baru, dan **Matriks kehadiran per bab**.
-- **Ornamen Tipografi Buku** — 12 pemisah bab vektor orisinal yang tampil di mode Baca, perintah `/ornament` & `/asterism`, serta pratinjau ekspor.
-- **Seret & Lepas Kartu Penuh** — seret dan urutkan ulang kartu dari bagian mana saja di tampilan **Kartu** dan **Basis Data**.
-- **Crystal Glass Halus & UI Tenang** — menghapus garis sorot melompat di semua 5 desain, menambahkan tombol **Cahaya kursor**, layar muat gelap berprogres, dan memperluas palet perintah `Ctrl+K`.
+- **Menu Klik Kanan Bertema di Seluruh Aplikasi** — menu dan submenu kontekstual khusus untuk setiap elemen di Naskah, Editor, Tab, Studio Grafis (kanvas & layer), Kanvas Tak Terbatas, Kartu, Kerangka, Basis Data, Peta Pikiran, Linimasa, Grafik, Inspektur, dan Layar Utama sesuai tema aktif dan **Crystal Glass**.
+- **Studio Kanvas Grafis Bebas Hang** — menghilangkan freeze sepenuhnya bahkan pada kanvas 4K dan RAM terbatas melalui jalur biner DataPipe di luar thread UI serta penyimpanan PNG asinkron.
+- **Alat Tangan, Zoom Nyaman & Kuas Akurat 1:1 per Piksel** — alat **Tangan (`H`)** dan **Zoom (`Z`)**, zoom langsung dengan roda mouse menuju kursor (`5%–3200%`), penggeser zoom bawah + kisi piksel, dan goresan `1 px` tepat sasaran tanpa jeda.
+- **Mesin Rust + Assembler x86_64 AVX2/SSE4.2 (24 Kernel ASM)** — matriks warna gabungan satu lintasan, blur vertikal Q16, vinyet, pemindai area berubah, fisika grafik 2D/3D, pencarian tanpa alokasi, metrik UTF-8, dan CRC32C perangkat keras.
+- **Inti OOP Modular & Sinkronisasi 26 Bahasa** — arsitektur `src/core/` yang rapi dan mudah dikembangkan dengan terjemahan penuh di semua 26 bahasa.
 
 ## Apa yang ada di dalamnya
 
@@ -60,15 +59,15 @@ Antarmuka, pesan backend, templat, dan Akademi Penulisan diterjemahkan ke dalam 
 
 ## Instalasi
 
-Biner `v0.2.0` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Biner `v0.2.5` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Pilihan | Mengajukan | Catatan |
 |---|---|---|
 | Pemasang (NSIS) | `Ketharune-setup.exe` | Pemilihan bahasa dan deteksi versi yang ada |
-| Pemasang (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Paket Penginstal Windows standar |
-| Portabel | `Ketharune portable windows 0.2.0/Ketharune.exe` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
+| Pemasang (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Paket Penginstal Windows standar |
+| Portabel | `Ketharune portable windows v0.2.5.zip` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ Paket dibuat oleh [linux-build.yml](../../.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, APK rilis bertanda tangan)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (sebagian besar perangkat modern)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablet dan emulator x86)
-- `ketharune-0.2.0-universal.apk` (APK universal)
+- `ketharune-0.2.5-arm64-v8a.apk` (sebagian besar perangkat modern)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablet dan emulator x86)
+- `ketharune-0.2.5-universal.apk` (APK universal)
 
 ## Pintasan Papan Ketik
 

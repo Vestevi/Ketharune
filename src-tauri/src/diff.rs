@@ -1,5 +1,7 @@
 use serde::Serialize;
 
+use crate::asm_kernels::asm_crc32c_u64;
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DiffRow {
@@ -37,14 +39,20 @@ pub fn diff_lines(before: &str, after: &str) -> Vec<DiffRow> {
         }];
     }
 
+    // Pre-hash mid lines with SSE4.2 hardware CRC32C so non-matching LCS DP cells reject in 1 CPU cycle!
+    let a_hashes: Vec<u64> = a_mid.iter().map(|s| asm_crc32c_u64(s.as_bytes())).collect();
+    let b_hashes: Vec<u64> = b_mid.iter().map(|s| asm_crc32c_u64(s.as_bytes())).collect();
+
     // Flat DP table (single allocation instead of n + 1 heap vectors).
     let stride = m + 1;
     let mut dp = vec![0u16; (n + 1) * stride];
     for i in 1..=n {
         let row = i * stride;
         let prev_row = (i - 1) * stride;
+        let ah = a_hashes[i - 1];
+        let a_line = a_mid[i - 1];
         for j in 1..=m {
-            dp[row + j] = if a_mid[i - 1] == b_mid[j - 1] {
+            dp[row + j] = if ah == b_hashes[j - 1] && a_line == b_mid[j - 1] {
                 dp[prev_row + j - 1].saturating_add(1)
             } else {
                 dp[prev_row + j].max(dp[row + j - 1])

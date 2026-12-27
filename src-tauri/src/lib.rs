@@ -1,18 +1,26 @@
 mod ai;
+mod artboard_asm;
+mod artboard_engine;
+mod asm_kernels;
 mod compile;
 mod database;
 mod diff;
+mod engine;
 mod export;
 mod file_studio;
 mod focus;
 mod grammar;
+mod graph_engine;
 mod model;
 mod markdown_vault;
+mod native_bridge;
 mod search;
 mod store;
 mod style;
 mod templates;
 mod timeline;
+#[cfg(test)]
+mod stress_tests;
 
 use std::collections::HashMap;
 use std::fs;
@@ -366,6 +374,204 @@ async fn save_project(app: AppHandle, project: Project) -> Result<Project, Strin
 }
 
 #[tauri::command]
+async fn save_project_fast(
+    app: AppHandle,
+    project: Project,
+) -> Result<store::SaveProjectReceipt, String> {
+    let dir = data_dir(&app)?;
+    run_blocking(move || store::save_project_receipt(&dir, project)).await
+}
+
+#[tauri::command]
+fn artboard_engine_info() -> artboard_asm::SimdCapabilities {
+    artboard_engine::engine_capabilities()
+}
+
+#[tauri::command]
+fn native_engine_info() -> artboard_asm::SimdCapabilities {
+    artboard_engine::engine_capabilities()
+}
+
+#[tauri::command]
+fn native_bridge_info(app: AppHandle) -> Result<native_bridge::BridgeInfo, String> {
+    let dir = data_dir(&app)?;
+    native_bridge::ensure_bridge(dir)
+}
+
+#[tauri::command]
+async fn artboard_transform_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let width = parse_header_u32(&request, "x-width")?;
+    let height = parse_header_u32(&request, "x-height")?;
+    let op = request
+        .headers()
+        .get("x-op")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("flipH")
+        .to_string();
+    let rgba = extract_raw_body(request)?;
+    let out = run_blocking(move || {
+        let (nw, nh, buf) = artboard_engine::transform_rgba(&rgba, width, height, &op)?;
+        let mut framed = Vec::with_capacity(8 + buf.len());
+        framed.extend_from_slice(&nw.to_le_bytes());
+        framed.extend_from_slice(&nh.to_le_bytes());
+        framed.extend_from_slice(&buf);
+        Ok(framed)
+    })
+    .await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn artboard_resize_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let src_w = parse_header_u32(&request, "x-src-w")?;
+    let src_h = parse_header_u32(&request, "x-src-h")?;
+    let dst_w = parse_header_u32(&request, "x-dst-w")?;
+    let dst_h = parse_header_u32(&request, "x-dst-h")?;
+    let rgba = extract_raw_body(request)?;
+    let out =
+        run_blocking(move || artboard_engine::resize_rgba_fast(&rgba, src_w, src_h, dst_w, dst_h))
+            .await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn graph_step_force_2d_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let payload = extract_raw_body(request)?;
+    let out = run_blocking(move || graph_engine::step_force_2d_binary(&payload)).await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn graph_step_force_3d_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let payload = extract_raw_body(request)?;
+    let out = run_blocking(move || graph_engine::step_force_3d_binary(&payload)).await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn graph_project_3d_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let payload = extract_raw_body(request)?;
+    let out = run_blocking(move || graph_engine::project_3d_points_binary(&payload)).await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn search_bm25_project(
+    project: Project,
+    query: String,
+    limit: Option<usize>,
+) -> Vec<search::Bm25Hit> {
+    let cap = limit.unwrap_or(12).clamp(1, 100);
+    run_blocking_infallible(move || search::search_bm25_project(&project, &query, cap)).await
+}
+
+fn parse_header_u32(request: &tauri::ipc::Request<'_>, name: &str) -> Result<u32, String> {
+    request
+        .headers()
+        .get(name)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.parse::<u32>().ok())
+        .ok_or_else(|| format!("Отсутствует или некорректен заголовок {name}"))
+}
+
+fn extract_raw_body(request: tauri::ipc::Request<'_>) -> Result<Vec<u8>, String> {
+    match request.body() {
+        tauri::ipc::InvokeBody::Raw(bytes) => Ok(bytes.clone()),
+        tauri::ipc::InvokeBody::Json(_) => {
+            Err("Ожидалось бинарное тело ArrayBuffer/Uint8Array".into())
+        }
+    }
+}
+
+#[tauri::command]
+async fn artboard_flood_fill_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let width = parse_header_u32(&request, "x-width")?;
+    let height = parse_header_u32(&request, "x-height")?;
+    let sx = parse_header_u32(&request, "x-sx")?;
+    let sy = parse_header_u32(&request, "x-sy")?;
+    let r = parse_header_u32(&request, "x-r")?.min(255) as u8;
+    let g = parse_header_u32(&request, "x-g")?.min(255) as u8;
+    let b = parse_header_u32(&request, "x-b")?.min(255) as u8;
+    let a = parse_header_u32(&request, "x-a")?.min(255) as u8;
+    let tol = parse_header_u32(&request, "x-tol")?.min(255);
+    let mut rgba = extract_raw_body(request)?;
+    let out = run_blocking(move || {
+        let changed =
+            artboard_engine::flood_fill_rgba(&mut rgba, width, height, sx, sy, [r, g, b, a], tol);
+        let mut framed = Vec::with_capacity(rgba.len() + 1);
+        framed.push(if changed { 1u8 } else { 0u8 });
+        framed.extend_from_slice(&rgba);
+        Ok(framed)
+    })
+    .await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn artboard_apply_filters_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let width = parse_header_u32(&request, "x-width")?;
+    let height = parse_header_u32(&request, "x-height")?;
+    let params_json = request
+        .headers()
+        .get("x-params")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("{}");
+    let params: artboard_engine::ArtboardFilterRequest =
+        serde_json::from_str(params_json).map_err(|e| format!("Некорректные параметры фильтра: {e}"))?;
+    let mut rgba = extract_raw_body(request)?;
+    let out = run_blocking(move || {
+        artboard_engine::apply_filters_rgba(&mut rgba, width, height, &params);
+        Ok(rgba)
+    })
+    .await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
+async fn artboard_encode_png_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let width = parse_header_u32(&request, "x-width")?;
+    let height = parse_header_u32(&request, "x-height")?;
+    let rgba = extract_raw_body(request)?;
+    let png_bytes =
+        run_blocking(move || artboard_engine::encode_png_fast(&rgba, width, height)).await?;
+    Ok(tauri::ipc::Response::new(png_bytes))
+}
+
+#[tauri::command]
+async fn artboard_composite_premul_bin(
+    request: tauri::ipc::Request<'_>,
+) -> Result<tauri::ipc::Response, String> {
+    let payload = extract_raw_body(request)?;
+    if payload.is_empty() || payload.len() % 8 != 0 {
+        return Err("Ожидались два равных буфера RGBA (dst || src)".into());
+    }
+    let out = run_blocking(move || {
+        let half = payload.len() / 2;
+        let mut dst = payload[..half].to_vec();
+        artboard_engine::composite_premul_over_rgba(&mut dst, &payload[half..]);
+        Ok(dst)
+    })
+    .await?;
+    Ok(tauri::ipc::Response::new(out))
+}
+
+#[tauri::command]
 async fn delete_project(app: AppHandle, id: String) -> Result<(), String> {
     let dir = data_dir(&app)?;
     run_blocking(move || store::delete_project(&dir, &id)).await
@@ -711,6 +917,20 @@ async fn search_in_project(project: Project, query: SearchQuery) -> Vec<SearchRe
 }
 
 #[tauri::command]
+async fn analyze_project_metrics(
+    docs: Vec<engine::ComputeDocInput>,
+) -> engine::ProjectMetricsReport {
+    run_blocking_infallible(move || engine::analyze_project_metrics(&docs)).await
+}
+
+#[tauri::command]
+async fn extract_graph_links_batch(
+    docs: Vec<engine::ComputeDocInput>,
+) -> engine::GraphLinksBatchReport {
+    run_blocking_infallible(move || engine::extract_graph_links_batch(&docs)).await
+}
+
+#[tauri::command]
 async fn write_text_file(path: String, content: String) -> Result<(), String> {
     run_blocking(move || {
         std::fs::write(&path, content).map_err(|e| format!("Ошибка записи файла: {}", e))
@@ -928,7 +1148,7 @@ async fn open_project_asset_external(
             .arg(&full)
             .spawn()
             .map_err(|e| format!("Не удалось открыть файл: {e}"))?;
-        return Ok(());
+        Ok(())
     }
     #[cfg(target_os = "macos")]
     {
@@ -1381,6 +1601,20 @@ pub fn run() {
             list_projects,
             load_project,
             save_project,
+            save_project_fast,
+            artboard_engine_info,
+            native_engine_info,
+            native_bridge_info,
+            artboard_flood_fill_bin,
+            artboard_apply_filters_bin,
+            artboard_encode_png_bin,
+            artboard_composite_premul_bin,
+            artboard_transform_bin,
+            artboard_resize_bin,
+            graph_step_force_2d_bin,
+            graph_step_force_3d_bin,
+            graph_project_3d_bin,
+            search_bm25_project,
             delete_project,
             import_project,
             import_project_file,
@@ -1428,6 +1662,8 @@ pub fn run() {
             load_timeline_events,
             analyze_timeline_conflicts,
             search_in_project,
+            analyze_project_metrics,
+            extract_graph_links_batch,
             find_and_replace_in_project,
             list_project_templates,
             create_project_template,

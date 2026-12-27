@@ -1431,6 +1431,15 @@ html[data-crystal-glass="1"] .textarea:focus {
   box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.18), inset 0 1px 0 var(--cg-edge-light);
 }
 
+/* Keep Graphic Artboard viewport & panels hardware-isolated from global Crystal Glass backdrop-filter
+   so WebView2 D3D11 never re-blurs behind 4 active full-resolution GPU canvases! */
+html[data-crystal-glass="1"] [data-artboard-root="true"],
+html[data-crystal-glass="1"] [data-artboard-root="true"] .bg-paper-surface,
+html[data-crystal-glass="1"].dark [data-artboard-root="true"] .dark\:bg-dark-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 /* Keep the main writing area razor-sharp & effortlessly readable */
 html[data-crystal-glass="1"] [data-tutorial="editor"] > div {
   background-color: rgb(var(--cg-glass-rgb) / var(--cg-sheet-alpha, 0.62));
@@ -2047,7 +2056,8 @@ html.reduce-motion .keth-stage-enter,
 html.reduce-motion .keth-view-enter,
 html.reduce-motion .keth-page-enter,
 html.reduce-motion .keth-modal,
-html.reduce-motion .keth-popover {
+html.reduce-motion .keth-popover,
+html.reduce-motion .keth-context-menu {
   animation: none !important;
 }
 html.reduce-motion .keth-cg-glow,
@@ -2056,6 +2066,55 @@ html.reduce-motion .keth-fluid-btn,
 html.reduce-motion .studio-dock-btn svg {
   transition: none !important;
 }
+
+/* ==========================================================================
+   UNIFIED THEMED CONTEXT MENU (ПКМ)
+   Adapts cleanly to Light, Dark, Sepia, Cyber Cockpit, and Crystal Glass.
+   ========================================================================== */
+@keyframes keth-ctx-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.keth-context-menu {
+  animation: keth-ctx-pop 115ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top left;
+  border-radius: max(var(--ui-radius-md, 12px), 10px);
+  background-color: rgba(252, 250, 245, 0.98);
+}
+
+html.dark .keth-context-menu {
+  background-color: rgba(29, 28, 26, 0.98);
+}
+
+html.sepia .keth-context-menu {
+  background-color: rgba(248, 240, 224, 0.98);
+  border-color: rgba(168, 138, 96, 0.34);
+}
+
+html[data-crystal-glass="1"] .keth-context-menu {
+  background-color: rgb(var(--cg-glass-rgb) / 0.86) !important;
+}
+
+html[data-design="cyber"] .keth-context-menu {
+  border-color: rgb(var(--accent-rgb) / 0.42);
+  box-shadow:
+    0 18px 46px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgb(var(--accent-rgb) / 0.16),
+    inset 0 1px 0 rgb(var(--accent-rgb) / 0.25);
+}
+
+.keth-context-item:focus-visible {
+  outline: none;
+  background-color: rgb(var(--accent-rgb) / 0.16);
+}
+
 
 
 

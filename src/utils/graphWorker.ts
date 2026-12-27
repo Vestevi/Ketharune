@@ -1,6 +1,9 @@
+import { rustBridge } from '../core/RustBridge';
+
 /**
  * Off-main-thread Force-Directed Layout Worker using a zero-GC flat-array
- * Barnes-Hut quadtree. Keeps the UI locked at 60 FPS even on 20,000+ node graphs.
+ * Barnes-Hut quadtree. On Tauri desktop, automatically accelerates large graphs
+ * via the multi-core Rust + x86_64 AVX2 Assembly engine over raw binary IPC!
  */
 
 export interface WorkerSimInit {
@@ -396,6 +399,171 @@ self.onmessage = function(ev) {
   }
 };
 `;
+
+export function createNativeRustGraphPhysics(
+  onFrame: (xs: Float32Array, ys: Float32Array, alpha: number, done: boolean) => void,
+): GraphPhysicsHandle | null {
+  if (!rustBridge.isAvailable()) return null;
+
+  let running = false;
+  let disposed = false;
+  let inFlight = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let n = 0;
+  let xs: Float32Array = new Float32Array(0);
+  let ys: Float32Array = new Float32Array(0);
+  let vx: Float32Array = new Float32Array(0);
+  let vy: Float32Array = new Float32Array(0);
+  let edgeSrc: Int32Array = new Int32Array(0);
+  let edgeDst: Int32Array = new Int32Array(0);
+  let fixed: Uint8Array = new Uint8Array(0);
+  let repulsion = 9000;
+  let linkLength = 90;
+  let linkStrength = 0.35;
+  let gravity = 0.03;
+  let centerX = 400;
+  let centerY = 300;
+  let alpha = 1;
+  let iteration = 0;
+  let maxIterations = 480;
+  let dragIdx = -1;
+  let dragX = 0;
+  let dragY = 0;
+  let targetIntervalMs = 16;
+
+  const scheduleTick = () => {
+    if (!running || disposed || inFlight || n === 0) return;
+    inFlight = true;
+    const t0 = performance.now();
+    const stepsPerBatch = n > 1200 ? 2 : 1;
+    const activeFixed = new Uint8Array(fixed);
+    if (dragIdx >= 0 && dragIdx < n) {
+      activeFixed[dragIdx] = 1;
+      xs[dragIdx] = dragX;
+      ys[dragIdx] = dragY;
+      vx[dragIdx] = 0;
+      vy[dragIdx] = 0;
+    }
+
+    void rustBridge
+      .stepGraphForce2DBin({
+        xs,
+        ys,
+        vx,
+        vy,
+        edgeSrc,
+        edgeDst,
+        fixed: activeFixed,
+        repulsion,
+        linkLength,
+        linkStrength,
+        gravity,
+        centerX,
+        centerY,
+        alpha,
+        steps: stepsPerBatch,
+      })
+      .then((res) => {
+        inFlight = false;
+        if (!running || disposed) return;
+        if (!res) {
+          running = false;
+          return;
+        }
+        xs = res.xs;
+        ys = res.ys;
+        vx = res.vx;
+        vy = res.vy;
+        alpha = res.alpha;
+        iteration += stepsPerBatch;
+        const done = alpha <= 0.008 || iteration >= maxIterations;
+        onFrame(xs, ys, alpha, done);
+        if (done) {
+          running = false;
+          return;
+        }
+        const elapsed = performance.now() - t0;
+        const delay = Math.max(4, Math.round(targetIntervalMs - elapsed));
+        timer = setTimeout(scheduleTick, delay);
+      });
+  };
+
+  return {
+    start(init: WorkerSimInit) {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      n = init.nodeCount | 0;
+      xs = new Float32Array(init.xs);
+      ys = new Float32Array(init.ys);
+      vx = new Float32Array(n);
+      vy = new Float32Array(n);
+      edgeSrc = new Int32Array(init.edgeSources);
+      edgeDst = new Int32Array(init.edgeTargets);
+      fixed = new Uint8Array(init.fixed);
+      repulsion = init.repulsion;
+      linkLength = init.linkLength;
+      linkStrength = init.linkStrength ?? 0.35;
+      gravity = init.gravity;
+      centerX = init.centerX;
+      centerY = init.centerY;
+      alpha = init.alpha;
+      maxIterations = init.maxIterations || 480;
+      targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(10, init.targetFps || 45)));
+      iteration = 0;
+      dragIdx = -1;
+      running = true;
+      scheduleTick();
+    },
+    update(patch: WorkerSimUpdate) {
+      if (patch.repulsion !== undefined) repulsion = patch.repulsion;
+      if (patch.linkLength !== undefined) linkLength = patch.linkLength;
+      if (patch.linkStrength !== undefined) linkStrength = patch.linkStrength;
+      if (patch.gravity !== undefined) gravity = patch.gravity;
+      if (patch.centerX !== undefined) centerX = patch.centerX;
+      if (patch.centerY !== undefined) centerY = patch.centerY;
+      if (patch.alpha !== undefined) {
+        alpha = Math.max(0.15, patch.alpha);
+        iteration = 0;
+      }
+      if (patch.targetFps !== undefined) {
+        targetIntervalMs = Math.max(16, Math.round(1000 / Math.max(10, patch.targetFps)));
+      }
+      if (patch.fixed) fixed = new Uint8Array(patch.fixed);
+      if (patch.dragIdx !== undefined) {
+        dragIdx = patch.dragIdx;
+        if (dragIdx >= 0 && dragIdx < n && patch.dragX !== undefined && patch.dragY !== undefined) {
+          dragX = patch.dragX;
+          dragY = patch.dragY;
+          xs[dragIdx] = dragX;
+          ys[dragIdx] = dragY;
+          vx[dragIdx] = 0;
+          vy[dragIdx] = 0;
+        }
+      }
+      if (!running && patch.alpha !== undefined && patch.alpha > 0.008 && n > 0 && !disposed) {
+        running = true;
+        scheduleTick();
+      }
+    },
+    stop() {
+      running = false;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    },
+    dispose() {
+      disposed = true;
+      running = false;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    },
+  };
+}
 
 export function createGraphPhysicsWorker(
   onFrame: (xs: Float32Array, ys: Float32Array, alpha: number, done: boolean) => void,

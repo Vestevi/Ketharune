@@ -8,6 +8,7 @@ import { applyAppearance } from './utils/theme';
 import { LANGUAGES, installLanguageObserver, isRtlLanguage, loadUiLocale, subscribeUiLocale, t, type Language } from './i18n';
 import { TitleBar } from './components/TitleBar';
 import { DialogHost } from './components/DialogHost';
+import { ContextMenuHost } from './components/ContextMenuHost';
 import { isNativeMobilePlatform } from './utils/useIsMobile';
 import { ambientAudio } from './utils/ambientAudio';
 import { SplashScreen } from './components/SplashScreen';
@@ -298,9 +299,13 @@ function App() {
     let py = window.innerHeight * 0.2;
     let hoveredCard: HTMLElement | null = null;
     const onMove = (e: PointerEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('[data-artboard-stage="true"]')) {
+        hoveredCard = null;
+        return;
+      }
       px = e.clientX;
       py = e.clientY;
-      const t = e.target as HTMLElement | null;
       hoveredCard = t?.closest<HTMLElement>('.card, .nd-sheet, .keth-fluid-btn') ?? null;
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
@@ -431,6 +436,7 @@ function App() {
       )}
       {showTitleBar && <TitleBar />}
       <DialogHost />
+      <ContextMenuHost />
       {settingsOpen && (
         <Suspense fallback={null}>
           <SettingsDialog onClose={closeSettings} />

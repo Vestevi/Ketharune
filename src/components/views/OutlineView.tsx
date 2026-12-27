@@ -36,6 +36,8 @@ import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
 import { getNodeFileExt } from '../../utils/fileTypes';
 import { t } from '../../i18n';
 import { useVirtualWindow } from '../VirtualList';
+import { contextMenuManager } from '../../core/ContextMenuManager';
+import { buildNodeContextMenu } from '../../utils/contextMenus';
 
 const STATUSES: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const LABELS: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -199,6 +201,17 @@ export function OutlineView() {
     return (
       <div
         key={node.id}
+        onContextMenu={(e) => {
+          contextMenuManager.openFromEvent(
+            e,
+            buildNodeContextMenu(node, lang, {
+              onCreateDocInside: (pid) => addChild(pid, makeNode('document')),
+              onCreateFolderInside: (pid) => addChild(pid, makeNode('folder')),
+              showMoveUpDown: true,
+            }),
+            { title: displayTitle(node, lang) || t(lang, 'Без названия') },
+          );
+        }}
         className={`flex items-start gap-2 px-2 py-1.5 hover:bg-paper-elevated dark:hover:bg-dark-elevated rounded-md group border-b border-border-light/40 dark:border-dark-border/40 ${!node.include && !isFolder ? 'opacity-55' : ''}`}
         style={{ paddingLeft: depth * 16 + 6 }}
       >
@@ -547,7 +560,10 @@ export function OutlineView() {
                             className="flex-1 min-w-[110px] bg-paper-elevated dark:bg-dark-elevated rounded px-1.5 py-0.5 outline-none truncate"
                           >
                             <option value="">{t(lang, 'Связать со сценой...')}</option>
-                            {allDocs.map((d) => (
+                            {linkedDoc && !allDocs.slice(0, 250).some((d) => d.id === linkedDoc.id) && (
+                              <option key={linkedDoc.id} value={linkedDoc.id}>{displayTitle(linkedDoc, lang)}</option>
+                            )}
+                            {allDocs.slice(0, 250).map((d) => (
                               <option key={d.id} value={d.id}>{displayTitle(d, lang)}</option>
                             ))}
                           </select>

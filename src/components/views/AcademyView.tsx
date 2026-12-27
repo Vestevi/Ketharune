@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  GraduationCap,
+import { appConfig } from '../../core/AppConfig';
+import { GraduationCap,
   CheckCircle2,
   Circle,
   Bookmark,
@@ -946,7 +946,7 @@ export function AcademyView({ onClose }: AcademyViewProps) {
   <text x="480" y="346" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="18">${esc(t(lang, 'Профиль автора: {role} · Программа: {scope}', { role: compiledCourse.role.title, scope: scopeName }))}</text>
   <text x="480" y="392" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16">${esc(t(lang, 'Пройдено модулей: {modules} · Уроков: {done}/{total} (100%) · Объём: ~{dur}', { modules: compiledCourse.modules.length, done: stats.totalCount, total: stats.totalCount, dur: formatDuration(compiledCourse.totalMinutes, lang) }))}</text>
   <text x="480" y="510" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="15">${esc(t(lang, 'Дата выдачи: {date}', { date: dateStr }))}</text>
-  <text x="480" y="546" text-anchor="middle" fill="#71717a" font-family="system-ui, sans-serif" font-size="12">Ketharune v0.2.0 · ${esc(t(lang, 'Персональная Академия письма'))}</text>
+  <text x="480" y="546" text-anchor="middle" fill="#71717a" font-family="system-ui, sans-serif" font-size="12">${appConfig.fullTitle} · ${esc(t(lang, 'Персональная Академия письма'))}</text>
 </svg>`;
     downloadTextFile(`ketharune-certificate-${compiledCourse.format.id}.svg`, svg, 'image/svg+xml;charset=utf-8');
   };

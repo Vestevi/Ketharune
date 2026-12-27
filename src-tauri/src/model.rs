@@ -478,21 +478,7 @@ pub struct ProjectSummary {
 }
 
 pub fn words(text: &str) -> u32 {
-    let mut count = 0u32;
-    let mut in_word = false;
-    for ch in text.chars() {
-        if ch.is_alphanumeric() {
-            if !in_word {
-                count += 1;
-                in_word = true;
-            }
-        } else if in_word && (ch == '-' || ch == '\'' || ch == '’') {
-            // hyphen or apostrophe stays inside a word
-        } else {
-            in_word = false;
-        }
-    }
-    count
+    crate::asm_kernels::asm_count_words_utf8(text)
 }
 
 pub fn walk<F: FnMut(&Node, usize)>(nodes: &[Node], depth: usize, f: &mut F) {
@@ -512,7 +498,7 @@ pub fn walk_mut<F: FnMut(&mut Node)>(nodes: &mut [Node], f: &mut F) {
 pub fn total_words(nodes: &[Node]) -> u32 {
     let mut total = 0u32;
     walk(nodes, 0, &mut |node, _| {
-        if node.kind == NodeKind::Document {
+        if node.kind == NodeKind::Document && node.media_kind != "artboard" {
             total += words(&node.content);
         }
     });
@@ -588,6 +574,7 @@ pub fn safe_id(id: &str) -> Result<(), String> {
 }
 
 const MAX_NODE_CHARS: usize = 10_000_000;
+const MAX_ARTBOARD_BYTES: usize = 64_000_000;
 const MAX_NODES: usize = 250_000;
 
 /// Auto-repairs structural metadata (invalid/missing IDs, overly long titles, duplicate node IDs,
@@ -652,7 +639,14 @@ pub fn validate(project: &Project) -> Result<(), String> {
     }
     let mut too_long = false;
     walk(&project.binder, 0, &mut |node, _| {
-        if !too_long && node.content.len() > MAX_NODE_CHARS && node.content.chars().count() > MAX_NODE_CHARS {
+        if too_long {
+            return;
+        }
+        if node.media_kind == "artboard" {
+            if node.content.len() > MAX_ARTBOARD_BYTES {
+                too_long = true;
+            }
+        } else if node.content.len() > MAX_NODE_CHARS && node.content.chars().count() > MAX_NODE_CHARS {
             too_long = true;
         }
     });

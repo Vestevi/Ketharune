@@ -14,7 +14,7 @@ import { flattenDocuments, displayTitle, uid, safeDocType, safeStatus } from '..
 import { BUILTIN_WORKSPACES, loadSavedWorkspaces, saveCustomWorkspaces, type WorkspaceSnapshot } from '../utils/workspaces';
 import { BUILTIN_NOTE_TEMPLATES, loadCustomNoteTemplates, renderTemplateVariables } from '../utils/noteTemplates';
 import { localeOf, t } from '../i18n';
-import { UI_DESIGNS } from '../utils/theme';
+import { designRegistry } from '../core/FeatureRegistry';
 
 interface CommandPaletteProps {
   onClose: () => void;
@@ -252,7 +252,7 @@ export function CommandPalette({
     ...(showAcademyInProject ? [{ id: 'view-academy', label: t(lang, 'Академия письма'), icon: GraduationCap, action: () => { setView('academy'); onClose(); }, keywords: ['academy', 'writing', 'course', 'академия', 'курс', 'письмо', 'учиться'] }] : []),
     { id: 'scratchpad', label: t(lang, 'Быстрый блокнот'), icon: StickyNote, action: () => { toggleScratchpad(); onClose(); }, keywords: ['scratchpad', 'notes', 'блокнот', 'заметки'] },
     { id: 'daily-note', label: t(lang, 'Заметка дня (Daily Note)'), icon: CalendarPlus, action: () => { openOrCreateDailyNote(); onClose(); }, keywords: ['daily', 'journal', 'дневник', 'сегодня', 'заметка дня'] },
-    ...(currentNode && currentNode.kind === 'document' ? [
+    ...(currentNode && currentNode.kind === 'document' && currentNode.mediaKind !== 'artboard' && !currentNode.assetPath ? [
       { id: 'split-cursor', label: t(lang, 'Разделить документ пополам'), icon: Scissors, action: () => { splitNodeAtOffset(currentNode.id, Math.floor(currentNode.content.length / 2)); onClose(); }, keywords: ['split', 'cut', 'разделить', 'разрезать'] },
       { id: 'smart-typo', label: t(lang, 'Умная типографика документа'), icon: Wand2, action: () => { updateNode(currentNode.id, { content: smartTypograph(currentNode.content, lang) }); onClose(); }, keywords: ['typography', 'quotes', 'типографика', 'кавычки', 'тире'] },
     ] : []),
@@ -293,7 +293,7 @@ export function CommandPalette({
     { id: 'typewriter', label: t(lang, 'Режим печатной машинки'), icon: AlignVerticalJustifyCenter, action: () => { toggleTypewriter(); onClose(); }, keywords: ['typewriter', 'машинка', 'печатная', 'центр'] },
     ...(onOpenShortcuts ? [{ id: 'shortcuts', label: t(lang, 'Горячие клавиши'), icon: Keyboard, action: () => { onClose(); onOpenShortcuts(); }, keywords: ['shortcuts', 'hotkeys', 'keys', 'клавиши', 'горячие', 'справка'] }] : []),
     ...(currentNode ? [{ id: 'duplicate-doc', label: t(lang, 'Дублировать текущий документ'), icon: Copy, action: () => { duplicateNode(currentNode.id); onClose(); }, keywords: ['duplicate', 'copy', 'дублировать', 'копия'] }] : []),
-    { id: 'design-toggle', label: t(lang, 'Переключить дизайн интерфейса'), icon: Palette, action: () => { const idx = UI_DESIGNS.indexOf(design); setDesign(UI_DESIGNS[(idx + 1) % UI_DESIGNS.length]); onClose(); }, keywords: ['design', 'ui', 'layout', 'дизайн', 'интерфейс'] },
+    { id: 'design-toggle', label: t(lang, 'Переключить дизайн интерфейса'), icon: Palette, action: () => { setDesign(designRegistry.nextDesign(design)); onClose(); }, keywords: ['design', 'ui', 'layout', 'дизайн', 'интерфейс'] },
     {
       id: 'toggle-crystal-glass',
       label: crystalGlass ? t(lang, 'Выключить Crystal Glass') : t(lang, 'Включить Crystal Glass'),
@@ -308,20 +308,12 @@ export function CommandPalette({
       action: () => { updateSettings({ cursorGlow: !cursorGlow }); onClose(); },
       keywords: ['cursor', 'glow', 'курсор', 'подсветка', 'свечение'],
     },
-    ...(
-      [
-        ['current', 'Классический', ['classic', 'классический']],
-        ['new', 'Минимализм', ['minimal', 'минимализм']],
-        ['studio', 'Книжная студия', ['book', 'studio', 'книжная', 'студия']],
-        ['zen', 'Дзен-фокус', ['zen', 'дзен', 'фокус']],
-        ['cyber', 'Неон-студия', ['cyber', 'neon', 'неон', 'кокпит']],
-      ] as const
-    ).map(([id, labelKey, kws]) => ({
-      id: `design-${id}`,
-      label: `${t(lang, 'Дизайн')}: ${t(lang, labelKey)}`,
+    ...designRegistry.listAll().map((d) => ({
+      id: `design-${d.id}`,
+      label: `${t(lang, 'Дизайн')}: ${t(lang, d.labelKey)}`,
       icon: Palette,
-      action: () => { setDesign(id); onClose(); },
-      keywords: ['design', 'ui', 'дизайн', ...kws],
+      action: () => { setDesign(d.id); onClose(); },
+      keywords: ['design', 'ui', 'дизайн', ...d.keywords],
     })),
     { id: 'ws-save', label: t(lang, 'Сохранить текущее рабочее пространство...'), icon: Layers, action: () => { void saveCurrentWorkspace(); }, keywords: ['workspace', 'layout', 'save', 'рабочее пространство', 'макет'] },
     ...[...savedWorkspaces, ...BUILTIN_WORKSPACES].map((ws) => ({

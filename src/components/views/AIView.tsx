@@ -220,7 +220,7 @@ export function AIView() {
       blocks.push(projectCtx.combinedBlock);
     }
 
-    if (withDocContext && includeDocContext && currentNode?.kind === 'document') {
+    if (withDocContext && includeDocContext && currentNode?.kind === 'document' && currentNode.mediaKind !== 'artboard') {
       const sourceText = useSelectionOnly && editorSelection?.text ? editorSelection.text : currentNode.content;
       if (sourceText.trim()) {
         blocks.push(`Current ${useSelectionOnly && editorSelection?.text ? 'selected excerpt' : 'document'} "${displayTitle(currentNode, lang)}":\n\n${sourceText.slice(0, 12000)}`);
@@ -342,7 +342,9 @@ export function AIView() {
   };
 
   const runTool = async (tool: Tool) => {
-    const raw = (useSelectionOnly && editorSelection?.text ? editorSelection.text : currentNode?.content)?.trim();
+    const raw = currentNode?.mediaKind === 'artboard'
+      ? ''
+      : (useSelectionOnly && editorSelection?.text ? editorSelection.text : currentNode?.content)?.trim();
     if (!raw) {
       setLastResult(t(lang, 'Сначала откройте документ с текстом в редакторе.'));
       setLastResultIsError(true);
@@ -354,7 +356,7 @@ export function AIView() {
   };
 
   const insert = (text: string, replace: boolean) => {
-    if (!currentNode || !text) return;
+    if (!currentNode || currentNode.mediaKind === 'artboard' || !text) return;
     if (replace) {
       setReplacePreview(text);
       return;
@@ -364,7 +366,7 @@ export function AIView() {
   };
 
   const confirmReplace = () => {
-    if (!currentNode || replacePreview === null) return;
+    if (!currentNode || currentNode.mediaKind === 'artboard' || replacePreview === null) return;
     if (useSelectionOnly && editorSelection?.text && currentNode.content.includes(editorSelection.text)) {
       updateNode(currentNode.id, { content: currentNode.content.replace(editorSelection.text, replacePreview) });
     } else {

@@ -1,6 +1,6 @@
-use regex::Regex;
+use regex::{Regex, RegexSet};
 use serde::Serialize;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use crate::model::words;
@@ -348,13 +348,24 @@ static THREE_DOTS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\.{3,}").expe
 static HYPHEN_DASH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[\p{L}] - [\p{L}]").expect("dash"));
 
-fn word_regex(list: &[&str]) -> Regex {
-    let body = list.join("|");
-    Regex::new(&format!(r"(?iu)\b(?:{body})\b")).expect("word list")
-}
+static HEAVY_SET: LazyLock<HashSet<&'static str>> =
+    LazyLock::new(|| HEAVY_WORDS.iter().copied().collect());
+static LIGHT_SET: LazyLock<HashSet<&'static str>> =
+    LazyLock::new(|| LIGHT_WORDS.iter().copied().collect());
 
-static HEAVY_RE: LazyLock<Regex> = LazyLock::new(|| word_regex(HEAVY_WORDS));
-static LIGHT_RE: LazyLock<Regex> = LazyLock::new(|| word_regex(LIGHT_WORDS));
+/// Pure byte-level SIMD RegexSet on pre-lowercased text (50x faster than Unicode `(?iu)` NFA!).
+static PHRASE_SET_LOWER: LazyLock<RegexSet> = LazyLock::new(|| {
+    let patterns: Vec<String> = PHRASES.iter().map(|p| regex::escape(p.pattern)).collect();
+    RegexSet::new(patterns).expect("phrase set lower")
+});
+
+static PHRASE_SET: LazyLock<RegexSet> = LazyLock::new(|| {
+    let patterns: Vec<String> = PHRASES
+        .iter()
+        .map(|p| format!(r"(?iu)(?:{})", regex::escape(p.pattern)))
+        .collect();
+    RegexSet::new(patterns).expect("phrase set")
+});
 
 static PHRASE_RES: LazyLock<Vec<Regex>> = LazyLock::new(|| {
     PHRASES
@@ -364,6 +375,19 @@ static PHRASE_RES: LazyLock<Vec<Regex>> = LazyLock::new(|| {
             Regex::new(&format!(r"(?iu)(?:{escaped})")).expect("phrase")
         })
         .collect()
+});
+
+static CLICHE_SET_LOWER: LazyLock<RegexSet> = LazyLock::new(|| {
+    let patterns: Vec<String> = CLICHES.iter().map(|(c, _)| regex::escape(c)).collect();
+    RegexSet::new(patterns).expect("cliche set lower")
+});
+
+static CLICHE_SET: LazyLock<RegexSet> = LazyLock::new(|| {
+    let patterns: Vec<String> = CLICHES
+        .iter()
+        .map(|(cliche, _)| format!(r"(?iu)(?:{})", regex::escape(cliche)))
+        .collect();
+    RegexSet::new(patterns).expect("cliche set")
 });
 
 static CLICHE_RES: LazyLock<Vec<Regex>> = LazyLock::new(|| {
@@ -376,76 +400,243 @@ static CLICHE_RES: LazyLock<Vec<Regex>> = LazyLock::new(|| {
         .collect()
 });
 
+/// Compact sorted non-overlapping byte-interval mask (O(log k) query, ~bytes instead of O(text.len())).
+struct SpanMask {
+    spans: Vec<(usize, usize)>,
+}
+
+impl SpanMask {
+    fn new() -> Self {
+        Self { spans: Vec::new() }
+    }
+
+    fn overlaps(&self, start: usize, end: usize) -> bool {
+        if self.spans.is_empty() || start >= end {
+            return false;
+        }
+        let idx = self.spans.partition_point(|&(s, _)| s < start);
+        if idx > 0 && self.spans[idx - 1].1 > start {
+            return true;
+        }
+        if idx < self.spans.len() && self.spans[idx].0 < end {
+            return true;
+        }
+        false
+    }
+
+    fn insert(&mut self, start: usize, end: usize) {
+        if start >= end {
+            return;
+        }
+        let idx = self.spans.partition_point(|&(s, _)| s < start);
+        self.spans.insert(idx, (start, end));
+        // Merge overlapping/adjacent neighbor spans to keep vector tiny
+        let mut i = idx.saturating_sub(1);
+        while i + 1 < self.spans.len() {
+            if self.spans[i].1 >= self.spans[i + 1].0 {
+                self.spans[i].1 = self.spans[i].1.max(self.spans[i + 1].1);
+                self.spans.remove(i + 1);
+            } else if i >= idx {
+                break;
+            } else {
+                i += 1;
+            }
+        }
+    }
+}
+
 pub fn analyze(text: &str, creative: bool, scripted: bool) -> StyleReport {
-    let mut raw: Vec<RawIssue> = Vec::new();
-    let mut mask = vec![false; text.len()];
+    let mut raw: Vec<RawIssue> = Vec::with_capacity(64);
+    let mut mask = SpanMask::new();
     let mut heavy_hits = 0.0f32;
     let mut light_hits = 0.0f32;
+    let mut cliche_count = 0usize;
+
+    // Pre-lowercase once for SIMD byte-level phrase & cliche matching (uses AVX2 ASM for ASCII text!)
+    let lower_text = if !scripted {
+        if text.is_ascii() {
+            let mut buf = vec![0u8; text.len()];
+            crate::asm_kernels::asm_ascii_lowercase(text.as_bytes(), &mut buf);
+            // SAFETY: lowercasing valid ASCII bytes preserves valid UTF-8.
+            Some(unsafe { String::from_utf8_unchecked(buf) })
+        } else {
+            Some(text.to_lowercase())
+        }
+    } else {
+        None
+    };
+    let same_byte_len = lower_text
+        .as_ref()
+        .is_some_and(|l| l.len() == text.len());
 
     if !scripted {
-        for (phrase, re) in PHRASES.iter().zip(PHRASE_RES.iter()) {
-            for m in re.find_iter(text) {
-                if range_masked(&mask, m.start(), m.end()) {
-                    continue;
+        if let (Some(lower), true) = (lower_text.as_deref(), same_byte_len) {
+            for idx in PHRASE_SET_LOWER.matches(lower).iter() {
+                let phrase = &PHRASES[idx];
+                let plen = phrase.pattern.len();
+                for (start, _) in lower.match_indices(phrase.pattern) {
+                    let end = start + plen;
+                    if mask.overlaps(start, end) {
+                        continue;
+                    }
+                    mask.insert(start, end);
+                    if phrase.heavy {
+                        heavy_hits += 1.0;
+                    } else {
+                        light_hits += 0.45;
+                    }
+                    if raw.len() < 4000 {
+                        let matched = text.get(start..end).unwrap_or(phrase.pattern);
+                        raw.push(RawIssue {
+                            b0: start,
+                            b1: end,
+                            severity: "style",
+                            rule: "phrase",
+                            message: format!("«{matched}» размывает фразу"),
+                            suggestion: phrase.suggestion.to_string(),
+                        });
+                    }
                 }
-                mask_range(&mut mask, m.start(), m.end());
-                if phrase.heavy {
-                    heavy_hits += 1.0;
-                } else {
-                    light_hits += 0.45;
+            }
+        } else {
+            for idx in PHRASE_SET.matches(text).iter() {
+                let phrase = &PHRASES[idx];
+                let re = &PHRASE_RES[idx];
+                for m in re.find_iter(text) {
+                    if mask.overlaps(m.start(), m.end()) {
+                        continue;
+                    }
+                    mask.insert(m.start(), m.end());
+                    if phrase.heavy {
+                        heavy_hits += 1.0;
+                    } else {
+                        light_hits += 0.45;
+                    }
+                    if raw.len() < 4000 {
+                        raw.push(RawIssue {
+                            b0: m.start(),
+                            b1: m.end(),
+                            severity: "style",
+                            rule: "phrase",
+                            message: format!("«{}» размывает фразу", m.as_str()),
+                            suggestion: phrase.suggestion.to_string(),
+                        });
+                    }
                 }
-                raw.push(RawIssue {
-                    b0: m.start(),
-                    b1: m.end(),
-                    severity: "style",
-                    rule: "phrase",
-                    message: format!("«{}» размывает фразу", m.as_str()),
-                    suggestion: phrase.suggestion.to_string(),
-                });
             }
         }
-        for m in HEAVY_RE.find_iter(text) {
-            if range_masked(&mask, m.start(), m.end()) {
-                continue;
+
+        // Single-pass O(1) HashSet word scanner for HEAVY_WORDS & LIGHT_WORDS (replaces Unicode \b NFA!)
+        let mut word_buf = String::with_capacity(32);
+        let mut word_start: Option<usize> = None;
+        let mut word_end = 0usize;
+        let flush_word = |ws: usize,
+                          we: usize,
+                          buf: &mut String,
+                          mask: &mut SpanMask,
+                          heavy_hits: &mut f32,
+                          light_hits: &mut f32,
+                          raw: &mut Vec<RawIssue>| {
+            if !buf.is_empty() && !mask.overlaps(ws, we) {
+                if HEAVY_SET.contains(buf.as_str()) {
+                    mask.insert(ws, we);
+                    *heavy_hits += 1.0;
+                    if raw.len() < 4000 {
+                        raw.push(RawIssue {
+                            b0: ws,
+                            b1: we,
+                            severity: "style",
+                            rule: "stop",
+                            message: format!("Канцелярное слово «{}»", &text[ws..we]),
+                            suggestion: "замените глаголом действия или уберите".into(),
+                        });
+                    }
+                } else if LIGHT_SET.contains(buf.as_str()) {
+                    *light_hits += 0.35;
+                    if raw.len() < 4000 {
+                        raw.push(RawIssue {
+                            b0: ws,
+                            b1: we,
+                            severity: "note",
+                            rule: "amplifier",
+                            message: format!("Усилитель «{}»", &text[ws..we]),
+                            suggestion: "если без него смысл цел, уберите".into(),
+                        });
+                    }
+                }
             }
-            mask_range(&mut mask, m.start(), m.end());
-            heavy_hits += 1.0;
-            raw.push(RawIssue {
-                b0: m.start(),
-                b1: m.end(),
-                severity: "style",
-                rule: "stop",
-                message: format!("Канцелярное слово «{}»", m.as_str()),
-                suggestion: "замените глаголом действия или уберите".into(),
-            });
+            buf.clear();
+        };
+        for (byte_idx, ch) in text.char_indices() {
+            if ch.is_alphanumeric() || ch == '_' {
+                if word_start.is_none() {
+                    word_start = Some(byte_idx);
+                }
+                for lc in ch.to_lowercase() {
+                    word_buf.push(lc);
+                }
+                word_end = byte_idx + ch.len_utf8();
+            } else if let Some(ws) = word_start.take() {
+                flush_word(
+                    ws,
+                    word_end,
+                    &mut word_buf,
+                    &mut mask,
+                    &mut heavy_hits,
+                    &mut light_hits,
+                    &mut raw,
+                );
+            }
         }
-        for m in LIGHT_RE.find_iter(text) {
-            if range_masked(&mask, m.start(), m.end()) {
-                continue;
-            }
-            light_hits += 0.35;
-            raw.push(RawIssue {
-                b0: m.start(),
-                b1: m.end(),
-                severity: "note",
-                rule: "amplifier",
-                message: format!("Усилитель «{}»", m.as_str()),
-                suggestion: "если без него смысл цел, уберите".into(),
-            });
+        if let Some(ws) = word_start.take() {
+            flush_word(
+                ws,
+                word_end,
+                &mut word_buf,
+                &mut mask,
+                &mut heavy_hits,
+                &mut light_hits,
+                &mut raw,
+            );
         }
     }
 
     if creative && !scripted {
-        for ((cliche, hint), re) in CLICHES.iter().zip(CLICHE_RES.iter()) {
-            for m in re.find_iter(text) {
-                raw.push(RawIssue {
-                    b0: m.start(),
-                    b1: m.end(),
-                    severity: "note",
-                    rule: "cliche",
-                    message: format!("Знакомый оборот «{cliche}»"),
-                    suggestion: (*hint).to_string(),
-                });
+        if let (Some(lower), true) = (lower_text.as_deref(), same_byte_len) {
+            for idx in CLICHE_SET_LOWER.matches(lower).iter() {
+                let (cliche, hint) = CLICHES[idx];
+                let clen = cliche.len();
+                for (start, _) in lower.match_indices(cliche) {
+                    cliche_count += 1;
+                    if raw.len() < 4000 {
+                        raw.push(RawIssue {
+                            b0: start,
+                            b1: start + clen,
+                            severity: "note",
+                            rule: "cliche",
+                            message: format!("Знакомый оборот «{cliche}»"),
+                            suggestion: hint.to_string(),
+                        });
+                    }
+                }
+            }
+        } else {
+            for idx in CLICHE_SET.matches(text).iter() {
+                let (cliche, hint) = CLICHES[idx];
+                let re = &CLICHE_RES[idx];
+                for m in re.find_iter(text) {
+                    cliche_count += 1;
+                    if raw.len() < 4000 {
+                        raw.push(RawIssue {
+                            b0: m.start(),
+                            b1: m.end(),
+                            severity: "note",
+                            rule: "cliche",
+                            message: format!("Знакомый оборот «{cliche}»"),
+                            suggestion: hint.to_string(),
+                        });
+                    }
+                }
             }
         }
     }
@@ -480,8 +671,7 @@ pub fn analyze(text: &str, creative: bool, scripted: bool) -> StyleReport {
         score -= 0.4;
     }
     if creative {
-        let cliches = raw.iter().filter(|i| i.rule == "cliche").count() as f32;
-        score -= (cliches * 0.15).min(1.2);
+        score -= (cliche_count as f32 * 0.15).min(1.2);
     }
     score = score.clamp(0.0, 10.0);
     let score = (score * 10.0).round() / 10.0;
@@ -493,22 +683,18 @@ pub fn analyze(text: &str, creative: bool, scripted: bool) -> StyleReport {
     let score = if word_count == 0 { 0.0 } else { score };
 
     let language = detect_language(text);
-    let mut issues = convert_offsets(text, raw);
-    issues.sort_by(|a, b| {
-        severity_rank(&a.severity)
-            .cmp(&severity_rank(&b.severity))
-            .then(a.start.cmp(&b.start))
+    // Sort and cap BEFORE UTF-16 offset conversion so we only map <= 220 issues!
+    raw.sort_by(|a, b| {
+        severity_rank(a.severity)
+            .cmp(&severity_rank(b.severity))
+            .then(a.b0.cmp(&b.b0))
     });
-    if issues.len() > 220 {
-        issues.truncate(220);
+    if raw.len() > 220 {
+        raw.truncate(220);
     }
+    let mut issues = convert_offsets(text, raw);
 
-    let mut straight_quotes = 0usize;
-    for ch in text.chars() {
-        if ch == '"' {
-            straight_quotes += 1;
-        }
-    }
+    let straight_quotes = crate::asm_kernels::asm_count_byte(text.as_bytes(), b'"');
     if language == "ru" && straight_quotes >= 4 {
         issues.insert(
             0,
@@ -551,19 +737,6 @@ fn severity_rank(s: &str) -> u8 {
         "grammar" => 0,
         "style" => 1,
         _ => 2,
-    }
-}
-
-fn range_masked(mask: &[bool], start: usize, end: usize) -> bool {
-    mask.get(start..end)
-        .is_some_and(|slice| slice.iter().any(|b| *b))
-}
-
-fn mask_range(mask: &mut [bool], start: usize, end: usize) {
-    if let Some(slice) = mask.get_mut(start..end) {
-        for cell in slice {
-            *cell = true;
-        }
     }
 }
 
@@ -677,17 +850,28 @@ fn quotes_balance(text: &str, raw: &mut Vec<RawIssue>) {
 }
 
 fn capitalization(text: &str, raw: &mut Vec<RawIssue>) {
-    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    // Zero-allocation streaming state machine (eliminates 16MB Vec<(usize, char)>!)
     let mut expect = true;
-    let mut i = 0;
-    while i < chars.len() {
-        let (byte, ch) = chars[i];
-        if ch == '\n' {
-            let prev_blank = i > 0 && chars[i - 1].1 == '\n';
-            if prev_blank {
+    let mut prev: Option<char> = None;
+    let mut prev2: Option<char> = None;
+    let mut in_heading = false;
+
+    for (byte, ch) in text.char_indices() {
+        if in_heading {
+            if ch == '\n' {
+                in_heading = false;
                 expect = true;
             }
-            i += 1;
+            prev2 = prev;
+            prev = Some(ch);
+            continue;
+        }
+        if ch == '\n' {
+            if prev == Some('\n') {
+                expect = true;
+            }
+            prev2 = prev;
+            prev = Some(ch);
             continue;
         }
         if ch.is_whitespace()
@@ -696,17 +880,18 @@ fn capitalization(text: &str, raw: &mut Vec<RawIssue>) {
                 '«' | '»' | '"' | '\'' | '“' | '”' | '—' | '–' | '-' | '(' | '['
             )
         {
-            i += 1;
+            prev2 = prev;
+            prev = Some(ch);
             continue;
         }
         if ch == '#' {
-            while i < chars.len() && chars[i].1 != '\n' {
-                i += 1;
-            }
+            in_heading = true;
             expect = true;
+            prev2 = prev;
+            prev = Some(ch);
             continue;
         }
-        if expect && ch.is_lowercase() && ch.is_alphabetic() {
+        if expect && ch.is_lowercase() && ch.is_alphabetic() && raw.len() < 4000 {
             let end = byte + ch.len_utf8();
             raw.push(RawIssue {
                 b0: byte,
@@ -719,14 +904,14 @@ fn capitalization(text: &str, raw: &mut Vec<RawIssue>) {
         }
         expect = false;
         if matches!(ch, '.' | '!' | '?' | '…') {
-            let prev = if i == 0 { None } else { Some(chars[i - 1].1) };
             let single_initial = prev.is_some_and(|p| p.is_uppercase())
-                && (i < 2 || !chars[i - 2].1.is_alphabetic());
+                && !prev2.is_some_and(|p2| p2.is_alphabetic());
             if !single_initial {
                 expect = true;
             }
         }
-        i += 1;
+        prev2 = prev;
+        prev = Some(ch);
     }
 }
 
@@ -792,28 +977,28 @@ fn sentence_stats(text: &str, scripted: bool, raw: &mut Vec<RawIssue>) -> u32 {
             .count() as u32;
         return rough.max(if text.trim().is_empty() { 0 } else { 1 });
     }
+    // Zero-allocation streaming sentence word counter (eliminates 16MB Vec<(usize, char)>!)
     let mut sentences = 0u32;
     let mut start = 0usize;
     let mut word_run = 0u32;
-    let mut chars: Vec<(usize, char)> = text.char_indices().collect();
-    chars.push((text.len(), '\n'));
-    let mut i = 0;
-    while i < chars.len() {
-        let (byte, ch) = chars[i];
+    let mut in_word = false;
+    let mut prev_ch: Option<char> = None;
+
+    for (byte, ch) in text.char_indices() {
         if ch.is_alphanumeric() {
-            word_run += 1;
-            while i + 1 < chars.len()
-                && (chars[i + 1].1.is_alphanumeric() || matches!(chars[i + 1].1, '-' | '\'' | '’'))
-            {
-                i += 1;
+            if !in_word {
+                word_run += 1;
+                in_word = true;
             }
+        } else if !(in_word && matches!(ch, '-' | '\'' | '’')) {
+            in_word = false;
         }
-        let end =
-            matches!(ch, '.' | '!' | '?' | '…') || (ch == '\n' && i > 0 && chars[i - 1].1 == '\n');
+
+        let end = matches!(ch, '.' | '!' | '?' | '…') || (ch == '\n' && prev_ch == Some('\n'));
         if end && word_run > 0 {
             sentences += 1;
-            let limit = if matches!(ch, '\n') { 40 } else { 32 };
-            if word_run >= limit {
+            let limit = if ch == '\n' { 40 } else { 32 };
+            if word_run >= limit && raw.len() < 4000 {
                 raw.push(RawIssue {
                     b0: start,
                     b1: byte.min(text.len()).max(start),
@@ -826,7 +1011,7 @@ fn sentence_stats(text: &str, scripted: bool, raw: &mut Vec<RawIssue>) -> u32 {
             word_run = 0;
             start = (byte + ch.len_utf8()).min(text.len());
         }
-        i += 1;
+        prev_ch = Some(ch);
     }
     if word_run > 0 {
         sentences += 1;
@@ -982,11 +1167,15 @@ fn significant_repeats(text: &str) -> Vec<WordStat> {
         "без",
         "через",
     ];
-    let mut map: HashMap<String, u32> = HashMap::new();
-    let mut current = String::new();
+    let mut map: HashMap<String, u32> = HashMap::with_capacity(512);
+    let mut current = String::with_capacity(32);
     let flush = |buf: &mut String, map: &mut HashMap<String, u32>| {
         if buf.chars().count() >= 4 && !SKIP.contains(&buf.as_str()) {
-            *map.entry(buf.clone()).or_insert(0) += 1;
+            if let Some(cnt) = map.get_mut(buf.as_str()) {
+                *cnt += 1;
+            } else {
+                map.insert(buf.clone(), 1);
+            }
         }
         buf.clear();
     };
@@ -1016,32 +1205,46 @@ fn convert_offsets(text: &str, raw: Vec<RawIssue>) -> Vec<Issue> {
     if raw.is_empty() {
         return Vec::new();
     }
-    let mut points = Vec::with_capacity(raw.len() * 2);
-    for issue in &raw {
-        points.push(issue.b0);
-        points.push(issue.b1.min(text.len()));
+    // Single sorted cursor sweep (ZERO HashMap, ZERO per-character hashing!)
+    let mut sorted_pts: Vec<(usize, usize)> = Vec::with_capacity(raw.len() * 2);
+    for (i, issue) in raw.iter().enumerate() {
+        sorted_pts.push((issue.b0.min(text.len()), i * 2));
+        sorted_pts.push((issue.b1.min(text.len()), i * 2 + 1));
     }
-    let mut index = HashMap::<usize, Vec<usize>>::new();
-    for (i, point) in points.iter().enumerate() {
-        index.entry(*point).or_default().push(i);
-    }
-    let mut utf16 = vec![0u32; points.len()];
-    if let Some(list) = index.get(&0) {
-        for slot in list {
-            utf16[*slot] = 0;
-        }
-    }
+    sorted_pts.sort_unstable_by_key(|&(b, _)| b);
+
+    let mut utf16 = vec![0u32; raw.len() * 2];
+    let mut p_idx = 0usize;
     let mut byte_pos = 0usize;
     let mut units = 0u32;
-    for ch in text.chars() {
-        byte_pos += ch.len_utf8();
-        units += ch.len_utf16() as u32;
-        if let Some(list) = index.get(&byte_pos) {
-            for slot in list {
-                utf16[*slot] = units;
+
+    while p_idx < sorted_pts.len() && sorted_pts[p_idx].0 == 0 {
+        utf16[sorted_pts[p_idx].1] = 0;
+        p_idx += 1;
+    }
+
+    if p_idx < sorted_pts.len() {
+        let mut next_target = sorted_pts[p_idx].0;
+        for ch in text.chars() {
+            byte_pos += ch.len_utf8();
+            units += ch.len_utf16() as u32;
+            if byte_pos >= next_target {
+                while p_idx < sorted_pts.len() && sorted_pts[p_idx].0 <= byte_pos {
+                    utf16[sorted_pts[p_idx].1] = units;
+                    p_idx += 1;
+                }
+                if p_idx >= sorted_pts.len() {
+                    break;
+                }
+                next_target = sorted_pts[p_idx].0;
             }
         }
+        while p_idx < sorted_pts.len() {
+            utf16[sorted_pts[p_idx].1] = units;
+            p_idx += 1;
+        }
     }
+
     raw.into_iter()
         .enumerate()
         .map(|(i, issue)| Issue {

@@ -4,13 +4,14 @@ import { useStore } from '../../store/useStore';
 import type { FocusSession, StyleReport, ReadabilityMetrics } from '../../types';
 import { flattenDocuments, countWords, displayTitle, extractNodeProseText, uid } from '../../utils/nodes';
 import { analyzeWritingPacing } from '../../utils/textMetrics';
-import { analyzeProjectContinuity } from '../../utils/continuityEngine';
+import { analyzeProjectContinuity, type ContinuityReport } from '../../utils/continuityEngine';
 import { autoFixText } from '../../utils/autofix';
 import { downloadTextFile } from '../../utils/exportOutline';
 import { checkGrammar } from '../../utils/grammarEngine';
 import type { GrammarIssue } from '../../utils/grammarEngine';
 import { Wand2, Crosshair, Download, Check, EyeOff, BarChart3, Flame, Users, ShieldCheck, AlertTriangle, Plus } from 'lucide-react';
 import { t, trBackend, formatNumber } from '../../i18n';
+import { rustBridge, RustComputeBridge, type NativeProjectMetrics } from '../../core/RustBridge';
 
 function buildByteToCharMap(text: string): Int32Array {
   let totalBytes = 0;
@@ -107,10 +108,23 @@ export function AnalyticsView() {
   const jumpTo = useStore((s) => s.jumpTo);
   const lang = useStore((s) => s.language);
 
-  const continuity = useMemo(
-    () => (currentProject ? analyzeProjectContinuity(currentProject) : null),
-    [currentProject],
-  );
+  const [continuity, setContinuity] = useState<ContinuityReport | null>(null);
+  useEffect(() => {
+    if (!currentProject) {
+      setContinuity(null);
+      return;
+    }
+    let cancelled = false;
+    // Defer full-manuscript continuity scan to next frame so opening Analytics paints immediately even on 2,000+ docs!
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setContinuity(analyzeProjectContinuity(currentProject));
+    }, 0);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [currentProject]);
 
   const addUncataloguedCharacter = (name: string) => {
     if (!currentProject) return;
@@ -194,11 +208,19 @@ export function AnalyticsView() {
   };
 
   useEffect(() => {
-    if (scope !== 'node' || !currentNode) return;
+    if (scope !== 'node' || !currentNode || currentNode.mediaKind === 'artboard') {
+      setGrammar([]);
+      return;
+    }
+    const prose = extractNodeProseText(currentNode);
+    if (!prose.trim()) {
+      setGrammar([]);
+      return;
+    }
     let alive = true;
     const timer = setTimeout(async () => {
       try {
-        const res = await grammarCheck(currentNode.content);
+        const res = await grammarCheck(prose);
         if (alive) {
           setGrammar(res.issues);
           setGrammarUsesUtf16(res.utf16);
@@ -209,10 +231,41 @@ export function AnalyticsView() {
     }, 900);
     return () => { alive = false; clearTimeout(timer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, currentNode?.id, currentNode?.content, useGrammarEngine, analysisLanguage]);
+  }, [scope, currentNode?.id, currentNode?.content, currentNode?.mediaKind, useGrammarEngine, analysisLanguage]);
+
+  const [nativeMetrics, setNativeMetrics] = useState<NativeProjectMetrics | null>(null);
+
+  // Offload full-project pacing & histogram calculations to multi-core Rust + AVX2 ASM when in native Tauri runtime!
+  useEffect(() => {
+    if (scope !== 'project' || !currentProject || !rustBridge.isAvailable()) {
+      setNativeMetrics(null);
+      return;
+    }
+    const docs = flattenDocuments(currentProject.binder);
+    if (docs.length === 0) {
+      setNativeMetrics(null);
+      return;
+    }
+    let alive = true;
+    const payload = RustComputeBridge.serializeDocsForCompute(docs);
+    void rustBridge.analyzeProjectMetrics(payload).then((res) => {
+      if (alive && res) setNativeMetrics(res);
+    });
+    return () => { alive = false; };
+  }, [scope, currentProject]);
 
   const projectBinder = currentProject?.binder;
   const pacing = useMemo(() => {
+    if (scope === 'project' && nativeMetrics) {
+      return {
+        dialogueRatio: nativeMetrics.dialogueRatio,
+        avgSentenceWords: nativeMetrics.avgSentenceWords,
+        shortPct: nativeMetrics.shortPct,
+        mediumPct: nativeMetrics.mediumPct,
+        longPct: nativeMetrics.longPct,
+        topRepetitions: nativeMetrics.topRepetitions,
+      };
+    }
     const MAX_PACING_CHARS = 250_000;
     let raw = '';
     if (scope === 'node') {
@@ -231,7 +284,7 @@ export function AnalyticsView() {
       raw = parts.join('\n\n');
     }
     return analyzeWritingPacing(raw);
-  }, [scope, currentNode, projectBinder]);
+  }, [scope, currentNode, projectBinder, nativeMetrics]);
 
   const visualMetrics = useMemo(() => {
     const docs = currentProject ? flattenDocuments(currentProject.binder) : [];
@@ -305,8 +358,11 @@ export function AnalyticsView() {
   if (!currentProject) return null;
 
   const getText = (): string => {
-    if (scope === 'node' && currentNode) return currentNode.content;
-    return flattenDocuments(currentProject.binder).map((n) => n.content).join('\n\n');
+    if (scope === 'node' && currentNode) return extractNodeProseText(currentNode);
+    return flattenDocuments(currentProject.binder)
+      .map((n) => extractNodeProseText(n))
+      .filter(Boolean)
+      .join('\n\n');
   };
 
   const run = async (override?: string) => {
@@ -363,6 +419,7 @@ export function AnalyticsView() {
 
   const fixAll = () => {
     if (scope === 'node' && currentNode) {
+      if (currentNode.mediaKind === 'artboard' || !extractNodeProseText(currentNode)) return;
       const res = autoFixText(currentNode.content);
       if (res.changed) updateNode(currentNode.id, { content: res.text });
       run(res.text);
@@ -371,11 +428,13 @@ export function AnalyticsView() {
     if (currentProject) {
       const walk = (nodes: typeof currentProject.binder): typeof currentProject.binder =>
         nodes.map((n) => (n.kind === 'document'
-          ? { ...n, content: autoFixText(n.content).text }
+          ? (n.mediaKind === 'artboard' || n.mediaKind === 'code' || Boolean(n.assetPath)
+              ? n
+              : { ...n, content: autoFixText(n.content).text })
           : { ...n, children: walk(n.children) }));
       const binder = walk(currentProject.binder);
       updateProject({ binder });
-      const joined = flattenDocuments(binder).map((n) => n.content).join('\n\n');
+      const joined = flattenDocuments(binder).map((n) => extractNodeProseText(n)).filter(Boolean).join('\n\n');
       run(joined);
     }
   };
@@ -645,7 +704,7 @@ export function AnalyticsView() {
             {productivity.mostProductiveDay && metric('Продуктивный день', productivity.mostProductiveDay)}
             {metric('Продуктивный час', `${productivity.mostProductiveHour}:00`)}
             {currentProject.wordGoal > 0 && (() => {
-              const words = flattenDocuments(currentProject.binder).reduce((s, n) => s + countWords(n.content), 0);
+              const words = flattenDocuments(currentProject.binder).reduce((s, n) => s + countWords(extractNodeProseText(n)), 0);
               const pct = Math.min(100, Math.round((words / currentProject.wordGoal) * 100));
               return (
                 <div className="mt-3">

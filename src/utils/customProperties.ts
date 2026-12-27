@@ -264,12 +264,13 @@ export function matchesCollection(node: Node, col: SmartCollection, titleText = 
   if (col.hasComments && !(node.comments || []).some((c) => !c.resolved)) return false;
   if (col.untaggedOnly && (node.tags || []).length > 0) return false;
   if (col.minWords && col.minWords > 0) {
-    const words = node.content.trim() ? node.content.trim().split(/\s+/).length : 0;
+    const words = node.mediaKind !== 'artboard' && node.content.trim() ? node.content.trim().split(/\s+/).length : 0;
     if (words < col.minWords) return false;
   }
   if (col.query && col.query.trim()) {
     const q = col.query.trim().toLowerCase();
-    if (!titleText.toLowerCase().includes(q) && !node.content.toLowerCase().includes(q)) return false;
+    const contentHit = node.mediaKind !== 'artboard' && node.content.toLowerCase().includes(q);
+    if (!titleText.toLowerCase().includes(q) && !contentHit) return false;
   }
   return true;
 }

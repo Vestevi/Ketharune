@@ -224,6 +224,8 @@ export function applyFiltersToCanvas(
       ctx.drawImage(tiny, 0, 0, sw, sh, 0, 0, w, h);
       ctx.imageSmoothingEnabled = true;
     }
+    tiny.width = 0;
+    tiny.height = 0;
   } else {
     if (params.blur > 0) {
       ctx.filter = `blur(${params.blur}px)`;
@@ -268,4 +270,117 @@ export function applyFiltersToCanvas(
   }
 
   return out;
+}
+
+/**
+ * Off-main-thread asynchronous variant of applyFiltersToCanvas.
+ * Runs heavy pixel & convolution loops inside a dedicated Web Worker via `runPixelPass`
+ * so applying filters on large 2K/4K layers never freezes the rest of the application.
+ */
+export async function applyFiltersToCanvasAsync(
+  source: HTMLCanvasElement,
+  params: ArtboardFilterParams,
+  runPixelPass: (
+    data: Uint8ClampedArray,
+    width: number,
+    height: number,
+    p: ArtboardFilterParams,
+  ) => Promise<Uint8ClampedArray>,
+  runFullNativePass?: (
+    data: Uint8ClampedArray,
+    width: number,
+    height: number,
+    p: ArtboardFilterParams,
+  ) => Promise<Uint8ClampedArray | null>,
+): Promise<HTMLCanvasElement> {
+  const w = source.width;
+  const h = source.height;
+  // Use a disposable software staging canvas for readback, then blit ONCE into a clean GPU-resident output canvas
+  // so the layer never stays permanently demoted to slow CPU software rendering after applying filters!
+  const stage = document.createElement('canvas');
+  stage.width = w;
+  stage.height = h;
+  const ctx = stage.getContext('2d', { willReadFrequently: true });
+  const finishGpu = (): HTMLCanvasElement => {
+    const gpuOut = document.createElement('canvas');
+    gpuOut.width = w;
+    gpuOut.height = h;
+    const gctx = gpuOut.getContext('2d');
+    if (gctx) gctx.drawImage(stage, 0, 0);
+    stage.width = 0;
+    stage.height = 0;
+    return gpuOut;
+  };
+  if (!ctx) return finishGpu();
+
+  // Fast single-pass native Rust + AVX2 ASM path on desktop (handles blur, pixelate, posterize, vignette, color, sharpen in ONE binary call!)
+  if (runFullNativePass && w > 0 && h > 0) {
+    ctx.drawImage(source, 0, 0);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const nativeOut = await runFullNativePass(imgData.data, w, h, params);
+    if (nativeOut && nativeOut.length === imgData.data.length) {
+      imgData.data.set(nativeOut);
+      ctx.putImageData(imgData, 0, 0);
+      return finishGpu();
+    }
+  }
+
+  const pxSize = Math.max(1, Math.min(32, Math.round(params.pixelate || 1)));
+  if (pxSize > 1) {
+    const sw = Math.max(1, Math.round(w / pxSize));
+    const sh = Math.max(1, Math.round(h / pxSize));
+    const tiny = document.createElement('canvas');
+    tiny.width = sw;
+    tiny.height = sh;
+    const tctx = tiny.getContext('2d');
+    if (tctx) {
+      tctx.drawImage(source, 0, 0, sw, sh);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tiny, 0, 0, sw, sh, 0, 0, w, h);
+      ctx.imageSmoothingEnabled = true;
+    }
+    tiny.width = 0;
+    tiny.height = 0;
+  } else {
+    if (params.blur > 0) {
+      ctx.filter = `blur(${params.blur}px)`;
+    }
+    ctx.drawImage(source, 0, 0);
+    ctx.filter = 'none';
+  }
+
+  const needsPixelPass =
+    params.brightness !== 0 ||
+    params.contrast !== 0 ||
+    params.saturation !== 0 ||
+    params.hue !== 0 ||
+    params.sharpen > 0 ||
+    params.sepia > 0 ||
+    params.posterize >= 2 ||
+    params.grayscale ||
+    params.invert;
+
+  if (needsPixelPass && w > 0 && h > 0) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const processed = await runPixelPass(imgData.data, w, h, params);
+    imgData.data.set(processed);
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  if (params.vignette > 0) {
+    const strength = Math.max(0, Math.min(1, params.vignette / 100));
+    const cx = w / 2;
+    const cy = h / 2;
+    const outerR = Math.hypot(cx, cy);
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-atop';
+    const grad = ctx.createRadialGradient(cx, cy, outerR * 0.35, cx, cy, outerR);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, `rgba(0,0,0,${(strength * 0.78).toFixed(3)})`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  return finishGpu();
 }

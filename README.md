@@ -8,16 +8,15 @@ Ketharune is a local-first desktop and mobile workspace for writers, screenwrite
 
 All projects, settings, and audio files stay strictly on your computer or phone. No cloud, no subscriptions, and no telemetry.
 
-Version: **v0.2.0** | License: **GPL-3.0** | Author: **Vestevi**
+Version: **v0.2.5** | License: **GPL-3.0** | Author: **Vestevi**
 
-## What’s New in v0.2.0
+## What’s New in v0.2.5
 
-- **Graphic Artboard Studio** — create layered illustrations, covers, and world maps with brushes, shapes, crop/rotate, image filters, 14 vector cartography stamps, 12 book ornaments, and quick PNG / JPEG / WebP export.
-- **Infinite Visual Canvas (`.canvas`)** — arrange note cards, groups, media, and connections smoothly on an infinite board that links directly into the 2D / 3D Knowledge Graph.
-- **Continuity & Story Canon Checker** — offline detector for appearance contradictions (eye/hair color), timeline death anomalies, name spelling drift, uncatalogued recurring names (1-click add to Research), and a **Chapter Presence Matrix**.
-- **Typographic Book Ornaments** — 12 original vector chapter dividers rendered directly in Reader mode, `/ornament` & `/asterism` slash commands, and Export book previews.
-- **Full-Card Drag-and-Drop** — grab and reorder cards from anywhere on their surface in **Corkboard** and **Database** views with crisp live drop indicators.
-- **Polished Crystal Glass & Calm UI** — eliminated jumping hover outlines across all 5 designs, added a **Cursor Glow** toggle in Appearance settings, refined dark-theme startup with progress screen, and expanded the `Ctrl+K` Command Palette.
+- **Themed Right-Click Context Menus Everywhere** — context-aware menus and submenus across Binder, Editor, Document Tabs, Graphic Artboard (canvas & layers), Infinite Canvas, Corkboard, Outline, Database, Mind Map, Timeline, Graph, Inspector, TitleBar, and Welcome screen, styled for every theme and **Crystal Glass**.
+- **Zero-Freeze Graphic Artboard Studio** — eliminated WebView2 freezes even on 4K canvases and low-RAM systems via an off-thread binary loopback DataPipe and asynchronous idle PNG persistence.
+- **Hand / Pan Tool, Effortless Zoom & 1:1 Pixel-Accurate Brush** — added **Hand (`H`)** and **Zoom (`Z`)** tools, cursor-anchored direct Mouse Wheel zoom (`5%–3200%`), bottom zoom slider with presets & Pixel Grid, fixed Flexbox horizontal squash at high zoom, and exact 1:1 pixel-accurate `1 px` / Pixel brush drawing with zero smoothing lag.
+- **Rust + x86_64 AVX2/SSE4.2 Assembler Engine (24 ASM Kernels)** — fused single-pass AVX2 color-grading matrix, Q16 vertical blur, radial vignette, dirty bounding-box scanner, 2D/3D graph physics, zero-allocation case-insensitive search, UTF-8 text metrics, hardware CRC32C diffing & autosave dirty-skip, and binary loopback DataPipe for 4K filters and graph simulation.
+- **Modular OOP Core & 26-Language Sync** — refactored core architecture (`src/core/` managers & registries) for faster iteration and stability, with 100% localized new controls across all 26 languages.
 
 ## What's Inside
 
@@ -60,15 +59,15 @@ Interface, backend messages, templates, and the Writing Academy are translated i
 
 ## Installation
 
-Prebuilt `v0.2.0` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
+Prebuilt `v0.2.5` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Integrity checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ### Windows (10 / 11, x64)
 
 | Option | File | Notes |
 |---|---|---|
 | Installer (NSIS) | `Ketharune-setup.exe` | Language selection and existing-version detection |
-| Installer (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standard Windows Installer package |
-| Portable | `Ketharune portable windows 0.2.0/Ketharune.exe` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
+| Installer (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standard Windows Installer package |
+| Portable | `Ketharune portable windows v0.2.5.zip` | No install required; `portable.txt` stores data in `KetharuneData` next to the exe |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ Packages are built by [linux-build.yml](.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, signed release APKs)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (most modern devices)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 tablets and emulators)
-- `ketharune-0.2.0-universal.apk` (universal APK)
+- `ketharune-0.2.5-arm64-v8a.apk` (most modern devices)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 tablets and emulators)
+- `ketharune-0.2.5-universal.apk` (universal APK)
 
 ## Keyboard Shortcuts
 

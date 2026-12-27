@@ -204,7 +204,7 @@ fn build_png(width: u32, height: u32) -> Vec<u8> {
 }
 
 fn build_bmp(width: u32, height: u32) -> Vec<u8> {
-    let row_stride = ((width * 3 + 3) / 4) * 4;
+    let row_stride = (width * 3).div_ceil(4) * 4;
     let pixel_bytes = row_stride * height;
     let file_size = 54 + pixel_bytes;
     let mut out = vec![0u8; file_size as usize];
@@ -656,7 +656,7 @@ pub fn create_starter_file(
 
     if is_extra_text_ext(&file_ext) {
         let content = initial_text.to_string();
-        let file_size = content.as_bytes().len() as u64;
+        let file_size = content.len() as u64;
         let media_kind = if base_kind == "binary" {
             if matches!(
                 file_ext.as_str(),
@@ -849,7 +849,7 @@ fn check_mostly_text(bytes: &[u8]) -> bool {
 
 fn build_hex_preview(bytes: &[u8]) -> Vec<HexRow> {
     let slice = &bytes[..bytes.len().min(4096)];
-    let mut rows = Vec::with_capacity((slice.len() + 15) / 16);
+    let mut rows = Vec::with_capacity(slice.len().div_ceil(16));
     for (idx, chunk) in slice.chunks(16).enumerate() {
         let mut hex = String::with_capacity(48);
         let mut ascii = String::with_capacity(16);

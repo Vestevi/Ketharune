@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useStore } from '../store/useStore';
-import { countWords, displayTitle, displayTitleStr, DOC_TYPES, findNodeInTree, flattenDocuments, projectWordCount, uid } from '../utils/nodes';
+import { countWords, displayTitle, displayTitleStr, DOC_TYPES, findNodeInTree, flattenDocuments, nodeOwnWordCount, projectWordCount, uid } from '../utils/nodes';
 import { extractLinks, findUnlinkedMentions, normalizeTitle } from '../utils/graph';
 import { computeWordDiff } from '../utils/wordDiff';
 import { ChevronDown, ChevronRight, Camera, RotateCcw, GitCompare, Trash2, Link2, ArrowDownLeft, ArrowUpRight, Check, Plus, X, FilePlus2, AlertCircle, Star, Layers } from 'lucide-react';
@@ -24,6 +24,7 @@ import type { DocType, Status, Label, Snapshot } from '../types';
 import { t, formatDateTime } from '../i18n';
 import { showConfirm } from '../utils/dialog';
 import { COMMON_DOC_EXTENSIONS, classifyExtension, describeNodeFileType, formatFileSize, getNodeFileExt } from '../utils/fileTypes';
+import { contextMenuManager, copyTextToClipboard } from '../core/ContextMenuManager';
 
 const DOC_TYPE_LABELS: Record<DocType, string> = {
   prose: 'Проза',
@@ -135,7 +136,7 @@ export function Inspector() {
   // Debounced & deferred link/backlink scan so selecting or typing in a 20,000-doc project has 0ms lag!
   useEffect(() => {
     const binder = useStore.getState().currentProject?.binder;
-    if (!linksOpen || !currentNode || currentNode.kind !== 'document' || !binder) {
+    if (!linksOpen || !currentNode || currentNode.kind !== 'document' || currentNode.mediaKind === 'artboard' || !binder) {
       setLinkStats({ outgoing: [], unresolved: [], backlinks: [], unlinked: [] });
       return;
     }
@@ -174,7 +175,7 @@ export function Inspector() {
       const backlinks: typeof liveDocs = [];
       for (let i = 0; i < liveDocs.length; i++) {
         const d = liveDocs[i];
-        if (d.id === currentNode.id || !d.content || d.content.indexOf('[[') === -1) continue;
+        if (d.id === currentNode.id || d.mediaKind === 'artboard' || !d.content || d.content.indexOf('[[') === -1) continue;
         const targets = extractLinks(d.content);
         for (let j = 0; j < targets.length; j++) {
           const tn = normalizeTitle(targets[j]);
@@ -250,11 +251,12 @@ export function Inspector() {
   };
 
   const isFolder = currentNode.kind === 'folder';
+  const isArtboard = currentNode.mediaKind === 'artboard';
   const folderChildrenDocs = isFolder ? flattenDocuments(currentNode.children) : [];
-  const words = isFolder ? projectWordCount(currentNode.children) : countWords(currentNode.content);
+  const words = isFolder ? projectWordCount(currentNode.children) : nodeOwnWordCount(currentNode);
   const folderTargetSum = isFolder ? folderChildrenDocs.reduce((s, d) => s + (d.wordTarget || 0), 0) : currentNode.wordTarget;
   const readingMinutes = words === 0 ? 0 : Math.ceil(words / 200);
-  const linesCount = currentNode.content.length === 0 ? 0 : currentNode.content.split('\n').length;
+  const linesCount = isArtboard || currentNode.content.length === 0 ? 0 : currentNode.content.split('\n').length;
   const visibleComments = currentNode.comments.filter((c) => (commentFilter === 'open' ? !c.resolved : true));
 
   const addQuickTag = (tg: string) => {
@@ -468,7 +470,7 @@ export function Inspector() {
             <span>{t(lang, 'Включить при экспорте')}</span>
           </label>
 
-          {currentNode.kind === 'document' && (
+          {currentNode.kind === 'document' && !isArtboard && (
             <div>
               <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
                 {t(lang, 'Цель по словам')}
@@ -505,7 +507,20 @@ export function Inspector() {
             {currentNode.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 mb-2">
                 {currentNode.tags.map((tg) => (
-                  <span key={tg} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-accent/12 text-accent dark:bg-dark-accent/15 dark:text-dark-accent">
+                  <span
+                    key={tg}
+                    onContextMenu={(e) => {
+                      contextMenuManager.openFromEvent(
+                        e,
+                        [
+                          { id: 'tag-copy', label: t(lang, 'Копировать тег'), onSelect: () => { void copyTextToClipboard(`#${tg}`); } },
+                          { id: 'tag-del', label: t(lang, 'Удалить тег'), icon: Trash2, danger: true, onSelect: () => removeTag(tg) },
+                        ],
+                        { title: `#${tg}` },
+                      );
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-accent/12 text-accent dark:bg-dark-accent/15 dark:text-dark-accent"
+                  >
                     #{tg}
                     <button type="button" aria-label={t(lang, 'Удалить')} onClick={() => removeTag(tg)} className="hover:text-red-500"><X className="w-2.5 h-2.5" /></button>
                   </span>
@@ -593,7 +608,43 @@ export function Inspector() {
             ) : (
               <div className="space-y-2">
                 {visibleComments.map((c) => (
-                  <div key={c.id} className={`p-2.5 rounded-lg border border-border-light/70 dark:border-dark-border/70 bg-paper dark:bg-dark-bg space-y-1.5 ${c.resolved ? 'opacity-60' : ''}`}>
+                  <div
+                    key={c.id}
+                    onContextMenu={(e) => {
+                      contextMenuManager.openFromEvent(
+                        e,
+                        [
+                          {
+                            id: 'cm-copy',
+                            label: t(lang, 'Копировать комментарий'),
+                            onSelect: () => { void copyTextToClipboard(c.body || c.quote); },
+                          },
+                          {
+                            id: 'cm-resolve',
+                            label: c.resolved ? t(lang, 'Открыть снова') : t(lang, 'Отметить решённым'),
+                            icon: Check,
+                            onSelect: () =>
+                              updateNode(currentNode.id, {
+                                comments: currentNode.comments.map((x) => (x.id === c.id ? { ...x, resolved: !x.resolved } : x)),
+                              }),
+                          },
+                          { type: 'separator' },
+                          {
+                            id: 'cm-delete',
+                            label: t(lang, 'Удалить комментарий'),
+                            icon: Trash2,
+                            danger: true,
+                            onSelect: () =>
+                              updateNode(currentNode.id, {
+                                comments: currentNode.comments.filter((x) => x.id !== c.id),
+                              }),
+                          },
+                        ],
+                        { title: t(lang, 'Комментарий') },
+                      );
+                    }}
+                    className={`p-2.5 rounded-lg border border-border-light/70 dark:border-dark-border/70 bg-paper dark:bg-dark-bg space-y-1.5 ${c.resolved ? 'opacity-60' : ''}`}
+                  >
                     {c.quote && (
                       <button
                         type="button"
@@ -885,7 +936,7 @@ export function Inspector() {
               </div>
             </div>
           )}
-          {!isFolder && (
+          {!isFolder && !isArtboard && (
             <>
               <div className="flex justify-between">
                 <span className="text-ink-secondary dark:text-dark-text-secondary">{t(lang, 'Символов:')}</span>

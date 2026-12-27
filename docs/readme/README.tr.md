@@ -8,16 +8,15 @@ Ketharune yazarlar, senaristler, araştırmacılar ve dünya inşaatçıları i�
 
 Tüm projeler, ayarlar ve ses dosyaları kesinlikle bilgisayarınızda veya telefonunuzda kalır. Bulut yok, abonelik yok ve telemetri yok.
 
-Sürüm: **v0.2.0** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
+Sürüm: **v0.2.5** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
 
-## v0.2.0 Yenilikleri
+## v0.2.5 Yenilikleri
 
-- **Grafik Tuval Stüdyosu (Artboard)** — katmanlar, karışım modları, fırçalar, kırpma, filtreler, 14 vektör harita damgası, 12 kitap süslemesi ve hızlı PNG / JPEG / WebP dışa aktarımıyla kapak ve haritalar oluşturun.
-- **Sonsuz Görsel Tuval (`.canvas`)** — kartları, grupları ve bağlantıları akıcı biçimde düzenleyin; bağlantılar 2D / 3D Bilgi Grafiği ile otomatik senkronize olur.
-- **Süreklilik ve Kurgu Kanonu Denetleyicisi** — görünüm çelişkilerini, zaman çizelgesi hatalarını, isim yazım farklarını, yeni sık isimleri ve **Bölüm görünme matrisini** çevrimdışı analiz eder.
-- **Tipografik Kitap Süslemeleri** — Okuma modunda, `/ornament` & `/asterism` komutlarında ve dışa aktarım önizlemesinde 12 özgün vektör ayırıcı.
-- **Tam Kart Sürükle-Bırak** — **Kartlar** ve **Veritabanı** görünümlerinde kartları herhangi bir yerinden tutup kolayca sıralayın.
-- **Cilalanmış Crystal Glass ve Sakin Arayüz** — 5 tasarımın tamamında zıplayan hover çerçeveleri kaldırıldı, **İmleç parıltısı** anahtarı eklendi ve `Ctrl+K` Komut Paleti genişletildi.
+- **Tüm Uygulamada Temaya Uyumlu Sağ Tık Bağlam Menüleri** — Taslak, Düzenleyici, Sekmeler, Grafik Stüdyosu (tuval ve katmanlar), Sonsuz Tuval, Kartlar, Anahat, Veritabanı, Zihin Haritası, Zaman Çizelgesi, Grafik, Denetçi ve Ana Ekranda her öğeye özel menü ve alt menüler (**Crystal Glass** ve tüm temalarla uyumlu).
+- **Donmasız Grafik Tuval Stüdyosu** — ana iş parçacığı dışı ikili loopback DataPipe ve eşzamansız arka plan PNG kaydı ile 4K tuvallerde ve düşük RAM’de bile donmalar tamamen giderildi.
+- **El Aracı, Akıcı Yakınlaştırma ve 1:1 Piksel Hassasiyetinde Fırça** — **El (`H`)** ve **Yakınlaştırma (`Z`)** araçları, imleç odaklı doğrudan tekerlek yakınlaştırması (`5%–3200%`), alt yakınlaştırma kaydırıcısı + piksel ızgarası ve gecikmesiz tam `1 px` çizim.
+- **Rust + x86_64 AVX2/SSE4.2 Assembler Motoru (24 ASM Çekirdeği)** — tek geçişli birleşik renk matrisi, Q16 dikey bulanıklık, vinyet, değişen bölge tarayıcısı, 2D/3D grafik fiziği, bellek ayırmayan arama, UTF-8 metrikleri ve donanım CRC32C.
+- **Modüler OOP Çekirdeği ve 26 Dil Eşitlemesi** — daha kolay geliştirme ve kararlılık için yapılandırılmış `src/core/` mimarisi ve 26 dilin tamamında eksiksiz çeviri.
 
 ## İçeride ne var
 
@@ -60,15 +59,15 @@ Arayüz, arka uç mesajları, şablonlar ve Yazma Akademisi 26 dile çevrilmişt
 
 ## Kurulum
 
-Önceden oluşturulmuş `v0.2.0` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
+Önceden oluşturulmuş `v0.2.5` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
 
 ### Windows (10/11, x64)
 
 | Seçenek | Dosya | Notlar |
 |---|---|---|
 | Yükleyici (NSIS) | `Ketharune-setup.exe` | Dil seçimi ve mevcut sürüm tespiti |
-| Yükleyici (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Standart Windows Installer paketi |
-| Taşınabilir | `Ketharune portable windows 0.2.0/Ketharune.exe` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
+| Yükleyici (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standart Windows Installer paketi |
+| Taşınabilir | `Ketharune portable windows v0.2.5.zip` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarafından 
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, imzalı sürüm APK'ları)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (çoğu modern cihaz)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (x86 tablet ve emülatörler)
-- `ketharune-0.2.0-universal.apk` (evrensel APK)
+- `ketharune-0.2.5-arm64-v8a.apk` (çoğu modern cihaz)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 tablet ve emülatörler)
+- `ketharune-0.2.5-universal.apk` (evrensel APK)
 
 ## Klavye Kısayolları
 

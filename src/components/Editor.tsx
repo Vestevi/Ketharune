@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useStore } from '../store/useStore';
-import { X, Search, Type, BarChart3, Sparkles, Trash2, Printer, ChevronUp, ChevronDown, Loader2, Bold, Italic, Heading1, Heading2, Heading3, Quote, List, Minus, Link2, Wand2, Eye, Volume2, Square, Columns, MessageSquarePlus, Headphones, Highlighter, FileText, SpellCheck, Strikethrough, CheckSquare, Table, Scissors, ListTree, GitCompare, Settings, Copy, Info, Lightbulb, AlertTriangle, Check, CaseSensitive, BookOpen } from 'lucide-react';
+import { X, Search, Type, BarChart3, Sparkles, Trash2, Printer, ChevronUp, ChevronDown, Loader2, Bold, Italic, Heading1, Heading2, Heading3, Quote, List, Minus, Link2, Wand2, Eye, Volume2, Square, Columns, MessageSquarePlus, Headphones, Highlighter, FileText, SpellCheck, Strikethrough, CheckSquare, Table, Scissors, ListTree, GitCompare, Settings, Copy, Info, Lightbulb, AlertTriangle, Check, CaseSensitive, BookOpen, Undo2, Redo2, ClipboardPaste, Code } from 'lucide-react';
 import { ConfirmDeleteButton } from './ConfirmDeleteButton';
 import { AmbientSoundControls, useAmbientState, useMusicPlayerState } from './AmbientSoundPopover';
 import { ProofreadingPopover } from './ProofreadingPopover';
@@ -15,7 +15,7 @@ import {
 } from '../utils/spellcheckPro';
 import { CrystalTabRail } from './CrystalTabRail';
 import type { StyleReport } from '../types';
-import { countWords, displayTitle, displayTitleStr, findNodeInTree, flattenDocuments, uid } from '../utils/nodes';
+import { countWords, displayTitle, displayTitleStr, findNodeInTree, flattenDocuments, nodeOwnWordCount, uid } from '../utils/nodes';
 import {
   renderMarkdownBlocks,
   extractActiveWikiQuery,
@@ -49,6 +49,12 @@ import { ArtboardEditor } from './ArtboardEditor';
 import { COMMON_DOC_EXTENSIONS, displayFileName, getNodeFileExt, isBinaryMediaNode, isRawCodeOrDataNode } from '../utils/fileTypes';
 import { isArtboardNode } from '../utils/artboardModel';
 import { findVectorAsset } from '../utils/bookOrnaments';
+import {
+  contextMenuManager,
+  copyTextToClipboard,
+  readTextFromClipboard,
+  type ContextMenuItem,
+} from '../core/ContextMenuManager';
 
 function buildByteToCharMap(text: string): Int32Array {
   let totalBytes = 0;
@@ -254,9 +260,14 @@ export function Editor() {
       .slice(0, 8);
   }, [wikiQuery, allDocs, currentNode, lang]);
 
+  const isArtboard = isArtboardNode(currentNode);
+  const deferredDocContent = useDeferredValue(isArtboard ? '' : (currentNode?.content ?? ''));
+  const isDocNode = currentNode?.kind === 'document' && !isArtboard;
+  const words = useMemo(() => (isDocNode ? countWords(deferredDocContent) : 0), [isDocNode, deferredDocContent]);
+
   const previewBlocks = useMemo(
-    () => (previewOpen && currentNode?.kind === 'document' ? renderMarkdownBlocks(currentNode.content) : []),
-    [previewOpen, currentNode?.kind, currentNode?.content],
+    () => (previewOpen && isDocNode ? renderMarkdownBlocks(deferredDocContent) : []),
+    [previewOpen, isDocNode, deferredDocContent],
   );
 
   const splitDoc = useStore((s) =>
@@ -298,9 +309,9 @@ export function Editor() {
   }, [currentNode]);
 
   const styleHighlightAnalysis = useMemo(() => {
-    if (!styleHighlightOpen || !currentNode || currentNode.kind !== 'document') return null;
+    if (!styleHighlightOpen || !isDocNode) return null;
     const CLICHE_RE = /(?<![\p{L}\p{N}_])(очень|крайне|буквально|данный|является|осуществлять|в рамках|на самом деле|как бы|максимально|весьма|довольно|собственно|really|very|literally|actually|just|basically)(?![\p{L}\p{N}_])/giu;
-    const content = currentNode.content;
+    const content = deferredDocContent;
     const paragraphs = content.split('\n');
     let hardCount = 0;
     let veryHardCount = 0;
@@ -348,10 +359,10 @@ export function Editor() {
       return { empty: false as const, sentences };
     });
     return { paragraphs: parsed, hardCount, veryHardCount, weakCount };
-  }, [styleHighlightOpen, currentNode]);
+  }, [styleHighlightOpen, isDocNode, deferredDocContent]);
 
   const matchState = useMemo<{ ranges: Array<{ start: number; end: number }>; regexError: string | null }>(() => {
-    const content = currentNode?.content;
+    const content = isArtboard ? '' : currentNode?.content;
     if (!findText || !content) return { ranges: [], regexError: null };
     if (findRegex || findWhole) {
       try {
@@ -385,7 +396,7 @@ export function Editor() {
       pos = found + Math.max(1, needle.length);
     }
     return { ranges, regexError: null };
-  }, [findText, findCase, findWhole, findRegex, currentNode?.content]);
+  }, [findText, findCase, findWhole, findRegex, isArtboard, currentNode?.content]);
 
   const matchRanges = matchState.ranges;
   const matchCount = matchRanges.length;
@@ -414,7 +425,14 @@ export function Editor() {
   }, [binderStructureVersion, projectId]);
 
   useEffect(() => {
-    if (!useGrammarEngine || !currentNode || currentNode.kind !== 'document' || isBinaryMediaNode(currentNode) || isRawCodeOrDataNode(currentNode)) {
+    if (
+      !useGrammarEngine ||
+      !currentNode ||
+      currentNode.kind !== 'document' ||
+      isArtboardNode(currentNode) ||
+      isBinaryMediaNode(currentNode) ||
+      isRawCodeOrDataNode(currentNode)
+    ) {
       setIssues([]);
       setLtBusy(false);
       return;
@@ -454,7 +472,7 @@ export function Editor() {
   });
   useEffect(() => {
     const textarea = textareaRef.current;
-    if (!textarea || !currentNode) return;
+    if (!textarea || !currentNode || isArtboardNode(currentNode)) return;
     const content = currentNode.content || '';
     let nl = 0;
     for (let i = 0; i < content.length; i++) if (content.charCodeAt(i) === 10) nl++;
@@ -565,11 +583,11 @@ export function Editor() {
   );
 
   const headingsOutline = useMemo(
-    () => (outlineOpen && currentNode?.kind === 'document' ? extractHeadings(currentNode.content) : []),
-    [outlineOpen, currentNode?.kind, currentNode?.content],
+    () => (outlineOpen && isDocNode ? extractHeadings(currentNode?.content ?? '') : []),
+    [outlineOpen, isDocNode, currentNode?.content],
   );
 
-  const isTrackingChanges = Boolean(trackBaseline && currentNode && trackBaseline.nodeId === currentNode.id);
+  const isTrackingChanges = Boolean(trackBaseline && currentNode && isDocNode && trackBaseline.nodeId === currentNode.id);
   const trackDiff = useMemo(() => {
     if (!isTrackingChanges || !trackBaseline || !currentNode) return null;
     const res = computeWordDiff(trackBaseline.text, currentNode.content);
@@ -1323,7 +1341,6 @@ export function Editor() {
     jumpTo(currentNode.id, s, Math.max(s, e));
   };
 
-  const words = countWords(currentNode.content);
   const readingMinutes = words === 0 ? 0 : Math.ceil(words / 200);
 
   const printDocument = () => {
@@ -1358,6 +1375,66 @@ export function Editor() {
             return (
               <div
                 key={tid}
+                onContextMenu={(e) => {
+                  const tabIndex = openTabIds.indexOf(tid);
+                  const otherTabs = openTabIds.filter((id) => id !== tid);
+                  const rightTabs = tabIndex >= 0 ? openTabIds.slice(tabIndex + 1) : [];
+                  contextMenuManager.openFromEvent(
+                    e,
+                    [
+                      {
+                        id: 'tab-open',
+                        label: t(lang, 'Переключиться на вкладку'),
+                        icon: FileText,
+                        onSelect: () => openDocTab(tid),
+                      },
+                      {
+                        id: 'tab-split',
+                        label: t(lang, 'Открыть рядом (сплит)'),
+                        icon: Columns,
+                        onSelect: () => setSplitDocId(tid),
+                      },
+                      {
+                        id: 'tab-dup',
+                        label: t(lang, 'Дублировать'),
+                        icon: Copy,
+                        onSelect: () => useStore.getState().duplicateNode(tid),
+                      },
+                      {
+                        id: 'tab-wikilink',
+                        label: t(lang, 'Копировать [[ссылку]]'),
+                        icon: Link2,
+                        onSelect: () => { void copyTextToClipboard(`[[${displayTitle(tabDoc, lang)}]]`); },
+                      },
+                      { type: 'separator' },
+                      {
+                        id: 'tab-close',
+                        label: t(lang, 'Закрыть вкладку'),
+                        icon: X,
+                        onSelect: () => closeDocTab(tid),
+                      },
+                      ...(otherTabs.length > 0
+                        ? [
+                            {
+                              id: 'tab-close-others',
+                              label: t(lang, 'Закрыть остальные вкладки'),
+                              onSelect: () => { for (const id of otherTabs) closeDocTab(id); },
+                            },
+                          ]
+                        : []),
+                      ...(rightTabs.length > 0
+                        ? [
+                            {
+                              id: 'tab-close-right',
+                              label: t(lang, 'Закрыть вкладки справа'),
+                              onSelect: () => { for (const id of rightTabs) closeDocTab(id); },
+                            },
+                          ]
+                        : []),
+                    ],
+                    { title: tabName },
+                  );
+                }}
                 className={`group flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-t-lg text-xs border-b-2 transition-colors shrink-0 max-w-[200px] ${
                   active
                     ? 'bg-paper dark:bg-dark-bg border-accent dark:border-dark-accent text-ink dark:text-dark-text font-semibold'
@@ -1387,7 +1464,7 @@ export function Editor() {
       )}
       {isArtboardDoc ? (
         <div className="flex-1 min-h-0">
-          <ArtboardEditor node={currentNode} />
+          <ArtboardEditor key={currentNode.id} node={currentNode} />
         </div>
       ) : isUniversalViewerNode ? (
         <div className="flex-1 min-h-0">
@@ -1888,13 +1965,15 @@ export function Editor() {
                     <h2 className="text-2xl font-bold mt-0.5">{displayTitle(currentNode, lang)}</h2>
                   </div>
                   <div className="text-xs text-ink-secondary dark:text-dark-text-secondary">
-                    {folderDocs.length} {t(lang, 'док.')} · {folderDocs.reduce((s, d) => s + countWords(d.content), 0)} {t(lang, 'слов')}
+                    {folderDocs.length} {t(lang, 'док.')} · {folderDocs.reduce((s, d) => s + nodeOwnWordCount(d), 0)} {t(lang, 'слов')}
                   </div>
                 </div>
                 {folderDocs.length === 0 ? (
                   <p className="text-sm text-ink-tertiary">{t(lang, 'В этой папке пока нет документов.')}</p>
                 ) : (
-                  folderDocs.map((doc, idx) => (
+                  folderDocs.map((doc, idx) => {
+                    const isNonTextChild = isArtboardNode(doc) || isBinaryMediaNode(doc);
+                    return (
                     <div key={doc.id} className="space-y-2 pb-6 border-b border-dashed border-border-light dark:border-dark-border last:border-b-0">
                       <div className="flex items-center justify-between gap-2">
                         <button
@@ -1905,20 +1984,35 @@ export function Editor() {
                           <FileText className="w-3.5 h-3.5" />
                           <span>{idx + 1}. {displayTitle(doc, lang)}</span>
                         </button>
-                        <span className="text-[11px] text-ink-tertiary">{countWords(doc.content)} {t(lang, 'слов')}</span>
+                        <span className="text-[11px] text-ink-tertiary">
+                          {isNonTextChild ? (doc.synopsis || t(lang, 'Графический холст')) : `${nodeOwnWordCount(doc)} ${t(lang, 'слов')}`}
+                        </span>
                       </div>
-                      <textarea
-                        data-editor-writing="true"
-                        value={doc.content}
-                        onChange={(e) => updateNode(doc.id, { content: e.target.value })}
-                        rows={Math.max(4, Math.min(20, doc.content.split('\n').length + 1))}
-                        className={`w-full resize-y bg-transparent border-none outline-none ${fontClass} focus:ring-0`}
-                        style={{ fontSize: `${editorFontSize}px`, lineHeight, fontFamily }}
-                        placeholder={t(lang, 'Начните писать...')}
-                        spellCheck={spellcheck}
-                      />
+                      {isNonTextChild ? (
+                        <button
+                          type="button"
+                          onClick={() => selectNode(doc)}
+                          className="w-full text-left px-3.5 py-2.5 rounded-xl border border-border-light dark:border-dark-border bg-paper-surface/70 dark:bg-dark-surface/70 hover:border-accent/60 text-xs text-ink-secondary dark:text-dark-text-secondary transition-colors"
+                        >
+                          {isArtboardNode(doc)
+                            ? `${t(lang, 'Графический холст')} · ${doc.synopsis || ''} — ${t(lang, 'нажмите, чтобы открыть в графическом редакторе')}`
+                            : `${displayFileName(doc, lang)} — ${t(lang, 'нажмите, чтобы открыть файл')}`}
+                        </button>
+                      ) : (
+                        <textarea
+                          data-editor-writing="true"
+                          value={doc.content}
+                          onChange={(e) => updateNode(doc.id, { content: e.target.value })}
+                          rows={Math.max(4, Math.min(20, doc.content.split('\n').length + 1))}
+                          className={`w-full resize-y bg-transparent border-none outline-none ${fontClass} focus:ring-0`}
+                          style={{ fontSize: `${editorFontSize}px`, lineHeight, fontFamily }}
+                          placeholder={t(lang, 'Начните писать...')}
+                          spellCheck={spellcheck}
+                        />
+                      )}
                     </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
             ) : (
@@ -1961,6 +2055,215 @@ export function Editor() {
                   value={currentNode.content}
                   onChange={handleContentChange}
                   onKeyDown={handleEditorKeyDown}
+                  onContextMenu={(e) => {
+                    const ta = e.currentTarget;
+                    const val = ta.value;
+                    const s = ta.selectionStart ?? 0;
+                    const en = ta.selectionEnd ?? 0;
+                    const sel = val.slice(s, en);
+                    const hasSel = sel.length > 0;
+                    const h = getDocHist(currentNode.id);
+                    const menuItems: ContextMenuItem[] = [
+                      {
+                        id: 'ed-undo',
+                        label: t(lang, 'Отменить'),
+                        icon: Undo2,
+                        shortcut: 'Ctrl+Z',
+                        disabled: h.past.length === 0,
+                        onSelect: () => {
+                          if (h.past.length === 0) return;
+                          const prev = h.past.pop()!;
+                          h.future.push({ text: ta.value, start: s, end: en });
+                          updateNode(currentNode.id, { content: prev.text });
+                          requestAnimationFrame(() => {
+                            ta.focus();
+                            ta.setSelectionRange(Math.min(prev.start, prev.text.length), Math.min(prev.end, prev.text.length));
+                          });
+                        },
+                      },
+                      {
+                        id: 'ed-redo',
+                        label: t(lang, 'Повторить'),
+                        icon: Redo2,
+                        shortcut: 'Ctrl+Shift+Z',
+                        disabled: h.future.length === 0,
+                        onSelect: () => {
+                          if (h.future.length === 0) return;
+                          const next = h.future.pop()!;
+                          h.past.push({ text: ta.value, start: s, end: en });
+                          updateNode(currentNode.id, { content: next.text });
+                          requestAnimationFrame(() => {
+                            ta.focus();
+                            ta.setSelectionRange(Math.min(next.start, next.text.length), Math.min(next.end, next.text.length));
+                          });
+                        },
+                      },
+                      { type: 'separator' },
+                      {
+                        id: 'ed-cut',
+                        label: t(lang, 'Вырезать'),
+                        icon: Scissors,
+                        shortcut: 'Ctrl+X',
+                        disabled: !hasSel,
+                        onSelect: () => {
+                          void copyTextToClipboard(sel);
+                          replaceRange(s, en, '', s, s);
+                        },
+                      },
+                      {
+                        id: 'ed-copy',
+                        label: t(lang, 'Копировать'),
+                        icon: Copy,
+                        shortcut: 'Ctrl+C',
+                        disabled: !hasSel,
+                        onSelect: () => { void copyTextToClipboard(sel); },
+                      },
+                      {
+                        id: 'ed-paste',
+                        label: t(lang, 'Вставить'),
+                        icon: ClipboardPaste,
+                        shortcut: 'Ctrl+V',
+                        onSelect: () => {
+                          void readTextFromClipboard().then((clip) => {
+                            if (clip) replaceRange(s, en, clip, s + clip.length, s + clip.length);
+                          });
+                        },
+                      },
+                      {
+                        id: 'ed-select-all',
+                        label: t(lang, 'Выделить всё'),
+                        icon: CheckSquare,
+                        shortcut: 'Ctrl+A',
+                        disabled: val.length === 0,
+                        onSelect: () => { ta.focus(); ta.select(); },
+                      },
+                      { type: 'separator' },
+                      {
+                        id: 'ed-format-sub',
+                        label: t(lang, 'Форматирование'),
+                        icon: Type,
+                        submenu: [
+                          { id: 'fmt-bold', label: t(lang, 'Жирный'), icon: Bold, shortcut: 'Ctrl+B', onSelect: () => applyWrap('**', '**', t(lang, 'текст')) },
+                          { id: 'fmt-italic', label: t(lang, 'Курсив'), icon: Italic, shortcut: 'Ctrl+I', onSelect: () => applyWrap('*', '*', t(lang, 'текст')) },
+                          { id: 'fmt-strike', label: t(lang, 'Зачёркнутый'), icon: Strikethrough, onSelect: () => applyWrap('~~', '~~', t(lang, 'текст')) },
+                          { id: 'fmt-code', label: t(lang, 'Код'), icon: Code, onSelect: () => applyWrap('`', '`', t(lang, 'код')) },
+                          { id: 'fmt-wiki', label: t(lang, 'Вики-ссылка [[...]]'), icon: Link2, onSelect: () => applyWrap('[[', ']]', t(lang, 'Заметка')) },
+                          { type: 'separator' },
+                          { id: 'fmt-h1', label: t(lang, 'Заголовок 1'), icon: Heading1, onSelect: () => applyLinePrefix('# ') },
+                          { id: 'fmt-h2', label: t(lang, 'Заголовок 2'), icon: Heading2, onSelect: () => applyLinePrefix('## ') },
+                          { id: 'fmt-h3', label: t(lang, 'Заголовок 3'), icon: Heading3, onSelect: () => applyLinePrefix('### ') },
+                          { id: 'fmt-quote', label: t(lang, 'Цитата'), icon: Quote, onSelect: () => applyLinePrefix('> ') },
+                          { id: 'fmt-list', label: t(lang, 'Список'), icon: List, onSelect: () => applyLinePrefix('- ') },
+                          { id: 'fmt-check', label: t(lang, 'Чекбокс'), icon: CheckSquare, onSelect: () => applyLinePrefix('- [ ] ') },
+                        ],
+                      },
+                      {
+                        id: 'ed-transform-sub',
+                        label: t(lang, 'Строки и текст'),
+                        icon: Wand2,
+                        submenu: [
+                          {
+                            id: 'tr-dup-line',
+                            label: t(lang, 'Дублировать строку'),
+                            shortcut: 'Ctrl+Shift+D',
+                            onSelect: () => {
+                              const res = duplicateSelectionOrLine(ta.value, s, en);
+                              replaceRange(0, ta.value.length, res.text, res.selectionStart, res.selectionEnd);
+                            },
+                          },
+                          {
+                            id: 'tr-del-line',
+                            label: t(lang, 'Удалить строку'),
+                            shortcut: 'Ctrl+Shift+K',
+                            onSelect: () => {
+                              const res = deleteCurrentLines(ta.value, s, en);
+                              replaceRange(0, ta.value.length, res.text, res.selectionStart, res.selectionEnd);
+                            },
+                          },
+                          {
+                            id: 'tr-scene-break',
+                            label: t(lang, 'Вставить разделитель сцены'),
+                            icon: Minus,
+                            onSelect: () => insertSceneBreak(),
+                          },
+                          {
+                            id: 'tr-split-scene',
+                            label: t(lang, 'Разделить документ в точке курсора'),
+                            icon: Scissors,
+                            disabled: s <= 0 || s >= val.length,
+                            onSelect: () => { splitNodeAtOffset(currentNode.id, s); },
+                          },
+                          { type: 'separator' },
+                          {
+                            id: 'tr-upper',
+                            label: t(lang, 'ВЕРХНИЙ РЕГИСТР'),
+                            disabled: !hasSel,
+                            onSelect: () => {
+                              const next = transformCase(sel, 'upper');
+                              replaceRange(s, en, next, s, s + next.length);
+                            },
+                          },
+                          {
+                            id: 'tr-lower',
+                            label: t(lang, 'нижний регистр'),
+                            disabled: !hasSel,
+                            onSelect: () => {
+                              const next = transformCase(sel, 'lower');
+                              replaceRange(s, en, next, s, s + next.length);
+                            },
+                          },
+                          {
+                            id: 'tr-typo',
+                            label: t(lang, 'Типографика («ёлочки», тире)'),
+                            onSelect: () => {
+                              const targetText = hasSel ? sel : ta.value;
+                              const fixed = smartTypograph(targetText, lang);
+                              if (hasSel) replaceRange(s, en, fixed, s, s + fixed.length);
+                              else replaceRange(0, ta.value.length, fixed, s, en);
+                            },
+                          },
+                        ],
+                      },
+                      { type: 'separator' },
+                      {
+                        id: 'ed-comment',
+                        label: t(lang, 'Добавить комментарий на полях'),
+                        icon: MessageSquarePlus,
+                        onSelect: () => setCommentDraft({ quote: sel.slice(0, 120), body: '' }),
+                      },
+                      {
+                        id: 'ed-find',
+                        label: t(lang, 'Найти и заменить'),
+                        icon: Search,
+                        shortcut: 'Ctrl+F',
+                        onSelect: () => {
+                          setFindOpen(true);
+                          if (hasSel && sel.length < 80 && !sel.includes('\n')) setFindText(sel);
+                          requestAnimationFrame(() => findInputRef.current?.focus());
+                        },
+                      },
+                      {
+                        id: 'ed-view-mode',
+                        label: t(lang, 'Режим просмотра'),
+                        icon: Eye,
+                        submenu: [
+                          { id: 'vm-edit', label: t(lang, 'Редактор'), checked: previewMode === 'edit', onSelect: () => { setPreviewMode('edit'); setPreviewOpen(false); } },
+                          { id: 'vm-split', label: t(lang, 'Сплит'), checked: previewMode === 'split', onSelect: () => { setPreviewMode('split'); setPreviewOpen(true); } },
+                          { id: 'vm-read', label: t(lang, 'Чтение'), checked: previewMode === 'read', onSelect: () => { setPreviewMode('read'); setPreviewOpen(true); } },
+                        ],
+                      },
+                      {
+                        id: 'ed-focus',
+                        label: focusMode ? t(lang, 'Выйти из режима фокуса') : t(lang, 'Режим фокуса'),
+                        shortcut: 'F11',
+                        onSelect: () => toggleFocusMode(),
+                      },
+                    ];
+                    contextMenuManager.openFromEvent(e, menuItems, {
+                      title: displayTitle(currentNode, lang),
+                      subtitle: hasSel ? `${countWords(sel)} ${t(lang, 'слов')}` : `${words} ${t(lang, 'слов')}`,
+                    });
+                  }}
                   onSelect={(e) => syncSelection(e.currentTarget)}
                   onMouseUp={(e) => syncSelection(e.currentTarget)}
                   onClick={(e) => {
@@ -1989,9 +2292,9 @@ export function Editor() {
                 onChange={(e) => setSplitDocId(e.target.value)}
                 className="input text-xs py-1 flex-1 min-w-0"
               >
-                {allDocs.map((d) => (
+                {allDocs.slice(0, 300).map((d) => (
                   <option key={d.id} value={d.id}>
-                    {displayTitle(d, lang)} ({countWords(d.content)})
+                    {displayTitle(d, lang)} ({nodeOwnWordCount(d)})
                   </option>
                 ))}
               </select>

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Minus, Square, Copy, X, Home, GraduationCap } from 'lucide-react';
+import { Minus, Square, Copy, X, Home, GraduationCap, Save, FolderOpen, Trash2 } from 'lucide-react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke } from '@tauri-apps/api/core';
 import { useStore } from '../store/useStore';
 import { sanitizeNodes } from '../utils/nodes';
 import { t } from '../i18n';
 import emblem from '../assets/emblem.png';
+import { contextMenuManager } from '../core/ContextMenuManager';
 
 export function TitleBar() {
   const lang = useStore((s) => s.language);
@@ -48,9 +49,13 @@ export function TitleBar() {
     if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
       for (const sess of st.openProjects) {
         if (sess.project.id !== st.currentProject?.id && sess.isDirty) {
-          await invoke('save_project', {
+          await invoke('save_project_fast', {
             project: { ...sess.project, binder: sanitizeNodes(sess.project.binder) },
-          }).catch(() => {});
+          }).catch(() =>
+            invoke('save_project', {
+              project: { ...sess.project, binder: sanitizeNodes(sess.project.binder) },
+            }),
+          ).catch(() => {});
         }
       }
     }
@@ -132,6 +137,61 @@ export function TitleBar() {
               <div
                 key={tab.id}
                 onDoubleClick={(e) => e.stopPropagation()}
+                onContextMenu={(e) => {
+                  contextMenuManager.openFromEvent(
+                    e,
+                    [
+                      {
+                        id: 'proj-tab-open',
+                        label: t(lang, 'Перейти к проекту'),
+                        icon: FolderOpen,
+                        onSelect: () => activateOpenProject(tab.id),
+                      },
+                      {
+                        id: 'proj-tab-save',
+                        label: t(lang, 'Сохранить проект'),
+                        icon: Save,
+                        shortcut: 'Ctrl+S',
+                        onSelect: () => {
+                          if (!tab.active) activateOpenProject(tab.id);
+                          void useStore.getState().saveProject();
+                        },
+                      },
+                      {
+                        id: 'proj-tab-home',
+                        label: t(lang, 'Главное меню'),
+                        icon: Home,
+                        onSelect: () => goToMainMenu(),
+                      },
+                      { type: 'separator' },
+                      {
+                        id: 'proj-tab-close',
+                        label: t(lang, 'Закрыть проект'),
+                        icon: X,
+                        danger: true,
+                        onSelect: () => { void closeOpenProject(tab.id); },
+                      },
+                      ...(tabs.length > 1
+                        ? [
+                            {
+                              id: 'proj-tab-close-others',
+                              label: t(lang, 'Закрыть остальные проекты'),
+                              icon: Trash2,
+                              danger: true,
+                              onSelect: () => {
+                                void (async () => {
+                                  for (const other of tabs) {
+                                    if (other.id !== tab.id) await closeOpenProject(other.id);
+                                  }
+                                })();
+                              },
+                            },
+                          ]
+                        : []),
+                    ],
+                    { title: tab.title },
+                  );
+                }}
                 className={`keth-fluid-btn group flex items-center gap-1.5 pl-2.5 pr-1 h-7 rounded-md text-xs transition-all max-w-[200px] shrink-0 border ${
                   tab.active
                     ? 'bg-paper-elevated dark:bg-dark-elevated text-ink dark:text-dark-text border-accent/40 dark:border-dark-accent/40 font-medium shadow-sm'

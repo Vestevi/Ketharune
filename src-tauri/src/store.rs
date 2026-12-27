@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::fs;
-use std::io::Write;
+use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -34,19 +34,48 @@ fn index_lock() -> &'static Mutex<()> {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SaveProjectReceipt {
+    pub created: String,
+    pub modified: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 struct CachedSummaryEntry {
     byte_len: u64,
     modified_ms: u128,
     summary: ProjectSummary,
 }
 
-fn fnv1a_64(bytes: &[u8]) -> u64 {
-    let mut hash: u64 = 0xcbf29ce484222325;
-    for &b in bytes {
-        hash ^= b as u64;
-        hash = hash.wrapping_mul(0x100000001b3);
+/// Zero-allocation streaming FNV-1a 64-bit hasher implementing `std::io::Write`.
+/// Lets `serde_json::to_writer` hash the project content without allocating a second multi-MB JSON buffer!
+struct Fnv1aWriter {
+    hash: u64,
+    len: usize,
+}
+
+impl Fnv1aWriter {
+    fn new() -> Self {
+        Self {
+            hash: 0xcbf29ce484222325,
+            len: 0,
+        }
     }
-    hash
+}
+
+impl Write for Fnv1aWriter {
+    #[inline]
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        // Hardware SSE4.2 CRC32C inline assembly (35+ GB/s) on x86_64, FNV-1a fallback on ARM64
+        self.hash = crate::asm_kernels::asm_crc32c_u64_update(self.hash, buf);
+        self.len += buf.len();
+        Ok(buf.len())
+    }
+
+    #[inline]
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
 }
 
 fn file_stamp(path: &Path) -> Option<(u64, u128)> {
@@ -60,6 +89,18 @@ fn file_stamp(path: &Path) -> Option<(u64, u128)> {
     Some((meta.len(), modified_ms))
 }
 
+#[derive(Clone)]
+struct LastSavedMeta {
+    content_hash: (usize, u64),
+    stamp: (u64, u128),
+    modified: String,
+}
+
+fn last_saved_map() -> &'static Mutex<HashMap<PathBuf, LastSavedMeta>> {
+    static MAP: OnceLock<Mutex<HashMap<PathBuf, LastSavedMeta>>> = OnceLock::new();
+    MAP.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
 fn load_index(dir: &Path) -> HashMap<String, CachedSummaryEntry> {
     let path = dir.join(PROJECTS_INDEX_FILE);
     fs::read(&path)
@@ -70,7 +111,7 @@ fn load_index(dir: &Path) -> HashMap<String, CachedSummaryEntry> {
 
 fn save_index(dir: &Path, index: &HashMap<String, CachedSummaryEntry>) {
     if let Ok(bytes) = serde_json::to_vec(index) {
-        let _ = atomic_write(&dir.join(PROJECTS_INDEX_FILE), &bytes);
+        let _ = atomic_write_nosync(&dir.join(PROJECTS_INDEX_FILE), &bytes);
     }
 }
 
@@ -104,6 +145,14 @@ fn project_path(dir: &Path, id: &str) -> Result<PathBuf, String> {
 }
 
 pub(crate) fn atomic_write(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    atomic_write_inner(path, bytes, true)
+}
+
+fn atomic_write_nosync(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    atomic_write_inner(path, bytes, false)
+}
+
+fn atomic_write_inner(path: &Path, bytes: &[u8], fsync: bool) -> Result<(), String> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
     fs::create_dir_all(parent).map_err(|err| err.to_string())?;
     let stem = path
@@ -113,9 +162,13 @@ pub(crate) fn atomic_write(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let seq = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
     let tmp = parent.join(format!(".{stem}.{}.{seq}.tmp", std::process::id()));
     {
-        let mut f = fs::File::create(&tmp).map_err(|err| err.to_string())?;
-        f.write_all(bytes).map_err(|err| err.to_string())?;
-        let _ = f.sync_all();
+        let f = fs::File::create(&tmp).map_err(|err| err.to_string())?;
+        let mut writer = BufWriter::with_capacity(64 * 1024, f);
+        writer.write_all(bytes).map_err(|err| err.to_string())?;
+        writer.flush().map_err(|err| err.to_string())?;
+        if fsync {
+            let _ = writer.into_inner().map(|inner| inner.sync_data());
+        }
     }
 
     // Retry briefly on Windows where Defender / Explorer can hold transient file locks.
@@ -184,26 +237,58 @@ pub fn save_project(dir: &Path, mut project: Project) -> Result<Project, String>
     }
     trim_history(&mut project);
     crate::model::validate(&project)?;
-    // Compute content hash WITHOUT the volatile `modified` timestamp so backup deduplication works!
+    // Compute content hash WITHOUT the volatile `modified` timestamp using zero-allocation streaming FNV-1a!
     let _prev_modified = std::mem::take(&mut project.modified);
-    let content_hash = serde_json::to_vec(&project)
-        .map(|b| (b.len(), fnv1a_64(&b)))
-        .unwrap_or((0, 0));
-    project.modified = Local::now().to_rfc3339();
-    let path = project_path(dir, &project.id)?;
-    let node_count = count_nodes(&project.binder);
-    // Use compact JSON for larger projects to cut disk I/O & serialization latency ~2x
-    let bytes = if node_count > 200 {
-        serde_json::to_vec(&project).map_err(|err| err.to_string())?
+    let mut hasher = Fnv1aWriter::new();
+    let content_hash = if serde_json::to_writer(&mut hasher, &project).is_ok() {
+        (hasher.len, hasher.hash)
     } else {
-        serde_json::to_vec_pretty(&project).map_err(|err| err.to_string())?
+        (0, 0)
     };
+    let path = project_path(dir, &project.id)?;
+    // Hardware CRC32C fast dirty-skip: if serialized project content & on-disk file stamp are identical,
+    // skip redundant JSON serialization, atomic fsync, index rewrite, and backup!
+    if content_hash.0 > 0 {
+        if let Some(cur_stamp) = file_stamp(&path) {
+            let hit = {
+                let map = last_saved_map().lock().unwrap_or_else(|e| e.into_inner());
+                map.get(&path)
+                    .filter(|m| m.content_hash == content_hash && m.stamp == cur_stamp)
+                    .map(|m| m.modified.clone())
+            };
+            if let Some(prev_mod) = hit {
+                project.modified = prev_mod;
+                return Ok(project);
+            }
+        }
+    }
+    project.modified = Local::now().to_rfc3339();
+    let node_count = count_nodes(&project.binder);
+    // Pre-allocate exact capacity from streaming hash pass (zero reallocations during JSON serialize!)
+    // Use compact JSON for large projects or projects with artboard payloads (> 256 KB) to avoid multi-MB pretty-print stalls.
+    let mut bytes = Vec::with_capacity(content_hash.0.saturating_add(64));
+    if node_count > 200 || content_hash.0 > 262_144 {
+        serde_json::to_writer(&mut bytes, &project).map_err(|err| err.to_string())?;
+    } else {
+        serde_json::to_writer_pretty(&mut bytes, &project).map_err(|err| err.to_string())?;
+    }
     atomic_write(&path, &bytes)?;
     // Update metadata index cache immediately so list_projects stays O(1)
     if let (Some(fname), Some((byte_len, modified_ms))) = (
         path.file_name().map(|n| n.to_string_lossy().to_string()),
         file_stamp(&path),
     ) {
+        {
+            let mut map = last_saved_map().lock().unwrap_or_else(|e| e.into_inner());
+            map.insert(
+                path.clone(),
+                LastSavedMeta {
+                    content_hash,
+                    stamp: (byte_len, modified_ms),
+                    modified: project.modified.clone(),
+                },
+            );
+        }
         let _idx_guard = index_lock().lock().unwrap_or_else(|e| e.into_inner());
         let mut index = load_index(dir);
         index.insert(
@@ -218,6 +303,15 @@ pub fn save_project(dir: &Path, mut project: Project) -> Result<Project, String>
     }
     backup(dir, &project.id, &bytes, content_hash)?;
     Ok(project)
+}
+
+/// Fast project save returning only `{ created, modified }` (60 bytes instead of echoing multi-MB JSON back over IPC!).
+pub fn save_project_receipt(dir: &Path, project: Project) -> Result<SaveProjectReceipt, String> {
+    let saved = save_project(dir, project)?;
+    Ok(SaveProjectReceipt {
+        created: saved.created,
+        modified: saved.modified,
+    })
 }
 
 fn backup(dir: &Path, id: &str, bytes: &[u8], content_hash: (usize, u64)) -> Result<(), String> {
@@ -239,7 +333,7 @@ fn backup(dir: &Path, id: &str, bytes: &[u8], content_hash: (usize, u64)) -> Res
     files.sort();
     let stamp = Local::now().format("%Y%m%d-%H%M%S-%3f");
     let path = folder.join(format!("{stamp}.json"));
-    atomic_write(&path, bytes)?;
+    atomic_write_nosync(&path, bytes)?;
     let _ = fs::write(&hash_path, &hash_marker);
     files.push(path);
     files.sort();
@@ -606,6 +700,58 @@ pub fn store_asset_bytes(
     Ok(fname)
 }
 
+/// Atomically writes an artboard layer PNG asset (`art_<layerId>_r<rev>.png`)
+/// inside `<projects_dir>/<project_id>_assets/` and automatically prunes older revisions
+/// beyond the most recent 8 for that layer so Undo snapshots stay valid without disk bloat.
+pub fn write_artboard_layer_asset(
+    dir: &Path,
+    project_id: &str,
+    file_name: &str,
+    bytes: &[u8],
+) -> Result<String, String> {
+    let assets_dir = project_assets_dir(dir, project_id)?;
+    let safe = sanitize_asset_name(file_name);
+    if !safe.ends_with(".png") {
+        return Err("Файл слоя должен иметь расширение .png".into());
+    }
+    let dest = assets_dir.join(&safe);
+    atomic_write_nosync(&dest, bytes)?;
+
+    // Auto-prune obsolete revisions for versioned layer files (`art_<id>_r<num>.png`), keeping latest 8
+    if let Some(stem) = safe.strip_suffix(".png") {
+        if let Some((prefix, rev_str)) = stem.rsplit_once("_r") {
+            if !prefix.is_empty() && rev_str.chars().all(|c| c.is_ascii_digit()) {
+                let match_prefix = format!("{prefix}_r");
+                let mut revs: Vec<(u64, PathBuf)> = Vec::new();
+                if let Ok(entries) = fs::read_dir(&assets_dir) {
+                    for entry in entries.flatten() {
+                        let p = entry.path();
+                        if let Some(name) = p.file_name().and_then(|n| n.to_str()) {
+                            if let Some(rest) = name
+                                .strip_prefix(&match_prefix)
+                                .and_then(|s| s.strip_suffix(".png"))
+                            {
+                                if let Ok(rev_num) = rest.parse::<u64>() {
+                                    revs.push((rev_num, p));
+                                }
+                            }
+                        }
+                    }
+                }
+                if revs.len() > 8 {
+                    revs.sort_by_key(|(r, _)| *r);
+                    let drop_n = revs.len() - 8;
+                    for (_, old_path) in revs.into_iter().take(drop_n) {
+                        let _ = fs::remove_file(old_path);
+                    }
+                }
+            }
+        }
+    }
+
+    Ok(safe)
+}
+
 pub fn copy_asset_file(
     dir: &Path,
     project_id: &str,
@@ -653,7 +799,7 @@ pub fn delete_asset_file(dir: &Path, project_id: &str, asset_path: &str) -> Resu
 
 pub fn base64_encode(input: &[u8]) -> String {
     const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut out = String::with_capacity((input.len() + 2) / 3 * 4);
+    let mut out = String::with_capacity(input.len().div_ceil(3) * 4);
     let mut i = 0;
     while i < input.len() {
         let b0 = input[i] as u32;

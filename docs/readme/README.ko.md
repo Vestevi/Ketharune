@@ -8,16 +8,15 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 모든 프로젝트, 설정 및 오디오 파일은 컴퓨터나 휴대폰에만 엄격하게 보관됩니다. 클라우드도, 구독도, 원격 측정도 없습니다.
 
-버전: **v0.2.0** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
+버전: **v0.2.5** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
 
-## v0.2.0 새로운 기능
+## v0.2.5 새로운 기능
 
-- **그래픽 아트보드 스튜디오** — 레이어, 혼합 모드, 브러시, 자르기, 필터, 14종 벡터 지도 스탬프, 12종 도서 장식 및 빠른 PNG / JPEG / WebP 내보내기 지원.
-- **무한 비주얼 캔버스 (`.canvas`)** — 카드, 그룹, 연결선을 부드럽게 배치하며 2D / 3D 지식 그래프와 자동 연동.
-- **연속성 및 스토리 캐논 검사기** — 외모(눈/머리색) 모순, 타임라인 오류, 이름 표기 불일치, 미등록 빈출 이름 원클릭 추가 및 **장별 등장 매트릭스** 오프라인 분석.
-- **타이포그래피 도서 장식 구분선** — 읽기 모드, `/ornament`·`/asterism` 슬래시 명령, 내보내기 미리보기에서 12종 오리지널 벡터 장식 렌더링.
-- **카드 전체 드래그 앤 드롭** — **코르크보드**와 **데이터베이스**에서 카드의 어느 부분을 잡아도 정밀하게 순서 변경 가능.
-- **정제된 Crystal Glass 및 안정적인 UI** — 5개 디자인 모두에서 호버 시 테두리가 튀는 현상을 제거하고 **커서 주변 빛 효과** 토글, 다크 진행률 시작 화면, 확장된 `Ctrl+K` 명령 팔레트 추가.
+- **앱 전체 테마 연동 우클릭 컨텍스트 메뉴** — 바인더, 편집기, 문서 탭, 그래픽 아트보드(캔버스·레이어), 무한 캔버스, 코르크보드, 개요, 데이터베이스, 마인드맵, 타임라인, 그래프, 인스펙터, 홈 화면까지 클릭한 요소에 딱 맞는 메뉴와 하위 메뉴를 모든 테마 및 **Crystal Glass** 스타일로 제공.
+- **멈춤 없는 그래픽 아트보드 스튜디오** — UI 스레드 밖의 바이너리 loopback DataPipe와 비동기 백그라운드 PNG 저장으로 4K 캔버스와 저사양 환경에서도 프리징을 완전히 제거.
+- **손 도구, 직관적 확대/축소 및 1:1 픽셀 정밀 브러시** — **손(`H`)**·**확대/축소(`Z`)** 도구, 커서 기준 마우스 휠 직접 줌(`5%–3200%`), 하단 줌 슬라이더 및 픽셀 격자를 추가하고 고배율 왜곡과 지연을 해결해 `1 px` 픽셀 브러시 정확도를 완성.
+- **Rust + x86_64 AVX2/SSE4.2 어셈블러 엔진 (24개 ASM 커널)** — 단일 패스 통합 컬러 매트릭스, Q16 수직 블러, 비네트, 변경 영역 스캐너, 2D/3D 그래프 물리, 무할당 검색, UTF-8 텍스트 지표, 하드웨어 CRC32C 비교 및 중복 저장 생략 적용.
+- **모듈형 OOP 코어 구조 및 26개 언어 완벽 동기화** — `src/core/` 기반 구조로 확장성과 안정성을 높였으며 모든 신규 메뉴와 도구를 26개 언어로 번역.
 
 ## 안에 무엇이 들어있나요?
 
@@ -60,15 +59,15 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 ## 설치
 
-사전 빌드된 `v0.2.0` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
+사전 빌드된 `v0.2.5` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
 
 ### 윈도우즈(10/11, x64)
 
 | 옵션 | 파일 | 메모 |
 |---|---|---|
 | 설치 프로그램(NSIS) | `Ketharune-setup.exe` | 언어 선택 및 기존 버전 감지 |
-| 설치 프로그램(MSI) | `Ketharune_0.2.0_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
-| 가지고 다닐 수 있는 | `Ketharune portable windows 0.2.0/Ketharune.exe` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
+| 설치 프로그램(MSI) | `Ketharune_0.2.5_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
+| 가지고 다닐 수 있는 | `Ketharune portable windows v0.2.5.zip` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
 
 ### 리눅스(x64)
 
@@ -76,21 +75,21 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android(8.0 이상, 서명된 릴리스 APK)
 
-- `ketharune-0.2.0-arm64-v8a.apk`(가장 최신 장치)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk`(x86 태블릿 및 에뮬레이터)
-- `ketharune-0.2.0-universal.apk`(범용 APK)
+- `ketharune-0.2.5-arm64-v8a.apk`(가장 최신 장치)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk`(x86 태블릿 및 에뮬레이터)
+- `ketharune-0.2.5-universal.apk`(범용 APK)
 
 ## 키보드 단축키
 

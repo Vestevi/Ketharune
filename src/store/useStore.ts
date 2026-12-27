@@ -18,6 +18,8 @@ import { LANGUAGES, t, trBackend, type Language } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { localizeTemplate } from '../templateLocalize';
 import { createTutorialDemoProject } from '../utils/tutorialDemo';
+import { waitForPendingArtboardFlushes } from '../utils/artboardEngine';
+import { appConfig, appEventBus, documentTreeManager } from '../core';
 
 export interface AiConnectionState {
   status: AiConnectionStatus;
@@ -47,54 +49,15 @@ type Theme = 'light' | 'dark' | 'sepia';
 type Font = 'serif' | 'sans' | 'mono' | (string & {});
 
 function firstDocument(nodes: Node[]): Node | null {
-  for (const n of nodes) {
-    if (n.kind === 'document') return n;
-    if (n.children.length) {
-      const hit = firstDocument(n.children);
-      if (hit) return hit;
-    }
-  }
-  return nodes[0] || null;
+  return documentTreeManager.firstDocument(nodes) ?? nodes[0] ?? null;
 }
 
 function updateNodeTree(nodes: Node[], nodeId: string, updates: Partial<Node>): Node[] {
-  let changed = false;
-  const next = nodes.map((node) => {
-    if (node.id === nodeId) {
-      changed = true;
-      const base = { ...node, ...updates };
-      if (node.title.startsWith('\u200B') && updates.title !== undefined) {
-        base.title = updates.title.startsWith('\u200B') ? updates.title.slice(1) : updates.title;
-      }
-      return base;
-    }
-    if (node.children.length > 0) {
-      const updatedChildren = updateNodeTree(node.children, nodeId, updates);
-      if (updatedChildren !== node.children) {
-        changed = true;
-        return { ...node, children: updatedChildren };
-      }
-    }
-    return node;
-  });
-  return changed ? next : nodes;
+  return documentTreeManager.updateById(nodes, nodeId, updates);
 }
 
 function extractNode(nodes: Node[], id: string): { list: Node[]; removed: Node | null } {
-  let removed: Node | null = null;
-  const list: Node[] = [];
-  for (const n of nodes) {
-    if (removed) { list.push(n); continue; }
-    if (n.id === id) { removed = n; continue; }
-    if (n.children.length) {
-      const r = extractNode(n.children, id);
-      if (r.removed) { removed = r.removed; list.push({ ...n, children: r.list }); }
-      else list.push(n);
-    } else {
-      list.push(n);
-    }
-  }
-  return { list, removed };
+  return documentTreeManager.extractById(nodes, id);
 }
 
 function swapInList(nodes: Node[], id: string, dir: -1 | 1): Node[] {
@@ -602,24 +565,14 @@ interface AppState extends Persisted {
 }
 
 function findNode(list: Node[], id: string): Node | null {
-  for (const n of list) {
-    if (n.id === id) return n;
-    const r = findNode(n.children, id);
-    if (r) return r;
-  }
-  return null;
+  return documentTreeManager.findById(list, id);
 }
 
 function containsId(list: Node[], id: string): boolean {
-  for (const n of list) {
-    if (n.id === id) return true;
-    if (n.children.length && containsId(n.children, id)) return true;
-  }
-  return false;
+  return documentTreeManager.containsId(list, id);
 }
 
-const isTauriRuntime = () =>
-  typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+const isTauriRuntime = () => appConfig.isTauriRuntime();
 
 export const useStore = create<AppState>((set, get) => {
   const persisted = loadPersisted();
@@ -1044,6 +997,7 @@ export const useStore = create<AppState>((set, get) => {
     }
 
     const runSave = async () => {
+      await waitForPendingArtboardFlushes();
       do {
         saveAgainRequested = false;
         const { currentProject, dirtyVersion } = get();
@@ -1052,7 +1006,8 @@ export const useStore = create<AppState>((set, get) => {
         set({ isSaving: true });
         try {
           const project: Project = { ...currentProject, binder: sanitizeNodes(currentProject.binder) };
-          const saved = await invoke<Project>('save_project', { project });
+          const saved = await invoke<{ created: string; modified: string }>('save_project_fast', { project })
+            .catch(() => invoke<Project>('save_project', { project }));
           const savedWords = projectWordCount(project.binder);
           set((s) => {
             const summaryEntry: ProjectSummary = {
@@ -1195,7 +1150,8 @@ export const useStore = create<AppState>((set, get) => {
       if (bg && bg.isDirty && isTauriRuntime()) {
         try {
           const sanitized: Project = { ...bg.project, binder: sanitizeNodes(bg.project.binder) };
-          await invoke<Project>('save_project', { project: sanitized });
+          await invoke('save_project_fast', { project: sanitized })
+            .catch(() => invoke<Project>('save_project', { project: sanitized }));
         } catch (error) {
           console.error('Failed to save background project before close:', error);
         }
@@ -1565,16 +1521,9 @@ export const useStore = create<AppState>((set, get) => {
   jumpTo: (nodeId: string, start: number, end: number) => {
     const { currentProject } = get();
     if (!currentProject) return;
-    const find = (list: Node[]): Node | undefined => {
-      for (const n of list) {
-        if (n.id === nodeId) return n;
-        const r = find(n.children);
-        if (r) return r;
-      }
-      return undefined;
-    };
-    const node = find(currentProject.binder);
+    const node = findNode(currentProject.binder, nodeId);
     set({ pendingJump: { nodeId, start, end }, view: 'editor', currentNode: node || get().currentNode });
+    appEventBus.emit('node:selected', { nodeId });
   },
 
   clearJump: () => set({ pendingJump: null }),

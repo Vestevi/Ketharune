@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/useStore';
 import type { Node, Status, Label } from '../../types';
 import {
@@ -17,6 +17,8 @@ import { Plus, LayoutGrid, Columns, Rows, Search, Copy, Eye, EyeOff } from 'luci
 import { ConfirmDeleteButton } from '../ConfirmDeleteButton';
 import { getNodeFileExt } from '../../utils/fileTypes';
 import { useCardDrag } from '../useCardDrag';
+import { contextMenuManager } from '../../core/ContextMenuManager';
+import { buildNodeContextMenu } from '../../utils/contextMenus';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -86,13 +88,14 @@ export function CorkboardView() {
   const [filter, setFilter] = useState<Status | 'All'>('All');
   const [labelFilter, setLabelFilter] = useState<Label | 'All'>('All');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [targetFolderId, setTargetFolderId] = useState<string>('');
   const [visibleLimit, setVisibleLimit] = useState(60);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setVisibleLimit(60);
-  }, [filter, labelFilter, query, boardMode, currentProject?.id]);
+  }, [filter, labelFilter, deferredQuery, boardMode, currentProject?.id]);
 
   const minW = corkCardSize === 'sm' ? 175 : corkCardSize === 'lg' ? 305 : 230;
   const gridStyle = corkColumns > 0
@@ -120,7 +123,7 @@ export function CorkboardView() {
   );
 
   const docs = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return allDocs.filter((d) => {
       if (filter !== 'All' && d.status !== filter) return false;
       if (labelFilter !== 'All' && d.label !== labelFilter) return false;
@@ -130,7 +133,7 @@ export function CorkboardView() {
       }
       return true;
     });
-  }, [allDocs, filter, labelFilter, query, lang]);
+  }, [allDocs, filter, labelFilter, deferredQuery, lang]);
 
   const swimlanes = useMemo(() => {
     if (!currentProject || boardMode !== 'swimlanes') return [] as Array<{ id: string; title: string; docs: Node[] }>;
@@ -141,7 +144,7 @@ export function CorkboardView() {
     for (const top of currentProject.binder) {
       if (top.kind === 'folder') {
         const childDocs = flattenDocuments(top.children).filter((d) => allowed.has(d.id));
-        if (childDocs.length > 0 || !query.trim()) {
+        if (childDocs.length > 0 || !deferredQuery.trim()) {
           lanes.push({ id: top.id, title: displayTitle(top, lang) || translate(lang, 'Без названия'), docs: childDocs });
         }
       } else if (allowed.has(top.id)) {
@@ -152,7 +155,7 @@ export function CorkboardView() {
       lanes.unshift({ id: '__root__', title: translate(lang, 'Корень рукописи'), docs: rootDocs });
     }
     return lanes;
-  }, [currentProject, boardMode, docs, query, lang]);
+  }, [currentProject, boardMode, docs, deferredQuery, lang]);
 
   // Quick lookup for live drop indicator label (#index + zone name)
   const cardIndexById = useMemo(() => {
@@ -315,6 +318,13 @@ export function CorkboardView() {
           if (shouldSuppressClick()) return;
           openInEditor(doc);
         }}
+        onContextMenu={(e) => {
+          contextMenuManager.openFromEvent(
+            e,
+            buildNodeContextMenu(doc, lang, { showMoveUpDown: true }),
+            { title: titleStr || translate(lang, 'Без названия') },
+          );
+        }}
         className={`relative card cursor-grab active:cursor-grabbing flex flex-col gap-2 transition-all hover:shadow-md border-t-4 select-none ${LABEL_TOP_BORDER[doc.label]} ${LABEL_TINT[doc.label]} ${
           isDragged
             ? 'opacity-30 scale-[0.98] border-dashed border-accent/60 dark:border-dark-accent/60'
@@ -448,7 +458,33 @@ export function CorkboardView() {
   const dropHint = getDropHintBadge();
 
   return (
-    <div data-tutorial="corkboard-view" className="h-full flex flex-col bg-paper dark:bg-dark-bg">
+    <div
+      data-tutorial="corkboard-view"
+      className="h-full flex flex-col bg-paper dark:bg-dark-bg"
+      onContextMenu={(e) => {
+        contextMenuManager.openFromEvent(
+          e,
+          [
+            { id: 'cb-new-scene', label: translate(lang, 'Новая сцена'), icon: Plus, onSelect: () => addScene() },
+            { type: 'separator' },
+            { id: 'cb-mode-grid', label: translate(lang, 'Сетка'), icon: LayoutGrid, checked: boardMode === 'grid', onSelect: () => setBoardMode('grid') },
+            { id: 'cb-mode-kanban', label: translate(lang, 'Канбан'), icon: Columns, checked: boardMode === 'kanban', onSelect: () => setBoardMode('kanban') },
+            { id: 'cb-mode-lanes', label: translate(lang, 'По главам'), icon: Rows, checked: boardMode === 'swimlanes', onSelect: () => setBoardMode('swimlanes') },
+            { type: 'separator' },
+            { id: 'cb-size-sm', label: `${translate(lang, 'Размер карточек')}: SM`, checked: corkCardSize === 'sm', onSelect: () => updateSettings({ corkCardSize: 'sm' }) },
+            { id: 'cb-size-md', label: `${translate(lang, 'Размер карточек')}: MD`, checked: corkCardSize === 'md', onSelect: () => updateSettings({ corkCardSize: 'md' }) },
+            { id: 'cb-size-lg', label: `${translate(lang, 'Размер карточек')}: LG`, checked: corkCardSize === 'lg', onSelect: () => updateSettings({ corkCardSize: 'lg' }) },
+            { type: 'separator' },
+            {
+              id: 'cb-reset-filters',
+              label: translate(lang, 'Сбросить фильтры'),
+              onSelect: () => { setQuery(''); setFilter('All'); setLabelFilter('All'); },
+            },
+          ],
+          { title: translate(lang, 'Карточки') },
+        );
+      }}
+    >
       {/* Toolbar */}
       <div className="p-3 border-b border-border-light dark:border-dark-border flex items-center gap-2 flex-wrap bg-paper-surface/60 dark:bg-dark-surface/60">
         {/* View mode toggle */}
@@ -603,7 +639,16 @@ export function CorkboardView() {
                   </button>
                 </div>
                 <div className="flex-1 overflow-y-auto custom-scrollbar p-2.5 space-y-2.5">
-                  {colDocs.map((doc, idx) => renderCard(doc, idx, zoneId, true))}
+                  {colDocs.slice(0, Math.max(20, Math.floor(visibleLimit * 0.4))).map((doc, idx) => renderCard(doc, idx, zoneId, true))}
+                  {colDocs.length > Math.max(20, Math.floor(visibleLimit * 0.4)) && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit((v) => v + 60)}
+                      className="w-full py-1.5 rounded-lg text-[11px] bg-paper-elevated dark:bg-dark-elevated hover:bg-accent/15 text-ink-secondary hover:text-accent transition-colors"
+                    >
+                      {translate(lang, 'Показать ещё')} ({colDocs.length - Math.max(20, Math.floor(visibleLimit * 0.4))})
+                    </button>
+                  )}
                   {colDocs.length === 0 && (
                     <div className={`text-center py-8 text-xs rounded-lg border border-dashed transition-colors ${
                       isZoneHover
@@ -658,8 +703,19 @@ export function CorkboardView() {
                     {isZoneHover ? translate(lang, 'Перетащите карточку сюда') : translate(lang, 'В этой главе пока нет сцен.')}
                   </div>
                 ) : (
-                  <div className="grid gap-4" style={gridStyle}>
-                    {lane.docs.map((doc, idx) => renderCard(doc, idx, zoneId))}
+                  <div className="space-y-2">
+                    <div className="grid gap-4" style={gridStyle}>
+                      {lane.docs.slice(0, visibleLimit).map((doc, idx) => renderCard(doc, idx, zoneId))}
+                    </div>
+                    {lane.docs.length > visibleLimit && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit((v) => v + 60)}
+                        className="btn btn-secondary text-xs"
+                      >
+                        {translate(lang, 'Показать ещё')} ({lane.docs.length - visibleLimit})
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

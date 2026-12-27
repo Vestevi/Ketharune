@@ -33,6 +33,7 @@ import { useStore } from '../store/useStore';
 import { displayTitle, flattenWithPath, type DocEntry } from '../utils/nodes';
 import { normalizeTitle } from '../utils/graph';
 import { displayFileName, getNodeFileExt } from '../utils/fileTypes';
+import { contextMenuManager, copyTextToClipboard } from '../core/ContextMenuManager';
 import { renderMarkdownBlocks, type InlineToken, type MarkdownBlock } from '../utils/markdown';
 import { handleTextareaProShortcut } from '../utils/textHotkeys';
 import {
@@ -965,6 +966,43 @@ export function CanvasEditor({ node }: Props) {
       ref={containerRef}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onContextMenu={(e) => {
+        const wp = screenToWorld(e.clientX, e.clientY);
+        contextMenuManager.openFromEvent(
+          e,
+          [
+            {
+              id: 'cv-add-text',
+              label: t(lang, 'Добавить заметку сюда'),
+              icon: StickyNote,
+              onSelect: () => { spawnAtPoint({ type: 'text', text: '', width: 260, height: 150 }, wp.x, wp.y); },
+            },
+            {
+              id: 'cv-add-file',
+              label: t(lang, 'Добавить файл из проекта'),
+              icon: FileText,
+              onSelect: () => { setFilePickerOpen(true); },
+            },
+            {
+              id: 'cv-add-group',
+              label: t(lang, 'Добавить группу сюда'),
+              icon: BoxSelect,
+              onSelect: () => { spawnAtPoint({ type: 'group', label: t(lang, 'Группа'), width: 420, height: 300 }, wp.x, wp.y); },
+            },
+            {
+              id: 'cv-add-link',
+              label: t(lang, 'Добавить веб-ссылку сюда'),
+              icon: Link2,
+              onSelect: () => { spawnAtPoint({ type: 'link', url: 'https://', width: 320, height: 160 }, wp.x, wp.y); },
+            },
+            { type: 'separator' },
+            { id: 'cv-fit', label: t(lang, 'Поместить всё в экран'), icon: Maximize2, onSelect: () => fitView() },
+            { id: 'cv-grid', label: t(lang, 'Сетка'), icon: Grid, checked: showGrid, onSelect: () => setShowGrid((v) => !v) },
+            { id: 'cv-arrange', label: t(lang, 'Упорядочить карточки'), icon: LayoutGrid, onSelect: () => autoArrange() },
+          ],
+          { title: displayTitle(node, lang) || t(lang, 'Бесконечный холст') },
+        );
+      }}
       onPointerDown={(e) => {
         if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasBg === 'true') {
           setEditingId(null);
@@ -1278,6 +1316,87 @@ export function CanvasEditor({ node }: Props) {
                 } else if (cn.type === 'file' && linked) {
                   setEditingId(cn.id);
                 }
+              }}
+              onContextMenu={(e) => {
+                setSelectedIds(new Set([cn.id]));
+                contextMenuManager.openFromEvent(
+                  e,
+                  [
+                    {
+                      id: 'cvn-edit',
+                      label: t(lang, 'Редактировать'),
+                      icon: Pencil,
+                      onSelect: () => setEditingId(cn.id),
+                    },
+                    ...(cn.type === 'file' && linked
+                      ? [
+                          {
+                            id: 'cvn-open-file',
+                            label: t(lang, 'Открыть документ'),
+                            icon: ExternalLink,
+                            onSelect: () => {
+                              useStore.getState().selectNode(linked);
+                              useStore.getState().setView('editor');
+                            },
+                          },
+                        ]
+                      : []),
+                    {
+                      id: 'cvn-dup',
+                      label: t(lang, 'Дублировать'),
+                      icon: Copy,
+                      onSelect: () => {
+                        const copy: CanvasNode = {
+                          ...cn,
+                          id: makeCanvasId(),
+                          x: snap(cn.x + 32),
+                          y: snap(cn.y + 32),
+                        };
+                        commitDoc({ ...docRef.current, nodes: [...docRef.current.nodes, copy] });
+                        setSelectedIds(new Set([copy.id]));
+                      },
+                    },
+                    {
+                      id: 'cvn-color-sub',
+                      label: t(lang, 'Цвет карточки'),
+                      submenu: [
+                        { id: 'cvc-none', label: t(lang, 'По умолчанию'), colorDot: '#71717a', checked: !cn.color, onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: undefined } : x)) }) },
+                        { id: 'cvc-1', label: t(lang, 'Красный'), colorDot: '#ef4444', checked: cn.color === '1', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '1' } : x)) }) },
+                        { id: 'cvc-2', label: t(lang, 'Оранжевый'), colorDot: '#f97316', checked: cn.color === '2', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '2' } : x)) }) },
+                        { id: 'cvc-3', label: t(lang, 'Золотой'), colorDot: '#eab308', checked: cn.color === '3', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '3' } : x)) }) },
+                        { id: 'cvc-4', label: t(lang, 'Зелёный'), colorDot: '#22c55e', checked: cn.color === '4', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '4' } : x)) }) },
+                        { id: 'cvc-5', label: t(lang, 'Синий'), colorDot: '#06b6d4', checked: cn.color === '5', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '5' } : x)) }) },
+                        { id: 'cvc-6', label: t(lang, 'Фиолетовый'), colorDot: '#a855f7', checked: cn.color === '6', onSelect: () => commitDoc({ ...docRef.current, nodes: docRef.current.nodes.map((x) => (x.id === cn.id ? { ...x, color: '6' } : x)) }) },
+                      ],
+                    },
+                    ...(cn.type === 'text' && cn.text
+                      ? [
+                          {
+                            id: 'cvn-copy-text',
+                            label: t(lang, 'Копировать текст'),
+                            icon: Copy,
+                            onSelect: () => { void copyTextToClipboard(cn.text); },
+                          },
+                        ]
+                      : []),
+                    { type: 'separator' },
+                    {
+                      id: 'cvn-delete',
+                      label: t(lang, 'Удалить карточку'),
+                      icon: Trash2,
+                      danger: true,
+                      onSelect: () => {
+                        commitDoc({
+                          ...docRef.current,
+                          nodes: docRef.current.nodes.filter((x) => x.id !== cn.id),
+                          edges: docRef.current.edges.filter((ed) => ed.fromNode !== cn.id && ed.toNode !== cn.id),
+                        });
+                        setSelectedIds(new Set());
+                      },
+                    },
+                  ],
+                  { title: cn.type === 'group' ? (cn.label || t(lang, 'Группа')) : cn.type === 'file' ? cn.file : t(lang, 'Карточка холста') },
+                );
               }}
               style={{
                 left: 0,

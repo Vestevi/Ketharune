@@ -6,6 +6,7 @@ import type { Node, Project } from '../types';
 import { flattenDocuments, displayTitle } from '../utils/nodes';
 import { t, trBackend } from '../i18n';
 import { showAlert, showConfirm } from '../utils/dialog';
+import { rustBridge } from '../core/RustBridge';
 
 interface SearchPanelProps {
   onClose: () => void;
@@ -106,67 +107,134 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
         setRegexError(null);
       }
 
-      const needle = caseSensitive ? q : q.toLowerCase();
-      const mapped: SearchResult[] = [];
-      const MAX_RESULTS = 200;
+      const runLocalJsSearch = () => {
+        const needle = caseSensitive ? q : q.toLowerCase();
+        const mapped: SearchResult[] = [];
+        const MAX_RESULTS = 200;
 
-      for (let i = 0; i < docs.length && mapped.length < MAX_RESULTS; i++) {
-        const node = docs[i];
-        const fields: Array<{ name: HitDetail['field']; text: string }> = [];
-        if (searchContent) fields.push({ name: 'content', text: node.content });
-        if (searchTitles) fields.push({ name: 'title', text: displayTitle(node, lang) });
-        if (searchSynopses) fields.push({ name: 'synopsis', text: node.synopsis });
-        if (searchNotes) fields.push({ name: 'notes', text: node.notes });
+        for (let i = 0; i < docs.length && mapped.length < MAX_RESULTS; i++) {
+          const node = docs[i];
+          const fields: Array<{ name: HitDetail['field']; text: string }> = [];
+          if (searchContent && node.mediaKind !== 'artboard') fields.push({ name: 'content', text: node.content });
+          if (searchTitles) fields.push({ name: 'title', text: displayTitle(node, lang) });
+          if (searchSynopses) fields.push({ name: 'synopsis', text: node.synopsis });
+          if (searchNotes) fields.push({ name: 'notes', text: node.notes });
 
-        let total = 0;
-        const hits: HitDetail[] = [];
+          let total = 0;
+          const hits: HitDetail[] = [];
 
-        const pushHit = (field: HitDetail['field'], hay: string, index: number, len: number) => {
-          if (hits.length < 15) {
-            const s0 = Math.max(0, index - 30);
-            const s1 = Math.min(hay.length, index + len + 45);
-            hits.push({
-              field,
-              position: field === 'content' ? index : 0,
-              length: field === 'content' ? len : 0,
-              before: (s0 > 0 ? '…' : '') + hay.slice(s0, index).replace(/\s+/g, ' '),
-              match: hay.slice(index, index + len),
-              after: hay.slice(index + len, s1).replace(/\s+/g, ' ') + (s1 < hay.length ? '…' : ''),
-            });
-          }
-        };
-
-        for (let f = 0; f < fields.length; f++) {
-          const { name, text: hay } = fields[f];
-          if (!hay) continue;
-          if (re) {
-            re.lastIndex = 0;
-            let m: RegExpExecArray | null;
-            while ((m = re.exec(hay))) {
-              if (m[0].length === 0) { re.lastIndex++; continue; }
-              pushHit(name, hay, m.index, m[0].length);
-              total++;
-              if (total >= 500) break;
+          const pushHit = (field: HitDetail['field'], hay: string, index: number, len: number) => {
+            if (hits.length < 15) {
+              const s0 = Math.max(0, index - 30);
+              const s1 = Math.min(hay.length, index + len + 45);
+              hits.push({
+                field,
+                position: field === 'content' ? index : 0,
+                length: field === 'content' ? len : 0,
+                before: (s0 > 0 ? '…' : '') + hay.slice(s0, index).replace(/\s+/g, ' '),
+                match: hay.slice(index, index + len),
+                after: hay.slice(index + len, s1).replace(/\s+/g, ' ') + (s1 < hay.length ? '…' : ''),
+              });
             }
-          } else {
-            const cmp = caseSensitive ? hay : hay.toLowerCase();
-            let pos = 0;
-            while (pos <= cmp.length - needle.length) {
-              const idx = cmp.indexOf(needle, pos);
-              if (idx < 0) break;
-              pushHit(name, hay, idx, needle.length);
-              total++;
-              pos = idx + Math.max(1, needle.length);
-              if (total >= 500) break;
+          };
+
+          for (let f = 0; f < fields.length; f++) {
+            const { name, text: hay } = fields[f];
+            if (!hay) continue;
+            if (re) {
+              re.lastIndex = 0;
+              let m: RegExpExecArray | null;
+              while ((m = re.exec(hay))) {
+                if (m[0].length === 0) { re.lastIndex++; continue; }
+                pushHit(name, hay, m.index, m[0].length);
+                total++;
+                if (total >= 500) break;
+              }
+            } else {
+              const cmp = caseSensitive ? hay : hay.toLowerCase();
+              let pos = 0;
+              while (pos <= cmp.length - needle.length) {
+                const idx = cmp.indexOf(needle, pos);
+                if (idx < 0) break;
+                pushHit(name, hay, idx, needle.length);
+                total++;
+                pos = idx + Math.max(1, needle.length);
+                if (total >= 500) break;
+              }
             }
           }
+          if (total > 0) mapped.push({ node, matches: total, hits });
         }
-        if (total > 0) mapped.push({ node, matches: total, hits });
+        if (!cancelled) {
+          setResults(mapped);
+          setSelectedIdx(0);
+        }
+      };
+
+      // Fast native multi-core Rust + AVX2 ASM search on Tauri desktop!
+      if (rustBridge.isAvailable()) {
+        type NativeMatch = { field: string; snippet: string; position: number; length: number };
+        type NativeHit = { nodeId: string; nodeTitle: string; matches: NativeMatch[]; score: number };
+        const byId = new Map<string, Node>();
+        for (let i = 0; i < docs.length; i++) byId.set(docs[i].id, docs[i]);
+
+        void rustBridge
+          .searchProjectNative<NativeHit[]>(currentProject, {
+            text: q,
+            caseSensitive,
+            wholeWord,
+            regex,
+            searchContent,
+            searchTitles,
+            searchNotes,
+            searchSynopses,
+            searchComments: false,
+          })
+          .then((nativeHits) => {
+            if (cancelled) return;
+            if (!nativeHits) {
+              runLocalJsSearch();
+              return;
+            }
+            const mapped: SearchResult[] = [];
+            for (let i = 0; i < nativeHits.length && mapped.length < 200; i++) {
+              const nh = nativeHits[i];
+              const node = byId.get(nh.nodeId);
+              if (!node) continue;
+              const hits: HitDetail[] = nh.matches.slice(0, 15).map((m) => {
+                const field = (m.field === 'title' || m.field === 'synopsis' || m.field === 'notes'
+                  ? m.field
+                  : 'content') as HitDetail['field'];
+                const hay =
+                  field === 'content'
+                    ? node.content
+                    : field === 'title'
+                      ? displayTitle(node, lang)
+                      : field === 'synopsis'
+                        ? node.synopsis
+                        : node.notes;
+                const idx = Math.max(0, Math.min(hay.length, m.position));
+                const len = Math.max(0, Math.min(hay.length - idx, m.length));
+                const s0 = Math.max(0, idx - 30);
+                const s1 = Math.min(hay.length, idx + len + 45);
+                return {
+                  field,
+                  position: field === 'content' ? idx : 0,
+                  length: field === 'content' ? len : 0,
+                  before: (s0 > 0 ? '…' : '') + hay.slice(s0, idx).replace(/\s+/g, ' '),
+                  match: hay.slice(idx, idx + len) || m.snippet,
+                  after: hay.slice(idx + len, s1).replace(/\s+/g, ' ') + (s1 < hay.length ? '…' : ''),
+                };
+              });
+              mapped.push({ node, matches: nh.matches.length, hits });
+            }
+            setResults(mapped);
+            setSelectedIdx(0);
+          });
+        return;
       }
-      if (!cancelled) {
-        setResults(mapped);
-        setSelectedIdx(0);
-      }
+
+      runLocalJsSearch();
     }, 120);
     return () => { cancelled = true; clearTimeout(timer); };
   }, [query, currentProject, caseSensitive, regex, wholeWord, searchContent, searchTitles, searchSynopses, searchNotes, lang]);

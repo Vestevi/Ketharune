@@ -85,7 +85,7 @@ export function ExportDialog({ onClose, project, node }: ExportDialogProps) {
   const [exporting, setExporting] = useState(false);
 
   const includedDocs = useMemo(
-    () => (target ? flattenDocuments(target.binder).filter((d) => d.include !== false) : []),
+    () => (target ? flattenDocuments(target.binder).filter((d) => d.include !== false && d.mediaKind !== 'artboard') : []),
     [target],
   );
   const totalWords = useMemo(() => includedDocs.reduce((s, d) => s + countWords(d.content), 0), [includedDocs]);

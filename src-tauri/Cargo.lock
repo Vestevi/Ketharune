@@ -1976,9 +1976,11 @@ dependencies = [
 
 [[package]]
 name = "ketharune"
-version = "0.2.0"
+version = "0.2.5"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
+ "png",
  "printpdf",
  "regex",
  "reqwest 0.12.28",
@@ -1989,6 +1991,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-dialog",
  "zip",
+ "zstd",
 ]
 
 [[package]]

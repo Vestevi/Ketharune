@@ -251,7 +251,16 @@ export async function checkGrammar(
   language = 'ru-RU',
   options: ProofreadingOptions = {},
 ): Promise<GrammarIssue[]> {
-  if (!text.trim()) return [];
+  if (!text || !text.trim()) return [];
+  // Hard safety guard: never run morphological spellcheck on base64 image payloads, artboard JSON,
+  // or excessively large non-prose blobs that would stall the JS thread.
+  if (
+    text.length > 150_000 ||
+    text.includes('data:image/') ||
+    (text.charCodeAt(0) === 123 && text.includes('"layers"') && text.includes('"dataUrl"'))
+  ) {
+    return [];
+  }
   const profile = options.profile ?? 'standard';
   const utf8Offsets = buildUtf8OffsetTable(text);
 

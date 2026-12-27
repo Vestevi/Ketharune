@@ -8,16 +8,15 @@ Ketharune este un spațiu de lucru desktop și mobil pentru scriitori, scenariș
 
 Toate proiectele, setările și fișierele audio rămân strict pe computer sau pe telefon. Fără cloud, fără abonamente și fără telemetrie.
 
-Versiune: **v0.2.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
+Versiune: **v0.2.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
 
-## Noutăți în v0.2.0
+## Noutăți în v0.2.5
 
-- **Studio pânză grafică (Artboard)** — creează coperte, schițe și hărți cu straturi, moduri de amestecare, pensule, decupare, filtre, 14 ștampile vectoriale cartografice, 12 ornamente editoriale și export rapid PNG / JPEG / WebP.
-- **Pânză vizuală infinită (`.canvas`)** — aranjează fluid carduri, grupuri și conexiuni sincronizate automat cu Graful 2D / 3D.
-- **Verificator de continuitate și canon** — detectează offline contradicții de aspect, anomalii cronologice, variante de scriere a numelor, nume frecvente necatalogate și **Matricea prezenței pe capitole**.
-- **Ornamente tipografice de carte** — 12 separatoare vectoriale originale afișate în modul Citire, comenzile `/ornament` și `/asterism` și previzualizarea exportului.
-- **Tragere de pe întreaga suprafață a cardului** — reordonează cardurile de oriunde din **Tablou** și **Bază de date** cu indicatori clari de poziție.
-- **Crystal Glass rafinat și UI calm** — eliminate contururile săltărețe la hover în toate cele 5 designuri, comutator nou pentru **Strălucirea cursorului**, pornire întunecată cu bară de progres și paletă `Ctrl+K` extinsă.
+- **Meniuri contextuale tematice (clic dreapta) în toată aplicația** — acțiuni și submeniuri dedicate în Manuscris, Editor, File, Studio grafic (pânză și straturi), Pânză infinită, Tablou, Structură, Bază de date, Hartă mentală, Cronologie, Graf, Inspector și Ecran principal, adaptate fiecărei teme și **Crystal Glass**.
+- **Studio grafic fără blocaje** — înghețările WebView2 au fost eliminate complet chiar și pe pânze 4K și sisteme cu RAM redus, printr-un canal binar loopback în afara firului UI și salvare PNG asincronă.
+- **Instrument Mână, zoom intuitiv și pensulă exactă 1:1 la pixel** — instrumente **Mână (`H`)** și **Lupă (`Z`)**, zoom direct cu rotița mouse-ului centrat pe cursor (`5%–3200%`), glisor de zoom + grilă de pixeli și desen exact `1 px` fără întârziere.
+- **Motor Rust + Assembler x86_64 AVX2/SSE4.2 (24 nuclee ASM)** — matrice de culoare fuzionată într-o singură trecere, estompare verticală Q16, vignetă, scaner de zonă modificată, fizică graf 2D/3D, căutare fără alocări, metrici UTF-8 și CRC32C hardware.
+- **Nucleu OOP modular și traducere completă în 26 de limbi** — arhitectură `src/core/` restructurată pentru stabilitate și dezvoltare rapidă, cu toate meniurile noi traduse în cele 26 de limbi.
 
 ## Ce este înăuntru
 
@@ -60,15 +59,15 @@ Interfața, mesajele backend, șabloanele și Academia de Scriere sunt traduse �
 
 ## Instalare
 
-Binarele `v0.2.0` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Binarele `v0.2.5` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opţiune | Fişier | Note |
 |---|---|---|
 | Instalator (NSIS) | `Ketharune-setup.exe` | Selectarea limbii și detectarea versiunii existente |
-| Instalator (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Pachetul standard Windows Installer |
-| Portabil | `Ketharune portable windows 0.2.0/Ketharune.exe` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
+| Instalator (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Pachetul standard Windows Installer |
+| Portabil | `Ketharune portable windows v0.2.5.zip` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ Pachetele sunt construite de [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, versiuni APK-uri semnate)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (cele mai moderne dispozitive)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablete x86 și emulatori)
-- `ketharune-0.2.0-universal.apk` (APK universal)
+- `ketharune-0.2.5-arm64-v8a.apk` (cele mai moderne dispozitive)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablete x86 și emulatori)
+- `ketharune-0.2.5-universal.apk` (APK universal)
 
 ## Comenzi rapide de la tastatură
 

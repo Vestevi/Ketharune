@@ -16,8 +16,9 @@ import { buildGraph, localGraph, localDepths, neighbors, detectCommunities, shor
 import type { GNode, GEdge, GraphModel, LayoutKind, GraphLayoutMeta, NodeStructuralRole } from '../../utils/graph';
 import { stepForceSimulation } from '../../utils/quadtree';
 import { SpatialHashGrid } from '../../utils/graphSpatial';
-import { createGraphPhysicsWorker } from '../../utils/graphWorker';
+import { createGraphPhysicsWorker, createNativeRustGraphPhysics } from '../../utils/graphWorker';
 import type { GraphPhysicsHandle } from '../../utils/graphWorker';
+import { rustBridge } from '../../core/RustBridge';
 import {
   computeLayout3D,
   computePlanetLayout3D,
@@ -1000,29 +1001,107 @@ export function GraphView() {
     if (!running3D && !shouldSpin) return;
     let raf = 0;
     let iter = 0;
+    let cancelled = false;
+    let native3DInFlight = false;
+    const useNative3D = rustBridge.isAvailable();
+
     const step = () => {
+      if (cancelled) return;
       let needsDraw = false;
       if (running3D && layout3D === 'force3d') {
         const m = modelRef.current;
         if (m.nodes.length > 0 && alpha3DRef.current > 0.02 && iter < 320) {
-          iter++;
-          const fixedIds = new Set(pinnedRef.current);
-          for (const k of Object.keys(userMoved3DRef.current)) fixedIds.add(k);
-          stepForce3D(
-            m.nodes.map((n) => n.id),
-            m.edges,
-            pos3DRef.current,
-            {
-              repulsion: physicsRef.current.repulsion,
-              linkLength: physicsRef.current.link,
-              gravity: physicsRef.current.gravity,
-              dragId: drag3DRef.current?.id,
-              pinnedIds: fixedIds,
-              alpha: alpha3DRef.current,
-            },
-          );
-          alpha3DRef.current *= 0.985;
-          needsDraw = true;
+          if (useNative3D && m.nodes.length >= 24) {
+            if (!native3DInFlight) {
+              native3DInFlight = true;
+              const n = m.nodes.length;
+              const nodeIds = m.nodes.map((nd) => nd.id);
+              const idxById = new Map<string, number>();
+              const xs = new Float32Array(n);
+              const ys = new Float32Array(n);
+              const zs = new Float32Array(n);
+              const fixedArr = new Uint8Array(n);
+              const dragId = drag3DRef.current?.id;
+              for (let i = 0; i < n; i++) {
+                const id = nodeIds[i];
+                idxById.set(id, i);
+                const p = pos3DRef.current[id];
+                xs[i] = p && Number.isFinite(p.x) ? p.x : 0;
+                ys[i] = p && Number.isFinite(p.y) ? p.y : 0;
+                zs[i] = p && Number.isFinite(p.z) ? p.z : 0;
+                if (dragId === id || pinnedRef.current.has(id) || userMoved3DRef.current[id]) {
+                  fixedArr[i] = 1;
+                }
+              }
+              const edgeSrc = new Int32Array(m.edges.length);
+              const edgeDst = new Int32Array(m.edges.length);
+              let ec = 0;
+              for (let i = 0; i < m.edges.length; i++) {
+                const si = idxById.get(m.edges[i].source);
+                const ti = idxById.get(m.edges[i].target);
+                if (si !== undefined && ti !== undefined && si !== ti) {
+                  edgeSrc[ec] = si;
+                  edgeDst[ec] = ti;
+                  ec++;
+                }
+              }
+              void rustBridge
+                .stepGraphForce3DBin({
+                  xs,
+                  ys,
+                  zs,
+                  edgeSrc: edgeSrc.subarray(0, ec),
+                  edgeDst: edgeDst.subarray(0, ec),
+                  fixed: fixedArr,
+                  repulsion: physicsRef.current.repulsion,
+                  linkLength: physicsRef.current.link,
+                  gravity: physicsRef.current.gravity,
+                  alpha: alpha3DRef.current,
+                  steps: 2,
+                })
+                .then((res) => {
+                  native3DInFlight = false;
+                  if (cancelled) return;
+                  if (res) {
+                    const activeDrag = drag3DRef.current?.id;
+                    for (let i = 0; i < nodeIds.length && i < res.xs.length; i++) {
+                      const id = nodeIds[i];
+                      if (id === activeDrag) continue;
+                      const cur = pos3DRef.current[id];
+                      if (cur) {
+                        cur.x = res.xs[i];
+                        cur.y = res.ys[i];
+                        cur.z = res.zs[i];
+                      } else {
+                        pos3DRef.current[id] = { x: res.xs[i], y: res.ys[i], z: res.zs[i] };
+                      }
+                    }
+                    alpha3DRef.current = res.alpha;
+                    iter += 2;
+                    drawCanvasRef.current();
+                  }
+                });
+            }
+          } else {
+            iter++;
+            const fixedIds = new Set(pinnedRef.current);
+            for (const k of Object.keys(userMoved3DRef.current)) fixedIds.add(k);
+            stepForce3D(
+              m.nodes.map((n) => n.id),
+              m.edges,
+              pos3DRef.current,
+              {
+                repulsion: physicsRef.current.repulsion,
+                linkLength: physicsRef.current.link,
+                gravity: physicsRef.current.gravity,
+                dragId: drag3DRef.current?.id,
+                pinnedIds: fixedIds,
+                alpha: alpha3DRef.current,
+              },
+            );
+            alpha3DRef.current *= 0.985;
+            needsDraw = true;
+          }
         } else {
           setRunning3D(false);
           persist3DNow(layout3D, planetConfig, camera3DRef.current);
@@ -1039,7 +1118,10 @@ export function GraphView() {
       if (running3D || shouldSpin) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
   }, [dimMode, running3D, layout3D, planetConfig, planetarySystem.autoRotate, persist3DNow]);
 
   // Compute initial layout or frame imported node positions cleanly
@@ -1272,7 +1354,7 @@ export function GraphView() {
     const targetFps = Math.max(10, Math.min(60, Math.round(45 * (cpuLimitRef.current / 100))));
 
     if (!workerRef.current) {
-      workerRef.current = createGraphPhysicsWorker((outXs, outYs, nextAlpha, done) => {
+      const onFrame = (outXs: Float32Array, outYs: Float32Array, nextAlpha: number, done: boolean) => {
         const ids = workerNodeIdsRef.current;
         const count = Math.min(ids.length, outXs.length);
         const map = posRef.current;
@@ -1299,7 +1381,9 @@ export function GraphView() {
           });
         }
         if (done) setRunning(false);
-      });
+      };
+      workerRef.current =
+        createNativeRustGraphPhysics(onFrame) ?? createGraphPhysicsWorker(onFrame);
     }
 
     if (workerRef.current) {
@@ -1492,7 +1576,7 @@ export function GraphView() {
     if (indexedBinderRef.current === binder) return;
     if (!searchIdxRef.current) searchIdxRef.current = buildSearchIndex([]);
     const docs: Array<{ id: string; title: string; content: string; tags: string[] }> = [];
-    const walk = (list: Node[]) => { for (const d of list) { if (d.kind === 'document') docs.push({ id: d.id, title: d.title, content: d.content, tags: d.tags || [] }); if (d.children.length) walk(d.children); } };
+    const walk = (list: Node[]) => { for (const d of list) { if (d.kind === 'document') docs.push({ id: d.id, title: d.title, content: d.mediaKind === 'artboard' ? '' : d.content, tags: d.tags || [] }); if (d.children.length) walk(d.children); } };
     walk(binder);
     updateSearchIndex(searchIdxRef.current, docs);
     indexedBinderRef.current = binder;
@@ -4873,7 +4957,8 @@ export function GraphView() {
           const n = model.byId.get(menu.id);
           if (!n) return null;
           return (
-            <div className="fixed z-50 w-56 rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl p-1 text-xs" onPointerDown={(e) => e.stopPropagation()} style={{ left: Math.min(menu.x, window.innerWidth - 236), top: Math.min(menu.y, window.innerHeight - 280) }}>
+            <div className="keth-context-menu keth-popover fixed z-[10090] w-60 rounded-xl border border-border-light dark:border-dark-border bg-paper/96 dark:bg-dark-surface/96 backdrop-blur-xl shadow-[0_18px_48px_-12px_rgba(0,0,0,0.45)] p-1.5 text-xs" onPointerDown={(e) => e.stopPropagation()} style={{ left: Math.max(10, Math.min(menu.x, window.innerWidth - 252)), top: Math.max(10, Math.min(menu.y, window.innerHeight - 360)) }}>
+              <div className="px-2.5 pt-1 pb-1.5 mb-1 border-b border-border-light/70 dark:border-white/10 font-semibold text-[11px] truncate text-ink dark:text-dark-text">{displayTitleStr(n.title, lang)}</div>
               {n.kind === 'doc' && <button onClick={() => { openDoc(n.id); setMenu(null); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><ExternalLink className="w-3.5 h-3.5" /> {t(lang, 'Открыть заметку')}</button>}
               {n.kind === 'doc' && <button onClick={async () => { const next = await showPrompt(t(lang, 'Новое название'), n.title); if (next && next.trim()) { updateNode(n.id, { title: next.trim().slice(0, 120) }); void saveProject(); } setMenu(null); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><Copy className="w-3.5 h-3.5" /> {t(lang, 'Переименовать')}</button>}
               <button onClick={() => { focusNode(n.id); setMenu(null); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><Crosshair className="w-3.5 h-3.5" /> {t(lang, 'Фокус')}</button>
@@ -4908,10 +4993,14 @@ export function GraphView() {
 
         {canvasMenu && <div className="fixed inset-0 z-40" onPointerDown={() => setCanvasMenu(null)} />}
         {canvasMenu && (
-          <div className="fixed z-50 w-52 rounded-lg border border-border-light dark:border-dark-border bg-paper-surface dark:bg-dark-surface shadow-xl p-1 text-xs" onPointerDown={(e) => e.stopPropagation()} style={{ left: Math.min(canvasMenu.x, window.innerWidth - 220), top: Math.min(canvasMenu.y, window.innerHeight - 160) }}>
-            <button onClick={() => { const { wx, wy } = canvasMenu; setCanvasMenu(null); void createDocAt(wx, wy); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><FilePlus2 className="w-3.5 h-3.5" /> {t(lang, 'Создать заметку здесь')}</button>
-            <button onClick={() => { fit(); setCanvasMenu(null); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><Maximize className="w-3.5 h-3.5" /> {t(lang, 'Показать весь граф')}</button>
-            <button onClick={() => { rememberCurrentPositions(); setCanvasMenu(null); }} className="w-full text-left px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-2"><Bookmark className="w-3.5 h-3.5" /> {t(lang, 'Запомнить расстановку')}</button>
+          <div className="keth-context-menu keth-popover fixed z-[10090] w-56 rounded-xl border border-border-light dark:border-dark-border bg-paper/96 dark:bg-dark-surface/96 backdrop-blur-xl shadow-[0_18px_48px_-12px_rgba(0,0,0,0.45)] p-1.5 text-xs" onPointerDown={(e) => e.stopPropagation()} style={{ left: Math.max(10, Math.min(canvasMenu.x, window.innerWidth - 236)), top: Math.max(10, Math.min(canvasMenu.y, window.innerHeight - 240)) }}>
+            <div className="px-2.5 pt-1 pb-1.5 mb-1 border-b border-border-light/70 dark:border-white/10 font-semibold text-[11px] truncate text-ink dark:text-dark-text">{t(lang, 'Граф связей')}</div>
+            <button onClick={() => { const { wx, wy } = canvasMenu; setCanvasMenu(null); void createDocAt(wx, wy); }} className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-accent/12 hover:text-accent dark:hover:text-amber-300 flex items-center gap-2"><FilePlus2 className="w-3.5 h-3.5" /> {t(lang, 'Создать заметку здесь')}</button>
+            <button onClick={() => { fit(); setCanvasMenu(null); }} className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-accent/12 hover:text-accent dark:hover:text-amber-300 flex items-center gap-2"><Maximize className="w-3.5 h-3.5" /> {t(lang, 'Показать весь граф')}</button>
+            <button onClick={() => { rememberCurrentPositions(); setCanvasMenu(null); }} className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-accent/12 hover:text-accent dark:hover:text-amber-300 flex items-center gap-2"><Bookmark className="w-3.5 h-3.5" /> {t(lang, 'Запомнить расстановку')}</button>
+            <div className="my-1 mx-2 h-px bg-border-light/80 dark:bg-white/10" />
+            <button onClick={() => { setFilters((f) => ({ ...f, straightEdges: !f.straightEdges })); setCanvasMenu(null); }} className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-accent/12 hover:text-accent dark:hover:text-amber-300 flex items-center gap-2"><Link2 className="w-3.5 h-3.5" /> {filters.straightEdges ? t(lang, 'Изогнутые') : t(lang, 'Ровные')}</button>
+            <button onClick={() => { setFilters((f) => ({ ...f, showLabels: !f.showLabels })); setCanvasMenu(null); }} className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-accent/12 hover:text-accent dark:hover:text-amber-300 flex items-center gap-2"><Eye className="w-3.5 h-3.5" /> {t(lang, 'Подписи узлов')}</button>
           </div>
         )}
       </div>

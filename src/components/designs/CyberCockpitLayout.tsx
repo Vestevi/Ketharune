@@ -13,6 +13,7 @@ import { displayTitleStr } from '../../utils/nodes';
 import { switchViewSmooth } from '../../utils/prefetchViews';
 import { formatNumber, t } from '../../i18n';
 import { CrystalTabRail } from '../CrystalTabRail';
+import { appConfig } from '../../core/AppConfig';
 import { useStudioShell } from './useStudioShell';
 
 /**
@@ -256,7 +257,7 @@ export function CyberCockpitLayout() {
               >
                 <AlignVerticalJustifyCenter className="w-3 h-3" />
               </button>
-              <span className="text-[10px]">KETHARUNE//0.2.0</span>
+              <span className="text-[10px]">{appConfig.cyberBanner}</span>
             </div>
 
             {s.goalPopover}

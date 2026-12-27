@@ -8,16 +8,15 @@ Ketharune è uno spazio di lavoro mobile e desktop locale per scrittori, scenegg
 
 Tutti i progetti, le impostazioni e i file audio rimangono rigorosamente sul tuo computer o telefono. Nessun cloud, nessun abbonamento e nessuna telemetria.
 
-Versione: **v0.2.0** | Licenza: **GPL-3.0** | Autore: **Vestevi**
+Versione: **v0.2.5** | Licenza: **GPL-3.0** | Autore: **Vestevi**
 
-## Novità nella v0.2.0
+## Novità nella v0.2.5
 
-- **Studio tela grafica (Artboard)** — crea copertine, schizzi e mappe con livelli, metodi di fusione, pennelli, ritaglio, filtri, 14 timbri cartografici vettoriali, 12 ornamenti editoriali ed esportazione rapida PNG / JPEG / WebP.
-- **Tela visiva infinita (`.canvas`)** — disponi schede, gruppi e collegamenti in modo fluido con sincronizzazione automatica nel Grafo 2D / 3D.
-- **Controllo continuità e canone** — rileva offline contraddizioni di aspetto, anomalie temporali, varianti nei nomi, nomi frequenti non catalogati e mostra la **Matrice di presenza nei capitoli**.
-- **Ornamenti tipografici per libri** — 12 divisori vettoriali originali renderizzati in modalità Lettura, nei comandi `/ornament` e `/asterism` e nell’anteprima di esportazione.
-- **Trascinamento sull’intera scheda** — sposta e riordina le schede da qualsiasi punto in **Bacheca** e **Database** con indicatori precisi.
-- **Crystal Glass perfezionato e UI stabile** — eliminati i bordi saltellanti al passaggio del mouse in tutti i 5 design, nuovo interruttore **Bagliore del cursore**, avvio scuro con barra di avanzamento e palette `Ctrl+K` ampliata.
+- **Menu contestuali a tema (tasto destro) in tutta l’app** — azioni e sottomenu mirati in Manoscritto, Editor, Schede, Studio grafico (tela e livelli), Tela infinita, Bacheca, Struttura, Database, Mappa mentale, Cronologia, Grafo, Ispettore e Schermata iniziale, coerenti con ogni tema e **Crystal Glass**.
+- **Studio grafico senza blocchi** — eliminati i freeze anche su tele 4K e sistemi con poca RAM tramite canale binario loopback fuori dal thread UI e salvataggio PNG asincrono.
+- **Strumento Mano, zoom immediato e pennello preciso al pixel** — strumenti **Mano (`H`)** e **Zoom (`Z`)**, zoom diretto con rotella centrato sul cursore (`5%–3200%`), cursore zoom con griglia pixel e disegno esatto 1:1 da `1 px` senza latenza.
+- **Motore Rust + Assembly x86_64 AVX2/SSE4.2 (24 kernel ASM)** — matrice colore fusa a singolo passaggio, sfocatura verticale Q16, vignetta, scanner area modificata, fisica grafo 2D/3D, ricerca senza allocazioni, metriche UTF-8 e CRC32C hardware.
+- **Architettura modulare OOP e 26 lingue** — nucleo `src/core/` riorganizzato per massima stabilità con tutti i nuovi comandi tradotti nelle 26 lingue.
 
 ## Cosa c'è dentro
 
@@ -60,15 +59,15 @@ L'interfaccia, i messaggi di backend, i modelli e l'Accademia di scrittura sono 
 
 ## Installazione
 
-I binari `v0.2.0` predefiniti sono pubblicati su [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). I checksum di integrità si trovano in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+I binari `v0.2.5` predefiniti sono pubblicati su [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). I checksum di integrità si trovano in [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opzione | File | Note |
 |---|---|---|
 | Installatore (NSIS) | `Ketharune-setup.exe` | Selezione della lingua e rilevamento della versione esistente |
-| Installatore (MSI) | `Ketharune_0.2.0_x64_en-US.msi` | Pacchetto standard di Windows Installer |
-| Portatile | `Ketharune portable windows 0.2.0/Ketharune.exe` | Nessuna installazione richiesta; `portable.txt` memorizza i dati in `KetharuneData` accanto all'exe |
+| Installatore (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Pacchetto standard di Windows Installer |
+| Portatile | `Ketharune portable windows v0.2.5.zip` | Nessuna installazione richiesta; `portable.txt` memorizza i dati in `KetharuneData` accanto all'exe |
 
 ### Linux (x64)
 
@@ -76,21 +75,21 @@ I pacchetti sono creati da [linux-build.yml](../../.github/workflows/linux-build
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.0_amd64.deb
+sudo dpkg -i ketharune_0.2.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.0_amd64.AppImage && ./ketharune_0.2.0_amd64.AppImage
+chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
 ```
 
 ### Android (8.0+, APK di rilascio firmati)
 
-- `ketharune-0.2.0-arm64-v8a.apk` (dispositivi più moderni)
-- `ketharune-0.2.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.0-x86_64.apk` / `ketharune-0.2.0-x86.apk` (tablet ed emulatori x86)
-- `ketharune-0.2.0-universal.apk` (APK universale)
+- `ketharune-0.2.5-arm64-v8a.apk` (dispositivi più moderni)
+- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablet ed emulatori x86)
+- `ketharune-0.2.5-universal.apk` (APK universale)
 
 ## Scorciatoie da tastiera
 

@@ -24,6 +24,7 @@ import { FontGalleryPicker } from './FontGalleryPicker';
 import { CrystalTabRail } from './CrystalTabRail';
 import { docTypeLabel, statusLabel } from '../utils/labels';
 import { aiPullModel, aiDownloadOllama, aiStartOllama } from '../utils/ai';
+import { appConfig } from '../core/AppConfig';
 import type { LocalStatus } from '../types';
 
 const LOCAL_MODELS = [
@@ -469,7 +470,7 @@ export function SettingsDialog({ onClose }: Props) {
             <SettingsIcon className={`text-accent dark:text-dark-accent ${s.design === 'cyber' ? 'w-5 h-5' : 'w-6 h-6'}`} />
             <h2 className={s.design === 'cyber' ? 'text-base font-bold' : s.design === 'studio' ? 'text-2xl font-bold' : 'text-xl font-semibold'}>
               {s.design === 'cyber'
-                ? `[ ${t(s.language, 'Настройки и кастомизация')} // v0.2.0 ]`
+                ? `[ ${t(s.language, 'Настройки и кастомизация')} // ${appConfig.versionTag} ]`
                 : t(s.language, 'Настройки и кастомизация')}
             </h2>
           </div>
@@ -1943,7 +1944,7 @@ export function SettingsDialog({ onClose }: Props) {
                   </button>
                 </div>
                 <div className="pt-4 mt-4 border-t border-border-light dark:border-dark-border text-xs text-ink-secondary dark:text-dark-text-secondary space-y-1">
-                  <div className="font-semibold text-ink dark:text-dark-text">Ketharune v0.2.0</div>
+                  <div className="font-semibold text-ink dark:text-dark-text">{appConfig.fullTitle}</div>
                   <div>{t(s.language, 'Автор и правообладатель: Vestevi')} · GNU GPLv3</div>
                   <div className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary">
                     {t(s.language, 'Все используемые сторонние open-source библиотеки и шрифты указаны в файле THIRD_PARTY_LICENSES.md.')}

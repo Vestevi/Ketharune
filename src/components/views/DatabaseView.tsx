@@ -15,6 +15,8 @@ import { SqlDatabaseStudio } from './SqlDatabaseStudio';
 import { useVirtualWindow } from '../VirtualList';
 import { describeNodeFileType, displayFileName } from '../../utils/fileTypes';
 import { useCardDrag } from '../useCardDrag';
+import { contextMenuManager } from '../../core/ContextMenuManager';
+import { buildNodeContextMenu } from '../../utils/contextMenus';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
 const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
@@ -564,7 +566,17 @@ export function DatabaseView() {
                     </td>
                   </tr>
                 ) : (
-                  <tr key={row.entry.node.id} className="hover:bg-paper-elevated dark:hover:bg-dark-elevated h-[37px]">
+                  <tr
+                    key={row.entry.node.id}
+                    onContextMenu={(e) => {
+                      contextMenuManager.openFromEvent(
+                        e,
+                        buildNodeContextMenu(row.entry.node, lang, { showMoveUpDown: true }),
+                        { title: displayFileName(row.entry.node, lang) || t(lang, 'Без названия') },
+                      );
+                    }}
+                    className="hover:bg-paper-elevated dark:hover:bg-dark-elevated h-[37px]"
+                  >
                     <td className="p-2 border-b border-border-light dark:border-dark-border">
                       <button onClick={() => openDoc(row.entry.node)} className="text-left hover:text-accent dark:hover:text-dark-accent truncate max-w-[280px] block" data-i18n-ignore>{displayFileName(row.entry.node, lang) || t(lang, 'Без названия')}</button>
                     </td>

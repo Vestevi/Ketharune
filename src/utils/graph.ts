@@ -169,7 +169,8 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
 
   for (let i = 0; i < docs.length; i++) {
     const { node, folder } = docs[i];
-    const inlineTags = node.content && node.content.indexOf('#') !== -1 ? extractTags(node.content) : [];
+    const isArtboard = node.mediaKind === 'artboard';
+    const inlineTags = !isArtboard && node.content && node.content.indexOf('#') !== -1 ? extractTags(node.content) : [];
     let tags: string[];
     if (inlineTags.length === 0) {
       tags = node.tags && node.tags.length > 0 ? node.tags : [];
@@ -280,7 +281,9 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
       }
     };
     const nodeExt = (node.fileExt || '').trim().replace(/^\.+/, '').toLowerCase();
-    if (nodeExt === 'canvas' && node.content) {
+    if (node.mediaKind === 'artboard') {
+      // Artboard JSON contains base64 PNG payloads — never parse it as prose links
+    } else if (nodeExt === 'canvas' && node.content) {
       const canvasLinks = extractCanvasGraphLinks(node.content);
       for (const fRef of canvasLinks.fileRefs) {
         linkTarget(fRef, opts.includeGhosts);
@@ -1366,7 +1369,7 @@ export function findUnlinkedMentions(
   const walkDocs = (list: Node[]) => {
     for (const d of list) {
       if (out.length >= limit) return;
-      if (d.kind === 'document' && d.id !== targetNode.id && d.content) {
+      if (d.kind === 'document' && d.id !== targetNode.id && d.mediaKind !== 'artboard' && d.content) {
         const stripped = d.content.replace(/\[\[[^\]\n]+\]\]/g, (m) => ' '.repeat(m.length));
         const match = re.exec(stripped);
         if (match) {

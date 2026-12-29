@@ -36,14 +36,14 @@ function makeNode(id: string, kind: 'folder' | 'document', children: Node[] = []
 }
 
 test('AppConfig exposes consistent version formatting and metadata', () => {
-  const cfg = AppConfig.create('0.2.5');
+  const cfg = AppConfig.create('0.3.0');
   assert.equal(cfg.name, 'Ketharune');
   assert.equal(cfg.author, 'Vestevi');
   assert.equal(cfg.license, 'GPL-3.0-only');
-  assert.equal(cfg.versionTag, 'v0.2.5');
-  assert.equal(cfg.fullTitle, 'Ketharune v0.2.5');
-  assert.equal(cfg.cyberBanner, 'KETHARUNE//0.2.5');
-  assert.ok(cfg.welcomeFooterKey.includes('0.2.5'));
+  assert.equal(cfg.versionTag, 'v0.3.0');
+  assert.equal(cfg.fullTitle, 'Ketharune v0.3.0');
+  assert.equal(cfg.cyberBanner, 'KETHARUNE//0.3.0');
+  assert.ok(cfg.welcomeFooterKey.includes('0.3.0'));
   assert.equal(cfg.isTauriRuntime(), false);
 });
 

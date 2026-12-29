@@ -8,15 +8,15 @@ Ketharune yozuvchilar, ssenariynavislar, tadqiqotchilar va dunyo quruvchilar uch
 
 Barcha loyihalar, sozlamalar va audio fayllar kompyuteringizda yoki telefoningizda qoladi. Na bulut, na obuna va na telemetriya.
 
-Versiya: **v0.2.5** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
+Versiya: **v0.3.0** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
 
-## v0.2.5 da nimalar yangi
+## v0.3.0 da nimalar yangi
 
-- **Ilova bo‘ylab mavzuga mos o‘ng tugma kontekst menyulari** — Qo‘lyozma, Muharrir, Varaqlar, Grafik xolst (xolst va qatlamlar), Cheksiz xolst, Kartalar, Tuzilma, Ma’lumotlar bazasi, Aql xaritasi, Taymlayn, Graf, Inspektor va Bosh ekranda har bir element uchun mos menyu va ichki menyular (**Crystal Glass** va barcha mavzular uslubida).
-- **Qotmaydigan grafik xolst studiyasi** — UI oqimidan tashqaridagi ikkilik DataPipe kanali va asinxron PNG saqlash yordamida 4K xolstlar va kam RAM sharoitida ham qotishlar to‘liq bartaraf etildi.
-- **«Qo‘l» vositasi, qulay zum va 1:1 piksel aniqligidagi mo‘yqalam** — **«Qo‘l» (`H`)** va **«Lupa» (`Z`)** vositalari, sichqoncha g‘ildiragi bilan bevosita kursor nuqtasiga zum (`5%–3200%`), pastki masshtab slayderi, piksel to‘ri va kechikishsiz aniq `1 px` chizish.
-- **Rust + x86_64 AVX2/SSE4.2 Assembler dvigateli (24 ta ASM yadro)** — bir o‘tishli birlashgan rang matritsasi, Q16 vertikal xiralashtirish, vinyetka, o‘zgargan hudud skaneri, 2D/3D graf fizikasi, tezkor qidiruv, UTF-8 metrikasi va apparat CRC32C.
-- **Modulli OOP yadro va 26 tilda to‘liq tarjima** — `src/core/` arxitekturasi tartibga solindi va barcha yangi menyular 26 tilga to‘liq tarjima qilindi.
+- **Karta aloqalari tarmoqlari va «Aloqalar sxemasi» studiyasi (`1:N`, `1:1`, `N:1`, `N:M`)** — kartalarni barcha turdagi aloqalar bilan bog‘lang, zanjirlar avtomatik yagona tarmoqqa birlashadi; kursorni olib borganda ko‘rinadigan toza ortogonal chiziqlar, magnit portlar va vektor zumli 4-rejim.
+- **Interaktiv SQLite ER-diagrammasi va vizual tashqi kalitlar** — jadvallarni zumli ER xolstda joylashtiring (`Ctrl+G‘ildirak`, Sig‘dirish, har bir baza uchun saqlash) va ustundan tortib haqiqiy `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) yarating.
+- **Loyihaning shaxsiy yorliqlari hamma joyda** — cheksiz nomli rangli yorliqlar yarating va Inspektor, Qo‘lyozma (ommaviy tahrirlash bilan), Kartalar, Tuzilma, Ma’lumotlar bazasi hamda 2D/3D Grafda ishlating.
+- **Aniq vektor matn va silliq 120 FPS Cheksiz xolst (`.canvas`)** — karta va xolstlardagi xiralashish to‘liq bartaraf etildi; magnit yo‘naltirgichli 120 FPS sudrash, bo‘sh joyga ikki marta bosib qaydnoma yaratish, nomini o‘zgartirish (`F2`), tanlangan joyga zum (`Shift+2`), interaktiv mini-xarita, to‘liq Undo/Redo va yorug‘/qorong‘i kontrast.
+- **Rust + AVX2/SSE4.2 dvigateli, toza eksport va Android kuchaytiruvi** — 4K kompoziting va xiralashtirishdagi ortiqcha 64 MB nusxalar olib tashlandi, shaffof piksel AVX2 aniqligi + `vzeroupper` tuzatildi, xom artboard/canvas JSON qo‘lyozma eksportidan (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX) chiqarildi, zip-bomb himoyasi, Android loopback xavfsizligi va **45 bosqichli** qo‘llanma qo‘shildi.
 
 ## Ichkarida nima bor
 
@@ -31,7 +31,7 @@ Versiya: **v0.2.5** | Litsenziya: **GPL-3.0** | Muallif: **Vestevi**
 - **2D / 3D Knowledge Graph** — minglab tugunlar uchun yuqori tezlikdagi grafik (fazoviy xesh-grid), **Vault Mode vs Full Ketharune Mode** almashish (import qilingan Markdown-vault havolasi semantikasi va koordinatalarini saqlab qolish), Hand/Pan vositasi (`H`, `Space`, `Space` yoki hech qachon tasodifan)g tortish tugunlari, tizimli bog'liqlik ierarxiyasi rollari (`Root / Hub / Bridge / Branch / Leaf / Isolated`) va halqa/darajali/klaster fonlari bo'lgan nol o'xshash 2D sxemalar, ajratilgan ko'p sayyoralar tizimi (cheksiz sayyoralar va halqalar, oldindan o'rnatishlar, papka/hujjat sayyora yadrolari, har bir tugun zonasini belgilash, kuch, yuqori radiatsion, klasterli, klasterli joylashuv) marquee box tanlash (`Shift + Drag`), bekor qilish/qayta bajarish bilan guruhli sudrab oʻtish, yoʻnalishli strelkalar, 3D kamerani oldindan oʻrnatish, 3D sichqonchani oʻzgartirish tugmasi, PageRank, markazlashtirilganlik koʻrsatkichlari, eng qisqa yoʻl va SVG / PNG / JSON eksporti.
 - **Maʼlumotlar bazasi va SQL** — oʻrnatilgan SQLite 3, vizual sxema dizayneri, SQL soʻrovlar konsoli, toʻrtta koʻrinish (`Table`, `Kanban`, `Cards`, `Summary`), filtrlar, saralash va CSV eksporti.
 - **Tahlil** — o‘qishga oid ballar, matnning murakkabligi, dialog nisbati, takrorlanishlar, tezlik, yozish seansi statistikasi va chiziqlar.
-- **Interaktiv ilovalar qoʻllanmasi** — Ketharune ning barcha xususiyatlarini qamrab oluvchi jonli TOC qidiruvi bilan 9 modul boʻyicha oʻrnatilgan 39 bosqichli qoʻllanma.
+- **Interaktiv ilovalar qoʻllanmasi** — Ketharune ning barcha xususiyatlarini qamrab oluvchi jonli TOC qidiruvi bilan 9 modul boʻyicha oʻrnatilgan 45 bosqichli qoʻllanma.
 - **Writing Academy** — shaxsiylashtirilgan kurs yaratuvchisi (rol, format, chuqurlik): 38 modul (24 ta asosiy + 14 format), 170 ta dars, 85 ta lug‘at atamasi, 42 ta maxsus viktorina savollari (shuningdek, maqsadli tuzatishga ega dinamik terminologiya imtihonlari) va 44 ta amaliy mashg‘ulotlar. Loyihalar ichida ixtiyoriy almashtirish bilan sukut boʻyicha asosiy ekrandan foydalanish mumkin.
 - **Musiqa va Ambient Player** — jamlangan Lofi Hip Hop pleylist (50 trek), uchta 10 daqiqalik muhit yozuvlari (yomg'ir, kafe, kamin), chuqur fokus shovqini va yozuv mashinkasi tovushlari. O'zingizning musiqangizni (MP3, WAV, OGG, FLAC, M4A), sevimlilar, shaxsiy pleylistlar, Keyingi navbat, ±10 soniya qidiruvi, 3 diapazonli EQ sozlamalari, o'chadigan uyqu taymerini, ovoz balandligini va tortib olinadigan suzuvchi oynani yuklang.
 - **Mahalliy AI hammuallifi (ixtiyoriy)** — mahalliy Ollama (ishlash vaqtida avtomatik aniqlanadi), LM Studio, OpenAI, OpenRouter, Groq yoki OpenAI-ga mos keladigan API-ga ulanadi. Modelga yuborilgan loyiha kontekstini qo'lda ko'rish va tahrirlash mumkin.
@@ -59,15 +59,15 @@ Interfeys, backend xabarlari, andozalar va Writing akademiyasi 26 tilga tarjima 
 
 ## O'rnatish
 
-Oldindan tuzilgan `v0.2.5` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
+Oldindan tuzilgan `v0.3.0` ikkilik fayllari [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) da chop etiladi. Yaxlitlikni tekshirish summalari [SHA256SUMS.txt](../../SHA256SUMS.txt) ichida.
 
 ### Windows (10/11, x64)
 
 | Variant | Fayl | Eslatmalar |
 |---|---|---|
 | O'rnatuvchi (NSIS) | `Ketharune-setup.exe` | Til tanlash va mavjud versiyani aniqlash |
-| O'rnatuvchi (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standart Windows Installer paketi |
-| Portativ | `Ketharune portable windows v0.2.5.zip` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
+| O'rnatuvchi (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Installer paketi |
+| Portativ | `Ketharune portable windows v0.3.0.zip` | O'rnatish shart emas; `portable.txt` exe yonidagi `KetharuneData` maʼlumotlarini saqlaydi |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketlar [linux-build.yml](../../.github/workflows/linux-build.yml) tomonidan qu
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, imzolangan versiya APK)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (eng zamonaviy qurilmalar)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 planshetlar va emulyatorlar)
-- `ketharune-0.2.5-universal.apk` (universal APK)
+- `ketharune-0.3.0-arm64-v8a.apk` (eng zamonaviy qurilmalar)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 planshetlar va emulyatorlar)
+- `ketharune-0.3.0-universal.apk` (universal APK)
 
 ## Klaviatura yorliqlari
 

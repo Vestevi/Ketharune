@@ -15,6 +15,7 @@ import { BUILTIN_WORKSPACES, loadSavedWorkspaces, saveCustomWorkspaces, type Wor
 import { BUILTIN_NOTE_TEMPLATES, loadCustomNoteTemplates, renderTemplateVariables } from '../utils/noteTemplates';
 import { localeOf, t } from '../i18n';
 import { designRegistry } from '../core/FeatureRegistry';
+import { rustBridge, RustComputeBridge, type NativeQuickSwitchHit } from '../core/RustBridge';
 
 interface CommandPaletteProps {
   onClose: () => void;
@@ -82,6 +83,30 @@ export function CommandPalette({
   const createArtboardInBinder = useStore((s) => s.createArtboardInBinder);
 
   const allDocs = useMemo(() => (binder ? flattenDocuments(binder) : []), [binder]);
+  const docById = useMemo(() => {
+    const map = new Map<string, (typeof allDocs)[number]>();
+    for (let i = 0; i < allDocs.length; i++) map.set(allDocs[i].id, allDocs[i]);
+    return map;
+  }, [allDocs]);
+  const [nativeDocHits, setNativeDocHits] = useState<NativeQuickSwitchHit[] | null>(null);
+
+  // Keep the incremental hardware-CRC32C Rust Project Index warm & query it natively on keystrokes!
+  useEffect(() => {
+    if (!projectId || !rustBridge.isAvailable() || allDocs.length === 0) {
+      setNativeDocHits(null);
+      return;
+    }
+    let cancelled = false;
+    const payload = RustComputeBridge.serializeDocsForIndex(allDocs);
+    void rustBridge.syncProjectIndex(projectId, payload).then(() => {
+      if (cancelled) return;
+      return rustBridge.quickSwitchNative(projectId, query, mode === 'files' ? 24 : 8);
+    }).then((res) => {
+      if (!cancelled && res) setNativeDocHits(res.hits);
+    });
+    return () => { cancelled = true; };
+  }, [projectId, allDocs, query, mode]);
+
   const [savedWorkspaces, setSavedWorkspaces] = useState<WorkspaceSnapshot[]>(() => loadSavedWorkspaces(projectId));
   const noteTemplates = useMemo(() => [...BUILTIN_NOTE_TEMPLATES, ...loadCustomNoteTemplates()], []);
 
@@ -338,20 +363,33 @@ export function CommandPalette({
 
   const filteredCommands = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const docMatches: CommandItem[] = allDocs
-      .filter((d) => {
-        if (!q) return mode === 'files';
-        const title = displayTitle(d, lang).toLowerCase();
-        return title.includes(q) || d.tags.some((tg) => tg.toLowerCase().includes(q));
-      })
-      .slice(0, mode === 'files' ? 24 : 8)
-      .map((d) => ({
-        id: `doc-${d.id}`,
-        label: displayTitle(d, lang),
-        icon: FileText,
-        action: () => { selectNode(d); setView('editor'); onClose(); },
-        keywords: [],
-      }));
+    const docMatches: CommandItem[] =
+      nativeDocHits && (q.length > 0 || mode === 'files')
+        ? nativeDocHits
+            .map((h) => docById.get(h.docId))
+            .filter((d): d is (typeof allDocs)[number] => Boolean(d))
+            .slice(0, mode === 'files' ? 24 : 8)
+            .map((d) => ({
+              id: `doc-${d.id}`,
+              label: displayTitle(d, lang),
+              icon: FileText,
+              action: () => { selectNode(d); setView('editor'); onClose(); },
+              keywords: [],
+            }))
+        : allDocs
+            .filter((d) => {
+              if (!q) return mode === 'files';
+              const title = displayTitle(d, lang).toLowerCase();
+              return title.includes(q) || d.tags.some((tg) => tg.toLowerCase().includes(q));
+            })
+            .slice(0, mode === 'files' ? 24 : 8)
+            .map((d) => ({
+              id: `doc-${d.id}`,
+              label: displayTitle(d, lang),
+              icon: FileText,
+              action: () => { selectNode(d); setView('editor'); onClose(); },
+              keywords: [],
+            }));
 
     const exactExists = q.length > 0 && allDocs.some((d) => displayTitle(d, lang).toLowerCase() === q);
     const createQuickItem: CommandItem[] =
@@ -399,7 +437,7 @@ export function CommandPalette({
       (cmd) => cmd.label.toLowerCase().includes(q) || cmd.keywords.some((kw) => kw.includes(q)),
     );
     return [...cmdMatches, ...docMatches, ...createQuickItem];
-  }, [query, commands, allDocs, lang, mode, selectNode, setView, onClose, addChild, defaultDocType, defaultStatus]);
+  }, [query, commands, allDocs, docById, nativeDocHits, lang, mode, selectNode, setView, onClose, addChild, defaultDocType, defaultStatus]);
 
   useEffect(() => {
     setSelectedIndex(0);

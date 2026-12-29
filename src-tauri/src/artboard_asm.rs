@@ -742,9 +742,14 @@ unsafe fn sharpen_row_rgba_avx2_raw(
         "vpaddsw ymm0, ymm0, ymm2",        // center + delta
         "vpackuswb ymm0, ymm0, ymm0",
         "vpermq ymm0, ymm0, 0xD8",
-        "vpand xmm0, xmm0, xmm7",
-        "vpand xmm4, xmm4, xmm6",
-        "vpor xmm0, xmm0, xmm4",
+        "vpand xmm0, xmm0, xmm7",          // sharpened RGB
+        "vpand xmm1, xmm4, xmm6",          // original alpha bytes
+        "vpor xmm0, xmm0, xmm1",           // sharpened RGB + original alpha
+        "vpxor xmm2, xmm2, xmm2",
+        "vpcmpeqd xmm3, xmm1, xmm2",       // 0xFFFFFFFF where alpha == 0
+        "vpandn xmm0, xmm3, xmm0",         // keep sharpened where alpha != 0
+        "vpand xmm3, xmm3, xmm4",          // keep original pixel verbatim where alpha == 0
+        "vpor xmm0, xmm0, xmm3",
         "vmovdqu [{o}], xmm0",
         "add {c}, 16",
         "add {u}, 16",
@@ -764,6 +769,7 @@ unsafe fn sharpen_row_rgba_avx2_raw(
         out("ymm0") _,
         out("ymm1") _,
         out("ymm2") _,
+        out("ymm3") _,
         out("ymm4") _,
         out("ymm5") _,
         out("ymm6") _,
@@ -1312,6 +1318,7 @@ unsafe fn row_diff_first_last_avx2_raw(a: *const u8, b: *const u8, blocks_8px: u
         }
         idx += 1;
     }
+    asm!("vzeroupper", options(nomem, nostack));
     (first, last)
 }
 
@@ -1620,5 +1627,25 @@ mod tests {
         b[(3 * bw + 11) * 4] ^= 1;
         b[(14 * bw + 35) * 4 + 2] ^= 1;
         assert_eq!(asm_rgba_diff_bounds(&a, &b, bw, bh), Some((11, 3, 25, 12)));
+
+        // 5. AVX2 sharpen leaves transparent pixels (alpha == 0) completely untouched (matches scalar)
+        let sw = 22usize;
+        let mut cur = vec![200u8; sw * 4];
+        let up = vec![10u8; sw * 4];
+        let dn = vec![10u8; sw * 4];
+        for x in (1..sw - 1).step_by(2) {
+            cur[x * 4] = 42;
+            cur[x * 4 + 1] = 84;
+            cur[x * 4 + 2] = 126;
+            cur[x * 4 + 3] = 0; // fully transparent
+        }
+        let mut dst_s = cur.clone();
+        asm_sharpen_row_rgba(&cur, &up, &dn, &mut dst_s, sw, 1.2);
+        for x in 1..(sw - 1) {
+            let i = x * 4;
+            if cur[i + 3] == 0 {
+                assert_eq!(&dst_s[i..i + 4], &cur[i..i + 4], "transparent pixel modified at x={x}");
+            }
+        }
     }
 }

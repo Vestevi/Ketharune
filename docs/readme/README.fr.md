@@ -8,15 +8,15 @@ Ketharune est un espace de travail local et mobile pour les écrivains, les scé
 
 Tous les projets, paramètres et fichiers audio restent strictement sur votre ordinateur ou téléphone. Pas de cloud, pas d'abonnement et pas de télémétrie.
 
-Version : **v0.2.5** | Licence : **GPL-3.0** | Auteur : **Vestevi**
+Version : **v0.3.0** | Licence : **GPL-3.0** | Auteur : **Vestevi**
 
-## Nouveautés de la v0.2.5
+## Nouveautés de la v0.3.0
 
-- **Menus contextuels (clic droit) thématisés partout** — actions et sous-menus adaptés dans le Classeur, l’Éditeur, les Onglets, l’Atelier graphique (toile et calques), la Toile infinie, le Tableau, le Plan, la Base de données, la Carte mentale, la Chronologie, le Graphe, l’Inspecteur et l’Accueil, harmonisés avec chaque thème et **Crystal Glass**.
-- **Atelier graphique fluide sans gel** — suppression complète des blocages même en 4K et sur configurations modestes grâce au canal binaire loopback hors thread UI et à la sauvegarde PNG asynchrone.
-- **Outil Main, zoom naturel et pinceau précis au pixel près** — outils **Main (`H`)** et **Loupe (`Z`)**, zoom direct à la molette ancré sous le curseur (`5%–3200%`), curseur de zoom et grille de pixels, plus tracé 1:1 exact en `1 px` sans latence.
-- **Moteur Rust + assembleur x86_64 AVX2/SSE4.2 (24 noyaux ASM)** — matrice colorimétrique fusionnée en une passe, flou vertical Q16, vignettage, détection de zone modifiée, physique de graphe 2D/3D, recherche insensible à la casse sans allocation, métriques UTF-8 et CRC32C matériel.
-- **Architecture OOP modulaire et traduction en 26 langues** — cœur `src/core/` restructuré pour une maintenance aisée et 100 % des nouveaux menus traduits dans les 26 langues.
+- **Réseaux de relations entre cartes et Studio « Schéma des liens » (`1:N`, `1:1`, `N:1`, `N:M`)** — reliez vos cartes sur le Tableau avec gestion complète des cardinalités et unification automatique des réseaux transitifs, tracés orthogonaux discrets au survol, ports magnétiques et 4e vue dédiée avec zoom vectoriel et mise en page automatique.
+- **Diagramme ER SQLite interactif et clés étrangères visuelles** — agencez vos tables sur une toile ER zoomable (`Ctrl+Molette`, Ajuster, positions mémorisées par base) et tirez un lien depuis une colonne pour créer de vraies contraintes `FOREIGN KEY` (`1:N` et `1:1`, `ON DELETE` / `ON UPDATE`).
+- **Étiquettes personnalisées illimitées** — créez vos propres étiquettes colorées et utilisez-les partout : Inspecteur, Classeur (y compris en lot), Tableau, Plan, Base de données et Graphe 2D/3D.
+- **Texte vectoriel ultra-net et Toile infinie à 120 FPS (`.canvas`)** — suppression du flou GPU sur les cartes et toiles ; déplacement fluide 120 FPS avec repères magnétiques d’alignement, double-clic sur le fond pour créer une note, renommage personnalisé (`F2`) des cartes/fichiers/liens, zoom sur la sélection (`Shift+2`), minicarte interactive, Annuler/Rétablir complet et contraste clair/sombre soigné.
+- **Moteur Rust + AVX2/SSE4.2, intégrité d’export et renforcement Android** — suppression de copies 64 Mo superflues en composition/flou 4K, parité exacte AVX2 sur pixels transparents + `vzeroupper`, exclusion du JSON brut (artboards/canvas/binaires) des exports manuscrits (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX), protection anti zip-bomb, config réseau loopback Android et tutoriel étendu à **45 étapes**.
 
 ## Qu'y a-t-il à l'intérieur
 
@@ -31,7 +31,7 @@ Version : **v0.2.5** | Licence : **GPL-3.0** | Auteur : **Vestevi**
 - **Graphique de connaissances 2D/3D** — graphique à grande vitesse pour des milliers de nœuds (grille de hachage spatiale), bascule **Mode Coffre vs Mode Ketharune complet** (préservation de la sémantique et des coordonnées des liens Markdown-vault importés), outil Main/Pan (`H`, `Space`, `Alt+Drag` ou faites glisser vers la droite) pour ne jamais faire glisser accidentellement les nœuds, mises en page 2D sans chevauchement avec des rôles hiérarchiques de dépendance structurelle (`Root / Hub / Bridge / Branch / Leaf / Isolated`) et arrière-plans en anneaux/niveaux/clusters, système multi-planètes dédié (planètes et anneaux illimités, préréglages, noyaux de planètes de dossiers/documents, affectation de zones par nœud), dispositions groupées, forcées, radiales et hiérarchiques, sélection de zone de sélection (`Shift + Drag`), déplacement de groupe avec annuler/rétablir, flèches directionnelles, préréglages de caméra 3D, bascule d'inversion 3D par glisser-déplacer de la souris, PageRank, centralité métriques, chemin le plus court et exportation SVG/PNG/JSON.
 - **Base de données et SQL** — SQLite 3 intégré, concepteur de schéma visuel, console de requêtes SQL, quatre vues (`Table`, `Kanban`, `Cards`, `Summary`), filtres, tri et exportation CSV.
 - **Analyses** : scores de lisibilité, complexité du texte, taux de dialogue, répétitions, rythme, statistiques de session d'écriture et séquences.
-- **Tutoriel d'application interactif** — guide intégré en 39 étapes répartis sur 9 modules avec recherche de table des matières en direct couvrant toutes les fonctionnalités de Ketharune.
+- **Tutoriel d'application interactif** — guide intégré en 45 étapes répartis sur 9 modules avec recherche de table des matières en direct couvrant toutes les fonctionnalités de Ketharune.
 - **Writing Academy** — créateur de cours personnalisés (rôle, format, profondeur) : 38 modules (24 de base + 14 formats), 170 leçons, 85 termes de glossaire, 42 questions de quiz organisées (plus des examens terminologiques dynamiques avec remédiation ciblée) et 44 exercices pratiques avec notation déterministe locale instantanée. Accessible depuis l'écran d'accueil par défaut, avec une bascule facultative dans les projets.
 - **Music & Ambient Player** : liste de lecture Lofi Hip Hop groupée (50 pistes), trois enregistrements d'ambiance de 10 minutes (pluie, café, cheminée), bruit de mise au point profonde et sons de machine à écrire. Téléchargez votre propre musique (MP3, WAV, OGG, FLAC, M4A), vos favoris, vos listes de lecture personnalisées, la file d'attente Up Next, la recherche de ± 10 s, les préréglages d'égalisation 3 bandes, la minuterie de mise en veille avec fondu, le volume en pourcentage et une fenêtre flottante déplaçable.
 - **Co-auteur local de l'IA (facultatif)** — se connecte à Ollama local (détecté automatiquement au démarrage), LM Studio, OpenAI, OpenRouter, Groq ou toute API compatible OpenAI. Le contexte du projet envoyé au modèle peut être visualisé et modifié manuellement.
@@ -59,15 +59,15 @@ L'interface, les messages backend, les modèles et la Writing Academy sont tradu
 
 ## Installation
 
-Les binaires `v0.2.5` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Les binaires `v0.3.0` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Déposer | Remarques |
 |---|---|---|
 | Installateur (NSIS) | `Ketharune-setup.exe` | Sélection de la langue et détection des versions existantes |
-| Installateur (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Package d'installation Windows standard |
-| Portable | `Ketharune portable windows v0.2.5.zip` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
+| Installateur (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Package d'installation Windows standard |
+| Portable | `Ketharune portable windows v0.3.0.zip` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Les packages sont construits par [linux-build.yml](../../.github/workflows/linux
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, versions APK signées)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (appareils les plus modernes)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablettes et émulateurs x86)
-- `ketharune-0.2.5-universal.apk` (APK universel)
+- `ketharune-0.3.0-arm64-v8a.apk` (appareils les plus modernes)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablettes et émulateurs x86)
+- `ketharune-0.3.0-universal.apk` (APK universel)
 
 ## Raccourcis clavier
 

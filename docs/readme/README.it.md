@@ -8,15 +8,15 @@ Ketharune è uno spazio di lavoro mobile e desktop locale per scrittori, scenegg
 
 Tutti i progetti, le impostazioni e i file audio rimangono rigorosamente sul tuo computer o telefono. Nessun cloud, nessun abbonamento e nessuna telemetria.
 
-Versione: **v0.2.5** | Licenza: **GPL-3.0** | Autore: **Vestevi**
+Versione: **v0.3.0** | Licenza: **GPL-3.0** | Autore: **Vestevi**
 
-## Novità nella v0.2.5
+## Novità nella v0.3.0
 
-- **Menu contestuali a tema (tasto destro) in tutta l’app** — azioni e sottomenu mirati in Manoscritto, Editor, Schede, Studio grafico (tela e livelli), Tela infinita, Bacheca, Struttura, Database, Mappa mentale, Cronologia, Grafo, Ispettore e Schermata iniziale, coerenti con ogni tema e **Crystal Glass**.
-- **Studio grafico senza blocchi** — eliminati i freeze anche su tele 4K e sistemi con poca RAM tramite canale binario loopback fuori dal thread UI e salvataggio PNG asincrono.
-- **Strumento Mano, zoom immediato e pennello preciso al pixel** — strumenti **Mano (`H`)** e **Zoom (`Z`)**, zoom diretto con rotella centrato sul cursore (`5%–3200%`), cursore zoom con griglia pixel e disegno esatto 1:1 da `1 px` senza latenza.
-- **Motore Rust + Assembly x86_64 AVX2/SSE4.2 (24 kernel ASM)** — matrice colore fusa a singolo passaggio, sfocatura verticale Q16, vignetta, scanner area modificata, fisica grafo 2D/3D, ricerca senza allocazioni, metriche UTF-8 e CRC32C hardware.
-- **Architettura modulare OOP e 26 lingue** — nucleo `src/core/` riorganizzato per massima stabilità con tutti i nuovi comandi tradotti nelle 26 lingue.
+- **Reti di relazioni tra schede e Studio «Schema collegamenti» (`1:N`, `1:1`, `N:1`, `N:M`)** — collega le schede nella Bacheca con cardinalità complete e unificazione automatica delle reti transitive, linee ortogonali pulite al passaggio del mouse, porte magnetiche e 4ª vista dedicata con zoom vettoriale e auto-disposizione.
+- **Diagramma ER SQLite interattivo e chiavi esterne visive** — disponi le tabelle su una tela ER con zoom (`Ctrl+Rotella`, Adatta, layout salvato per database) e trascina da una colonna all’altra per creare reali vincoli `FOREIGN KEY` (`1:N` e `1:1`, `ON DELETE` / `ON UPDATE`).
+- **Etichette personalizzate di progetto** — crea etichette colorate illimitate usabili in Ispettore, Manoscritto (anche in blocco), Bacheca, Struttura, Database e Grafo 2D/3D.
+- **Testo vettoriale nitido e Tela infinita fluida a 120 FPS (`.canvas`)** — eliminata la sfocatura GPU su schede e tele; trascinamento a 120 FPS con guide magnetiche di allineamento, doppio clic sullo sfondo per creare note, rinomina personalizzata (`F2`) di note/file/link, zoom sulla selezione (`Shift+2`), minimappa interattiva, Annulla/Ripeti completo e contrasto tema chiaro/scuro perfezionato.
+- **Motore Rust + AVX2/SSE4.2, esportazioni pulite e solidità Android** — rimosse copie superflue da 64 MB in compositing/sfocatura 4K, parità AVX2 su pixel trasparenti + `vzeroupper`, esclusione di artboard/canvas/binari dalle esportazioni manoscritto (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX), protezione anti zip-bomb, configurazione loopback Android e tutorial ampliato a **45 passaggi**.
 
 ## Cosa c'è dentro
 
@@ -31,7 +31,7 @@ Versione: **v0.2.5** | Licenza: **GPL-3.0** | Autore: **Vestevi**
 - **Grafico della conoscenza 2D/3D**: grafico ad alta velocità per migliaia di nodi (griglia hash spaziale), **Modalità Vault vs Modalità Ketharune completa** attiva/disattiva (preservando la semantica e le coordinate del collegamento Markdown-vault importato), strumento Mano/Pan (`H`, `Space`, `Alt+Drag` o trascinamento con il pulsante destro del mouse) in modo da non trascinare mai accidentalmente i nodi, layout 2D senza sovrapposizione con ruoli gerarchici di dipendenza strutturale (`Root / Hub / Bridge / Branch / Leaf / Isolated`) e sfondi anello/livello/cluster, sistema multi-pianeta dedicato (pianeti e anelli illimitati, preimpostazioni, nuclei planetari di cartelle/documenti, assegnazione di zone per nodo), layout in cluster, forzato, radiale e gerarchico, selezione riquadro di selezione (`Shift + Drag`), trascinamento di gruppi con annulla/ripeti, frecce direzionali, preimpostazioni fotocamera 3D, attivazione/disattivazione inversione trascinamento mouse 3D, PageRank, centralità metriche, percorso più breve ed esportazione SVG/PNG/JSON.
 - **Database e SQL**: SQLite 3 integrato, progettazione di schemi visivi, console di query SQL, quattro visualizzazioni (`Table`, `Kanban`, `Cards`, `Summary`), filtri, ordinamento ed esportazione CSV.
 - **Analisi**: punteggi di leggibilità, complessità del testo, rapporto dialoghi, ripetizioni, ritmo, statistiche della sessione di scrittura e strisce.
-- **Tutorial interattivo sull'app**: guida integrata in 39 passaggi in 9 moduli con ricerca sommario in tempo reale che copre ogni funzionalità di Ketharune.
+- **Tutorial interattivo sull'app**: guida integrata in 45 passaggi in 9 moduli con ricerca sommario in tempo reale che copre ogni funzionalità di Ketharune.
 - **Writing Academy**: struttura di corsi personalizzata (ruolo, formato, profondità): 38 moduli (24 principali + 14 formati), 170 lezioni, 85 termini di glossario, 42 domande quiz curate (più esami di terminologia dinamica con correzioni mirate) e 44 esercizi pratici con valutazione deterministica locale istantanea. Accessibile dalla schermata iniziale per impostazione predefinita, con un interruttore facoltativo all'interno dei progetti.
 - **Lettore musicale e ambientale**: playlist Lofi Hip Hop in bundle (50 tracce), tre registrazioni ambientali da 10 minuti (pioggia, caffè, camino), rumore profondo e suoni di macchina da scrivere. Carica la tua musica (MP3, WAV, OGG, FLAC, M4A), preferiti, playlist personalizzate, coda Up Next, ricerca di ±10 secondi, preimpostazioni EQ a 3 bande, timer di spegnimento con dissolvenza in chiusura, volume percentuale e una finestra mobile trascinabile.
 - **Coautore AI locale (facoltativo)**: si connette a Ollama locale (rilevato automaticamente all'avvio), LM Studio, OpenAI, OpenRouter, Groq o qualsiasi API compatibile con OpenAI. Il contesto del progetto inviato al modello può essere visualizzato e modificato manualmente.
@@ -59,15 +59,15 @@ L'interfaccia, i messaggi di backend, i modelli e l'Accademia di scrittura sono 
 
 ## Installazione
 
-I binari `v0.2.5` predefiniti sono pubblicati su [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). I checksum di integrità si trovano in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+I binari `v0.3.0` predefiniti sono pubblicati su [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). I checksum di integrità si trovano in [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opzione | File | Note |
 |---|---|---|
 | Installatore (NSIS) | `Ketharune-setup.exe` | Selezione della lingua e rilevamento della versione esistente |
-| Installatore (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Pacchetto standard di Windows Installer |
-| Portatile | `Ketharune portable windows v0.2.5.zip` | Nessuna installazione richiesta; `portable.txt` memorizza i dati in `KetharuneData` accanto all'exe |
+| Installatore (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Pacchetto standard di Windows Installer |
+| Portatile | `Ketharune portable windows v0.3.0.zip` | Nessuna installazione richiesta; `portable.txt` memorizza i dati in `KetharuneData` accanto all'exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ I pacchetti sono creati da [linux-build.yml](../../.github/workflows/linux-build
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, APK di rilascio firmati)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (dispositivi più moderni)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablet ed emulatori x86)
-- `ketharune-0.2.5-universal.apk` (APK universale)
+- `ketharune-0.3.0-arm64-v8a.apk` (dispositivi più moderni)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablet ed emulatori x86)
+- `ketharune-0.3.0-universal.apk` (APK universale)
 
 ## Scorciatoie da tastiera
 

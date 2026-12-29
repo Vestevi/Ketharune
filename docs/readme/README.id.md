@@ -8,15 +8,15 @@ Ketharune adalah ruang kerja desktop dan seluler lokal pertama untuk penulis, pe
 
 Semua proyek, pengaturan, dan file audio tetap ada di komputer atau ponsel Anda. Tanpa cloud, tanpa langganan, dan tanpa telemetri.
 
-Versi: **v0.2.5** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
+Versi: **v0.3.0** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
 
-## Yang Baru di v0.2.5
+## Yang Baru di v0.3.0
 
-- **Menu Klik Kanan Bertema di Seluruh Aplikasi** — menu dan submenu kontekstual khusus untuk setiap elemen di Naskah, Editor, Tab, Studio Grafis (kanvas & layer), Kanvas Tak Terbatas, Kartu, Kerangka, Basis Data, Peta Pikiran, Linimasa, Grafik, Inspektur, dan Layar Utama sesuai tema aktif dan **Crystal Glass**.
-- **Studio Kanvas Grafis Bebas Hang** — menghilangkan freeze sepenuhnya bahkan pada kanvas 4K dan RAM terbatas melalui jalur biner DataPipe di luar thread UI serta penyimpanan PNG asinkron.
-- **Alat Tangan, Zoom Nyaman & Kuas Akurat 1:1 per Piksel** — alat **Tangan (`H`)** dan **Zoom (`Z`)**, zoom langsung dengan roda mouse menuju kursor (`5%–3200%`), penggeser zoom bawah + kisi piksel, dan goresan `1 px` tepat sasaran tanpa jeda.
-- **Mesin Rust + Assembler x86_64 AVX2/SSE4.2 (24 Kernel ASM)** — matriks warna gabungan satu lintasan, blur vertikal Q16, vinyet, pemindai area berubah, fisika grafik 2D/3D, pencarian tanpa alokasi, metrik UTF-8, dan CRC32C perangkat keras.
-- **Inti OOP Modular & Sinkronisasi 26 Bahasa** — arsitektur `src/core/` yang rapi dan mudah dikembangkan dengan terjemahan penuh di semua 26 bahasa.
+- **Jaringan Relasi Kartu & Studio «Diagram Tautan» (`1:N`, `1:1`, `N:1`, `N:M`)** — hubungkan kartu di Papan Kartu dengan semua kardinalitas dan penyatuan otomatis jaringan transitif, garis ortogonal rapi saat kursor diarahkan, port magnetis, serta tampilan ke-4 khusus dengan zoom vektor dan tata letak otomatis.
+- **Diagram ER SQLite Interaktif & Foreign Key Visual** — susun tabel bebas di kanvas ER dengan zoom (`Ctrl+Roda`, Pas ke layar, tata letak tersimpan per basis data) dan seret dari port kolom ke tabel lain untuk membuat `FOREIGN KEY` asli (`1:N` & `1:1`, `ON DELETE` / `ON UPDATE`).
+- **Label Proyek Kustom di Mana Saja** — buat label berwarna tanpa batas dengan nama dan warna bebas yang langsung aktif di Inspektur, Naskah (termasuk edit massal), Kartu, Kerangka, Basis Data, dan Grafik 2D/3D.
+- **Teks Vektor Tajam & Kanvas Tak Terbatas 120 FPS (`.canvas`)** — buram GPU pada kartu dan kanvas dihilangkan; seret mulus 120 FPS dengan panduan sejajar magnetis, klik ganda latar untuk membuat catatan, ubah nama (`F2`) untuk kartu/file/tautan, zoom ke pilihan (`Shift+2`), minimap interaktif, Undo/Redo lengkap, serta kontras tema terang/gelap yang tajam.
+- **Mesin Rust + AVX2/SSE4.2, Ekspor Bersih & Penguatan Android** — menghilangkan salinan buffer 64 MB berlebih pada kompositing & blur 4K, memperbaiki ketajaman AVX2 piksel transparan + `vzeroupper`, mengecualikan JSON artboard/kanvas/biner dari ekspor naskah (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX), batas baca anti zip-bomb, konfigurasi loopback Android, dan tutorial interaktif **45 langkah**.
 
 ## Apa yang ada di dalamnya
 
@@ -31,7 +31,7 @@ Versi: **v0.2.5** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
 - **Grafik Pengetahuan 2D / 3D** — grafik berkecepatan tinggi untuk ribuan node (kisi hash spasial), **Mode Vault vs Mode Penuh Ketharune** (mempertahankan semantik dan koordinat tautan Markdown-vault yang diimpor), alat Tangan/Pan (`H`, `Space`, `Alt+Drag`, atau Seret kanan) sehingga Anda tidak akan pernah menyeret simpul secara tidak sengaja, tata letak 2D yang tidak tumpang tindih dengan peran hierarki ketergantungan struktural (`Root / Hub / Bridge / Branch / Leaf / Isolated`) dan latar belakang ring/tier/cluster, sistem multi-planet khusus (planet dan cincin tak terbatas, preset, inti planet folder/dokumen, penetapan zona per-node), tata letak berkerumun, gaya, radial, dan hierarki, pemilihan kotak tenda (`Shift + Drag`), penarikan grup dengan undo/redo, panah arah, preset kamera 3D, tombol pembalik seret mouse 3D, PageRank, metrik sentralitas, jalur terpendek, dan ekspor SVG / PNG / JSON.
 - **Database & SQL** — SQLite 3 bawaan, perancang skema visual, konsol kueri SQL, empat tampilan (`Table`, `Kanban`, `Cards`, `Summary`), filter, pengurutan, dan ekspor CSV.
 - **Analitik** — skor keterbacaan, kompleksitas teks, rasio dialog, pengulangan, tempo, statistik sesi penulisan, dan coretan.
-- **Tutorial Aplikasi Interaktif** — panduan 39 langkah bawaan dalam 9 modul dengan pencarian TOC langsung yang mencakup setiap fitur Ketharune.
+- **Tutorial Aplikasi Interaktif** — panduan 45 langkah bawaan dalam 9 modul dengan pencarian TOC langsung yang mencakup setiap fitur Ketharune.
 - **Akademi Menulis** — pembuat kursus yang dipersonalisasi (peran, format, kedalaman): 38 modul (24 inti + 14 format), 170 pelajaran, 85 istilah glosarium, 42 pertanyaan kuis yang dikurasi (ditambah ujian terminologi dinamis dengan remediasi yang ditargetkan), dan 44 latihan praktik dengan penilaian deterministik lokal instan. Dapat diakses dari layar beranda secara default, dengan tombol opsional di dalam proyek.
 - **Music & Ambient Player** — paket playlist Lofi Hip Hop (50 lagu), tiga rekaman ambient berdurasi 10 menit (hujan, kafe, perapian), kebisingan fokus dalam, dan suara mesin tik. Unggah musik Anda sendiri (MP3, WAV, OGG, FLAC, M4A), favorit, daftar putar khusus, antrean Berikutnya, pencarian ±10 detik, preset EQ 3-band, pengatur waktu tidur dengan fade-out, volume persentase, dan jendela mengambang yang dapat diseret.
 - **Rekan Penulis AI Lokal (opsional)** — terhubung ke Ollama lokal (terdeteksi otomatis saat startup), LM Studio, OpenAI, OpenRouter, Groq, atau API apa pun yang kompatibel dengan OpenAI. Konteks proyek yang dikirim ke model dapat dilihat dan diedit secara manual.
@@ -59,15 +59,15 @@ Antarmuka, pesan backend, templat, dan Akademi Penulisan diterjemahkan ke dalam 
 
 ## Instalasi
 
-Biner `v0.2.5` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Biner `v0.3.0` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Pilihan | Mengajukan | Catatan |
 |---|---|---|
 | Pemasang (NSIS) | `Ketharune-setup.exe` | Pemilihan bahasa dan deteksi versi yang ada |
-| Pemasang (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Paket Penginstal Windows standar |
-| Portabel | `Ketharune portable windows v0.2.5.zip` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
+| Pemasang (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Paket Penginstal Windows standar |
+| Portabel | `Ketharune portable windows v0.3.0.zip` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paket dibuat oleh [linux-build.yml](../../.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, APK rilis bertanda tangan)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (sebagian besar perangkat modern)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablet dan emulator x86)
-- `ketharune-0.2.5-universal.apk` (APK universal)
+- `ketharune-0.3.0-arm64-v8a.apk` (sebagian besar perangkat modern)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablet dan emulator x86)
+- `ketharune-0.3.0-universal.apk` (APK universal)
 
 ## Pintasan Papan Ketik
 

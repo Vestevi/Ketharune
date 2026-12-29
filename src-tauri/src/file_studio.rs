@@ -588,9 +588,10 @@ fn build_epub(title: &str, text: &str) -> Result<Vec<u8>, String> {
     ])
 }
 
-fn build_sqlite_bytes() -> Result<Vec<u8>, String> {
-    let tmp = std::env::temp_dir().join(format!(
-        "ketharune-new-db-{}-{}.sqlite",
+fn build_sqlite_bytes(base_dir: &Path) -> Result<Vec<u8>, String> {
+    let _ = std::fs::create_dir_all(base_dir);
+    let tmp = base_dir.join(format!(
+        ".ketharune-new-db-{}-{}.sqlite",
         std::process::id(),
         chrono::Local::now().timestamp_nanos_opt().unwrap_or(0)
     ));
@@ -609,6 +610,14 @@ fn build_sqlite_bytes() -> Result<Vec<u8>, String> {
     let bytes = std::fs::read(&tmp).map_err(|e| format!("SQLite read error: {e}"))?;
     let _ = std::fs::remove_file(&tmp);
     Ok(bytes)
+}
+
+const MAX_ZIP_ENTRY_BYTES: u64 = 8 * 1024 * 1024;
+
+fn read_zip_entry_capped<R: Read>(r: &mut R) -> String {
+    let mut buf = Vec::new();
+    let _ = r.take(MAX_ZIP_ENTRY_BYTES).read_to_end(&mut buf);
+    String::from_utf8_lossy(&buf).into_owned()
 }
 
 fn build_empty_zip() -> Vec<u8> {
@@ -712,7 +721,7 @@ pub fn create_starter_file(
         "mp3" => build_mp3(),
         "mp4" | "m4v" | "mov" => build_mp4(),
         "zip" => build_empty_zip(),
-        "sqlite" | "sqlite3" | "db" | "db3" | "s3db" => build_sqlite_bytes()?,
+        "sqlite" | "sqlite3" | "db" | "db3" | "s3db" => build_sqlite_bytes(data_dir)?,
         _ => {
             if !initial_text.is_empty() {
                 initial_text.as_bytes().to_vec()
@@ -1215,8 +1224,7 @@ pub fn inspect_asset(
 
             if ext == "docx" || names.iter().any(|n| n == "word/document.xml") {
                 if let Ok(mut f) = archive.by_name("word/document.xml") {
-                    let mut xml = String::new();
-                    let _ = f.read_to_string(&mut xml);
+                    let xml = read_zip_entry_capped(&mut f);
                     extracted_text = strip_xml_tags(&xml);
                     extracted_kind = "document".to_string();
                 }
@@ -1225,8 +1233,7 @@ pub fn inspect_asset(
                 || names.iter().any(|n| n == "content.xml")
             {
                 if let Ok(mut f) = archive.by_name("content.xml") {
-                    let mut xml = String::new();
-                    let _ = f.read_to_string(&mut xml);
+                    let xml = read_zip_entry_capped(&mut f);
                     if ext == "ods" || ext == "ots" {
                         let text = strip_xml_tags(&xml);
                         extracted_text = text;
@@ -1249,8 +1256,7 @@ pub fn inspect_asset(
                 let mut parts = Vec::new();
                 for (si, sn) in slide_names.iter().enumerate() {
                     if let Ok(mut f) = archive.by_name(sn) {
-                        let mut xml = String::new();
-                        let _ = f.read_to_string(&mut xml);
+                        let xml = read_zip_entry_capped(&mut f);
                         let t = strip_xml_tags(&xml);
                         parts.push(format!("--- Slide {} ---\n{}", si + 1, t));
                     }
@@ -1264,8 +1270,7 @@ pub fn inspect_asset(
                 || names.iter().any(|n| n.starts_with("xl/worksheets/sheet"))
             {
                 let shared = if let Ok(mut f) = archive.by_name("xl/sharedStrings.xml") {
-                    let mut xml = String::new();
-                    let _ = f.read_to_string(&mut xml);
+                    let xml = read_zip_entry_capped(&mut f);
                     parse_xlsx_shared_strings(&xml)
                 } else {
                     Vec::new()
@@ -1278,8 +1283,7 @@ pub fn inspect_asset(
                 sheet_names.sort();
                 for sn in sheet_names.iter().take(20) {
                     if let Ok(mut f) = archive.by_name(sn) {
-                        let mut xml = String::new();
-                        let _ = f.read_to_string(&mut xml);
+                        let xml = read_zip_entry_capped(&mut f);
                         let label = sn
                             .rsplit('/')
                             .next()
@@ -1311,8 +1315,7 @@ pub fn inspect_asset(
                 let mut parts = Vec::new();
                 for cn in chapter_names.iter().take(40) {
                     if let Ok(mut f) = archive.by_name(cn) {
-                        let mut html = String::new();
-                        let _ = f.read_to_string(&mut html);
+                        let html = read_zip_entry_capped(&mut f);
                         let t = strip_xml_tags(&html);
                         if !t.is_empty() {
                             parts.push(t);

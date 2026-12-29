@@ -8,15 +8,15 @@ Ketharune yazarlar, senaristler, araştırmacılar ve dünya inşaatçıları i�
 
 Tüm projeler, ayarlar ve ses dosyaları kesinlikle bilgisayarınızda veya telefonunuzda kalır. Bulut yok, abonelik yok ve telemetri yok.
 
-Sürüm: **v0.2.5** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
+Sürüm: **v0.3.0** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
 
-## v0.2.5 Yenilikleri
+## v0.3.0 Yenilikleri
 
-- **Tüm Uygulamada Temaya Uyumlu Sağ Tık Bağlam Menüleri** — Taslak, Düzenleyici, Sekmeler, Grafik Stüdyosu (tuval ve katmanlar), Sonsuz Tuval, Kartlar, Anahat, Veritabanı, Zihin Haritası, Zaman Çizelgesi, Grafik, Denetçi ve Ana Ekranda her öğeye özel menü ve alt menüler (**Crystal Glass** ve tüm temalarla uyumlu).
-- **Donmasız Grafik Tuval Stüdyosu** — ana iş parçacığı dışı ikili loopback DataPipe ve eşzamansız arka plan PNG kaydı ile 4K tuvallerde ve düşük RAM’de bile donmalar tamamen giderildi.
-- **El Aracı, Akıcı Yakınlaştırma ve 1:1 Piksel Hassasiyetinde Fırça** — **El (`H`)** ve **Yakınlaştırma (`Z`)** araçları, imleç odaklı doğrudan tekerlek yakınlaştırması (`5%–3200%`), alt yakınlaştırma kaydırıcısı + piksel ızgarası ve gecikmesiz tam `1 px` çizim.
-- **Rust + x86_64 AVX2/SSE4.2 Assembler Motoru (24 ASM Çekirdeği)** — tek geçişli birleşik renk matrisi, Q16 dikey bulanıklık, vinyet, değişen bölge tarayıcısı, 2D/3D grafik fiziği, bellek ayırmayan arama, UTF-8 metrikleri ve donanım CRC32C.
-- **Modüler OOP Çekirdeği ve 26 Dil Eşitlemesi** — daha kolay geliştirme ve kararlılık için yapılandırılmış `src/core/` mimarisi ve 26 dilin tamamında eksiksiz çeviri.
+- **Kart İlişki Ağları ve «Bağlantı Şeması» Stüdyosu (`1:N`, `1:1`, `N:1`, `N:M`)** — Kartlar görünümünde tüm kardinalitelerle kart bağlayın, geçişli zincirler otomatik olarak tek ağda birleşsin; üzerine gelince görünen temiz dik açılı çizgiler, manyetik bağlantı noktaları, otomatik yerleşim ve keskin vektör yakınlaştırmalı 4. görünüm.
+- **Etkileşimli SQLite ER Diyagramı ve Görsel Foreign Key’ler** — yakınlaştırılabilir ER tuvalinde (`Ctrl+Tekerlek`, Sığdır, veritabanı başına kayıtlı yerleşim) tabloları düzenleyin ve sütun portundan sürükleyerek gerçek `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) oluşturun.
+- **Her Yerde Özel Proje Etiketleri** — sınırsız renkli özel etiket oluşturun; Denetçi, Taslak (toplu düzenleme dahil), Kartlar, Anahat, Veritabanı ve 2D/3D Grafikte anında kullanın.
+- **Net Vektör Metin ve Akıcı 120 FPS Sonsuz Tuval (`.canvas`)** — kart ve tuvallerdeki GPU bulanıklığı giderildi; manyetik hizalama kılavuzlarıyla 120 FPS sürükleme, boş alana çift tıklayarak not ekleme, kart/dosya/bağlantı yeniden adlandırma (`F2`), seçime yakınlaştırma (`Shift+2`), açılır mini harita, tam Geri Al/Yinele ve iyileştirilmiş açık/koyu tema kontrastı.
+- **Rust + AVX2/SSE4.2 Motoru, Temiz Dışa Aktarım ve Android Güçlendirmesi** — 4K birleştirme ve bulanıklıkta gereksiz 64 MB bellek kopyaları kaldırıldı, şeffaf piksel AVX2 netleştirme + `vzeroupper` düzeltildi, el yazması dışa aktarımlarından (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX) ham artboard/canvas JSON verisi çıkarıldı, zip-bomb koruması, Android loopback ağ güvenliği ve **45 adımlı** etkileşimli eğitim eklendi.
 
 ## İçeride ne var
 
@@ -31,7 +31,7 @@ Sürüm: **v0.2.5** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
 - **2B / 3B Bilgi Grafiği** — binlerce düğüm için yüksek hızlı grafik (uzaysal karma ızgara), **Kasa Modu ve Tam Ketharune Modu** geçişi (içe aktarılan Markdown-kasa bağlantısı anlamlarını ve koordinatlarını korur), El/Pan aracı (`H`, `Space`, `Alt+Drag` veya Sağa sürükle) böylece düğümleri yanlışlıkla sürüklemezsiniz, yapısal bağımlılıkla sıfır örtüşmeli 2B düzenler hiyerarşi rolleri (`Root / Hub / Bridge / Branch / Leaf / Isolated`) ve halka/katman/küme arka planları, özel çoklu gezegen sistemi (sınırsız gezegen ve halka, ön ayarlar, klasör/belge gezegen çekirdekleri, düğüm başına bölge ataması), kümelenmiş, kuvvet, radyal ve hiyerarşik düzenler, seçim çerçevesi kutusu seçimi (`Shift + Drag`), geri alma/yineleme ile grup sürükleme, yön okları, 3B kamera ön ayarları, 3B fare sürükleyerek ters çevirme geçiş, PageRank, merkezilik ölçümleri, en kısa yol ve SVG/PNG/JSON dışa aktarımı.
 - **Veritabanı ve SQL** — yerleşik SQLite 3, görsel şema tasarımcısı, SQL sorgu konsolu, dört görünüm (`Table`, `Kanban`, `Cards`, `Summary`), filtreler, sıralama ve CSV dışa aktarma.
 - **Analitik** — okunabilirlik puanları, metin karmaşıklığı, diyalog oranı, tekrarlar, ilerleme hızı, yazma oturumu istatistikleri ve çizgiler.
-- **Etkileşimli Uygulama Eğitimi** — Ketharune'nin tüm özelliklerini kapsayan canlı TOC aramasıyla 9 modülde 39 adımlı yerleşik kılavuz.
+- **Etkileşimli Uygulama Eğitimi** — Ketharune'nin tüm özelliklerini kapsayan canlı TOC aramasıyla 9 modülde 45 adımlı yerleşik kılavuz.
 - **Yazma Akademisi** — kişiselleştirilmiş kurs oluşturucu (rol, format, derinlik): 38 modül (24 temel + 14 format), 170 ders, 85 sözlük terimi, 42 özel olarak hazırlanmış sınav sorusu (artı hedeflenen iyileştirme ile dinamik terminoloji sınavları) ve anında yerel deterministik derecelendirme ile 44 pratik alıştırma. Projelerin içinde isteğe bağlı bir geçiş ile varsayılan olarak ana ekrandan erişilebilir.
 - **Müzik ve Ortam Oynatıcı** — birlikte verilen Lofi Hip Hop çalma listesi (50 parça), üç adet 10 dakikalık ortam kaydı (yağmur, kafe, şömine), derin odak gürültüsü ve daktilo sesleri. Kendi müziğinizi (MP3, WAV, OGG, FLAC, M4A), favorilerinizi, özel çalma listelerinizi, Sıradaki sırayı, ±10 saniyelik aramayı, 3 bantlı EQ ön ayarlarını, yavaş yavaş kapanma özelliğine sahip uyku zamanlayıcısını, yüzde ses düzeyini ve sürüklenebilir kayan pencereyi yükleyin.
 - **Yerel AI Ortak Yazar (isteğe bağlı)** — yerel Ollama'ya (başlangıçta otomatik olarak algılanır), LM Studio, OpenAI, OpenRouter, Groq veya herhangi bir OpenAI uyumlu API'ye bağlanır. Modele gönderilen proje içeriği manuel olarak görüntülenebilir ve düzenlenebilir.
@@ -59,15 +59,15 @@ Arayüz, arka uç mesajları, şablonlar ve Yazma Akademisi 26 dile çevrilmişt
 
 ## Kurulum
 
-Önceden oluşturulmuş `v0.2.5` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
+Önceden oluşturulmuş `v0.3.0` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
 
 ### Windows (10/11, x64)
 
 | Seçenek | Dosya | Notlar |
 |---|---|---|
 | Yükleyici (NSIS) | `Ketharune-setup.exe` | Dil seçimi ve mevcut sürüm tespiti |
-| Yükleyici (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standart Windows Installer paketi |
-| Taşınabilir | `Ketharune portable windows v0.2.5.zip` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
+| Yükleyici (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Installer paketi |
+| Taşınabilir | `Ketharune portable windows v0.3.0.zip` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarafından 
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, imzalı sürüm APK'ları)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (çoğu modern cihaz)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 tablet ve emülatörler)
-- `ketharune-0.2.5-universal.apk` (evrensel APK)
+- `ketharune-0.3.0-arm64-v8a.apk` (çoğu modern cihaz)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 tablet ve emülatörler)
+- `ketharune-0.3.0-universal.apk` (evrensel APK)
 
 ## Klavye Kısayolları
 

@@ -456,7 +456,14 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
               <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="rounded-2xl nd-sheet px-5 py-3.5 flex items-center justify-between gap-4 hover:border-accent/50 transition-all">
                 <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <div data-i18n-ignore className="font-semibold text-sm truncate">{project.title}</div>
+                    <div className="flex items-center gap-2">
+                      <div data-i18n-ignore className="font-semibold text-sm truncate">{project.title}</div>
+                      {openProjectIds.has(project.id) && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium shrink-0">
+                          {tr(lang, 'Открыт')}
+                        </span>
+                      )}
+                    </div>
                     <div data-i18n-ignore className="text-xs truncate" style={{ color: 'var(--nd-ink-3)' }}>
                       {project.author || tr(lang, 'Без автора')} · {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
                     </div>
@@ -474,6 +481,9 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                   </div>
                 ) : (
                   <div className="flex items-center gap-0.5">
+                    {openProjectIds.has(project.id) && (
+                      <button onClick={() => void closeOpenProject(project.id)} title={tr(lang, 'Закрыть проект')} className="p-1.5 rounded-full hover:bg-amber-500/15 text-amber-600 dark:text-amber-400"><X className="w-3.5 h-3.5" /></button>
+                    )}
                     <button onClick={() => exportProject(project.id)} title={tr(lang, 'Экспорт проекта')} className="p-1.5 rounded-full nd-hover text-accent"><Download className="w-3.5 h-3.5" /></button>
                     <button onClick={() => { setPendingDelete(project.id); setDeleteStage(1); }} title={tr(lang, 'Удалить проект')} className="p-1.5 rounded-full hover:bg-red-500/10 text-red-500"><Trash2 className="w-3.5 h-3.5" /></button>
                   </div>
@@ -653,7 +663,14 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                   <div key={project.id} onContextMenu={(e) => openProjectCardMenu(e, project)} className="rounded-lg border nd-border px-3.5 py-2.5 flex items-center justify-between gap-3 hover:border-accent/60 transition-all" style={{ backgroundColor: 'var(--nd-surface)' }}>
                     <button onClick={() => loadProject(project.id)} className="flex-1 min-w-0 text-left flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div data-i18n-ignore className="text-sm font-semibold truncate">{project.title}</div>
+                        <div className="flex items-center gap-2">
+                          <div data-i18n-ignore className="text-sm font-semibold truncate">{project.title}</div>
+                          {openProjectIds.has(project.id) && (
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium shrink-0">
+                              {tr(lang, 'Открыт')}
+                            </span>
+                          )}
+                        </div>
                         <div data-i18n-ignore className="text-[11px] font-mono truncate" style={{ color: 'var(--nd-ink-3)' }}>
                           {project.author || tr(lang, 'Без автора')} // {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
                         </div>
@@ -671,6 +688,9 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                       </div>
                     ) : (
                       <div className="flex items-center gap-0.5 shrink-0">
+                        {openProjectIds.has(project.id) && (
+                          <button onClick={() => void closeOpenProject(project.id)} title={tr(lang, 'Закрыть проект')} className="p-1.5 rounded hover:bg-amber-500/15 text-amber-600 dark:text-amber-400"><X className="w-3.5 h-3.5" /></button>
+                        )}
                         <button onClick={() => exportProject(project.id)} title={tr(lang, 'Экспорт проекта')} className="p-1.5 rounded nd-hover text-accent"><Download className="w-3.5 h-3.5" /></button>
                         <button onClick={() => { setPendingDelete(project.id); setDeleteStage(1); }} title={tr(lang, 'Удалить проект')} className="p-1.5 rounded hover:bg-red-500/10 text-red-500"><Trash2 className="w-3.5 h-3.5" /></button>
                       </div>
@@ -745,9 +765,16 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                 >
                   <button onClick={() => loadProject(project.id)} className="w-full flex flex-col items-stretch justify-start text-left gap-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 w-full">
-                      <h3 data-i18n-ignore className="text-[15px] leading-5 font-semibold truncate group-hover:text-accent dark:group-hover:text-dark-accent transition-colors">
-                        {project.title}
-                      </h3>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <h3 data-i18n-ignore className="text-[15px] leading-5 font-semibold truncate group-hover:text-accent dark:group-hover:text-dark-accent transition-colors">
+                          {project.title}
+                        </h3>
+                        {openProjectIds.has(project.id) && (
+                          <span className="text-[10px] leading-4 px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium shrink-0">
+                            {tr(lang, 'Открыт')}
+                          </span>
+                        )}
+                      </div>
                       <span className="text-[10px] leading-4 font-medium px-2 py-0.5 rounded-full border nd-border shrink-0" style={{ color: 'var(--nd-ink-2)', backgroundColor: 'var(--nd-sheet)' }}>
                         {tr(lang, workKindLabels[project.workKind as keyof typeof workKindLabels] ?? project.workKind)}
                       </span>
@@ -790,6 +817,15 @@ export function WelcomeScreen({ onStartTutorial }: { onStartTutorial?: () => voi
                         </div>
                       ) : (
                         <div className="flex items-center gap-1">
+                          {openProjectIds.has(project.id) && (
+                            <button
+                              onClick={() => void closeOpenProject(project.id)}
+                              title={tr(lang, 'Закрыть проект')}
+                              className="p-1.5 rounded-lg hover:bg-amber-500/15 text-amber-600 dark:text-amber-400 transition-colors"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                           <button
                             onClick={() => exportProject(project.id)}
                             title={tr(lang, 'Экспорт проекта')}

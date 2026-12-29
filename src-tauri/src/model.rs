@@ -79,8 +79,7 @@ pub enum Status {
     Done,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub enum Label {
     #[default]
     None,
@@ -90,6 +89,92 @@ pub enum Label {
     Green,
     Blue,
     Violet,
+    Custom(String),
+}
+
+impl Label {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Label::None => "none",
+            Label::Red => "red",
+            Label::Orange => "orange",
+            Label::Gold => "gold",
+            Label::Green => "green",
+            Label::Blue => "blue",
+            Label::Violet => "violet",
+            Label::Custom(id) => id.as_str(),
+        }
+    }
+
+    pub fn from_str_lossy(raw: &str) -> Self {
+        let trimmed = raw.trim();
+        match trimmed {
+            "" | "none" | "None" => Label::None,
+            "red" | "Red" => Label::Red,
+            "orange" | "Orange" => Label::Orange,
+            "gold" | "Gold" => Label::Gold,
+            "green" | "Green" => Label::Green,
+            "blue" | "Blue" => Label::Blue,
+            "violet" | "Violet" => Label::Violet,
+            other => {
+                let clean: String = other.chars().filter(|c| !c.is_control()).take(64).collect();
+                if clean.is_empty() {
+                    Label::None
+                } else {
+                    Label::Custom(clean)
+                }
+            }
+        }
+    }
+}
+
+impl Serialize for Label {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for Label {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        Ok(Label::from_str_lossy(&s))
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomLabel {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub color: String,
+}
+
+fn default_card_link_kind() -> String {
+    "oneToMany".to_string()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct CardLink {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub source_id: String,
+    #[serde(default)]
+    pub target_id: String,
+    #[serde(default)]
+    pub label: String,
+    #[serde(default = "default_card_link_kind")]
+    pub kind: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
@@ -422,6 +507,10 @@ pub struct Project {
     pub graph_positions: HashMap<String, GraphPoint>,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub graph_link_mode: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub custom_labels: Vec<CustomLabel>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub card_links: Vec<CardLink>,
     #[serde(default)]
     pub created: String,
     #[serde(default)]
@@ -459,6 +548,8 @@ impl Default for Project {
             ai_strict_rules: String::new(),
             graph_positions: HashMap::new(),
             graph_link_mode: String::new(),
+            custom_labels: Vec::new(),
+            card_links: Vec::new(),
             created: String::new(),
             modified: String::new(),
         }
@@ -481,6 +572,80 @@ pub fn words(text: &str) -> u32 {
     crate::asm_kernels::asm_count_words_utf8(text)
 }
 
+/// Strips leading YAML frontmatter (`--- ... ---`) so project/SQLite word counts
+/// match the frontend's prose-only word counter (never counting YAML metadata keys).
+pub fn strip_yaml_frontmatter(text: &str) -> &str {
+    let trimmed = text.strip_prefix('\u{FEFF}').unwrap_or(text);
+    let after_open = if let Some(rest) = trimmed.strip_prefix("---\r\n") {
+        rest
+    } else if let Some(rest) = trimmed.strip_prefix("---\n") {
+        rest
+    } else {
+        return trimmed;
+    };
+    let mut offset = 0usize;
+    for line in after_open.split_inclusive('\n') {
+        let clean = line.trim_end_matches(&['\r', '\n'][..]);
+        offset += line.len();
+        if clean == "---" {
+            return &after_open[offset..];
+        }
+    }
+    trimmed
+}
+
+fn is_non_prose_ext(ext: &str) -> bool {
+    matches!(
+        ext,
+        "json" | "jsonc" | "jsonl" | "csv" | "tsv" | "xml" | "html" | "htm" | "css" | "scss"
+            | "less" | "js" | "jsx" | "ts" | "tsx" | "mjs" | "cjs" | "py" | "rs" | "go" | "java"
+            | "kt" | "c" | "h" | "cpp" | "hpp" | "rb" | "php" | "cs" | "swift" | "lua" | "sql"
+            | "yaml" | "yml" | "toml" | "ini" | "cfg" | "conf" | "env" | "properties" | "gradle"
+            | "sh" | "bash" | "zsh" | "ps1" | "bat" | "cmd" | "svg" | "proto" | "graphql" | "gql"
+            | "diff" | "patch" | "bib"
+    )
+}
+
+/// Counts ONLY user-authored prose words inside a `Node`, ignoring artboard JSON,
+/// binary/code/data extensions, YAML frontmatter, and `.canvas` structural JSON keys.
+pub fn node_prose_words(node: &Node) -> u32 {
+    if node.kind != NodeKind::Document || node.media_kind == "artboard" {
+        return 0;
+    }
+    if !node.asset_path.is_empty() && node.content.is_empty() {
+        return 0;
+    }
+    let ext = node.file_ext.trim().trim_start_matches('.').to_ascii_lowercase();
+    if ext == "canvas" {
+        if let Ok(val) = serde_json::from_str::<serde_json::Value>(&node.content) {
+            let mut sum = 0u32;
+            if let Some(arr) = val.get("nodes").and_then(|v| v.as_array()) {
+                for n in arr {
+                    if let Some(t) = n.get("text").and_then(|v| v.as_str()) {
+                        sum += words(t);
+                    }
+                    if let Some(l) = n.get("label").and_then(|v| v.as_str()) {
+                        sum += words(l);
+                    }
+                }
+            }
+            if let Some(arr) = val.get("edges").and_then(|v| v.as_array()) {
+                for e in arr {
+                    if let Some(l) = e.get("label").and_then(|v| v.as_str()) {
+                        sum += words(l);
+                    }
+                }
+            }
+            return sum;
+        }
+        return 0;
+    }
+    if !ext.is_empty() && is_non_prose_ext(&ext) {
+        return 0;
+    }
+    words(strip_yaml_frontmatter(&node.content))
+}
+
 pub fn walk<F: FnMut(&Node, usize)>(nodes: &[Node], depth: usize, f: &mut F) {
     for node in nodes {
         f(node, depth);
@@ -498,9 +663,7 @@ pub fn walk_mut<F: FnMut(&mut Node)>(nodes: &mut [Node], f: &mut F) {
 pub fn total_words(nodes: &[Node]) -> u32 {
     let mut total = 0u32;
     walk(nodes, 0, &mut |node, _| {
-        if node.kind == NodeKind::Document && node.media_kind != "artboard" {
-            total += words(&node.content);
-        }
+        total += node_prose_words(node);
     });
     total
 }
@@ -666,6 +829,89 @@ mod tests {
         assert_eq!(words("кое-как и сегодня"), 3);
         assert_eq!(words(""), 0);
         assert_eq!(words("— тишина —"), 1);
+    }
+
+    #[test]
+    fn node_prose_words_ignores_frontmatter_json_artboard_and_canvas_keys() {
+        let md = Node {
+            id: "md1".into(),
+            kind: NodeKind::Document,
+            file_ext: "md".into(),
+            content: "---\ntitle: Secret Meta\ntags: [a, b, c]\n---\nНастоящий текст главы.".into(),
+            ..Node::default()
+        };
+        assert_eq!(node_prose_words(&md), 3);
+
+        let json_node = Node {
+            id: "js1".into(),
+            kind: NodeKind::Document,
+            file_ext: "json".into(),
+            content: "{\"hello\": \"world\", \"items\": [1, 2, 3]}".into(),
+            ..Node::default()
+        };
+        assert_eq!(node_prose_words(&json_node), 0);
+
+        let canvas_node = Node {
+            id: "cv1".into(),
+            kind: NodeKind::Document,
+            file_ext: "canvas".into(),
+            content: r#"{"nodes":[{"id":"n1","type":"text","x":10,"y":20,"text":"Два слова"}],"edges":[{"id":"e1","label":"связь"}]}"#.into(),
+            ..Node::default()
+        };
+        assert_eq!(node_prose_words(&canvas_node), 3);
+    }
+
+    #[test]
+    fn custom_labels_and_card_links_roundtrip_compatibly() {
+        let mut proj = Project {
+            id: "p1".into(),
+            title: "Test".into(),
+            custom_labels: vec![CustomLabel {
+                id: "lbl_hero".into(),
+                name: "Линия героя".into(),
+                color: "#ec4899".into(),
+            }],
+            card_links: vec![
+                CardLink {
+                    id: "clnk_1".into(),
+                    source_id: "d1".into(),
+                    target_id: "d2".into(),
+                    label: "ведёт к".into(),
+                    kind: "oneToMany".into(),
+                },
+                CardLink {
+                    id: "clnk_2".into(),
+                    source_id: "d2".into(),
+                    target_id: "d1".into(),
+                    label: "связь".into(),
+                    kind: "manyToMany".into(),
+                },
+            ],
+            binder: vec![
+                Node {
+                    id: "d1".into(),
+                    label: Label::Custom("lbl_hero".into()),
+                    ..Node::default()
+                },
+                Node {
+                    id: "d2".into(),
+                    label: Label::Blue,
+                    ..Node::default()
+                },
+            ],
+            ..Project::default()
+        };
+        normalize_project(&mut proj);
+        let json = serde_json::to_string(&proj).unwrap();
+        let back: Project = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.custom_labels.len(), 1);
+        assert_eq!(back.custom_labels[0].id, "lbl_hero");
+        assert_eq!(back.card_links.len(), 2);
+        assert_eq!(back.card_links[0].target_id, "d2");
+        assert_eq!(back.card_links[0].kind, "oneToMany");
+        assert_eq!(back.card_links[1].kind, "manyToMany");
+        assert_eq!(back.binder[0].label, Label::Custom("lbl_hero".into()));
+        assert_eq!(back.binder[1].label, Label::Blue);
     }
 
     #[test]

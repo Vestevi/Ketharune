@@ -8,15 +8,15 @@ Ketharune ist ein lokaler Desktop- und mobiler Arbeitsbereich für Autoren, Dreh
 
 Alle Projekte, Einstellungen und Audiodateien bleiben ausschließlich auf Ihrem Computer oder Telefon. Keine Cloud, keine Abonnements und keine Telemetrie.
 
-Version: **v0.2.5** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
+Version: **v0.3.0** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
 
-## Neu in v0.2.5
+## Neu in v0.3.0
 
-- **Thematische Rechtsklick-Kontextmenüs in der gesamten App** — maßgeschneiderte Aktionen und Untermenüs in Manuskriptbaum, Editor, Tabs, Grafik-Studio (Leinwand & Ebenen), Endlos-Canvas, Pinnwand, Gliederung, Datenbank, Mindmap, Zeitlinie, Graph, Inspektor und Startbildschirm im Design des aktiven Themes und **Crystal Glass**.
-- **Ruckel- und einfrierfreies Grafik-Studio** — vollständige Beseitigung von WebView2-Hängern selbst bei 4K-Leinwänden und wenig RAM durch binäre Off-Thread-Loopback-DataPipe und asynchrones PNG-Speichern.
-- **Hand-Werkzeug, flüssiger Zoom & 1:1-pixelgenauer Pinsel** — neue Werkzeuge **Hand (`H`)** und **Zoom (`Z`)**, direkter Mausrad-Zoom auf den Cursor (`5%–3200%`), Zoom-Regler mit Pixelraster und verzögerungsfreies `1 px`-Pixelzeichnen.
-- **Rust + x86_64 AVX2/SSE4.2 Assembler-Engine (24 ASM-Kernel)** — kombinierte 1-Pass-Farbmatrix, Q16-Vertikalunschärfe, Vignette, Dirty-Rect-Scanner, 2D/3D-Graphphysik, allokationsfreie Suche, UTF-8-Metriken und Hardware-CRC32C.
-- **Modulare OOP-Kernarchitektur & 26 Sprachen** — sauber strukturierter `src/core/`-Kern und vollständige Übersetzung aller neuen Menüs und Werkzeuge in alle 26 Sprachen.
+- **Karten-Beziehungsnetze & Studio „Verknüpfungsschema“ (`1:N`, `1:1`, `N:1`, `N:M`)** — verknüpfen Sie Szenenkarten auf der Pinnwand mit voller Kardinalität und automatischer Vereinigung transitiver Netzwerke, sauberen orthogonalen Verbindungslinien (standardmäßig bei Hover), magnetischen Anschlüssen und einer eigenen 4. Pinnwand-Ansicht mit Vektor-Zoom und Auto-Layout.
+- **Interaktives SQLite-ER-Diagramm & visuelle Fremdschlüssel** — ordnen Sie Tabellen frei auf einer zoombaren ER-Fläche (`Ctrl+Mausrad`, Einpassen, Layout je Datenbank gespeichert) und ziehen Sie Spalten-Ports zu einer anderen Tabelle für echte `FOREIGN KEY`-Constraints (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`).
+- **Eigene Projekt-Labels überall** — erstellen Sie beliebig viele farbige Labels mit eigenem Namen für Inspektor, Manuskriptbaum (inkl. Stapelbearbeitung), Pinnwand, Gliederung, Datenbank und 2D/3D-Graph.
+- **Gestochen scharfe Vektor-Typografie & flüssiges 120-FPS-Canvas (`.canvas`)** — GPU-Unschärfe auf Karten und Canvas beseitigt; flüssiges 120-FPS-Verschieben mit magnetischen Ausrichtungslinien, Doppelklick auf freien Hintergrund für neue Notizen, Umbenennen (`F2`) von Karten/Dateien/Links, Auswahl-Zoom (`Shift+2`), einklappbare Minimap, vollständiges Undo/Redo und optimierter Hell/Dunkel-Kontrast.
+- **Rust + AVX2/SSE4.2-Engine, saubere Exporte & Android-Härtung** — unnötige 64-MB-Pufferkopien bei 4K-Compositing & Mehrkern-Blur entfernt, AVX2-Schärfe für transparente Pixel korrigiert + `vzeroupper`, Artboards/Canvas/Binärdateien aus Manuskriptexporten (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX) ausgeschlossen, ZIP-Größenlimit gegen Zip-Bomben, Android-Loopback-Sicherheitskonfiguration und auf **45 Schritte** erweitertes Tutorial.
 
 ## Was ist drin?
 
@@ -31,14 +31,14 @@ Version: **v0.2.5** | Lizenz: **GPL-3.0** | Autor: **Vestevi**
 - **2D-/3D-Knowledge-Graph** – Hochgeschwindigkeitsdiagramm für Tausende von Knoten (räumliches Hash-Gitter), Umschalten zwischen **Vault-Modus und vollständigem Ketharune-Modus** (unter Beibehaltung importierter Markdown-Vault-Linksemantik und -Koordinaten), Hand-/Schwenkwerkzeug (`H`, `Space`, `Alt+Drag` oder Rechts-Ziehen), damit Sie nie versehentlich Knoten ziehen, 2D-Layouts ohne Überlappung mit struktureller Abhängigkeit Hierarchierollen (`Root / Hub / Bridge / Branch / Leaf / Isolated`) und Ring-/Tier-/Cluster-Hintergründe, dediziertes Multi-Planeten-System (unbegrenzte Planeten und Ringe, Voreinstellungen, Ordner-/Dokument-Planetenkerne, Zonenzuweisung pro Knoten), Cluster-, Kraft-, Radial- und hierarchische Layouts, Auswahl von Auswahlfeldern (`Shift + Drag`), Gruppenziehen mit Rückgängig/Wiederherstellen, Richtungspfeile, 3D-Kameravoreinstellungen, 3D-Maus-Ziehenumkehrung Umschalten, PageRank, Zentralitätsmetriken, kürzester Pfad und SVG-/PNG-/JSON-Export.
 - **Datenbank und SQL** – integriertes SQLite 3, visueller Schema-Designer, SQL-Abfragekonsole, vier Ansichten (`Table`, `Kanban`, `Cards`, `Summary`), Filter, Sortierung und CSV-Export.
 - **Analysen** – Lesbarkeitswerte, Textkomplexität, Dialogverhältnis, Wiederholungen, Tempo, Schreibsitzungsstatistiken und Streaks.
-- **Interaktives App-Tutorial** – integrierte 39-Schritte-Anleitung in 9 Modulen mit Live-Inhaltsverzeichnissuche, die alle Funktionen von Ketharune abdeckt.
+- **Interaktives App-Tutorial** – integrierte 45-Schritte-Anleitung in 9 Modulen mit Live-Inhaltsverzeichnissuche, die alle Funktionen von Ketharune abdeckt.
 - **Writing Academy** – personalisierter Kursersteller (Rolle, Format, Tiefe): 38 Module (24 Kernmodule + 14 Formate), 170 Lektionen, 85 Glossarbegriffe, 42 kuratierte Quizfragen (plus dynamische Terminologieprüfungen mit gezielter Korrektur) und 44 praktische Übungen mit sofortiger lokaler deterministischer Bewertung. Standardmäßig über den Startbildschirm zugänglich, mit optionaler Umschaltmöglichkeit innerhalb von Projekten.
 - **Musik- und Ambient-Player** – gebündelte Lofi-Hip-Hop-Playlist (50 Titel), drei 10-minütige Ambient-Aufnahmen (Regen, Café, Kamin), Deep-Focus-Rauschen und Schreibmaschinengeräusche. Laden Sie Ihre eigene Musik (MP3, WAV, OGG, FLAC, M4A), Favoriten, benutzerdefinierte Wiedergabelisten, Up Next-Warteschlange, ±10-Sekunden-Suche, 3-Band-EQ-Voreinstellungen, Sleep-Timer mit Ausblendung, prozentuale Lautstärke und ein verschiebbares schwebendes Fenster hoch.
 - **Lokaler KI-Co-Autor (optional)** – stellt eine Verbindung zu lokalem Ollama (wird beim Start automatisch erkannt), LM Studio, OpenAI, OpenRouter, Groq oder einer beliebigen OpenAI-kompatiblen API her. Der an das Modell gesendete Projektkontext kann manuell angezeigt und bearbeitet werden.
 
 ## Aussehen und Schriftarten
 
-- **Crystal Glass UI-Modus** – optionale optische Milchglasoberfläche für alle 5 Designs und 3 Themen mit einstellbarer Tiefe/Unschärfe (25–100 %), 5 Brechungstönen (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), Spiegelrändern und subtilen, auf den Zeiger reagierenden ätzenden Glanzlichtern.
+- **Crystal Glass UI-Modus** – optionale optische Milchglasoberfläche für alle 5 Designs und 3 Themen mit einstellbarer Tiefe/Unschärfe (25–100 %), 5 Brechungstönen (`Auto`, `Crystal`, `Aurora`, `Warm`, `Prism`), Spiegelrändern und subtilen, auf den Zeiger reagierenden optischen Glanzlichtern.
 - 5 verschiedene UI-Layouts (Klassisch, Minimal, Book Studio, Zen Focus, Cyber ​​Cockpit) mit unterschiedlichen Strukturen, Fenstern und Player-Designs.
 - 3 Themen (hell, dunkel, Sepia) und 20 Farbvoreinstellungen.
 - Unabhängige Schriftarteinstellungen für UI-Text, Überschriften und Monospace-Zahlen/Code – getrennt von Ihrer Schreibschrift.
@@ -59,15 +59,15 @@ Benutzeroberfläche, Backend-Nachrichten, Vorlagen und die Writing Academy sind 
 
 ## Installation
 
-Vorgefertigte `v0.2.5`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Vorgefertigte `v0.3.0`-Binärdateien werden auf [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) veröffentlicht. Integritätsprüfsummen befinden sich in [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Datei | Notizen |
 |---|---|---|
 | Installationsprogramm (NSIS) | `Ketharune-setup.exe` | Sprachauswahl und Erkennung vorhandener Versionen |
-| Installationsprogramm (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standard-Windows-Installer-Paket |
-| Tragbar | `Ketharune portable windows v0.2.5.zip` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
+| Installationsprogramm (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standard-Windows-Installer-Paket |
+| Portabel | `Ketharune portable windows v0.3.0.zip` | Keine Installation erforderlich; `portable.txt` speichert Daten in `KetharuneData` neben der Exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Pakete werden von [linux-build.yml](../../.github/workflows/linux-build.yml) ers
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, signierte Release-APKs)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (die meisten modernen Geräte)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86-Tablets und Emulatoren)
-- `ketharune-0.2.5-universal.apk` (universelle APK)
+- `ketharune-0.3.0-arm64-v8a.apk` (die meisten modernen Geräte)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86-Tablets und Emulatoren)
+- `ketharune-0.3.0-universal.apk` (universelle APK)
 
 ## Tastaturkürzel
 

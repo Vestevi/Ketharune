@@ -24,6 +24,7 @@ import { statusLabel } from './labels';
 import { displayTitle } from './nodes';
 import { copyTextToClipboard, type ContextMenuItem } from '../core/ContextMenuManager';
 import { useStore } from '../store/useStore';
+import { getAllProjectLabels } from './customLabels';
 
 export const STATUS_OPTIONS: Array<{ id: Status; color: string }> = [
   { id: 'idea', color: '#9ca3af' },
@@ -62,9 +63,11 @@ export function buildLabelSubmenu(
   currentLabel: Label,
   onChange: (label: Label) => void,
 ): ContextMenuItem[] {
-  return LABEL_OPTIONS.map((l) => ({
+  const customLabels = useStore.getState().currentProject?.customLabels;
+  const all = getAllProjectLabels(customLabels, lang, true);
+  return all.map((l) => ({
     id: `label-${l.id}`,
-    label: t(lang, l.label),
+    label: l.id === 'none' ? t(lang, 'Без метки') : l.name,
     colorDot: l.color,
     checked: currentLabel === l.id,
     onSelect: () => onChange(l.id),

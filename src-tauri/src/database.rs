@@ -9,7 +9,7 @@ use rusqlite::{params_from_iter, Connection};
 use serde::{Deserialize, Serialize};
 use serde_json::{Number, Value as JsonValue};
 
-use crate::model::{safe_id, words, Node, NodeKind, Project};
+use crate::model::{node_prose_words, safe_id, Node, NodeKind, Project};
 
 const MAX_SQL_RESULT_ROWS: usize = 5000;
 
@@ -43,6 +43,18 @@ pub struct IndexInfo {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ForeignKeyInfo {
+    pub id: i32,
+    pub seq: i32,
+    pub table: String,
+    pub from: String,
+    pub to: String,
+    pub on_update: String,
+    pub on_delete: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TableSchema {
     pub name: String,
     pub kind: String,
@@ -50,6 +62,8 @@ pub struct TableSchema {
     pub sql: String,
     pub columns: Vec<ColumnInfo>,
     pub indexes: Vec<IndexInfo>,
+    #[serde(default)]
+    pub foreign_keys: Vec<ForeignKeyInfo>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -107,6 +121,34 @@ pub enum AlterTableAction {
     DropIndex {
         #[serde(rename = "indexName")]
         index_name: String,
+    },
+    AddForeignKey {
+        table: String,
+        #[serde(rename = "fromColumn")]
+        from_column: String,
+        #[serde(rename = "refTable")]
+        ref_table: String,
+        #[serde(rename = "refColumn")]
+        ref_column: String,
+        #[serde(rename = "onDelete", default)]
+        on_delete: String,
+        #[serde(rename = "onUpdate", default)]
+        on_update: String,
+        #[serde(rename = "createColumn", default)]
+        create_column: bool,
+        #[serde(rename = "columnType", default)]
+        column_type: Option<String>,
+        #[serde(rename = "uniqueFk", default)]
+        unique_fk: bool,
+    },
+    DropForeignKey {
+        table: String,
+        #[serde(rename = "fromColumn")]
+        from_column: String,
+        #[serde(rename = "refTable")]
+        ref_table: String,
+        #[serde(rename = "refColumn")]
+        ref_column: String,
     },
 }
 
@@ -512,6 +554,51 @@ fn load_table_schema(
         }
     }
 
+    let mut foreign_keys = Vec::new();
+    if kind == "table" {
+        if let Ok(mut fk_stmt) = conn.prepare(&format!("PRAGMA foreign_key_list({qname})")) {
+            let fk_rows: Vec<ForeignKeyInfo> = fk_stmt
+                .query_map([], |row| {
+                    let ref_tbl = row.get::<_, String>(2)?;
+                    let from_col = row.get::<_, String>(3)?;
+                    let to_col = row.get::<_, Option<String>>(4)?.unwrap_or_default();
+                    let on_update = row.get::<_, String>(5).unwrap_or_else(|_| "NO ACTION".into());
+                    let on_delete = row.get::<_, String>(6).unwrap_or_else(|_| "NO ACTION".into());
+                    Ok(ForeignKeyInfo {
+                        id: row.get(0)?,
+                        seq: row.get(1)?,
+                        table: ref_tbl,
+                        from: from_col,
+                        to: to_col,
+                        on_update,
+                        on_delete,
+                    })
+                })
+                .ok()
+                .map(|rows| rows.filter_map(|r| r.ok()).collect())
+                .unwrap_or_default();
+            for mut fk in fk_rows {
+                if fk.to.is_empty() {
+                    // Resolve implicit PK target column on referenced table
+                    if let Ok(qref) = quote_ident(&fk.table) {
+                        if let Ok(mut pk_stmt) = conn.prepare(&format!("PRAGMA table_info({qref})")) {
+                            let pk_col = pk_stmt
+                                .query_map([], |r| {
+                                    Ok((r.get::<_, String>(1)?, r.get::<_, i64>(5).unwrap_or(0)))
+                                })
+                                .ok()
+                                .and_then(|rows| {
+                                    rows.filter_map(|r| r.ok()).find(|(_, pk)| *pk > 0).map(|(n, _)| n)
+                                });
+                            fk.to = pk_col.unwrap_or_else(|| "id".into());
+                        }
+                    }
+                }
+                foreign_keys.push(fk);
+            }
+        }
+    }
+
     let row_count = conn
         .query_row(&format!("SELECT COUNT(*) FROM {qname}"), [], |r| {
             r.get::<_, i64>(0)
@@ -525,6 +612,7 @@ fn load_table_schema(
         sql: sql.to_string(),
         columns,
         indexes,
+        foreign_keys,
     })
 }
 
@@ -610,6 +698,204 @@ pub fn create_table(
     load_table_schema(&conn, table_name.trim(), "table", &sql)
 }
 
+fn sanitize_fk_action(raw: &str, fallback: &str) -> &'static str {
+    match raw.trim().to_ascii_uppercase().as_str() {
+        "CASCADE" => "CASCADE",
+        "SET NULL" => "SET NULL",
+        "RESTRICT" => "RESTRICT",
+        "SET DEFAULT" => "SET DEFAULT",
+        "NO ACTION" => "NO ACTION",
+        _ => match fallback {
+            "CASCADE" => "CASCADE",
+            "SET NULL" => "SET NULL",
+            "RESTRICT" => "RESTRICT",
+            _ => "NO ACTION",
+        },
+    }
+}
+
+struct RebuildTableSpec<'a> {
+    table_name: &'a str,
+    columns: &'a [ColumnInfo],
+    existing_indexes: &'a [IndexInfo],
+    existing_col_names: &'a [String],
+    orig_sql: &'a str,
+    foreign_keys: &'a [ForeignKeyInfo],
+    extra_unique_col: Option<&'a str>,
+}
+
+fn rebuild_table_with_fks(conn: &mut Connection, spec: &RebuildTableSpec<'_>) -> Result<(), String> {
+    let table_name = spec.table_name;
+    let columns = spec.columns;
+    let existing_indexes = spec.existing_indexes;
+    let existing_col_names = spec.existing_col_names;
+    let orig_sql = spec.orig_sql;
+    let foreign_keys = spec.foreign_keys;
+    let extra_unique_col = spec.extra_unique_col;
+    let qtable = quote_ident(table_name)?;
+    let tmp_name = format!(
+        "__keth_fk_tmp_{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(1)
+    );
+    let qtmp = quote_ident(&tmp_name)?;
+
+    // Save user-defined indexes and triggers so they survive the table rebuild
+    let saved_indexes: Vec<String> = conn
+        .prepare(
+            "SELECT sql FROM sqlite_master WHERE type = 'index' AND tbl_name = ?1 AND sql IS NOT NULL",
+        )
+        .map_err(|e| e.to_string())?
+        .query_map([table_name], |r| r.get::<_, String>(0))
+        .map_err(|e| e.to_string())?
+        .filter_map(|r| r.ok())
+        .collect();
+
+    let saved_triggers: Vec<String> = conn
+        .prepare(
+            "SELECT sql FROM sqlite_master WHERE type = 'trigger' AND tbl_name = ?1 AND sql IS NOT NULL",
+        )
+        .map_err(|e| e.to_string())?
+        .query_map([table_name], |r| r.get::<_, String>(0))
+        .map_err(|e| e.to_string())?
+        .filter_map(|r| r.ok())
+        .collect();
+
+    let pk_cols: Vec<&ColumnInfo> = columns.iter().filter(|c| c.pk).collect();
+    let composite_pk = pk_cols.len() > 1;
+    let has_autoinc = !composite_pk
+        && orig_sql.to_ascii_uppercase().contains("AUTOINCREMENT");
+
+    let auto_unique_cols: std::collections::HashSet<String> = existing_indexes
+        .iter()
+        .filter(|ix| ix.unique && ix.columns.len() == 1 && ix.name.starts_with("sqlite_autoindex_"))
+        .map(|ix| ix.columns[0].to_lowercase())
+        .collect();
+
+    let mut defs: Vec<String> = Vec::with_capacity(columns.len() + foreign_keys.len() + 2);
+    for col in columns {
+        let qcol = quote_ident(&col.name)?;
+        let ty = if col.col_type.trim().is_empty() {
+            "TEXT".to_string()
+        } else {
+            sanitize_type(&col.col_type)
+        };
+        let mut def = format!("{qcol} {ty}");
+        if !composite_pk && col.pk {
+            def.push_str(" PRIMARY KEY");
+            if has_autoinc && ty.contains("INT") {
+                def.push_str(" AUTOINCREMENT");
+            }
+        }
+        if col.not_null {
+            def.push_str(" NOT NULL");
+        }
+        if !col.pk && auto_unique_cols.contains(&col.name.to_lowercase()) {
+            def.push_str(" UNIQUE");
+        }
+        if let Some(dv) = &col.default_value {
+            if !dv.trim().is_empty() {
+                def.push_str(&format!(" DEFAULT {dv}"));
+            }
+        }
+        defs.push(def);
+    }
+
+    if composite_pk {
+        let qpk: Vec<String> = pk_cols
+            .iter()
+            .map(|c| quote_ident(&c.name))
+            .collect::<Result<_, _>>()?;
+        defs.push(format!("PRIMARY KEY ({})", qpk.join(", ")));
+    }
+
+    for fk in foreign_keys {
+        let qfrom = quote_ident(&fk.from)?;
+        let qref = quote_ident(&fk.table)?;
+        let qto = quote_ident(&fk.to)?;
+        let on_del = sanitize_fk_action(&fk.on_delete, "NO ACTION");
+        let on_upd = sanitize_fk_action(&fk.on_update, "NO ACTION");
+        defs.push(format!(
+            "FOREIGN KEY ({qfrom}) REFERENCES {qref}({qto}) ON DELETE {on_del} ON UPDATE {on_upd}"
+        ));
+    }
+
+    let create_sql = format!("CREATE TABLE {qtmp} (\n  {}\n)", defs.join(",\n  "));
+    let copy_cols: Vec<String> = existing_col_names
+        .iter()
+        .map(|c| quote_ident(c))
+        .collect::<Result<_, _>>()?;
+    let copy_cols_csv = copy_cols.join(", ");
+
+    // Atomic SQLite table rebuild per https://sqlite.org/lang_altertable.html#otheralter
+    conn.execute_batch("PRAGMA foreign_keys = OFF;")
+        .map_err(|e| e.to_string())?;
+
+    let tx_res: Result<(), String> = (|| {
+        conn.execute_batch("BEGIN IMMEDIATE;")
+            .map_err(|e| e.to_string())?;
+        conn.execute(&create_sql, []).map_err(|e| e.to_string())?;
+        if !copy_cols.is_empty() {
+            conn.execute(
+                &format!("INSERT INTO {qtmp} ({copy_cols_csv}) SELECT {copy_cols_csv} FROM {qtable}"),
+                [],
+            )
+            .map_err(|e| e.to_string())?;
+        }
+        conn.execute(&format!("DROP TABLE {qtable}"), [])
+            .map_err(|e| e.to_string())?;
+        conn.execute(&format!("ALTER TABLE {qtmp} RENAME TO {qtable}"), [])
+            .map_err(|e| e.to_string())?;
+
+        for idx_sql in &saved_indexes {
+            conn.execute_batch(idx_sql).map_err(|e| e.to_string())?;
+        }
+        for trg_sql in &saved_triggers {
+            conn.execute_batch(trg_sql).map_err(|e| e.to_string())?;
+        }
+        if let Some(ucol) = extra_unique_col {
+            let qucol = quote_ident(ucol)?;
+            let idx_name = format!(
+                "uq_{}_{}",
+                table_name.chars().filter(|c| c.is_alphanumeric() || *c == '_').collect::<String>(),
+                ucol.chars().filter(|c| c.is_alphanumeric() || *c == '_').collect::<String>()
+            );
+            let qidx = quote_ident(&idx_name)?;
+            conn.execute_batch(&format!(
+                "CREATE UNIQUE INDEX IF NOT EXISTS {qidx} ON {qtable} ({qucol});"
+            ))
+            .map_err(|e| e.to_string())?;
+        }
+
+        // Validate foreign-key integrity BEFORE committing so existing incompatible data rolls back cleanly!
+        let mut chk_stmt = conn
+            .prepare(&format!("PRAGMA foreign_key_check({qtable})"))
+            .map_err(|e| e.to_string())?;
+        let violations = chk_stmt
+            .query_map([], |r| r.get::<_, String>(0))
+            .map_err(|e| e.to_string())?
+            .filter_map(|r| r.ok())
+            .count();
+        drop(chk_stmt);
+        if violations > 0 {
+            return Err(format!(
+                "Невозможно создать связь: в таблице «{table_name}» найдено {violations} строк с несуществующими ссылками."
+            ));
+        }
+
+        conn.execute_batch("COMMIT;").map_err(|e| e.to_string())?;
+        Ok(())
+    })();
+
+    if tx_res.is_err() {
+        let _ = conn.execute_batch("ROLLBACK;");
+    }
+    let _ = conn.execute_batch("PRAGMA foreign_keys = ON;");
+    tx_res
+}
+
 pub fn alter_table(
     base: &Path,
     project_id: &str,
@@ -617,7 +903,7 @@ pub fn alter_table(
     action: AlterTableAction,
 ) -> Result<(), String> {
     let path = db_path(base, project_id, db_name)?;
-    let conn = open_db(&path)?;
+    let mut conn = open_db(&path)?;
     match action {
         AlterTableAction::RenameTable { table, new_name } => {
             let qt = quote_ident(&table)?;
@@ -687,6 +973,178 @@ pub fn alter_table(
             let qi = quote_ident(&index_name)?;
             conn.execute_batch(&format!("DROP INDEX IF EXISTS {qi};"))
                 .map_err(|e| e.to_string())?;
+        }
+        AlterTableAction::AddForeignKey {
+            table,
+            from_column,
+            ref_table,
+            ref_column,
+            on_delete,
+            on_update,
+            create_column,
+            column_type,
+            unique_fk,
+        } => {
+            let table_t = table.trim();
+            let from_t = from_column.trim();
+            let ref_t = ref_table.trim();
+            let to_t = ref_column.trim();
+            let _ = quote_ident(table_t)?;
+            let _ = quote_ident(from_t)?;
+            let _ = quote_ident(ref_t)?;
+            let _ = quote_ident(to_t)?;
+            if table_t.eq_ignore_ascii_case(ref_t) && from_t.eq_ignore_ascii_case(to_t) {
+                return Err("Нельзя связать столбец сам с собой".into());
+            }
+
+            let child_sql: String = conn
+                .query_row(
+                    "SELECT COALESCE(sql, '') FROM sqlite_master WHERE type = 'table' AND name = ?1",
+                    [table_t],
+                    |r| r.get(0),
+                )
+                .map_err(|_| format!("Таблица «{table_t}» не найдена"))?;
+            let parent_sql: String = conn
+                .query_row(
+                    "SELECT COALESCE(sql, '') FROM sqlite_master WHERE type = 'table' AND name = ?1",
+                    [ref_t],
+                    |r| r.get(0),
+                )
+                .map_err(|_| format!("Родительская таблица «{ref_t}» не найдена"))?;
+
+            let child_schema = load_table_schema(&conn, table_t, "table", &child_sql)?;
+            let parent_schema = load_table_schema(&conn, ref_t, "table", &parent_sql)?;
+
+            let parent_col = parent_schema
+                .columns
+                .iter()
+                .find(|c| c.name.eq_ignore_ascii_case(to_t))
+                .ok_or_else(|| format!("Столбец «{to_t}» не найден в таблице «{ref_t}»"))?;
+
+            // Ensure parent referenced column is PK or covered by a UNIQUE index (SQLite FK requirement)
+            let parent_pk_count = parent_schema.columns.iter().filter(|c| c.pk).count();
+            let parent_is_unique = (parent_col.pk && parent_pk_count == 1)
+                || parent_schema.indexes.iter().any(|ix| {
+                    ix.unique && ix.columns.len() == 1 && ix.columns[0].eq_ignore_ascii_case(&parent_col.name)
+                });
+            if !parent_is_unique {
+                let qref = quote_ident(&parent_schema.name)?;
+                let qref_col = quote_ident(&parent_col.name)?;
+                let uq_name = format!(
+                    "uq_{}_{}",
+                    parent_schema.name.chars().filter(|c| c.is_alphanumeric() || *c == '_').collect::<String>(),
+                    parent_col.name.chars().filter(|c| c.is_alphanumeric() || *c == '_').collect::<String>()
+                );
+                let quq = quote_ident(&uq_name)?;
+                conn.execute_batch(&format!(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS {quq} ON {qref} ({qref_col});"
+                ))
+                .map_err(|e| format!("Столбец «{}» должен быть уникальным: {e}", parent_col.name))?;
+            }
+
+            let existing_col_names: Vec<String> = child_schema.columns.iter().map(|c| c.name.clone()).collect();
+            let mut next_cols = child_schema.columns.clone();
+            let mut actual_from = from_t.to_string();
+            if let Some(found) = child_schema.columns.iter().find(|c| c.name.eq_ignore_ascii_case(from_t)) {
+                actual_from = found.name.clone();
+            } else if create_column {
+                let inferred_ty = column_type
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or_else(|| {
+                        if parent_col.col_type.trim().is_empty() {
+                            "INTEGER"
+                        } else {
+                            parent_col.col_type.as_str()
+                        }
+                    });
+                next_cols.push(ColumnInfo {
+                    cid: next_cols.len() as i32,
+                    name: actual_from.clone(),
+                    col_type: sanitize_type(inferred_ty),
+                    not_null: false,
+                    default_value: None,
+                    pk: false,
+                });
+            } else {
+                return Err(format!("Столбец «{from_t}» не найден в таблице «{table_t}»"));
+            }
+
+            if child_schema.foreign_keys.iter().any(|fk| {
+                fk.from.eq_ignore_ascii_case(&actual_from)
+                    && fk.table.eq_ignore_ascii_case(&parent_schema.name)
+                    && fk.to.eq_ignore_ascii_case(&parent_col.name)
+            }) {
+                return Err("Такая связь между таблицами уже существует".into());
+            }
+
+            let mut next_fks = child_schema.foreign_keys.clone();
+            next_fks.push(ForeignKeyInfo {
+                id: next_fks.len() as i32,
+                seq: 0,
+                table: parent_schema.name.clone(),
+                from: actual_from.clone(),
+                to: parent_col.name.clone(),
+                on_update: sanitize_fk_action(&on_update, "CASCADE").to_string(),
+                on_delete: sanitize_fk_action(&on_delete, "SET NULL").to_string(),
+            });
+
+            rebuild_table_with_fks(
+                &mut conn,
+                &RebuildTableSpec {
+                    table_name: &child_schema.name,
+                    columns: &next_cols,
+                    existing_indexes: &child_schema.indexes,
+                    existing_col_names: &existing_col_names,
+                    orig_sql: &child_sql,
+                    foreign_keys: &next_fks,
+                    extra_unique_col: if unique_fk { Some(actual_from.as_str()) } else { None },
+                },
+            )?;
+        }
+        AlterTableAction::DropForeignKey {
+            table,
+            from_column,
+            ref_table,
+            ref_column,
+        } => {
+            let table_t = table.trim();
+            let _ = quote_ident(table_t)?;
+            let child_sql: String = conn
+                .query_row(
+                    "SELECT COALESCE(sql, '') FROM sqlite_master WHERE type = 'table' AND name = ?1",
+                    [table_t],
+                    |r| r.get(0),
+                )
+                .map_err(|_| format!("Таблица «{table_t}» не найдена"))?;
+            let child_schema = load_table_schema(&conn, table_t, "table", &child_sql)?;
+            let next_fks: Vec<ForeignKeyInfo> = child_schema
+                .foreign_keys
+                .iter()
+                .filter(|fk| {
+                    !(fk.from.eq_ignore_ascii_case(from_column.trim())
+                        && fk.table.eq_ignore_ascii_case(ref_table.trim())
+                        && fk.to.eq_ignore_ascii_case(ref_column.trim()))
+                })
+                .cloned()
+                .collect();
+            if next_fks.len() == child_schema.foreign_keys.len() {
+                return Err("Указанная связь (FOREIGN KEY) не найдена".into());
+            }
+            let existing_col_names: Vec<String> = child_schema.columns.iter().map(|c| c.name.clone()).collect();
+            rebuild_table_with_fks(
+                &mut conn,
+                &RebuildTableSpec {
+                    table_name: &child_schema.name,
+                    columns: &child_schema.columns,
+                    existing_indexes: &child_schema.indexes,
+                    existing_col_names: &existing_col_names,
+                    orig_sql: &child_sql,
+                    foreign_keys: &next_fks,
+                    extra_unique_col: None,
+                },
+            )?;
         }
     }
     Ok(())
@@ -1329,11 +1787,7 @@ pub fn sync_project(
                 .ok()
                 .and_then(|v| v.as_str().map(String::from))
                 .unwrap_or_else(|| "none".into());
-            let doc_words = if doc.media_kind == "artboard" {
-                0
-            } else {
-                i64::from(words(&doc.content))
-            };
+            let doc_words = i64::from(node_prose_words(doc));
             stmt.execute(rusqlite::params![
                 doc.id,
                 title,
@@ -1769,6 +2223,88 @@ mod tests {
         assert_eq!(q.statements[0].rows.len(), 1);
         assert_eq!(q.statements[0].rows[0][0], JsonValue::String("Глава 1".into()));
         assert_eq!(q.statements[0].rows[0][1], JsonValue::Number(Number::from(5)));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn add_and_drop_foreign_key_rebuilds_table_preserving_data_and_constraints() {
+        let base = tmp_dir("er_fk");
+        let _ = list_databases(&base, "proj-test-01").unwrap();
+        execute_sql(
+            &base,
+            "proj-test-01",
+            "main",
+            "CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT);\
+             CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT);\
+             INSERT INTO authors VALUES (1, 'Толстой');\
+             INSERT INTO books VALUES (10, 'Война и мир');",
+        )
+        .unwrap();
+
+        // Add 1:N FK with automatic FK column creation
+        alter_table(
+            &base,
+            "proj-test-01",
+            "main",
+            AlterTableAction::AddForeignKey {
+                table: "books".into(),
+                from_column: "authors_id".into(),
+                ref_table: "authors".into(),
+                ref_column: "id".into(),
+                on_delete: "CASCADE".into(),
+                on_update: "CASCADE".into(),
+                create_column: true,
+                column_type: Some("INTEGER".into()),
+                unique_fk: false,
+            },
+        )
+        .unwrap();
+
+        let tables = list_tables(&base, "proj-test-01", "main").unwrap();
+        let books = tables.iter().find(|t| t.name == "books").unwrap();
+        assert_eq!(books.row_count, 1);
+        assert!(books.columns.iter().any(|c| c.name == "authors_id"));
+        assert_eq!(books.foreign_keys.len(), 1);
+        assert_eq!(books.foreign_keys[0].table, "authors");
+        assert_eq!(books.foreign_keys[0].from, "authors_id");
+        assert_eq!(books.foreign_keys[0].to, "id");
+        assert_eq!(books.foreign_keys[0].on_delete, "CASCADE");
+
+        // SQLite enforces the real FK constraint!
+        let bad_ins = execute_sql(
+            &base,
+            "proj-test-01",
+            "main",
+            "INSERT INTO books (id, title, authors_id) VALUES (11, 'Bad', 999);",
+        );
+        assert!(bad_ins.is_err(), "Expected SQLite FK violation on non-existent author");
+
+        let ok_ins = execute_sql(
+            &base,
+            "proj-test-01",
+            "main",
+            "INSERT INTO books (id, title, authors_id) VALUES (11, 'Анна Каренина', 1);",
+        );
+        assert!(ok_ins.is_ok());
+
+        // Drop FK cleanly while preserving all rows and columns
+        alter_table(
+            &base,
+            "proj-test-01",
+            "main",
+            AlterTableAction::DropForeignKey {
+                table: "books".into(),
+                from_column: "authors_id".into(),
+                ref_table: "authors".into(),
+                ref_column: "id".into(),
+            },
+        )
+        .unwrap();
+        let tables_after = list_tables(&base, "proj-test-01", "main").unwrap();
+        let books_after = tables_after.iter().find(|t| t.name == "books").unwrap();
+        assert_eq!(books_after.row_count, 2);
+        assert!(books_after.foreign_keys.is_empty());
+
         let _ = fs::remove_dir_all(base);
     }
 }

@@ -1,6 +1,6 @@
 [package]
 name = "ketharune"
-version = "0.2.5"
+version = "0.3.0"
 description = "Ketharune - Local Writing and Worldbuilding Studio"
 edition = "2021"
 license = "GPL-3.0-only"
@@ -31,9 +31,10 @@ printpdf = { version = "0.7", default-features = false }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 # Встроенная реляционная база данных SQLite 3 (SQL + визуальный конструктор)
 rusqlite = { version = "0.32", features = ["bundled"] }
-# Нативный графический движок (быстрое PNG-кодирование, Zstd-сжатие истории, бинарный IPC)
+# Нативный графический движок (быстрое PNG-кодирование, Zstd/Gzip-сжатие, бинарный IPC)
 png = "0.18"
 zstd = "0.11"
+flate2 = "1"
 base64 = "0.22"
 
 [profile.dev]

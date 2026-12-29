@@ -516,6 +516,14 @@ fn dispatch_route(
             let out = graph_engine::project_3d_points_binary(&body).map_err(|e| (400, e))?;
             Ok(("application/octet-stream", out))
         }
+        ("POST", "/continuity/analyze") => {
+            let project: crate::model::Project = serde_json::from_slice(&body)
+                .map_err(|e| (400, format!("Некорректный JSON проекта: {e}")))?;
+            let report = crate::continuity::analyze_project_continuity_native(&project);
+            let json = serde_json::to_vec(&report)
+                .map_err(|e| (500, format!("Ошибка сериализации отчёта: {e}")))?;
+            Ok(("application/json", json))
+        }
         _ => Err((404, "Неизвестный маршрут локального моста".into())),
     }
 }

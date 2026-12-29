@@ -673,12 +673,13 @@ export function MindMapView() {
           className="relative flex-1 overflow-hidden select-none"
           style={{
             backgroundImage: mindGrid ? 'radial-gradient(circle, rgba(150,140,120,0.25) 1px, transparent 1px)' : 'none',
-            backgroundSize: `${24 * zoom}px ${24 * zoom}px`,
-            backgroundPosition: `${pan.x}px ${pan.y}px`,
+            backgroundSize: `${Math.round(24 * zoom)}px ${Math.round(24 * zoom)}px`,
+            backgroundPosition: `${Math.round(pan.x)}px ${Math.round(pan.y)}px`,
             cursor: linkingFrom ? 'crosshair' : panRef.current ? 'grabbing' : 'default',
           }}
         >
-          <div style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: '0 0', position: 'absolute', left: 0, top: 0 }}>
+          <div style={{ position: 'absolute', left: Math.round(pan.x), top: Math.round(pan.y), width: 0, height: 0 }}>
+            <div style={{ position: 'absolute', left: 0, top: 0, zoom, width: 0, height: 0 }}>
             <svg
               className="pointer-events-none"
               style={{ position: 'absolute', left: bounds.minX, top: bounds.minY, overflow: 'visible' }}
@@ -819,6 +820,7 @@ export function MindMapView() {
                 </div>
               );
             })}
+            </div>
           </div>
 
           {/* Minimap */}

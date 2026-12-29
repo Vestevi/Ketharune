@@ -20,11 +20,13 @@ import {
   type ProjectPropertiesStore,
   type PropertyKind,
 } from '../utils/customProperties';
-import type { DocType, Status, Label, Snapshot } from '../types';
+import type { DocType, Status, Snapshot } from '../types';
 import { t, formatDateTime } from '../i18n';
 import { showConfirm } from '../utils/dialog';
 import { COMMON_DOC_EXTENSIONS, classifyExtension, describeNodeFileType, formatFileSize, getNodeFileExt } from '../utils/fileTypes';
 import { contextMenuManager, copyTextToClipboard } from '../core/ContextMenuManager';
+import { getAllProjectLabels } from '../utils/customLabels';
+import { CustomLabelManager } from './CustomLabelManager';
 
 const DOC_TYPE_LABELS: Record<DocType, string> = {
   prose: 'Проза',
@@ -64,6 +66,7 @@ function Section({ id, title, open, onToggle, children }: {
 export function Inspector() {
   const currentNode = useStore((s) => s.currentNode);
   const projectId = useStore((s) => s.currentProject?.id ?? null);
+  const customLabels = useStore((s) => s.currentProject?.customLabels);
   const binderStructureVersion = useStore((s) => s.binderStructureVersion);
   const dirtyVersion = useStore((s) => s.dirtyVersion);
   const updateNode = useStore((s) => s.updateNode);
@@ -239,8 +242,7 @@ export function Inspector() {
     done: t(lang, '✅ Готово')
   };
 
-  const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
-  const labelColors: Record<Label, string> = {
+  const labelColors: Record<string, string> = {
     none: 'bg-gray-200 dark:bg-gray-700',
     red: 'bg-red-500',
     orange: 'bg-orange-500',
@@ -438,25 +440,38 @@ export function Inspector() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5 text-ink-secondary dark:text-dark-text-secondary">
-              {t(lang, 'Метка')}
-            </label>
-            <div className="flex gap-2 flex-wrap">
-              {labels.map(label => (
-                <button
-                  key={label}
-                  onClick={() => updateNode(currentNode.id, { label })}
-                  className={`
-                    w-8 h-8 rounded-lg transition-all
-                    ${labelColors[label]}
-                    ${currentNode.label === label 
-                      ? 'ring-2 ring-offset-2 ring-accent dark:ring-dark-accent' 
-                      : 'opacity-50 hover:opacity-100'
-                    }
-                  `}
-                  title={label}
-                />
-              ))}
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-medium text-ink-secondary dark:text-dark-text-secondary">
+                {t(lang, 'Метка')}
+              </label>
+              <span className="text-[11px] text-ink-tertiary truncate max-w-[140px]" data-i18n-ignore>
+                {getAllProjectLabels(customLabels, lang, true).find((l) => l.id === currentNode.label)?.name ?? '—'}
+              </span>
+            </div>
+            <div className="flex gap-2 flex-wrap items-center">
+              {getAllProjectLabels(customLabels, lang, true).map((lbl) => {
+                const isSelected = currentNode.label === lbl.id;
+                const builtinCls = lbl.builtin ? labelColors[lbl.id as keyof typeof labelColors] : '';
+                return (
+                  <button
+                    key={lbl.id}
+                    type="button"
+                    onClick={() => updateNode(currentNode.id, { label: lbl.id })}
+                    className={`w-8 h-8 rounded-lg transition-all ${builtinCls ?? ''} ${
+                      isSelected
+                        ? 'ring-2 ring-offset-2 ring-accent dark:ring-dark-accent'
+                        : 'opacity-55 hover:opacity-100'
+                    }`}
+                    style={!lbl.builtin ? { backgroundColor: lbl.color } : undefined}
+                    title={lbl.id === 'none' ? t(lang, 'Без метки') : lbl.name}
+                  />
+                );
+              })}
+              <CustomLabelManager
+                compact
+                align="right"
+                onCreated={(created) => updateNode(currentNode.id, { label: created.id })}
+              />
             </div>
           </div>
 
@@ -1133,6 +1148,7 @@ export function Inspector() {
       )}
 
       {/* Snapshots */}
+      {!isFolder && !isArtboard && (
       <Section id="snapshots" open={openSections.has('snapshots')} onToggle={toggleSection} title={t(lang, 'Снимки')}>
         <div className="space-y-3">
           {currentNode.snapshots.length === 0 ? (
@@ -1215,6 +1231,7 @@ export function Inspector() {
           </button>
         </div>
       </Section>
+      )}
 
       {/* Word-Level Snapshot Diff Modal */}
       {diffModal && (() => {

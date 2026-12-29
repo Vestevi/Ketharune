@@ -395,6 +395,10 @@ pub fn delete_project(dir: &Path, id: &str) -> Result<(), String> {
             fs::remove_file(&path).map_err(|err| err.to_string())?;
             deleted_direct = true;
         }
+        last_saved_map()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&path);
     }
     // Только если файл не найден по прямому пути — ищем по индексу/файлам.
     if !deleted_direct {
@@ -408,12 +412,17 @@ pub fn delete_project(dir: &Path, id: &str) -> Result<(), String> {
                     if let Ok(project) = parse_project_bytes(&bytes) {
                         if project.id == id {
                             let _ = fs::remove_file(&path);
+                            last_saved_map()
+                                .lock()
+                                .unwrap_or_else(|e| e.into_inner())
+                                .remove(&path);
                         }
                     }
                 }
             }
         }
     }
+    crate::project_index::remove_project(id);
     // Обновляем индекс проектов
     {
         let _idx_guard = index_lock().lock().unwrap_or_else(|e| e.into_inner());

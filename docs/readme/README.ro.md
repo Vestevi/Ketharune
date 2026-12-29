@@ -8,15 +8,15 @@ Ketharune este un spațiu de lucru desktop și mobil pentru scriitori, scenariș
 
 Toate proiectele, setările și fișierele audio rămân strict pe computer sau pe telefon. Fără cloud, fără abonamente și fără telemetrie.
 
-Versiune: **v0.2.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
+Versiune: **v0.3.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
 
-## Noutăți în v0.2.5
+## Noutăți în v0.3.0
 
-- **Meniuri contextuale tematice (clic dreapta) în toată aplicația** — acțiuni și submeniuri dedicate în Manuscris, Editor, File, Studio grafic (pânză și straturi), Pânză infinită, Tablou, Structură, Bază de date, Hartă mentală, Cronologie, Graf, Inspector și Ecran principal, adaptate fiecărei teme și **Crystal Glass**.
-- **Studio grafic fără blocaje** — înghețările WebView2 au fost eliminate complet chiar și pe pânze 4K și sisteme cu RAM redus, printr-un canal binar loopback în afara firului UI și salvare PNG asincronă.
-- **Instrument Mână, zoom intuitiv și pensulă exactă 1:1 la pixel** — instrumente **Mână (`H`)** și **Lupă (`Z`)**, zoom direct cu rotița mouse-ului centrat pe cursor (`5%–3200%`), glisor de zoom + grilă de pixeli și desen exact `1 px` fără întârziere.
-- **Motor Rust + Assembler x86_64 AVX2/SSE4.2 (24 nuclee ASM)** — matrice de culoare fuzionată într-o singură trecere, estompare verticală Q16, vignetă, scaner de zonă modificată, fizică graf 2D/3D, căutare fără alocări, metrici UTF-8 și CRC32C hardware.
-- **Nucleu OOP modular și traducere completă în 26 de limbi** — arhitectură `src/core/` restructurată pentru stabilitate și dezvoltare rapidă, cu toate meniurile noi traduse în cele 26 de limbi.
+- **Rețele de relații între carduri și Studioul «Diagramă legături» (`1:N`, `1:1`, `N:1`, `N:M`)** — conectează cardurile din Tablou cu toate cardinalitățile și unificare automată a rețelelor tranzitive; linii ortogonale curate la trecerea cursorului, porturi magnetice și a 4-a vedere dedicată cu zoom vectorial și auto-aranjare.
+- **Diagramă ER SQLite interactivă și chei străine vizuale** — aranjează tabelele pe o pânză ER cu zoom (`Ctrl+Rotiță`, Încadrează, poziții salvate per bază de date) și trage de la un port de coloană pentru a crea constrângeri `FOREIGN KEY` reale (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`).
+- **Etichete personalizate de proiect peste tot** — creează etichete colorate nelimitate cu orice nume, disponibile în Inspector, Manuscris (inclusiv editare în lot), Tablou, Structură, Bază de date și Graf 2D/3D.
+- **Text vectorial clar și Pânză infinită fluidă 120 FPS (`.canvas`)** — eliminată neclaritatea GPU pe carduri și pânze; tragere 120 FPS cu ghidaje magnetice de aliniere, dublu-clic pe fundal pentru notă nouă, redenumire (`F2`) pentru carduri/fișiere/linkuri, zoom pe selecție (`Shift+2`), mini-hartă interactivă, Undo/Redo complet și contrast optimizat pentru teme deschise/închise.
+- **Motor Rust + AVX2/SSE4.2, export curat și întărire Android** — eliminate copiile redundante de 64 MB la compunere/estompare 4K, corectată claritatea AVX2 pe pixeli transparenți + `vzeroupper`, exclus JSON-ul brut de artboard/canvas/binar din exporturile manuscrisului (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX), protecție anti zip-bomb, configurare loopback Android și tutorial extins la **45 de pași**.
 
 ## Ce este înăuntru
 
@@ -31,7 +31,7 @@ Versiune: **v0.2.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
 - **Grafic de cunoștințe 2D / 3D** — grafic de mare viteză pentru mii de noduri (grilă hash spațială), comutare **Mod Vault vs Modul complet Ketharune** (păstrând semantica și coordonatele legăturii Markdown-vault importate), Instrumentul Mână/Pan (`H`, `Space`, `Space`@), așa că nu trageți niciodată din dreapta sau nu accidental Aspecte 2D cu suprapunere zero cu roluri ierarhice de dependență structurală (`Root / Hub / Bridge / Branch / Leaf / Isolated`) și fundaluri de inel/nivel/cluster, sistem multi-planete dedicat (planete și inele nelimitate, presetări, nuclee de planete de foldere/documente, alocare zone per-nod), aranjamente grupate, forțate, radiale și ierarhice, selecție casetă de marcaj (@@, glisare cu săgeată nelimitată) Presetări pentru camere 3D, comutare inversă cu tragerea mouse-ului 3D, PageRank, valori de centralitate, calea cea mai scurtă și export SVG/PNG/JSON.
 - **Bază de date și SQL** — SQLite 3 încorporat, proiectant de schemă vizuală, consolă de interogări SQL, patru vizualizări (`Table`, `Kanban`, `Cards`, `Summary`), filtre, sortare și export CSV.
 - **Analitice** — scoruri de lizibilitate, complexitatea textului, raportul de dialog, repetări, ritm, scrierea statisticilor sesiunii și strie.
-- **Tutorial aplicație interactivă** — ghid încorporat în 39 de pași în 9 module cu căutare live TOC care acoperă fiecare caracteristică a Ketharune.
+- **Tutorial aplicație interactivă** — ghid încorporat în 45 de pași în 9 module cu căutare live TOC care acoperă fiecare caracteristică a Ketharune.
 - **Writing Academy** — generator de cursuri personalizate (rol, format, profunzime): 38 de module (24 de nucleu + 14 format), 170 de lecții, 85 de termeni de glosar, 42 de întrebări tip test (plus examene de terminologie dinamice cu remediere țintită) și 44 de exerciții practice cu notare deterministă locală instantanee. Accesibil din ecranul de start în mod implicit, cu o comutare opțională în interiorul proiectelor.
 - **Music & Ambient Player** — listă de redare Lofi Hip Hop (50 de piese), trei înregistrări ambientale de 10 minute (ploaie, cafenea, șemineu), zgomot de focalizare profundă și sunete de mașină de scris. Încărcați-vă propria muzică (MP3, WAV, OGG, FLAC, M4A), favorite, liste de redare personalizate, coadă Up Next, căutare ± 10 s, presetări EQ în 3 benzi, temporizator de repaus cu fade-out, volum procentual și o fereastră plutitoare.
 - **Coautor local AI (opțional)** — se conectează la Ollama local (detectat automat la pornire), LM Studio, OpenAI, OpenRouter, Groq sau orice API compatibil OpenAI. Contextul proiectului trimis modelului poate fi vizualizat și editat manual.
@@ -59,15 +59,15 @@ Interfața, mesajele backend, șabloanele și Academia de Scriere sunt traduse �
 
 ## Instalare
 
-Binarele `v0.2.5` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Binarele `v0.3.0` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opţiune | Fişier | Note |
 |---|---|---|
 | Instalator (NSIS) | `Ketharune-setup.exe` | Selectarea limbii și detectarea versiunii existente |
-| Instalator (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Pachetul standard Windows Installer |
-| Portabil | `Ketharune portable windows v0.2.5.zip` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
+| Instalator (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Pachetul standard Windows Installer |
+| Portabil | `Ketharune portable windows v0.3.0.zip` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Pachetele sunt construite de [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, versiuni APK-uri semnate)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (cele mai moderne dispozitive)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (tablete x86 și emulatori)
-- `ketharune-0.2.5-universal.apk` (APK universal)
+- `ketharune-0.3.0-arm64-v8a.apk` (cele mai moderne dispozitive)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablete x86 și emulatori)
+- `ketharune-0.3.0-universal.apk` (APK universal)
 
 ## Comenzi rapide de la tastatură
 

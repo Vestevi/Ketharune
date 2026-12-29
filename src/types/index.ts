@@ -68,7 +68,24 @@ export type DocType =
 
 export type Status = 'idea' | 'plan' | 'draft' | 'revision' | 'done';
 
-export type Label = 'none' | 'red' | 'orange' | 'gold' | 'green' | 'blue' | 'violet';
+export type BuiltinLabel = 'none' | 'red' | 'orange' | 'gold' | 'green' | 'blue' | 'violet';
+export type Label = BuiltinLabel | (string & {});
+
+export interface CustomLabel {
+  id: string;
+  name: string;
+  color: string;
+}
+
+export type CardLinkKind = 'oneToOne' | 'oneToMany' | 'manyToOne' | 'manyToMany';
+
+export interface CardLink {
+  id: string;
+  sourceId: string;
+  targetId: string;
+  label?: string;
+  kind?: CardLinkKind;
+}
 
 export type CiteStyle = 'authorYear' | 'numeric';
 
@@ -225,6 +242,8 @@ export interface Project {
   aiStrictRules?: string;
   graphPositions?: Record<string, GraphPoint>;
   graphLinkMode?: 'full' | 'vault';
+  customLabels?: CustomLabel[];
+  cardLinks?: CardLink[];
   created: string;
   modified: string;
 }

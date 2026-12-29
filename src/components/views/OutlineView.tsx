@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/useStore';
-import type { Node, Plotline, Beat, Status, Label } from '../../types';
+import type { Node, Plotline, Beat, Status } from '../../types';
 import {
   nodeOwnWordCount,
   statusMeta,
@@ -38,9 +38,9 @@ import { t } from '../../i18n';
 import { useVirtualWindow } from '../VirtualList';
 import { contextMenuManager } from '../../core/ContextMenuManager';
 import { buildNodeContextMenu } from '../../utils/contextMenus';
+import { getAllProjectLabels, getLabelColorHex, resolveLabel } from '../../utils/customLabels';
 
 const STATUSES: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
-const LABELS: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
 
 export function OutlineView() {
   const currentProject = useStore((s) => s.currentProject);
@@ -271,20 +271,28 @@ export function OutlineView() {
                 className="bg-transparent border border-transparent hover:border-border-light dark:hover:border-dark-border rounded px-1 py-0.5 text-[11px] cursor-pointer outline-none"
               >
                 {STATUSES.map((s) => (
-                  <option key={s} value={s}>{statusMeta[s].label}</option>
+                  <option key={s} value={s}>{t(lang, statusMeta[s].label)}</option>
                 ))}
               </select>
 
               <button
                 type="button"
                 onClick={() => {
-                  const nextIdx = (LABELS.indexOf(node.label) + 1) % LABELS.length;
-                  updateNode(node.id, { label: LABELS[nextIdx] });
+                  const allIds = getAllProjectLabels(currentProject?.customLabels, lang, true).map((l) => l.id);
+                  const nextIdx = (allIds.indexOf(node.label) + 1) % allIds.length;
+                  updateNode(node.id, { label: allIds[nextIdx] });
                 }}
-                title={t(lang, 'Сменить метку')}
+                title={`${t(lang, 'Сменить метку')}: ${resolveLabel(node.label, currentProject?.customLabels, lang).name}`}
                 className="p-1 rounded hover:bg-paper dark:hover:bg-dark-bg"
               >
-                <span className={`block w-2.5 h-2.5 rounded-full ${labelColor[node.label]}`} />
+                <span
+                  className={`block w-2.5 h-2.5 rounded-full ${labelColor[node.label] ?? ''}`}
+                  style={
+                    !labelColor[node.label]
+                      ? { backgroundColor: getLabelColorHex(node.label, currentProject?.customLabels) ?? '#71717a' }
+                      : undefined
+                  }
+                />
               </button>
 
               <input
@@ -395,7 +403,7 @@ export function OutlineView() {
           >
             <option value="all">{t(lang, 'Все статусы')}</option>
             {STATUSES.map((s) => (
-              <option key={s} value={s}>{statusMeta[s].label}</option>
+              <option key={s} value={s}>{t(lang, statusMeta[s].label)}</option>
             ))}
           </select>
           <div className="flex-1" />

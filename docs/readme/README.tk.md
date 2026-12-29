@@ -8,15 +8,15 @@ Ketharune ýazyjylar, ssenaristler, gözlegçiler we dünýä gurluşykçylary �
 
 Projectshli taslamalar, sazlamalar we ses faýllary kompýuteriňizde ýa-da telefonyňyzda berk saklanýar. Bulut ýok, abuna ýazylmaýar we telemetriýa ýok.
 
-Wersiýa: ** v0.2.5 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
+Wersiýa: ** v0.3.0 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
 
-## v0.2.5 täzelikleri
+## v0.3.0 täzelikleri
 
-- **Bütin programmada tema laýyk sag düwme kontekst menýulary** — Golýazma, Redaktor, Sahypalar, Grafiki kagyz (kagyz we gatlaklar), Çäksiz kagyz, Kartoçkalar, Gurluş, Maglumat bazasy, Pikir kartasy, Taýmlaýn, Graf, Inspektor we Baş ekranda her element üçin aýratyn menýular (**Crystal Glass** we ähli temalar bilen sazlaşykly).
-- **Doňmaýan grafiki redaktor** — UI akymyndan daşary ikilik DataPipe kanaly we asinhron PNG ýatda saklamak arkaly 4K kagyzlarda we az RAM-da hem doňmalar doly aýryldy.
-- **«El» guraly, amatly zum we 1:1 piksel takyklykly çotga** — **«El» (`H`)** we **«Lupa» (`Z`)** gurallary, syçanjyk tigiri bilen göni kursoryň üstüne zum (`5%–3200%`), aşaky masştab slaýderi, piksel tory we gijikmesiz takyk `1 px` çyzgy.
-- **Rust + x86_64 AVX2/SSE4.2 Assembler hereketlendirijisi (24 ASM ýadro)** — bir geçişli birleşdirilen reňk matrisasy, Q16 dik bulanyklyk, winýetka, üýtgän zolak skaneri, 2D/3D graf fizikasy, çalt gözleg, UTF-8 ölçegleri we enjam CRC32C.
-- **Modully OOP ýadro we 26 dilde doly terjime** — `src/core/` gurluşy kämilleşdirildi we ähli täze menýular 26 dile doly terjime edildi.
+- **Kartoçka baglanyşyk torlary we «Baglanyşyk shemasy» studiýasy (`1:N`, `1:1`, `N:1`, `N:M`)** — kartoçkalary ähli baglanyşyk görnüşleri bilen birikdiriň, zynjyrlar awtomatiki ýeke-täk tora birleşýär; kursor eltilende görünýän arassa ortogonal çyzyklar, magnit portlary we wektor zumly 4-nji režim.
+- **Interaktiw SQLite ER-diagrammasy we wizual daşary açarlar** — tablisalary zumly ER kagyzynda ýerleşdiriň (`Ctrl+Tigir`, Sygdyrmak, her baza üçin ýatda saklamak) we sütün portundan çekip hakyky `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) dörediň.
+- **Taslamanyň hususy bellikleri hemme ýerde** — islendik atly we reňkli çäksiz bellikleri dörediň; Inspektor, Golýazma (köpçülikleýin üýtgetmek bilen), Kartoçkalar, Gurluş, Maglumat bazasy we 2D/3D Grafda ulanyň.
+- **Dury wektor tekst we ýumşak 120 FPS Çäksiz kagyz (`.canvas`)** — kartoçkalardaky we kagyzlardaky bulanma doly aýryldy; magnit ugrukdyryjylar bilen 120 FPS süýşürmek, boş ýere iki basyp bellik döretmek, adyny üýtgetmek (`F2`), saýlanana zum (`Shift+2`), mini-karta, doly Undo/Redo we ýagty/garaňky kontrast.
+- **Rust + AVX2/SSE4.2 hereketlendirijisi, arassa eksport we Android berkidilmegi** — 4K kompoziting we bulanyklykda artykmaç 64 MB bufer göçürmeleri aýryldy, dury piksel AVX2 aýdyňlygy + `vzeroupper` düzedildi, çig artboard/canvas JSON golýazma eksportyndan (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX) çykaryldy, zip-bomb goragy, Android loopback howpsuzlygy we **45 ädimlik** okuw goşuldy.
 
 ## Içinde näme
 
@@ -31,7 +31,7 @@ Wersiýa: ** v0.2.5 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
 - ** 2D / 3D Bilim grafigi ** - müňlerçe düwünler üçin ýokary tizlikli grafika (giňişlik hash seti), ** Vault Mode vs Full Ketharune Mode ** üýtgetmek (import edilýän Markdown-vault baglanyşyk semantikasyny we koordinatlaryny gorap saklamak), El / Pan gural (`H`, `Space`, `Alt+Drag`, ýa-da sag-süýräp durmak) derejeleri ýok. . merkez ölçegleri, iň gysga ýol we SVG / PNG / JSON eksporty.
 - ** Maglumat bazasy we SQL ** - gurlan SQLite 3, wizual shema dizaýneri, SQL talap konsoly, dört gezek (`Table`, `Kanban`, `Cards`, `Summary`), süzgüçler, sortlamak we CSV eksporty.
 - ** Analitika ** - okalýan ballar, tekst çylşyrymlylygy, gepleşik gatnaşygy, gaýtalanmalar, ädim, ýazuw sessiýasynyň statistikasy we setirleri.
-- ** Interaktiw programma gollanmasy ** - Ketharune aýratynlyklaryny öz içine alýan göni TOC gözlegi bilen 9 modulda gurlan 39 basgançakly gollanma.
+- ** Interaktiw programma gollanmasy ** - Ketharune aýratynlyklaryny öz içine alýan göni TOC gözlegi bilen 9 modulda gurlan 45 basgançakly gollanma.
 - ** itingazuw akademiýasy ** - şahsylaşdyrylan kurs gurluşykçysy (roly, formaty, çuňlugy): 38 modul (24 ýadro + 14 format), 170 sapak, 85 söz düzümi, 42 sany wiktorina soraglary (maksatly düzediş bilen dinamiki terminologiýa synaglary) we derrew ýerli kesgitleýji bahalandyrma bilen 44 amaly maşk. Içerki taslamalardan goşmaça üýtgetmek bilen, baş ekrandan elýeterli.
 - ** Aýdym-saz we daş-töweregi pleýer ** - birleşdirilen Lofi Hip Hop pleýlist (50 ýol), üç 10 minutlyk daşky gurşaw ýazgylary (ýagyş, kafe, kamin), çuňňur fokus sesi we ýazuw maşynlarynyň sesleri. Öz sazyňyzy (MP3, WAV, OGG, FLAC, M4A), halanýanlar, ýörite sanaw sanawlary, Upokarky nobat, ± 10s gözlemek, 3 zolakly EQ deslapky sazlamalary, öçürilen uky wagty, göterim göwrümi we süýräp bilýän ýüzýän penjire ýükläň.
 - ** AIerli AI Bilelikdäki Awtor (islege görä) ** - ýerli Ollama (başlangyçda awtomatiki usulda kesgitlenýär), LM Studio, OpenAI, OpenRouter, Groq ýa-da islendik OpenAI gabat gelýän API-e birikýär. Modele iberilen taslama kontekstini el bilen görüp we redaktirläp bolýar.
@@ -59,15 +59,15 @@ Interfeýs, arka habarlar, şablonlar we itingazuw akademiýasy 26 dile terjime 
 
 ## Gurnama
 
-Öňünden gurlan `v0.2.5` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Öňünden gurlan `v0.3.0` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Wariant | Faýl | Bellikler |
 |---|---|---|
 | Gurnaýjy (NSIS) | `Ketharune-setup.exe` | Dil saýlamak we bar bolan wersiýany kesgitlemek |
-| Gurnaýjy (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
-| Göçme | `Ketharune portable windows v0.2.5.zip` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
+| Gurnaýjy (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
+| Göçme | `Ketharune portable windows v0.3.0.zip` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarapyndan g
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, gol çekilen APK-lar)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 planşetler we emulýatorlar)
-- `ketharune-0.2.5-universal.apk` (uniwersal APK)
+- `ketharune-0.3.0-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 planşetler we emulýatorlar)
+- `ketharune-0.3.0-universal.apk` (uniwersal APK)
 
 ## Klawiatura gysga ýollary
 

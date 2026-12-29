@@ -29,7 +29,7 @@ export class AppConfig implements AppMetadata {
     const injected =
       typeof __APP_VERSION__ === 'string' && __APP_VERSION__.trim().length > 0
         ? __APP_VERSION__.trim()
-        : '0.2.5';
+        : '0.3.0';
     this.version = versionOverride?.trim() || injected;
   }
 
@@ -45,17 +45,17 @@ export class AppConfig implements AppMetadata {
     return new AppConfig(versionOverride);
   }
 
-  /** e.g. "v0.2.5" */
+  /** e.g. "v0.3.0" */
   get versionTag(): string {
     return `v${this.version}`;
   }
 
-  /** e.g. "Ketharune v0.2.5" */
+  /** e.g. "Ketharune v0.3.0" */
   get fullTitle(): string {
     return `${this.name} ${this.versionTag}`;
   }
 
-  /** e.g. "KETHARUNE//0.2.5" */
+  /** e.g. "KETHARUNE//0.3.0" */
   get cyberBanner(): string {
     return `${this.name.toUpperCase()}//${this.version}`;
   }

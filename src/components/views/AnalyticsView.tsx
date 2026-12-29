@@ -115,7 +115,21 @@ export function AnalyticsView() {
       return;
     }
     let cancelled = false;
-    // Defer full-manuscript continuity scan to next frame so opening Analytics paints immediately even on 2,000+ docs!
+    // Offload full-manuscript Continuity & Canon analysis to multi-core Rust + AVX2 in Tauri!
+    if (rustBridge.isAvailable()) {
+      void rustBridge.analyzeContinuityNative<ContinuityReport>(currentProject).then((nativeRep) => {
+        if (cancelled) return;
+        if (nativeRep) {
+          setContinuity(nativeRep);
+        } else {
+          setContinuity(analyzeProjectContinuity(currentProject));
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    // Defer fallback JS scan to next frame in browser preview so Analytics paints immediately
     const timer = window.setTimeout(() => {
       if (cancelled) return;
       setContinuity(analyzeProjectContinuity(currentProject));

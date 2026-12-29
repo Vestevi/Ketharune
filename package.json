@@ -1,6 +1,6 @@
 {
   "name": "ketharune",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Ketharune — local-first writing workshop for novels, screenplays, articles, worldbuilding, graphs, and SQL databases.",
   "author": "Vestevi",
   "license": "GPL-3.0-only",
@@ -49,8 +49,6 @@
   "dependencies": {
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-dialog": "^2",
-    "@valueerror/ltjs-core": "^0.3.0",
-    "@valueerror/ltjs-lang-ru": "^0.3.0",
     "lucide-react": "^0.300.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

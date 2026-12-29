@@ -14,6 +14,8 @@ export interface CanvasBaseNode {
   width: number;
   height: number;
   color?: string;
+  /** Optional custom display title for text, file, or link cards (JSON Canvas extension) */
+  title?: string;
 }
 
 export interface TextCanvasNode extends CanvasBaseNode {
@@ -128,6 +130,7 @@ export function parseCanvasJson(raw: string): CanvasDocument {
     const width = Math.max(40, asFinite(r.width, 280));
     const height = Math.max(40, asFinite(r.height, 160));
     const color = typeof r.color === 'string' && r.color.trim() ? r.color.trim() : undefined;
+    const title = typeof r.title === 'string' && r.title.trim() ? r.title.trim() : undefined;
     const type = typeof r.type === 'string' ? r.type : 'text';
 
     if (type === 'file') {
@@ -140,6 +143,7 @@ export function parseCanvasJson(raw: string): CanvasDocument {
         width,
         height,
         ...(color ? { color } : {}),
+        ...(title ? { title } : {}),
         ...(typeof r.subpath === 'string' && r.subpath ? { subpath: r.subpath } : {}),
       };
       nodes.push(node);
@@ -153,6 +157,7 @@ export function parseCanvasJson(raw: string): CanvasDocument {
         width,
         height,
         ...(color ? { color } : {}),
+        ...(title ? { title } : {}),
       });
     } else if (type === 'group') {
       const bgStyle = r.backgroundStyle;
@@ -180,6 +185,7 @@ export function parseCanvasJson(raw: string): CanvasDocument {
         width,
         height,
         ...(color ? { color } : {}),
+        ...(title ? { title } : {}),
       });
     }
   }
@@ -219,6 +225,7 @@ export function serializeCanvasJson(doc: CanvasDocument): string {
       height: Math.round(n.height),
     };
     if (n.color) base.color = n.color;
+    if (n.type !== 'group' && n.title && n.title.trim()) base.title = n.title.trim();
     if (n.type === 'text') {
       base.text = n.text;
     } else if (n.type === 'file') {
@@ -304,6 +311,7 @@ export function extractCanvasUserText(raw: string): string {
   const doc = parseCanvasJson(raw);
   const parts: string[] = [];
   for (const n of doc.nodes) {
+    if (n.type !== 'group' && n.title && n.title.trim()) parts.push(n.title.trim());
     if (n.type === 'text' && n.text.trim()) parts.push(n.text.trim());
     else if (n.type === 'group' && n.label && n.label.trim()) parts.push(n.label.trim());
   }
@@ -412,4 +420,99 @@ export function getCanvasBounds(nodes: CanvasNode[]): { minX: number; minY: numb
     if (n.y + n.height > maxY) maxY = n.y + n.height;
   }
   return { minX, minY, maxX, maxY };
+}
+
+export interface CanvasSnapGuide {
+  axis: 'x' | 'y';
+  coord: number;
+  start: number;
+  end: number;
+}
+
+export interface SmartSnapResult {
+  dx: number;
+  dy: number;
+  guides: CanvasSnapGuide[];
+}
+
+/**
+ * Computes studio-style soft magnetic alignment guides between a moving box
+ * and nearby static cards (checking left/center/right and top/middle/bottom).
+ * Returns exact pixel snap deltas (`dx`, `dy`) and visual guide segments.
+ */
+export function computeSmartAlignSnap(
+  moving: { x: number; y: number; width: number; height: number },
+  staticNodes: readonly CanvasBaseNode[],
+  threshold = 6,
+): SmartSnapResult {
+  if (staticNodes.length === 0 || threshold <= 0) {
+    return { dx: 0, dy: 0, guides: [] };
+  }
+
+  const mX = [moving.x, moving.x + moving.width / 2, moving.x + moving.width];
+  const mY = [moving.y, moving.y + moving.height / 2, moving.y + moving.height];
+
+  let bestAbsX = threshold + 0.001;
+  let bestDx = 0;
+  let bestGuideX: CanvasSnapGuide | null = null;
+
+  let bestAbsY = threshold + 0.001;
+  let bestDy = 0;
+  let bestGuideY: CanvasSnapGuide | null = null;
+
+  for (const st of staticNodes) {
+    const sX = [st.x, st.x + st.width / 2, st.x + st.width];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const diff = sX[j] - mX[i];
+        const abs = Math.abs(diff);
+        if (abs < bestAbsX) {
+          bestAbsX = abs;
+          bestDx = diff;
+          bestGuideX = {
+            axis: 'x',
+            coord: sX[j],
+            start: Math.min(moving.y, st.y) - 24,
+            end: Math.max(moving.y + moving.height, st.y + st.height) + 24,
+          };
+        }
+      }
+    }
+
+    const sY = [st.y, st.y + st.height / 2, st.y + st.height];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const diff = sY[j] - mY[i];
+        const abs = Math.abs(diff);
+        if (abs < bestAbsY) {
+          bestAbsY = abs;
+          bestDy = diff;
+          bestGuideY = {
+            axis: 'y',
+            coord: sY[j],
+            start: Math.min(moving.x, st.x) - 24,
+            end: Math.max(moving.x + moving.width, st.x + st.width) + 24,
+          };
+        }
+      }
+    }
+  }
+
+  const guides: CanvasSnapGuide[] = [];
+  if (bestGuideX) {
+    guides.push({
+      ...bestGuideX,
+      start: Math.min(moving.y + bestDy, bestGuideX.start + 24) - 24,
+      end: Math.max(moving.y + bestDy + moving.height, bestGuideX.end - 24) + 24,
+    });
+  }
+  if (bestGuideY) {
+    guides.push({
+      ...bestGuideY,
+      start: Math.min(moving.x + bestDx, bestGuideY.start + 24) - 24,
+      end: Math.max(moving.x + bestDx + moving.width, bestGuideY.end - 24) + 24,
+    });
+  }
+
+  return { dx: bestDx, dy: bestDy, guides };
 }

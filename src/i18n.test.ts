@@ -31,7 +31,11 @@ test('all 21 extended world & CIS languages load full UI, backend, and template 
     assert.ok(Object.keys(bundle.backend).length >= 80, `[${lang}] expected >=80 backend keys`);
     if (NON_CYRILLIC_EXTENDED_SET.has(lang)) {
       for (const [k, v] of Object.entries(bundle.main)) {
-        if (k === 'Подсказывать букву «ё»') continue; // intentionally quotes Russian letter "ё"
+        if (k.includes('«ё»')) {
+          const withoutYo = v.replace(/[«"']?ё[»"']?/gi, '');
+          assert.ok(!CYR.test(withoutYo), `[${lang}] Cyrillic leak in main["${k}"]: "${v}"`);
+          continue;
+        }
         assert.ok(!CYR.test(v), `[${lang}] Cyrillic leak in main["${k}"]: "${v}"`);
       }
       for (const [k, v] of Object.entries(bundle.backend)) {

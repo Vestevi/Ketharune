@@ -1,4 +1,5 @@
 import type { Language } from '../../i18n.ts';
+import { rustBridge } from '../../core/RustBridge.ts';
 import type {
   AcademyLesson,
   AcademyModule,
@@ -91,6 +92,15 @@ export function getCachedAcademyLocale(lang: Language): AcademyLocaleBundle | nu
   return localeCache.get(lang) ?? null;
 }
 
+async function decodeGzipStreamToText(buf: ArrayBuffer): Promise<string> {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('DecompressionStream unavailable');
+  }
+  const ds = new DecompressionStream('gzip');
+  const stream = new Response(buf).body!.pipeThrough(ds);
+  return await new Response(stream).text();
+}
+
 export async function loadAcademyLocale(lang: Language): Promise<AcademyLocaleBundle | null> {
   if (lang === 'ru') return null;
   const cached = localeCache.get(lang);
@@ -101,40 +111,27 @@ export async function loadAcademyLocale(lang: Language): Promise<AcademyLocaleBu
 
   const loader = (async (): Promise<AcademyLocaleBundle | null> => {
     try {
-      let mod: { default: AcademyLocaleBundle };
-      switch (lang) {
-        case 'en': mod = (await import('./locales/en.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ja': mod = (await import('./locales/ja.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'zh': mod = (await import('./locales/zh.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ko': mod = (await import('./locales/ko.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'es': mod = (await import('./locales/es.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'fr': mod = (await import('./locales/fr.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'de': mod = (await import('./locales/de.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'pt': mod = (await import('./locales/pt.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'it': mod = (await import('./locales/it.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ar': mod = (await import('./locales/ar.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'hi': mod = (await import('./locales/hi.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'id': mod = (await import('./locales/id.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'tr': mod = (await import('./locales/tr.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'vi': mod = (await import('./locales/vi.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'hy': mod = (await import('./locales/hy.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'kk': mod = (await import('./locales/kk.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'uk': mod = (await import('./locales/uk.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'be': mod = (await import('./locales/be.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'uz': mod = (await import('./locales/uz.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'az': mod = (await import('./locales/az.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ky': mod = (await import('./locales/ky.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'tg': mod = (await import('./locales/tg.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'tk': mod = (await import('./locales/tk.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ro': mod = (await import('./locales/ro.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        case 'ka': mod = (await import('./locales/ka.json')) as unknown as { default: AcademyLocaleBundle }; break;
-        default:
-          return null;
+      // 1. Primary native path (Windows / Linux / Android): Rust flate2 gzip decompression from embedded asset
+      if (rustBridge.isAvailable()) {
+        const rawJson = await rustBridge.getAcademyLocaleNative(lang);
+        if (rawJson && rawJson.length > 2) {
+          const parsed = JSON.parse(rawJson) as AcademyLocaleBundle;
+          localeCache.set(lang, parsed);
+          return parsed;
+        }
       }
-      if (mod?.default) {
-        localeCache.set(lang, mod.default);
-        return mod.default;
+
+      // 2. Browser preview path (Vite dev / static dist): fetch compact `.json.gz` & decode natively
+      if (typeof fetch === 'function' && typeof window !== 'undefined') {
+        const resp = await fetch(`/academy-locales/${lang}.json.gz`);
+        if (resp.ok) {
+          const text = await decodeGzipStreamToText(await resp.arrayBuffer());
+          const parsed = JSON.parse(text) as AcademyLocaleBundle;
+          localeCache.set(lang, parsed);
+          return parsed;
+        }
       }
+
       return null;
     } catch {
       return null;

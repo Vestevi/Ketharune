@@ -95,6 +95,7 @@ fn write_nodes(
         }
         if node.kind == NodeKind::Document
             && (node.media_kind == "artboard"
+                || node.file_ext.trim().trim_start_matches('.').eq_ignore_ascii_case("canvas")
                 || (!node.asset_path.is_empty() && node.content.trim().is_empty()))
         {
             continue;
@@ -291,6 +292,7 @@ fn write_html_nodes(
         }
         if node.kind == NodeKind::Document
             && (node.media_kind == "artboard"
+                || node.file_ext.trim().trim_start_matches('.').eq_ignore_ascii_case("canvas")
                 || (!node.asset_path.is_empty() && node.content.trim().is_empty()))
         {
             continue;

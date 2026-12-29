@@ -27,6 +27,9 @@ import {
   Columns,
   GripHorizontal,
   Pencil,
+  Type,
+  Crosshair,
+  Map as MapIcon,
 } from 'lucide-react';
 import type { Node } from '../types';
 import { useStore } from '../store/useStore';
@@ -39,6 +42,7 @@ import { handleTextareaProShortcut } from '../utils/textHotkeys';
 import {
   CANVAS_PRESET_COLORS,
   computeEdgePath,
+  computeSmartAlignSnap,
   getCanvasBounds,
   getSideAnchor,
   isNodeInsideGroup,
@@ -50,6 +54,7 @@ import {
   type CanvasEdge,
   type CanvasNode,
   type CanvasSide,
+  type CanvasSnapGuide,
   type FileCanvasNode,
   type GroupCanvasNode,
   type LinkCanvasNode,
@@ -299,6 +304,7 @@ export function CanvasEditor({ node }: Props) {
       setSelectedIds(new Set());
       setSelectedEdgeId(null);
       setEditingId(null);
+      setRenamingId(null);
     }
   }, [node.id, node.content]);
 
@@ -364,16 +370,46 @@ export function CanvasEditor({ node }: Props) {
     updateNode(node.id, { content: serialized });
   }, [node.id, updateNode]);
 
-  // Camera & viewport
+  // Camera & viewport (1.0 native vector zoom by default for razor-sharp ClearType typography!)
   const containerRef = useRef<HTMLDivElement>(null);
-  const [cam, setCam] = useState({ x: 80, y: 80, k: 0.9 });
+  const panLayerRef = useRef<HTMLDivElement>(null);
+  const zoomLayerRef = useRef<HTMLDivElement>(null);
+  const guidesGroupRef = useRef<SVGGElement>(null);
+  const [cam, setCam] = useState({ x: 80, y: 80, k: 1 });
   const camRef = useRef(cam);
   camRef.current = cam;
   const [showGrid, setShowGrid] = useState(true);
-  const [snapGrid, setSnapGrid] = useState(true);
+  // Fluid 1:1 pixel drag + studio-style smart magnetic guides by default; grid snap is opt-in (and snaps cleanly on drop, never jerking mid-drag!)
+  const [snapGrid, setSnapGrid] = useState(false);
+  const snapGridRef = useRef(snapGrid);
+  snapGridRef.current = snapGrid;
+  const [showMinimap, setShowMinimap] = useState(false);
+  const editSnapshotRef = useRef<{ id: string; doc: CanvasDocument } | null>(null);
+  const captureEditSnapshot = useCallback((id: string) => {
+    if (!editSnapshotRef.current || editSnapshotRef.current.id !== id) {
+      editSnapshotRef.current = { id, doc: docRef.current };
+    }
+  }, []);
+  const finishEditAndFlush = useCallback(() => {
+    const snapEntry = editSnapshotRef.current;
+    editSnapshotRef.current = null;
+    if (snapEntry && snapEntry.doc !== docRef.current) {
+      historyRef.current.push(snapEntry.doc);
+      if (historyRef.current.length > 60) historyRef.current.shift();
+      futureRef.current = [];
+      setHistTick((v) => v + 1);
+    }
+    setEditingId(null);
+    flushPersist();
+  }, [flushPersist]);
+  const [spacePanning, setSpacePanning] = useState(false);
+  const spacePressedRef = useRef(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState<string>('');
+  const renameCancelledRef = useRef(false);
   const [editingEdgeLabelId, setEditingEdgeLabelId] = useState<string | null>(null);
   const [filePickerOpen, setFilePickerOpen] = useState(false);
   const [filePickerQuery, setFilePickerQuery] = useState('');
@@ -393,12 +429,39 @@ export function CanvasEditor({ node }: Props) {
   const connectDraftRef = useRef(connectDraft);
   connectDraftRef.current = connectDraft;
   const dragRafRef = useRef<number>(0);
-  const pendingPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const autoPanRafRef = useRef<number>(0);
+  const pendingPointerRef = useRef<{ x: number; y: number; shift: boolean; alt: boolean } | null>(null);
+  const lastClientPointerRef = useRef<{ x: number; y: number; shift: boolean; alt: boolean }>({ x: 0, y: 0, shift: false, alt: false });
 
   const dragStateRef = useRef<
-    | { kind: 'pan'; sx: number; sy: number; ox: number; oy: number }
-    | { kind: 'move'; sx: number; sy: number; origins: Map<string, { x: number; y: number }>; snapshot: CanvasDocument; moved: boolean }
-    | { kind: 'resize'; id: string; handle: ResizeHandle; sx: number; sy: number; orig: { x: number; y: number; w: number; h: number }; snapshot: CanvasDocument }
+    | { kind: 'pan'; sx: number; sy: number; ox: number; oy: number; panDx: number; panDy: number }
+    | {
+        kind: 'move';
+        sx: number;
+        sy: number;
+        origins: Map<string, { x: number; y: number }>;
+        originBounds: { x: number; y: number; width: number; height: number };
+        staticNodes: CanvasNode[];
+        snapshot: CanvasDocument;
+        moved: boolean;
+        liveDx: number;
+        liveDy: number;
+        panShiftX: number;
+        panShiftY: number;
+        baseCamX: number;
+        baseCamY: number;
+      }
+    | {
+        kind: 'resize';
+        id: string;
+        handle: ResizeHandle;
+        sx: number;
+        sy: number;
+        orig: { x: number; y: number; w: number; h: number };
+        live: { x: number; y: number; w: number; h: number };
+        snapshot: CanvasDocument;
+        moved: boolean;
+      }
     | { kind: 'marquee'; sx: number; sy: number; wx0: number; wy0: number }
     | null
   >(null);
@@ -464,11 +527,34 @@ export function CanvasEditor({ node }: Props) {
     }
     const bw = Math.max(160, b.maxX - b.minX);
     const bh = Math.max(120, b.maxY - b.minY);
-    const k = Math.max(0.15, Math.min(1.2, Math.min((w - 140) / bw, (h - 160) / bh)));
+    const rawK = Math.min((w - 140) / bw, (h - 160) / bh);
+    // Prefer exact 1.0 when content already fits cleanly; otherwise snap to crisp 5% steps
+    const k = rawK >= 0.98 && rawK <= 1.35 ? 1 : Math.max(0.2, Math.min(1.25, Math.round(rawK * 20) / 20));
     const cx = (b.minX + b.maxX) / 2;
     const cy = (b.minY + b.maxY) / 2;
-    setCam({ x: w / 2 - cx * k, y: h / 2 - cy * k, k });
+    setCam({ x: Math.round(w / 2 - cx * k), y: Math.round(h / 2 - cy * k), k });
   }, []);
+
+  const fitSelection = useCallback(() => {
+    const picked = docRef.current.nodes.filter((n) => selectedIds.has(n.id));
+    if (picked.length === 0) {
+      fitView(docRef.current);
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const w = Math.max(200, el.clientWidth);
+    const h = Math.max(200, el.clientHeight);
+    const b = getCanvasBounds(picked);
+    if (!b) return;
+    const bw = Math.max(160, b.maxX - b.minX);
+    const bh = Math.max(120, b.maxY - b.minY);
+    const rawK = Math.min((w - 160) / bw, (h - 180) / bh);
+    const k = rawK >= 0.96 && rawK <= 1.35 ? 1 : Math.max(0.25, Math.min(1.5, Math.round(rawK * 20) / 20));
+    const cx = (b.minX + b.maxX) / 2;
+    const cy = (b.minY + b.maxY) / 2;
+    setCam({ x: Math.round(w / 2 - cx * k), y: Math.round(h / 2 - cy * k), k });
+  }, [selectedIds, fitView]);
 
   // Auto-fit once on initial open of a canvas file
   const fittedForIdRef = useRef<string | null>(null);
@@ -497,13 +583,14 @@ export function CanvasEditor({ node }: Props) {
     const mx = clientX !== undefined ? clientX - r.left : r.width / 2;
     const my = clientY !== undefined ? clientY - r.top : r.height / 2;
     const prev = camRef.current;
-    const nextK = Math.max(0.12, Math.min(3.0, prev.k * factor));
+    let nextK = Math.max(0.2, Math.min(3.0, Math.round(prev.k * factor * 100) / 100));
+    if (Math.abs(nextK - 1) < 0.03) nextK = 1;
     const wx = (mx - prev.x) / prev.k;
     const wy = (my - prev.y) / prev.k;
-    setCam({ x: mx - wx * nextK, y: my - wy * nextK, k: nextK });
+    setCam({ x: Math.round(mx - wx * nextK), y: Math.round(my - wy * nextK), k: nextK });
   }, []);
 
-  // Wheel zoom (non-passive so browser never scrolls)
+  // Wheel zoom (non-passive so browser never scrolls — smooth proportional zoom curve)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -515,18 +602,201 @@ export function CanvasEditor({ node }: Props) {
       }
       e.preventDefault();
       if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
-        const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        const clampedDelta = Math.max(-140, Math.min(140, e.deltaY));
+        const factor = Math.exp(-clampedDelta * 0.0014);
         zoomAt(factor, e.clientX, e.clientY);
       } else {
-        setCam((prev) => ({ ...prev, x: prev.x - e.deltaX, y: prev.y - e.deltaY }));
+        setCam((prev) => ({ ...prev, x: Math.round(prev.x - e.deltaX), y: Math.round(prev.y - e.deltaY) }));
       }
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
   }, [zoomAt]);
 
-  // Global pointer move / up coalesced via requestAnimationFrame for locked 60/120 FPS zero-lag dragging
+  // Track Spacebar for effortless studio-style hand panning anywhere over the canvas
   useEffect(() => {
+    const onKeyDownGlobal = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || spacePressedRef.current) return;
+      const ae = document.activeElement as HTMLElement | null;
+      if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT' || ae.isContentEditable)) return;
+      if (containerRef.current && (containerRef.current.contains(ae) || ae === document.body)) {
+        spacePressedRef.current = true;
+        setSpacePanning(true);
+      }
+    };
+    const onKeyUpGlobal = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && spacePressedRef.current) {
+        spacePressedRef.current = false;
+        setSpacePanning(false);
+      }
+    };
+    const onBlurGlobal = () => {
+      if (spacePressedRef.current) {
+        spacePressedRef.current = false;
+        setSpacePanning(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDownGlobal);
+    window.addEventListener('keyup', onKeyUpGlobal);
+    window.addEventListener('blur', onBlurGlobal);
+    return () => {
+      window.removeEventListener('keydown', onKeyDownGlobal);
+      window.removeEventListener('keyup', onKeyUpGlobal);
+      window.removeEventListener('blur', onBlurGlobal);
+    };
+  }, []);
+
+  // Direct zero-React-render SVG helper for live smart magnetic alignment guides
+  const renderGuidesDirect = useCallback((guides: CanvasSnapGuide[]) => {
+    const g = guidesGroupRef.current;
+    if (!g) return;
+    if (guides.length === 0) {
+      if (g.childNodes.length > 0) g.innerHTML = '';
+      return;
+    }
+    const svgNs = 'http://www.w3.org/2000/svg';
+    g.innerHTML = '';
+    for (const ln of guides) {
+      const el = document.createElementNS(svgNs, 'line');
+      if (ln.axis === 'x') {
+        el.setAttribute('x1', ln.coord.toFixed(1));
+        el.setAttribute('x2', ln.coord.toFixed(1));
+        el.setAttribute('y1', ln.start.toFixed(1));
+        el.setAttribute('y2', ln.end.toFixed(1));
+      } else {
+        el.setAttribute('x1', ln.start.toFixed(1));
+        el.setAttribute('x2', ln.end.toFixed(1));
+        el.setAttribute('y1', ln.coord.toFixed(1));
+        el.setAttribute('y2', ln.coord.toFixed(1));
+      }
+      el.setAttribute('stroke', '#f59e0b');
+      el.setAttribute('stroke-width', '1.25');
+      el.setAttribute('stroke-dasharray', '5 4');
+      el.setAttribute('stroke-opacity', '0.85');
+      g.appendChild(el);
+    }
+  }, []);
+
+  // Direct zero-React-render SVG edge update for ONLY the edges attached to moved/resized cards
+  const updateConnectedEdgesDirect = useCallback(
+    (snapshot: CanvasDocument, overrides: Map<string, { x: number; y: number; width: number; height: number }>) => {
+      const zLayer = zoomLayerRef.current;
+      if (!zLayer || snapshot.edges.length === 0) return;
+      const baseMap = new Map(snapshot.nodes.map((n) => [n.id, n]));
+      for (const ed of snapshot.edges) {
+        if (!overrides.has(ed.fromNode) && !overrides.has(ed.toNode)) continue;
+        const rawF = baseMap.get(ed.fromNode);
+        const rawT = baseMap.get(ed.toNode);
+        if (!rawF || !rawT) continue;
+        const ovF = overrides.get(ed.fromNode);
+        const ovT = overrides.get(ed.toNode);
+        const fn = ovF ? { ...rawF, ...ovF } : rawF;
+        const tn = ovT ? { ...rawT, ...ovT } : rawT;
+        const p = computeEdgePath(fn, tn, ed.fromSide, ed.toSide);
+        const hit = zLayer.querySelector<SVGPathElement>(`[data-edge-hit="${ed.id}"]`);
+        const vis = zLayer.querySelector<SVGPathElement>(`[data-edge-vis="${ed.id}"]`);
+        if (hit) hit.setAttribute('d', p.d);
+        if (vis) vis.setAttribute('d', p.d);
+        const lbl = zLayer.querySelector<HTMLElement>(`[data-edge-label="${ed.id}"]`);
+        if (lbl) {
+          lbl.style.left = `${Math.round(p.mx)}px`;
+          lbl.style.top = `${Math.round(p.my)}px`;
+        }
+      }
+    },
+    [],
+  );
+
+  // Global pointer move / up: 100% zero-React-render GPU translate3d during drag/pan/resize -> locked 60/120 FPS,
+  // then clears transform & commits crisp integer coordinates on pointerup!
+  useEffect(() => {
+    const applyMoveDragFrame = (pt: { x: number; y: number; shift: boolean; alt: boolean }) => {
+      const st = dragStateRef.current;
+      if (!st || st.kind !== 'move') return;
+
+      const rawScreenDist = Math.hypot(pt.x - st.sx, pt.y - st.sy);
+      if (!st.moved) {
+        if (rawScreenDist < 3) return;
+        st.moved = true;
+        document.documentElement.dataset.kethDragging = '1';
+        setDraggingIds(new Set(st.origins.keys()));
+      }
+
+      const k = camRef.current.k;
+      let dx = (pt.x - st.sx - st.panShiftX) / k;
+      let dy = (pt.y - st.sy - st.panShiftY) / k;
+
+      // Hold Shift for crisp horizontal/vertical axis-locked glide
+      if (pt.shift) {
+        if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
+        else dx = 0;
+      }
+
+      // Studio-style soft magnetic alignment guides (hold Alt to freely bypass)
+      if (!pt.alt && st.staticNodes.length > 0) {
+        const proposed = {
+          x: st.originBounds.x + dx,
+          y: st.originBounds.y + dy,
+          width: st.originBounds.width,
+          height: st.originBounds.height,
+        };
+        const snapRes = computeSmartAlignSnap(proposed, st.staticNodes, 6 / k);
+        dx += snapRes.dx;
+        dy += snapRes.dy;
+        renderGuidesDirect(snapRes.guides);
+      } else {
+        renderGuidesDirect([]);
+      }
+
+      st.liveDx = dx;
+      st.liveDy = dy;
+
+      const zLayer = zoomLayerRef.current;
+      if (!zLayer) return;
+
+      const overrides = new Map<string, { x: number; y: number; width: number; height: number }>();
+      const nodeLookup = new Map(st.snapshot.nodes.map((n) => [n.id, n]));
+      for (const [id, orig] of st.origins) {
+        const el = zLayer.querySelector<HTMLElement>(`[data-canvas-card="${id}"]`);
+        if (el) {
+          el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        }
+        const n = nodeLookup.get(id);
+        if (n) {
+          overrides.set(id, { x: orig.x + dx, y: orig.y + dy, width: n.width, height: n.height });
+        }
+      }
+      updateConnectedEdgesDirect(st.snapshot, overrides);
+    };
+
+    const runEdgeAutoPan = () => {
+      autoPanRafRef.current = 0;
+      const st = dragStateRef.current;
+      const vp = containerRef.current;
+      if (!st || st.kind !== 'move' || !st.moved || !vp) return;
+      const pt = lastClientPointerRef.current;
+      const r = vp.getBoundingClientRect();
+      const margin = 44;
+      const maxSpeed = 13;
+      let vx = 0;
+      let vy = 0;
+      if (pt.x < r.left + margin) vx = Math.min(maxSpeed, ((r.left + margin - pt.x) / margin) * maxSpeed);
+      else if (pt.x > r.right - margin) vx = -Math.min(maxSpeed, ((pt.x - (r.right - margin)) / margin) * maxSpeed);
+      if (pt.y < r.top + margin) vy = Math.min(maxSpeed, ((r.top + margin - pt.y) / margin) * maxSpeed);
+      else if (pt.y > r.bottom - margin) vy = -Math.min(maxSpeed, ((pt.y - (r.bottom - margin)) / margin) * maxSpeed);
+
+      if (vx !== 0 || vy !== 0) {
+        st.panShiftX += vx;
+        st.panShiftY += vy;
+        if (panLayerRef.current) {
+          panLayerRef.current.style.transform = `translate3d(${st.panShiftX.toFixed(1)}px, ${st.panShiftY.toFixed(1)}px, 0)`;
+        }
+        vp.style.backgroundPosition = `${Math.round(st.baseCamX + st.panShiftX)}px ${Math.round(st.baseCamY + st.panShiftY)}px`;
+        applyMoveDragFrame(pt);
+        autoPanRafRef.current = window.requestAnimationFrame(runEdgeAutoPan);
+      }
+    };
+
     const applyPointerMove = () => {
       dragRafRef.current = 0;
       const pt = pendingPointerRef.current;
@@ -540,45 +810,52 @@ export function CanvasEditor({ node }: Props) {
       }
       const st = dragStateRef.current;
       if (!st) return;
+
       if (st.kind === 'pan') {
-        const nextCam = { ...camRef.current, x: st.ox + (pt.x - st.sx), y: st.oy + (pt.y - st.sy) };
-        camRef.current = nextCam;
-        setCam(nextCam);
+        const panDx = pt.x - st.sx;
+        const panDy = pt.y - st.sy;
+        st.panDx = panDx;
+        st.panDy = panDy;
+        if (panLayerRef.current) {
+          panLayerRef.current.style.transform = `translate3d(${panDx.toFixed(1)}px, ${panDy.toFixed(1)}px, 0)`;
+        }
+        if (containerRef.current) {
+          containerRef.current.style.backgroundPosition = `${Math.round(st.ox + panDx)}px ${Math.round(st.oy + panDy)}px`;
+        }
       } else if (st.kind === 'move') {
-        const dx = (pt.x - st.sx) / camRef.current.k;
-        const dy = (pt.y - st.sy) / camRef.current.k;
-        if (Math.hypot(dx, dy) > 2) st.moved = true;
-        const nextNodes = st.snapshot.nodes.map((n) => {
-          const orig = st.origins.get(n.id);
-          if (!orig) return n;
-          return { ...n, x: snap(orig.x + dx), y: snap(orig.y + dy) };
-        });
-        const nextDoc: CanvasDocument = { ...st.snapshot, nodes: nextNodes };
-        docRef.current = nextDoc;
-        setDoc(nextDoc);
+        applyMoveDragFrame(pt);
+        if (st.moved && !autoPanRafRef.current) {
+          autoPanRafRef.current = window.requestAnimationFrame(runEdgeAutoPan);
+        }
       } else if (st.kind === 'resize') {
-        const dx = (pt.x - st.sx) / camRef.current.k;
-        const dy = (pt.y - st.sy) / camRef.current.k;
+        const k = camRef.current.k;
+        const dx = (pt.x - st.sx) / k;
+        const dy = (pt.y - st.sy) / k;
+        if (Math.hypot(dx, dy) > 1) st.moved = true;
         const { x, y, w, h } = st.orig;
         let nx = x, ny = y, nw = w, nh = h;
-        if (st.handle.includes('e')) nw = Math.max(160, snap(w + dx));
-        if (st.handle.includes('s')) nh = Math.max(96, snap(h + dy));
+        if (st.handle.includes('e')) nw = Math.max(160, Math.round(w + dx));
+        if (st.handle.includes('s')) nh = Math.max(96, Math.round(h + dy));
         if (st.handle.includes('w')) {
-          const candW = Math.max(160, snap(w - dx));
-          nx = x + (w - candW);
+          const candW = Math.max(160, Math.round(w - dx));
+          nx = Math.round(x + (w - candW));
           nw = candW;
         }
         if (st.handle.includes('n')) {
-          const candH = Math.max(96, snap(h - dy));
-          ny = y + (h - candH);
+          const candH = Math.max(96, Math.round(h - dy));
+          ny = Math.round(y + (h - candH));
           nh = candH;
         }
-        const nextNodes = st.snapshot.nodes.map((n) =>
-          n.id === st.id ? { ...n, x: nx, y: ny, width: nw, height: nh } : n,
-        );
-        const nextDoc: CanvasDocument = { ...st.snapshot, nodes: nextNodes };
-        docRef.current = nextDoc;
-        setDoc(nextDoc);
+        st.live = { x: nx, y: ny, w: nw, h: nh };
+        const el = zoomLayerRef.current?.querySelector<HTMLElement>(`[data-canvas-card="${st.id}"]`);
+        if (el) {
+          el.style.left = `${nx}px`;
+          el.style.top = `${ny}px`;
+          el.style.width = `${nw}px`;
+          el.style.height = `${nh}px`;
+        }
+        const overrides = new Map([[st.id, { x: nx, y: ny, width: nw, height: nh }]]);
+        updateConnectedEdgesDirect(st.snapshot, overrides);
       } else if (st.kind === 'marquee') {
         const wp = screenToWorld(pt.x, pt.y);
         setMarquee({ x0: st.wx0, y0: st.wy0, x1: wp.x, y1: wp.y });
@@ -587,7 +864,9 @@ export function CanvasEditor({ node }: Props) {
 
     const onMove = (e: PointerEvent) => {
       if (!connectDraftRef.current && !dragStateRef.current) return;
-      pendingPointerRef.current = { x: e.clientX, y: e.clientY };
+      const pt = { x: e.clientX, y: e.clientY, shift: e.shiftKey, alt: e.altKey };
+      lastClientPointerRef.current = pt;
+      pendingPointerRef.current = pt;
       if (!dragRafRef.current) {
         dragRafRef.current = window.requestAnimationFrame(applyPointerMove);
       }
@@ -598,7 +877,14 @@ export function CanvasEditor({ node }: Props) {
         window.cancelAnimationFrame(dragRafRef.current);
         applyPointerMove();
       }
+      if (autoPanRafRef.current) {
+        window.cancelAnimationFrame(autoPanRafRef.current);
+        autoPanRafRef.current = 0;
+      }
+      delete document.documentElement.dataset.kethDragging;
+      renderGuidesDirect([]);
       setDraggingIds(null);
+
       const draft = connectDraftRef.current;
       if (draft) {
         const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null;
@@ -632,18 +918,72 @@ export function CanvasEditor({ node }: Props) {
       dragStateRef.current = null;
       if (!st) return;
 
-      if (st.kind === 'move' && st.moved) {
-        historyRef.current.push(st.snapshot);
-        if (historyRef.current.length > 60) historyRef.current.shift();
-        futureRef.current = [];
-        setHistTick((v) => v + 1);
-        flushPersist();
+      if (st.kind === 'pan') {
+        if (panLayerRef.current) panLayerRef.current.style.transform = '';
+        if (st.panDx !== 0 || st.panDy !== 0) {
+          const nextCam = {
+            ...camRef.current,
+            x: Math.round(st.ox + st.panDx),
+            y: Math.round(st.oy + st.panDy),
+          };
+          camRef.current = nextCam;
+          setCam(nextCam);
+        }
+      } else if (st.kind === 'move') {
+        const zLayer = zoomLayerRef.current;
+        if (zLayer) {
+          for (const id of st.origins.keys()) {
+            const el = zLayer.querySelector<HTMLElement>(`[data-canvas-card="${id}"]`);
+            if (el) el.style.transform = '';
+          }
+        }
+        if (panLayerRef.current) panLayerRef.current.style.transform = '';
+        if (st.panShiftX !== 0 || st.panShiftY !== 0) {
+          const nextCam = {
+            ...camRef.current,
+            x: Math.round(st.baseCamX + st.panShiftX),
+            y: Math.round(st.baseCamY + st.panShiftY),
+          };
+          camRef.current = nextCam;
+          setCam(nextCam);
+        }
+        if (st.moved) {
+          const doGridSnap = snapGridRef.current && !e.altKey;
+          const finalize = (v: number) => (doGridSnap ? Math.round(v / 20) * 20 : Math.round(v));
+          const nextNodes = st.snapshot.nodes.map((n) => {
+            const orig = st.origins.get(n.id);
+            if (!orig) return n;
+            return { ...n, x: finalize(orig.x + st.liveDx), y: finalize(orig.y + st.liveDy) };
+          });
+          const nextDoc: CanvasDocument = { ...st.snapshot, nodes: nextNodes };
+          historyRef.current.push(st.snapshot);
+          if (historyRef.current.length > 60) historyRef.current.shift();
+          futureRef.current = [];
+          setHistTick((v) => v + 1);
+          docRef.current = nextDoc;
+          setDoc(nextDoc);
+          flushPersist();
+        }
       } else if (st.kind === 'resize') {
-        historyRef.current.push(st.snapshot);
-        if (historyRef.current.length > 60) historyRef.current.shift();
-        futureRef.current = [];
-        setHistTick((v) => v + 1);
-        flushPersist();
+        if (st.moved) {
+          const doGridSnap = snapGridRef.current && !e.altKey;
+          const finalize = (v: number) => (doGridSnap ? Math.round(v / 20) * 20 : Math.round(v));
+          const fx = finalize(st.live.x);
+          const fy = finalize(st.live.y);
+          const fw = Math.max(160, finalize(st.live.w));
+          const fh = Math.max(96, finalize(st.live.h));
+          const nextNodes = st.snapshot.nodes.map((n) =>
+            n.id === st.id ? { ...n, x: fx, y: fy, width: fw, height: fh } : n,
+          );
+          const nextDoc: CanvasDocument = { ...st.snapshot, nodes: nextNodes };
+          historyRef.current.push(st.snapshot);
+          if (historyRef.current.length > 60) historyRef.current.shift();
+          futureRef.current = [];
+          setHistTick((v) => v + 1);
+          docRef.current = nextDoc;
+          setDoc(nextDoc);
+          flushPersist();
+        }
       } else if (st.kind === 'marquee') {
         const wp = screenToWorld(e.clientX, e.clientY);
         const minX = Math.min(st.wx0, wp.x);
@@ -663,12 +1003,16 @@ export function CanvasEditor({ node }: Props) {
 
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
     return () => {
       if (dragRafRef.current) window.cancelAnimationFrame(dragRafRef.current);
+      if (autoPanRafRef.current) window.cancelAnimationFrame(autoPanRafRef.current);
+      delete document.documentElement.dataset.kethDragging;
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
     };
-  }, [screenToWorld, snap, commitDoc, flushPersist]);
+  }, [screenToWorld, commitDoc, flushPersist, renderGuidesDirect, updateConnectedEdgesDirect]);
 
   const deleteSelected = useCallback(() => {
     if (selectedEdgeId) {
@@ -794,26 +1138,85 @@ export function CanvasEditor({ node }: Props) {
   );
 
   const autoArrange = useCallback(() => {
-    const regulars = docRef.current.nodes.filter((n) => n.type !== 'group');
-    if (regulars.length === 0) return;
-    const cols = Math.max(1, Math.ceil(Math.sqrt(regulars.length)));
-    const gapX = 60;
-    const gapY = 60;
-    const posMap = new Map<string, { x: number; y: number }>();
-    let maxW = 320;
-    let maxH = 260;
-    for (const n of regulars) {
-      if (n.width > maxW) maxW = n.width;
-      if (n.height > maxH) maxH = n.height;
+    const allNodes = docRef.current.nodes;
+    const groups = allNodes.filter((n) => n.type === 'group');
+    const regulars = allNodes.filter((n) => n.type !== 'group');
+    if (allNodes.length === 0) return;
+
+    const gapX = 56;
+    const gapY = 56;
+    const groupPad = 36;
+    const assignedToGroup = new Set<string>();
+    const groupChildren = new Map<string, CanvasNode[]>();
+
+    for (const g of groups) {
+      const inside = regulars.filter((n) => !assignedToGroup.has(n.id) && isNodeInsideGroup(n, g));
+      for (const child of inside) assignedToGroup.add(child.id);
+      groupChildren.set(g.id, inside);
     }
-    regulars.forEach((n, idx) => {
-      const c = idx % cols;
-      const r = Math.floor(idx / cols);
-      posMap.set(n.id, { x: c * (maxW + gapX), y: r * (maxH + gapY) });
-    });
-    const nextNodes = docRef.current.nodes.map((n) => {
-      const p = posMap.get(n.id);
-      return p ? { ...n, x: p.x, y: p.y } : n;
+
+    const freeCards = regulars.filter((n) => !assignedToGroup.has(n.id));
+    const boxMap = new Map<string, { x: number; y: number; width: number; height: number }>();
+
+    // 1. Arrange each group with its children neatly laid out inside, resizing group bounds to hug them
+    let cursorX = 0;
+    for (const g of groups) {
+      const children = groupChildren.get(g.id) ?? [];
+      if (children.length === 0) {
+        boxMap.set(g.id, { x: cursorX, y: 0, width: g.width, height: g.height });
+        cursorX += g.width + gapX;
+        continue;
+      }
+      const gCols = Math.max(1, Math.ceil(Math.sqrt(children.length)));
+      let cellW = 280;
+      let cellH = 180;
+      for (const ch of children) {
+        if (ch.width > cellW) cellW = ch.width;
+        if (ch.height > cellH) cellH = ch.height;
+      }
+      const gRows = Math.ceil(children.length / gCols);
+      const innerW = gCols * cellW + Math.max(0, gCols - 1) * 32;
+      const innerH = gRows * cellH + Math.max(0, gRows - 1) * 32;
+      const gw = innerW + groupPad * 2;
+      const gh = innerH + groupPad * 2;
+      boxMap.set(g.id, { x: cursorX, y: 0, width: gw, height: gh });
+      children.forEach((ch, idx) => {
+        const c = idx % gCols;
+        const r = Math.floor(idx / gCols);
+        boxMap.set(ch.id, {
+          x: cursorX + groupPad + c * (cellW + 32),
+          y: groupPad + r * (cellH + 32),
+          width: ch.width,
+          height: ch.height,
+        });
+      });
+      cursorX += gw + gapX;
+    }
+
+    // 2. Arrange ungrouped cards in a clean grid beside any groups
+    if (freeCards.length > 0) {
+      const cols = Math.max(1, Math.ceil(Math.sqrt(freeCards.length)));
+      let maxW = 300;
+      let maxH = 220;
+      for (const n of freeCards) {
+        if (n.width > maxW) maxW = n.width;
+        if (n.height > maxH) maxH = n.height;
+      }
+      freeCards.forEach((n, idx) => {
+        const c = idx % cols;
+        const r = Math.floor(idx / cols);
+        boxMap.set(n.id, {
+          x: cursorX + c * (maxW + gapX),
+          y: r * (maxH + gapY),
+          width: n.width,
+          height: n.height,
+        });
+      });
+    }
+
+    const nextNodes = allNodes.map((n) => {
+      const b = boxMap.get(n.id);
+      return b ? { ...n, x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) } : n;
     });
     const nextDoc = { ...docRef.current, nodes: nextNodes };
     commitDoc(nextDoc);
@@ -845,22 +1248,92 @@ export function CanvasEditor({ node }: Props) {
     for (const n of docRef.current.nodes) {
       const col = resolveCanvasColor(n.color) || '#52525b';
       parts.push(`<rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="12" fill="${n.type === 'group' ? 'rgba(255,255,255,0.04)' : '#27272a'}" stroke="${col}" stroke-width="2"/>`);
-      const label = n.type === 'text' ? n.text.slice(0, 80) : n.type === 'file' ? n.file : n.type === 'link' ? n.url : n.label || '';
+      const label =
+        n.type === 'group'
+          ? n.label || ''
+          : n.title?.trim() || (n.type === 'text' ? n.text.slice(0, 80) : n.type === 'file' ? n.file : n.url);
       parts.push(`<text x="${n.x + 14}" y="${n.y + 26}" fill="#f4f4f5" font-family="sans-serif" font-size="13">${esc(label)}</text>`);
     }
     parts.push('</svg>');
     downloadTextFile(`${displayTitle(node, lang) || 'canvas'}.svg`, parts.join('\n'), 'image/svg+xml;charset=utf-8');
   }, [node, lang]);
 
+  const getDefaultNodeTitle = useCallback(
+    (cn: CanvasNode, linkedDoc: Node | null): string => {
+      if (cn.type === 'group') return cn.label || t(lang, 'Группа');
+      if (cn.type === 'text') return getCardHeaderTitle(cn.text, t(lang, 'Заметка'));
+      if (cn.type === 'file') {
+        return linkedDoc ? displayTitle(linkedDoc, lang) : cn.file.split('/').pop() || t(lang, 'Документ');
+      }
+      return getLinkHost(cn.url, t(lang, 'Веб-ссылка'));
+    },
+    [lang],
+  );
+
+  const startRenameNode = useCallback(
+    (cn: CanvasNode) => {
+      setSelectedIds(new Set([cn.id]));
+      setSelectedEdgeId(null);
+      if (cn.type === 'group') {
+        setRenamingId(null);
+        setEditingId(cn.id);
+        return;
+      }
+      const linkedDoc = cn.type === 'file' ? resolveLinkedDoc(cn.file) : null;
+      const initial = cn.title?.trim() || getDefaultNodeTitle(cn, linkedDoc);
+      renameCancelledRef.current = false;
+      setEditingId(null);
+      setRenamingId(cn.id);
+      setRenameDraft(initial);
+    },
+    [resolveLinkedDoc, getDefaultNodeTitle],
+  );
+
+  const commitRenameNode = useCallback(
+    (cn: CanvasNode, linkedDoc: Node | null) => {
+      if (renameCancelledRef.current) {
+        renameCancelledRef.current = false;
+        setRenamingId(null);
+        return;
+      }
+      const trimmed = renameDraft.trim();
+      const defaultTitle = getDefaultNodeTitle(cn, linkedDoc);
+      const prevTitle = cn.title?.trim() || '';
+      // Empty string resets to automatic title; leaving an unchanged default title keeps title unset
+      const nextTitle = !trimmed || (!prevTitle && trimmed === defaultTitle) ? undefined : trimmed;
+      setRenamingId(null);
+      if ((nextTitle ?? '') === prevTitle) return;
+      commitDoc({
+        ...docRef.current,
+        nodes: docRef.current.nodes.map((x) => {
+          if (x.id !== cn.id || x.type === 'group') return x;
+          if (nextTitle) return { ...x, title: nextTitle };
+          const copy = { ...x };
+          delete copy.title;
+          return copy;
+        }),
+      });
+    },
+    [renameDraft, getDefaultNodeTitle, commitDoc],
+  );
+
   // Keyboard shortcuts when canvas container has focus
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const ae = document.activeElement as HTMLElement | null;
     if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) {
-      if (e.key === 'Escape') setEditingId(null);
+      if (e.key === 'Escape') {
+        setEditingId(null);
+        setRenamingId(null);
+      }
       return;
     }
     const mod = e.ctrlKey || e.metaKey;
-    if (mod && e.code === 'KeyZ' && !e.shiftKey) {
+    if (e.key === 'F2' && selectedIds.size === 1) {
+      e.preventDefault();
+      const targetId = [...selectedIds][0];
+      const found = docRef.current.nodes.find((n) => n.id === targetId);
+      if (found) startRenameNode(found);
+    } else if (mod && e.code === 'KeyZ' && !e.shiftKey) {
       e.preventDefault();
       undo();
     } else if ((mod && e.shiftKey && e.code === 'KeyZ') || (mod && e.code === 'KeyY')) {
@@ -872,6 +1345,12 @@ export function CanvasEditor({ node }: Props) {
     } else if (mod && e.code === 'KeyF') {
       e.preventDefault();
       setSearchOpen(true);
+    } else if (e.shiftKey && e.code === 'Digit2' && !mod) {
+      e.preventDefault();
+      fitSelection();
+    } else if (e.shiftKey && e.code === 'Digit1' && !mod) {
+      e.preventDefault();
+      fitView();
     } else if (mod && e.code === 'KeyA') {
       e.preventDefault();
       setSelectedIds(new Set(docRef.current.nodes.map((n) => n.id)));
@@ -882,6 +1361,7 @@ export function CanvasEditor({ node }: Props) {
       setSelectedIds(new Set());
       setSelectedEdgeId(null);
       setEditingId(null);
+      setRenamingId(null);
       setSearchOpen(false);
     }
   };
@@ -922,6 +1402,7 @@ export function CanvasEditor({ node }: Props) {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
     return doc.nodes.filter((n) => {
+      if (n.title && n.title.toLowerCase().includes(q)) return true;
       if (n.type === 'text') return n.text.toLowerCase().includes(q);
       if (n.type === 'file') return n.file.toLowerCase().includes(q);
       if (n.type === 'link') return n.url.toLowerCase().includes(q);
@@ -934,8 +1415,8 @@ export function CanvasEditor({ node }: Props) {
     if (!el) return;
     const w = el.clientWidth;
     const h = el.clientHeight;
-    const k = Math.max(0.75, camRef.current.k);
-    setCam({ x: w / 2 - (cn.x + cn.width / 2) * k, y: h / 2 - (cn.y + cn.height / 2) * k, k });
+    const k = Math.max(1, camRef.current.k);
+    setCam({ x: Math.round(w / 2 - (cn.x + cn.width / 2) * k), y: Math.round(h / 2 - (cn.y + cn.height / 2) * k), k });
     setSelectedIds(new Set([cn.id]));
     setSelectedEdgeId(null);
   };
@@ -964,8 +1445,15 @@ export function CanvasEditor({ node }: Props) {
   return (
     <div
       ref={containerRef}
+      data-canvas-root="true"
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onDoubleClick={(e) => {
+        if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasBg === 'true') {
+          const wp = screenToWorld(e.clientX, e.clientY);
+          spawnAtPoint({ type: 'text', text: '', width: 280, height: 160 }, wp.x, wp.y);
+        }
+      }}
       onContextMenu={(e) => {
         const wp = screenToWorld(e.clientX, e.clientY);
         contextMenuManager.openFromEvent(
@@ -1004,8 +1492,25 @@ export function CanvasEditor({ node }: Props) {
         );
       }}
       onPointerDown={(e) => {
+        // Middle mouse button OR Space + Left click pans smoothly from ANYWHERE (even over cards!)
+        if (e.button === 1 || (e.button === 0 && spacePressedRef.current)) {
+          e.preventDefault();
+          document.documentElement.dataset.kethDragging = '1';
+          dragStateRef.current = {
+            kind: 'pan',
+            sx: e.clientX,
+            sy: e.clientY,
+            ox: camRef.current.x,
+            oy: camRef.current.y,
+            panDx: 0,
+            panDy: 0,
+          };
+          return;
+        }
+        if (e.button !== 0) return;
         if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasBg === 'true') {
-          setEditingId(null);
+          finishEditAndFlush();
+          setRenamingId(null);
           setEditingEdgeLabelId(null);
           if (e.shiftKey) {
             const wp = screenToWorld(e.clientX, e.clientY);
@@ -1014,7 +1519,16 @@ export function CanvasEditor({ node }: Props) {
           } else {
             setSelectedIds(new Set());
             setSelectedEdgeId(null);
-            dragStateRef.current = { kind: 'pan', sx: e.clientX, sy: e.clientY, ox: camRef.current.x, oy: camRef.current.y };
+            document.documentElement.dataset.kethDragging = '1';
+            dragStateRef.current = {
+              kind: 'pan',
+              sx: e.clientX,
+              sy: e.clientY,
+              ox: camRef.current.x,
+              oy: camRef.current.y,
+              panDx: 0,
+              panDy: 0,
+            };
           }
         }
       }}
@@ -1046,19 +1560,26 @@ export function CanvasEditor({ node }: Props) {
               backgroundImage: isDarkTheme
                 ? 'radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px)'
                 : 'radial-gradient(rgba(24,24,27,0.16) 1px, transparent 1px)',
-              backgroundSize: `${dotStep}px ${dotStep}px`,
-              backgroundPosition: `${cam.x}px ${cam.y}px`,
+              backgroundSize: `${Math.round(dotStep)}px ${Math.round(dotStep)}px`,
+              backgroundPosition: `${Math.round(cam.x)}px ${Math.round(cam.y)}px`,
             }
           : undefined
       }
     >
-      {/* World transform layer */}
+      {/* Crisp Two-Layer Vector World (integer pan + native CSS zoom re-rasterization — ZERO GPU scale blur!) */}
       <div
+        ref={panLayerRef}
         data-canvas-bg="true"
-        className="absolute inset-0 origin-top-left"
-        style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.k})` }}
+        className="absolute"
+        style={{ left: Math.round(cam.x), top: Math.round(cam.y), width: 0, height: 0 }}
       >
-        {/* Edges SVG layer */}
+        <div
+          ref={zoomLayerRef}
+          data-canvas-bg="true"
+          className="absolute left-0 top-0"
+          style={{ zoom: cam.k, width: 0, height: 0 }}
+        >
+        {/* Edges & Live Smart Alignment Guides SVG layer */}
         <svg className="absolute overflow-visible pointer-events-none" style={{ left: 0, top: 0, width: 1, height: 1 }}>
           <defs>
             <marker id="keth-canvas-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -1075,6 +1596,7 @@ export function CanvasEditor({ node }: Props) {
             return (
               <g key={ed.id} style={{ color: strokeColor }}>
                 <path
+                  data-edge-hit={ed.id}
                   d={p.d}
                   fill="none"
                   stroke="transparent"
@@ -1087,6 +1609,7 @@ export function CanvasEditor({ node }: Props) {
                   }}
                 />
                 <path
+                  data-edge-vis={ed.id}
                   d={p.d}
                   fill="none"
                   stroke={strokeColor}
@@ -1106,6 +1629,7 @@ export function CanvasEditor({ node }: Props) {
               strokeDasharray="6 4"
             />
           )}
+          <g ref={guidesGroupRef} data-canvas-guides="true" />
         </svg>
 
         {/* Edge labels */}
@@ -1118,7 +1642,8 @@ export function CanvasEditor({ node }: Props) {
           return (
             <div
               key={`lbl-${ed.id}`}
-              style={{ left: p.mx, top: p.my }}
+              data-edge-label={ed.id}
+              style={{ left: Math.round(p.mx), top: Math.round(p.my) }}
               className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
               onPointerDown={(e) => e.stopPropagation()}
             >
@@ -1140,14 +1665,14 @@ export function CanvasEditor({ node }: Props) {
                     if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
                     if (e.key === 'Escape') setEditingEdgeLabelId(null);
                   }}
-                  className="px-2 py-0.5 rounded bg-zinc-900 border border-amber-400 text-xs text-white outline-none"
+                  className="px-2 py-0.5 rounded bg-paper dark:bg-zinc-900 border border-amber-400 text-xs text-ink dark:text-white outline-none shadow-md"
                 />
               ) : (
                 <button
                   type="button"
                   onDoubleClick={() => setEditingEdgeLabelId(ed.id)}
                   onClick={() => { setSelectedEdgeId(ed.id); setSelectedIds(new Set()); }}
-                  className="px-2 py-0.5 rounded-full bg-zinc-900/95 border border-zinc-600 text-[11px] text-zinc-200 shadow-md"
+                  className="px-2 py-0.5 rounded-full bg-paper/95 dark:bg-zinc-900/95 border border-border-light dark:border-zinc-600 text-[11px] text-ink dark:text-zinc-200 shadow-md"
                 >
                   {ed.label}
                 </button>
@@ -1160,9 +1685,14 @@ export function CanvasEditor({ node }: Props) {
         {sortedNodes.map((cn) => {
           const isSel = selectedIds.has(cn.id);
           const isEdit = editingId === cn.id;
+          const isRenaming = renamingId === cn.id;
           const isHover = hoveredNodeId === cn.id;
           const accentHex = resolveCanvasColor(cn.color);
           const linked = cn.type === 'file' ? resolveLinkedDoc(cn.file) : null;
+          const resolvedHeaderTitle =
+            cn.type === 'group'
+              ? cn.label || t(lang, 'Группа')
+              : cn.title?.trim() || getDefaultNodeTitle(cn, linked);
           const borderColor = isSel
             ? '#f59e0b'
             : accentHex ||
@@ -1171,7 +1701,7 @@ export function CanvasEditor({ node }: Props) {
                 : isDarkTheme ? 'rgba(255,255,255,0.16)' : 'rgba(24,24,27,0.14)');
 
           const startMove = (e: React.PointerEvent) => {
-            if (isEdit) return;
+            if (isEdit || isRenaming || e.button !== 0 || spacePressedRef.current) return;
             e.stopPropagation();
             const nextSel = e.shiftKey
               ? (() => {
@@ -1187,9 +1717,14 @@ export function CanvasEditor({ node }: Props) {
             setSelectedEdgeId(null);
 
             const origins = new Map<string, { x: number; y: number }>();
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
             for (const item of docRef.current.nodes) {
               if (nextSel.has(item.id)) {
                 origins.set(item.id, { x: item.x, y: item.y });
+                minX = Math.min(minX, item.x);
+                minY = Math.min(minY, item.y);
+                maxX = Math.max(maxX, item.x + item.width);
+                maxY = Math.max(maxY, item.y + item.height);
                 // Moving a group also drags all cards contained inside it!
                 if (item.type === 'group') {
                   for (const child of docRef.current.nodes) {
@@ -1200,18 +1735,33 @@ export function CanvasEditor({ node }: Props) {
                 }
               }
             }
-            setDraggingIds(new Set(origins.keys()));
+            const staticNodes = docRef.current.nodes.filter((n) => !origins.has(n.id) && n.type !== 'group');
+            lastClientPointerRef.current = { x: e.clientX, y: e.clientY, shift: e.shiftKey, alt: e.altKey };
             dragStateRef.current = {
               kind: 'move',
               sx: e.clientX,
               sy: e.clientY,
               origins,
+              originBounds: {
+                x: Number.isFinite(minX) ? minX : cn.x,
+                y: Number.isFinite(minY) ? minY : cn.y,
+                width: Number.isFinite(maxX - minX) ? maxX - minX : cn.width,
+                height: Number.isFinite(maxY - minY) ? maxY - minY : cn.height,
+              },
+              staticNodes,
               snapshot: docRef.current,
               moved: false,
+              liveDx: 0,
+              liveDy: 0,
+              panShiftX: 0,
+              panShiftY: 0,
+              baseCamX: camRef.current.x,
+              baseCamY: camRef.current.y,
             };
           };
 
           const startResize = (handle: ResizeHandle) => (e: React.PointerEvent) => {
+            if (e.button !== 0) return;
             e.stopPropagation();
             setDraggingIds(new Set([cn.id]));
             dragStateRef.current = {
@@ -1221,7 +1771,9 @@ export function CanvasEditor({ node }: Props) {
               sx: e.clientX,
               sy: e.clientY,
               orig: { x: cn.x, y: cn.y, w: cn.width, h: cn.height },
+              live: { x: cn.x, y: cn.y, w: cn.width, h: cn.height },
               snapshot: docRef.current,
+              moved: false,
             };
           };
 
@@ -1290,16 +1842,16 @@ export function CanvasEditor({ node }: Props) {
 
           const cardShadow = isSel
             ? isDarkTheme
-              ? `0 0 0 1.5px ${borderColor}, 0 18px 44px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08)`
-              : `0 0 0 1.5px ${borderColor}, 0 18px 40px -14px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
+              ? `0 0 0 1px ${borderColor}, 0 16px 38px -14px rgba(0, 0, 0, 0.62)`
+              : `0 0 0 1px ${borderColor}, 0 16px 36px -14px rgba(15, 23, 42, 0.24)`
             : cn.type === 'group'
               ? 'none'
               : isHover
                 ? isDarkTheme
-                  ? '0 14px 34px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07)'
+                  ? '0 14px 34px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
                   : '0 14px 30px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95)'
                 : isDarkTheme
-                  ? '0 8px 24px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+                  ? '0 8px 24px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.04)'
                   : '0 8px 22px -12px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9)';
 
           return (
@@ -1322,6 +1874,13 @@ export function CanvasEditor({ node }: Props) {
                 contextMenuManager.openFromEvent(
                   e,
                   [
+                    {
+                      id: 'cvn-rename',
+                      label: t(lang, 'Переименовать'),
+                      icon: Type,
+                      shortcut: 'F2',
+                      onSelect: () => startRenameNode(cn),
+                    },
                     {
                       id: 'cvn-edit',
                       label: t(lang, 'Редактировать'),
@@ -1395,47 +1954,27 @@ export function CanvasEditor({ node }: Props) {
                       },
                     },
                   ],
-                  { title: cn.type === 'group' ? (cn.label || t(lang, 'Группа')) : cn.type === 'file' ? cn.file : t(lang, 'Карточка холста') },
+                  { title: resolvedHeaderTitle || t(lang, 'Карточка холста') },
                 );
               }}
               style={{
-                left: 0,
-                top: 0,
-                transform: `translate3d(${cn.x}px, ${cn.y}px, 0)`,
-                willChange: isDraggingThis ? 'transform' : undefined,
-                width: cn.width,
-                height: cn.height,
+                left: Math.round(cn.x),
+                top: Math.round(cn.y),
+                width: Math.round(cn.width),
+                height: Math.round(cn.height),
                 borderColor,
                 background: cardBg,
                 boxShadow: cardShadow,
                 zIndex: cn.type === 'group' ? 1 : isDraggingThis ? 25 : isSel ? 15 : isHover ? 10 : 5,
               }}
-              className={`absolute rounded-2xl flex flex-col cursor-default ${
+              className={`absolute rounded-2xl flex flex-col ${
+                isEdit ? 'cursor-text' : spacePanning ? 'cursor-grab' : isDraggingThis ? 'cursor-grabbing' : 'cursor-grab'
+              } ${
                 cn.type === 'group'
                   ? `border-[1.5px] ${isSel ? 'border-solid' : 'border-dashed'}`
                   : 'border'
               } ${isAnyDragging ? 'transition-none' : 'transition-shadow duration-150'}`}
             >
-              {/* Sleek top color accent stripe for non-group cards */}
-              {cn.type !== 'group' && (
-                <div
-                  className="h-[3px] w-full rounded-t-2xl shrink-0"
-                  style={{
-                    backgroundColor:
-                      accentHex ||
-                      (isSel
-                        ? '#f59e0b'
-                        : cn.type === 'file'
-                          ? 'rgba(59, 130, 246, 0.45)'
-                          : cn.type === 'link'
-                            ? 'rgba(14, 165, 233, 0.55)'
-                            : isDarkTheme
-                              ? 'rgba(255, 255, 255, 0.08)'
-                              : 'rgba(24, 24, 27, 0.08)'),
-                  }}
-                />
-              )}
-
               {/* Group header floats cleanly above group frame with child count pill */}
               {cn.type === 'group' && (
                 <div className="absolute -top-8 left-1.5 flex items-center gap-1.5">
@@ -1444,6 +1983,7 @@ export function CanvasEditor({ node }: Props) {
                       autoFocus
                       value={cn.label || ''}
                       onChange={(e) => {
+                        captureEditSnapshot(cn.id);
                         const val = e.target.value;
                         const nextDoc = {
                           ...docRef.current,
@@ -1454,10 +1994,10 @@ export function CanvasEditor({ node }: Props) {
                         setDoc(nextDoc);
                         docRef.current = nextDoc;
                       }}
-                      onBlur={() => { setEditingId(null); flushPersist(); }}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') { setEditingId(null); flushPersist(); } }}
+                      onBlur={finishEditAndFlush}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') finishEditAndFlush(); }}
                       onPointerDown={(e) => e.stopPropagation()}
-                      className="px-2.5 py-0.5 rounded-lg bg-zinc-900 border border-amber-400 text-xs font-semibold text-zinc-100 outline-none shadow-lg"
+                      className="px-2.5 py-0.5 rounded-lg bg-paper dark:bg-zinc-900 border border-amber-400 text-xs font-semibold text-ink dark:text-zinc-100 outline-none shadow-lg"
                     />
                   ) : (
                     <div
@@ -1469,7 +2009,7 @@ export function CanvasEditor({ node }: Props) {
                             : 'rgba(255, 255, 255, 0.92)',
                         borderColor: accentHex ? `${accentHex}66` : undefined,
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border-light dark:border-white/10 text-xs font-semibold text-ink dark:text-zinc-100 shadow-sm backdrop-blur-md"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border-light dark:border-white/10 text-xs font-semibold text-ink dark:text-zinc-100 shadow-sm"
                     >
                       <BoxSelect className="w-3.5 h-3.5 opacity-70" />
                       <span>{cn.label || t(lang, 'Группа')}</span>
@@ -1481,14 +2021,24 @@ export function CanvasEditor({ node }: Props) {
                 </div>
               )}
 
-              {/* Refined internal header bar for Text, File, and Link cards */}
+              {/* Clipped inner card frame so header, custom color accent bar & body NEVER poke past rounded-2xl corners */}
               {cn.type !== 'group' && (
-                <div
-                  className={`h-8 px-2.5 flex items-center justify-between gap-2 border-b shrink-0 ${
-                    isDarkTheme ? 'border-white/[0.06] bg-white/[0.02]' : 'border-black/[0.06] bg-black/[0.015]'
-                  } ${isDraggingThis ? 'cursor-grabbing' : 'cursor-grab'}`}
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
+                <div className="flex flex-col flex-1 min-h-0 w-full rounded-[15px] overflow-hidden">
+                  {/* Optional top color bar ONLY when user assigned a custom card color (cleanly clipped by inner radius!) */}
+                  {accentHex && (
+                    <div
+                      className="h-[3px] w-full shrink-0"
+                      style={{ backgroundColor: accentHex }}
+                    />
+                  )}
+
+                  {/* Refined internal header bar for Text, File, and Link cards */}
+                  <div
+                    className={`h-8 px-2.5 flex items-center justify-between gap-2 border-b shrink-0 ${
+                      isDarkTheme ? 'border-white/[0.06] bg-white/[0.02]' : 'border-black/[0.06] bg-black/[0.015]'
+                    } ${isDraggingThis ? 'cursor-grabbing' : 'cursor-grab'}`}
+                  >
+                  <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <GripHorizontal className="w-3.5 h-3.5 shrink-0 text-ink-tertiary dark:text-zinc-500 opacity-70" />
                     {cn.type === 'text' && (
                       <StickyNote
@@ -1508,16 +2058,45 @@ export function CanvasEditor({ node }: Props) {
                         style={{ color: accentHex || '#38bdf8' }}
                       />
                     )}
-                    <span className="truncate text-[11px] font-semibold text-ink-secondary dark:text-zinc-200 tracking-tight">
-                      {cn.type === 'text'
-                        ? getCardHeaderTitle(cn.text, t(lang, 'Заметка'))
-                        : cn.type === 'file'
-                          ? linked
-                            ? displayTitle(linked, lang)
-                            : cn.file.split('/').pop() || t(lang, 'Документ')
-                          : getLinkHost(cn.url, t(lang, 'Веб-ссылка'))}
-                    </span>
-                    {cn.type === 'file' && linkedExt && (
+                    {isRenaming ? (
+                      <input
+                        autoFocus
+                        data-canvas-rename-input={cn.id}
+                        value={renameDraft}
+                        onChange={(e) => setRenameDraft(e.target.value)}
+                        onFocus={(e) => e.currentTarget.select()}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => e.stopPropagation()}
+                        onDoubleClick={(e) => e.stopPropagation()}
+                        onBlur={() => commitRenameNode(cn, linked)}
+                        onKeyDown={(e) => {
+                          e.stopPropagation();
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            commitRenameNode(cn, linked);
+                          } else if (e.key === 'Escape') {
+                            e.preventDefault();
+                            renameCancelledRef.current = true;
+                            setRenamingId(null);
+                          }
+                        }}
+                        placeholder={t(lang, 'Название')}
+                        className="flex-1 min-w-0 px-1.5 py-0.5 rounded bg-black/10 dark:bg-zinc-900 border border-amber-400 text-[11px] font-semibold text-ink dark:text-zinc-100 outline-none"
+                      />
+                    ) : (
+                      <span
+                        data-canvas-title={cn.id}
+                        onDoubleClick={(e) => {
+                          e.stopPropagation();
+                          startRenameNode(cn);
+                        }}
+                        title={`${resolvedHeaderTitle} — ${t(lang, 'Переименовать')} (F2)`}
+                        className="truncate text-[11px] font-semibold text-ink-secondary dark:text-zinc-200 tracking-tight hover:text-ink dark:hover:text-white cursor-text"
+                      >
+                        {resolvedHeaderTitle}
+                      </span>
+                    )}
+                    {cn.type === 'file' && linkedExt && !isRenaming && (
                       <span className="px-1.5 py-0.2 rounded bg-black/5 dark:bg-white/10 text-[9px] font-mono uppercase text-ink-tertiary dark:text-zinc-400 shrink-0">
                         .{linkedExt}
                       </span>
@@ -1527,10 +2106,27 @@ export function CanvasEditor({ node }: Props) {
                   {/* Subtle quick actions shown on hover or selection */}
                   <div
                     className={`flex items-center gap-0.5 shrink-0 transition-opacity duration-150 ${
-                      isHover || isSel || isEdit ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                      isHover || isSel || isEdit || isRenaming ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                     onPointerDown={(e) => e.stopPropagation()}
                   >
+                    <button
+                      type="button"
+                      data-canvas-header-rename={cn.id}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isRenaming) commitRenameNode(cn, linked);
+                        else startRenameNode(cn);
+                      }}
+                      title={`${t(lang, 'Переименовать')} (F2)`}
+                      className={`p-1 rounded-md transition-colors ${
+                        isRenaming
+                          ? 'bg-amber-500/20 text-amber-500 dark:text-amber-300'
+                          : 'text-ink-tertiary dark:text-zinc-400 hover:bg-black/5 dark:hover:bg-white/10 hover:text-ink dark:hover:text-zinc-100'
+                      }`}
+                    >
+                      <Type className="w-3 h-3" />
+                    </button>
                     {(cn.type === 'text' || cn.type === 'link' || (cn.type === 'file' && linked)) && (
                       <button
                         type="button"
@@ -1580,7 +2176,6 @@ export function CanvasEditor({ node }: Props) {
                     </button>
                   </div>
                 </div>
-              )}
 
               {/* Card Body */}
               {cn.type === 'file' && (
@@ -1636,6 +2231,7 @@ export function CanvasEditor({ node }: Props) {
                       autoFocus
                       value={cn.text}
                       onChange={(e) => {
+                        captureEditSnapshot(cn.id);
                         const val = e.target.value;
                         const nextDoc = {
                           ...docRef.current,
@@ -1648,11 +2244,11 @@ export function CanvasEditor({ node }: Props) {
                       }}
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') {
-                          setEditingId(null);
-                          flushPersist();
+                          finishEditAndFlush();
                           return;
                         }
                         handleTextareaProShortcut(e, cn.text, (val) => {
+                          captureEditSnapshot(cn.id);
                           const nextDoc = {
                             ...docRef.current,
                             nodes: docRef.current.nodes.map((x) =>
@@ -1664,7 +2260,7 @@ export function CanvasEditor({ node }: Props) {
                         });
                       }}
                       onPointerDown={(e) => e.stopPropagation()}
-                      onBlur={() => { setEditingId(null); flushPersist(); }}
+                      onBlur={finishEditAndFlush}
                       placeholder={t(lang, 'Введите текст карточки...')}
                       className="w-full h-full resize-none bg-transparent outline-none text-[13px] leading-relaxed text-ink dark:text-zinc-100"
                     />
@@ -1690,6 +2286,7 @@ export function CanvasEditor({ node }: Props) {
                       type="url"
                       value={cn.url}
                       onChange={(e) => {
+                        captureEditSnapshot(cn.id);
                         const val = e.target.value;
                         const nextDoc = {
                           ...docRef.current,
@@ -1701,15 +2298,15 @@ export function CanvasEditor({ node }: Props) {
                         docRef.current = nextDoc;
                       }}
                       onPointerDown={(e) => e.stopPropagation()}
-                      onBlur={() => { setEditingId(null); flushPersist(); }}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') { setEditingId(null); flushPersist(); } }}
+                      onBlur={finishEditAndFlush}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') finishEditAndFlush(); }}
                       placeholder="https://..."
                       className="px-2.5 py-1.5 rounded-lg bg-black/5 dark:bg-zinc-900 border border-amber-400 text-xs text-ink dark:text-white outline-none"
                     />
                   ) : (
                     <div className="flex flex-col gap-1.5">
                       <div className="text-xs font-medium text-ink dark:text-zinc-200 truncate">
-                        {getLinkHost(cn.url, t(lang, 'Веб-ссылка'))}
+                        {resolvedHeaderTitle}
                       </div>
                       {cn.url ? (
                         <a
@@ -1749,6 +2346,8 @@ export function CanvasEditor({ node }: Props) {
                   </span>
                 </div>
               )}
+                </div>
+              )}
 
               {/* 4 Refined Connection Ports (shown cleanly on hover or active connect drag) */}
               {(isHover || Boolean(connectDraft)) &&
@@ -1766,24 +2365,26 @@ export function CanvasEditor({ node }: Props) {
                       data-canvas-node={cn.id}
                       onPointerDown={startConnect(side)}
                       title={t(lang, 'Потяните, чтобы создать связь')}
-                      className={`absolute ${posCls} w-3 h-3 rounded-full bg-paper dark:bg-zinc-900 border-2 border-amber-400/90 shadow-md hover:bg-amber-400 hover:scale-125 transition-transform cursor-crosshair z-30`}
+                      style={{ borderColor: '#f59e0b' }}
+                      className={`absolute ${posCls} w-3 h-3 rounded-full bg-paper dark:bg-zinc-900 border-2 shadow-md hover:bg-amber-400 hover:scale-125 transition-transform cursor-crosshair z-30`}
                     />
                   );
                 })}
 
-              {/* 4 Sleek Circular Corner Resize Handles when selected */}
+              {/* 4 Sleek Circular Corner Resize Handles seated flush on the rounded-2xl corner arc */}
               {isSel &&
                 (['nw', 'ne', 'sw', 'se'] as ResizeHandle[]).map((h) => {
                   const posCls =
-                    h === 'nw' ? '-top-1.5 -left-1.5 cursor-nwse-resize'
-                      : h === 'ne' ? '-top-1.5 -right-1.5 cursor-nesw-resize'
-                        : h === 'sw' ? '-bottom-1.5 -left-1.5 cursor-nesw-resize'
-                          : '-bottom-1.5 -right-1.5 cursor-nwse-resize';
+                    h === 'nw' ? 'top-0 left-0 cursor-nwse-resize'
+                      : h === 'ne' ? 'top-0 right-0 cursor-nesw-resize'
+                        : h === 'sw' ? 'bottom-0 left-0 cursor-nesw-resize'
+                          : 'bottom-0 right-0 cursor-nwse-resize';
                   return (
                     <div
                       key={h}
                       onPointerDown={startResize(h)}
-                      className={`absolute ${posCls} w-2.5 h-2.5 rounded-full bg-paper dark:bg-zinc-900 border-2 border-amber-400 shadow-sm hover:bg-amber-400 hover:scale-125 transition-transform z-30`}
+                      style={{ borderColor: '#f59e0b' }}
+                      className={`absolute ${posCls} w-2.5 h-2.5 rounded-full bg-paper dark:bg-zinc-900 border-2 shadow-sm hover:bg-amber-400 hover:scale-125 transition-transform z-30`}
                     />
                   );
                 })}
@@ -1795,14 +2396,15 @@ export function CanvasEditor({ node }: Props) {
         {marquee && (
           <div
             style={{
-              left: Math.min(marquee.x0, marquee.x1),
-              top: Math.min(marquee.y0, marquee.y1),
-              width: Math.abs(marquee.x1 - marquee.x0),
-              height: Math.abs(marquee.y1 - marquee.y0),
+              left: Math.round(Math.min(marquee.x0, marquee.x1)),
+              top: Math.round(Math.min(marquee.y0, marquee.y1)),
+              width: Math.round(Math.abs(marquee.x1 - marquee.x0)),
+              height: Math.round(Math.abs(marquee.y1 - marquee.y0)),
             }}
             className="absolute border border-amber-400 bg-amber-400/15 rounded-sm pointer-events-none z-40"
           />
         )}
+        </div>
       </div>
 
       {/* Empty canvas hint */}
@@ -1920,6 +2522,17 @@ export function CanvasEditor({ node }: Props) {
               </button>
             </>
           )}
+          {selectedSingleNode && (
+            <button
+              type="button"
+              data-canvas-toolbar-rename="true"
+              onClick={() => startRenameNode(selectedSingleNode)}
+              className="p-1.5 rounded-full hover:bg-paper-elevated dark:hover:bg-white/10 text-ink dark:text-zinc-200"
+              title={`${t(lang, 'Переименовать')} (F2)`}
+            >
+              <Type className="w-3.5 h-3.5" />
+            </button>
+          )}
           {selectedIds.size > 0 && (
             <button
               type="button"
@@ -1945,18 +2558,18 @@ export function CanvasEditor({ node }: Props) {
       {searchOpen && (
         <div
           onPointerDown={(e) => e.stopPropagation()}
-          className="keth-popover absolute top-3 left-3 z-40 w-72 max-w-[calc(100vw-32px)] rounded-xl bg-zinc-900/95 border border-white/15 shadow-2xl p-2 space-y-2 backdrop-blur-xl"
+          className="keth-popover absolute top-3 left-3 z-40 w-72 max-w-[calc(100vw-32px)] rounded-xl bg-paper/95 dark:bg-zinc-900/95 border border-border-light dark:border-white/15 shadow-2xl p-2 space-y-2 backdrop-blur-xl"
         >
           <div className="flex items-center gap-1.5">
-            <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+            <Search className="w-3.5 h-3.5 text-ink-tertiary dark:text-zinc-400 shrink-0" />
             <input
               autoFocus
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(lang, 'Поиск карточек на холсте...')}
-              className="flex-1 bg-transparent text-xs text-white outline-none"
+              className="flex-1 bg-transparent text-xs text-ink dark:text-white outline-none placeholder:text-ink-tertiary"
             />
-            <button type="button" onClick={() => setSearchOpen(false)} className="p-0.5 hover:bg-white/10 rounded">
+            <button type="button" onClick={() => setSearchOpen(false)} className="p-0.5 hover:bg-paper-elevated dark:hover:bg-white/10 rounded text-ink-secondary dark:text-zinc-300">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -1967,9 +2580,11 @@ export function CanvasEditor({ node }: Props) {
                   key={cn.id}
                   type="button"
                   onClick={() => focusCanvasNode(cn)}
-                  className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-white/10 text-xs truncate text-zinc-200"
+                  className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-paper-elevated dark:hover:bg-white/10 text-xs truncate text-ink dark:text-zinc-200"
                 >
-                  {cn.type === 'text' ? cn.text.slice(0, 60) : cn.type === 'file' ? cn.file : cn.type === 'link' ? cn.url : cn.label}
+                  {cn.type === 'group'
+                    ? cn.label || t(lang, 'Группа')
+                    : cn.title?.trim() || (cn.type === 'text' ? cn.text.slice(0, 60) : cn.type === 'file' ? cn.file : cn.url)}
                 </button>
               ))}
             </div>
@@ -1977,7 +2592,7 @@ export function CanvasEditor({ node }: Props) {
         </div>
       )}
 
-      {/* Right Floating Vertical Tool Rail (matching Screenshot 11!) */}
+      {/* Right Floating Vertical Tool Rail */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
         className="keth-popover keth-cg-toolbar-group absolute right-3 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1 p-1.5 rounded-2xl bg-paper/90 dark:bg-zinc-900/85 border border-border-light dark:border-white/12 shadow-2xl backdrop-blur-xl"
@@ -1986,9 +2601,13 @@ export function CanvasEditor({ node }: Props) {
         <span className="text-[10px] font-mono tabular-nums text-ink-tertiary dark:text-zinc-400">{Math.round(cam.k * 100)}%</span>
         <button type="button" onClick={() => zoomAt(1 / 1.2)} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-white/10 text-ink dark:text-zinc-200" title={t(lang, 'Уменьшить')}><ZoomOut className="w-4 h-4" /></button>
         <button type="button" onClick={() => fitView()} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-white/10 text-ink dark:text-zinc-200" title={t(lang, 'Вписать всё')}><Maximize2 className="w-4 h-4" /></button>
+        {selectedIds.size > 0 && (
+          <button type="button" onClick={fitSelection} className="p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400" title={t(lang, 'Приблизить выделенное (Shift+2)')}><Crosshair className="w-4 h-4" /></button>
+        )}
         <div className="w-5 h-px bg-border-light dark:bg-white/12 my-0.5" />
         <button type="button" onClick={() => setShowGrid((v) => !v)} className={`p-2 rounded-xl ${showGrid ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400' : 'hover:bg-paper-elevated dark:hover:bg-white/10 text-ink-secondary dark:text-zinc-300'}`} title={t(lang, 'Сетка')}><Grid className="w-4 h-4" /></button>
         <button type="button" onClick={() => setSnapGrid((v) => !v)} className={`p-2 rounded-xl ${snapGrid ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400' : 'hover:bg-paper-elevated dark:hover:bg-white/10 text-ink-secondary dark:text-zinc-300'}`} title={t(lang, 'Привязка к сетке')}><Magnet className="w-4 h-4" /></button>
+        <button type="button" onClick={() => setShowMinimap((v) => !v)} className={`p-2 rounded-xl ${showMinimap ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400' : 'hover:bg-paper-elevated dark:hover:bg-white/10 text-ink-secondary dark:text-zinc-300'}`} title={t(lang, 'Мини-карта')}><MapIcon className="w-4 h-4" /></button>
         <button type="button" onClick={autoArrange} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-white/10 text-ink dark:text-zinc-200" title={t(lang, 'Упорядочить карточки')}><LayoutGrid className="w-4 h-4" /></button>
         <div className="w-5 h-px bg-border-light dark:bg-white/12 my-0.5" />
         <button type="button" onClick={undo} disabled={historyRef.current.length === 0 && histTick >= 0} className="p-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-white/10 text-ink dark:text-zinc-200 disabled:opacity-30" title={t(lang, 'Отменить (Ctrl+Z)')}><Undo2 className="w-4 h-4" /></button>
@@ -2050,38 +2669,38 @@ export function CanvasEditor({ node }: Props) {
           }}
           className="absolute inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
         >
-          <div className="keth-modal w-full max-w-md max-h-[70vh] rounded-2xl bg-zinc-900 border border-white/15 shadow-2xl flex flex-col overflow-hidden">
-            <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2">
-              <Search className="w-4 h-4 text-zinc-400" />
+          <div className="keth-modal w-full max-w-md max-h-[70vh] rounded-2xl bg-paper dark:bg-zinc-900 border border-border-light dark:border-white/15 shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-light dark:border-white/10 flex items-center gap-2">
+              <Search className="w-4 h-4 text-ink-tertiary dark:text-zinc-400" />
               <input
                 autoFocus
                 value={filePickerQuery}
                 onChange={(e) => setFilePickerQuery(e.target.value)}
                 placeholder={t(lang, 'Выберите документ проекта...')}
-                className="flex-1 bg-transparent text-sm text-white outline-none"
+                className="flex-1 bg-transparent text-sm text-ink dark:text-white outline-none placeholder:text-ink-tertiary"
               />
-              <button type="button" onClick={() => setFilePickerOpen(false)} className="p-1 rounded-lg hover:bg-white/10">
+              <button type="button" onClick={() => setFilePickerOpen(false)} className="p-1 rounded-lg hover:bg-paper-elevated dark:hover:bg-white/10 text-ink-secondary dark:text-zinc-300">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="flex-1 overflow-auto custom-scrollbar p-2 space-y-0.5">
               {filteredPickerDocs.length === 0 ? (
-                <div className="p-6 text-center text-xs text-zinc-400">{t(lang, 'Документы не найдены')}</div>
+                <div className="p-6 text-center text-xs text-ink-tertiary dark:text-zinc-400">{t(lang, 'Документы не найдены')}</div>
               ) : (
                 filteredPickerDocs.map((e) => (
                   <button
                     key={e.node.id}
                     type="button"
                     onClick={() => addFileCard(e)}
-                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 flex items-center justify-between gap-2 text-xs"
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-paper-elevated dark:hover:bg-white/10 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-medium text-zinc-100 truncate">{displayFileName(e.node, lang)}</div>
+                      <div className="font-medium text-ink dark:text-zinc-100 truncate">{displayFileName(e.node, lang)}</div>
                       {e.path.length > 0 && (
-                        <div className="text-[10px] text-zinc-400 truncate">{e.path.join(' / ')}</div>
+                        <div className="text-[10px] text-ink-tertiary dark:text-zinc-400 truncate">{e.path.join(' / ')}</div>
                       )}
                     </div>
-                    <Plus className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Plus className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
                   </button>
                 ))
               )}
@@ -2089,6 +2708,91 @@ export function CanvasEditor({ node }: Props) {
           </div>
         </div>
       )}
+
+      {/* Interactive Collapsible Minimap */}
+      {showMinimap && doc.nodes.length > 0 && (() => {
+        const b = getCanvasBounds(doc.nodes);
+        if (!b) return null;
+        const pad = 120;
+        const minX = b.minX - pad;
+        const minY = b.minY - pad;
+        const spanW = Math.max(400, b.maxX - b.minX + pad * 2);
+        const spanH = Math.max(260, b.maxY - b.minY + pad * 2);
+        const mw = 188;
+        const mh = 120;
+        const scale = Math.min((mw - 12) / spanW, (mh - 12) / spanH);
+        const ox = (mw - spanW * scale) / 2;
+        const oy = (mh - spanH * scale) / 2;
+        const el = containerRef.current;
+        const vw = el ? el.clientWidth : 900;
+        const vh = el ? el.clientHeight : 600;
+        const vpWorldX = -cam.x / cam.k;
+        const vpWorldY = -cam.y / cam.k;
+        const vpWorldW = vw / cam.k;
+        const vpWorldH = vh / cam.k;
+        const jumpToMini = (clientX: number, clientY: number, svgEl: SVGSVGElement) => {
+          const r = svgEl.getBoundingClientRect();
+          const mx = clientX - r.left;
+          const my = clientY - r.top;
+          const wx = minX + (mx - ox) / scale;
+          const wy = minY + (my - oy) / scale;
+          setCam((prev) => ({ ...prev, x: Math.round(vw / 2 - wx * prev.k), y: Math.round(vh / 2 - wy * prev.k) }));
+        };
+        return (
+          <div
+            data-canvas-minimap="true"
+            onPointerDown={(e) => e.stopPropagation()}
+            className="hidden sm:block absolute bottom-4 left-4 z-30 rounded-xl bg-paper/92 dark:bg-zinc-900/88 border border-border-light dark:border-white/15 shadow-xl p-1.5 backdrop-blur-xl"
+          >
+            <svg
+              width={mw}
+              height={mh}
+              className="block rounded-lg bg-paper-surface/70 dark:bg-black/35 cursor-pointer"
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                jumpToMini(e.clientX, e.clientY, e.currentTarget);
+              }}
+            >
+              {sortedNodes.map((n) => {
+                const col = resolveCanvasColor(n.color);
+                const rx = ox + (n.x - minX) * scale;
+                const ry = oy + (n.y - minY) * scale;
+                const rw = Math.max(4, n.width * scale);
+                const rh = Math.max(3, n.height * scale);
+                return (
+                  <rect
+                    key={`mm-${n.id}`}
+                    x={rx}
+                    y={ry}
+                    width={rw}
+                    height={rh}
+                    rx={2}
+                    fill={
+                      n.type === 'group'
+                        ? col ? `${col}26` : 'rgba(148,163,184,0.14)'
+                        : selectedIds.has(n.id)
+                          ? '#f59e0b'
+                          : col || (isDarkTheme ? '#71717a' : '#94a3b8')
+                    }
+                    stroke={selectedIds.has(n.id) ? '#fbbf24' : col || 'none'}
+                    strokeWidth={selectedIds.has(n.id) ? 1.2 : 0.6}
+                  />
+                );
+              })}
+              <rect
+                x={ox + (vpWorldX - minX) * scale}
+                y={oy + (vpWorldY - minY) * scale}
+                width={Math.max(8, vpWorldW * scale)}
+                height={Math.max(6, vpWorldH * scale)}
+                rx={2}
+                fill="rgba(245, 158, 11, 0.12)"
+                stroke="#f59e0b"
+                strokeWidth={1.3}
+              />
+            </svg>
+          </div>
+        );
+      })()}
 
       {/* Subtle status badge */}
       {!searchOpen && (

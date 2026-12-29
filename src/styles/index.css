@@ -44,7 +44,7 @@
   }
 
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-paper text-ink subpixel-antialiased;
     @apply dark:bg-dark-bg dark:text-dark-text;
     @apply font-sans;
     max-width: 100%;
@@ -226,7 +226,7 @@
   
   /* Card styles */
   .card {
-    @apply bg-paper-surface border border-border-light rounded-xl p-4 shadow-sm transition-all duration-150;
+    @apply bg-paper-surface border border-border-light rounded-xl p-4 shadow-sm transition-[box-shadow,border-color,background-color] duration-150;
     @apply dark:bg-dark-surface dark:border-dark-border;
   }
 
@@ -1391,10 +1391,20 @@ html[data-crystal-glass="1"] .nd-sheet {
 html[data-crystal-glass="1"] .card {
   box-shadow: var(--cg-shadow);
   background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02));
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
 }
 html[data-crystal-glass="1"] .card:hover {
   border-color: rgb(var(--accent-rgb) / 0.45);
+}
+
+/* Keep card text in Corkboard, Flow Diagram, Canvas & Database 100% ClearType-crisp
+   (no nested backdrop-filter blur over dense editable card typography!) */
+html[data-crystal-glass="1"] [data-tutorial="corkboard-view"] .card,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .card,
+html[data-crystal-glass="1"] [data-card-flow-canvas="true"] [data-flow-card],
+html[data-crystal-glass="1"] [data-canvas-root="true"] [data-canvas-card] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Crystal Glass buttons & inputs */
@@ -1844,6 +1854,8 @@ html[data-crystal-glass="1"] .btn-primary:hover::after {
 
 /* ==========================================================================
    GLOBAL SPRING PAGE, PROJECT, VIEW & MODAL MOTION + ELEVATION FOR ALL 5 DESIGNS
+   Uses `backwards` fill-mode and `transform: none` at 100% so zero GPU compositor
+   layer or transform matrix lingers after entry — keeping ClearType text razor-sharp!
    ========================================================================== */
 @keyframes keth-stage-in {
   0% {
@@ -1852,7 +1864,7 @@ html[data-crystal-glass="1"] .btn-primary:hover::after {
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
@@ -1863,7 +1875,7 @@ html[data-crystal-glass="1"] .btn-primary:hover::after {
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
@@ -1874,41 +1886,40 @@ html[data-crystal-glass="1"] .btn-primary:hover::after {
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
 .keth-stage-enter {
-  animation: keth-stage-in calc(320ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform, opacity;
+  animation: keth-stage-in calc(320ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .keth-view-enter {
-  animation: keth-view-in calc(210ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: keth-view-in calc(210ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .keth-page-enter {
-  animation: keth-stage-in calc(280ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: keth-stage-in calc(280ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .keth-modal {
-  animation: keth-modal-pop calc(240ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1.18, 0.36, 1) both;
+  animation: keth-modal-pop calc(240ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1.18, 0.36, 1) backwards;
 }
 
 .keth-popover {
-  animation: keth-view-in calc(180ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  animation: keth-view-in calc(180ms * var(--anim-speed, 1)) cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
 }
 
 /* Flagship Signature Elevation per UI Design */
 
-/* Design 1 — Classic: Refined warm atelier micro-lift & brass sheen */
+/* Design 1 — Classic: Refined warm atelier crisp shadow & brass sheen (zero subpixel transform blur!) */
 html[data-design="current"] .card,
 html:not([data-design]) .card {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 200ms ease;
+  transition: box-shadow 200ms ease, border-color 180ms ease;
 }
 html[data-design="current"] .card:hover,
 html:not([data-design]) .card:hover {
-  transform: translateY(-2px);
+  border-color: rgb(var(--accent-rgb) / 0.42);
 }
 html[data-design="current"] .classic-menubar {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
@@ -2078,12 +2089,12 @@ html.reduce-motion .studio-dock-btn svg {
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
 .keth-context-menu {
-  animation: keth-ctx-pop 115ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: keth-ctx-pop 115ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   transform-origin: top left;
   border-radius: max(var(--ui-radius-md, 12px), 10px);
   background-color: rgba(252, 250, 245, 0.98);

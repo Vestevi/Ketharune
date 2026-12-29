@@ -249,6 +249,16 @@ enum DocBlock {
     Comment(String),
 }
 
+fn is_non_manuscript_node(node: &Node) -> bool {
+    if node.kind != NodeKind::Document {
+        return false;
+    }
+    let ext = node.file_ext.trim().trim_start_matches('.');
+    node.media_kind == "artboard"
+        || ext.eq_ignore_ascii_case("canvas")
+        || (!node.asset_path.is_empty() && node.content.trim().is_empty())
+}
+
 fn collect_doc_blocks(project: &Project, options: &ExportOptions) -> Vec<DocBlock> {
     let mut blocks = Vec::new();
     let p_title = clean_title(&project.title);
@@ -322,6 +332,9 @@ fn collect_doc_blocks(project: &Project, options: &ExportOptions) -> Vec<DocBloc
                     first_chapter,
                     blocks,
                 );
+                continue;
+            }
+            if is_non_manuscript_node(node) {
                 continue;
             }
 
@@ -876,7 +889,9 @@ fn pdf_font_path(family: &str) -> std::path::PathBuf {
         std::path::PathBuf::from("C:/Windows/Fonts/arial.ttf"),
         std::path::PathBuf::from("C:/Windows/Fonts/malgun.ttf"),
         std::path::PathBuf::from("/system/fonts/NotoSerif-Regular.ttf"),
+        std::path::PathBuf::from("/system/fonts/NotoSans-Regular.ttf"),
         std::path::PathBuf::from("/system/fonts/Roboto-Regular.ttf"),
+        std::path::PathBuf::from("/system/fonts/DroidSans.ttf"),
         std::path::PathBuf::from("/system/fonts/DroidSansFallback.ttf"),
         std::path::PathBuf::from("/System/Library/Fonts/Supplemental/Times New Roman.ttf"),
         std::path::PathBuf::from("/System/Library/Fonts/Supplemental/Arial.ttf"),
@@ -1108,7 +1123,7 @@ fn pdf_build_lines(project: &Project, options: &ExportOptions, width: f32) -> Ve
 fn pdf_collect_toc(nodes: &[Node], depth: usize, out: &mut Vec<(String, usize)>) {
     for node in nodes {
         let title = clean_title(&node.title);
-        if !node.include || title.is_empty() {
+        if !node.include || title.is_empty() || is_non_manuscript_node(node) {
             continue;
         }
         out.push((title.to_string(), depth));
@@ -1169,6 +1184,9 @@ fn pdf_write_nodes(
                 last_doc,
                 lines,
             );
+            continue;
+        }
+        if is_non_manuscript_node(node) {
             continue;
         }
 
@@ -1543,6 +1561,9 @@ fn write_docx_nodes(
             last_was_doc = false;
             continue;
         }
+        if is_non_manuscript_node(node) {
+            continue;
+        }
 
         if last_was_doc && !options.scene_separator.is_empty() {
             out.push_str(&docx_para(&options.scene_separator, None));
@@ -1856,7 +1877,7 @@ fn generate_toc(nodes: &[Node], depth: usize) -> String {
 
     for node in nodes {
         let title = clean_title(&node.title);
-        if !node.include || title.is_empty() {
+        if !node.include || title.is_empty() || is_non_manuscript_node(node) {
             continue;
         }
 
@@ -1917,6 +1938,10 @@ fn write_html_nodes(
 
             write_html_nodes(&node.children, depth + 1, project, options, out);
             last_was_doc = false;
+            continue;
+        }
+
+        if is_non_manuscript_node(node) {
             continue;
         }
 
@@ -2021,12 +2046,14 @@ fn sanitize_id(id: &str) -> String {
 }
 
 pub fn export_to_manuscript_archive(project: &Project) -> Result<Vec<u8>, String> {
-    // Экспорт в XML-архив рукописи (.scriv / .zip) для совместимости.
-    // Реализовано как ZIP-архив с XML-файлами и структурой папок проекта.
+    // Экспорт рукописи в структурированный XML-архив для совместимости.
     let mut xml = String::new();
     xml.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     xml.push_str("<ScrivenerProject>\n");
     for node in flatten(project) {
+        if !node.include || node.kind == NodeKind::Folder || is_non_manuscript_node(node) {
+            continue;
+        }
         xml.push_str(&format!(
             "  <Document id=\"{}\" title=\"{}\">{}</Document>\n",
             escape_html(&node.id),
@@ -2035,9 +2062,7 @@ pub fn export_to_manuscript_archive(project: &Project) -> Result<Vec<u8>, String
         ));
     }
     xml.push_str("</ScrivenerProject>\n");
-    let mut buffer = Vec::new();
-    buffer.extend_from_slice(xml.as_bytes());
-    Ok(buffer)
+    Ok(xml.into_bytes())
 }
 
 fn decode_text_bytes(data: &[u8]) -> String {
@@ -2322,10 +2347,10 @@ fn extract_attr(open_tag: &str, attr: &str) -> Option<String> {
     Some(rest[..j].to_string())
 }
 
-fn flatten(project: &Project) -> Vec<Node> {
-    fn walk(nodes: &[Node], out: &mut Vec<Node>) {
+fn flatten(project: &Project) -> Vec<&Node> {
+    fn walk<'a>(nodes: &'a [Node], out: &mut Vec<&'a Node>) {
         for n in nodes {
-            out.push(n.clone());
+            out.push(n);
             walk(&n.children, out);
         }
     }
@@ -2376,7 +2401,7 @@ pub fn export_to_fdx(project: &Project) -> Result<String, String> {
     xml.push_str("  <Content>\n");
 
     for node in flatten(project) {
-        if !node.include || node.kind == NodeKind::Folder {
+        if !node.include || node.kind == NodeKind::Folder || is_non_manuscript_node(node) {
             continue;
         }
         let body = prepare_body(project, &node.content);
@@ -2576,5 +2601,55 @@ mod tests {
             .unwrap();
         assert!(xhtml.contains("<br/>"));
         assert!(!xhtml.contains("<br>"));
+    }
+
+    #[test]
+    fn exports_skip_artboard_canvas_and_empty_binary_assets() {
+        let mut project = sample_project();
+        project.binder.push(Node {
+            id: "ab1".into(),
+            title: "Cover Artboard".into(),
+            media_kind: "artboard".into(),
+            content: r#"{"artboard":"secret_raw_json","layers":[1,2,3]}"#.into(),
+            ..Node::default()
+        });
+        project.binder.push(Node {
+            id: "cv1".into(),
+            title: "Board".into(),
+            file_ext: "canvas".into(),
+            content: r#"{"nodes":[{"id":"n1","type":"text","text":"canvas_raw_json"}],"edges":[]}"#.into(),
+            ..Node::default()
+        });
+        project.binder.push(Node {
+            id: "bin1".into(),
+            title: "Photo".into(),
+            file_ext: "png".into(),
+            asset_path: "photo.png".into(),
+            content: String::new(),
+            ..Node::default()
+        });
+
+        let opts = ExportOptions::default();
+        let html = generate_html_content(&project, &opts);
+        assert!(html.contains("Hello"));
+        assert!(!html.contains("secret_raw_json"));
+        assert!(!html.contains("canvas_raw_json"));
+        assert!(!html.contains("Cover Artboard"));
+        assert!(!html.contains("Photo"));
+
+        let rtf = export_to_rtf(&project, &opts);
+        assert!(rtf.contains("Hello"));
+        assert!(!rtf.contains("secret_raw_json"));
+        assert!(!rtf.contains("canvas_raw_json"));
+
+        let fdx = export_to_fdx(&project).unwrap();
+        assert!(fdx.contains("Hello"));
+        assert!(!fdx.contains("secret_raw_json"));
+        assert!(!fdx.contains("canvas_raw_json"));
+
+        let arch = String::from_utf8(export_to_manuscript_archive(&project).unwrap()).unwrap();
+        assert!(arch.contains("Hello"));
+        assert!(!arch.contains("secret_raw_json"));
+        assert!(!arch.contains("canvas_raw_json"));
     }
 }

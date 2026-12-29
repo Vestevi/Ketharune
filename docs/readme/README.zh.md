@@ -8,15 +8,15 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 所有项目、设置和音频文件都严格保留在您的计算机或手机上。没有云，没有订阅，也没有遥测。
 
-版本：**v0.2.5** |许可证：**GPL-3.0** |作者：**Vestevi**
+版本：**v0.3.0** |许可证：**GPL-3.0** |作者：**Vestevi**
 
-## v0.2.5 更新亮点
+## v0.3.0 更新亮点
 
-- **全应用主题化右键上下文菜单** — 在目录树、编辑器、标签页、图形画板（画布与图层）、无限白板、卡片板、大纲、数据库、思维导图、时间线、知识图谱、属性栏、标题栏和主界面均提供针对当前元素的专属右键菜单与子菜单，完美适配全部主题与 **Crystal Glass**。
-- **零卡死图形画板工作室** — 通过独立于 UI 线程的二进制 loopback DataPipe 与异步后台 PNG 持久化，彻底消除 4K 画布及低内存设备上的冻结现象。
-- **抓手平移、流畅缩放与 1:1 像素级精准画笔** — 新增**抓手（`H`）**与**缩放（`Z`）**工具，支持滚轮直接以光标为中心缩放（`5%–3200%`）、底部缩放滑块与像素网格；修复高倍率压缩变形，实现 `1 px` 与像素画笔零延迟精准落点。
-- **Rust + x86_64 AVX2/SSE4.2 汇编引擎（24 个 ASM 内核）** — 单次融合色彩矩阵、Q16 垂直模糊、暗角、脏矩形扫描、2D/3D 图谱物理、零分配搜索、UTF-8 文本统计以及硬件 CRC32C 差异对比与无变更跳过保存。
-- **模块化 OOP 核心架构与 26 种语言同步** — 重构 `src/core/` 管理器与注册表体系，更易扩展维护，所有新功能已完整翻译至 26 种语言。
+- **卡片关系网络与「关系图」工作室（`1:N`、`1:1`、`N:1`、`N:M`）** — 在卡片板中支持全部 4 种基数关系并自动合并传递关系网络；默认悬停显示的清爽正交连线、磁吸连接端口，以及带矢量缩放与自动排版的独立第 4 视图。
+- **交互式 SQLite ER 图与可视化外键** — 在支持缩放的 ER 画布（`Ctrl+滚轮`、适配画面、按数据库独立保存布局）中自由排布数据表，从列端口拖拽到另一张表即可直接创建真实 `FOREIGN KEY` 约束（`1:N` / `1:1`、`ON DELETE` / `ON UPDATE`）。
+- **全局自定义项目标签** — 不限数量创建任意名称与颜色的标签，实时覆盖属性栏、目录树（含批量修改）、卡片板、大纲、数据库及 2D/3D 知识图谱。
+- **矢量级锐利文字与 120 FPS 流畅无限画布（`.canvas`）** — 彻底消除卡片与画布上的 GPU 缩放模糊；零重排 120 FPS 拖拽搭配磁吸对齐参考线、双击空白快速新建卡片、支持卡片/文件/链接自定义重命名（`F2`）、缩放至选中项（`Shift+2`）、可折叠交互小地图、文本/分组/链接完整撤销重做以及明暗主题高对比优化。
+- **Rust + AVX2/SSE4.2 引擎、纯净文稿导出与 Android 加固** — 消除 4K 合成与多线程模糊中的多余 64 MB 缓冲拷贝，修复透明像素 AVX2 锐化与 `vzeroupper`，防止画板/canvas/二进制原始 JSON 混入文稿导出（DOCX/PDF/EPUB/RTF/ODT/HTML/FDX），新增 ZIP 防炸弹上限、Android 本地回环网络安全配置，并将交互教程扩展至 **45 步**。
 
 ## 里面有什么
 
@@ -31,7 +31,7 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 - **2D / 3D 知识图** — 数千个节点的高速图（空间哈希网格），**Vault 模式与完整Ketharune 模式**切换（保留导入的 Markdown-vault 链接语义和坐标），手动/平移工具（`H`、`Space`、`Alt+Drag` 或右键拖动），这样您就不会意外拖动节点，具有结构依赖层次结构角色的零重叠 2D 布局(`Root / Hub / Bridge / Branch / Leaf / Isolated`) 和环/层/集群背景、专用多行星系统（无限行星和环、预设、文件夹/文档行星核心、每个节点区域分配）、集群、强制、径向和分层布局、选框框选择 (`Shift + Drag`)、带撤消/重做的组拖动、方向箭头、3D 相机预设、3D 鼠标拖动反转切换、PageRank、中心性指标、最短路径，以及 SVG / PNG / JSON 导出。
 - **数据库和 SQL** — 内置 SQLite 3、可视化模式设计器、SQL 查询控制台、四个视图（`Table`、`Kanban`、`Cards`、`Summary`）、过滤器、排序和 CSV 导出。
 - **分析** — 可读性分数、文本复杂性、对话比、重复、节奏、写作会话统计数据和连胜。
-- **交互式应用程序教程** — 跨 9 个模块的内置 39 步骤指南，实时 TOC 搜索涵盖 Ketharune 的每个功能。
+- **交互式应用程序教程** — 跨 9 个模块的内置 45 步骤指南，实时 TOC 搜索涵盖 Ketharune 的每个功能。
 - **写作学院** — 个性化课程构建器（角色、格式、深度）：38 个模块（24 个核心 + 14 个格式）、170 个课程、85 个术语表、42 个精心策划的测验问题（加上具有针对性补救的动态术语考试）以及 44 个具有即时本地确定性评分的实践练习。默认情况下可从主屏幕访问，并可在项目内进行可选切换。
 - **音乐和环境播放器** — 捆绑 Lofi Hip Hop 播放列表（50 首曲目）、三个 10 分钟的环境录音（雨、咖啡馆、壁炉）、深焦噪音和打字机声音。上传您自己的音乐（MP3、WAV、OGG、FLAC、M4A）、收藏夹、自定义播放列表、上一个队列、±10 秒搜索、3 频段 EQ 预设、带淡出功能的睡眠定时器、百分比音量和可拖动浮动窗口。
 - **本地 AI 共同作者（可选）** — 连接到本地 Ollama（启动时自动检测）、LM Studio、OpenAI、OpenRouter、Groq 或任何 OpenAI 兼容 API。可以手动查看和编辑发送到模型的项目上下文。
@@ -59,15 +59,15 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ## 安装
 
-预构建的 `v0.2.5` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
+预构建的 `v0.3.0` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
 
 ### Windows（10 / 11，x64）
 
 | 选项 | 文件 | 笔记 |
 |---|---|---|
 | 安装程序（NSIS） | `Ketharune-setup.exe` | 语言选择和现有版本检测 |
-| 安装程序 (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | 标准 Windows 安装程序包 |
-| 便携的 | `Ketharune portable windows v0.2.5.zip` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
+| 安装程序 (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | 标准 Windows 安装程序包 |
+| 便携的 | `Ketharune portable windows v0.3.0.zip` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android（8.0+，已签名的发布 APK）
 
-- `ketharune-0.2.5-arm64-v8a.apk`（最现代的设备）
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk`（x86 平板电脑和模拟器）
-- `ketharune-0.2.5-universal.apk`（通用APK）
+- `ketharune-0.3.0-arm64-v8a.apk`（最现代的设备）
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk`（x86 平板电脑和模拟器）
+- `ketharune-0.3.0-universal.apk`（通用APK）
 
 ## 键盘快捷键
 

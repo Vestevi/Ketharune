@@ -67,4 +67,26 @@ describe('High-Precision Multi-Variant Spellcheck & Proofreading Engine', () => 
     assert.ok(projSet.has('кетарун'));
     assert.ok(projSet.has('вальдемар'));
   });
+
+  it('detects mixed script, triple letters, жи/ши/ча/ща/чу/щу, transpositions, and everyday typos with zero false positives', () => {
+    const text =
+      'Првиет! В малако упала сабака, жывот болит, чяшка и чюдо. А пrивет и книгааа — опечатки. Beautifull programing with charatcer.';
+    const issues = runLocalProofreading(text, { profile: 'standard' });
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_TRANSPOSITION' && i.replacements[0] === 'Привет'));
+    assert.ok(issues.some((i) => i.word === 'малако' && i.replacements[0] === 'молоко'));
+    assert.ok(issues.some((i) => i.word === 'сабака' && i.replacements[0] === 'собака'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_RU_ZHI_SHI' && i.replacements[0] === 'живот'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_RU_CHA_SHA' && i.replacements[0] === 'чашка'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_RU_CHU_SHU' && i.replacements[0] === 'чудо'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_MIXED_SCRIPT' && i.replacements[0] === 'привет'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_TRIPLE_LETTER' && i.replacements[0] === 'книга'));
+    assert.ok(issues.some((i) => i.word === 'Beautifull' && i.replacements[0] === 'Beautiful'));
+    assert.ok(issues.some((i) => i.word === 'programing' && i.replacements[0] === 'programming'));
+    assert.ok(issues.some((i) => i.ruleId === 'PRO_TRANSPOSITION' && i.replacements[0] === 'character'));
+
+    const clean =
+      'Длинношеее существо и змееед открыли web-сайт и PDF-документ. Брошюра, парашют и жюри на месте. Form and from, quiet and quite, кот и кто.';
+    const cleanIssues = runLocalProofreading(clean, { profile: 'standard' });
+    assert.equal(cleanIssues.length, 0, `Unexpected false positives: ${JSON.stringify(cleanIssues)}`);
+  });
 });

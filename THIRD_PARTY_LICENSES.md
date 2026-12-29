@@ -14,7 +14,6 @@ Ketharune incorporates the open-source libraries, runtime components, and open-l
 | Zustand | MIT |
 | Lucide React Icons | ISC |
 | Tauri JS API & Dialog Plugin (`@tauri-apps/api`, `@tauri-apps/plugin-dialog`) | Apache-2.0 OR MIT |
-| `@valueerror/ltjs-core` & `@valueerror/ltjs-lang-ru` (offline proofreading rules based on LanguageTool) | GPL-3.0-or-later |
 | Vite, TypeScript, Tailwind CSS, PostCSS, Autoprefixer (build tooling) | MIT / Apache-2.0 |
 
 ---
@@ -27,7 +26,7 @@ Ketharune incorporates the open-source libraries, runtime components, and open-l
 | `serde`, `serde_json` | MIT OR Apache-2.0 |
 | `rusqlite` (bundled SQLite 3 — Public Domain) | MIT |
 | `reqwest` (with `rustls-tls` & `webpki-roots`) | MIT OR Apache-2.0 (Mozilla CA bundle: CDLA-Permissive-2.0 / MPL-2.0) |
-| `chrono`, `regex`, `zip`, `printpdf` | MIT / Apache-2.0 |
+| `chrono`, `regex`, `zip`, `printpdf`, `png`, `zstd`, `flate2`, `base64` | MIT / Apache-2.0 |
 
 All transitive Cargo dependencies are licensed under GPLv3-compatible open-source licenses (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `Zlib`, `MPL-2.0`, `Unicode-3.0`, `CC0-1.0`, `Unlicense`, `BSL-1.0`, `CDLA-Permissive-2.0`).
 

@@ -296,16 +296,17 @@ pub fn apply_filters_rgba(rgba: &mut [u8], width: u32, height: u32, params: &Art
         }
     }
 
-    // 3. Multi-core O(1)-per-pixel separable box blur (2 passes = smooth Gaussian approximation)
+    // 3. Multi-core O(1)-per-pixel separable box blur (2 passes = smooth Gaussian approximation, reusing one temp buffer)
     let blur_r = if px_block > 1 {
         0
     } else {
         params.blur.round().clamp(0.0, 24.0) as usize
     };
     if blur_r > 0 {
-        separable_box_blur_rgba(pixels, w, h, blur_r, threads);
+        let mut temp = vec![0u8; pixels.len()];
+        separable_box_blur_rgba(pixels, &mut temp, w, h, blur_r, threads);
         if blur_r >= 2 {
-            separable_box_blur_rgba(pixels, w, h, blur_r, threads);
+            separable_box_blur_rgba(pixels, &mut temp, w, h, blur_r, threads);
         }
     }
 
@@ -417,11 +418,18 @@ fn apply_vignette_rgba(pixels: &mut [u8], w: usize, h: usize, strength: f32, thr
     }
 }
 
-fn separable_box_blur_rgba(pixels: &mut [u8], w: usize, h: usize, radius: usize, threads: usize) {
-    if radius == 0 || w < 2 || h < 2 {
+fn separable_box_blur_rgba(
+    pixels: &mut [u8],
+    temp: &mut [u8],
+    w: usize,
+    h: usize,
+    radius: usize,
+    threads: usize,
+) {
+    if radius == 0 || w < 2 || h < 2 || temp.len() < pixels.len() {
         return;
     }
-    let mut temp = vec![0u8; pixels.len()];
+    let temp = &mut temp[..pixels.len()];
     let div = (radius * 2 + 1) as u32;
     let stride = w * 4;
 
@@ -473,25 +481,43 @@ fn separable_box_blur_rgba(pixels: &mut [u8], w: usize, h: usize, radius: usize,
             }
         });
     } else {
-        h_pass(pixels, &mut temp, h);
+        h_pass(pixels, temp, h);
     }
 
-    // Vertical pass powered by AVX2 ASM Q16 reciprocal-multiply sliding row accumulators (ZERO divisions!)
-    let mut acc = vec![0u32; stride];
-    for dy in -(radius as isize)..=(radius as isize) {
-        let y = dy.clamp(0, (h - 1) as isize) as usize;
-        let row = &temp[y * stride..(y + 1) * stride];
-        for i in 0..stride {
-            acc[i] += row[i] as u32;
+    // Parallel Vertical pass powered by AVX2 ASM Q16 reciprocal-multiply sliding row accumulators
+    let v_band = |dst_band: &mut [u8], start_y: usize, row_count: usize, src_all: &[u8]| {
+        let mut acc = vec![0u32; stride];
+        for dy in -(radius as isize)..=(radius as isize) {
+            let y = (start_y as isize + dy).clamp(0, (h - 1) as isize) as usize;
+            let row = &src_all[y * stride..(y + 1) * stride];
+            for i in 0..stride {
+                acc[i] += row[i] as u32;
+            }
         }
-    }
-    for y in 0..h {
-        let dst_row = &mut pixels[y * stride..(y + 1) * stride];
-        let rem_y = (y as isize - radius as isize).max(0) as usize;
-        let add_y = (y + radius + 1).min(h - 1);
-        let r_row = &temp[rem_y * stride..(rem_y + 1) * stride];
-        let a_row = &temp[add_y * stride..(add_y + 1) * stride];
-        asm_box_blur_v_step_rgba(&mut acc, a_row, r_row, dst_row, div);
+        for ry in 0..row_count {
+            let y = start_y + ry;
+            let dst_row = &mut dst_band[ry * stride..(ry + 1) * stride];
+            let rem_y = (y as isize - radius as isize).max(0) as usize;
+            let add_y = (y + radius + 1).min(h - 1);
+            let r_row = &src_all[rem_y * stride..(rem_y + 1) * stride];
+            let a_row = &src_all[add_y * stride..(add_y + 1) * stride];
+            asm_box_blur_v_step_rgba(&mut acc, a_row, r_row, dst_row, div);
+        }
+    };
+
+    if h >= 128 && threads > 1 {
+        let rows_per = h.div_ceil(threads);
+        let bytes_per = rows_per * stride;
+        let src_ref: &[u8] = temp;
+        std::thread::scope(|s| {
+            for (bi, dst_band) in pixels.chunks_mut(bytes_per).enumerate() {
+                let sy = bi * rows_per;
+                let rows = dst_band.len() / stride;
+                s.spawn(move || v_band(dst_band, sy, rows, src_ref));
+            }
+        });
+    } else {
+        v_band(pixels, 0, h, temp);
     }
 }
 

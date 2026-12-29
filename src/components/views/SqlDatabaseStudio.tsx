@@ -31,6 +31,12 @@ import { useStore } from '../../store/useStore';
 import { t } from '../../i18n';
 import { showConfirm, showPrompt } from '../../utils/dialog';
 import { buildCreateTableSql, parseTypedInput, rowsToCsv, type SqlColumnDraft } from '../../utils/sqlExport';
+import {
+  ErDiagramStudio,
+  type AddForeignKeyPayload,
+  type DropForeignKeyPayload,
+  type ErForeignKeyInfo,
+} from './ErDiagramStudio';
 
 interface DbInfo {
   name: string;
@@ -61,6 +67,7 @@ interface TableSchema {
   sql: string;
   columns: ColumnInfo[];
   indexes: IndexInfo[];
+  foreignKeys?: ErForeignKeyInfo[];
 }
 
 interface TableRowsResult {
@@ -345,7 +352,9 @@ export function SqlDatabaseStudio() {
   }, [projectId, activeDb, selectedTable, page, search, sortCol, sortAsc, notify]);
 
   useEffect(() => {
-    void loadDatabases();
+    setSelectedTable('');
+    setRowResult(null);
+    void loadDatabases('main');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
 
@@ -766,6 +775,53 @@ export function SqlDatabaseStudio() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleAddForeignKey = async (payload: AddForeignKeyPayload) => {
+    if (!activeDb) return;
+    await invoke('db_alter_table', {
+      projectId,
+      dbName: activeDb,
+      action: {
+        action: 'addForeignKey',
+        table: payload.table,
+        fromColumn: payload.fromColumn,
+        refTable: payload.refTable,
+        refColumn: payload.refColumn,
+        onDelete: payload.onDelete,
+        onUpdate: payload.onUpdate,
+        createColumn: payload.createColumn,
+        columnType: payload.columnType,
+        uniqueFk: payload.uniqueFk,
+      },
+    });
+    await loadTables(activeDb, selectedTable || payload.table);
+    notify(
+      'ok',
+      t(lang, 'Связь создана: {parent}.{pcol} → {child}.{ccol}', {
+        parent: payload.refTable,
+        pcol: payload.refColumn,
+        child: payload.table,
+        ccol: payload.fromColumn,
+      }),
+    );
+  };
+
+  const handleDropForeignKey = async (payload: DropForeignKeyPayload) => {
+    if (!activeDb) return;
+    await invoke('db_alter_table', {
+      projectId,
+      dbName: activeDb,
+      action: {
+        action: 'dropForeignKey',
+        table: payload.table,
+        fromColumn: payload.fromColumn,
+        refTable: payload.refTable,
+        refColumn: payload.refColumn,
+      },
+    });
+    await loadTables(activeDb, selectedTable || payload.table);
+    notify('ok', t(lang, 'Связь между таблицами удалена'));
   };
 
   const handleImportCsvFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1387,6 +1443,48 @@ export function SqlDatabaseStudio() {
                     </div>
                   )}
 
+                  {/* Foreign Keys */}
+                  {!isView && (
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <h3 className="text-sm font-semibold">{t(lang, 'Внешние ключи (связи таблиц)')}</h3>
+                        <button
+                          onClick={() => setTab('er')}
+                          className="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent dark:text-dark-accent hover:bg-accent/20"
+                        >
+                          {t(lang, 'Настроить на ER-диаграмме')}
+                        </button>
+                      </div>
+                      {(activeTableSchema.foreignKeys ?? []).length === 0 ? (
+                        <div className="text-xs text-ink-tertiary">{t(lang, 'Связей пока нет — свяжите таблицы во вкладке «ER-схема».')}</div>
+                      ) : (
+                        <div className="space-y-1">
+                          {(activeTableSchema.foreignKeys ?? []).map((fk, fi) => (
+                            <div key={`${fk.from}-${fk.table}-${fk.to}-${fi}`} className="flex items-center justify-between px-3 py-1.5 rounded bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-xs">
+                              <span className="font-mono" data-i18n-ignore>
+                                {fk.from} → {fk.table}.{fk.to}{' '}
+                                <span className="text-[10px] text-ink-tertiary ml-1">
+                                  ON DELETE {fk.onDelete} · ON UPDATE {fk.onUpdate}
+                                </span>
+                              </span>
+                              <button
+                                onClick={() => void handleDropForeignKey({
+                                  table: activeTableSchema.name,
+                                  fromColumn: fk.from,
+                                  refTable: fk.table,
+                                  refColumn: fk.to,
+                                })}
+                                className="text-red-500 text-[11px] hover:underline"
+                              >
+                                {t(lang, 'Удалить')}
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {/* Raw DDL */}
                   <div>
                     <h3 className="text-sm font-semibold mb-1.5">SQL DDL</h3>
@@ -1579,104 +1677,22 @@ export function SqlDatabaseStudio() {
             </div>
           )}
 
-          {/* TAB 4: VISUAL ER SCHEMA DIAGRAM */}
+          {/* TAB 4: INTERACTIVE VISUAL ER SCHEMA DIAGRAM */}
           {tab === 'er' && (
-            <div className="flex-1 overflow-auto custom-scrollbar p-4">
-              {tables.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-sm text-ink-tertiary">
-                  {t(lang, 'В этой базе пока нет таблиц для построения ER-диаграммы.')}
-                </div>
-              ) : (() => {
-                const colsPerRow = Math.max(2, Math.min(4, Math.ceil(Math.sqrt(tables.length))));
-                const cardW = 240;
-                const gapX = 56;
-                const gapY = 44;
-                const positions = new Map<string, { x: number; y: number; h: number }>();
-                const rowHeights: number[] = [];
-                tables.forEach((tb, idx) => {
-                  const r = Math.floor(idx / colsPerRow);
-                  const h = 42 + Math.min(10, tb.columns.length) * 20 + 12;
-                  rowHeights[r] = Math.max(rowHeights[r] ?? 0, h);
-                });
-                tables.forEach((tb, idx) => {
-                  const r = Math.floor(idx / colsPerRow);
-                  const c = idx % colsPerRow;
-                  let y = 24;
-                  for (let k = 0; k < r; k++) y += rowHeights[k] + gapY;
-                  const h = 42 + Math.min(10, tb.columns.length) * 20 + 12;
-                  positions.set(tb.name, { x: 24 + c * (cardW + gapX), y, h });
-                });
-                const totalW = Math.max(600, colsPerRow * (cardW + gapX) + 40);
-                const totalH = Math.max(360, rowHeights.reduce((a, b) => a + b + gapY, 40));
-
-                const tableNamesLower = new Map(tables.map((tb) => [tb.name.toLowerCase(), tb.name]));
-                const edges: Array<{ from: string; to: string; label: string }> = [];
-                for (const tb of tables) {
-                  const refMatches = Array.from((tb.sql || '').matchAll(/REFERENCES\s+["`[]?([\p{L}\p{N}_-]+)["`\]]?/giu));
-                  for (const m of refMatches) {
-                    const target = tableNamesLower.get(m[1].toLowerCase());
-                    if (target && target !== tb.name) edges.push({ from: tb.name, to: target, label: 'FK' });
-                  }
-                  for (const col of tb.columns) {
-                    const m = col.name.toLowerCase().match(/^(.+)_id$/);
-                    if (!m) continue;
-                    const base = m[1];
-                    const target = tableNamesLower.get(base) || tableNamesLower.get(`${base}s`) || tableNamesLower.get(`${base}es`);
-                    if (target && target !== tb.name && !edges.some((e) => e.from === tb.name && e.to === target)) {
-                      edges.push({ from: tb.name, to: target, label: col.name });
-                    }
-                  }
-                }
-
-                return (
-                  <div className="space-y-2">
-                    <div className="text-xs text-ink-secondary">
-                      {t(lang, 'ER-диаграмма базы')} <b className="font-mono">{activeDb}.db</b>: {tables.length} {t(lang, 'табл.')} · {edges.length} {t(lang, 'связей')}
-                    </div>
-                    <div className="overflow-auto rounded-xl border border-border-light dark:border-dark-border bg-paper-surface/60 dark:bg-dark-surface/60">
-                      <svg width={totalW} height={totalH} className="block">
-                        {edges.map((e, i) => {
-                          const a = positions.get(e.from);
-                          const b = positions.get(e.to);
-                          if (!a || !b) return null;
-                          const x1 = a.x + cardW / 2, y1 = a.y + a.h / 2;
-                          const x2 = b.x + cardW / 2, y2 = b.y + b.h / 2;
-                          const mx = (x1 + x2) / 2;
-                          return (
-                            <g key={i}>
-                              <path d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`} fill="none" stroke="#d97706" strokeWidth={2} strokeDasharray="5 3" opacity={0.75} />
-                              <text x={mx} y={(y1 + y2) / 2 - 4} textAnchor="middle" fontSize={10} fill="#d97706">{e.label}</text>
-                            </g>
-                          );
-                        })}
-                        {tables.map((tb) => {
-                          const p = positions.get(tb.name)!;
-                          const active = selectedTable === tb.name;
-                          return (
-                            <g key={tb.name} transform={`translate(${p.x}, ${p.y})`} className="cursor-pointer" onClick={() => { setSelectedTable(tb.name); setTab('data'); }}>
-                              <rect width={cardW} height={p.h} rx={10} className="fill-paper dark:fill-dark-bg" stroke={active ? '#d97706' : '#94a3b8'} strokeWidth={active ? 2 : 1} />
-                              <rect width={cardW} height={32} rx={10} fill={active ? '#d97706' : '#64748b'} fillOpacity={0.18} />
-                              <text x={12} y={20} fontSize={12} fontWeight="bold" className="fill-ink dark:fill-dark-text">{tb.name}</text>
-                              <text x={cardW - 10} y={20} textAnchor="end" fontSize={10} className="fill-ink-tertiary">{tb.rowCount}</text>
-                              {tb.columns.slice(0, 10).map((col, ci) => (
-                                <g key={col.name} transform={`translate(12, ${48 + ci * 20})`}>
-                                  <text fontSize={11} className="fill-ink-secondary dark:fill-dark-text-secondary">
-                                    {col.pk ? '🔑 ' : ''}{col.name.slice(0, 20)}
-                                  </text>
-                                  <text x={cardW - 24} textAnchor="end" fontSize={10} fontFamily="monospace" className="fill-ink-tertiary">
-                                    {(col.colType || 'ANY').slice(0, 9)}
-                                  </text>
-                                </g>
-                              ))}
-                            </g>
-                          );
-                        })}
-                      </svg>
-                    </div>
-                  </div>
-                );
-              })()}
-            </div>
+            <ErDiagramStudio
+              projectId={projectId}
+              activeDb={activeDb}
+              lang={lang}
+              tables={tables}
+              selectedTable={selectedTable}
+              onSelectTable={(name) => setSelectedTable(name)}
+              onOpenTableData={(name) => {
+                setSelectedTable(name);
+                setTab('data');
+              }}
+              onAddForeignKey={handleAddForeignKey}
+              onDropForeignKey={handleDropForeignKey}
+            />
           )}
         </div>
       </div>

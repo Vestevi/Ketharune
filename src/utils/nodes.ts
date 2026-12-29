@@ -176,7 +176,11 @@ export function safeStatus(s: string): Node['status'] {
 
 export const LABELS = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'] as const;
 export function safeLabel(l: string): Node['label'] {
-  return (LABELS as readonly string[]).includes(l) ? (l as Node['label']) : 'none';
+  if (typeof l !== 'string') return 'none';
+  const trimmed = l.trim();
+  if (!trimmed || trimmed === 'none') return 'none';
+  if ((LABELS as readonly string[]).includes(trimmed)) return trimmed as Node['label'];
+  return trimmed.slice(0, 64);
 }
 
 export function sanitizeNodes(nodes: Node[]): Node[] {

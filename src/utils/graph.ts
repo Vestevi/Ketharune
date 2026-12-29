@@ -1,4 +1,4 @@
-import type { Node } from '../types';
+import type { CardLink, Node } from '../types';
 import { t, type Language } from '../i18n.ts';
 import { extractCanvasGraphLinks } from './canvasModel.ts';
 
@@ -37,6 +37,7 @@ export interface BuildOptions {
   includeGhosts: boolean;
   includeFolders?: boolean;
   includeNesting?: boolean;
+  cardLinks?: CardLink[];
 }
 
 const LINK_RE = /!?\[\[([^\]]+)\]\]/g;
@@ -137,8 +138,9 @@ const graphCacheVault = new WeakMap<readonly Node[], GraphModel>();
 export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
   const includeFolders = opts.includeFolders !== false;
   const includeNesting = opts.includeNesting !== false;
-  const isFullAll = opts.includeTags && opts.includeGhosts && includeFolders && includeNesting;
-  const isVaultOnly = !opts.includeTags && opts.includeGhosts && !includeFolders && !includeNesting;
+  const hasCardLinks = Array.isArray(opts.cardLinks) && opts.cardLinks.length > 0;
+  const isFullAll = !hasCardLinks && opts.includeTags && opts.includeGhosts && includeFolders && includeNesting;
+  const isVaultOnly = !hasCardLinks && !opts.includeTags && opts.includeGhosts && !includeFolders && !includeNesting;
   if (isFullAll) {
     const cached = graphCacheAll.get(binder);
     if (cached) return cached;
@@ -316,6 +318,16 @@ export function buildGraph(binder: Node[], opts: BuildOptions): GraphModel {
           pushNode({ id: tid, title: tag, kind: 'tag', tags: [tag], folder: '', degree: 0, x: 0, y: 0 });
         }
         addEdge(node.id, tid, 'tag');
+      }
+    }
+  }
+
+  // Reflect explicit 1:N Corkboard card links as real graph edges
+  if (hasCardLinks && opts.cardLinks) {
+    for (let i = 0; i < opts.cardLinks.length; i++) {
+      const cl = opts.cardLinks[i];
+      if (byId.has(cl.sourceId) && byId.has(cl.targetId)) {
+        addEdge(cl.sourceId, cl.targetId, 'link');
       }
     }
   }

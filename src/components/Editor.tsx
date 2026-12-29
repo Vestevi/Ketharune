@@ -46,7 +46,7 @@ import { checkGrammar, type GrammarIssue } from '../utils/grammarEngine';
 import { getFontFamilyCss } from '../utils/fonts';
 import { UniversalFileViewer } from './UniversalFileViewer';
 import { ArtboardEditor } from './ArtboardEditor';
-import { COMMON_DOC_EXTENSIONS, displayFileName, getNodeFileExt, isBinaryMediaNode, isRawCodeOrDataNode } from '../utils/fileTypes';
+import { COMMON_DOC_EXTENSIONS, classifyExtension, displayFileName, getNodeFileExt, isBinaryMediaNode, isRawCodeOrDataNode } from '../utils/fileTypes';
 import { isArtboardNode } from '../utils/artboardModel';
 import { findVectorAsset } from '../utils/bookOrnaments';
 import {
@@ -939,6 +939,7 @@ export function Editor() {
   const replaceCurrentMatch = () => {
     if (!findText || matchRanges.length === 0) return;
     const range = matchRanges[Math.min(matchIdx, matchRanges.length - 1)];
+    pushDocSnapshot(currentNode.id, currentNode.content, range.start, range.end, true);
     const next = currentNode.content.slice(0, range.start) + replaceText + currentNode.content.slice(range.end);
     updateNode(currentNode.id, { content: next });
   };
@@ -951,7 +952,10 @@ export function Editor() {
       const pattern = findWhole ? `(?<![\\p{L}\\p{N}_])(?:${core})(?![\\p{L}\\p{N}_])` : core;
       const re = new RegExp(pattern, flags);
       const next = currentNode.content.replace(re, () => replaceText);
-      updateNode(currentNode.id, { content: next });
+      if (next !== currentNode.content) {
+        pushDocSnapshot(currentNode.id, currentNode.content, 0, 0, true);
+        updateNode(currentNode.id, { content: next });
+      }
     } catch { /* invalid regex already handled */ }
   };
 
@@ -997,6 +1001,7 @@ export function Editor() {
     const other = allDocs.find((d) => d.id !== currentNode.id) ?? allDocs[0];
     if (other) {
       setPreviewOpen(false);
+      setPreviewMode('edit');
       setStyleHighlightOpen(false);
       setSplitDocId(other.id);
     }
@@ -1281,6 +1286,7 @@ export function Editor() {
       lastAppliedStart = s;
     }
     if (next !== original) {
+      pushDocSnapshot(currentNode.id, original, 0, 0, true);
       updateNode(currentNode.id, { content: next });
     }
   };
@@ -1291,6 +1297,7 @@ export function Editor() {
     const s = it.charOffset ?? byteOffsetToChar(buildByteToCharMap(original), it.offset);
     const e = s + (it.charLength ?? (byteOffsetToChar(buildByteToCharMap(original), it.offset + it.length) - s));
     if (s < 0 || e > original.length || e < s) return;
+    pushDocSnapshot(currentNode.id, original, s, e, true);
     const next = original.slice(0, s) + replacement + original.slice(e);
     updateNode(currentNode.id, { content: next });
   };
@@ -1305,6 +1312,7 @@ export function Editor() {
         : replacement,
     );
     if (next !== currentNode.content) {
+      pushDocSnapshot(currentNode.id, currentNode.content, 0, 0, true);
       updateNode(currentNode.id, { content: next });
     }
   };
@@ -1547,7 +1555,7 @@ export function Editor() {
               </button>
             )}
             <button
-              onClick={() => { setStyleHighlightOpen((v) => !v); setPreviewOpen(false); setSplitDocId(null); }}
+              onClick={() => { setStyleHighlightOpen((v) => !v); setPreviewOpen(false); setPreviewMode('edit'); setSplitDocId(null); }}
               className={`p-2 rounded-lg hover:bg-paper-elevated dark:hover:bg-dark-elevated ${styleHighlightOpen ? 'text-amber-600 dark:text-amber-400 bg-amber-500/12' : ''}`}
               title={t(lang, 'Подсветка стиля')}
             >
@@ -1628,6 +1636,7 @@ export function Editor() {
                     ]);
                     const latest = useStore.getState().currentNode;
                     const base = latest?.id === targetNodeId ? latest.content : currentNode.content;
+                    pushDocSnapshot(targetNodeId, base, base.length, base.length, true);
                     updateNode(targetNodeId, { content: base + '\n\n' + reply });
                   } catch (e) {
                     const l = useStore.getState().language;
@@ -1653,7 +1662,10 @@ export function Editor() {
             )}
             {currentNode.kind === 'document' && currentNode.content.length > 0 && (
               <ConfirmDeleteButton
-                onConfirm={() => updateNode(currentNode.id, { content: '' })}
+                onConfirm={() => {
+                  pushDocSnapshot(currentNode.id, currentNode.content, 0, currentNode.content.length, true);
+                  updateNode(currentNode.id, { content: '' });
+                }}
                 confirmText={t(lang, 'Очистить весь текст?')}
                 idle={<Trash2 className="w-4 h-4" />}
                 className="p-2 rounded-lg text-red-500 hover:bg-red-500/10"
@@ -1811,10 +1823,16 @@ export function Editor() {
             />
             <select
               value={currentFileExt}
-              onChange={(e) => updateNode(currentNode.id, {
-                fileExt: e.target.value,
-                docType: e.target.value === 'fountain' ? 'screenplay' : e.target.value === 'md' ? 'markdown' : currentNode.docType,
-              })}
+              onChange={(e) => {
+                const nextExt = e.target.value;
+                const info = classifyExtension(nextExt);
+                updateNode(currentNode.id, {
+                  fileExt: nextExt,
+                  mediaKind: info.mediaKind,
+                  mimeType: info.mimeType,
+                  docType: nextExt === 'fountain' ? 'screenplay' : nextExt === 'md' ? 'markdown' : currentNode.docType,
+                });
+              }}
               title={t(lang, 'Расширение файла')}
               className="px-2 py-0.5 rounded-md bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-dark-text-secondary cursor-pointer hover:border-accent/60 shrink-0"
             >
@@ -1907,7 +1925,10 @@ export function Editor() {
             <button
               type="button"
               onClick={() => {
-                if (trackBaseline) updateNode(currentNode.id, { content: trackBaseline.text });
+                if (trackBaseline) {
+                  pushDocSnapshot(currentNode.id, currentNode.content, 0, 0, true);
+                  updateNode(currentNode.id, { content: trackBaseline.text });
+                }
                 setTrackBaseline(null);
               }}
               className="px-2.5 py-1 rounded-lg border border-rose-500/40 text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
@@ -2446,7 +2467,7 @@ export function Editor() {
             </div>
             <div className="flex gap-2">
               <button onClick={() => { setStyleOpen(false); setView('analytics'); }} className="btn btn-primary flex-1">{t(lang, 'Перейти в аналитику')}</button>
-              <button onClick={() => setStyleOpen(false)} className="btn btn-secondary flex-1">{t(lang, 'ок')}</button>
+              <button onClick={() => setStyleOpen(false)} className="btn btn-secondary flex-1">{t(lang, 'Готово')}</button>
             </div>
           </div>
         </div>

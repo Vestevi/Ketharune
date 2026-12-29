@@ -1,8 +1,10 @@
+mod academy_store;
 mod ai;
 mod artboard_asm;
 mod artboard_engine;
 mod asm_kernels;
 mod compile;
+mod continuity;
 mod database;
 mod diff;
 mod engine;
@@ -14,7 +16,9 @@ mod graph_engine;
 mod model;
 mod markdown_vault;
 mod native_bridge;
+mod project_index;
 mod search;
+mod spellcheck_pro;
 mod store;
 mod style;
 mod templates;
@@ -557,15 +561,16 @@ async fn artboard_encode_png_bin(
 async fn artboard_composite_premul_bin(
     request: tauri::ipc::Request<'_>,
 ) -> Result<tauri::ipc::Response, String> {
-    let payload = extract_raw_body(request)?;
+    let mut payload = extract_raw_body(request)?;
     if payload.is_empty() || payload.len() % 8 != 0 {
         return Err("Ожидались два равных буфера RGBA (dst || src)".into());
     }
     let out = run_blocking(move || {
         let half = payload.len() / 2;
-        let mut dst = payload[..half].to_vec();
-        artboard_engine::composite_premul_over_rgba(&mut dst, &payload[half..]);
-        Ok(dst)
+        let (dst, src) = payload.split_at_mut(half);
+        artboard_engine::composite_premul_over_rgba(dst, src);
+        payload.truncate(half);
+        Ok(payload)
     })
     .await?;
     Ok(tauri::ipc::Response::new(out))
@@ -643,11 +648,15 @@ fn export_text(app: AppHandle, filename: String, text: String) -> Result<String,
 #[tauri::command]
 async fn pick_save_path(app: AppHandle, default_name: String) -> Option<String> {
     use tauri_plugin_dialog::DialogExt;
-    let path = app
-        .dialog()
-        .file()
-        .set_file_name(&default_name)
-        .blocking_save_file()?;
+    let path = tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .set_file_name(&default_name)
+            .blocking_save_file()
+    })
+    .await
+    .ok()
+    .flatten()?;
     Some(path.to_string())
 }
 
@@ -665,6 +674,46 @@ fn export_bytes(
         ExportFormat::Pdf => export::export_to_pdf(project, options),
         ExportFormat::Fdx => Ok(export::export_to_fdx(project)?.into_bytes()),
         ExportFormat::LaTeX => Ok(export::export_to_latex(project, options).into_bytes()),
+        ExportFormat::ManuscriptArchive | ExportFormat::Xml => {
+            export::export_to_manuscript_archive(project)
+        }
+        ExportFormat::Json => {
+            serde_json::to_vec_pretty(project).map_err(|e| format!("Ошибка сериализации JSON: {e}"))
+        }
+        ExportFormat::MarkdownArchive => Ok(compile::compile(
+            project,
+            "md",
+            compile::CompileOptions {
+                include_titles: options.include_titles,
+                include_synopses: options.include_synopses,
+                include_notes: options.include_notes,
+                front_matter: options.include_metadata,
+            },
+        )
+        .into_bytes()),
+        ExportFormat::Yaml => {
+            let mut out = String::new();
+            out.push_str("---\n");
+            out.push_str(&format!("title: {:?}\n", project.title));
+            if !project.author.trim().is_empty() {
+                out.push_str(&format!("author: {:?}\n", project.author.trim()));
+            }
+            if !project.subtitle.trim().is_empty() {
+                out.push_str(&format!("subtitle: {:?}\n", project.subtitle.trim()));
+            }
+            out.push_str("---\n\n");
+            out.push_str(&compile::compile(
+                project,
+                "md",
+                compile::CompileOptions {
+                    include_titles: options.include_titles,
+                    include_synopses: options.include_synopses,
+                    include_notes: options.include_notes,
+                    front_matter: false,
+                },
+            ));
+            Ok(out.into_bytes())
+        }
         _ => Ok(compile::compile(
             project,
             format_string(format),
@@ -1349,13 +1398,14 @@ fn create_project_from_template_data(template: ProjectTemplate) -> Result<Projec
 #[tauri::command]
 fn create_blank_project(title: String) -> Result<Project, String> {
     let now = chrono::Local::now().to_rfc3339();
+    let ts = chrono::Local::now().timestamp_millis();
     let project_title = if title.trim().is_empty() {
         "Новый проект".to_string()
     } else {
         title
     };
     let blank = Node {
-        id: format!("doc{:x}", chrono::Local::now().timestamp_millis()),
+        id: format!("doc{ts:x}"),
         title: "\u{200B}Новый документ".to_string(),
         kind: NodeKind::Document,
         doc_type: DocType::Prose,
@@ -1363,6 +1413,7 @@ fn create_blank_project(title: String) -> Result<Project, String> {
         ..Node::default()
     };
     Ok(Project {
+        id: format!("proj{ts:x}"),
         title: project_title,
         binder: vec![blank],
         created: now.clone(),
@@ -1399,7 +1450,12 @@ fn read_initial_language(app: AppHandle) -> Option<String> {
         if resolved.is_none() {
             if let Ok(raw) = std::fs::read_to_string(path) {
                 let lang = raw.trim().trim_start_matches('\u{FEFF}').to_string();
-                if matches!(lang.as_str(), "ru" | "en" | "ja" | "zh" | "ko") {
+                if matches!(
+                    lang.as_str(),
+                    "ru" | "en" | "es" | "fr" | "de" | "pt" | "it" | "ar" | "hi" | "id" | "tr"
+                        | "vi" | "ja" | "zh" | "ko" | "hy" | "kk" | "uk" | "be" | "uz" | "az"
+                        | "ky" | "tg" | "tk" | "ro" | "ka"
+                ) {
                     resolved = Some(lang);
                 }
             }
@@ -1557,6 +1613,89 @@ async fn db_sync_project(
 }
 
 #[tauri::command]
+async fn proofread_text_native(
+    text: String,
+    options: Option<spellcheck_pro::ProofreadOptions>,
+) -> Result<Vec<spellcheck_pro::ProofreadIssue>, String> {
+    let opts = options.unwrap_or_default();
+    run_blocking(move || Ok(spellcheck_pro::proofread_text(&text, &opts))).await
+}
+
+#[tauri::command]
+async fn analyze_continuity_native(
+    project: Project,
+) -> Result<continuity::ContinuityReport, String> {
+    run_blocking(move || Ok(continuity::analyze_project_continuity_native(&project))).await
+}
+
+#[tauri::command]
+async fn sync_project_index_native(
+    project_id: String,
+    docs: Vec<project_index::IndexDocInput>,
+) -> Result<project_index::IndexSyncReport, String> {
+    run_blocking(move || Ok(project_index::sync_project_index(&project_id, &docs))).await
+}
+
+#[tauri::command]
+async fn quick_switch_native(
+    project_id: String,
+    query: String,
+    limit: Option<usize>,
+) -> Result<project_index::QuickSwitchReport, String> {
+    let lim = limit.unwrap_or(24);
+    run_blocking(move || Ok(project_index::quick_switch_query(&project_id, &query, lim))).await
+}
+
+#[tauri::command]
+async fn get_tag_tree_native(project_id: String) -> Result<project_index::TagTreeReport, String> {
+    run_blocking(move || Ok(project_index::get_tag_tree(&project_id))).await
+}
+
+#[tauri::command]
+async fn get_backlinks_native(
+    project_id: String,
+    doc_id: String,
+    title: String,
+) -> Result<project_index::BacklinksReport, String> {
+    run_blocking(move || Ok(project_index::get_backlinks(&project_id, &doc_id, &title))).await
+}
+
+#[tauri::command]
+async fn get_doc_headings_native(
+    project_id: String,
+    doc_id: String,
+) -> Result<Vec<project_index::HeadingEntry>, String> {
+    run_blocking(move || Ok(project_index::get_doc_headings(&project_id, &doc_id))).await
+}
+
+#[tauri::command]
+async fn get_cached_graph_links_native(
+    project_id: String,
+) -> Result<Vec<engine::DocLinksResult>, String> {
+    run_blocking(move || Ok(project_index::get_cached_graph_links(&project_id))).await
+}
+
+#[tauri::command]
+async fn academy_get_locale_native(app: AppHandle, lang: String) -> Result<String, String> {
+    run_blocking(move || academy_store::load_academy_locale_json(&app, &lang)).await
+}
+
+#[tauri::command]
+async fn academy_search_locale_native(
+    app: AppHandle,
+    lang: String,
+    query: String,
+    limit: Option<usize>,
+) -> Result<Vec<academy_store::AcademySearchHit>, String> {
+    let lim = limit.unwrap_or(30);
+    run_blocking(move || {
+        let json = academy_store::load_academy_locale_json(&app, &lang)?;
+        Ok(academy_store::search_academy_locale_json(&json, &query, lim))
+    })
+    .await
+}
+
+#[tauri::command]
 fn show_main_window(window: tauri::Window) {
     #[cfg(not(target_os = "android"))]
     {
@@ -1639,6 +1778,16 @@ pub fn run() {
             create_project_file,
             inspect_project_asset,
             analyze_grammar,
+            proofread_text_native,
+            analyze_continuity_native,
+            sync_project_index_native,
+            quick_switch_native,
+            get_tag_tree_native,
+            get_backlinks_native,
+            get_doc_headings_native,
+            get_cached_graph_links_native,
+            academy_get_locale_native,
+            academy_search_locale_native,
             analyze_conflict_trackers,
             analyze_themes,
             export_manuscript_archive,

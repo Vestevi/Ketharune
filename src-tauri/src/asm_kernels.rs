@@ -1638,7 +1638,7 @@ mod tests {
         assert!((ay - ry).abs() < 1e-2, "2d ay={ay} ry={ry}");
 
         // 2. Zero-allocation case-insensitive ASCII search
-        let hay = format!("{}KeThArUnE EnGiNe v0.2.0!", "Lorem ipsum dolor sit amet. ".repeat(6));
+        let hay = format!("{}KeThArUnE EnGiNe v0.3.0!", "Lorem ipsum dolor sit amet. ".repeat(6));
         assert_eq!(
             asm_find_subslice_ascii_ci(hay.as_bytes(), b"ketharune engine"),
             hay.to_ascii_lowercase().find("ketharune engine")

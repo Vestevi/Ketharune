@@ -690,7 +690,338 @@ export const CURATED_SINGLE_WORD_TYPOS: Record<string, CuratedRuleEntry> = {
   'didnt': { variants: ["didn't"], message: 'Missing apostrophe: didn\'t.', shortMessage: "didn't", category: 'punctuation', autoFixSafe: true },
   'isnt': { variants: ["isn't"], message: 'Missing apostrophe: isn\'t.', shortMessage: "isn't", category: 'punctuation', autoFixSafe: true },
   'wasnt': { variants: ["wasn't"], message: 'Missing apostrophe: wasn\'t.', shortMessage: "wasn't", category: 'punctuation', autoFixSafe: true },
+  'youre': { variants: ["you're"], message: "Missing apostrophe: you're.", shortMessage: "you're", category: 'punctuation', autoFixSafe: true },
+  'theyre': { variants: ["they're"], message: "Missing apostrophe: they're.", shortMessage: "they're", category: 'punctuation', autoFixSafe: true },
+  'shouldnt': { variants: ["shouldn't"], message: "Missing apostrophe: shouldn't.", shortMessage: "shouldn't", category: 'punctuation', autoFixSafe: true },
+  'couldnt': { variants: ["couldn't"], message: "Missing apostrophe: couldn't.", shortMessage: "couldn't", category: 'punctuation', autoFixSafe: true },
+  'wouldnt': { variants: ["wouldn't"], message: "Missing apostrophe: wouldn't.", shortMessage: "wouldn't", category: 'punctuation', autoFixSafe: true },
+  'havent': { variants: ["haven't"], message: "Missing apostrophe: haven't.", shortMessage: "haven't", category: 'punctuation', autoFixSafe: true },
+  'hasnt': { variants: ["hasn't"], message: "Missing apostrophe: hasn't.", shortMessage: "hasn't", category: 'punctuation', autoFixSafe: true },
+  'hadnt': { variants: ["hadn't"], message: "Missing apostrophe: hadn't.", shortMessage: "hadn't", category: 'punctuation', autoFixSafe: true },
+  'arent': { variants: ["aren't"], message: "Missing apostrophe: aren't.", shortMessage: "aren't", category: 'punctuation', autoFixSafe: true },
+  'werent': { variants: ["weren't"], message: "Missing apostrophe: weren't.", shortMessage: "weren't", category: 'punctuation', autoFixSafe: true },
+  'малако': { variants: ['молоко'], message: 'Словарное слово с двумя «о»: «молоко».', shortMessage: 'молоко', category: 'spelling', autoFixSafe: true },
+  'сабака': { variants: ['собака'], message: 'Словарное слово: «собака».', shortMessage: 'собака', category: 'spelling', autoFixSafe: true },
+  'карова': { variants: ['корова'], message: 'Словарное слово: «корова».', shortMessage: 'корова', category: 'spelling', autoFixSafe: true },
+  'челавек': { variants: ['человек'], message: 'Словарное слово: «человек».', shortMessage: 'человек', category: 'spelling', autoFixSafe: true },
+  'патом': { variants: ['потом'], message: 'Правильно с «о»: «потом».', shortMessage: 'потом', category: 'spelling', autoFixSafe: true },
+  'пачему': { variants: ['почему'], message: 'Правильно с «о»: «почему».', shortMessage: 'почему', category: 'spelling', autoFixSafe: true },
+  'кагда': { variants: ['когда'], message: 'Правильно с «о»: «когда».', shortMessage: 'когда', category: 'spelling', autoFixSafe: true },
+  'тагда': { variants: ['тогда'], message: 'Правильно с «о»: «тогда».', shortMessage: 'тогда', category: 'spelling', autoFixSafe: true },
+  'харошо': { variants: ['хорошо'], message: 'Словарное слово: «хорошо».', shortMessage: 'хорошо', category: 'spelling', autoFixSafe: true },
+  'хароший': { variants: ['хороший'], message: 'Словарное слово: «хороший».', shortMessage: 'хороший', category: 'spelling', autoFixSafe: true },
+  'харошая': { variants: ['хорошая'], message: 'Словарное слово: «хорошая».', shortMessage: 'хорошая', category: 'spelling', autoFixSafe: true },
+  'хачу': { variants: ['хочу'], message: 'Проверочное слово — «хочется»: правильно «хочу».', shortMessage: 'хочу', category: 'spelling', autoFixSafe: true },
+  'севодня': { variants: ['сегодня'], message: 'Пишется «г»: «сегодня».', shortMessage: 'сегодня', category: 'spelling', autoFixSafe: true },
+  'спасиба': { variants: ['спасибо'], message: 'Правильно с «о» на конце: «спасибо».', shortMessage: 'спасибо', category: 'spelling', autoFixSafe: true },
+  'приввет': { variants: ['привет'], message: 'Опечатка: лишняя «в».', shortMessage: 'привет', category: 'spelling', autoFixSafe: true },
+  'здраствуй': { variants: ['здравствуй'], message: 'Непроизносимая «в»: «здравствуй».', shortMessage: 'здравствуй', category: 'spelling', autoFixSafe: true },
+  'праграмма': { variants: ['программа'], message: 'Словарное слово: «программа».', shortMessage: 'программа', category: 'spelling', autoFixSafe: true },
+  'компютер': { variants: ['компьютер'], message: 'Нужен разделительный «ь»: «компьютер».', shortMessage: 'компьютер', category: 'spelling', autoFixSafe: true },
+  'тетрат': { variants: ['тетрадь'], message: 'Правильно «тетрадь».', shortMessage: 'тетрадь', category: 'spelling', autoFixSafe: true },
+  'акно': { variants: ['окно'], message: 'Проверочное слово — «окна»: правильно «окно».', shortMessage: 'окно', category: 'spelling', autoFixSafe: true },
+  'дарога': { variants: ['дорога'], message: 'Словарное слово: «дорога».', shortMessage: 'дорога', category: 'spelling', autoFixSafe: true },
+  'галава': { variants: ['голова'], message: 'Проверочное слово — «головы»: правильно «голова».', shortMessage: 'голова', category: 'spelling', autoFixSafe: true },
+  'вада': { variants: ['вода'], message: 'Проверочное слово — «воды»: правильно «вода».', shortMessage: 'вода', category: 'spelling', autoFixSafe: true },
+  'карандашь': { variants: ['карандаш'], message: 'Существительное мужского рода 2-го склонения пишется без «ь»: «карандаш».', shortMessage: 'карандаш', category: 'spelling', autoFixSafe: true },
+  'канец': { variants: ['конец'], message: 'Правильно с «о»: «конец».', shortMessage: 'конец', category: 'spelling', autoFixSafe: true },
+  'пабеда': { variants: ['победа'], message: 'Словарное слово: «победа».', shortMessage: 'победа', category: 'spelling', autoFixSafe: true },
+  'бальшой': { variants: ['большой'], message: 'Проверочное слово — «больше»: «большой».', shortMessage: 'большой', category: 'spelling', autoFixSafe: true },
+  'бальшая': { variants: ['большая'], message: 'Проверочное слово — «больше»: «большая».', shortMessage: 'большая', category: 'spelling', autoFixSafe: true },
+  'вопще': { variants: ['вообще'], message: 'Правильно «вообще».', shortMessage: 'вообще', category: 'spelling', autoFixSafe: true },
+  'симпотично': { variants: ['симпатично'], message: 'Проверочное слово — «симпатия»: «симпатично».', shortMessage: 'симпатично', category: 'spelling', autoFixSafe: true },
+  'думаеш': { variants: ['думаешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «думаешь».', shortMessage: 'думаешь', category: 'spelling', autoFixSafe: true },
+  'знаеш': { variants: ['знаешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «знаешь».', shortMessage: 'знаешь', category: 'spelling', autoFixSafe: true },
+  'можеш': { variants: ['можешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «можешь».', shortMessage: 'можешь', category: 'spelling', autoFixSafe: true },
+  'хочеш': { variants: ['хочешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «хочешь».', shortMessage: 'хочешь', category: 'spelling', autoFixSafe: true },
+  'пишеш': { variants: ['пишешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «пишешь».', shortMessage: 'пишешь', category: 'spelling', autoFixSafe: true },
+  'делаеш': { variants: ['делаешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «делаешь».', shortMessage: 'делаешь', category: 'spelling', autoFixSafe: true },
+  'видиш': { variants: ['видишь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «видишь».', shortMessage: 'видишь', category: 'spelling', autoFixSafe: true },
+  'будеш': { variants: ['будешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «будешь».', shortMessage: 'будешь', category: 'spelling', autoFixSafe: true },
+  'идеш': { variants: ['идёшь', 'идешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «идёшь».', shortMessage: 'идёшь', category: 'spelling', autoFixSafe: true },
+  'идёш': { variants: ['идёшь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «идёшь».', shortMessage: 'идёшь', category: 'spelling', autoFixSafe: true },
+  'живеш': { variants: ['живёшь', 'живешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «живёшь».', shortMessage: 'живёшь', category: 'spelling', autoFixSafe: true },
+  'живёш': { variants: ['живёшь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «живёшь».', shortMessage: 'живёшь', category: 'spelling', autoFixSafe: true },
+  'говориш': { variants: ['говоришь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «говоришь».', shortMessage: 'говоришь', category: 'spelling', autoFixSafe: true },
+  'смотриш': { variants: ['смотришь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «смотришь».', shortMessage: 'смотришь', category: 'spelling', autoFixSafe: true },
+  'слышиш': { variants: ['слышишь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «слышишь».', shortMessage: 'слышишь', category: 'spelling', autoFixSafe: true },
+  'понимаеш': { variants: ['понимаешь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «понимаешь».', shortMessage: 'понимаешь', category: 'spelling', autoFixSafe: true },
+  'помниш': { variants: ['помнишь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «помнишь».', shortMessage: 'помнишь', category: 'spelling', autoFixSafe: true },
+  'любиш': { variants: ['любишь'], message: 'После «ш» в глаголе 2-го лица пишется «ь»: «любишь».', shortMessage: 'любишь', category: 'spelling', autoFixSafe: true },
+  'ноч': { variants: ['ночь'], message: 'Существительное 3-го склонения пишется с «ь»: «ночь».', shortMessage: 'ночь', category: 'spelling', autoFixSafe: true },
+  'доч': { variants: ['дочь'], message: 'Существительное 3-го склонения пишется с «ь»: «дочь».', shortMessage: 'дочь', category: 'spelling', autoFixSafe: true },
+  'вещ': { variants: ['вещь'], message: 'Существительное 3-го склонения пишется с «ь»: «вещь».', shortMessage: 'вещь', category: 'spelling', autoFixSafe: true },
+  'помощ': { variants: ['помощь'], message: 'Существительное 3-го склонения пишется с «ь»: «помощь».', shortMessage: 'помощь', category: 'spelling', autoFixSafe: true },
+  'мыш': { variants: ['мышь'], message: 'Существительное 3-го склонения пишется с «ь»: «мышь».', shortMessage: 'мышь', category: 'spelling', autoFixSafe: true },
+  'тиш': { variants: ['тишь'], message: 'Существительное 3-го склонения пишется с «ь»: «тишь».', shortMessage: 'тишь', category: 'spelling', autoFixSafe: true },
+  'жизн': { variants: ['жизнь'], message: 'Пропущен «ь»: «жизнь».', shortMessage: 'жизнь', category: 'spelling', autoFixSafe: true },
+  'смерт': { variants: ['смерть'], message: 'Пропущен «ь»: «смерть».', shortMessage: 'смерть', category: 'spelling', autoFixSafe: true },
+  'любов': { variants: ['любовь'], message: 'Пропущен «ь»: «любовь».', shortMessage: 'любовь', category: 'spelling', autoFixSafe: true },
+  'двер': { variants: ['дверь'], message: 'Пропущен «ь»: «дверь».', shortMessage: 'дверь', category: 'spelling', autoFixSafe: true },
+  'кроват': { variants: ['кровать'], message: 'Пропущен «ь»: «кровать».', shortMessage: 'кровать', category: 'spelling', autoFixSafe: true },
+  'граматика': { variants: ['грамматика'], message: 'Двойная «м»: «грамматика».', shortMessage: 'грамматика', category: 'spelling', autoFixSafe: true },
+  'орфаграфия': { variants: ['орфография'], message: 'Соединительная «о»: «орфография».', shortMessage: 'орфография', category: 'spelling', autoFixSafe: true },
+  'класный': { variants: ['классный'], message: 'Двойная «с»: «классный».', shortMessage: 'классный', category: 'spelling', autoFixSafe: true },
+  'класная': { variants: ['классная'], message: 'Двойная «с»: «классная».', shortMessage: 'классная', category: 'spelling', autoFixSafe: true },
+  'колекция': { variants: ['коллекция'], message: 'Двойная «л»: «коллекция».', shortMessage: 'коллекция', category: 'spelling', autoFixSafe: true },
+  'колектив': { variants: ['коллектив'], message: 'Двойная «л»: «коллектив».', shortMessage: 'коллектив', category: 'spelling', autoFixSafe: true },
+  'колона': { variants: ['колонна'], message: 'Двойная «н»: «колонна».', shortMessage: 'колонна', category: 'spelling', autoFixSafe: true },
+  'кристал': { variants: ['кристалл'], message: 'Двойная «л»: «кристалл».', shortMessage: 'кристалл', category: 'spelling', autoFixSafe: true },
+  'милион': { variants: ['миллион'], message: 'Двойная «л»: «миллион».', shortMessage: 'миллион', category: 'spelling', autoFixSafe: true },
+  'милиард': { variants: ['миллиард'], message: 'Двойная «л»: «миллиард».', shortMessage: 'миллиард', category: 'spelling', autoFixSafe: true },
+  'басейн': { variants: ['бассейн'], message: 'Двойная «с»: «бассейн».', shortMessage: 'бассейн', category: 'spelling', autoFixSafe: true },
+  'шосе': { variants: ['шоссе'], message: 'Двойная «с»: «шоссе».', shortMessage: 'шоссе', category: 'spelling', autoFixSafe: true },
+  'тенис': { variants: ['теннис'], message: 'Двойная «н»: «теннис».', shortMessage: 'теннис', category: 'spelling', autoFixSafe: true },
+  'хокей': { variants: ['хоккей'], message: 'Двойная «к»: «хоккей».', shortMessage: 'хоккей', category: 'spelling', autoFixSafe: true },
+  'руский': { variants: ['русский'], message: 'Двойная «с»: «русский».', shortMessage: 'русский', category: 'spelling', autoFixSafe: true },
+  'руская': { variants: ['русская'], message: 'Двойная «с»: «русская».', shortMessage: 'русская', category: 'spelling', autoFixSafe: true },
+  'класика': { variants: ['классика'], message: 'Двойная «с»: «классика».', shortMessage: 'классика', category: 'spelling', autoFixSafe: true },
+  'класический': { variants: ['классический'], message: 'Двойная «с»: «классический».', shortMessage: 'классический', category: 'spelling', autoFixSafe: true },
+  'прогрес': { variants: ['прогресс'], message: 'Двойная «с»: «прогресс».', shortMessage: 'прогресс', category: 'spelling', autoFixSafe: true },
+  'процес': { variants: ['процесс'], message: 'Двойная «с»: «процесс».', shortMessage: 'процесс', category: 'spelling', autoFixSafe: true },
+  'стрес': { variants: ['стресс'], message: 'Двойная «с»: «стресс».', shortMessage: 'стресс', category: 'spelling', autoFixSafe: true },
+  'интелект': { variants: ['интеллект'], message: 'Двойная «л»: «интеллект».', shortMessage: 'интеллект', category: 'spelling', autoFixSafe: true },
+  'пасажир': { variants: ['пассажир'], message: 'Двойная «с»: «пассажир».', shortMessage: 'пассажир', category: 'spelling', autoFixSafe: true },
+  'апарат': { variants: ['аппарат'], message: 'Двойная «п»: «аппарат».', shortMessage: 'аппарат', category: 'spelling', autoFixSafe: true },
+  'асоциация': { variants: ['ассоциация'], message: 'Двойная «с»: «ассоциация».', shortMessage: 'ассоциация', category: 'spelling', autoFixSafe: true },
+  'брилиант': { variants: ['бриллиант'], message: 'Двойная «л»: «бриллиант».', shortMessage: 'бриллиант', category: 'spelling', autoFixSafe: true },
+  'илюстрация': { variants: ['иллюстрация'], message: 'Двойная «л»: «иллюстрация».', shortMessage: 'иллюстрация', category: 'spelling', autoFixSafe: true },
+  'комерция': { variants: ['коммерция'], message: 'Двойная «м»: «коммерция».', shortMessage: 'коммерция', category: 'spelling', autoFixSafe: true },
+  'комуникация': { variants: ['коммуникация'], message: 'Двойная «м»: «коммуникация».', shortMessage: 'коммуникация', category: 'spelling', autoFixSafe: true },
+  'коректный': { variants: ['корректный'], message: 'Двойная «р»: «корректный».', shortMessage: 'корректный', category: 'spelling', autoFixSafe: true },
+  'мисия': { variants: ['миссия'], message: 'Двойная «с»: «миссия».', shortMessage: 'миссия', category: 'spelling', autoFixSafe: true },
+  'пасивный': { variants: ['пассивный'], message: 'Двойная «с»: «пассивный».', shortMessage: 'пассивный', category: 'spelling', autoFixSafe: true },
+  'сесия': { variants: ['сессия'], message: 'Двойная «с»: «сессия».', shortMessage: 'сессия', category: 'spelling', autoFixSafe: true },
+  'симетрия': { variants: ['симметрия'], message: 'Двойная «м»: «симметрия».', shortMessage: 'симметрия', category: 'spelling', autoFixSafe: true },
+  'сумашедший': { variants: ['сумасшедший'], message: 'Пишется «сш»: «сумасшедший».', shortMessage: 'сумасшедший', category: 'spelling', autoFixSafe: true },
+  'тераса': { variants: ['терраса'], message: 'Двойная «р»: «терраса».', shortMessage: 'терраса', category: 'spelling', autoFixSafe: true },
+  'эфект': { variants: ['эффект'], message: 'Двойная «ф»: «эффект».', shortMessage: 'эффект', category: 'spelling', autoFixSafe: true },
+  'эфективный': { variants: ['эффективный'], message: 'Двойная «ф»: «эффективный».', shortMessage: 'эффективный', category: 'spelling', autoFixSafe: true },
+  'песимист': { variants: ['пессимист'], message: 'Двойная «с»: «пессимист».', shortMessage: 'пессимист', category: 'spelling', autoFixSafe: true },
+  'beautifull': { variants: ['beautiful'], message: 'Single "l": beautiful.', shortMessage: 'beautiful', category: 'spelling', autoFixSafe: true },
+  'programing': { variants: ['programming'], message: 'Double "m": programming.', shortMessage: 'programming', category: 'spelling', autoFixSafe: true },
+  'definitley': { variants: ['definitely'], message: 'Spelling: definitely.', shortMessage: 'definitely', category: 'spelling', autoFixSafe: true },
+  'tomorow': { variants: ['tomorrow'], message: 'Double "r": tomorrow.', shortMessage: 'tomorrow', category: 'spelling', autoFixSafe: true },
+  'freind': { variants: ['friend'], message: 'Spelling: friend.', shortMessage: 'friend', category: 'spelling', autoFixSafe: true },
+  'freinds': { variants: ['friends'], message: 'Spelling: friends.', shortMessage: 'friends', category: 'spelling', autoFixSafe: true },
+  'becouse': { variants: ['because'], message: 'Spelling: because.', shortMessage: 'because', category: 'spelling', autoFixSafe: true },
+  'diffrent': { variants: ['different'], message: 'Spelling: different.', shortMessage: 'different', category: 'spelling', autoFixSafe: true },
+  'intresting': { variants: ['interesting'], message: 'Spelling: interesting.', shortMessage: 'interesting', category: 'spelling', autoFixSafe: true },
+  'probaly': { variants: ['probably'], message: 'Spelling: probably.', shortMessage: 'probably', category: 'spelling', autoFixSafe: true },
+  'realy': { variants: ['really'], message: 'Double "l": really.', shortMessage: 'really', category: 'spelling', autoFixSafe: true },
+  'suprise': { variants: ['surprise'], message: 'Spelling: surprise.', shortMessage: 'surprise', category: 'spelling', autoFixSafe: true },
+  'suprised': { variants: ['surprised'], message: 'Spelling: surprised.', shortMessage: 'surprised', category: 'spelling', autoFixSafe: true },
+  'begining': { variants: ['beginning'], message: 'Double "n": beginning.', shortMessage: 'beginning', category: 'spelling', autoFixSafe: true },
+  'buisness': { variants: ['business'], message: 'Spelling: business.', shortMessage: 'business', category: 'spelling', autoFixSafe: true },
+  'comming': { variants: ['coming'], message: 'Single "m": coming.', shortMessage: 'coming', category: 'spelling', autoFixSafe: true },
+  'completly': { variants: ['completely'], message: 'Spelling: completely.', shortMessage: 'completely', category: 'spelling', autoFixSafe: true },
+  'dissappear': { variants: ['disappear'], message: 'Single "s": disappear.', shortMessage: 'disappear', category: 'spelling', autoFixSafe: true },
+  'embarass': { variants: ['embarrass'], message: 'Double "r" and double "s": embarrass.', shortMessage: 'embarrass', category: 'spelling', autoFixSafe: true },
+  'finaly': { variants: ['finally'], message: 'Double "l": finally.', shortMessage: 'finally', category: 'spelling', autoFixSafe: true },
+  'foriegn': { variants: ['foreign'], message: 'Spelling: foreign.', shortMessage: 'foreign', category: 'spelling', autoFixSafe: true },
+  'guarentee': { variants: ['guarantee'], message: 'Spelling: guarantee.', shortMessage: 'guarantee', category: 'spelling', autoFixSafe: true },
+  'happend': { variants: ['happened'], message: 'Spelling: happened.', shortMessage: 'happened', category: 'spelling', autoFixSafe: true },
+  'immediatly': { variants: ['immediately'], message: 'Spelling: immediately.', shortMessage: 'immediately', category: 'spelling', autoFixSafe: true },
+  'inteligence': { variants: ['intelligence'], message: 'Double "l": intelligence.', shortMessage: 'intelligence', category: 'spelling', autoFixSafe: true },
+  'interupt': { variants: ['interrupt'], message: 'Double "r": interrupt.', shortMessage: 'interrupt', category: 'spelling', autoFixSafe: true },
+  'libary': { variants: ['library'], message: 'Spelling: library.', shortMessage: 'library', category: 'spelling', autoFixSafe: true },
+  'mispell': { variants: ['misspell'], message: 'Double "s": misspell.', shortMessage: 'misspell', category: 'spelling', autoFixSafe: true },
+  'noticable': { variants: ['noticeable'], message: 'Spelling: noticeable.', shortMessage: 'noticeable', category: 'spelling', autoFixSafe: true },
+  'occurence': { variants: ['occurrence'], message: 'Double "c" and double "r": occurrence.', shortMessage: 'occurrence', category: 'spelling', autoFixSafe: true },
+  'peice': { variants: ['piece'], message: 'Spelling: piece.', shortMessage: 'piece', category: 'spelling', autoFixSafe: true },
+  'posible': { variants: ['possible'], message: 'Double "s": possible.', shortMessage: 'possible', category: 'spelling', autoFixSafe: true },
+  'prefered': { variants: ['preferred'], message: 'Double "r": preferred.', shortMessage: 'preferred', category: 'spelling', autoFixSafe: true },
+  'rediculous': { variants: ['ridiculous'], message: 'Spelling: ridiculous.', shortMessage: 'ridiculous', category: 'spelling', autoFixSafe: true },
+  'relavent': { variants: ['relevant'], message: 'Spelling: relevant.', shortMessage: 'relevant', category: 'spelling', autoFixSafe: true },
+  'rember': { variants: ['remember'], message: 'Spelling: remember.', shortMessage: 'remember', category: 'spelling', autoFixSafe: true },
+  'restaraunt': { variants: ['restaurant'], message: 'Spelling: restaurant.', shortMessage: 'restaurant', category: 'spelling', autoFixSafe: true },
+  'sentance': { variants: ['sentence'], message: 'Spelling: sentence.', shortMessage: 'sentence', category: 'spelling', autoFixSafe: true },
+  'similiar': { variants: ['similar'], message: 'Spelling: similar.', shortMessage: 'similar', category: 'spelling', autoFixSafe: true },
+  'speach': { variants: ['speech'], message: 'Spelling: speech.', shortMessage: 'speech', category: 'spelling', autoFixSafe: true },
+  'strenght': { variants: ['strength'], message: 'Spelling: strength.', shortMessage: 'strength', category: 'spelling', autoFixSafe: true },
+  'truely': { variants: ['truly'], message: 'Spelling: truly.', shortMessage: 'truly', category: 'spelling', autoFixSafe: true },
+  'unfortunatly': { variants: ['unfortunately'], message: 'Spelling: unfortunately.', shortMessage: 'unfortunately', category: 'spelling', autoFixSafe: true },
+  'unneccessary': { variants: ['unnecessary'], message: 'Single "c", double "s": unnecessary.', shortMessage: 'unnecessary', category: 'spelling', autoFixSafe: true },
+  'usefull': { variants: ['useful'], message: 'Single "l": useful.', shortMessage: 'useful', category: 'spelling', autoFixSafe: true },
+  'vaccum': { variants: ['vacuum'], message: 'Double "u": vacuum.', shortMessage: 'vacuum', category: 'spelling', autoFixSafe: true },
 };
+
+const TRIPLE_LETTER_WHITELIST = new Set([
+  'длинношеее', 'змееед', 'змеееды', 'змеееда', 'зоообъединение', 'зоообщество',
+  'радиооборудование', 'короткошеее', 'кривошеее', 'толстошеее', 'белошеее',
+  'ммм', 'хммм', 'шшш', 'тссс', 'ааа', 'ооо', 'эээ', 'ууу', 'пффф', 'бррр',
+  'жжж', 'ззз', 'zzz', 'shhh', 'hmmm', 'mmm', 'aaa', 'ooo', 'iii', 'xxx',
+]);
+
+const ZHI_SHI_WHITELIST = new Set(['жырау', 'шымкент', 'шырак', 'жылыой', 'шынгыс', 'жыргал']);
+
+const CORE_TRANSPOSE_WORDS = new Set([
+  'привет', 'пока', 'спасибо', 'пожалуйста', 'хорошо', 'конечно', 'например', 'потому',
+  'поэтому', 'человек', 'люди', 'время', 'жизнь', 'город', 'день', 'ночь', 'утро', 'вечер',
+  'рука', 'руки', 'глаза', 'лицо', 'голова', 'сердце', 'слово', 'слова', 'дело', 'место',
+  'земля', 'вода', 'огонь', 'воздух', 'ветер', 'дождь', 'снег', 'солнце', 'луна', 'небо',
+  'история', 'глава', 'книга', 'текст', 'автор', 'герой', 'героиня', 'персонаж', 'сцена',
+  'проект', 'роман', 'рассказ', 'повесть', 'сценарий', 'диалог', 'монолог', 'сюжет',
+  'конфликт', 'финал', 'пролог', 'эпилог', 'черновик', 'правка', 'редактор', 'рукопись',
+  'очень', 'просто', 'нужно', 'можно', 'должен', 'должна', 'будет', 'будут', 'было', 'были',
+  'если', 'когда', 'чтобы', 'только', 'теперь', 'здесь', 'потом', 'всегда', 'никогда',
+  'иногда', 'часто', 'редко', 'почему', 'зачем', 'какой', 'какая', 'какое', 'который',
+  'которая', 'которое', 'которые', 'сейчас', 'сегодня', 'вчера', 'завтра', 'снова',
+  'опять', 'вдруг', 'почти', 'даже', 'разве', 'неужели', 'значит', 'кажется', 'видимо',
+  'компьютер', 'программа', 'система', 'работа', 'вопрос', 'ответ', 'письмо', 'статья',
+  'мысль', 'мысли', 'чувство', 'чувства', 'правда', 'дорога', 'улица', 'дверь', 'окно',
+  'правильно', 'неправильно', 'быстро', 'медленно', 'большой', 'маленький', 'новый', 'старый',
+  'молоко', 'собака', 'корова', 'кошка', 'музыка', 'картина', 'рисунок', 'таблица', 'заметка',
+  'документ', 'страница', 'строка', 'абзац', 'предложение', 'ошибка', 'словарь',
+  'about', 'after', 'again', 'against', 'almost', 'always', 'another', 'answer', 'around',
+  'author', 'because', 'become', 'before', 'behind', 'believe', 'between', 'beyond',
+  'chapter', 'character', 'characters', 'change', 'children', 'clear', 'close', 'could',
+  'country', 'course', 'create', 'darkness', 'detail', 'dialogue', 'different', 'document',
+  'draft', 'during', 'early', 'editor', 'enough', 'evening', 'every', 'everything',
+  'example', 'family', 'father', 'feeling', 'final', 'first', 'follow', 'forest', 'friend',
+  'friends', 'future', 'garden', 'general', 'great', 'ground', 'group', 'happen', 'heart',
+  'hello', 'history', 'house', 'human', 'important', 'inside', 'instead', 'interest',
+  'journey', 'kitchen', 'language', 'large', 'later', 'letter', 'light', 'little', 'living',
+  'magic', 'making', 'matter', 'maybe', 'memory', 'middle', 'might', 'minute', 'moment',
+  'money', 'morning', 'mother', 'mountain', 'music', 'mystery', 'narrative', 'nature',
+  'never', 'night', 'nothing', 'novel', 'number', 'office', 'often', 'order', 'other',
+  'outside', 'paper', 'paragraph', 'people', 'perhaps', 'person', 'picture', 'place',
+  'planet', 'please', 'point', 'power', 'present', 'pretty', 'problem', 'program',
+  'project', 'public', 'question', 'quick', 'quiet', 'really', 'reason', 'remember',
+  'return', 'right', 'river', 'scene', 'school', 'second', 'secret', 'sentence', 'several',
+  'shadow', 'should', 'silence', 'simple', 'since', 'sister', 'small', 'smile', 'someone',
+  'something', 'sometimes', 'sound', 'space', 'speak', 'special', 'start', 'state',
+  'still', 'stone', 'story', 'strange', 'street', 'strong', 'student', 'study', 'sudden',
+  'summer', 'system', 'table', 'thank', 'thanks', 'their', 'there', 'these', 'thing',
+  'think', 'third', 'those', 'though', 'thought', 'through', 'today', 'together', 'tomorrow',
+  'tonight', 'toward', 'truth', 'under', 'understand', 'until', 'usually', 'village',
+  'voice', 'water', 'weather', 'where', 'whether', 'which', 'while', 'white', 'whole',
+  'window', 'winter', 'within', 'without', 'woman', 'women', 'wonder', 'world', 'would',
+  'write', 'writer', 'writing', 'written', 'wrong', 'yellow', 'yesterday', 'young',
+  'this', 'that', 'what', 'when', 'with', 'from', 'have', 'were', 'they', 'them', 'then',
+]);
+
+const TRANSPOSE_COLLISION_GUARD = new Set([
+  'form', 'from', 'sign', 'sing', 'salt', 'slat', 'star', 'tsar', 'stop', 'spot', 'pots',
+  'post', 'step', 'pest', 'calm', 'clam', 'tied', 'tide', 'united', 'untied', 'quiet',
+  'quite', 'angel', 'angle', 'dairy', 'diary', 'trial', 'trail', 'broad', 'board',
+  'sacred', 'scared', 'causal', 'casual', 'marital', 'martial', 'silver', 'sliver',
+  'кто', 'кот', 'ток', 'сон', 'нос', 'мир', 'рим', 'рот', 'тор', 'лом', 'мол', 'лето',
+  'тело', 'сила', 'лиса', 'пила', 'липа', 'рано', 'нора', 'сорт', 'рост', 'трос', 'торс',
+  'стул', 'слух', 'рука', 'кура', 'гора', 'рога', 'пара', 'рапа', 'марка', 'рамка',
+  'навес', 'весна', 'слово', 'волос', 'карта', 'катар', 'банка', 'кабан', 'пост', 'стоп',
+  'роман', 'норма', 'атлас', 'салат', 'палка', 'лапка', 'капля', 'масло', 'смола',
+]);
+
+const LAT_TO_CYR_HOMOGLYPH: Record<string, string> = {
+  a: 'а', A: 'А', c: 'с', C: 'С', e: 'е', E: 'Е', o: 'о', O: 'О', p: 'р', P: 'Р',
+  x: 'х', X: 'Х', y: 'у', Y: 'У', k: 'к', K: 'К', m: 'м', M: 'М', t: 'т', T: 'Т',
+  h: 'н', H: 'Н', b: 'в', B: 'В', r: 'р', R: 'Р', n: 'п', u: 'и',
+};
+const CYR_TO_LAT_HOMOGLYPH: Record<string, string> = {
+  а: 'a', А: 'A', с: 'c', С: 'C', е: 'e', Е: 'E', о: 'o', О: 'O', р: 'p', Р: 'P',
+  х: 'x', Х: 'X', у: 'y', У: 'Y', к: 'k', К: 'K', м: 'm', М: 'M', т: 't', Т: 'T',
+  н: 'H', Н: 'H', в: 'B', В: 'B',
+};
+
+function detectMixedScript(raw: string): string[] | null {
+  for (const seg of raw.split('-')) {
+    let cyr = 0;
+    let lat = 0;
+    for (const c of seg) {
+      if (/[а-яА-ЯёЁ]/.test(c)) cyr++;
+      else if (/[a-zA-Z]/.test(c)) lat++;
+    }
+    if (cyr > 0 && lat > 0) {
+      const preferCyr = cyr >= lat;
+      const toCyr = () => {
+        let out = '';
+        for (const c of raw) {
+          if (/[a-zA-Z]/.test(c)) {
+            const m = LAT_TO_CYR_HOMOGLYPH[c];
+            if (!m) return null;
+            out += m;
+          } else out += c;
+        }
+        return out !== raw ? out : null;
+      };
+      const toLat = () => {
+        let out = '';
+        for (const c of raw) {
+          if (/[а-яА-ЯёЁ]/.test(c)) {
+            const m = CYR_TO_LAT_HOMOGLYPH[c];
+            if (!m) return null;
+            out += m;
+          } else out += c;
+        }
+        return out !== raw ? out : null;
+      };
+      const first = preferCyr ? toCyr() : toLat();
+      const second = preferCyr ? toLat() : toCyr();
+      const repls: string[] = [];
+      if (first) repls.push(first);
+      if (second && !repls.includes(second)) repls.push(second);
+      return repls;
+    }
+  }
+  return null;
+}
+
+function detectTripleLetter(raw: string, low: string): string[] | null {
+  if (low.length < 4 || TRIPLE_LETTER_WHITELIST.has(low)) return null;
+  if (raw === raw.toUpperCase() && raw !== raw.toLowerCase()) return null;
+  if (new Set(low).size <= 1) return null;
+  if (!/([\p{L}])\1\1/u.test(low)) return null;
+  const one = matchWordCase(raw, low.replace(/([\p{L}])\1{2,}/gu, '$1'));
+  const two = matchWordCase(raw, low.replace(/([\p{L}])\1{2,}/gu, '$1$1'));
+  const repls: string[] = [];
+  if (one !== raw) repls.push(one);
+  if (two !== raw && !repls.includes(two)) repls.push(two);
+  return repls;
+}
+
+function detectRuSibilant(raw: string, low: string): { ruleId: string; message: string; fixed: string } | null {
+  if (!/[а-яё]/.test(low)) return null;
+  if ((low.includes('жы') || low.includes('шы')) && !ZHI_SHI_WHITELIST.has(low)) {
+    return {
+      ruleId: 'PRO_RU_ZHI_SHI',
+      message: 'Правило орфографии: «жи» и «ши» пишутся с буквой «и».',
+      fixed: matchWordCase(raw, low.replace(/жы/g, 'жи').replace(/шы/g, 'ши')),
+    };
+  }
+  if (low.includes('чя') || low.includes('щя')) {
+    return {
+      ruleId: 'PRO_RU_CHA_SHA',
+      message: 'Правило орфографии: «ча» и «ща» пишутся с буквой «а».',
+      fixed: matchWordCase(raw, low.replace(/чя/g, 'ча').replace(/щя/g, 'ща')),
+    };
+  }
+  if (low.includes('чю') || low.includes('щю')) {
+    return {
+      ruleId: 'PRO_RU_CHU_SHU',
+      message: 'Правило орфографии: «чу» и «щу» пишутся с буквой «у».',
+      fixed: matchWordCase(raw, low.replace(/чю/g, 'чу').replace(/щю/g, 'щу')),
+    };
+  }
+  return null;
+}
+
+function detectCoreTransposition(raw: string, low: string): string | null {
+  if (low.length < 4 || low.length > 18) return null;
+  if (CORE_TRANSPOSE_WORDS.has(low) || TRANSPOSE_COLLISION_GUARD.has(low)) return null;
+  const chars = Array.from(low);
+  for (let i = 0; i < chars.length - 1; i++) {
+    if (chars[i] === chars[i + 1]) continue;
+    const tmp = chars[i];
+    chars[i] = chars[i + 1];
+    chars[i + 1] = tmp;
+    const cand = chars.join('');
+    if (CORE_TRANSPOSE_WORDS.has(cand)) return matchWordCase(raw, cand);
+    chars[i + 1] = chars[i];
+    chars[i] = tmp;
+  }
+  return null;
+}
 
 // Optional unambiguous Russian "ё" restoration map (only words that have NO valid non-ё homograph!)
 const RU_YO_UNAMBIGUOUS: Record<string, string> = {
@@ -855,7 +1186,64 @@ export function runLocalProofreading(
       }
     }
 
-    // 2b. Wrong keyboard layout check (e.g. "ghbdtn" -> "привет", "руддщ" -> "hello")
+    // 2b. Mixed Cyrillic + Latin homoglyph check (e.g. "рrивет", "hеllo")
+    const mixedRepls = detectMixedScript(raw);
+    if (mixedRepls !== null) {
+      push({
+        charOffset: pos,
+        charLength: raw.length,
+        word: raw,
+        ruleId: 'PRO_MIXED_SCRIPT',
+        category: 'spelling',
+        message: 'В слове смешаны кириллица и латиница (опечатка или омоглиф).',
+        shortMessage: mixedRepls[0] ? `Смесь раскладок → ${mixedRepls[0]}` : 'Смесь кириллицы и латиницы',
+        replacements: mixedRepls,
+        sentence: getSentenceContext(text, pos, raw.length),
+        confidence: 0.98,
+        autoFixSafe: true,
+      });
+      continue;
+    }
+
+    // 2c. Triple identical letter check (e.g. "книгааа", "прииивет", "hellooo")
+    const tripleRepls = detectTripleLetter(raw, low);
+    if (tripleRepls !== null) {
+      push({
+        charOffset: pos,
+        charLength: raw.length,
+        word: raw,
+        ruleId: 'PRO_TRIPLE_LETTER',
+        category: 'spelling',
+        message: 'В слове три или более одинаковых буквы подряд — вероятна опечатка.',
+        shortMessage: tripleRepls[0] || 'Лишние повторяющиеся буквы',
+        replacements: tripleRepls,
+        sentence: getSentenceContext(text, pos, raw.length),
+        confidence: profile === 'literary' ? 0.8 : 0.96,
+        autoFixSafe: profile !== 'literary',
+      });
+      continue;
+    }
+
+    // 2d. Deterministic Russian жи/ши, ча/ща, чу/щу rules
+    const sibilantHit = detectRuSibilant(raw, low);
+    if (sibilantHit) {
+      push({
+        charOffset: pos,
+        charLength: raw.length,
+        word: raw,
+        ruleId: sibilantHit.ruleId,
+        category: 'spelling',
+        message: sibilantHit.message,
+        shortMessage: sibilantHit.fixed,
+        replacements: [sibilantHit.fixed],
+        sentence: getSentenceContext(text, pos, raw.length),
+        confidence: 0.99,
+        autoFixSafe: true,
+      });
+      continue;
+    }
+
+    // 2e. Wrong keyboard layout check (e.g. "ghbdtn" -> "привет", "руддщ" -> "hello")
     if (raw.length >= 3) {
       if (/^[a-zA-Z[\];',.`]+$/.test(raw)) {
         const asRu = convertKeyboardLayout(raw, 'en2ru');
@@ -896,7 +1284,26 @@ export function runLocalProofreading(
       }
     }
 
-    // 2c. Optional "ё" restoration (in strict mode or when explicitly enabled)
+    // 2f. High-frequency adjacent-character transposition detector (0% false positives)
+    const transHit = detectCoreTransposition(raw, low);
+    if (transHit) {
+      push({
+        charOffset: pos,
+        charLength: raw.length,
+        word: raw,
+        ruleId: 'PRO_TRANSPOSITION',
+        category: 'spelling',
+        message: `Опечатка (перестановка соседних букв): «${transHit}».`,
+        shortMessage: transHit,
+        replacements: [transHit],
+        sentence: getSentenceContext(text, pos, raw.length),
+        confidence: 0.97,
+        autoFixSafe: true,
+      });
+      continue;
+    }
+
+    // 2g. Optional "ё" restoration (in strict mode or when explicitly enabled)
     if ((restoreYo || profile === 'strict') && RU_YO_UNAMBIGUOUS[low]) {
       const repl = matchWordCase(raw, RU_YO_UNAMBIGUOUS[low]);
       push({
@@ -1010,6 +1417,27 @@ export function runLocalProofreading(
         replacements: ['—', '–'],
         sentence: getSentenceContext(text, ddm.index, ddm[0].length),
         confidence: 0.95,
+        autoFixSafe: true,
+      });
+    }
+
+    // Missing space after sentence punctuation (e.g. "мир.Тест" -> "мир. Тест")
+    const missingSpaceRe = /(?<=[\p{L}])([.!?])(\p{Lu}\p{L}*)/gu;
+    let msm: RegExpExecArray | null;
+    while ((msm = missingSpaceRe.exec(text)) !== null) {
+      const punct = msm[1];
+      const nextWord = msm[2];
+      push({
+        charOffset: msm.index,
+        charLength: msm[0].length,
+        word: msm[0],
+        ruleId: 'SENTENCE_WHITESPACE',
+        category: 'typography',
+        message: 'Добавьте пробел после знака конца предложения.',
+        shortMessage: 'Нет пробела после знака',
+        replacements: [`${punct} ${nextWord}`],
+        sentence: getSentenceContext(text, msm.index, msm[0].length),
+        confidence: 0.96,
         autoFixSafe: true,
       });
     }

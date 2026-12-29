@@ -8,15 +8,15 @@ Ketharune yazıçılar, ssenaristlər, tədqiqatçılar və dünya qurucuları �
 
 Bütün layihələr, parametrlər və audio faylları ciddi şəkildə kompüterinizdə və ya telefonunuzda qalır. Bulud yoxdur, abunə yoxdur və telemetriya yoxdur.
 
-Versiya: **v0.2.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
+Versiya: **v0.3.0** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 
-## v0.2.5 yenilikləri
+## v0.3.0 yenilikləri
 
-- **Bütün tətbiqdə temaya uyğun sağ klik kontekst menyuları** — Əlyazma, Redaktor, Vərəqlər, Qrafik Kətan (kətan və qatlar), Sonsuz Kətan, Kartlar, Struktur, Verilənlər bazası, Ağıl xəritəsi, Taymlayn, Qraf, İnspektor və Əsas ekranda hər elementə uyğun menyu və alt menyular (**Crystal Glass** və bütün temalarla uyğun).
-- **Donmayan qrafik kətan studiyası** — UI axınından kənar ikili DataPipe kanalı və asinxron PNG yadda saxlama sayəsində 4K kətanlarda və az RAM-da belə donmalar tam aradan qaldırıldı.
-- **«Əl» aləti, rahat yaxınlaşdırma və 1:1 piksel dəqiqliyində fırça** — **«Əl» (`H`)** və **«Böyüdücü» (`Z`)** alətləri, siçan çarxı ilə birbaşa kursor nöqtəsinə zum (`5%–3200%`), alt miqyas sürgüçü, piksel şəbəkəsi və gecikməsiz dəqiq `1 px` çəkim.
-- **Rust + x86_64 AVX2/SSE4.2 Assembler mühərriki (24 ASM nüvəsi)** — tək keçidli birləşdirilmiş rəng matrisi, Q16 şaquli bulanıqlıq, vinyetka, dəyişən sahə skaneri, 2D/3D qraf fizikası, sürətli axtarış, UTF-8 göstəriciləri və aparat CRC32C.
-- **Modulyar OOP nüvəsi və 26 dildə tam sinxronizasiya** — `src/core/` arxitekturası yenidən quruldu və bütün yeni menyular 26 dilə tam tərcümə edildi.
+- **Kart əlaqə şəbəkələri və «Əlaqələr sxemi» studiyası (`1:N`, `1:1`, `N:1`, `N:M`)** — kartları bütün əlaqə növləri ilə birləşdirin, tranzitiv zəncirlər avtomatik vahid şəbəkəyə yığılır; üzərinə gəldikdə görünən səliqəli ortoqonal xətlər, maqnit portlar və vektor zumlu 4-cü rejim.
+- **İnteraktiv SQLite ER-diaqramı və vizual xarici açarlar** — cədvəlləri zumlu ER kətanında düzün (`Ctrl+Çarx`, Sığışdır, hər baza üzrə yadda saxlama) və sütun portundan çəkərək əsl `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) yaradın.
+- **Hər yerdə fərdi layihə etiketləri** — limitsiz adlı və rəngli etiketlər yaradın; İnspektor, Əlyazma (toplu redaktə daxil), Kartlar, Struktur, Verilənlər bazası və 2D/3D Qrafda dərhal istifadə edin.
+- **Kəskin vektor mətn və axıcı 120 FPS Sonsuz Kətan (`.canvas`)** — kart və kətanlardakı GPU bulanıqlığı tam aradan qaldırıldı; maqnit düzülüş xətləri ilə 120 FPS sürükləmə, boş sahəyə iki kliklə qeyd əlavə etmə, ad dəyişmə (`F2`), seçilənə zum (`Shift+2`), interaktiv mini-xəritə, tam Undo/Redo və açıq/tünd tema kontrastı.
+- **Rust + AVX2/SSE4.2 mühərriki, təmiz eksport və Android gücləndirməsi** — 4K kompozitinq və bulanıqlıqda artıq 64 MB bufer kopyaları silindi, şəffaf piksel AVX2 kəskinliyi + `vzeroupper` düzəldildi, xam artboard/canvas JSON əlyazma eksportundan (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX) çıxarıldı, zip-bomb qoruması, Android loopback təhlükəsizliyi və **45 addımlı** təlim əlavə olundu.
 
 ## İçində nə var
 
@@ -31,7 +31,7 @@ Versiya: **v0.2.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 - **2D / 3D Bilik Qrafiki** — minlərlə qovşaq üçün yüksək sürətli qrafik (məkan hash şəbəkəsi), **Vault Mode vs Full Ketharune Mode** keçidi (import edilmiş Markdown-vault link semantikasını və koordinatlarını qorumaqla), Hand/Pan aləti (`H`, `Space`, heç vaxt qəzasız `Space`) sürükləmə qovşaqları, struktur asılılıq iyerarxiyası rolları (`Root / Hub / Bridge / Branch / Leaf / Isolated`) və halqa/səviyyə/klaster fonları ilə sıfır üst-üstə düşən 2D layouts, ayrılmış çox planetli sistem (məhdudsuz planetlər və halqalar, əvvəlcədən təyinlər, qovluq/sənəd planet nüvələri, hər düyün zonası təyinatı, güc, radial, radiasiyalı, klasterli) marquee qutusu seçimi (`Shift + Drag`), geri qaytarma/yenidən alma ilə qrup sürükləmə, istiqamətli oxlar, 3D kamera ön ayarları, 3D siçan ilə tərs çevirmə keçidi, PageRank, mərkəzlik ölçüləri, ən qısa yol və SVG / PNG / JSON ixracı.
 - **Database & SQL** — daxili SQLite 3, vizual sxem dizayneri, SQL sorğu konsolu, dörd baxış (`Table`, `Kanban`, `Cards`, `Summary`), filtrlər, çeşidləmə və CSV ixracı.
 - **Analytics** — oxunaqlılıq xalları, mətn mürəkkəbliyi, dialoq nisbəti, təkrarlar, temp, yazma sessiyası statistikası və xətlər.
-- **İnteraktiv Tətbiq Təlimatı** — Ketharune-in hər bir xüsusiyyətini əhatə edən canlı TOC axtarışı ilə 9 modul üzrə daxili 39-addımlı bələdçi.
+- **İnteraktiv Tətbiq Təlimatı** — Ketharune-in hər bir xüsusiyyətini əhatə edən canlı TOC axtarışı ilə 9 modul üzrə daxili 45-addımlı bələdçi.
 - **Writing Academy** — fərdiləşdirilmiş kurs qurucusu (rol, format, dərinlik): 38 modul (24 əsas + 14 format), 170 dərs, 85 lüğət termini, 42 seçilmiş viktorina sualı (əlavə olaraq məqsədyönlü düzəlişlə dinamik terminologiya imtahanları) və ani yerli determinist xarakterli 44 praktik məşq. Layihə daxilində isteğe bağlı keçid ilə defolt olaraq əsas ekrandan əlçatandır.
 - **Musiqi və Ambient Pleyeri** — yığılmış Lofi Hip Hop pleylist (50 trek), üç 10 dəqiqəlik mühit yazısı (yağış, kafe, kamin), dərin fokus səsi və yazı makinası səsləri. Öz musiqinizi (MP3, WAV, OGG, FLAC, M4A), favoritlərinizi, fərdi çalğı siyahılarınızı, Növbəti növbəyə qədər, ±10 saniyə axtarış, 3 diapazonlu EQ hafızası, sönən yuxu taymerini, faiz həcmini və sürüklənən üzən pəncərəni yükləyin.
 - **Yerli AI həmmüəllifi (istəyə görə)** — yerli Ollama (başlanğıcda avtomatik aşkarlanır), LM Studio, OpenAI, OpenRouter, Groq və ya hər hansı OpenAI-a uyğun API-yə qoşulur. Modelə göndərilən layihə konteksti əl ilə baxıla və redaktə edilə bilər.
@@ -59,15 +59,15 @@ Versiya: **v0.2.5** | Lisenziya: **GPL-3.0** | Müəllif: **Vestevi**
 
 ## Quraşdırma
 
-Əvvəlcədən qurulmuş `v0.2.5` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
+Əvvəlcədən qurulmuş `v0.3.0` ikili faylları [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) saytında dərc olunur. Bütövlük yoxlama məbləğləri [SHA256SUMS.txt](../../SHA256SUMS.txt) içərisindədir.
 
 ### Windows (10/11, x64)
 
 | Seçim | Fayl | Qeydlər |
 |---|---|---|
 | Quraşdırıcı (NSIS) | `Ketharune-setup.exe` | Dil seçimi və mövcud versiyanın aşkarlanması |
-| Quraşdırıcı (MSI) | `Ketharune_0.2.5_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
-| Portativ | `Ketharune portable windows v0.2.5.zip` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
+| Quraşdırıcı (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Quraşdırıcı paketi |
+| Portativ | `Ketharune portable windows v0.3.0.zip` | Quraşdırma tələb olunmur; `portable.txt` məlumatları exe-nin yanında `KetharuneData`-da saxlayır |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketlər [linux-build.yml](../../.github/workflows/linux-build.yml) tərəfind�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.2.5_amd64.deb
+sudo dpkg -i ketharune_0.3.0_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.2.5-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.2.5_amd64.AppImage && ./ketharune_0.2.5_amd64.AppImage
+chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
 ```
 
 ### Android (8.0+, imzalanmış buraxılış APK)
 
-- `ketharune-0.2.5-arm64-v8a.apk` (ən müasir cihazlar)
-- `ketharune-0.2.5-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.2.5-x86_64.apk` / `ketharune-0.2.5-x86.apk` (x86 planşet və emulyatorlar)
-- `ketharune-0.2.5-universal.apk` (universal APK)
+- `ketharune-0.3.0-arm64-v8a.apk` (ən müasir cihazlar)
+- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 planşet və emulyatorlar)
+- `ketharune-0.3.0-universal.apk` (universal APK)
 
 ## Klaviatura Qısayolları
 

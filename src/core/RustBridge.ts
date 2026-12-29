@@ -46,6 +46,90 @@ export interface NativeGraphLinksBatch {
   readonly workerThreads: number;
 }
 
+export interface NativeProofreadOptions {
+  readonly profile?: string;
+  readonly language?: string;
+  readonly restoreYo?: boolean;
+  readonly customDictionary?: string[];
+  readonly projectTerms?: string[];
+  readonly ignoredWords?: string[];
+}
+
+export interface NativeProofreadIssue {
+  readonly offset: number;
+  readonly length: number;
+  readonly charOffset: number;
+  readonly charLength: number;
+  readonly word: string;
+  readonly ruleId: string;
+  readonly category: string;
+  readonly normalizedCategory: 'spelling' | 'grammar' | 'punctuation' | 'typography' | 'style';
+  readonly message: string;
+  readonly shortMessage: string;
+  readonly replacements: string[];
+  readonly sentence: string;
+  readonly confidence: number;
+  readonly autoFixSafe: boolean;
+}
+
+export interface NativeIndexDocInput {
+  readonly id: string;
+  readonly title: string;
+  readonly content: string;
+  readonly tags: string[];
+  readonly synopsis: string;
+}
+
+export interface NativeIndexSyncReport {
+  readonly totalDocs: number;
+  readonly reparsedDocs: number;
+  readonly reusedDocs: number;
+  readonly totalWords: number;
+  readonly totalLinks: number;
+  readonly uniqueTags: number;
+  readonly elapsedMs: number;
+}
+
+export interface NativeQuickSwitchHit {
+  readonly docId: string;
+  readonly title: string;
+  readonly words: number;
+  readonly tags: string[];
+  readonly score: number;
+  readonly matchedField: string;
+}
+
+export interface NativeQuickSwitchReport {
+  readonly hits: NativeQuickSwitchHit[];
+  readonly elapsedMs: number;
+}
+
+export interface NativeTagTreeReport {
+  readonly tags: Array<{ tag: string; count: number; docIds: string[] }>;
+  readonly elapsedMs: number;
+}
+
+export interface NativeBacklinksReport {
+  readonly linked: Array<{ docId: string; docTitle: string; excerpt: string; isEmbed: boolean }>;
+  readonly unlinked: Array<{ docId: string; docTitle: string; excerpt: string; isEmbed: boolean }>;
+  readonly elapsedMs: number;
+}
+
+export interface NativeHeadingEntry {
+  readonly level: number;
+  readonly text: string;
+  readonly offset: number;
+  readonly wordsInSection: number;
+}
+
+export interface NativeAcademySearchHit {
+  readonly kind: 'lesson' | 'glossary';
+  readonly id: string;
+  readonly moduleId: string;
+  readonly title: string;
+  readonly snippet: string;
+}
+
 type InvokeFn = <T>(
   cmd: string,
   args?: Record<string, unknown> | Uint8Array | ArrayBuffer,
@@ -313,6 +397,98 @@ export class RustComputeBridge {
   }
 
   /**
+   * Runs native Rust multi-variant spellcheck, layout detection, paronym & grammar engine.
+   */
+  async proofreadNative(
+    text: string,
+    options: NativeProofreadOptions = {},
+  ): Promise<NativeProofreadIssue[] | null> {
+    if (!text.trim()) return [];
+    return this.invokeSafe<NativeProofreadIssue[]>('proofread_text_native', { text, options });
+  }
+
+  /**
+   * Runs multi-core Rust + AVX2 Story Continuity & Canon analysis (uses loopback DataPipe for large manuscripts).
+   */
+  async analyzeContinuityNative<T>(project: Project): Promise<T | null> {
+    if (!this.isAvailable()) return null;
+    try {
+      const encoded = new TextEncoder().encode(JSON.stringify(project));
+      const loopBuf = await this.postLoopbackBinary('/continuity/analyze', encoded);
+      if (loopBuf && loopBuf.byteLength > 2) {
+        return JSON.parse(new TextDecoder().decode(loopBuf)) as T;
+      }
+    } catch {
+      // fall through to direct invoke
+    }
+    return this.invokeSafe<T>('analyze_continuity_native', { project });
+  }
+
+  /**
+   * Incrementally updates the hardware-CRC32C-cached Rust Project Index (reuses unchanged docs in O(1)).
+   */
+  async syncProjectIndex(
+    projectId: string,
+    docs: NativeIndexDocInput[],
+  ): Promise<NativeIndexSyncReport | null> {
+    if (!projectId) return null;
+    return this.invokeSafe<NativeIndexSyncReport>('sync_project_index_native', { projectId, docs });
+  }
+
+  /**
+   * Instant native Quick-Switcher (`Ctrl+O`) ranking across 10,000+ indexed documents.
+   */
+  async quickSwitchNative(
+    projectId: string,
+    query: string,
+    limit = 24,
+  ): Promise<NativeQuickSwitchReport | null> {
+    if (!projectId) return null;
+    return this.invokeSafe<NativeQuickSwitchReport>('quick_switch_native', { projectId, query, limit });
+  }
+
+  async getTagTreeNative(projectId: string): Promise<NativeTagTreeReport | null> {
+    if (!projectId) return null;
+    return this.invokeSafe<NativeTagTreeReport>('get_tag_tree_native', { projectId });
+  }
+
+  async getBacklinksNative(
+    projectId: string,
+    docId: string,
+    title: string,
+  ): Promise<NativeBacklinksReport | null> {
+    if (!projectId || !title.trim()) return null;
+    return this.invokeSafe<NativeBacklinksReport>('get_backlinks_native', { projectId, docId, title });
+  }
+
+  async getDocHeadingsNative(projectId: string, docId: string): Promise<NativeHeadingEntry[] | null> {
+    if (!projectId || !docId) return null;
+    return this.invokeSafe<NativeHeadingEntry[]>('get_doc_headings_native', { projectId, docId });
+  }
+
+  async getCachedGraphLinksNative(projectId: string): Promise<NativeDocLinks[] | null> {
+    if (!projectId) return null;
+    return this.invokeSafe<NativeDocLinks[]>('get_cached_graph_links_native', { projectId });
+  }
+
+  /**
+   * Loads & decompresses a single Writing Academy locale JSON natively in Rust (`flate2`).
+   */
+  async getAcademyLocaleNative(lang: string): Promise<string | null> {
+    if (!lang || lang === 'ru') return null;
+    return this.invokeSafe<string>('academy_get_locale_native', { lang });
+  }
+
+  async searchAcademyLocaleNative(
+    lang: string,
+    query: string,
+    limit = 30,
+  ): Promise<NativeAcademySearchHit[] | null> {
+    if (!lang || lang === 'ru' || !query.trim()) return [];
+    return this.invokeSafe<NativeAcademySearchHit[]>('academy_search_locale_native', { lang, query, limit });
+  }
+
+  /**
    * Helper to extract lightweight `{ id, content }` payloads from a binder for native Rust compute.
    */
   static serializeDocsForCompute(docs: readonly Node[]): Array<{ id: string; content: string }> {
@@ -320,6 +496,31 @@ export class RustComputeBridge {
     for (let i = 0; i < docs.length; i++) {
       const d = docs[i];
       out[i] = { id: d.id, content: d.mediaKind === 'artboard' ? '' : (d.content || '') };
+    }
+    return out;
+  }
+
+  /**
+   * Helper to extract lightweight metadata + prose payloads for the incremental Rust Project Index.
+   */
+  static serializeDocsForIndex(docs: readonly Node[]): NativeIndexDocInput[] {
+    const out: NativeIndexDocInput[] = new Array(docs.length);
+    for (let i = 0; i < docs.length; i++) {
+      const d = docs[i];
+      const isBinary =
+        d.mediaKind === 'artboard' ||
+        d.mediaKind === 'image' ||
+        d.mediaKind === 'audio' ||
+        d.mediaKind === 'video' ||
+        d.mediaKind === 'pdf' ||
+        d.mediaKind === 'binary';
+      out[i] = {
+        id: d.id,
+        title: d.title || '',
+        content: isBinary ? '' : (d.content || ''),
+        tags: Array.isArray(d.tags) ? d.tags : [],
+        synopsis: d.synopsis || '',
+      };
     }
     return out;
   }

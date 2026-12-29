@@ -17,18 +17,11 @@ import { describeNodeFileType, displayFileName } from '../../utils/fileTypes';
 import { useCardDrag } from '../useCardDrag';
 import { contextMenuManager } from '../../core/ContextMenuManager';
 import { buildNodeContextMenu } from '../../utils/contextMenus';
+import { getAllProjectLabels, getLabelColorHex, resolveLabel } from '../../utils/customLabels';
+import { CustomLabelManager } from '../CustomLabelManager';
+import type { CustomLabel } from '../../types';
 
 const statuses: Status[] = ['idea', 'plan', 'draft', 'revision', 'done'];
-const labels: Label[] = ['none', 'red', 'orange', 'gold', 'green', 'blue', 'violet'];
-const labelNames: Record<Label, string> = {
-  none: 'Без метки',
-  red: 'Красный',
-  orange: 'Оранжевый',
-  gold: 'Жёлтый',
-  green: 'Зелёный',
-  blue: 'Синий',
-  violet: 'Фиолетовый',
-};
 
 const docTypeLabels: Record<string, string> = {
   prose: 'Проза', poem: 'Стих', prosePoem: 'Верлибр', screenplay: 'Кино',
@@ -90,13 +83,16 @@ function groupKeyOf(e: DocEntry, by: GroupBy): string {
   return '';
 }
 
-function groupLabelOf(key: string, by: GroupBy, lang: Language): string {
+function groupLabelOf(key: string, by: GroupBy, lang: Language, customLabels?: CustomLabel[]): string {
   if (by === 'status') return t(lang, statusMeta[key]?.label ?? key);
   if (by === 'docType') {
     if (key.startsWith('file:')) return t(lang, key.slice(5));
     return t(lang, docTypeLabels[key] ?? key);
   }
-  if (by === 'label') return t(lang, labelNames[key as Label] ?? key);
+  if (by === 'label') {
+    if (key === 'none') return t(lang, 'Без метки');
+    return resolveLabel(key, customLabels, lang).name;
+  }
   return key === 'Корень' ? t(lang, 'Корень') : key;
 }
 
@@ -186,8 +182,8 @@ export function DatabaseView() {
       if (!arr) { arr = []; map.set(k, arr); }
       arr.push(e);
     }
-    return [...map.entries()].map(([key, items]) => ({ key, label: groupLabelOf(key, groupBy, lang), items }));
-  }, [entries, groupBy, lang]);
+    return [...map.entries()].map(([key, items]) => ({ key, label: groupLabelOf(key, groupBy, lang, currentProject?.customLabels), items }));
+  }, [entries, groupBy, lang, currentProject?.customLabels]);
 
   type FlatTableRow =
     | { kind: 'group'; key: string; label: string; count: number; isCollapsed: boolean }
@@ -258,7 +254,7 @@ export function DatabaseView() {
           const destGroupKey = targetZoneId.slice(9);
           if (groupBy === 'status' && statuses.includes(destGroupKey as Status)) {
             updateNode(dragId, { status: destGroupKey as Status });
-          } else if (groupBy === 'label' && labels.includes(destGroupKey as Label)) {
+          } else if (groupBy === 'label' && getAllProjectLabels(currentProject?.customLabels, lang, true).some((l) => l.id === destGroupKey)) {
             updateNode(dragId, { label: destGroupKey as Label });
           } else if (groupBy === 'docType' && meta.isProseDoc && !destGroupKey.startsWith('file:') && destGroupKey in docTypeLabels) {
             updateNode(dragId, { docType: destGroupKey as DocType });
@@ -326,9 +322,11 @@ export function DatabaseView() {
       onChange={(e) => updateNode(d.id, { status: e.target.value as Status })}
       className="bg-transparent border-none outline-none cursor-pointer"
     >
-      {statuses.map((s) => <option key={s} value={s}>{statusMeta[s].label}</option>)}
+      {statuses.map((s) => <option key={s} value={s}>{t(lang, statusMeta[s].label)}</option>)}
     </select>
   );
+
+  const allLabels = getAllProjectLabels(currentProject?.customLabels, lang, true);
 
   const labelSelect = (d: Node) => (
     <select
@@ -336,7 +334,7 @@ export function DatabaseView() {
       onChange={(e) => updateNode(d.id, { label: e.target.value as Label })}
       className="bg-transparent border-none outline-none cursor-pointer"
     >
-      {labels.map((l) => <option key={l} value={l}>{l === 'none' ? '—' : t(lang, labelNames[l])}</option>)}
+      {allLabels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
     </select>
   );
 
@@ -477,13 +475,14 @@ export function DatabaseView() {
         <button onClick={() => setFilter('All')} className={`px-2 py-1 rounded text-xs ${filter === 'All' ? 'bg-accent/10 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}>{t(lang, 'Все')}</button>
         {statuses.map((s) => (
           <button key={s} onClick={() => setFilter(s)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${filter === s ? 'bg-accent/10 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}>
-            <span className={`w-2 h-2 rounded-full ${statusMeta[s].color}`} />{statusMeta[s].label}
+            <span className={`w-2 h-2 rounded-full ${statusMeta[s].color}`} />{t(lang, statusMeta[s].label)}
           </button>
         ))}
         <select value={labelFilter} onChange={(e) => setLabelFilter(e.target.value as Label | 'All')} className="input text-xs w-auto">
           <option value="All">{t(lang, 'Любая метка')}</option>
-          {labels.map((l) => <option key={l} value={l}>{t(lang, labelNames[l])}</option>)}
+          {allLabels.map((l) => <option key={l.id} value={l.id}>{l.id === 'none' ? t(lang, 'Без метки') : l.name}</option>)}
         </select>
+        <CustomLabelManager onCreated={(created) => setLabelFilter(created.id)} />
         <div className="flex-1" />
         <button
           onClick={() => {
@@ -871,7 +870,7 @@ export function DatabaseView() {
                                 if (shouldSuppressClick()) return;
                                 openDoc(e.node);
                               }}
-                              className={`relative card p-3 cursor-grab active:cursor-grabbing select-none flex flex-col items-stretch justify-start gap-2 hover:shadow-md transition-all ${
+                              className={`relative card p-3 cursor-grab active:cursor-grabbing select-none flex flex-col items-stretch justify-start gap-2 hover:shadow-md transition-[box-shadow,border-color,opacity] ${
                                 isDragged
                                   ? 'opacity-30 scale-[0.98] border-dashed border-accent/60 dark:border-dark-accent/60'
                                   : ''
@@ -900,7 +899,12 @@ export function DatabaseView() {
                               <div className="flex items-center gap-2 text-[11px] text-ink-secondary dark:text-dark-text-secondary">
                                 <span className="px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated">{docTypeDisplayLabel(e.node, lang)}</span>
                                 <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${statusMeta[e.node.status].color}`} />{t(lang, statusMeta[e.node.status].label)}</span>
-                                <span className="flex items-center gap-1"><span className={`w-2 h-2 rounded-full ${labelColor[e.node.label]}`} /></span>
+                                <span className="flex items-center gap-1" title={resolveLabel(e.node.label, currentProject.customLabels, lang).name}>
+                                  <span
+                                    className={`w-2 h-2 rounded-full ${labelColor[e.node.label] ?? ''}`}
+                                    style={!labelColor[e.node.label] ? { backgroundColor: getLabelColorHex(e.node.label, currentProject.customLabels) ?? '#71717a' } : undefined}
+                                  />
+                                </span>
                               </div>
                               {tagChips(e.node)}
                               {e.path.length > 0 && <div className="text-[10px] text-ink-tertiary truncate">{e.path.join(' / ')}</div>}

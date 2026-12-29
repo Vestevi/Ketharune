@@ -14,6 +14,7 @@ import { CrystalTabRail } from '../CrystalTabRail';
 import type { Node } from '../../types';
 import { buildGraph, localGraph, localDepths, neighbors, detectCommunities, shortestPath, analyze, computeLayout, computeLayoutWithMeta, computeGraphStructure, degreeStats, betweennessAdaptive, harmonicCloseness, commonNeighbors, normalizeTitle, diagnose } from '../../utils/graph';
 import type { GNode, GEdge, GraphModel, LayoutKind, GraphLayoutMeta, NodeStructuralRole } from '../../utils/graph';
+import { getAllProjectLabels, getLabelColorHex } from '../../utils/customLabels';
 import { stepForceSimulation } from '../../utils/quadtree';
 import { SpatialHashGrid } from '../../utils/graphSpatial';
 import { createGraphPhysicsWorker, createNativeRustGraphPhysics } from '../../utils/graphWorker';
@@ -166,6 +167,11 @@ const TYPE_COLORS: Record<string, string> = {
   stage: '#b45309', comic: '#db2777', game: '#059669', podcast: '#0891b2',
   essay: '#ca8a04', letter: '#4f46e5', markdown: '#64748b',
 };
+const TYPE_LABELS: Record<string, string> = {
+  prose: 'Проза', poem: 'Поэзия', prosePoem: 'Стихи в прозе', screenplay: 'Сценарий',
+  stage: 'Пьеса', comic: 'Комикс', game: 'Игра', podcast: 'Подкаст',
+  essay: 'Эссе', letter: 'Письмо', markdown: 'Markdown',
+};
 
 function hashColor(s: string): string {
   let h = 0;
@@ -232,15 +238,7 @@ function statusHex(s?: string): string {
 }
 
 function labelHex(l?: string): string {
-  switch (l) {
-    case 'red': return '#ef4444';
-    case 'orange': return '#f97316';
-    case 'gold': return '#eab308';
-    case 'green': return '#22c55e';
-    case 'blue': return '#3b82f6';
-    case 'violet': return '#a855f7';
-    default: return '#94a3b8';
-  }
+  return getLabelColorHex(l, useStore.getState().currentProject?.customLabels) ?? '#94a3b8';
 }
 
 function radiusOf(n: GNode, sizeByDegree: boolean): number {
@@ -421,8 +419,9 @@ export function GraphView() {
       includeGhosts: true,
       includeFolders: graphLinkMode === 'full',
       includeNesting: graphLinkMode === 'full',
+      cardLinks: currentProject?.cardLinks,
     }),
-    [currentProject?.binder, graphLinkMode],
+    [currentProject?.binder, currentProject?.cardLinks, graphLinkMode],
   );
 
   // Lazy heavy graph analytics: only compute when required for display/layout/settings!
@@ -1555,15 +1554,19 @@ export function GraphView() {
   const legend = useMemo(() => {
     const items: Array<{ label: string; color: string }> = [];
     if (filters.colorBy === 'folder') for (const f of allFolders) items.push({ label: f, color: hashColor(f) });
-    else if (filters.colorBy === 'status') for (const k of Object.keys(statusMeta)) items.push({ label: statusMeta[k].label, color: statusHex(k) });
-    else if (filters.colorBy === 'type') for (const t of allTypes) items.push({ label: t, color: TYPE_COLORS[t] || '#64748b' });
-    else if (filters.colorBy === 'label') for (const l of ['red', 'orange', 'gold', 'green', 'blue', 'violet']) items.push({ label: l, color: labelHex(l) });
+    else if (filters.colorBy === 'status') for (const k of Object.keys(statusMeta)) items.push({ label: t(lang, statusMeta[k].label), color: statusHex(k) });
+    else if (filters.colorBy === 'type') for (const dt of allTypes) items.push({ label: t(lang, TYPE_LABELS[dt] ?? dt), color: TYPE_COLORS[dt] || '#64748b' });
+    else if (filters.colorBy === 'label') {
+      for (const lbl of getAllProjectLabels(currentProject?.customLabels, lang, false)) {
+        items.push({ label: lbl.name, color: lbl.color });
+      }
+    }
     else if (filters.colorBy === 'community') {
       const count = new Set(communities.values()).size;
       for (let i = 0; i < count; i++) items.push({ label: t(lang, 'Кластер {n}', { n: i + 1 }), color: PALETTE[i % PALETTE.length] });
     }
     return items;
-  }, [filters.colorBy, allFolders, allTypes, communities, lang]);
+  }, [filters.colorBy, allFolders, allTypes, communities, lang, currentProject?.customLabels]);
 
   // Lazy search index: only tokenize project documents when user actually types a graph search query!
   const searchIdxRef = useRef<SearchIndex | null>(null);
@@ -5383,7 +5386,7 @@ export function GraphView() {
             <div>
               <div className="font-medium mb-1">{t(lang, 'Типы')}</div>
               <div className="flex flex-wrap gap-1">
-                {allTypes.map((t) => <button key={t} onClick={() => toggleArr('types', t)} className={`px-1.5 py-0.5 rounded ${filters.types.includes(t) ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}>{t}</button>)}
+                {allTypes.map((dt) => <button key={dt} onClick={() => toggleArr('types', dt)} className={`px-1.5 py-0.5 rounded ${filters.types.includes(dt) ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}>{t(lang, TYPE_LABELS[dt] ?? dt)}</button>)}
               </div>
             </div>
           )}
@@ -5391,7 +5394,7 @@ export function GraphView() {
           <div>
             <div className="font-medium mb-1">{t(lang, 'Статусы')}</div>
             <div className="flex flex-wrap gap-1">
-              {Object.entries(statusMeta).map(([k, v]) => <button key={k} onClick={() => toggleArr('statuses', k)} className={`px-1.5 py-0.5 rounded flex items-center gap-1 ${filters.statuses.includes(k) ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}><span className={`w-2 h-2 rounded-full ${v.color}`} />{v.label}</button>)}
+              {Object.entries(statusMeta).map(([k, v]) => <button key={k} onClick={() => toggleArr('statuses', k)} className={`px-1.5 py-0.5 rounded flex items-center gap-1 ${filters.statuses.includes(k) ? 'bg-accent/15 text-accent dark:text-dark-accent' : 'bg-paper-elevated dark:bg-dark-elevated'}`}><span className={`w-2 h-2 rounded-full ${v.color}`} />{t(lang, v.label)}</button>)}
             </div>
           </div>
 

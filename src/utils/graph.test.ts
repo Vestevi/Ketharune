@@ -372,3 +372,25 @@ test('buildGraph connects same-stem .canvas to .md file cleanly without self-loo
   assert.ok(edges.includes('ky_cv->ky_md'), 'canvas links to same-stem markdown file');
   assert.ok(!edges.includes('ky_cv->ky_cv'), 'canvas must not self-loop');
 });
+
+test('buildGraph reflects explicit 1:N Corkboard cardLinks as real graph edges', () => {
+  const binder = [
+    { id: 'c1', title: 'Главная карточка', fileExt: 'md', kind: 'document', content: '', tags: [], children: [] },
+    { id: 'c2', title: 'Сцена А', fileExt: 'md', kind: 'document', content: '', tags: [], children: [] },
+    { id: 'c3', title: 'Сцена Б', fileExt: 'md', kind: 'document', content: '', tags: [], children: [] },
+  ] as any;
+  const g = buildGraph(binder, {
+    includeTags: false,
+    includeGhosts: false,
+    includeFolders: false,
+    includeNesting: false,
+    cardLinks: [
+      { id: 'l1', sourceId: 'c1', targetId: 'c2', label: 'ведёт к', kind: 'oneToMany' },
+      { id: 'l2', sourceId: 'c1', targetId: 'c3', label: 'ведёт к', kind: 'oneToMany' },
+    ],
+  });
+  const edges = g.edges.map((e) => `${e.source}->${e.target}`);
+  assert.ok(edges.includes('c1->c2'));
+  assert.ok(edges.includes('c1->c3'));
+  assert.equal(g.byId.get('c1')?.degree, 2);
+});

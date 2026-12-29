@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
-import type { Project, Node, ProjectSummary, ViewMode, AiConnectionStatus } from '../types';
+import type { Project, Node, ProjectSummary, ViewMode, AiConnectionStatus, CustomLabel, CardLink, CardLinkKind } from '../types';
 import {
   aiLocalStatus, aiTestConnection, buildConfig, canAutoConnectOllama,
   isOllamaUrl, pickBestOllamaModel,
@@ -12,14 +12,15 @@ import {
   type CrystalGlassTint, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
-import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr } from '../utils/nodes';
+import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr, flattenDocuments, uid } from '../utils/nodes';
+import { sanitizeHexColor } from '../utils/customLabels';
 import { arrayBufferToBase64, classifyExtension, extractExtFromFileName, isTextCodeExtension } from '../utils/fileTypes';
 import { LANGUAGES, t, trBackend, type Language } from '../i18n';
 import { showAlert } from '../utils/dialog';
 import { localizeTemplate } from '../templateLocalize';
 import { createTutorialDemoProject } from '../utils/tutorialDemo';
 import { waitForPendingArtboardFlushes } from '../utils/artboardEngine';
-import { appConfig, appEventBus, documentTreeManager } from '../core';
+import { appConfig, appEventBus, documentTreeManager, rustBridge, RustComputeBridge } from '../core';
 
 export interface AiConnectionState {
   status: AiConnectionStatus;
@@ -540,6 +541,12 @@ interface AppState extends Persisted {
   splitNodeAtOffset: (nodeId: string, offset: number, newTitle?: string) => Node | null;
   openOrCreateDailyNote: () => Node | null;
   updateProject: (updates: Partial<Project>) => void;
+  addCustomLabel: (name: string, color: string) => CustomLabel | null;
+  updateCustomLabel: (id: string, updates: { name?: string; color?: string }) => void;
+  deleteCustomLabel: (id: string) => void;
+  addCardLink: (sourceId: string, targetId: string, label?: string, kind?: CardLinkKind) => CardLink | null;
+  updateCardLink: (linkId: string, updates: { label?: string; kind?: CardLinkKind; sourceId?: string; targetId?: string }) => void;
+  removeCardLink: (linkId: string) => void;
   addChild: (parentId: string | null, node: Node) => void;
   addChildren: (nodes: Node[]) => void;
   moveNode: (dragId: string, targetId: string, placement?: 'before' | 'after') => void;
@@ -979,6 +986,11 @@ export const useStore = create<AppState>((set, get) => {
           lastSavedAt: now,
         };
       });
+      // Warm incremental hardware-CRC32C Rust Project Index in the background
+      if (rustBridge.isAvailable()) {
+        const idxDocs = RustComputeBridge.serializeDocsForIndex(flattenDocuments(loaded.binder));
+        void rustBridge.syncProjectIndex(loaded.id, idxDocs);
+      }
     } catch (error) {
       console.error('Failed to load project:', error);
     }
@@ -1008,6 +1020,11 @@ export const useStore = create<AppState>((set, get) => {
           const project: Project = { ...currentProject, binder: sanitizeNodes(currentProject.binder) };
           const saved = await invoke<{ created: string; modified: string }>('save_project_fast', { project })
             .catch(() => invoke<Project>('save_project', { project }));
+          // Keep incremental hardware-CRC32C Rust Project Index synchronized on save (reuses unchanged docs in O(1))
+          if (rustBridge.isAvailable()) {
+            const idxDocs = RustComputeBridge.serializeDocsForIndex(flattenDocuments(project.binder));
+            void rustBridge.syncProjectIndex(project.id, idxDocs);
+          }
           const savedWords = projectWordCount(project.binder);
           set((s) => {
             const summaryEntry: ProjectSummary = {
@@ -1566,12 +1583,21 @@ export const useStore = create<AppState>((set, get) => {
       const pins = s.currentProject.pins || [];
       const nextPins = pins.filter((pid) => pid !== nodeId && !containsId(removed.children, pid));
       const nextTabs = s.openTabIds.filter((tid) => tid !== nodeId && !containsId(removed.children, tid));
+      const prevCardLinks = s.currentProject.cardLinks || [];
+      const nextCardLinks = prevCardLinks.filter(
+        (lnk) =>
+          lnk.sourceId !== nodeId &&
+          lnk.targetId !== nodeId &&
+          !containsId(removed.children, lnk.sourceId) &&
+          !containsId(removed.children, lnk.targetId),
+      );
       return {
         currentProject: {
           ...s.currentProject,
           binder: nextBinder,
           trash: [...s.currentProject.trash, removed],
           pins: nextPins,
+          cardLinks: nextCardLinks,
         },
         currentNode: curWasDeleted ? firstDocument(nextBinder) : cur,
         openTabIds: nextTabs,
@@ -2093,6 +2119,145 @@ export const useStore = create<AppState>((set, get) => {
         currentProject: next,
         currentNode: nextNode,
         ...(updates.binder ? { binderStructureVersion: s.binderStructureVersion + 1 } : {}),
+        ...markDirty(s),
+      };
+    });
+  },
+
+  addCustomLabel: (name: string, color: string) => {
+    const trimmed = name.trim().slice(0, 48);
+    if (!trimmed) return null;
+    const proj = get().currentProject;
+    if (!proj) return null;
+    const created: CustomLabel = {
+      id: uid('lbl'),
+      name: trimmed,
+      color: sanitizeHexColor(color),
+    };
+    set((s) => {
+      if (!s.currentProject) return s;
+      const existing = s.currentProject.customLabels || [];
+      return {
+        currentProject: {
+          ...s.currentProject,
+          customLabels: [...existing, created],
+        },
+        ...markDirty(s),
+      };
+    });
+    return created;
+  },
+
+  updateCustomLabel: (id: string, updates: { name?: string; color?: string }) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const existing = s.currentProject.customLabels || [];
+      const next = existing.map((lbl) => {
+        if (lbl.id !== id) return lbl;
+        const nextName = updates.name !== undefined ? updates.name.trim().slice(0, 48) || lbl.name : lbl.name;
+        const nextColor = updates.color !== undefined ? sanitizeHexColor(updates.color, lbl.color) : lbl.color;
+        return { ...lbl, name: nextName, color: nextColor };
+      });
+      return {
+        currentProject: { ...s.currentProject, customLabels: next },
+        ...markDirty(s),
+      };
+    });
+  },
+
+  deleteCustomLabel: (id: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const nextLabels = (s.currentProject.customLabels || []).filter((lbl) => lbl.id !== id);
+      const resetTree = (nodes: Node[]): Node[] =>
+        nodes.map((n) => {
+          const nextCh = n.children.length > 0 ? resetTree(n.children) : n.children;
+          if (n.label === id || nextCh !== n.children) {
+            return { ...n, label: n.label === id ? 'none' : n.label, children: nextCh };
+          }
+          return n;
+        });
+      const nextBinder = resetTree(s.currentProject.binder);
+      const nextCur =
+        s.currentNode && s.currentNode.label === id
+          ? { ...s.currentNode, label: 'none' as const }
+          : s.currentNode;
+      return {
+        currentProject: {
+          ...s.currentProject,
+          customLabels: nextLabels,
+          binder: nextBinder,
+        },
+        currentNode: nextCur,
+        ...markDirty(s),
+      };
+    });
+  },
+
+  addCardLink: (sourceId: string, targetId: string, label = '', kind: CardLinkKind = 'oneToMany') => {
+    if (!sourceId || !targetId || sourceId === targetId) return null;
+    const proj = get().currentProject;
+    if (!proj) return null;
+    const existing = proj.cardLinks || [];
+    const dup = existing.find((l) => l.sourceId === sourceId && l.targetId === targetId);
+    if (dup) {
+      if (dup.kind !== kind || (label.trim() && dup.label !== label.trim())) {
+        get().updateCardLink(dup.id, { kind, ...(label.trim() ? { label: label.trim() } : {}) });
+      }
+      return dup;
+    }
+    const created: CardLink = {
+      id: uid('clnk'),
+      sourceId,
+      targetId,
+      label: label.trim().slice(0, 64),
+      kind,
+    };
+    set((s) => {
+      if (!s.currentProject) return s;
+      const curLinks = s.currentProject.cardLinks || [];
+      if (curLinks.some((l) => l.sourceId === sourceId && l.targetId === targetId)) return s;
+      return {
+        currentProject: {
+          ...s.currentProject,
+          cardLinks: [...curLinks, created],
+        },
+        ...markDirty(s),
+      };
+    });
+    return created;
+  },
+
+  updateCardLink: (linkId: string, updates: { label?: string; kind?: CardLinkKind; sourceId?: string; targetId?: string }) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const curLinks = s.currentProject.cardLinks || [];
+      const next = curLinks.map((l) => {
+        if (l.id !== linkId) return l;
+        return {
+          ...l,
+          ...(updates.label !== undefined ? { label: updates.label.trim().slice(0, 64) } : {}),
+          ...(updates.kind !== undefined ? { kind: updates.kind } : {}),
+          ...(updates.sourceId !== undefined ? { sourceId: updates.sourceId } : {}),
+          ...(updates.targetId !== undefined ? { targetId: updates.targetId } : {}),
+        };
+      });
+      return {
+        currentProject: { ...s.currentProject, cardLinks: next },
+        ...markDirty(s),
+      };
+    });
+  },
+
+  removeCardLink: (linkId: string) => {
+    set((s) => {
+      if (!s.currentProject) return s;
+      const curLinks = s.currentProject.cardLinks || [];
+      return {
+        currentProject: {
+          ...s.currentProject,
+          cardLinks: curLinks.filter((l) => l.id !== linkId),
+        },
         ...markDirty(s),
       };
     });

@@ -16,7 +16,8 @@ import {
   type SmartCollection,
 } from '../utils/customProperties';
 import type { Label, Node, Status } from '../types';
-import { nodeOwnWordCount, labelColor, projectWordCount, safeDocType, safeStatus, displayTitle, markDefaultTitle, uid, flattenDocuments } from '../utils/nodes';
+import { nodeOwnWordCount, labelColor, projectWordCount, safeDocType, safeStatus, statusMeta, displayTitle, markDefaultTitle, uid, flattenDocuments } from '../utils/nodes';
+import { getAllProjectLabels, getLabelColorHex, resolveLabel } from '../utils/customLabels';
 import {
   ARCHIVE_EXTS,
   SPREADSHEET_EXTS,
@@ -142,6 +143,10 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
   const [customCollections, setCustomCollections] = useState<SmartCollection[]>(() =>
     loadSmartCollections(useStore.getState().currentProject?.id),
   );
+  useEffect(() => {
+    setCustomCollections(loadSmartCollections(currentProject?.id));
+    setActiveCollectionId('all');
+  }, [currentProject?.id]);
   const deferredQuery = useDeferredValue(query);
   const [dragId, setDragId] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
@@ -615,8 +620,23 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           </span>
         )}
 
-        {!isFolder && <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`} title={node.status} />}
-        {node.label !== 'none' && <div className={`w-2 h-2 rounded-full shrink-0 ${labelColor[node.label]}`} />}
+        {!isFolder && (
+          <div
+            className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`}
+            title={t(lang, statusMeta[node.status]?.label ?? node.status)}
+          />
+        )}
+        {node.label !== 'none' && (() => {
+          const customHex = getLabelColorHex(node.label, currentProject?.customLabels);
+          const lblInfo = resolveLabel(node.label, currentProject?.customLabels, lang);
+          return (
+            <div
+              className={`w-2 h-2 rounded-full shrink-0 ${labelColor[node.label] ?? ''}`}
+              style={!labelColor[node.label] && customHex ? { backgroundColor: customHex } : undefined}
+              title={lblInfo.name}
+            />
+          );
+        })()}
         {wc > 0 && <span className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary tabular-nums">{wc}</span>}
 
         <button
@@ -919,13 +939,9 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                 className="input text-[11px] py-0.5 px-1.5 w-auto"
               >
                 <option value="">{t(lang, 'Метка...')}</option>
-                <option value="none">{t(lang, 'Нет')}</option>
-                <option value="red">{t(lang, 'Красный')}</option>
-                <option value="orange">{t(lang, 'Оранжевый')}</option>
-                <option value="gold">{t(lang, 'Золотой')}</option>
-                <option value="green">{t(lang, 'Зелёный')}</option>
-                <option value="blue">{t(lang, 'Синий')}</option>
-                <option value="violet">{t(lang, 'Фиолетовый')}</option>
+                {getAllProjectLabels(currentProject?.customLabels, lang, true).map((lbl) => (
+                  <option key={lbl.id} value={lbl.id}>{lbl.name}</option>
+                ))}
               </select>
               {selectedIds.size >= 2 && (
                 <button
@@ -976,7 +992,10 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                 id: 'binder-create-any',
                 label: t(lang, 'Создать файл любого формата...'),
                 icon: Plus,
-                onSelect: () => setShowCreateFileModal(true),
+                onSelect: () => {
+                  setCreateFileInitialMode('file');
+                  setShowCreateFileModal(true);
+                },
               },
               { type: 'separator' },
               { id: 'binder-import', label: t(lang, 'Импортировать файлы...'), icon: Upload, onSelect: () => { void handleImportFiles(); } },

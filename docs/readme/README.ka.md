@@ -8,9 +8,9 @@ Ketharune არის ადგილობრივი პირველი �
 
 ყველა პროექტი, პარამეტრი და აუდიო ფაილი მკაცრად რჩება თქვენს კომპიუტერში ან ტელეფონში. არც ღრუბელი, არც გამოწერები და არც ტელემეტრია.
 
-ვერსია: **v0.3.0** | ლიცენზია: **GPL-3.0** | ავტორი: **Vestevi**
+ვერსია: **v0.3.5** | ლიცენზია: **GPL-3.0** | ავტორი: **Vestevi**
 
-## სიახლეები v0.3.0-ში
+## სიახლეები v0.3.5-ში
 
 - **ბარათების კავშირების ქსელები და სტუდია „კავშირების სქემა“ (`1:N`, `1:1`, `N:1`, `N:M`)** — დააკავშირეთ ბარათები ყველა ტიპის კავშირით და ტრანზიტული ჯაჭვების ავტომატური გაერთიანებით ერთიან ქსელში; სუფთა ორთოგონალური ხაზები მიტანისას, მაგნიტური პორტები და ვექტორული ზუმის მქონე მე-4 რეჟიმი.
 - **ინტერაქტიული SQLite ER-დიაგრამა და ვიზუალური გარე გასაღებები** — თავისუფლად განალაგეთ ცხრილები მასშტაბირებად ER ტილოზე (`Ctrl+გორგოლაჭი`, მორგება, თითოეული ბაზისთვის შენახვა) და სვეტიდან გადათრევით შექმენით რეალური `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Ketharune არის ადგილობრივი პირველი �
 
 ## ინსტალაცია
 
-წინასწარ აშენებული `v0.3.0` ბინარები გამოქვეყნებულია [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). მთლიანობის შემოწმების ჯამები არის [SHA256SUMS.txt](../../SHA256SUMS.txt).
+წინასწარ აშენებული `v0.3.5` ბინარები გამოქვეყნებულია [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). მთლიანობის შემოწმების ჯამები არის [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | ვარიანტი | ფაილი | შენიშვნები |
 |---|---|---|
 | ინსტალერი (NSIS) | `Ketharune-setup.exe` | ენის შერჩევა და არსებული ვერსიის ამოცნობა |
-| ინსტალერი (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Windows Installer-ის სტანდარტული პაკეტი |
-| პორტატული | `Ketharune portable windows v0.3.0.zip` | არ არის საჭირო ინსტალაცია; `portable.txt` ინახავს მონაცემებს `KetharuneData` exe-ის გვერდით |
+| ინსტალერი (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Windows Installer-ის სტანდარტული პაკეტი |
+| პორტატული | `Ketharune portable windows v0.3.5.zip` | არ არის საჭირო ინსტალაცია; `portable.txt` ინახავს მონაცემებს `KetharuneData` exe-ის გვერდით |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune არის ადგილობრივი პირველი �
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, ხელმოწერილი გამოშვების APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (ყველაზე თანამედროვე მოწყობილობები)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 ტაბლეტები და ემულატორები)
-- `ketharune-0.3.0-universal.apk` (უნივერსალური APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (ყველაზე თანამედროვე მოწყობილობები)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 ტაბლეტები და ემულატორები)
+- `ketharune-0.3.5-universal.apk` (უნივერსალური APK)
 
 ## კლავიატურის მალსახმობები
 

@@ -12,6 +12,7 @@ import {
   type CrystalGlassTint, type ScrollbarStyle, type SidebarPosition,
   type UiBorderStyle, type UiDensity, type UiDesign, type UiRadius, type UiShadow,
 } from '../utils/theme';
+import type { CursorEffectType } from '../utils/cursorLibrary';
 import { safeDocType, safeStatus, sanitizeNodes, projectWordCount, displayTitleStr, flattenDocuments, uid } from '../utils/nodes';
 import { sanitizeHexColor } from '../utils/customLabels';
 import { arrayBufferToBase64, classifyExtension, extractExtFromFileName, isTextCodeExtension } from '../utils/fileTypes';
@@ -125,6 +126,15 @@ interface Persisted {
   crystalGlassStrength: number;
   crystalGlassTint: CrystalGlassTint;
   cursorGlow: boolean;
+  cursorGlowIntensity: number;
+  cursorEffect: CursorEffectType;
+  cursorSkin: string;
+  customCursorDataUrl: string;
+  customCursorHotspotX: number;
+  customCursorHotspotY: number;
+  customCursorWidth: number;
+  customCursorHeight: number;
+  customCursorAnimated: boolean;
   sidebarPosition: SidebarPosition;
   showStatusBar: boolean;
   showBreadcrumbs: boolean;
@@ -281,6 +291,15 @@ const defaults: Persisted = {
   crystalGlassStrength: 0.72,
   crystalGlassTint: 'auto',
   cursorGlow: true,
+  cursorGlowIntensity: 28,
+  cursorEffect: 'glow',
+  cursorSkin: 'system',
+  customCursorDataUrl: '',
+  customCursorHotspotX: 0,
+  customCursorHotspotY: 0,
+  customCursorWidth: 32,
+  customCursorHeight: 32,
+  customCursorAnimated: false,
   sidebarPosition: 'left',
   showStatusBar: true,
   showBreadcrumbs: true,
@@ -401,6 +420,15 @@ function loadPersisted(): Persisted {
     merged.crystalGlassStrength = appearance.crystalGlassStrength ?? 0.72;
     merged.crystalGlassTint = appearance.crystalGlassTint || 'auto';
     merged.cursorGlow = appearance.cursorGlow !== false;
+    merged.cursorGlowIntensity = appearance.cursorGlowIntensity ?? (merged.cursorGlow ? 28 : 0);
+    merged.cursorEffect = appearance.cursorEffect || (merged.cursorGlowIntensity > 0 ? 'glow' : 'none');
+    merged.cursorSkin = appearance.cursorSkin || 'system';
+    merged.customCursorDataUrl = appearance.customCursorDataUrl || '';
+    merged.customCursorHotspotX = appearance.customCursorHotspotX ?? 0;
+    merged.customCursorHotspotY = appearance.customCursorHotspotY ?? 0;
+    merged.customCursorWidth = appearance.customCursorWidth ?? 32;
+    merged.customCursorHeight = appearance.customCursorHeight ?? 32;
+    merged.customCursorAnimated = Boolean(appearance.customCursorAnimated && merged.customCursorDataUrl);
     merged.customCss = appearance.customCss || '';
     if (merged.sidebarPosition !== 'left' && merged.sidebarPosition !== 'right') merged.sidebarPosition = 'left';
     if (!['compact', 'comfortable', 'spacious'].includes(merged.density)) merged.density = 'comfortable';
@@ -611,6 +639,9 @@ export const useStore = create<AppState>((set, get) => {
       editorTextAlign: s.editorTextAlign, editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed, contrastBoost: s.contrastBoost,
       crystalGlass: s.crystalGlass, crystalGlassStrength: s.crystalGlassStrength, crystalGlassTint: s.crystalGlassTint, cursorGlow: s.cursorGlow,
+      cursorGlowIntensity: s.cursorGlowIntensity, cursorEffect: s.cursorEffect, cursorSkin: s.cursorSkin,
+      customCursorDataUrl: s.customCursorDataUrl, customCursorHotspotX: s.customCursorHotspotX, customCursorHotspotY: s.customCursorHotspotY,
+      customCursorWidth: s.customCursorWidth, customCursorHeight: s.customCursorHeight, customCursorAnimated: s.customCursorAnimated,
       sidebarPosition: s.sidebarPosition,
       showStatusBar: s.showStatusBar, showBreadcrumbs: s.showBreadcrumbs,
       showQuickActions: s.showQuickActions, showWordGoalInBar: s.showWordGoalInBar,
@@ -680,6 +711,19 @@ export const useStore = create<AppState>((set, get) => {
       editorPaddingX: s.editorPaddingX,
       animationSpeed: s.animationSpeed,
       contrastBoost: s.contrastBoost,
+      crystalGlass: s.crystalGlass,
+      crystalGlassStrength: s.crystalGlassStrength,
+      crystalGlassTint: s.crystalGlassTint,
+      cursorGlow: s.cursorGlow,
+      cursorGlowIntensity: s.cursorGlowIntensity,
+      cursorEffect: s.cursorEffect,
+      cursorSkin: s.cursorSkin,
+      customCursorDataUrl: s.customCursorDataUrl,
+      customCursorHotspotX: s.customCursorHotspotX,
+      customCursorHotspotY: s.customCursorHotspotY,
+      customCursorWidth: s.customCursorWidth,
+      customCursorHeight: s.customCursorHeight,
+      customCursorAnimated: s.customCursorAnimated,
       customCss: s.customCss,
     });
   };

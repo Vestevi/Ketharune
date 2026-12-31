@@ -8,9 +8,9 @@ Ketharune هي أول مساحة عمل محلية لسطح المكتب وال�
 
 تظل جميع المشاريع والإعدادات والملفات الصوتية محفوظة بشكل صارم على جهاز الكمبيوتر أو الهاتف الخاص بك. لا توجد سحابة ولا اشتراكات ولا قياس عن بعد.
 
-الإصدار: **v0.3.0** | الترخيص: **GPL-3.0** | المؤلف: **Vestevi**
+الإصدار: **v0.3.5** | الترخيص: **GPL-3.0** | المؤلف: **Vestevi**
 
-## الجديد في الإصدار v0.3.0
+## الجديد في الإصدار v0.3.5
 
 - **شبكات علاقات البطاقات واستوديو «مخطط الروابط» (`1:N`, `1:1`, `N:1`, `N:M`)** — اربط البطاقات مع دعم جميع أنواع العلاقات وتوحيد تلقائي للشبكات المتعدية، وخطوط متعامدة نظيفة تظهر عند التمرير، ومنافذ مغناطيسية، وعرض رابع مخصص مع تكبير متجهي وتنسيق تلقائي.
 - **مخطط ER تفاعلي لقواعد SQLite ومفاتيح أجنبية بصرية** — رتّب الجداول بحرية مع تكبير سلس (`Ctrl+العجلة`، ملاءمة، حفظ لكل قاعدة بيانات) واسحب من أي عمود لإنشاء قيود `FOREIGN KEY` حقيقية (`1:N` و`1:1` مع `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Ketharune هي أول مساحة عمل محلية لسطح المكتب وال�
 
 ## تثبيت
 
-يتم نشر الثنائيات `v0.3.0` المعدة مسبقًا على [إصدارات GitHub](https://github.com/Vestevi/Ketharune/releases). المجموع الاختباري للنزاهة موجود في [SHA256SUMS.txt](../../SHA256SUMS.txt).
+يتم نشر الثنائيات `v0.3.5` المعدة مسبقًا على [إصدارات GitHub](https://github.com/Vestevi/Ketharune/releases). المجموع الاختباري للنزاهة موجود في [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### ويندوز (10/11، x64)
 
 | خيار | ملف | ملحوظات |
 |---|---|---|
 | المثبت (NSIS) | `Ketharune-setup.exe` | اختيار اللغة واكتشاف الإصدار الموجود |
-| المثبت (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | حزمة Windows Installer القياسية |
-| محمول | `Ketharune portable windows v0.3.0.zip` | لا يلزم التثبيت؛ `portable.txt` يقوم بتخزين البيانات في `KetharuneData` بجوار ملف exe |
+| المثبت (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | حزمة Windows Installer القياسية |
+| محمول | `Ketharune portable windows v0.3.5.zip` | لا يلزم التثبيت؛ `portable.txt` يقوم بتخزين البيانات في `KetharuneData` بجوار ملف exe |
 
 ### لينكس (x64)
 
@@ -75,21 +75,21 @@ Ketharune هي أول مساحة عمل محلية لسطح المكتب وال�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+، ملفات APK للإصدار الموقع)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (معظم الأجهزة الحديثة)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (أجهزة لوحية ومحاكيات x86)
-- `ketharune-0.3.0-universal.apk` (ملف APK عالمي)
+- `ketharune-0.3.5-arm64-v8a.apk` (معظم الأجهزة الحديثة)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (أجهزة لوحية ومحاكيات x86)
+- `ketharune-0.3.5-universal.apk` (ملف APK عالمي)
 
 ## اختصارات لوحة المفاتيح
 

@@ -8,9 +8,9 @@ Ketharune este un spațiu de lucru desktop și mobil pentru scriitori, scenariș
 
 Toate proiectele, setările și fișierele audio rămân strict pe computer sau pe telefon. Fără cloud, fără abonamente și fără telemetrie.
 
-Versiune: **v0.3.0** | Licență: **GPL-3.0** | Autor: **Vestevi**
+Versiune: **v0.3.5** | Licență: **GPL-3.0** | Autor: **Vestevi**
 
-## Noutăți în v0.3.0
+## Noutăți în v0.3.5
 
 - **Rețele de relații între carduri și Studioul «Diagramă legături» (`1:N`, `1:1`, `N:1`, `N:M`)** — conectează cardurile din Tablou cu toate cardinalitățile și unificare automată a rețelelor tranzitive; linii ortogonale curate la trecerea cursorului, porturi magnetice și a 4-a vedere dedicată cu zoom vectorial și auto-aranjare.
 - **Diagramă ER SQLite interactivă și chei străine vizuale** — aranjează tabelele pe o pânză ER cu zoom (`Ctrl+Rotiță`, Încadrează, poziții salvate per bază de date) și trage de la un port de coloană pentru a crea constrângeri `FOREIGN KEY` reale (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Interfața, mesajele backend, șabloanele și Academia de Scriere sunt traduse �
 
 ## Instalare
 
-Binarele `v0.3.0` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Binarele `v0.3.5` preconstruite sunt publicate pe [Versiuni GitHub](https://github.com/Vestevi/Ketharune/releases). Sumele de verificare de integritate sunt în [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Opţiune | Fişier | Note |
 |---|---|---|
 | Instalator (NSIS) | `Ketharune-setup.exe` | Selectarea limbii și detectarea versiunii existente |
-| Instalator (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Pachetul standard Windows Installer |
-| Portabil | `Ketharune portable windows v0.3.0.zip` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
+| Instalator (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Pachetul standard Windows Installer |
+| Portabil | `Ketharune portable windows v0.3.5.zip` | Nu necesită instalare; `portable.txt` stochează date în `KetharuneData` lângă exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Pachetele sunt construite de [linux-build.yml](../../.github/workflows/linux-bui
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, versiuni APK-uri semnate)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (cele mai moderne dispozitive)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablete x86 și emulatori)
-- `ketharune-0.3.0-universal.apk` (APK universal)
+- `ketharune-0.3.5-arm64-v8a.apk` (cele mai moderne dispozitive)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (tablete x86 și emulatori)
+- `ketharune-0.3.5-universal.apk` (APK universal)
 
 ## Comenzi rapide de la tastatură
 

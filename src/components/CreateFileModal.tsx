@@ -392,7 +392,7 @@ export function CreateFileModal({ parentId, initialMode = 'file', onClose, onCre
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 mode === 'file'
                   ? 'bg-paper dark:bg-dark-bg text-ink dark:text-dark-text shadow-sm'
-                  : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink'
+                  : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-accent dark:text-dark-accent" />
@@ -404,7 +404,7 @@ export function CreateFileModal({ parentId, initialMode = 'file', onClose, onCre
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 mode === 'artboard'
                   ? 'bg-paper dark:bg-dark-bg text-ink dark:text-dark-text shadow-sm'
-                  : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink'
+                  : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
               }`}
             >
               <Palette className="w-3.5 h-3.5 text-amber-500" />

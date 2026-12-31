@@ -628,7 +628,8 @@ export function ErDiagramStudio({
           ref={svgRef}
           width={canvasDims.w}
           height={canvasDims.h}
-          style={{ zoom: erZoom }}
+          style={erZoom === 1 ? undefined : { zoom: erZoom }}
+          textRendering="geometricPrecision"
           className="block select-none"
         >
           {/* Subtle dot grid background */}
@@ -779,7 +780,7 @@ export function ErDiagramStudio({
             const fkSet = fkColSetByTable.get(tb.name);
 
             return (
-              <g key={tb.name} transform={`translate(${p.x}, ${p.y})`}>
+              <g key={tb.name} transform={`translate(${Math.round(p.x)}, ${Math.round(p.y)})`}>
                 {/* Card Body */}
                 <rect
                   width={CARD_W}

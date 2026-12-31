@@ -8,15 +8,14 @@
 
 Every manuscript, canvas, illustration, SQLite database, setting, and audio track stays strictly on your own device. No cloud lock-in, no subscriptions, no accounts, and zero telemetry.
 
-Version: **v0.3.0** | License: **GNU GPLv3** | Author: **Vestevi**
+Version: **v0.3.5** | License: **GNU GPLv3** | Author: **Vestevi**
 
-## What’s New in v0.3.0
+## What’s New in v0.3.5
 
-- **Card Relationship Networks & Link Diagram Studio (`1:N`, `1:1`, `N:1`, `N:M`)** — link cards in the Corkboard with full cardinality support and automatic transitive network unification (connecting `A → 5 cards` and `G → A` unifies all 7 cards into a single interactive network). Includes clutter-free hover-by-default orthogonal gutter lines, multi-hop network highlights, and a dedicated fourth Corkboard view (**Link Diagram**) with magnetic connector ports, drag-to-link, inline edge editing, auto-layout, and crisp vector zoom.
-- **Interactive SQLite ER-Diagram & Foreign Key Studio** — visually arrange tables on a zoomable ER canvas (`Ctrl+Wheel`, `+`/`-`/`Fit`, per-database saved layouts) and drag from any column port to another table to create real SQLite `FOREIGN KEY` constraints (`1:N` and `1:1`, `ON DELETE` / `ON UPDATE`) with crow’s-foot notation and zero hand-written `ALTER TABLE` scripts.
-- **Custom Project Labels Everywhere** — create unlimited custom colored labels with any name and hue and use them seamlessly across Inspector, Binder (including batch selection), Corkboard, Outline, Database, and the 2D/3D Knowledge Graph.
-- **Vector-Sharp Typography & Silky 120 FPS Infinite Canvas (`.canvas`)** — eliminated subpixel GPU layer blur across Corkboard, Database, Link Diagram, Mind Map, and `.canvas` via native vector CSS zoom and integer positioning. Upgraded Infinite Canvas with zero-reflow 120 FPS dragging, studio-style magnetic alignment guides, double-click background to spawn a note, custom renaming (`F2` / double-click / toolbar / right-click) for notes, files, and links, `Shift+2` zoom-to-selection, collapsible interactive minimap, smart group-aware auto-arrange, full Undo/Redo for text/group/URL edits, and crisp light/dark theme contrast.
-- **Rust + AVX2/SSE4.2 Engine, Export Integrity & Android Release Hardening** — eliminated redundant 64 MB pixel-buffer copies in 4K compositing & multi-core blur, fixed AVX2 transparent-pixel sharpen parity and `vzeroupper`, prevented raw artboard/canvas/binary JSON from leaking into manuscript exports (DOCX/PDF/EPUB/RTF/ODT/HTML/FDX), capped ZIP inspection reads against zip bombs, added Android loopback network-security config & modern Cyrillic PDF font fallbacks, fixed UI status translations and open-project indicators across all 5 designs, and expanded the Interactive Tutorial to **45 steps**.
+- **Cursor & Pointer Effects Studio** — fine-tune pointer glow intensity from **0% to 100%**, choose from **8 lightweight visual effects** (`None`, `Soft Glow`, `Smooth Ring`, `Focus Spotlight`, `Ink Comet`, `Inspiration Sparkles`, `Click Ripples`, `Dual Aura`), switch between **29 crisp legally-clean cursor designs** (Writer quills & pens, Crystal Glass, Gemstones, Crosshair, Cyber Neon, Pixel Retro, Ketharune Rune, and System), or upload your own custom PNG/SVG/WebP/GIF/ICO/CUR cursor with a guided 4-step walkthrough, interactive Hotspot picker, and strict dimension/size validation (`16×16` to `64×64 px`, max `512 KB`, automatically rejecting oversized images like `1920×1080`).
+- **Native Rust Compressed Dictionaries & 10,000-Node Compute** — moved all 25 UI locale bundles (`12.2 MB`) and the Russian Writing Academy base catalog (`1.32 MB`) out of the JS bundle into level-9 Rust `flate2` gzip storage (`i18n_store.rs` & `academy_store.rs`), slashing startup JS parsing and RAM usage; added native Rust structural graph layouts (`Radial`, `Hierarchical`, `Clustered` laying out 10,000 nodes in `2–17 ms`), transitive card-network solver, and high-speed 100k-word Markdown parser (`project_index.rs`).
+- **Database Studio Sharpness, Speed & Polish** — fixed disappearing dark-mode hover labels across all tabs and controls, eliminated nested GPU blur over dense data tables, debounced live search with race-free queries, windowed large SQL result grids, and added table search, row duplication, JSON export, rows-per-page selector, and `Tab`/`Shift+Tab` spreadsheet navigation.
+- **Precision Artboard Flood Fill, Single-Frame Player, Full-Width Binder Titles & Readability Guide** — fixed flood fill color/alpha tolerance in Rust & TS so dark chromatic strokes never bleed into adjacent black outlines, unified the Crystal Glass music player into a single clean frame with generous padding, expanded Binder file titles across the full sidebar width until hovered, localized all 8 Analytics Readability formulas with interactive `?` tooltips and a visual difficulty meter, and upgraded Windows NSIS/MSI/Linux installer registration for Control Panel Uninstall and Start Search indexing.
 
 ## Core Studio Workspace
 
@@ -55,15 +54,15 @@ Interface, backend diagnostics, templates, README documentation, and the full Wr
 
 ## Installation
 
-Prebuilt `v0.3.0` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Verify download integrity with [SHA256SUMS.txt](SHA256SUMS.txt).
+Prebuilt `v0.3.5` binaries are published on [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Verify download integrity with [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ### Windows (10 / 11, x64)
 
 | Option | File | Notes |
 |---|---|---|
-| Installer (NSIS) | `Ketharune-setup.exe` | Language picker and existing-install detection |
-| Installer (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standard Windows Installer package |
-| Portable | `Ketharune portable windows v0.3.0.zip` | No installation required; `portable.txt` stores data in `KetharuneData` next to the app |
+| Installer (NSIS) | `Ketharune-setup.exe` | Language picker, Control Panel Uninstall & Windows Start Search registration |
+| Installer (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Standard Windows Installer package |
+| Portable | `Ketharune portable windows v0.3.5.zip` | No installation required; `portable.txt` stores data in `KetharuneData` next to the app |
 
 ### Linux (x64)
 
@@ -71,21 +70,21 @@ Packages are built by [linux-build.yml](.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, signed release APKs)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (recommended for most modern phones & tablets)
-- `ketharune-0.3.0-armeabi-v7a.apk` (32-bit ARMv7 devices)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 tablets and emulators)
-- `ketharune-0.3.0-universal.apk` (universal all-ABI APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (recommended for most modern phones & tablets)
+- `ketharune-0.3.5-armeabi-v7a.apk` (32-bit ARMv7 devices)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 tablets and emulators)
+- `ketharune-0.3.5-universal.apk` (universal all-ABI APK)
 
 ## Keyboard Shortcuts
 

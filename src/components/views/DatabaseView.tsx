@@ -405,7 +405,7 @@ export function DatabaseView() {
             data-cg-item="true"
             data-cg-active={section === 'sql' ? 'true' : undefined}
             onClick={() => setSection('sql')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'sql' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'sql' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
           >
             <Database className="w-3.5 h-3.5" /> {t(lang, 'SQL База данных')}
           </button>
@@ -413,7 +413,7 @@ export function DatabaseView() {
             data-cg-item="true"
             data-cg-active={section === 'docs' ? 'true' : undefined}
             onClick={() => setSection('docs')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'docs' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors ${section === 'docs' ? 'text-accent dark:text-dark-accent font-semibold' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
           >
             <FileText className="w-3.5 h-3.5" /> {t(lang, 'Документы проекта')}
           </button>

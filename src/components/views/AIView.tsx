@@ -697,7 +697,7 @@ export function AIView() {
                 className={`text-[11px] px-1.5 py-0.5 rounded flex items-center gap-1 transition-colors ${
                   projectCtx.isCustomized || projectCtx.hasStrictRules
                     ? 'bg-accent/15 text-accent dark:text-dark-accent font-medium'
-                    : 'bg-paper-elevated dark:bg-dark-elevated text-ink-secondary hover:text-ink dark:text-dark-text-secondary'
+                    : 'bg-paper-elevated dark:bg-dark-elevated text-ink-secondary hover:text-ink dark:text-dark-text-secondary dark:hover:text-dark-text'
                 }`}
                 title={t(lang, 'Просмотреть и изменить контекст проекта для ИИ')}
               >
@@ -749,7 +749,7 @@ export function AIView() {
                         setCopiedMsgIdx(i);
                         setTimeout(() => setCopiedMsgIdx((cur) => (cur === i ? null : cur)), 1500);
                       }}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated flex items-center gap-0.5 text-ink-secondary hover:text-ink"
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-paper-elevated dark:bg-dark-elevated flex items-center gap-0.5 text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text"
                     >
                       {copiedMsgIdx === i ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                     </button>

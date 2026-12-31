@@ -26,6 +26,8 @@ import {
   Network,
   Bookmark,
   FileSpreadsheet,
+  Copy,
+  FileJson,
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 import { t } from '../../i18n';
@@ -152,7 +154,7 @@ function parseCsvRows(rawText: string): string[][] {
 }
 
 const COL_TYPES = ['INTEGER', 'TEXT', 'REAL', 'BOOLEAN', 'DATE', 'BLOB'] as const;
-const PAGE_SIZE = 100;
+const PAGE_SIZE_OPTIONS = [50, 100, 250, 500] as const;
 const HISTORY_KEY = 'ketharune.sqlHistory.v1';
 
 function loadSqlHistory(): string[] {
@@ -207,7 +209,11 @@ export function SqlDatabaseStudio() {
 
   // Data Grid state
   const [rowResult, setRowResult] = useState<TableRowsResult | null>(null);
+  const [loadingRows, setLoadingRows] = useState(false);
+  const [tableFilter, setTableFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [pageSize, setPageSize] = useState<number>(100);
   const [sortCol, setSortCol] = useState<string | null>(null);
   const [sortAsc, setSortAsc] = useState(true);
   const [page, setPage] = useState(0);
@@ -215,6 +221,8 @@ export function SqlDatabaseStudio() {
   const [editingCell, setEditingCell] = useState<{ rowIdx: number; colIdx: number; draft: string; isNull: boolean } | null>(null);
   const [addRowOpen, setAddRowOpen] = useState(false);
   const [newRowValues, setNewRowValues] = useState<Record<string, { value: string; isNull: boolean }>>({});
+  const [sqlVisibleLimits, setSqlVisibleLimits] = useState<Record<number, number>>({});
+  const rowsReqIdRef = useRef(0);
   const csvFileInputRef = useRef<HTMLInputElement>(null);
   const [savedQueries, setSavedQueries] = useState<Array<{ name: string; sql: string }>>(() => {
     try {
@@ -294,6 +302,19 @@ export function SqlDatabaseStudio() {
     [tables, selectedTable],
   );
 
+  const filteredTables = useMemo(() => {
+    const q = tableFilter.trim().toLowerCase();
+    if (!q) return tables;
+    return tables.filter((tb) => tb.name.toLowerCase().includes(q));
+  }, [tables, tableFilter]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
   const loadDatabases = useCallback(async (preferred?: string) => {
     if (!projectId) return;
     try {
@@ -330,26 +351,31 @@ export function SqlDatabaseStudio() {
       setRowResult(null);
       return;
     }
+    const reqId = ++rowsReqIdRef.current;
+    setLoadingRows(true);
     try {
       const res = await invoke<TableRowsResult>('db_query_rows', {
         projectId,
         dbName: activeDb,
         request: {
           table: selectedTable,
-          limit: PAGE_SIZE,
-          offset: page * PAGE_SIZE,
-          search,
+          limit: pageSize,
+          offset: page * pageSize,
+          search: debouncedSearch,
           sortCol,
           sortAsc,
         },
       });
+      if (reqId !== rowsReqIdRef.current) return;
       setRowResult(res);
       setSelectedRowids(new Set());
       setEditingCell(null);
     } catch (e) {
-      notify('err', String(e));
+      if (reqId === rowsReqIdRef.current) notify('err', String(e));
+    } finally {
+      if (reqId === rowsReqIdRef.current) setLoadingRows(false);
     }
-  }, [projectId, activeDb, selectedTable, page, search, sortCol, sortAsc, notify]);
+  }, [projectId, activeDb, selectedTable, page, pageSize, debouncedSearch, sortCol, sortAsc, notify]);
 
   useEffect(() => {
     setSelectedTable('');
@@ -363,6 +389,7 @@ export function SqlDatabaseStudio() {
       setPage(0);
       setSortCol(null);
       setSearch('');
+      setDebouncedSearch('');
       void loadTables(activeDb);
     }
   }, [projectId, activeDb, loadTables]);
@@ -379,10 +406,15 @@ export function SqlDatabaseStudio() {
     setSelectedRowids(new Set());
     setEditingCell(null);
     setAddRowOpen(false);
+  }, [selectedTable]);
+
+  useEffect(() => {
     if (activeTableSchema?.columns[0]) {
-      setIdxCol(activeTableSchema.columns[0].name);
+      setIdxCol((cur) =>
+        activeTableSchema.columns.some((c) => c.name === cur) ? cur : activeTableSchema.columns[0].name,
+      );
     }
-  }, [selectedTable, activeTableSchema?.columns]);
+  }, [activeTableSchema]);
 
   if (!currentProject) return null;
 
@@ -700,16 +732,17 @@ export function SqlDatabaseStudio() {
     }
   };
 
-  const commitCellEdit = async () => {
+  const commitCellEdit = async (advanceDir: -1 | 0 | 1 = 0) => {
     if (!editingCell || !rowResult || !selectedTable || !activeTableSchema) return;
-    const rid = rowResult.rowids[editingCell.rowIdx];
-    const colName = rowResult.columns[editingCell.colIdx];
+    const { rowIdx, colIdx, draft, isNull } = editingCell;
+    const rid = rowResult.rowids[rowIdx];
+    const colName = rowResult.columns[colIdx];
     if (rid === null || rid === undefined || !colName) {
       setEditingCell(null);
       return;
     }
     const colMeta = activeTableSchema.columns.find((c) => c.name === colName);
-    const val = editingCell.isNull ? null : parseTypedInput(editingCell.draft, colMeta?.colType || 'TEXT');
+    const val = isNull ? null : parseTypedInput(draft, colMeta?.colType || 'TEXT');
     try {
       await invoke('db_update_cell', {
         projectId,
@@ -719,8 +752,64 @@ export function SqlDatabaseStudio() {
         column: colName,
         value: val,
       });
+      // Optimistic in-place update so editing feels instantaneous with zero full-table reload lag
+      setRowResult((prev) => {
+        if (!prev) return prev;
+        const nextRows = prev.rows.map((r, ri) =>
+          ri === rowIdx ? r.map((c, ci) => (ci === colIdx ? val : c)) : r,
+        );
+        return { ...prev, rows: nextRows };
+      });
+      if (advanceDir !== 0 && rowResult.rows.length > 0 && rowResult.columns.length > 0) {
+        const colCount = rowResult.columns.length;
+        const flat = rowIdx * colCount + colIdx + advanceDir;
+        if (flat >= 0 && flat < rowResult.rows.length * colCount) {
+          const nextR = Math.floor(flat / colCount);
+          const nextC = flat % colCount;
+          const nextVal = rowResult.rows[nextR]?.[nextC];
+          setEditingCell({
+            rowIdx: nextR,
+            colIdx: nextC,
+            draft: nextVal === null || nextVal === undefined ? '' : String(nextVal),
+            isNull: nextVal === null || nextVal === undefined,
+          });
+          return;
+        }
+      }
       setEditingCell(null);
-      await loadRows();
+    } catch (e) {
+      notify('err', String(e));
+    }
+  };
+
+  const handleDuplicateSelectedRows = async () => {
+    if (!selectedTable || !activeTableSchema || !rowResult || selectedRowids.size === 0) return;
+    let duplicated = 0;
+    try {
+      for (let ri = 0; ri < rowResult.rows.length; ri++) {
+        const rid = rowResult.rowids[ri];
+        if (rid === null || rid === undefined || !selectedRowids.has(rid)) continue;
+        const row = rowResult.rows[ri];
+        const payload: Record<string, unknown> = {};
+        rowResult.columns.forEach((colName, ci) => {
+          const meta = activeTableSchema.columns.find((c) => c.name === colName);
+          // Skip integer primary keys so SQLite auto-generates a fresh unique PK
+          if (meta?.pk && (meta.colType || '').toUpperCase().includes('INT')) return;
+          payload[colName] = row[ci] ?? null;
+        });
+        await invoke<number>('db_insert_row', {
+          projectId,
+          dbName: activeDb,
+          table: selectedTable,
+          values: payload,
+        });
+        duplicated++;
+      }
+      if (duplicated > 0) {
+        await loadTables(activeDb, selectedTable);
+        await loadRows();
+        notify('ok', t(lang, 'Дублировано записей: {n}', { n: duplicated }));
+      }
     } catch (e) {
       notify('err', String(e));
     }
@@ -761,6 +850,7 @@ export function SqlDatabaseStudio() {
         sql: code,
       });
       setSqlResult(res);
+      setSqlVisibleLimits({});
       const nextHist = [code, ...sqlHistory.filter((x) => x !== code)].slice(0, 30);
       setSqlHistory(nextHist);
       saveSqlHistory(nextHist);
@@ -916,8 +1006,21 @@ export function SqlDatabaseStudio() {
     }
   };
 
-  const totalPages = rowResult ? Math.max(1, Math.ceil(rowResult.total / PAGE_SIZE)) : 1;
+  const totalPages = rowResult ? Math.max(1, Math.ceil(rowResult.total / pageSize)) : 1;
   const isView = activeTableSchema?.kind === 'view';
+
+  const rowsToJsonString = (cols: string[], rows: unknown[][]): string =>
+    JSON.stringify(
+      rows.map((r) => {
+        const obj: Record<string, unknown> = {};
+        cols.forEach((c, ci) => {
+          obj[c] = r[ci] ?? null;
+        });
+        return obj;
+      }),
+      null,
+      2,
+    );
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-paper dark:bg-dark-bg">
@@ -995,24 +1098,46 @@ export function SqlDatabaseStudio() {
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Schema Explorer */}
         <div className="w-60 shrink-0 border-r border-border-light dark:border-dark-border bg-paper-surface/40 dark:bg-dark-surface/40 flex flex-col min-h-0">
-          <div className="p-2.5 border-b border-border-light dark:border-dark-border flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-tertiary">{t(lang, 'Таблицы')} ({tables.length})</span>
-            <button
-              onClick={() => setCreateTableOpen(true)}
-              className="text-xs px-2 py-0.5 rounded bg-accent text-white hover:opacity-90 flex items-center gap-1"
-            >
-              <Plus className="w-3 h-3" /> {t(lang, 'Таблица')}
-            </button>
+          <div className="p-2.5 border-b border-border-light dark:border-dark-border space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-tertiary">{t(lang, 'Таблицы')} ({tables.length})</span>
+              <button
+                onClick={() => setCreateTableOpen(true)}
+                className="text-xs px-2 py-0.5 rounded bg-accent text-white hover:opacity-90 flex items-center gap-1"
+              >
+                <Plus className="w-3 h-3" /> {t(lang, 'Таблица')}
+              </button>
+            </div>
+            {tables.length > 4 && (
+              <div className="relative">
+                <Search className="w-3 h-3 absolute left-2 top-1/2 -translate-y-1/2 text-ink-tertiary" />
+                <input
+                  value={tableFilter}
+                  onChange={(e) => setTableFilter(e.target.value)}
+                  placeholder={t(lang, 'Поиск таблиц...')}
+                  className="input text-[11px] py-1 pl-6 pr-6 w-full"
+                />
+                {tableFilter && (
+                  <button
+                    type="button"
+                    onClick={() => setTableFilter('')}
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex-1 overflow-y-auto custom-scrollbar p-1.5 space-y-1">
-            {tables.length === 0 ? (
+            {filteredTables.length === 0 ? (
               <div className="p-4 text-center text-xs text-ink-tertiary space-y-2">
-                <p>{t(lang, 'В этой базе пока нет таблиц.')}</p>
-                <p>{t(lang, 'Создайте таблицу вручную, выполните SQL или синхронизируйте проект.')}</p>
+                <p>{tables.length === 0 ? t(lang, 'В этой базе пока нет таблиц.') : t(lang, 'Ничего не найдено')}</p>
+                {tables.length === 0 && <p>{t(lang, 'Создайте таблицу вручную, выполните SQL или синхронизируйте проект.')}</p>}
               </div>
             ) : (
-              tables.map((tb) => {
+              filteredTables.map((tb) => {
                 const active = tb.name === selectedTable;
                 return (
                   <div key={tb.name}>
@@ -1066,25 +1191,25 @@ export function SqlDatabaseStudio() {
           <div className="px-3 pt-2 border-b border-border-light dark:border-dark-border flex items-center gap-1 bg-paper-surface/30 dark:bg-dark-surface/30">
             <button
               onClick={() => setTab('data')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'data' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary hover:text-ink'}`}
+              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'data' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'}`}
             >
               <TableIcon className="w-3.5 h-3.5" /> {t(lang, 'Данные')}
             </button>
             <button
               onClick={() => setTab('schema')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'schema' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary hover:text-ink'}`}
+              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'schema' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'}`}
             >
               <Columns className="w-3.5 h-3.5" /> {t(lang, 'Структура')}
             </button>
             <button
               onClick={() => setTab('sql')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'sql' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary hover:text-ink'}`}
+              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'sql' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'}`}
             >
               <Terminal className="w-3.5 h-3.5" /> {t(lang, 'SQL-редактор')}
             </button>
             <button
               onClick={() => setTab('er')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'er' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary hover:text-ink'}`}
+              className={`px-3 py-1.5 text-xs font-medium rounded-t-lg flex items-center gap-1.5 border-b-2 transition-colors ${tab === 'er' ? 'border-accent text-accent dark:text-dark-accent bg-paper dark:bg-dark-bg' : 'border-transparent text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated/50 dark:hover:bg-dark-elevated/50'}`}
             >
               <Network className="w-3.5 h-3.5" /> {t(lang, 'ER-схема')}
             </button>
@@ -1123,8 +1248,17 @@ export function SqlDatabaseStudio() {
                         value={search}
                         onChange={(e) => { setSearch(e.target.value); setPage(0); }}
                         placeholder={t(lang, 'Фильтр по всем полям...')}
-                        className="input text-xs pl-7 w-52"
+                        className="input text-xs pl-7 pr-6 w-52"
                       />
+                      {search && (
+                        <button
+                          type="button"
+                          onClick={() => { setSearch(''); setDebouncedSearch(''); setPage(0); }}
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
                     </div>
                     {!isView && (
                       <button onClick={openAddRow} className="text-xs px-2.5 py-1.5 rounded bg-accent text-white hover:opacity-90 flex items-center gap-1">
@@ -1132,22 +1266,46 @@ export function SqlDatabaseStudio() {
                       </button>
                     )}
                     {selectedRowids.size > 0 && !isView && (
-                      <button onClick={handleDeleteSelectedRows} className="text-xs px-2.5 py-1.5 rounded bg-red-500/10 text-red-500 hover:bg-red-500/20 flex items-center gap-1">
-                        <Trash2 className="w-3.5 h-3.5" /> {t(lang, 'Удалить ({n})', { n: selectedRowids.size })}
-                      </button>
+                      <>
+                        <button onClick={() => void handleDuplicateSelectedRows()} className="text-xs px-2.5 py-1.5 rounded bg-accent/10 text-accent dark:text-dark-accent hover:bg-accent/20 flex items-center gap-1">
+                          <Copy className="w-3.5 h-3.5" /> {t(lang, 'Дублировать')} ({selectedRowids.size})
+                        </button>
+                        <button onClick={handleDeleteSelectedRows} className="text-xs px-2.5 py-1.5 rounded bg-red-500/10 text-red-500 hover:bg-red-500/20 flex items-center gap-1">
+                          <Trash2 className="w-3.5 h-3.5" /> {t(lang, 'Удалить ({n})', { n: selectedRowids.size })}
+                        </button>
+                      </>
                     )}
                     {rowResult && rowResult.rows.length > 0 && (
-                      <button
-                        onClick={() => downloadTextFile(`${selectedTable}.csv`, rowsToCsv(rowResult.columns, rowResult.rows), 'text/csv;charset=utf-8')}
-                        className="text-xs px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-1"
-                      >
-                        <Download className="w-3.5 h-3.5" /> CSV
-                      </button>
+                      <>
+                        <button
+                          onClick={() => downloadTextFile(`${selectedTable}.csv`, rowsToCsv(rowResult.columns, rowResult.rows), 'text/csv;charset=utf-8')}
+                          className="text-xs px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-1"
+                        >
+                          <Download className="w-3.5 h-3.5" /> CSV
+                        </button>
+                        <button
+                          onClick={() => downloadTextFile(`${selectedTable}.json`, rowsToJsonString(rowResult.columns, rowResult.rows), 'application/json;charset=utf-8')}
+                          className="text-xs px-2 py-1.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated flex items-center gap-1"
+                        >
+                          <FileJson className="w-3.5 h-3.5" /> JSON
+                        </button>
+                      </>
                     )}
                     <div className="flex-1" />
                     {rowResult && (
                       <div className="flex items-center gap-2 text-xs text-ink-tertiary">
+                        {loadingRows && <RefreshCw className="w-3 h-3 animate-spin text-accent" />}
                         <span>{t(lang, 'Записей: {n}', { n: rowResult.total })}</span>
+                        <select
+                          value={pageSize}
+                          onChange={(e) => { setPageSize(Number(e.target.value)); setPage(0); }}
+                          className="input text-[11px] py-0.5 px-1.5 w-auto"
+                          title={t(lang, 'Строк на странице')}
+                        >
+                          {PAGE_SIZE_OPTIONS.map((sz) => (
+                            <option key={sz} value={sz}>{sz} / {t(lang, 'стр.')}</option>
+                          ))}
+                        </select>
                         <button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} className="p-1 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated disabled:opacity-30">
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </button>
@@ -1288,7 +1446,8 @@ export function SqlDatabaseStudio() {
                                             value={editingCell.draft}
                                             onChange={(e) => setEditingCell({ ...editingCell, draft: e.target.value })}
                                             onKeyDown={(e) => {
-                                              if (e.key === 'Enter') { e.preventDefault(); void commitCellEdit(); }
+                                              if (e.key === 'Enter') { e.preventDefault(); void commitCellEdit(0); }
+                                              if (e.key === 'Tab') { e.preventDefault(); void commitCellEdit(e.shiftKey ? -1 : 1); }
                                               if (e.key === 'Escape') setEditingCell(null);
                                             }}
                                             className="input text-xs py-0.5 px-1.5 flex-1 min-w-[80px] disabled:opacity-40"
@@ -1627,12 +1786,20 @@ export function SqlDatabaseStudio() {
                               <>
                                 <span>{t(lang, 'Строк: {n}', { n: st.rows.length })}{st.truncated ? '+' : ''}</span>
                                 {st.rows.length > 0 && (
-                                  <button
-                                    onClick={() => downloadTextFile(`query_${idx + 1}.csv`, rowsToCsv(st.columns, st.rows), 'text/csv;charset=utf-8')}
-                                    className="text-accent dark:text-dark-accent hover:underline"
-                                  >
-                                    CSV
-                                  </button>
+                                  <>
+                                    <button
+                                      onClick={() => downloadTextFile(`query_${idx + 1}.csv`, rowsToCsv(st.columns, st.rows), 'text/csv;charset=utf-8')}
+                                      className="text-accent dark:text-dark-accent hover:underline"
+                                    >
+                                      CSV
+                                    </button>
+                                    <button
+                                      onClick={() => downloadTextFile(`query_${idx + 1}.json`, rowsToJsonString(st.columns, st.rows), 'application/json;charset=utf-8')}
+                                      className="text-accent dark:text-dark-accent hover:underline"
+                                    >
+                                      JSON
+                                    </button>
+                                  </>
                                 )}
                               </>
                             ) : (
@@ -1653,7 +1820,7 @@ export function SqlDatabaseStudio() {
                                 </tr>
                               </thead>
                               <tbody>
-                                {st.rows.map((row, ri) => (
+                                {st.rows.slice(0, sqlVisibleLimits[idx] ?? 150).map((row, ri) => (
                                   <tr key={ri} className="hover:bg-paper-elevated/40 dark:hover:bg-dark-elevated/40">
                                     {row.map((val, ci) => (
                                       <td key={ci} className="p-2 border-b border-border-light/50 dark:border-dark-border/50 max-w-[320px] truncate" data-i18n-ignore>
@@ -1662,6 +1829,19 @@ export function SqlDatabaseStudio() {
                                     ))}
                                   </tr>
                                 ))}
+                                {st.rows.length > (sqlVisibleLimits[idx] ?? 150) && (
+                                  <tr>
+                                    <td colSpan={Math.max(1, st.columns.length)} className="p-2 text-center bg-paper-surface/50 dark:bg-dark-surface/50">
+                                      <button
+                                        type="button"
+                                        onClick={() => setSqlVisibleLimits((prev) => ({ ...prev, [idx]: (prev[idx] ?? 150) + 250 }))}
+                                        className="text-xs px-3 py-1 rounded bg-accent/12 text-accent dark:text-dark-accent hover:bg-accent/20 font-medium"
+                                      >
+                                        {t(lang, 'Показать ещё')} ({st.rows.length - (sqlVisibleLimits[idx] ?? 150)})
+                                      </button>
+                                    </td>
+                                  </tr>
+                                )}
                                 {st.rows.length === 0 && (
                                   <tr><td colSpan={Math.max(1, st.columns.length)} className="p-4 text-center text-ink-tertiary">{t(lang, 'Нет результатов')}</td></tr>
                                 )}

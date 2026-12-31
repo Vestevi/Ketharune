@@ -8,9 +8,9 @@ Ketharune adalah ruang kerja desktop dan seluler lokal pertama untuk penulis, pe
 
 Semua proyek, pengaturan, dan file audio tetap ada di komputer atau ponsel Anda. Tanpa cloud, tanpa langganan, dan tanpa telemetri.
 
-Versi: **v0.3.0** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
+Versi: **v0.3.5** | Lisensi: **GPL-3.0** | Penulis: **Vestevi**
 
-## Yang Baru di v0.3.0
+## Yang Baru di v0.3.5
 
 - **Jaringan Relasi Kartu & Studio «Diagram Tautan» (`1:N`, `1:1`, `N:1`, `N:M`)** — hubungkan kartu di Papan Kartu dengan semua kardinalitas dan penyatuan otomatis jaringan transitif, garis ortogonal rapi saat kursor diarahkan, port magnetis, serta tampilan ke-4 khusus dengan zoom vektor dan tata letak otomatis.
 - **Diagram ER SQLite Interaktif & Foreign Key Visual** — susun tabel bebas di kanvas ER dengan zoom (`Ctrl+Roda`, Pas ke layar, tata letak tersimpan per basis data) dan seret dari port kolom ke tabel lain untuk membuat `FOREIGN KEY` asli (`1:N` & `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Antarmuka, pesan backend, templat, dan Akademi Penulisan diterjemahkan ke dalam 
 
 ## Instalasi
 
-Biner `v0.3.0` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Biner `v0.3.5` bawaan dipublikasikan di [Rilis GitHub](https://github.com/Vestevi/Ketharune/releases). Checksum integritas ada di [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Pilihan | Mengajukan | Catatan |
 |---|---|---|
 | Pemasang (NSIS) | `Ketharune-setup.exe` | Pemilihan bahasa dan deteksi versi yang ada |
-| Pemasang (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Paket Penginstal Windows standar |
-| Portabel | `Ketharune portable windows v0.3.0.zip` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
+| Pemasang (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Paket Penginstal Windows standar |
+| Portabel | `Ketharune portable windows v0.3.5.zip` | Tidak diperlukan instalasi; `portable.txt` menyimpan data di `KetharuneData` di sebelah exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paket dibuat oleh [linux-build.yml](../../.github/workflows/linux-build.yml):
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, APK rilis bertanda tangan)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (sebagian besar perangkat modern)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablet dan emulator x86)
-- `ketharune-0.3.0-universal.apk` (APK universal)
+- `ketharune-0.3.5-arm64-v8a.apk` (sebagian besar perangkat modern)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (tablet dan emulator x86)
+- `ketharune-0.3.5-universal.apk` (APK universal)
 
 ## Pintasan Papan Ketik
 

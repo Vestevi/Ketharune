@@ -624,6 +624,130 @@ pub fn get_cached_graph_links(project_id: &str) -> Vec<DocLinksResult> {
         .collect()
 }
 
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LargeMarkdownReport {
+    pub words: u32,
+    pub chars: u32,
+    pub reading_minutes: u32,
+    pub headings: Vec<HeadingEntry>,
+    pub wikilinks: Vec<String>,
+    pub embeds: Vec<String>,
+    pub tags: Vec<String>,
+    pub code_block_count: usize,
+    pub callout_count: usize,
+    pub footnote_count: usize,
+    pub elapsed_ms: f64,
+}
+
+/// High-speed native Rust + SIMD parser & indexer for massive Markdown documents (100,000+ words).
+/// Extracts headings with per-section word counts, wikilinks, embeds, tags, callouts, footnotes,
+/// and code-block spans off the UI thread in milliseconds.
+pub fn parse_large_markdown_native(markdown: &str) -> LargeMarkdownReport {
+    let t0 = Instant::now();
+    let bytes = markdown.as_bytes();
+    let words = asm_kernels::asm_count_words_utf8(markdown);
+    let chars = markdown.chars().count() as u32;
+    let reading_minutes = ((words as f64) / 210.0).ceil().max(if words > 0 { 1.0 } else { 0.0 }) as u32;
+
+    let mut headings: Vec<HeadingEntry> = Vec::new();
+    let mut code_block_count = 0usize;
+    let mut callout_count = 0usize;
+    let mut footnote_count = 0usize;
+    let mut in_fence = false;
+    let mut byte_off = 0usize;
+
+    for raw_line in markdown.split_inclusive('\n') {
+        let line = raw_line.trim_end_matches(['\r', '\n']);
+        let trimmed = line.trim_start();
+        if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
+            if !in_fence {
+                code_block_count += 1;
+            }
+            in_fence = !in_fence;
+        } else if !in_fence {
+            if trimmed.starts_with('#') {
+                let hashes = trimmed.bytes().take_while(|&b| b == b'#').count();
+                if (1..=6).contains(&hashes) {
+                    let rest = &trimmed[hashes..];
+                    if rest.starts_with(' ') || rest.starts_with('\t') {
+                        let text = rest.trim().trim_end_matches('#').trim().to_string();
+                        if !text.is_empty() {
+                            headings.push(HeadingEntry {
+                                level: hashes as u8,
+                                text,
+                                offset: byte_off,
+                                words_in_section: 0,
+                            });
+                        }
+                    }
+                }
+            } else if trimmed.starts_with("> [!") {
+                callout_count += 1;
+            } else if trimmed.starts_with("[^") && trimmed.contains("]:") {
+                footnote_count += 1;
+            }
+        }
+        byte_off += raw_line.len();
+    }
+
+    // Compute per-section word counts natively via AVX2/UTF-8 word counter
+    for i in 0..headings.len() {
+        let start = headings[i].offset;
+        let end = headings.get(i + 1).map(|h| h.offset).unwrap_or(bytes.len());
+        if end > start && markdown.is_char_boundary(start) && markdown.is_char_boundary(end) {
+            headings[i].words_in_section =
+                asm_kernels::asm_count_words_utf8(&markdown[start..end]);
+        }
+    }
+
+    let mut wikilinks = Vec::new();
+    let mut embeds = Vec::new();
+    let mut seen_links = HashSet::new();
+    let mut seen_embeds = HashSet::new();
+    if markdown.contains("[[") {
+        for cap in WIKI_RE.captures_iter(markdown) {
+            let is_embed = cap.get(1).map(|m| m.as_str() == "!").unwrap_or(false);
+            let target = cap.get(2).map(|m| m.as_str().trim()).unwrap_or("");
+            if target.is_empty() {
+                continue;
+            }
+            if is_embed {
+                if seen_embeds.insert(target.to_string()) {
+                    embeds.push(target.to_string());
+                }
+            } else if seen_links.insert(target.to_string()) {
+                wikilinks.push(target.to_string());
+            }
+        }
+    }
+
+    let mut tags = Vec::new();
+    let mut seen_tags = HashSet::new();
+    if markdown.contains('#') {
+        for cap in TAG_RE.captures_iter(markdown) {
+            let tg = cap.get(1).map(|m| m.as_str()).unwrap_or("");
+            if !tg.is_empty() && seen_tags.insert(tg.to_lowercase()) {
+                tags.push(tg.to_string());
+            }
+        }
+    }
+
+    LargeMarkdownReport {
+        words,
+        chars,
+        reading_minutes,
+        headings,
+        wikilinks,
+        embeds,
+        tags,
+        code_block_count,
+        callout_count,
+        footnote_count,
+        elapsed_ms: t0.elapsed().as_secs_f64() * 1000.0,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -687,5 +811,27 @@ mod tests {
         let headings = get_doc_headings(pid, "d1");
         assert_eq!(headings.len(), 1);
         assert_eq!(headings[0].text, "Завязка");
+    }
+
+    #[test]
+    fn large_markdown_native_parses_100k_words_rapidly() {
+        let mut doc = String::with_capacity(900_000);
+        for ch in 1..=100 {
+            doc.push_str(&format!("# Глава {ch}\n> [!note] Заметка главы\nТекст про [[Герой]] и ![[Карта]] #сюжет\n"));
+            for _ in 0..80 {
+                doc.push_str("Длинное предложение художественной прозы о путешествии сквозь ночной туман и звёздное небо.\n");
+            }
+            doc.push_str("```txt\n# Not a heading\n```\n[^1]: Примечание\n\n");
+        }
+        let rep = parse_large_markdown_native(&doc);
+        assert_eq!(rep.headings.len(), 100);
+        assert_eq!(rep.code_block_count, 100);
+        assert_eq!(rep.callout_count, 100);
+        assert_eq!(rep.footnote_count, 100);
+        assert!(rep.words > 90_000);
+        assert!(rep.wikilinks.contains(&"Герой".to_string()));
+        assert!(rep.embeds.contains(&"Карта".to_string()));
+        println!("[RUST LARGE MARKDOWN 100K WORDS] words={} headings={} elapsed={:.2}ms", rep.words, rep.headings.len(), rep.elapsed_ms);
+        assert!(rep.elapsed_ms < 400.0, "Large markdown parse too slow: {:.2}ms", rep.elapsed_ms);
     }
 }

@@ -8,9 +8,9 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 所有项目、设置和音频文件都严格保留在您的计算机或手机上。没有云，没有订阅，也没有遥测。
 
-版本：**v0.3.0** |许可证：**GPL-3.0** |作者：**Vestevi**
+版本：**v0.3.5** |许可证：**GPL-3.0** |作者：**Vestevi**
 
-## v0.3.0 更新亮点
+## v0.3.5 更新亮点
 
 - **卡片关系网络与「关系图」工作室（`1:N`、`1:1`、`N:1`、`N:M`）** — 在卡片板中支持全部 4 种基数关系并自动合并传递关系网络；默认悬停显示的清爽正交连线、磁吸连接端口，以及带矢量缩放与自动排版的独立第 4 视图。
 - **交互式 SQLite ER 图与可视化外键** — 在支持缩放的 ER 画布（`Ctrl+滚轮`、适配画面、按数据库独立保存布局）中自由排布数据表，从列端口拖拽到另一张表即可直接创建真实 `FOREIGN KEY` 约束（`1:N` / `1:1`、`ON DELETE` / `ON UPDATE`）。
@@ -59,15 +59,15 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ## 安装
 
-预构建的 `v0.3.0` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
+预构建的 `v0.3.5` 二进制文件发布在 [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) 上。完整性校验和位于 [SHA256SUMS.txt](../../SHA256SUMS.txt) 中。
 
 ### Windows（10 / 11，x64）
 
 | 选项 | 文件 | 笔记 |
 |---|---|---|
 | 安装程序（NSIS） | `Ketharune-setup.exe` | 语言选择和现有版本检测 |
-| 安装程序 (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | 标准 Windows 安装程序包 |
-| 便携的 | `Ketharune portable windows v0.3.0.zip` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
+| 安装程序 (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | 标准 Windows 安装程序包 |
+| 便携的 | `Ketharune portable windows v0.3.5.zip` | 无需安装； `portable.txt` 将数据存储在exe 旁边的`KetharuneData` 中 |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune 是为作家、编剧、研究人员和世界构建者提供的本地�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android（8.0+，已签名的发布 APK）
 
-- `ketharune-0.3.0-arm64-v8a.apk`（最现代的设备）
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk`（x86 平板电脑和模拟器）
-- `ketharune-0.3.0-universal.apk`（通用APK）
+- `ketharune-0.3.5-arm64-v8a.apk`（最现代的设备）
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk`（x86 平板电脑和模拟器）
+- `ketharune-0.3.5-universal.apk`（通用APK）
 
 ## 键盘快捷键
 

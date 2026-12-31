@@ -233,7 +233,7 @@ export function FloatingMusicPlayer() {
 
   return (
     <div
-      className="keth-popover keth-player-shell fixed z-[10035] bg-paper dark:bg-dark-bg p-3.5 shadow-2xl"
+      className="keth-popover keth-player-shell fixed z-[10035] bg-paper dark:bg-dark-bg p-5 shadow-2xl"
       style={{ left: pos.x, top: pos.y }}
     >
       <div
@@ -250,7 +250,7 @@ export function FloatingMusicPlayer() {
         </span>
         <button
           onClick={() => setPlayerPinned(false)}
-          className="p-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink"
+          className="p-0.5 rounded hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
           title={t(lang, 'Закрыть')}
         >
           <X className="w-3.5 h-3.5" />
@@ -481,7 +481,7 @@ export function AmbientSoundControls({
         className={`p-1 transition-colors shrink-0 ${btnRadius} ${
           showAudioTools || music.eqPreset !== 'flat' || music.sleepTimerMode !== 'off'
             ? 'bg-accent/15 text-accent dark:bg-dark-accent/20 dark:text-dark-accent'
-            : 'text-ink-tertiary hover:text-ink hover:bg-paper-elevated dark:hover:bg-dark-elevated'
+            : 'text-ink-tertiary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated dark:hover:bg-dark-elevated'
         }`}
         title={t(lang, 'Эквалайзер и таймер сна')}
       >
@@ -688,7 +688,7 @@ export function AmbientSoundControls({
         className={`p-1.5 transition-colors ${btnRadius} ${
           music.shuffle
             ? 'text-accent bg-accent/12 dark:text-dark-accent dark:bg-dark-accent/15'
-            : 'text-ink-tertiary hover:text-ink hover:bg-paper-elevated dark:hover:bg-dark-elevated'
+            : 'text-ink-tertiary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated dark:hover:bg-dark-elevated'
         }`}
         title={t(lang, 'Случайный порядок')}
       >
@@ -703,7 +703,7 @@ export function AmbientSoundControls({
       </button>
       <button
         onClick={() => musicPlayer.seekBy(-10)}
-        className={`p-1.5 hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink ${btnRadius}`}
+        className={`p-1.5 hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink dark:hover:text-dark-text ${btnRadius}`}
         title={t(lang, 'Назад 10 сек')}
       >
         <RotateCcw className="w-3.5 h-3.5" />
@@ -723,7 +723,7 @@ export function AmbientSoundControls({
       </button>
       <button
         onClick={() => musicPlayer.seekBy(10)}
-        className={`p-1.5 hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink ${btnRadius}`}
+        className={`p-1.5 hover:bg-paper-elevated dark:hover:bg-dark-elevated text-ink-tertiary hover:text-ink dark:hover:text-dark-text ${btnRadius}`}
         title={t(lang, 'Вперёд 10 сек')}
       >
         <RotateCw className="w-3.5 h-3.5" />
@@ -740,7 +740,7 @@ export function AmbientSoundControls({
         className={`p-1.5 transition-colors ${btnRadius} ${
           music.repeat !== 'off'
             ? 'text-accent bg-accent/12 dark:text-dark-accent dark:bg-dark-accent/15'
-            : 'text-ink-tertiary hover:text-ink hover:bg-paper-elevated dark:hover:bg-dark-elevated'
+            : 'text-ink-tertiary hover:text-ink dark:hover:text-dark-text hover:bg-paper-elevated dark:hover:bg-dark-elevated'
         }`}
         title={repeatTitle}
       >
@@ -905,8 +905,8 @@ export function AmbientSoundControls({
               <div key={`${qt.id}-${qi}`} className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-paper-elevated/70 dark:hover:bg-dark-elevated/70 text-[11px]">
                 <span className="text-[10px] text-ink-tertiary w-4 tabular-nums">{qi + 1}.</span>
                 <span className="flex-1 truncate">{qt.title}</span>
-                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, -1)} disabled={qi === 0} className="p-0.5 text-ink-tertiary hover:text-ink disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
-                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, 1)} disabled={qi === queuedTracks.length - 1} className="p-0.5 text-ink-tertiary hover:text-ink disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
+                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, -1)} disabled={qi === 0} className="p-0.5 text-ink-tertiary hover:text-ink dark:hover:text-dark-text disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
+                <button type="button" onClick={() => musicPlayer.moveInQueue(qt.id, 1)} disabled={qi === queuedTracks.length - 1} className="p-0.5 text-ink-tertiary hover:text-ink dark:hover:text-dark-text disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
                 <button type="button" onClick={() => musicPlayer.removeFromQueue(qt.id)} className="p-0.5 text-rose-500 hover:bg-rose-500/10 rounded"><X className="w-3 h-3" /></button>
               </div>
             ))}
@@ -1084,7 +1084,7 @@ export function AmbientSoundControls({
                             setEditingId(tr.id);
                             setEditingTitle(tr.title);
                           }}
-                          className="p-0.5 rounded hover:bg-paper dark:hover:bg-dark-bg text-ink-tertiary hover:text-ink"
+                          className="p-0.5 rounded hover:bg-paper dark:hover:bg-dark-bg text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
                           title={t(lang, 'Переименовать')}
                         >
                           <Pencil className="w-2.5 h-2.5" />
@@ -1276,7 +1276,7 @@ export function AmbientSoundControls({
         <button
           onClick={handleTogglePin}
           className={`p-1 hover:bg-paper-elevated dark:hover:bg-dark-elevated ${btnRadius} ${
-            playerPinned ? 'text-accent' : 'text-ink-tertiary hover:text-ink'
+            playerPinned ? 'text-accent' : 'text-ink-tertiary hover:text-ink dark:hover:text-dark-text'
           }`}
           title={t(lang, 'Закрепить мини-плеер поверх окон')}
         >

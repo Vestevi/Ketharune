@@ -1032,7 +1032,7 @@ export function ArtboardEditor({ node }: Props) {
   const [color, setColor] = useState('#f59e0b');
   const [bgColorSwatch, setBgColorSwatch] = useState('#3b82f6');
   const [recentColors, setRecentColors] = useState<string[]>([]);
-  const [fillTolerance, setFillTolerance] = useState(32);
+  const [fillTolerance, setFillTolerance] = useState(24);
   const [gradientMode, setGradientMode] = useState<GradientMode>('linear');
   const [gradientToTransparent, setGradientToTransparent] = useState(false);
   const [shapeKind, setShapeKind] = useState<ShapeKind>('rect');

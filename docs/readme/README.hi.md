@@ -8,9 +8,9 @@ Ketharune लेखकों, पटकथा लेखकों, शोधक�
 
 सभी प्रोजेक्ट, सेटिंग्स और ऑडियो फ़ाइलें पूरी तरह से आपके कंप्यूटर या फ़ोन पर रहती हैं। कोई क्लाउड नहीं, कोई सदस्यता नहीं और कोई टेलीमेट्री नहीं।
 
-संस्करण: **v0.3.0** | लाइसेंस: **GPL-3.0** | लेखक: **Vestevi**
+संस्करण: **v0.3.5** | लाइसेंस: **GPL-3.0** | लेखक: **Vestevi**
 
-## v0.3.0 में नया क्या है
+## v0.3.5 में नया क्या है
 
 - **कार्ड संबंध नेटवर्क और «लिंक आरेख» स्टूडियो (`1:N`, `1:1`, `N:1`, `N:M`)** — कार्ड बोर्ड में सभी संबंध प्रकारों के साथ कार्ड जोड़ें और जुड़ी हुई श्रृंखलाएँ अपने-आप एक नेटवर्क में एकीकृत हो जाती हैं; होवर पर साफ़ ऑर्थोगोनल लाइनें, चुंबकीय पोर्ट और वेक्टर ज़ूम व ऑटो-लेआउट वाला चौथा दृश्य।
 - **इंटरैक्टिव SQLite ER-आरेख और विज़ुअल Foreign Keys** — ज़ूम योग्य ER कैनवास (`Ctrl+व्हील`, फ़िट, प्रति-डेटाबेस लेआउट) पर टेबल व्यवस्थित करें और किसी भी कॉलम से ड्रैग करके वास्तविक `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) बनाएँ।
@@ -59,15 +59,15 @@ Ketharune लेखकों, पटकथा लेखकों, शोधक�
 
 ## इंस्टालेशन
 
-प्रीबिल्ट `v0.3.0` बायनेरिज़ [GitHub रिलीज़](https://github.com/Vestevi/Ketharune/releases) पर प्रकाशित होते हैं। इंटीग्रिटी चेकसम [SHA256SUMS.txt](../../SHA256SUMS.txt) में हैं।
+प्रीबिल्ट `v0.3.5` बायनेरिज़ [GitHub रिलीज़](https://github.com/Vestevi/Ketharune/releases) पर प्रकाशित होते हैं। इंटीग्रिटी चेकसम [SHA256SUMS.txt](../../SHA256SUMS.txt) में हैं।
 
 ### विंडोज़ (10/11, x64)
 
 | विकल्प | फ़ाइल | टिप्पणियाँ |
 |---|---|---|
 | इंस्टॉलर (एनएसआईएस) | `Ketharune-setup.exe` | भाषा चयन और मौजूदा संस्करण का पता लगाना |
-| इंस्टॉलर (एमएसआई) | `Ketharune_0.3.0_x64_en-US.msi` | मानक विंडोज इंस्टालर पैकेज |
-| पोर्टेबल | `Ketharune portable windows v0.3.0.zip` | किसी इंस्टालेशन की आवश्यकता नहीं; `portable.txt` exe के बगल में `KetharuneData` में डेटा संग्रहीत करता है |
+| इंस्टॉलर (एमएसआई) | `Ketharune_0.3.5_x64_en-US.msi` | मानक विंडोज इंस्टालर पैकेज |
+| पोर्टेबल | `Ketharune portable windows v0.3.5.zip` | किसी इंस्टालेशन की आवश्यकता नहीं; `portable.txt` exe के बगल में `KetharuneData` में डेटा संग्रहीत करता है |
 
 ### लिनक्स (x64)
 
@@ -75,21 +75,21 @@ Ketharune लेखकों, पटकथा लेखकों, शोधक�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, हस्ताक्षरित रिलीज़ APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (अधिकांश आधुनिक उपकरण)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 टैबलेट और एमुलेटर)
-- `ketharune-0.3.0-universal.apk` (यूनिवर्सल एपीके)
+- `ketharune-0.3.5-arm64-v8a.apk` (अधिकांश आधुनिक उपकरण)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 टैबलेट और एमुलेटर)
+- `ketharune-0.3.5-universal.apk` (यूनिवर्सल एपीके)
 
 ## कुंजीपटल अल्प मार्ग
 

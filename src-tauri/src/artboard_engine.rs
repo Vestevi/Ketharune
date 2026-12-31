@@ -745,6 +745,8 @@ pub fn resize_rgba_fast(
 }
 
 /// Memory-safe 1-bit-per-pixel scanline flood fill with AVX2/SSE2 horizontal span fills.
+/// Uses strict Euclidean RGB + alpha separation so dark chromatic strokes (e.g. dark brown)
+/// NEVER bleed into adjacent black strokes or cross transparent/opaque boundaries.
 /// Uses only 2 MB auxiliary RAM even on a 4096×4096 (4K) layer and finishes in < 4 ms.
 pub fn flood_fill_rgba(
     rgba: &mut [u8],
@@ -769,15 +771,21 @@ pub fn flood_fill_rgba(
     let tb = rgba[seed_idx + 2] as i32;
     let ta = rgba[seed_idx + 3] as i32;
 
-    if (tr - fill[0] as i32).abs() <= 2
-        && (tg - fill[1] as i32).abs() <= 2
-        && (tb - fill[2] as i32).abs() <= 2
-        && (ta - fill[3] as i32).abs() <= 2
+    if fill[3] == 255
+        && (tr - fill[0] as i32).abs() <= 1
+        && (tg - fill[1] as i32).abs() <= 1
+        && (tb - fill[2] as i32).abs() <= 1
+        && (ta - fill[3] as i32).abs() <= 1
     {
         return false;
     }
 
-    let tol = (tolerance.min(255) * 3) as i32;
+    let tol = tolerance.min(255) as i32;
+    let tol_sq = tol * tol;
+    let seed_transparent = ta <= 12;
+    let min_opaque_alpha = (255 - tol).max(64);
+    let max_transparent_alpha = tol.min(64);
+    let seed_chroma = tr.max(tg).max(tb) - tr.min(tg).min(tb);
     let total_px = w * h;
     let mut visited = vec![0u8; total_px.div_ceil(8)];
 
@@ -792,11 +800,37 @@ pub fn flood_fill_rgba(
 
     let matches = |data: &[u8], p: usize| -> bool {
         let i = p * 4;
-        (data[i] as i32 - tr).abs()
-            + (data[i + 1] as i32 - tg).abs()
-            + (data[i + 2] as i32 - tb).abs()
-            + (data[i + 3] as i32 - ta).abs()
-            <= tol
+        let a = data[i + 3] as i32;
+        if seed_transparent {
+            return a <= max_transparent_alpha;
+        }
+        if (a - ta).abs() > tol {
+            return false;
+        }
+        if ta >= 200 && a < min_opaque_alpha {
+            return false;
+        }
+        let r = data[i] as i32;
+        let g = data[i + 1] as i32;
+        let b = data[i + 2] as i32;
+        let dr = r - tr;
+        let dg = g - tg;
+        let db = b - tb;
+        if dr.abs() > tol || dg.abs() > tol || db.abs() > tol {
+            return false;
+        }
+        // True Euclidean RGB distance <= tolerance (never 3× Manhattan!)
+        if dr * dr + dg * dg + db * db > tol_sq {
+            return false;
+        }
+        // Prevent chromatic dark colors (e.g. dark brown) from leaking into neutral black/gray lines
+        if seed_chroma >= 18 && tol <= 64 {
+            let p_chroma = r.max(g).max(b) - r.min(g).min(b);
+            if p_chroma <= 4 && (r.max(g).max(b) <= 24) {
+                return false;
+            }
+        }
+        true
     };
 
     let mut stack: Vec<(usize, usize)> = Vec::with_capacity(4096);
@@ -819,10 +853,31 @@ pub fn flood_fill_rgba(
             rx += 1;
         }
 
-        // Fill contiguous horizontal span at full AVX2/SSE2 memory bandwidth!
+        // Fill contiguous horizontal span at full AVX2/SSE2 bandwidth (or Source-Over blend if translucent)
         let span_start = (row_off + lx) * 4;
         let span_end = (row_off + rx + 1) * 4;
-        asm_fill_rgba32(&mut rgba[span_start..span_end], fill);
+        if fill[3] == 255 {
+            asm_fill_rgba32(&mut rgba[span_start..span_end], fill);
+        } else if fill[3] > 0 {
+            let sa = fill[3] as f32 / 255.0;
+            let inv_sa = 1.0 - sa;
+            for px in rgba[span_start..span_end].chunks_exact_mut(4) {
+                let da = px[3] as f32 / 255.0;
+                let out_a = sa + da * inv_sa;
+                if out_a > 0.0001 {
+                    px[0] = ((fill[0] as f32 * sa + px[0] as f32 * da * inv_sa) / out_a)
+                        .round()
+                        .clamp(0.0, 255.0) as u8;
+                    px[1] = ((fill[1] as f32 * sa + px[1] as f32 * da * inv_sa) / out_a)
+                        .round()
+                        .clamp(0.0, 255.0) as u8;
+                    px[2] = ((fill[2] as f32 * sa + px[2] as f32 * da * inv_sa) / out_a)
+                        .round()
+                        .clamp(0.0, 255.0) as u8;
+                    px[3] = (out_a * 255.0).round().clamp(0.0, 255.0) as u8;
+                }
+            }
+        }
         changed = true;
 
         let mut above_in = false;
@@ -948,6 +1003,36 @@ mod tests {
             elapsed_ms < 250.0,
             "Native Rust+ASM flood fill took {elapsed_ms:.2}ms"
         );
+    }
+
+    #[test]
+    fn flood_fill_dark_brown_never_bleeds_into_adjacent_black_stroke() {
+        let w = 128u32;
+        let h = 128u32;
+        let mut rgba = vec![255u8; (w * h * 4) as usize];
+        // Paint a dark brown vertical band (x = 40..60) directly touching a pure black band (x = 60..80)
+        for y in 10..118usize {
+            for x in 40..60usize {
+                let i = (y * w as usize + x) * 4;
+                rgba[i..i + 4].copy_from_slice(&[65, 30, 0, 255]);
+            }
+            for x in 60..80usize {
+                let i = (y * w as usize + x) * 4;
+                rgba[i..i + 4].copy_from_slice(&[0, 0, 0, 255]);
+            }
+        }
+        // Flood fill the dark brown stroke at tolerance=32 with bright blue
+        let changed = flood_fill_rgba(&mut rgba, w, h, 50, 64, [59, 130, 246, 255], 32);
+        assert!(changed);
+        // Dark brown pixel must now be blue
+        let brown_px = (64 * w as usize + 50) * 4;
+        assert_eq!(&rgba[brown_px..brown_px + 4], &[59, 130, 246, 255]);
+        // Adjacent black stroke pixel MUST remain untouched pure black!
+        let black_px = (64 * w as usize + 65) * 4;
+        assert_eq!(&rgba[black_px..black_px + 4], &[0, 0, 0, 255]);
+        // Even touching boundary pixel at x=60 MUST remain black!
+        let edge_black = (64 * w as usize + 60) * 4;
+        assert_eq!(&rgba[edge_black..edge_black + 4], &[0, 0, 0, 255]);
     }
 
     #[test]

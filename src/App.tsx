@@ -13,6 +13,7 @@ import { isNativeMobilePlatform } from './utils/useIsMobile';
 import { ambientAudio } from './utils/ambientAudio';
 import { SplashScreen } from './components/SplashScreen';
 import { LanguagePicker } from './components/LanguagePicker';
+import { CursorEffectsOverlay } from './components/CursorEffectsOverlay';
 
 const MainLayout = lazy(() => import('./components/MainLayout').then((m) => ({ default: m.MainLayout })));
 const NewDesignLayout = lazy(() => import('./components/NewDesign/NewDesignLayout').then((m) => ({ default: m.NewDesignLayout })));
@@ -92,6 +93,15 @@ function App() {
   const crystalGlassStrength = useStore((s) => s.crystalGlassStrength);
   const crystalGlassTint = useStore((s) => s.crystalGlassTint);
   const cursorGlow = useStore((s) => s.cursorGlow);
+  const cursorGlowIntensity = useStore((s) => s.cursorGlowIntensity);
+  const cursorEffect = useStore((s) => s.cursorEffect);
+  const cursorSkin = useStore((s) => s.cursorSkin);
+  const customCursorDataUrl = useStore((s) => s.customCursorDataUrl);
+  const customCursorHotspotX = useStore((s) => s.customCursorHotspotX);
+  const customCursorHotspotY = useStore((s) => s.customCursorHotspotY);
+  const customCursorWidth = useStore((s) => s.customCursorWidth);
+  const customCursorHeight = useStore((s) => s.customCursorHeight);
+  const customCursorAnimated = useStore((s) => s.customCursorAnimated);
   const customCss = useStore((s) => s.customCss);
   const [, setLocaleTick] = useState(0);
   const reduceMotion = useStore((s) => s.reduceMotion);
@@ -277,7 +287,10 @@ function App() {
       uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
       editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
       editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
-      crystalGlass, crystalGlassStrength, crystalGlassTint, cursorGlow, customCss,
+      crystalGlass, crystalGlassStrength, crystalGlassTint,
+      cursorGlow, cursorGlowIntensity, cursorEffect, cursorSkin,
+      customCursorDataUrl, customCursorHotspotX, customCursorHotspotY,
+      customCursorWidth, customCursorHeight, customCursorAnimated, customCss,
     });
   }, [
     theme, accent, customBg, customFg, customSurface, customBorder,
@@ -287,48 +300,11 @@ function App() {
     uiShadow, uiBorderStyle, scrollbarStyle, editorPageStyle,
     editorParagraphIndent, editorLetterSpacing, editorParagraphSpacing,
     editorTextAlign, editorPaddingX, animationSpeed, contrastBoost,
-    crystalGlass, crystalGlassStrength, crystalGlassTint, cursorGlow, customCss, design,
+    crystalGlass, crystalGlassStrength, crystalGlassTint,
+    cursorGlow, cursorGlowIntensity, cursorEffect, cursorSkin,
+    customCursorDataUrl, customCursorHotspotX, customCursorHotspotY,
+    customCursorWidth, customCursorHeight, customCursorAnimated, customCss, design,
   ]);
-
-  // GPU-only subtle ambient crystal glow orb + lightweight specular cursor reflection on hovered surfaces
-  const cgOrbRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!crystalGlass || reduceMotion || !cursorGlow) return;
-    let raf = 0;
-    let px = window.innerWidth * 0.5;
-    let py = window.innerHeight * 0.2;
-    let hoveredCard: HTMLElement | null = null;
-    const onMove = (e: PointerEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t?.closest('[data-artboard-stage="true"]')) {
-        hoveredCard = null;
-        return;
-      }
-      px = e.clientX;
-      py = e.clientY;
-      hoveredCard = t?.closest<HTMLElement>('.card, .nd-sheet, .keth-fluid-btn') ?? null;
-      if (raf) return;
-      raf = window.requestAnimationFrame(() => {
-        raf = 0;
-        const el = cgOrbRef.current;
-        if (el) {
-          el.style.transform = `translate3d(${px - 260}px, ${py - 260}px, 0)`;
-        }
-        if (hoveredCard) {
-          const r = hoveredCard.getBoundingClientRect();
-          if (r.width > 0 && r.height > 0) {
-            hoveredCard.style.setProperty('--keth-mx', `${Math.round(px - r.left)}px`);
-            hoveredCard.style.setProperty('--keth-my', `${Math.round(py - r.top)}px`);
-          }
-        }
-      });
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, [crystalGlass, reduceMotion, cursorGlow]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
@@ -391,18 +367,7 @@ function App() {
 
   return (
     <>
-      {crystalGlass && cursorGlow && !reduceMotion && (
-        <div
-          ref={cgOrbRef}
-          aria-hidden="true"
-          className="pointer-events-none fixed top-0 left-0 z-0 w-[520px] h-[520px] rounded-full opacity-22 dark:opacity-18"
-          style={{
-            transform: 'translate3d(30vw, 10vh, 0)',
-            background: 'radial-gradient(circle, rgb(var(--accent-rgb) / 0.36) 0%, transparent 68%)',
-            willChange: 'transform',
-          }}
-        />
-      )}
+      <CursorEffectsOverlay />
       {bootComplete && showSplashSetting && showSplash && <SplashScreen onDone={handleSplashDone} />}
       {showLangPicker && <LanguagePicker onDone={handleLangDone} />}
       {showTutorialPrompt && (

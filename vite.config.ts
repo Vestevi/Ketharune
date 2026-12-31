@@ -7,20 +7,22 @@ import react from "@vitejs/plugin-react";
 const pkg = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8")) as { version: string };
 
 /**
- * Compresses the 25 Writing Academy locale JSON files once as `.json.gz` static assets
- * (`dist/academy-locales/{lang}.json.gz`, ~7.5 MB total instead of a 31.15 MB JS chunk!).
- * Inside Tauri, Rust `academy_store.rs` decompresses ONLY the single active language via `flate2`.
- * In browser preview, `localize.ts` decodes it via built-in `DecompressionStream('gzip')`.
+ * Compresses JSON locale bundles (`src/data/academy/locales/*.json` and `src/locales/ui/*.json`)
+ * once as level-9 `.json.gz` static assets (`dist/{prefix}/{lang}.json.gz`).
+ * Inside Tauri, native Rust `flate2` (`academy_store.rs` & `i18n_store.rs`) decompresses ONLY the
+ * single active language on demand — eliminating ~43 MB of raw JS locale chunks from WebView RAM!
+ * In browser preview, frontend decodes them via built-in `DecompressionStream('gzip')`.
  */
-function academyLocaleGzipPlugin(): Plugin {
-  const localesDir = path.resolve(process.cwd(), "src/data/academy/locales");
+function gzipLocaleAssetsPlugin(name: string, srcRelDir: string, urlPrefix: string): Plugin {
+  const localesDir = path.resolve(process.cwd(), srcRelDir);
   const devCache = new Map<string, Buffer>();
+  const urlRe = new RegExp(`^/${urlPrefix}/([a-z]{2})\\.json\\.gz(?:\\?.*)?$`);
 
   return {
-    name: "ketharune-academy-locale-gzip",
+    name,
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const m = req.url?.match(/^\/academy-locales\/([a-z]{2})\.json\.gz(?:\?.*)?$/);
+        const m = req.url?.match(urlRe);
         if (!m) {
           next();
           return;
@@ -51,7 +53,7 @@ function academyLocaleGzipPlugin(): Plugin {
         const gz = zlib.gzipSync(raw, { level: 9 });
         this.emitFile({
           type: "asset",
-          fileName: `academy-locales/${file}.gz`,
+          fileName: `${urlPrefix}/${file}.gz`,
           source: gz,
         });
       }
@@ -61,7 +63,11 @@ function academyLocaleGzipPlugin(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), academyLocaleGzipPlugin()],
+  plugins: [
+    react(),
+    gzipLocaleAssetsPlugin("ketharune-academy-locale-gzip", "src/data/academy/locales", "academy-locales"),
+    gzipLocaleAssetsPlugin("ketharune-ui-locale-gzip", "src/locales/ui", "ui-locales"),
+  ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
@@ -100,7 +106,6 @@ export default defineConfig({
             }
             return undefined;
           }
-          if (id.includes("/src/i18n.ts") || id.includes("\\src\\i18n.ts")) return "i18n";
           if (
             (id.includes("/src/data/academy/") || id.includes("\\src\\data\\academy\\")) &&
             !id.includes("locales")

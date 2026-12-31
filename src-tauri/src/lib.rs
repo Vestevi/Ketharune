@@ -13,6 +13,7 @@ mod file_studio;
 mod focus;
 mod grammar;
 mod graph_engine;
+mod i18n_store;
 mod model;
 mod markdown_vault;
 mod native_bridge;
@@ -1676,6 +1677,32 @@ async fn get_cached_graph_links_native(
 }
 
 #[tauri::command]
+async fn ui_get_locale_native(app: AppHandle, lang: String) -> Result<String, String> {
+    run_blocking(move || i18n_store::load_ui_locale_json(&app, &lang)).await
+}
+
+#[tauri::command]
+async fn compute_structural_layout_native(
+    request: graph_engine::StructuralLayoutRequest,
+) -> Result<graph_engine::StructuralLayoutResult, String> {
+    run_blocking(move || Ok(graph_engine::compute_structural_layout_native(&request))).await
+}
+
+#[tauri::command]
+async fn analyze_card_network_native(
+    request: graph_engine::CardNetworkRequest,
+) -> Result<graph_engine::CardNetworkReport, String> {
+    run_blocking(move || Ok(graph_engine::analyze_card_network_native(&request))).await
+}
+
+#[tauri::command]
+async fn parse_large_markdown_native(
+    markdown: String,
+) -> Result<project_index::LargeMarkdownReport, String> {
+    run_blocking(move || Ok(project_index::parse_large_markdown_native(&markdown))).await
+}
+
+#[tauri::command]
 async fn academy_get_locale_native(app: AppHandle, lang: String) -> Result<String, String> {
     run_blocking(move || academy_store::load_academy_locale_json(&app, &lang)).await
 }
@@ -1788,6 +1815,10 @@ pub fn run() {
             get_cached_graph_links_native,
             academy_get_locale_native,
             academy_search_locale_native,
+            ui_get_locale_native,
+            compute_structural_layout_native,
+            analyze_card_network_native,
+            parse_large_markdown_native,
             analyze_conflict_trackers,
             analyze_themes,
             export_manuscript_archive,

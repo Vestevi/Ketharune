@@ -62,20 +62,41 @@ export function floodFillRgbaBuffer(
   const [fr, fg, fb, fa] = fillRgba;
 
   if (
-    Math.abs(sr - fr) <= 2 &&
-    Math.abs(sg - fg) <= 2 &&
-    Math.abs(sb - fb) <= 2 &&
-    Math.abs(sa - fa) <= 2
+    fa === 255 &&
+    Math.abs(sr - fr) <= 1 &&
+    Math.abs(sg - fg) <= 1 &&
+    Math.abs(sb - fb) <= 1 &&
+    Math.abs(sa - fa) <= 1
   ) {
     return false;
   }
 
-  const tol = Math.max(0, Math.min(255, tolerance));
-  const matches = (p4: number) =>
-    Math.abs(data[p4] - sr) <= tol &&
-    Math.abs(data[p4 + 1] - sg) <= tol &&
-    Math.abs(data[p4 + 2] - sb) <= tol &&
-    Math.abs(data[p4 + 3] - sa) <= tol;
+  const tol = Math.max(0, Math.min(255, Math.round(tolerance)));
+  const tolSq = tol * tol;
+  const seedTransparent = sa <= 12;
+  const minOpaqueAlpha = Math.max(64, 255 - tol);
+  const maxTransparentAlpha = Math.min(64, tol);
+  const seedChroma = Math.max(sr, sg, sb) - Math.min(sr, sg, sb);
+
+  const matches = (p4: number) => {
+    const a = data[p4 + 3];
+    if (seedTransparent) return a <= maxTransparentAlpha;
+    if (Math.abs(a - sa) > tol) return false;
+    if (sa >= 200 && a < minOpaqueAlpha) return false;
+    const r = data[p4];
+    const g = data[p4 + 1];
+    const b = data[p4 + 2];
+    const dr = r - sr;
+    const dg = g - sg;
+    const db = b - sb;
+    if (Math.abs(dr) > tol || Math.abs(dg) > tol || Math.abs(db) > tol) return false;
+    if (dr * dr + dg * dg + db * db > tolSq) return false;
+    if (seedChroma >= 18 && tol <= 64) {
+      const pChroma = Math.max(r, g, b) - Math.min(r, g, b);
+      if (pChroma <= 4 && Math.max(r, g, b) <= 24) return false;
+    }
+    return true;
+  };
 
   // Compact 1-bit-per-pixel visited bitset (2 MB for 4096x4096 instead of 16 MB!)
   const totalPixels = width * height;
@@ -126,10 +147,23 @@ export function floodFillRgbaBuffer(
       const pos = rowOff + x;
       markVisited(pos);
       const p4 = pos * 4;
-      data[p4] = fr;
-      data[p4 + 1] = fg;
-      data[p4 + 2] = fb;
-      data[p4 + 3] = fa;
+      if (fa === 255) {
+        data[p4] = fr;
+        data[p4 + 1] = fg;
+        data[p4 + 2] = fb;
+        data[p4 + 3] = 255;
+      } else if (fa > 0) {
+        const srcA = fa / 255;
+        const invSrcA = 1 - srcA;
+        const dstA = data[p4 + 3] / 255;
+        const outA = srcA + dstA * invSrcA;
+        if (outA > 0.0001) {
+          data[p4] = Math.round((fr * srcA + data[p4] * dstA * invSrcA) / outA);
+          data[p4 + 1] = Math.round((fg * srcA + data[p4 + 1] * dstA * invSrcA) / outA);
+          data[p4 + 2] = Math.round((fb * srcA + data[p4 + 2] * dstA * invSrcA) / outA);
+          data[p4 + 3] = Math.round(outA * 255);
+        }
+      }
 
       if (cy > 0) {
         const upPos = pos - width;

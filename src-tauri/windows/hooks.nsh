@@ -155,4 +155,32 @@
       FileClose $1
     ${EndIf}
   ${EndIf}
+
+  ; Guarantee full Windows Control Panel (Programs & Features) + Windows Settings metadata
+  SetRegView 64
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "DisplayName" "Ketharune"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "Publisher" "Vestevi"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "DisplayIcon" "$INSTDIR\Ketharune.exe,0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "URLInfoAbout" "https://github.com/Vestevi/Ketharune"
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "NoModify" 1
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ketharune" "NoRepair" 1
+
+  ; Register App Paths so Windows Search & Win+R immediately find Ketharune.exe
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\Ketharune.exe" "" "$INSTDIR\Ketharune.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\Ketharune.exe" "Path" "$INSTDIR"
+
+  ; Ensure top-level Start Menu shortcut exists for instant Windows Start Search indexing
+  CreateShortCut "$SMPROGRAMS\Ketharune.lnk" "$INSTDIR\Ketharune.exe" "" "$INSTDIR\Ketharune.exe" 0 SW_SHOWNORMAL "" "Ketharune — Creative Writing Workshop"
+
+  ; Notify Windows Shell / Search index immediately (SHCNE_ASSOCCHANGED = 0x08000000)
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
+!macroend
+
+!macro NSIS_HOOK_POSTUNINSTALL
+  SetRegView 64
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\Ketharune.exe"
+  Delete "$SMPROGRAMS\Ketharune.lnk"
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, i 0, i 0)'
 !macroend

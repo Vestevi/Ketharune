@@ -8,9 +8,9 @@ Ketharune — жазушыларға, сценаристерге, зерттеу
 
 Барлық жобалар, параметрлер және аудио файлдар компьютерде немесе телефонда сақталады. Бұлт, жазылымдар және телеметрия жоқ.
 
-Нұсқа: **v0.3.0** | Лицензия: **GPL-3.0** | Авторы: **Vestevi**
+Нұсқа: **v0.3.5** | Лицензия: **GPL-3.0** | Авторы: **Vestevi**
 
-## v0.3.0 нұсқасындағы жаңалықтар
+## v0.3.5 нұсқасындағы жаңалықтар
 
 - **Карточка байланыс желілері және «Байланыстар сызбасы» студиясы (`1:N`, `1:1`, `N:1`, `N:M`)** — барлық байланыс түрлерімен карточкаларды қосыңыз, тізбектелген карточкалар автоматты түрде бірыңғай желіге бірігеді; меңзерді апарғанда көрінетін таза ортогонал сызықтар, магнитті порттар және векторлық зумы бар 4-ші режим.
 - **Интерактивті SQLite ER-диаграммасы және визуалды сыртқы кілттер** — кестелерді масштабталатын ER кенебінде еркін орналастырыңыз (`Ctrl+Дөңгелек`, Сыю, әр база үшін сақтау) және бағаннан тарту арқылы нақты `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) жасаңыз.
@@ -59,15 +59,15 @@ Ketharune — жазушыларға, сценаристерге, зерттеу
 
 ## Орнату
 
-Алдын ала құрастырылған `v0.3.0` екілік файлдар [GitHub шығарылымдарында](https://github.com/Vestevi/Ketharune/releases) жарияланады. Тұтастық бақылау сомасы [SHA256SUMS.txt](../../SHA256SUMS.txt) ішінде.
+Алдын ала құрастырылған `v0.3.5` екілік файлдар [GitHub шығарылымдарында](https://github.com/Vestevi/Ketharune/releases) жарияланады. Тұтастық бақылау сомасы [SHA256SUMS.txt](../../SHA256SUMS.txt) ішінде.
 
 ### Windows (10/11, x64)
 
 | Опция | Файл | Ескертпелер |
 |---|---|---|
 | Орнатушы (NSIS) | `Ketharune-setup.exe` | Тіл таңдау және бар нұсқаны анықтау |
-| Орнатушы (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Стандартты Windows Installer бумасы |
-| Портативті | `Ketharune portable windows v0.3.0.zip` | Орнату қажет емес; `portable.txt` деректерді exe жанында `KetharuneData` сақтайды |
+| Орнатушы (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Стандартты Windows Installer бумасы |
+| Портативті | `Ketharune portable windows v0.3.5.zip` | Орнату қажет емес; `portable.txt` деректерді exe жанында `KetharuneData` сақтайды |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune — жазушыларға, сценаристерге, зерттеу
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, қол қойылған шығарылым APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (ең заманауи құрылғылар)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 планшеттері мен эмуляторлары)
-- `ketharune-0.3.0-universal.apk` (әмбебап APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (ең заманауи құрылғылар)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 планшеттері мен эмуляторлары)
+- `ketharune-0.3.5-universal.apk` (әмбебап APK)
 
 ## Пернелер тіркесімдері
 

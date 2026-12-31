@@ -3295,7 +3295,103 @@ export function GraphView() {
       return;
     }
     planetaryMetaRef.current = null;
-    const lm = computeLayoutWithMeta(model, kind, size.w, size.h, selected || localCenter || currentNode?.id || null, communities);
+    const centerId = selected || localCenter || currentNode?.id || null;
+    // Offload large structural layouts (radial / hierarchical / clustered) to native Rust for 5k-10k node speed!
+    if (rustBridge.isAvailable() && model.nodes.length >= 250 && (kind === 'radial' || kind === 'hierarchical' || kind === 'clustered')) {
+      const idxMap = new Map<string, number>();
+      const nodeKinds = new Array<number>(model.nodes.length);
+      const commIds = new Array<number>(model.nodes.length);
+      let centerIdx = -1;
+      for (let i = 0; i < model.nodes.length; i++) {
+        const n = model.nodes[i];
+        idxMap.set(n.id, i);
+        nodeKinds[i] = n.kind === 'folder' ? 1 : n.kind === 'tag' ? 2 : n.kind === 'ghost' ? 3 : 0;
+        commIds[i] = communities.get(n.id) ?? 0;
+        if (centerId && n.id === centerId) centerIdx = i;
+      }
+      const edgeSrc: number[] = [];
+      const edgeDst: number[] = [];
+      for (let i = 0; i < model.edges.length; i++) {
+        const e = model.edges[i];
+        const s = idxMap.get(e.source);
+        const d = idxMap.get(e.target);
+        if (s !== undefined && d !== undefined) {
+          edgeSrc.push(s);
+          edgeDst.push(d);
+        }
+      }
+      void rustBridge.computeStructuralLayoutNative({
+        kind,
+        nodeCount: model.nodes.length,
+        nodeKinds,
+        edgeSrc,
+        edgeDst,
+        communityIds: commIds,
+        centerIdx,
+        width: size.w,
+        height: size.h,
+      }).then((nativeRes) => {
+        if (!nativeRes || nativeRes.xs.length !== model.nodes.length) return;
+        const nextPos: Record<string, { x: number; y: number }> = { ...posRef.current };
+        const structMap = new Map<string, {
+          role: 'root' | 'hub' | 'bridge' | 'branch' | 'leaf' | 'isolated';
+          tier: number;
+          inDegree: number;
+          outDegree: number;
+          totalDegree: number;
+          authorityScore: number;
+          parentId: string | null;
+          rootId: string | null;
+          childCount: number;
+        }>();
+        for (let i = 0; i < model.nodes.length; i++) {
+          const n = model.nodes[i];
+          nextPos[n.id] = { x: nativeRes.xs[i], y: nativeRes.ys[i] };
+          const tier = nativeRes.tiers[i];
+          const childCount = nativeRes.childCounts[i] ?? 0;
+          const role: 'root' | 'hub' | 'bridge' | 'branch' | 'leaf' | 'isolated' =
+            tier < 0 ? 'isolated' : tier === 0 ? 'root' : n.degree >= 6 ? 'hub' : childCount > 0 ? 'branch' : 'leaf';
+          structMap.set(n.id, {
+            role,
+            tier,
+            inDegree: 0,
+            outDegree: 0,
+            totalDegree: n.degree,
+            authorityScore: nativeRes.authority[i] ?? 0,
+            parentId: nativeRes.parents[i] >= 0 ? (model.nodes[nativeRes.parents[i]]?.id ?? null) : null,
+            rootId: nativeRes.roots[i] >= 0 ? (model.nodes[nativeRes.roots[i]]?.id ?? null) : null,
+            childCount,
+          });
+        }
+        layoutMetaRef.current = {
+          kind,
+          structure: structMap,
+          centerX: size.w / 2,
+          centerY: size.h / 2,
+          rings: nativeRes.rings.length ? nativeRes.rings : undefined,
+          tiers: nativeRes.tierBands.length ? nativeRes.tierBands : undefined,
+          clusters: nativeRes.clusters.length
+            ? nativeRes.clusters.map((c, ci) => ({
+                id: c.id,
+                cx: c.cx,
+                cy: c.cy,
+                radius: c.radius,
+                label: model.nodes[c.hubIdx]?.title || `Cluster ${ci + 1}`,
+                count: c.count,
+                colorIndex: c.id,
+              }))
+            : undefined,
+        };
+        posRef.current = nextPos;
+        spatialDirtyRef.current = true;
+        alphaRef.current = 0;
+        setRunning(false);
+        fitBounds2D(posRef.current);
+        force();
+      });
+      return;
+    }
+    const lm = computeLayoutWithMeta(model, kind, size.w, size.h, centerId, communities);
     layoutMetaRef.current = lm.meta;
     posRef.current = { ...posRef.current, ...lm.positions };
     spatialDirtyRef.current = true;
@@ -5030,14 +5126,14 @@ export function GraphView() {
                 <button
                   type="button"
                   onClick={() => setFilters((f) => ({ ...f, straightEdges: false }))}
-                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${!filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${!filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
                 >
                   {t(lang, 'Изогнутые')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilters((f) => ({ ...f, straightEdges: true }))}
-                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+                  className={`px-2 py-0.5 rounded text-[11px] transition-colors ${filters.straightEdges ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
                 >
                   {t(lang, 'Ровные')}
                 </button>

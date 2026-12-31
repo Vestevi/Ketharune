@@ -8,9 +8,9 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 すべてのプロジェクト、設定、オーディオ ファイルはコンピューターまたは携帯電話上に厳密に保存されます。クラウド、サブスクリプション、テレメトリはありません。
 
-バージョン: **v0.3.0** |ライセンス: **GPL-3.0** |作成者: **Vestevi**
+バージョン: **v0.3.5** |ライセンス: **GPL-3.0** |作成者: **Vestevi**
 
-## v0.3.0 の新機能
+## v0.3.5 の新機能
 
 - **カード関連ネットワーク＆「関連図」スタジオ（`1:N`, `1:1`, `N:1`, `N:M`）** — コルクボードで全4種の関係性を結べ、推移的につながるカード群を自動で1つのネットワークへ統合。通常時はホバー表示のクリーンな直交ルート配線、マグネットポート、自動レイアウトと鮮明なベクターズームを備えた専用の第4ビューを搭載。
 - **インタラクティブ SQLite ER図＆ビジュアル外部キー** — ズーム対応ERキャンバス（`Ctrl+ホイール`・全体表示・DBごとの配置保存）でテーブルを自由に並べ、列ポートからのドラッグ操作だけで本物の `FOREIGN KEY` 制約（`1:N` / `1:1`、`ON DELETE` / `ON UPDATE`）を作成。
@@ -59,15 +59,15 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 ## インストール
 
-事前に構築された `v0.3.0` バイナリは [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) で公開されています。整合性チェックサムは [SHA256SUMS.txt](../../SHA256SUMS.txt) にあります。
+事前に構築された `v0.3.5` バイナリは [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) で公開されています。整合性チェックサムは [SHA256SUMS.txt](../../SHA256SUMS.txt) にあります。
 
 ### Windows (10 / 11、x64)
 
 | オプション | ファイル | 注意事項 |
 |---|---|---|
 | インストーラー (NSIS) | `Ketharune-setup.exe` | 言語の選択と既存のバージョンの検出 |
-| インストーラー (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | 標準の Windows インストーラー パッケージ |
-| ポータブル | `Ketharune portable windows v0.3.0.zip` | インストールは必要ありません。 `portable.txt` は、exe の隣の `KetharuneData` にデータを保存します |
+| インストーラー (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | 標準の Windows インストーラー パッケージ |
+| ポータブル | `Ketharune portable windows v0.3.5.zip` | インストールは必要ありません。 `portable.txt` は、exe の隣の `KetharuneData` にデータを保存します |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune は、作家、脚本家、研究者、ワールドビルダーのた�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0 以降、署名済みリリース APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (最新のデバイス)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 タブレットおよびエミュレーター)
-- `ketharune-0.3.0-universal.apk` (ユニバーサル APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (最新のデバイス)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 タブレットおよびエミュレーター)
+- `ketharune-0.3.5-universal.apk` (ユニバーサル APK)
 
 ## キーボードショートカット
 

@@ -8,9 +8,9 @@ Ketharune est un espace de travail local et mobile pour les écrivains, les scé
 
 Tous les projets, paramètres et fichiers audio restent strictement sur votre ordinateur ou téléphone. Pas de cloud, pas d'abonnement et pas de télémétrie.
 
-Version : **v0.3.0** | Licence : **GPL-3.0** | Auteur : **Vestevi**
+Version : **v0.3.5** | Licence : **GPL-3.0** | Auteur : **Vestevi**
 
-## Nouveautés de la v0.3.0
+## Nouveautés de la v0.3.5
 
 - **Réseaux de relations entre cartes et Studio « Schéma des liens » (`1:N`, `1:1`, `N:1`, `N:M`)** — reliez vos cartes sur le Tableau avec gestion complète des cardinalités et unification automatique des réseaux transitifs, tracés orthogonaux discrets au survol, ports magnétiques et 4e vue dédiée avec zoom vectoriel et mise en page automatique.
 - **Diagramme ER SQLite interactif et clés étrangères visuelles** — agencez vos tables sur une toile ER zoomable (`Ctrl+Molette`, Ajuster, positions mémorisées par base) et tirez un lien depuis une colonne pour créer de vraies contraintes `FOREIGN KEY` (`1:N` et `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ L'interface, les messages backend, les modèles et la Writing Academy sont tradu
 
 ## Installation
 
-Les binaires `v0.3.0` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Les binaires `v0.3.5` prédéfinis sont publiés sur [GitHub Releases](https://github.com/Vestevi/Ketharune/releases). Les sommes de contrôle d'intégrité se trouvent dans [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Option | Déposer | Remarques |
 |---|---|---|
 | Installateur (NSIS) | `Ketharune-setup.exe` | Sélection de la langue et détection des versions existantes |
-| Installateur (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Package d'installation Windows standard |
-| Portable | `Ketharune portable windows v0.3.0.zip` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
+| Installateur (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Package d'installation Windows standard |
+| Portable | `Ketharune portable windows v0.3.5.zip` | Aucune installation requise ; `portable.txt` stocke les données dans `KetharuneData` à côté de l'exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Les packages sont construits par [linux-build.yml](../../.github/workflows/linux
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, versions APK signées)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (appareils les plus modernes)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (tablettes et émulateurs x86)
-- `ketharune-0.3.0-universal.apk` (APK universel)
+- `ketharune-0.3.5-arm64-v8a.apk` (appareils les plus modernes)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (tablettes et émulateurs x86)
+- `ketharune-0.3.5-universal.apk` (APK universel)
 
 ## Raccourcis clavier
 

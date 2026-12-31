@@ -8,9 +8,9 @@ Ketharune ýazyjylar, ssenaristler, gözlegçiler we dünýä gurluşykçylary �
 
 Projectshli taslamalar, sazlamalar we ses faýllary kompýuteriňizde ýa-da telefonyňyzda berk saklanýar. Bulut ýok, abuna ýazylmaýar we telemetriýa ýok.
 
-Wersiýa: ** v0.3.0 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
+Wersiýa: ** v0.3.5 ** | Ygtyýarnama: ** GPL-3.0 ** | Awtory: ** Vestevi **
 
-## v0.3.0 täzelikleri
+## v0.3.5 täzelikleri
 
 - **Kartoçka baglanyşyk torlary we «Baglanyşyk shemasy» studiýasy (`1:N`, `1:1`, `N:1`, `N:M`)** — kartoçkalary ähli baglanyşyk görnüşleri bilen birikdiriň, zynjyrlar awtomatiki ýeke-täk tora birleşýär; kursor eltilende görünýän arassa ortogonal çyzyklar, magnit portlary we wektor zumly 4-nji režim.
 - **Interaktiw SQLite ER-diagrammasy we wizual daşary açarlar** — tablisalary zumly ER kagyzynda ýerleşdiriň (`Ctrl+Tigir`, Sygdyrmak, her baza üçin ýatda saklamak) we sütün portundan çekip hakyky `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) dörediň.
@@ -59,15 +59,15 @@ Interfeýs, arka habarlar, şablonlar we itingazuw akademiýasy 26 dile terjime 
 
 ## Gurnama
 
-Öňünden gurlan `v0.3.0` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Öňünden gurlan `v0.3.5` ikilikler [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) sahypasynda çap edildi. Bütewilik barlaglary [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Wariant | Faýl | Bellikler |
 |---|---|---|
 | Gurnaýjy (NSIS) | `Ketharune-setup.exe` | Dil saýlamak we bar bolan wersiýany kesgitlemek |
-| Gurnaýjy (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
-| Göçme | `Ketharune portable windows v0.3.0.zip` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
+| Gurnaýjy (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Standart Windows Gurnaýjy bukjasy |
+| Göçme | `Ketharune portable windows v0.3.5.zip` | Gurmak hökman däl; `portable.txt` maglumatlary exe-iň gapdalynda `KetharuneData` saklaýar |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarapyndan g
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, gol çekilen APK-lar)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 planşetler we emulýatorlar)
-- `ketharune-0.3.0-universal.apk` (uniwersal APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (häzirki zaman enjamlarynyň köpüsi)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 planşetler we emulýatorlar)
+- `ketharune-0.3.5-universal.apk` (uniwersal APK)
 
 ## Klawiatura gysga ýollary
 

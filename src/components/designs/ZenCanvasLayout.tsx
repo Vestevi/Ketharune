@@ -174,7 +174,7 @@ export function ZenCanvasLayout() {
               {s.ambientActive && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500" />}
             </button>
             {s.ambientOpen && (
-              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-3.5 nd-sheet z-50">
+              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-5 nd-sheet z-50">
                 <AmbientSoundControls compact onClose={() => s.setAmbientOpen(false)} />
               </div>
             )}

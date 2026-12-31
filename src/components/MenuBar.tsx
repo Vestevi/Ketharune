@@ -253,7 +253,7 @@ export function MenuBar({
               {ambientActive && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500" />}
             </button>
             {ambientOpen && (
-              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-3.5 bg-paper dark:bg-dark-bg z-50 max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
+              <div className="keth-popover keth-player-shell absolute right-0 top-10 p-5 bg-paper dark:bg-dark-bg z-50 max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
                 <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
               </div>
             )}

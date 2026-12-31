@@ -490,14 +490,14 @@ export function CommandPalette({
             <button
               type="button"
               onClick={() => { setMode('commands'); setSelectedIndex(0); }}
-              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'commands' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'commands' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               {t(lang, 'Команды')}
             </button>
             <button
               type="button"
               onClick={() => { setMode('files'); setSelectedIndex(0); }}
-              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'files' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary hover:text-ink'}`}
+              className={`px-2 py-0.5 rounded-md transition-colors ${mode === 'files' ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium' : 'text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'}`}
             >
               {t(lang, 'Заметки')}
             </button>

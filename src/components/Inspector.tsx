@@ -765,7 +765,7 @@ export function Inspector() {
                         className={`px-2 py-0.5 rounded-full border text-[11px] flex items-center gap-1 transition-colors ${
                           active
                             ? 'border-accent dark:border-dark-accent bg-accent/15 text-accent dark:text-dark-accent font-semibold'
-                            : 'border-border-light dark:border-dark-border text-ink-secondary hover:text-ink'
+                            : 'border-border-light dark:border-dark-border text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
                         }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: ot.color }} />

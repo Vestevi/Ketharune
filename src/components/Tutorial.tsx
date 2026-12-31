@@ -1210,7 +1210,7 @@ export function Tutorial({ onDone }: { onDone: () => void }) {
                 <button
                   type="button"
                   onClick={() => setTocQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

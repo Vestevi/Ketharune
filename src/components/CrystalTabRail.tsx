@@ -51,10 +51,10 @@ export function CrystalTabRail({
     // so measured dimensions are ALWAYS exact untransformed CSS layout pixels.
     const scaleX = root.offsetWidth > 0 && rRoot.width > 0 ? rRoot.width / root.offsetWidth : 1;
     const scaleY = root.offsetHeight > 0 && rRoot.height > 0 ? rRoot.height / root.offsetHeight : 1;
-    const x = (rBtn.left - rRoot.left) / scaleX - root.clientLeft + root.scrollLeft;
-    const y = (rBtn.top - rRoot.top) / scaleY - root.clientTop + root.scrollTop;
-    const w = rBtn.width / scaleX;
-    const h = rBtn.height / scaleY;
+    const x = Math.round((rBtn.left - rRoot.left) / scaleX - root.clientLeft + root.scrollLeft);
+    const y = Math.round((rBtn.top - rRoot.top) / scaleY - root.clientTop + root.scrollTop);
+    const w = Math.round(rBtn.width / scaleX);
+    const h = Math.round(rBtn.height / scaleY);
     const computed = typeof window !== 'undefined' ? window.getComputedStyle(el) : null;
     const computedRadius = computed?.borderRadius;
     const r = computedRadius && computedRadius !== '0px' ? computedRadius : '8px';

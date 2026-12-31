@@ -22,6 +22,7 @@ import {
 } from '../utils/fonts';
 import { FontGalleryPicker } from './FontGalleryPicker';
 import { CrystalTabRail } from './CrystalTabRail';
+import { CursorSettingsSection } from './CursorSettingsSection';
 import { docTypeLabel, statusLabel } from '../utils/labels';
 import { aiPullModel, aiDownloadOllama, aiStartOllama } from '../utils/ai';
 import { appConfig } from '../core/AppConfig';
@@ -173,6 +174,15 @@ export function SettingsDialog({ onClose }: Props) {
     crystalGlassStrength: st.crystalGlassStrength,
     crystalGlassTint: st.crystalGlassTint,
     cursorGlow: st.cursorGlow,
+    cursorGlowIntensity: st.cursorGlowIntensity,
+    cursorEffect: st.cursorEffect,
+    cursorSkin: st.cursorSkin,
+    customCursorDataUrl: st.customCursorDataUrl,
+    customCursorHotspotX: st.customCursorHotspotX,
+    customCursorHotspotY: st.customCursorHotspotY,
+    customCursorWidth: st.customCursorWidth,
+    customCursorHeight: st.customCursorHeight,
+    customCursorAnimated: st.customCursorAnimated,
     mindColor: st.mindColor,
     mindGrid: st.mindGrid,
     mindNodeWidth: st.mindNodeWidth,
@@ -270,6 +280,9 @@ export function SettingsDialog({ onClose }: Props) {
         crystalGlassStrength: s.crystalGlassStrength,
         crystalGlassTint: s.crystalGlassTint,
         cursorGlow: s.cursorGlow,
+        cursorGlowIntensity: s.cursorGlowIntensity,
+        cursorEffect: s.cursorEffect,
+        cursorSkin: s.cursorSkin,
         editorFont: s.editorFont,
         editorFontSize: s.editorFontSize,
         lineHeight: s.lineHeight,
@@ -819,12 +832,8 @@ export function SettingsDialog({ onClose }: Props) {
                     </div>
                   )}
 
-                  <Row
-                    label="Подсветка вокруг курсора"
-                    hint="Мягкое свечение и блик на кнопках и карточках, следующие за курсором мыши"
-                  >
-                    <Toggle on={s.cursorGlow} onChange={(v) => s.updateSettings({ cursorGlow: v })} />
-                  </Row>
+                {/* 1C. CURSOR GLOW 0-100%, VISUAL EFFECTS, 29 SKINS & GUIDED CUSTOM CURSOR UPLOADER */}
+                <CursorSettingsSection />
                 </div>
 
                 {/* 2. ONE-CLICK MOOD PRESETS (20 themes) + SMART PALETTE GENERATOR */}

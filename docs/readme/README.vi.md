@@ -8,9 +8,9 @@ Ketharune là không gian làm việc dành cho máy tính để bàn và thiế
 
 Tất cả các dự án, cài đặt và tệp âm thanh đều nằm hoàn toàn trên máy tính hoặc điện thoại của bạn. Không có đám mây, không có đăng ký và không có phép đo từ xa.
 
-Phiên bản: **v0.3.0** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
+Phiên bản: **v0.3.5** | Giấy phép: **GPL-3.0** | Tác giả: **Vestevi**
 
-## Có gì mới trong v0.3.0
+## Có gì mới trong v0.3.5
 
 - **Mạng liên kết thẻ & Xưởng «Sơ đồ liên kết» (`1:N`, `1:1`, `N:1`, `N:M`)** — kết nối thẻ trên Bảng thẻ với đủ 4 kiểu quan hệ và tự động hợp nhất mạng bắc cầu, đường nối vuông góc gọn gàng hiển thị khi di chuột, cổng nối từ tính và chế độ xem thứ 4 chuyên biệt có thu phóng vector và tự động sắp xếp.
 - **Sơ đồ ER SQLite tương tác & Khóa ngoại trực quan** — sắp xếp bảng tự do trên khung ER có thu phóng (`Ctrl+Cuộn`, Vừa màn hình, lưu bố cục riêng từng CSDL) và kéo từ cổng cột sang bảng khác để tạo ràng buộc `FOREIGN KEY` thực (`1:N`, `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Giao diện, thông báo phụ trợ, mẫu và Học viện Viết được d�
 
 ## Cài đặt
 
-Các tệp nhị phân `v0.3.0` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn có trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Các tệp nhị phân `v0.3.5` dựng sẵn được xuất bản trên [Bản phát hành GitHub](https://github.com/Vestevi/Ketharune/releases). Tổng kiểm tra tính toàn vẹn có trong [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Lựa chọn | Tài liệu | Ghi chú |
 |---|---|---|
 | Trình cài đặt (NSIS) | `Ketharune-setup.exe` | Lựa chọn ngôn ngữ và phát hiện phiên bản hiện có |
-| Trình cài đặt (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
-| Cầm tay | `Ketharune portable windows v0.3.0.zip` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
+| Trình cài đặt (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Gói cài đặt Windows tiêu chuẩn |
+| Cầm tay | `Ketharune portable windows v0.3.5.zip` | Không cần cài đặt; `portable.txt` lưu trữ dữ liệu trong `KetharuneData` bên cạnh exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Các gói được xây dựng bởi [linux-build.yml](../../.github/workflows/l
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, APK phát hành có chữ ký)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (thiết bị hiện đại nhất)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (máy tính bảng và trình mô phỏng x86)
-- `ketharune-0.3.0-universal.apk` (APK phổ quát)
+- `ketharune-0.3.5-arm64-v8a.apk` (thiết bị hiện đại nhất)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (máy tính bảng và trình mô phỏng x86)
+- `ketharune-0.3.5-universal.apk` (APK phổ quát)
 
 ## Phím tắt
 

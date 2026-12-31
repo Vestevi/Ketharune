@@ -1687,7 +1687,7 @@ export function Editor() {
             )}
           </div>
           {ambientOpen && (
-            <div ref={ambientRef} className="keth-popover keth-player-shell absolute right-4 top-12 z-40 p-3.5 bg-paper dark:bg-dark-bg max-h-[calc(100vh-96px)] overflow-y-auto custom-scrollbar">
+            <div ref={ambientRef} className="keth-popover keth-player-shell absolute right-4 top-12 z-40 p-5 bg-paper dark:bg-dark-bg max-h-[calc(100vh-96px)] overflow-y-auto custom-scrollbar">
               <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
             </div>
           )}
@@ -1944,7 +1944,7 @@ export function Editor() {
           <aside className="w-56 shrink-0 overflow-y-auto custom-scrollbar bg-paper-surface/50 dark:bg-dark-surface/50 p-3 space-y-2 hidden sm:block">
             <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-tertiary">
               <span>{t(lang, 'Оглавление')}</span>
-              <button type="button" onClick={() => setOutlineOpen(false)} className="hover:text-ink"><X className="w-3.5 h-3.5" /></button>
+              <button type="button" onClick={() => setOutlineOpen(false)} className="hover:text-ink dark:hover:text-dark-text"><X className="w-3.5 h-3.5" /></button>
             </div>
             {headingsOutline.length === 0 ? (
               <p className="text-[11px] text-ink-tertiary leading-relaxed">{t(lang, 'Добавьте заголовки (# / ## / ###), чтобы увидеть структуру документа.')}</p>

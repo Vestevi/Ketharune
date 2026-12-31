@@ -497,7 +497,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           }
           setDragId(null); setDropTarget(null);
         }}
-        className={`flex items-center gap-1.5 px-3 h-9 cursor-pointer transition-colors group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSelected ? 'bg-accent/10 dark:bg-dark-accent/10' : ''} ${!node.include && !isFolder ? 'opacity-55' : ''} ${dragId === node.id ? 'opacity-40' : ''} ${dropTarget === node.id ? 'ring-2 ring-accent ring-inset' : ''}`}
+        className={`flex items-center gap-1.5 pl-2.5 pr-2.5 h-9 cursor-pointer transition-colors group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSelected ? 'bg-accent/10 dark:bg-dark-accent/10' : ''} ${!node.include && !isFolder ? 'opacity-55' : ''} ${dragId === node.id ? 'opacity-40' : ''} ${dropTarget === node.id ? 'ring-2 ring-accent ring-inset' : ''}`}
         style={{ paddingLeft: depth * 16 + 10 }}
         onClick={(e) => {
           if (batchMode || e.ctrlKey || e.metaKey) {
@@ -605,7 +605,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
             className="flex-1 text-sm bg-paper dark:bg-dark-bg border border-accent rounded px-1.5 py-0.5 outline-none min-w-0"
           />
         ) : (
-          <span className="flex-1 text-sm truncate" data-i18n-ignore title={displayFileName(node, lang)}>
+          <span className="flex-1 min-w-0 text-sm truncate pr-1" data-i18n-ignore title={displayFileName(node, lang)}>
             {(() => {
               const parts = splitDisplayFileNameParts(node, lang);
               return (
@@ -620,55 +620,60 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
           </span>
         )}
 
-        {!isFolder && (
-          <div
-            className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`}
-            title={t(lang, statusMeta[node.status]?.label ?? node.status)}
-          />
-        )}
-        {node.label !== 'none' && (() => {
-          const customHex = getLabelColorHex(node.label, currentProject?.customLabels);
-          const lblInfo = resolveLabel(node.label, currentProject?.customLabels, lang);
-          return (
+        <div className="flex items-center gap-1 shrink-0 group-hover:hidden group-focus-within:hidden">
+          {!isFolder && (
             <div
-              className={`w-2 h-2 rounded-full shrink-0 ${labelColor[node.label] ?? ''}`}
-              style={!labelColor[node.label] && customHex ? { backgroundColor: customHex } : undefined}
-              title={lblInfo.name}
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[node.status]}`}
+              title={t(lang, statusMeta[node.status]?.label ?? node.status)}
             />
-          );
-        })()}
-        {wc > 0 && <span className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary tabular-nums">{wc}</span>}
+          )}
+          {node.label !== 'none' && (() => {
+            const customHex = getLabelColorHex(node.label, currentProject?.customLabels);
+            const lblInfo = resolveLabel(node.label, currentProject?.customLabels, lang);
+            return (
+              <div
+                className={`w-2 h-2 rounded-full shrink-0 ${labelColor[node.label] ?? ''}`}
+                style={!labelColor[node.label] && customHex ? { backgroundColor: customHex } : undefined}
+                title={lblInfo.name}
+              />
+            );
+          })()}
+          {isPinned && <Pin className="w-3 h-3 text-accent dark:text-dark-accent shrink-0" />}
+          {wc > 0 && <span className="text-[11px] text-ink-tertiary dark:text-dark-text-tertiary tabular-nums">{wc}</span>}
+        </div>
 
-        <button
-          onClick={(e) => { e.stopPropagation(); togglePin(node.id); }}
-          className={`${isPinned ? 'opacity-100 text-accent dark:text-dark-accent' : 'opacity-0 group-hover:opacity-100 text-ink-tertiary hover:text-accent'} p-1 hover:bg-accent/10 rounded transition-opacity`}
-          title={isPinned ? t(lang, 'Открепить') : t(lang, 'Закрепить')}
-        >
-          <Pin className="w-3 h-3" />
-        </button>
-        <button
-          onClick={(e) => { e.stopPropagation(); duplicateNode(node.id); }}
-          className="opacity-0 group-hover:opacity-100 p-1 hover:bg-paper dark:hover:bg-dark-bg rounded transition-opacity"
-          title={t(lang, 'Дублировать')}
-        >
-          <Copy className="w-3 h-3 text-ink-secondary dark:text-dark-text-secondary" />
-        </button>
-        {onExportNode && (
+        <div className="hidden group-hover:flex group-focus-within:flex items-center gap-0.5 shrink-0">
           <button
-            onClick={(e) => { e.stopPropagation(); onExportNode(node); }}
-            className="opacity-0 group-hover:opacity-100 p-1 hover:bg-accent/10 rounded transition-opacity"
-            title={t(lang, 'Экспорт элемента')}
+            onClick={(e) => { e.stopPropagation(); togglePin(node.id); }}
+            className={`${isPinned ? 'text-accent dark:text-dark-accent' : 'text-ink-tertiary hover:text-accent'} p-1 hover:bg-accent/10 rounded transition-colors`}
+            title={isPinned ? t(lang, 'Открепить') : t(lang, 'Закрепить')}
           >
-            <Download className="w-3 h-3 text-accent dark:text-dark-accent" />
+            <Pin className="w-3 h-3" />
           </button>
-        )}
-        <button
-          onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/10 rounded transition-opacity"
-          title={t(lang, 'Удалить в корзину')}
-        >
-          <Trash2 className="w-3 h-3 text-red-500" />
-        </button>
+          <button
+            onClick={(e) => { e.stopPropagation(); duplicateNode(node.id); }}
+            className="p-1 hover:bg-paper dark:hover:bg-dark-bg rounded transition-colors"
+            title={t(lang, 'Дублировать')}
+          >
+            <Copy className="w-3 h-3 text-ink-secondary dark:text-dark-text-secondary" />
+          </button>
+          {onExportNode && (
+            <button
+              onClick={(e) => { e.stopPropagation(); onExportNode(node); }}
+              className="p-1 hover:bg-accent/10 rounded transition-colors"
+              title={t(lang, 'Экспорт элемента')}
+            >
+              <Download className="w-3 h-3 text-accent dark:text-dark-accent" />
+            </button>
+          )}
+          <button
+            onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
+            className="p-1 hover:bg-red-500/10 rounded transition-colors"
+            title={t(lang, 'Удалить в корзину')}
+          >
+            <Trash2 className="w-3 h-3 text-red-500" />
+          </button>
+        </div>
       </div>
     );
   };
@@ -800,7 +805,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
               className={`px-1.5 py-0.5 rounded text-[10px] transition-colors flex items-center gap-0.5 ${
                 activeCollectionId === col.id
                   ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg font-medium'
-                  : 'bg-paper-elevated/70 dark:bg-dark-elevated/70 text-ink-secondary hover:text-ink'
+                  : 'bg-paper-elevated/70 dark:bg-dark-elevated/70 text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
               }`}
             >
               <span>{col.builtin ? t(lang, col.name) : col.name}</span>
@@ -883,7 +888,7 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                           <button
                             type="button"
                             onClick={() => void handleRenameTagGlobally(tg.fullTag)}
-                            className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-paper dark:hover:bg-dark-bg text-ink-tertiary hover:text-accent"
+                            className="hidden group-hover:inline-flex p-0.5 rounded hover:bg-paper dark:hover:bg-dark-bg text-ink-tertiary hover:text-accent shrink-0"
                             title={t(lang, 'Переименовать тег во всём проекте')}
                           >
                             <Pencil className="w-2.5 h-2.5" />
@@ -1046,10 +1051,10 @@ export function Binder({ onExportNode }: { onExportNode?: (node: Node) => void }
                   className={`flex items-center gap-2 px-3 py-1.5 cursor-pointer text-xs group hover:bg-paper-elevated dark:hover:bg-dark-elevated ${isSel ? 'bg-accent/10 text-accent dark:text-dark-accent' : ''}`}
                 >
                   {renderNodeIcon(pn, 'w-3.5 h-3.5')}
-                  <span className="flex-1 truncate" data-i18n-ignore>{displayFileName(pn, lang) || t(lang, 'Без названия')}</span>
+                  <span className="flex-1 min-w-0 truncate pr-1" data-i18n-ignore title={displayFileName(pn, lang)}>{displayFileName(pn, lang) || t(lang, 'Без названия')}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); togglePin(pn.id); }}
-                    className="opacity-0 group-hover:opacity-100 text-ink-tertiary hover:text-red-500"
+                    className="hidden group-hover:inline-flex text-ink-tertiary hover:text-red-500 shrink-0"
                     title={t(lang, 'Открепить')}
                   >
                     ✕

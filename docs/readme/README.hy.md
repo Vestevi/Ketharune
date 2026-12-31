@@ -8,9 +8,9 @@ Ketharune-ը գրողների, սցենարիստների, հետազոտողն�
 
 Բոլոր նախագծերը, կարգավորումները և աուդիո ֆայլերը խստորեն մնում են ձեր համակարգչում կամ հեռախոսում: Ոչ ամպ, ոչ բաժանորդագրություններ և ոչ հեռաչափություն:
 
-Տարբերակ՝ **v0.3.0** | Լիցենզիա՝ **GPL-3.0** | Հեղինակ՝ **Vestevi**
+Տարբերակ՝ **v0.3.5** | Լիցենզիա՝ **GPL-3.0** | Հեղինակ՝ **Vestevi**
 
-## Ինչ նորություն կա v0.3.0-ում
+## Ինչ նորություն կա v0.3.5-ում
 
 - **Քարտերի կապերի ցանցեր և «Կապերի սխեմա» ստուդիա (`1:N`, `1:1`, `N:1`, `N:M`)** — միացրեք քարտերը բոլոր տեսակի կապերով՝ տրանզիտիվ շղթաների ավտոմատ միավորմամբ, մաքուր ուղղանկյուն գծերով (ըստ լռելյայնի՝ կուրսորը պահելիս), մագնիսական միակցիչներով և 4-րդ դիտման ռեժիմով։
 - **Ինտերակտիվ SQLite ER-դիագրամ և տեսողական արտաքին բանալիներ** — ազատ դասավորեք աղյուսակները զումով ER կտավում (`Ctrl+Անիվ`, Տեղավորել, ըստ բազայի պահպանում) և քաշելով ստեղծեք իրական `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`)։
@@ -59,15 +59,15 @@ Ketharune-ը գրողների, սցենարիստների, հետազոտողն�
 
 ## Տեղադրում
 
-Նախապես ստեղծված `v0.3.0` երկուականները հրապարակվում են [GitHub Releases](https://github.com/Vestevi/Ketharune/releases): Ամբողջականության ստուգման գումարները գտնվում են [SHA256SUMS.txt](../../SHA256SUMS.txt):
+Նախապես ստեղծված `v0.3.5` երկուականները հրապարակվում են [GitHub Releases](https://github.com/Vestevi/Ketharune/releases): Ամբողջականության ստուգման գումարները գտնվում են [SHA256SUMS.txt](../../SHA256SUMS.txt):
 
 ### Windows (10/11, x64)
 
 | Տարբերակ | Ֆայլ | Նշումներ |
 |---|---|---|
 | Տեղադրող (NSIS) | `Ketharune-setup.exe` | Լեզվի ընտրություն և գոյություն ունեցող տարբերակի հայտնաբերում |
-| Տեղադրող (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Ստանդարտ Windows Installer փաթեթ |
-| Դյուրակիր | `Ketharune portable windows v0.3.0.zip` | Տեղադրում չի պահանջվում; `portable.txt` տվյալները պահում է `KetharuneData` exe-ի կողքին |
+| Տեղադրող (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Ստանդարտ Windows Installer փաթեթ |
+| Դյուրակիր | `Ketharune portable windows v0.3.5.zip` | Տեղադրում չի պահանջվում; `portable.txt` տվյալները պահում է `KetharuneData` exe-ի կողքին |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune-ը գրողների, սցենարիստների, հետազոտողն�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, ստորագրված թողարկման APK-ներ)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (ամենաժամանակակից սարքեր)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 պլանշետներ և էմուլյատորներ)
-- `ketharune-0.3.0-universal.apk` (ունիվերսալ APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (ամենաժամանակակից սարքեր)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 պլանշետներ և էմուլյատորներ)
+- `ketharune-0.3.5-universal.apk` (ունիվերսալ APK)
 
 ## Ստեղնաշարի դյուրանցումներ
 

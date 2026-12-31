@@ -175,6 +175,29 @@ describe('Low-RAM / Low-VRAM Artboard Engine', () => {
     assert.ok(elapsed < 400, `Flood fill on 1024x1024 took too long: ${elapsed.toFixed(1)}ms`);
   });
 
+  it('flood fill never bleeds from dark brown stroke into adjacent black stroke at tolerance 32', () => {
+    const w = 128;
+    const h = 128;
+    const data = new Uint8ClampedArray(w * h * 4);
+    data.fill(255);
+    for (let y = 10; y < 118; y++) {
+      for (let x = 40; x < 60; x++) {
+        const i = (y * w + x) * 4;
+        data[i] = 65; data[i + 1] = 30; data[i + 2] = 0; data[i + 3] = 255;
+      }
+      for (let x = 60; x < 80; x++) {
+        const i = (y * w + x) * 4;
+        data[i] = 0; data[i + 1] = 0; data[i + 2] = 0; data[i + 3] = 255;
+      }
+    }
+    const changed = floodFillRgbaBuffer(data, w, h, 50, 64, [59, 130, 246, 255], 32);
+    assert.equal(changed, true);
+    const brownIdx = (64 * w + 50) * 4;
+    assert.deepEqual([data[brownIdx], data[brownIdx + 1], data[brownIdx + 2]], [59, 130, 246]);
+    const blackIdx = (64 * w + 62) * 4;
+    assert.deepEqual([data[blackIdx], data[blackIdx + 1], data[blackIdx + 2]], [0, 0, 0]);
+  });
+
   it('checkGrammar immediately rejects artboard JSON & base64 image payloads in <5ms (prevents UI deadlock)', async () => {
     const doc = createEmptyArtboardDocument({ width: 1080, height: 1080 });
     doc.layers[0].dataUrl = 'data:image/png;base64,' + 'A'.repeat(400_000);

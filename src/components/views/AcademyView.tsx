@@ -75,9 +75,11 @@ import {
   computeRecommendedModules,
   createDefaultConfig,
   createEmptyProgress,
+  ensureAcademyRuBaseLoaded,
   getAllCatalogTotals,
   getCourseStats,
   getNextUncompletedLesson,
+  isAcademyRuBaseLoaded,
   loadAcademyState,
   saveAcademyState,
 } from '../../data/academy/builder';
@@ -242,9 +244,21 @@ export function AcademyView({ onClose }: AcademyViewProps) {
   const readerScrollRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Partial<Record<LessonTabId, HTMLDivElement | null>>>({});
 
+  const [ruBaseReady, setRuBaseReady] = useState<boolean>(() => isAcademyRuBaseLoaded());
   const [academyLocale, setAcademyLocale] = useState<AcademyLocaleBundle | null>(() =>
     getCachedAcademyLocale(lang),
   );
+
+  useEffect(() => {
+    if (ruBaseReady) return;
+    let active = true;
+    void ensureAcademyRuBaseLoaded().then((ok) => {
+      if (active && ok) setRuBaseReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [ruBaseReady]);
 
   useEffect(() => {
     let active = true;
@@ -278,15 +292,17 @@ export function AcademyView({ onClose }: AcademyViewProps) {
     [academyLocale],
   );
   const localizedCoreModules = useMemo(
-    () => ALL_CORE_MODULES.map((m) => localizeModule(m, academyLocale)),
-    [academyLocale],
+    () => (ruBaseReady ? ALL_CORE_MODULES.map((m) => localizeModule(m, academyLocale)) : []),
+    [academyLocale, ruBaseReady],
   );
   const localizedAllCatalogModules = useMemo(
     () =>
-      [...ALL_CORE_MODULES, ...Object.values(FORMAT_MODULES)].map((m) =>
-        localizeModule(m, academyLocale),
-      ),
-    [academyLocale],
+      ruBaseReady
+        ? [...ALL_CORE_MODULES, ...Object.values(FORMAT_MODULES)].map((m) =>
+            localizeModule(m, academyLocale),
+          )
+        : [],
+    [academyLocale, ruBaseReady],
   );
   const localizedGlossary = useMemo(
     () => localizeGlossary(ACADEMY_GLOSSARY, academyLocale),
@@ -308,11 +324,11 @@ export function AcademyView({ onClose }: AcademyViewProps) {
   const activeConfig = mode === 'course' && savedConfig ? savedConfig : draftConfig;
   const compiledCourse = useMemo(
     () => localizeCompiledCourse(compileCourse(activeConfig), academyLocale),
-    [activeConfig, academyLocale],
+    [activeConfig, academyLocale, ruBaseReady],
   );
   const draftPreviewCourse = useMemo(
     () => localizeCompiledCourse(compileCourse(draftConfig), academyLocale),
-    [draftConfig, academyLocale],
+    [draftConfig, academyLocale, ruBaseReady],
   );
 
   const flatLessons = useMemo(() => {

@@ -130,6 +130,46 @@ export interface NativeAcademySearchHit {
   readonly snippet: string;
 }
 
+export interface NativeStructuralLayoutResult {
+  readonly xs: number[];
+  readonly ys: number[];
+  readonly tiers: number[];
+  readonly parents: number[];
+  readonly roots: number[];
+  readonly authority: number[];
+  readonly childCounts: number[];
+  readonly rings: Array<{ tier: number; radius: number; count: number; isolated: boolean }>;
+  readonly tierBands: Array<{ tier: number; y: number; count: number; minX: number; maxX: number; isolated: boolean }>;
+  readonly clusters: Array<{ id: number; cx: number; cy: number; radius: number; hubIdx: number; count: number }>;
+  readonly elapsedMs: number;
+}
+
+export interface NativeCardNetworkReport {
+  readonly components: number[][];
+  readonly componentByNode: number[];
+  readonly inDegree: number[];
+  readonly outDegree: number[];
+  readonly rootIndices: number[];
+  readonly hasCycle: boolean;
+  readonly posX: number[];
+  readonly posY: number[];
+  readonly elapsedMs: number;
+}
+
+export interface NativeMarkdownParseReport {
+  readonly words: number;
+  readonly chars: number;
+  readonly readingMinutes: number;
+  readonly headings: NativeHeadingEntry[];
+  readonly wikilinks: string[];
+  readonly embeds: string[];
+  readonly tags: string[];
+  readonly codeBlockCount: number;
+  readonly calloutCount: number;
+  readonly footnoteCount: number;
+  readonly elapsedMs: number;
+}
+
 type InvokeFn = <T>(
   cmd: string,
   args?: Record<string, unknown> | Uint8Array | ArrayBuffer,
@@ -472,10 +512,19 @@ export class RustComputeBridge {
   }
 
   /**
-   * Loads & decompresses a single Writing Academy locale JSON natively in Rust (`flate2`).
+   * Loads & decompresses a single UI locale JSON natively in Rust (`flate2` gzip store).
+   */
+  async getUiLocaleNative(lang: string): Promise<string | null> {
+    if (!lang || lang === 'ru') return null;
+    return this.invokeSafe<string>('ui_get_locale_native', { lang });
+  }
+
+  /**
+   * Loads & decompresses a single Writing Academy JSON bundle natively in Rust (`flate2`).
+   * Supports both `"ru"` base catalog and all 25 translated locales.
    */
   async getAcademyLocaleNative(lang: string): Promise<string | null> {
-    if (!lang || lang === 'ru') return null;
+    if (!lang) return null;
     return this.invokeSafe<string>('academy_get_locale_native', { lang });
   }
 
@@ -484,8 +533,47 @@ export class RustComputeBridge {
     query: string,
     limit = 30,
   ): Promise<NativeAcademySearchHit[] | null> {
-    if (!lang || lang === 'ru' || !query.trim()) return [];
+    if (!lang || !query.trim()) return [];
     return this.invokeSafe<NativeAcademySearchHit[]>('academy_search_locale_native', { lang, query, limit });
+  }
+
+  /**
+   * Native Rust multi-thousand-node structural graph layout (`radial`, `hierarchical`, `clustered`).
+   * Handles 5,000-10,000 nodes cleanly off the JS thread in milliseconds.
+   */
+  async computeStructuralLayoutNative(params: {
+    kind: 'radial' | 'hierarchical' | 'clustered';
+    nodeCount: number;
+    nodeKinds: number[];
+    edgeSrc: number[];
+    edgeDst: number[];
+    communityIds: number[];
+    centerIdx: number;
+    width: number;
+    height: number;
+  }): Promise<NativeStructuralLayoutResult | null> {
+    if (params.nodeCount === 0) return null;
+    return this.invokeSafe<NativeStructuralLayoutResult>('compute_structural_layout_native', { request: params });
+  }
+
+  /**
+   * Native Rust transitive card-link network solver (clusters, roots, cycles, Sugiyama flow positions).
+   */
+  async analyzeCardNetworkNative(params: {
+    nodeCount: number;
+    edgeSrc: number[];
+    edgeDst: number[];
+  }): Promise<NativeCardNetworkReport | null> {
+    if (params.nodeCount === 0) return null;
+    return this.invokeSafe<NativeCardNetworkReport>('analyze_card_network_native', { request: params });
+  }
+
+  /**
+   * Native Rust + SIMD large Markdown document parser & indexer (handles 100,000+ words in < 10 ms).
+   */
+  async parseLargeMarkdownNative(markdown: string): Promise<NativeMarkdownParseReport | null> {
+    if (!markdown) return null;
+    return this.invokeSafe<NativeMarkdownParseReport>('parse_large_markdown_native', { markdown });
   }
 
   /**

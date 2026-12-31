@@ -10,6 +10,7 @@ import { downloadTextFile } from '../../utils/exportOutline';
 import { checkGrammar } from '../../utils/grammarEngine';
 import type { GrammarIssue } from '../../utils/grammarEngine';
 import { Wand2, Crosshair, Download, Check, EyeOff, BarChart3, Flame, Users, ShieldCheck, AlertTriangle, Plus } from 'lucide-react';
+import { HelpTip } from '../HelpTip';
 import { t, trBackend, formatNumber } from '../../i18n';
 import { rustBridge, RustComputeBridge, type NativeProjectMetrics } from '../../core/RustBridge';
 
@@ -533,10 +534,13 @@ export function AnalyticsView() {
     downloadTextFile(`${slug}-analytics.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
   };
 
-  const metric = (label: string, value: string | number) => (
-    <div className="flex justify-between text-sm py-1 border-b border-border-light dark:border-dark-border last:border-0">
-      <span className="text-ink-secondary dark:text-dark-text-secondary">{label}</span>
-      <span className="font-medium">{value}</span>
+  const metric = (label: string, value: string | number, hint?: string) => (
+    <div className="flex items-center justify-between gap-2 text-sm py-1.5 border-b border-border-light dark:border-dark-border last:border-0">
+      <span className="text-ink-secondary dark:text-dark-text-secondary flex items-center gap-1.5 min-w-0">
+        <span className="truncate">{label}</span>
+        {hint && <HelpTip text={hint} />}
+      </span>
+      <span className="font-medium tabular-nums shrink-0">{value}</span>
     </div>
   );
 
@@ -678,16 +682,69 @@ export function AnalyticsView() {
 
         {readability && showReadability && (
           <div className="card">
-            <div className="text-sm font-semibold mb-2">{t(lang, 'Читабельность')}</div>
-            {metric('Flesch Reading Ease', readability.fleschReadingEase.toFixed(1))}
-            {metric('Flesch-Kincaid Grade', readability.fleschKincaidGrade.toFixed(1))}
-            {metric('Gunning Fog', readability.gunningFog.toFixed(1))}
-            {metric('SMOG', readability.smogIndex.toFixed(1))}
-            {metric('Coleman-Liau', readability.colemanLiau.toFixed(1))}
-            {metric('ARI', readability.automatedReadability.toFixed(1))}
-            {metric('Dale-Chall', readability.daleChall.toFixed(1))}
-            {metric('Linsear Write', readability.linsearWrite.toFixed(1))}
-            <div className="text-xs text-ink-secondary dark:text-dark-text-secondary mt-2">{trBackend(lang, readability.interpretation)}</div>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="text-sm font-semibold flex items-center gap-1.5">
+                <span>{t(lang, 'Читабельность')}</span>
+                <HelpTip text={t(lang, 'Классические лингвистические формулы оценивают сложность текста по длине предложений, слогам и редким словам. Нажмите на «?» рядом с любым индексом, чтобы узнать, что он измеряет и какие значения считаются оптимальными.')} />
+              </div>
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-accent/12 text-accent dark:text-dark-accent font-medium">
+                {trBackend(lang, readability.interpretation)}
+              </span>
+            </div>
+            {metric(
+              t(lang, 'Лёгкость чтения (Flesch Reading Ease)'),
+              readability.fleschReadingEase.toFixed(1),
+              t(lang, 'Шкала Флеша от 0 до 100: чем выше балл, тем проще текст. 80–100 — очень легко; 60–75 — комфортная художественная проза; 35–55 — плотный публицистический стиль; ниже 30 — сложный научный или академический текст.'),
+            )}
+            {metric(
+              t(lang, 'Уровень образования (Flesch-Kincaid)'),
+              readability.fleschKincaidGrade.toFixed(1),
+              t(lang, 'Показывает примерное число лет обучения, нужное для свободного понимания текста. Для большинства романов оптимально 6–10; 11–13 — уровень старшей школы и вуза; выше 15 — тяжёлый академический слог.'),
+            )}
+            {metric(
+              t(lang, 'Индекс туманности (Gunning Fog)'),
+              readability.gunningFog.toFixed(1),
+              t(lang, 'Оценивает «затуманенность» речи по длине предложений и доле длинных многосложных слов. 7–10 — ясный и живой текст; 11–14 — деловая и аналитическая проза; выше 16 — перегруженные конструкции.'),
+            )}
+            {metric(
+              t(lang, 'Индекс сложных слов (SMOG)'),
+              readability.smogIndex.toFixed(1),
+              t(lang, 'Simple Measure of Gobbledygook — оценивает долю слов из 3 и более слогов. Чем ниже число, тем легче текст воспринимается с первого прочтения (для художественной прозы обычно 8–12).'),
+            )}
+            {metric(
+              t(lang, 'Символьный индекс (Coleman-Liau)'),
+              readability.colemanLiau.toFixed(1),
+              t(lang, 'В отличие от слоговых формул, опирается на среднее число букв в слове и слов в предложении — поэтому стабильно работает на разных языках. Значение соответствует ориентировочному классу обучения.'),
+            )}
+            {metric(
+              t(lang, 'Автоматический индекс (ARI)'),
+              readability.automatedReadability.toFixed(1),
+              t(lang, 'Automated Readability Index — вычисляет сложность по числу символов на слово и слов на предложение. Удобен для контроля длины фраз: 6–10 — лёгкое чтение, 12+ — плотные развёрнутые предложения.'),
+            )}
+            {metric(
+              t(lang, 'Индекс знакомых слов (Dale-Chall)'),
+              readability.daleChall.toFixed(1),
+              t(lang, 'Сравнивает лексику текста со списком самых частых и знакомых читателю слов. Ниже 5.0 — очень простой язык; 6.0–7.9 — понятен широкой аудитории; 9.0 и выше — много редких или специальных терминов.'),
+            )}
+            {metric(
+              t(lang, 'Индекс сжатости (Linsear Write)'),
+              readability.linsearWrite.toFixed(1),
+              t(lang, 'Разработан для оценки ясности инструкций и технических текстов по соотношению простых и многосложных слов. Более низкий балл означает более ясные, чёткие и энергичные фразы.'),
+            )}
+            <div className="mt-2.5 pt-2 border-t border-border-light/60 dark:border-dark-border/60 space-y-1.5">
+              {(() => {
+                const clamped = Math.max(0, Math.min(100, readability.fleschReadingEase));
+                const barColor = clamped >= 60 ? 'bg-emerald-500' : clamped >= 40 ? 'bg-amber-500' : 'bg-rose-500';
+                return (
+                  <div className="h-1.5 w-full rounded-full bg-paper-elevated dark:bg-dark-elevated overflow-hidden">
+                    <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${clamped}%` }} />
+                  </div>
+                );
+              })()}
+              <div className="flex items-center justify-between gap-2 text-[11px] text-ink-tertiary dark:text-dark-text-tertiary">
+                <span>{t(lang, 'Ориентир для прозы: Флеш 55–80 · уровень 6–10')}</span>
+              </div>
+            </div>
           </div>
         )}
 
@@ -1099,7 +1156,7 @@ export function AnalyticsView() {
                     <button
                       onClick={() => setDismissedIssues((s) => new Set(s).add(key))}
                       title={t(lang, 'Скрыть замечание')}
-                      className="p-1 text-ink-tertiary hover:text-ink"
+                      className="p-1 text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
                     >
                       <EyeOff className="w-3 h-3" />
                     </button>

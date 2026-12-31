@@ -8,9 +8,9 @@ Ketharune yazarlar, senaristler, araştırmacılar ve dünya inşaatçıları i�
 
 Tüm projeler, ayarlar ve ses dosyaları kesinlikle bilgisayarınızda veya telefonunuzda kalır. Bulut yok, abonelik yok ve telemetri yok.
 
-Sürüm: **v0.3.0** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
+Sürüm: **v0.3.5** | Lisans: **GPL-3.0** | Yazar: **Vestevi**
 
-## v0.3.0 Yenilikleri
+## v0.3.5 Yenilikleri
 
 - **Kart İlişki Ağları ve «Bağlantı Şeması» Stüdyosu (`1:N`, `1:1`, `N:1`, `N:M`)** — Kartlar görünümünde tüm kardinalitelerle kart bağlayın, geçişli zincirler otomatik olarak tek ağda birleşsin; üzerine gelince görünen temiz dik açılı çizgiler, manyetik bağlantı noktaları, otomatik yerleşim ve keskin vektör yakınlaştırmalı 4. görünüm.
 - **Etkileşimli SQLite ER Diyagramı ve Görsel Foreign Key’ler** — yakınlaştırılabilir ER tuvalinde (`Ctrl+Tekerlek`, Sığdır, veritabanı başına kayıtlı yerleşim) tabloları düzenleyin ve sütun portundan sürükleyerek gerçek `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) oluşturun.
@@ -59,15 +59,15 @@ Arayüz, arka uç mesajları, şablonlar ve Yazma Akademisi 26 dile çevrilmişt
 
 ## Kurulum
 
-Önceden oluşturulmuş `v0.3.0` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
+Önceden oluşturulmuş `v0.3.5` ikili dosyaları [GitHub Sürümlerinde](https://github.com/Vestevi/Ketharune/releases) yayınlanır. Bütünlük sağlama toplamları [SHA256SUMS.txt](../../SHA256SUMS.txt) dosyasındadır.
 
 ### Windows (10/11, x64)
 
 | Seçenek | Dosya | Notlar |
 |---|---|---|
 | Yükleyici (NSIS) | `Ketharune-setup.exe` | Dil seçimi ve mevcut sürüm tespiti |
-| Yükleyici (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Standart Windows Installer paketi |
-| Taşınabilir | `Ketharune portable windows v0.3.0.zip` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
+| Yükleyici (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Standart Windows Installer paketi |
+| Taşınabilir | `Ketharune portable windows v0.3.5.zip` | Kurulum gerekmez; `portable.txt`, verileri exe'nin yanındaki `KetharuneData` dizininde saklar |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Paketler [linux-build.yml](../../.github/workflows/linux-build.yml) tarafından 
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, imzalı sürüm APK'ları)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (çoğu modern cihaz)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (x86 tablet ve emülatörler)
-- `ketharune-0.3.0-universal.apk` (evrensel APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (çoğu modern cihaz)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (x86 tablet ve emülatörler)
+- `ketharune-0.3.5-universal.apk` (evrensel APK)
 
 ## Klavye Kısayolları
 

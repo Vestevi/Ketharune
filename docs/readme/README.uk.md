@@ -8,9 +8,9 @@ Ketharune — це локальний настільний і мобільний
 
 Усі проекти, налаштування та аудіофайли зберігаються виключно на вашому комп’ютері чи телефоні. Ні хмари, ні підписок, ні телеметрії.
 
-Версія: **v0.3.0** | Ліцензія: **GPL-3.0** | Автор: **Vestevi**
+Версія: **v0.3.5** | Ліцензія: **GPL-3.0** | Автор: **Vestevi**
 
-## Що нового у v0.3.0
+## Що нового у v0.3.5
 
 - **Мережі зв’язків карток і студія «Схема зв’язків» (`1:N`, `1:1`, `N:1`, `N:M`)** — поєднуйте картки на дошці з усіма типами кардинальності та автоматичним об’єднанням транзитивних ланцюжків у єдину мережу; чисті ортогональні лінії при наведенні, магнітні порти, автоукладка й чіткий векторний зум у 4-му режимі.
 - **Інтерактивна ER-діаграма SQLite та візуальні зовнішні ключі** — вільно розташовуйте таблиці на масштабованій ER-схемі (`Ctrl+Колесо`, Вписати, окреме збереження для кожної БД) і перетягуйте від стовпця до таблиці для створення справжніх `FOREIGN KEY` (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`).
@@ -59,15 +59,15 @@ Ketharune — це локальний настільний і мобільний
 
 ## монтаж
 
-Попередньо зібрані двійкові файли `v0.3.0` опубліковані на [Випуски GitHub](https://github.com/Vestevi/Ketharune/releases). Контрольні суми цілісності містяться в [SHA256SUMS.txt](../../SHA256SUMS.txt).
+Попередньо зібрані двійкові файли `v0.3.5` опубліковані на [Випуски GitHub](https://github.com/Vestevi/Ketharune/releases). Контрольні суми цілісності містяться в [SHA256SUMS.txt](../../SHA256SUMS.txt).
 
 ### Windows (10/11, x64)
 
 | Варіант | Файл | Примітки |
 |---|---|---|
 | Інсталятор (NSIS) | `Ketharune-setup.exe` | Вибір мови та визначення наявної версії |
-| Інсталятор (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Стандартний пакет інсталятора Windows |
-| Портативний | `Ketharune portable windows v0.3.0.zip` | Встановлювати не потрібно; `portable.txt` зберігає дані в `KetharuneData` поруч із exe |
+| Інсталятор (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Стандартний пакет інсталятора Windows |
+| Портативний | `Ketharune portable windows v0.3.5.zip` | Встановлювати не потрібно; `portable.txt` зберігає дані в `KetharuneData` поруч із exe |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune — це локальний настільний і мобільний
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, підписані випуски APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (найбільш сучасні пристрої)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (планшети x86 і емулятори)
-- `ketharune-0.3.0-universal.apk` (універсальний APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (найбільш сучасні пристрої)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (планшети x86 і емулятори)
+- `ketharune-0.3.5-universal.apk` (універсальний APK)
 
 ## Комбінації клавіш
 

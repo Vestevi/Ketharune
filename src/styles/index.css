@@ -1172,17 +1172,18 @@ html[data-design="cyber"] .keth-modal-header {
 
 /* --- Player wrapper consistent breathing room & guaranteed scroll bounds --- */
 .keth-player-shell {
-  width: 392px;
+  width: 412px;
   max-width: 94vw;
   max-height: calc(100vh - 84px);
+  padding: 18px 20px !important;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 html[data-design="zen"] .keth-player-shell {
-  width: 404px;
+  width: 420px;
 }
 html[data-design="cyber"] .keth-player-shell {
-  width: 400px;
+  width: 416px;
 }
 
 /* ==========================================================================
@@ -1330,10 +1331,9 @@ html[data-crystal-glass="1"] header {
   z-index: 45;
 }
 
-/* Floating modals, popovers, dropdowns & music player */
+/* Floating modals, popovers, dropdowns & music player (single unified shell — never double-framed!) */
 html[data-crystal-glass="1"] .keth-modal,
-html[data-crystal-glass="1"] .keth-popover,
-html[data-crystal-glass="1"] .keth-player-shell > div {
+html[data-crystal-glass="1"] .keth-popover {
   background-color: rgb(var(--cg-glass-rgb) / var(--cg-surface-alpha, 0.52)) !important;
   background-image: linear-gradient(
     135deg,
@@ -1349,15 +1349,22 @@ html[data-crystal-glass="1"] .keth-player-shell > div {
 }
 
 html[data-crystal-glass="1"].dark .keth-modal,
-html[data-crystal-glass="1"].dark .keth-popover,
-html[data-crystal-glass="1"].dark .keth-player-shell > div {
-  background-color: rgb(var(--cg-glass-rgb) / min(0.84, calc(var(--cg-surface-alpha, 0.52) + 0.24))) !important;
+html[data-crystal-glass="1"].dark .keth-popover {
+  background-color: rgb(var(--cg-glass-rgb) / min(0.92, calc(var(--cg-surface-alpha, 0.52) + 0.34))) !important;
   background-image: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.11) 0%,
     rgba(255, 255, 255, 0.02) 48%,
     rgba(255, 255, 255, 0.06) 100%
   ) !important;
+}
+
+/* Prevent unblurred underlying manuscript text from bleeding through the Crystal Glass player popover */
+html[data-crystal-glass="1"] .keth-player-shell {
+  background-color: rgb(var(--cg-glass-rgb) / 0.94) !important;
+}
+html[data-crystal-glass="1"].dark .keth-player-shell {
+  background-color: rgb(var(--cg-glass-rgb) / 0.96) !important;
 }
 
 /* Cards & floating surfaces across WelcomeScreen, Academy, Corkboard, Analytics, Settings */
@@ -1397,14 +1404,26 @@ html[data-crystal-glass="1"] .card:hover {
   border-color: rgb(var(--accent-rgb) / 0.45);
 }
 
-/* Keep card text in Corkboard, Flow Diagram, Canvas & Database 100% ClearType-crisp
-   (no nested backdrop-filter blur over dense editable card typography!) */
+/* Keep card & data text in Corkboard, Flow Diagram, Canvas & Database 100% ClearType-crisp
+   (no nested backdrop-filter blur over dense typography, buttons, or scrolling data grids!) */
 html[data-crystal-glass="1"] [data-tutorial="corkboard-view"] .card,
 html[data-crystal-glass="1"] [data-tutorial="database-view"] .card,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .bg-paper-surface,
+html[data-crystal-glass="1"].dark [data-tutorial="database-view"] .dark\:bg-dark-surface,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .btn-primary,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .btn-secondary,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .input,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .textarea,
+html[data-crystal-glass="1"] [data-tutorial="database-view"] .keth-cg-rail,
 html[data-crystal-glass="1"] [data-card-flow-canvas="true"] [data-flow-card],
 html[data-crystal-glass="1"] [data-canvas-root="true"] [data-canvas-card] {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+/* Defensive dark-mode contrast guard: never let hover:text-ink turn dark-on-dark */
+html.dark .hover\:text-ink:hover {
+  color: var(--dark-text, #f4f4f5);
 }
 
 /* Crystal Glass buttons & inputs */
@@ -1759,7 +1778,7 @@ html[data-crystal-glass="1"] .keth-fluid-btn::before {
 }
 
 html[data-crystal-glass="1"] .keth-fluid-btn:hover::before {
-  opacity: 1;
+  opacity: var(--keth-cursor-glow-alpha, 0.35);
 }
 
 html[data-crystal-glass="1"] .keth-fluid-btn:hover {
@@ -1790,7 +1809,7 @@ html[data-crystal-glass="1"] .card::after {
 }
 
 html[data-crystal-glass="1"] .card:hover::after {
-  opacity: 1;
+  opacity: var(--keth-cursor-glow-alpha, 0.35);
 }
 
 /* Faceted frosted glass toolbar trays */

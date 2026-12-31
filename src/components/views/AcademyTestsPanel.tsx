@@ -1113,7 +1113,7 @@ export function AcademyGlossaryPanel({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   cat === c.id
                     ? 'bg-accent text-white dark:bg-dark-accent dark:text-dark-bg'
-                    : 'bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-ink-secondary dark:text-dark-text-secondary hover:text-ink'
+                    : 'bg-paper-surface dark:bg-dark-surface border border-border-light dark:border-dark-border text-ink-secondary dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text'
                 }`}
               >
                 {t(lang, c.label)}

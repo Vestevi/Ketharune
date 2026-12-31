@@ -129,7 +129,7 @@ export function FontGalleryPicker({ lang, value, onChange }: Props) {
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink dark:hover:text-dark-text"
               title={t(lang, 'Очистить')}
             >
               <X className="w-3 h-3" />

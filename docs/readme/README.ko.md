@@ -8,9 +8,9 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 모든 프로젝트, 설정 및 오디오 파일은 컴퓨터나 휴대폰에만 엄격하게 보관됩니다. 클라우드도, 구독도, 원격 측정도 없습니다.
 
-버전: **v0.3.0** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
+버전: **v0.3.5** | 라이센스: **GPL-3.0** | 작성자: **Vestevi**
 
-## v0.3.0 새로운 기능
+## v0.3.5 새로운 기능
 
 - **카드 관계 네트워크 및 «연결 도식» 스튜디오 (`1:N`, `1:1`, `N:1`, `N:M`)** — 코르크보드에서 4가지 카디널리티로 카드를 연결하고 이어진 체인을 자동으로 단일 네트워크로 통합합니다. 평소에는 호버 시에만 보이는 깔끔한 직교 배선, 자석 포트, 자동 배치와 선명한 벡터 줌을 갖춘 전용 4번째 뷰를 제공합니다.
 - **대화형 SQLite ER 다이어그램 및 시각적 외래 키** — 줌 지원 ER 캔버스(`Ctrl+휠`, 화면 맞춤, DB별 배치 저장)에서 테이블을 배치하고 열 포트를 드래그해 실제 `FOREIGN KEY` 제약(`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`)을 즉시 생성합니다.
@@ -59,15 +59,15 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 ## 설치
 
-사전 빌드된 `v0.3.0` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
+사전 빌드된 `v0.3.5` 바이너리는 [GitHub 릴리스](https://github.com/Vestevi/Ketharune/releases)에 게시됩니다. 무결성 체크섬은 [SHA256SUMS.txt](../../SHA256SUMS.txt)에 있습니다.
 
 ### 윈도우즈(10/11, x64)
 
 | 옵션 | 파일 | 메모 |
 |---|---|---|
 | 설치 프로그램(NSIS) | `Ketharune-setup.exe` | 언어 선택 및 기존 버전 감지 |
-| 설치 프로그램(MSI) | `Ketharune_0.3.0_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
-| 가지고 다닐 수 있는 | `Ketharune portable windows v0.3.0.zip` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
+| 설치 프로그램(MSI) | `Ketharune_0.3.5_x64_en-US.msi` | 표준 Windows 설치 프로그램 패키지 |
+| 가지고 다닐 수 있는 | `Ketharune portable windows v0.3.5.zip` | 설치가 필요하지 않습니다. `portable.txt`은 exe 옆의 `KetharuneData`에 데이터를 저장합니다. |
 
 ### 리눅스(x64)
 
@@ -75,21 +75,21 @@ Ketharune은 작가, 시나리오 작가, 연구원, 월드빌더를 위한 로�
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android(8.0 이상, 서명된 릴리스 APK)
 
-- `ketharune-0.3.0-arm64-v8a.apk`(가장 최신 장치)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk`(x86 태블릿 및 에뮬레이터)
-- `ketharune-0.3.0-universal.apk`(범용 APK)
+- `ketharune-0.3.5-arm64-v8a.apk`(가장 최신 장치)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk`(x86 태블릿 및 에뮬레이터)
+- `ketharune-0.3.5-universal.apk`(범용 APK)
 
 ## 키보드 단축키
 

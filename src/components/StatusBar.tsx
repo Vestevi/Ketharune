@@ -351,7 +351,7 @@ export function StatusBar() {
 
       {/* Ambient & Music Player Popover */}
       {ambientOpen && (
-        <div className="keth-popover keth-player-shell absolute bottom-9 right-3 p-3.5 bg-paper dark:bg-dark-bg z-50 text-ink dark:text-dark-text max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
+        <div className="keth-popover keth-player-shell absolute bottom-9 right-3 p-5 bg-paper dark:bg-dark-bg z-50 text-ink dark:text-dark-text max-h-[calc(100vh-84px)] overflow-y-auto custom-scrollbar">
           <AmbientSoundControls compact onClose={() => setAmbientOpen(false)} />
         </div>
       )}

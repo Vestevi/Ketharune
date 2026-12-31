@@ -8,9 +8,9 @@ Ketharune як фазои кории аввалини маҳаллӣ ва моб
 
 Ҳама лоиҳаҳо, танзимотҳо ва файлҳои аудиоӣ ба таври қатъӣ дар компютер ё телефони шумо мемонанд. На абр, на обуна ва на телеметрия.
 
-Версия: **v0.3.0** | Иҷозатнома: **GPL-3.0** | Муаллиф: **Vestevi**
+Версия: **v0.3.5** | Иҷозатнома: **GPL-3.0** | Муаллиф: **Vestevi**
 
-## Навовариҳои v0.3.0
+## Навовариҳои v0.3.5
 
 - **Шабакаҳои робитаи кортҳо ва студияи «Нақшаи робитаҳо» (`1:N`, `1:1`, `N:1`, `N:M`)** — кортҳоро бо ҳамаи намудҳои робита пайваст кунед, занҷирҳо худкор ба як шабакаи ягона муттаҳид мешаванд; хатҳои ортогоналии озода ҳангоми бурдани муш, портҳои магнитӣ ва реҷаи 4-ум бо зуми векторӣ.
 - **ER-диаграммаи интерактивии SQLite ва калидҳои хориҷии визуалӣ** — ҷадвалҳоро дар матои ER бо зум (`Ctrl+Чарх`, Ҷойгиркунӣ, нигоҳдорӣ барои ҳар пойгоҳ) ҷо ба ҷо кунед ва бо кашидан аз сутун `FOREIGN KEY`-и воқеӣ (`1:N` / `1:1`, `ON DELETE` / `ON UPDATE`) созед.
@@ -59,15 +59,15 @@ Ketharune як фазои кории аввалини маҳаллӣ ва моб
 
 ## Насбкунӣ
 
-Бинарҳои пешакӣ сохташудаи `v0.3.0` дар [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) нашр мешаванд. Маблағҳои санҷиши беайбӣ дар [SHA256SUMS.txt](../../SHA256SUMS.txt) мебошанд.
+Бинарҳои пешакӣ сохташудаи `v0.3.5` дар [GitHub Releases](https://github.com/Vestevi/Ketharune/releases) нашр мешаванд. Маблағҳои санҷиши беайбӣ дар [SHA256SUMS.txt](../../SHA256SUMS.txt) мебошанд.
 
 ### Windows (10/11, x64)
 
 | Опсия | Файл | Қайдҳо |
 |---|---|---|
 | Насбкунанда (NSIS) | `Ketharune-setup.exe` | Интихоби забон ва дарёфти версияи мавҷуда |
-| Насбкунанда (MSI) | `Ketharune_0.3.0_x64_en-US.msi` | Бастаи стандартии Windows Installer |
-| Портатив | `Ketharune portable windows v0.3.0.zip` | Насб кардан лозим нест; `portable.txt` маълумотро дар `KetharuneData` дар паҳлӯи exe нигоҳ медорад |
+| Насбкунанда (MSI) | `Ketharune_0.3.5_x64_en-US.msi` | Бастаи стандартии Windows Installer |
+| Портатив | `Ketharune portable windows v0.3.5.zip` | Насб кардан лозим нест; `portable.txt` маълумотро дар `KetharuneData` дар паҳлӯи exe нигоҳ медорад |
 
 ### Linux (x64)
 
@@ -75,21 +75,21 @@ Ketharune як фазои кории аввалини маҳаллӣ ва моб
 
 ```bash
 # Ubuntu / Debian
-sudo dpkg -i ketharune_0.3.0_amd64.deb
+sudo dpkg -i ketharune_0.3.5_amd64.deb
 
 # Fedora / openSUSE
-sudo rpm -i ketharune-0.3.0-1.x86_64.rpm
+sudo rpm -i ketharune-0.3.5-1.x86_64.rpm
 
 # AppImage
-chmod +x ketharune_0.3.0_amd64.AppImage && ./ketharune_0.3.0_amd64.AppImage
+chmod +x ketharune_0.3.5_amd64.AppImage && ./ketharune_0.3.5_amd64.AppImage
 ```
 
 ### Android (8.0+, APK-ҳои имзошуда)
 
-- `ketharune-0.3.0-arm64-v8a.apk` (аз ҳама таҷҳизоти замонавӣ)
-- `ketharune-0.3.0-armeabi-v7a.apk` (ARMv7)
-- `ketharune-0.3.0-x86_64.apk` / `ketharune-0.3.0-x86.apk` (таблетҳо ва эмуляторҳои x86)
-- `ketharune-0.3.0-universal.apk` (Universal APK)
+- `ketharune-0.3.5-arm64-v8a.apk` (аз ҳама таҷҳизоти замонавӣ)
+- `ketharune-0.3.5-armeabi-v7a.apk` (ARMv7)
+- `ketharune-0.3.5-x86_64.apk` / `ketharune-0.3.5-x86.apk` (таблетҳо ва эмуляторҳои x86)
+- `ketharune-0.3.5-universal.apk` (Universal APK)
 
 ## Миёнабурҳои клавиатура
 

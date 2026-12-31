@@ -35,14 +35,12 @@ pub fn decompress_gzip_utf8(gz_bytes: &[u8]) -> Result<String, String> {
     Ok(out)
 }
 
-/// Loads & caches a single Writing Academy locale JSON bundle natively in Rust.
-/// In release builds reads `academy-locales/{lang}.json.gz` from Tauri's embedded asset resolver
-/// and decompresses via `flate2`. In `tauri dev` falls back to `src/data/academy/locales/{lang}.json`.
+/// Loads & caches a single Writing Academy JSON bundle natively in Rust (both `"ru"` base catalog
+/// and all 25 translated locales). In release builds reads `academy-locales/{lang}.json.gz` from
+/// Tauri's embedded asset resolver and decompresses via `flate2`. In `tauri dev` falls back to
+/// `src/data/academy/locales/{lang}.json`.
 pub fn load_academy_locale_json(app: &AppHandle, lang: &str) -> Result<String, String> {
     let clean = lang.trim().to_ascii_lowercase();
-    if clean == "ru" {
-        return Ok(String::new());
-    }
     if !is_valid_lang_code(&clean) {
         return Err(format!("Некорректный код языка: {lang}"));
     }

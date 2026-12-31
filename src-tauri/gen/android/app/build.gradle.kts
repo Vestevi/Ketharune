@@ -22,8 +22,8 @@ android {
         applicationId = "dev.ketharune.desk"
         minSdk = 24
         targetSdk = 37
-        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "3000").toInt()
-        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.3.0")
+        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "3050").toInt()
+        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.3.5")
     }
     buildTypes {
         getByName("debug") {

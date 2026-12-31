@@ -1,12 +1,4 @@
-import { CORE_MODULES_A } from './coreModulesA.ts';
-import { CORE_MODULES_B } from './coreModulesB.ts';
-import { CORE_MODULES_C } from './coreModulesC.ts';
-import { CORE_MODULES_D } from './coreModulesD.ts';
-import { FORMAT_MODULES_A } from './formatModulesA.ts';
-import { FORMAT_MODULES_B } from './formatModulesB.ts';
-import { FORMAT_MODULES_C } from './formatModulesC.ts';
-import { LESSON_CORE_IDEAS } from './lessonIdeas.ts';
-import { LESSON_DEEP_EXPLANATIONS } from './deepExplanations.ts';
+import { rustBridge } from '../../core/RustBridge.ts';
 import {
   ALL_CORE_MODULE_IDS,
   AUTHOR_ROLES,
@@ -22,31 +14,97 @@ import {
   type WritingFormatId,
 } from './types.ts';
 
-function hydrateModule(mod: AcademyModule): AcademyModule {
-  return {
-    ...mod,
-    lessons: mod.lessons.map((l) => ({
-      ...l,
-      coreIdea: l.coreIdea ?? LESSON_CORE_IDEAS[l.id],
-      deepExplanation: l.deepExplanation ?? LESSON_DEEP_EXPLANATIONS[l.id],
-    })),
-  };
+interface AcademyRuBaseBundle {
+  coreModules: AcademyModule[];
+  formatModules: Record<WritingFormatId, AcademyModule>;
 }
 
-export const ALL_CORE_MODULES: AcademyModule[] = [
-  ...CORE_MODULES_A,
-  ...CORE_MODULES_B,
-  ...CORE_MODULES_C,
-  ...CORE_MODULES_D,
-].map(hydrateModule);
+export const ALL_CORE_MODULES: AcademyModule[] = [];
+export const FORMAT_MODULES: Record<WritingFormatId, AcademyModule> = {} as Record<WritingFormatId, AcademyModule>;
 
-export const FORMAT_MODULES: Record<WritingFormatId, AcademyModule> = Object.fromEntries(
-  Object.entries({
-    ...FORMAT_MODULES_A,
-    ...FORMAT_MODULES_B,
-    ...FORMAT_MODULES_C,
-  }).map(([k, m]) => [k, hydrateModule(m)]),
-) as Record<WritingFormatId, AcademyModule>;
+let ruBaseLoaded = false;
+let ruBaseInflight: Promise<boolean> | null = null;
+
+function applyRuBaseBundle(bundle: AcademyRuBaseBundle): boolean {
+  if (!bundle || !Array.isArray(bundle.coreModules) || bundle.coreModules.length === 0) return false;
+  ALL_CORE_MODULES.splice(0, ALL_CORE_MODULES.length, ...bundle.coreModules);
+  for (const key of Object.keys(FORMAT_MODULES)) {
+    delete (FORMAT_MODULES as Record<string, AcademyModule>)[key];
+  }
+  Object.assign(FORMAT_MODULES, bundle.formatModules || {});
+  ruBaseLoaded = true;
+  return true;
+}
+
+/**
+ * In pure Node.js unit-test execution, synchronously hydrates `ALL_CORE_MODULES` and
+ * `FORMAT_MODULES` from `src/data/academy/locales/ru.json` so all existing tests stay 100%
+ * synchronous while desktop/mobile builds compress the 1.32 MB catalog into Rust `flate2` gzip!
+ */
+function tryHydrateAcademyRuSync(): boolean {
+  if (ruBaseLoaded) return true;
+  if (typeof window !== 'undefined') return false;
+  const gProc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
+  if (typeof gProc?.getBuiltinModule !== 'function') return false;
+  try {
+    const fsMod = gProc.getBuiltinModule('node:fs') as {
+      existsSync: (p: string) => boolean;
+      readFileSync: (p: string, enc: string) => string;
+    };
+    const pathMod = gProc.getBuiltinModule('node:path') as {
+      join: (...parts: string[]) => string;
+      dirname: (p: string) => string;
+    };
+    const urlMod = gProc.getBuiltinModule('node:url') as {
+      fileURLToPath: (u: string) => string;
+    };
+    const dir = pathMod.dirname(urlMod.fileURLToPath(import.meta.url));
+    const fp = pathMod.join(dir, 'locales', 'ru.json');
+    if (!fsMod.existsSync(fp)) return false;
+    const parsed = JSON.parse(fsMod.readFileSync(fp, 'utf8')) as AcademyRuBaseBundle;
+    return applyRuBaseBundle(parsed);
+  } catch {
+    return false;
+  }
+}
+
+tryHydrateAcademyRuSync();
+
+export function isAcademyRuBaseLoaded(): boolean {
+  return ruBaseLoaded;
+}
+
+export async function ensureAcademyRuBaseLoaded(): Promise<boolean> {
+  if (ruBaseLoaded) return true;
+  if (tryHydrateAcademyRuSync()) return true;
+  if (ruBaseInflight) return ruBaseInflight;
+
+  ruBaseInflight = (async () => {
+    try {
+      if (rustBridge.isAvailable()) {
+        const raw = await rustBridge.getAcademyLocaleNative('ru');
+        if (raw && raw.length > 10) {
+          return applyRuBaseBundle(JSON.parse(raw) as AcademyRuBaseBundle);
+        }
+      }
+      if (typeof fetch === 'function' && typeof window !== 'undefined') {
+        const resp = await fetch('/academy-locales/ru.json.gz');
+        if (resp.ok && typeof DecompressionStream !== 'undefined') {
+          const ds = new DecompressionStream('gzip');
+          const text = await new Response(new Response(await resp.arrayBuffer()).body!.pipeThrough(ds)).text();
+          return applyRuBaseBundle(JSON.parse(text) as AcademyRuBaseBundle);
+        }
+      }
+      return false;
+    } catch {
+      return false;
+    } finally {
+      ruBaseInflight = null;
+    }
+  })();
+
+  return ruBaseInflight;
+}
 
 export interface ScopeProfile {
   id: CourseScopeId;

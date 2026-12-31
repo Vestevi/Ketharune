@@ -1,3 +1,10 @@
+import {
+  buildCursorCssValue,
+  CURSOR_EFFECT_OPTIONS,
+  CURSOR_MAX_PX,
+  type CursorEffectType,
+} from './cursorLibrary.ts';
+
 export type UiDesign = 'current' | 'new' | 'studio' | 'zen' | 'cyber';
 export const UI_DESIGNS: UiDesign[] = ['current', 'new', 'studio', 'zen', 'cyber'];
 
@@ -71,6 +78,15 @@ export interface Appearance {
   crystalGlassStrength?: number;
   crystalGlassTint?: CrystalGlassTint;
   cursorGlow?: boolean;
+  cursorGlowIntensity?: number;
+  cursorEffect?: CursorEffectType;
+  cursorSkin?: string;
+  customCursorDataUrl?: string;
+  customCursorHotspotX?: number;
+  customCursorHotspotY?: number;
+  customCursorWidth?: number;
+  customCursorHeight?: number;
+  customCursorAnimated?: boolean;
   customCss?: string;
 }
 
@@ -497,6 +513,29 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
   const uiFont = typeof a?.uiFont === 'string' && a.uiFont.trim() ? a.uiFont.trim().slice(0, 80) : 'auto';
   const headingFont = typeof a?.headingFont === 'string' && a.headingFont.trim() ? a.headingFont.trim().slice(0, 80) : 'auto';
   const monoFont = typeof a?.monoFont === 'string' && a.monoFont.trim() ? a.monoFont.trim().slice(0, 80) : 'auto';
+  const cursorGlowIntensity = typeof a?.cursorGlowIntensity === 'number' && Number.isFinite(a.cursorGlowIntensity)
+    ? Math.max(0, Math.min(100, Math.round(a.cursorGlowIntensity)))
+    : (a?.cursorGlow === false ? 0 : 28);
+  const validEffects = CURSOR_EFFECT_OPTIONS.map((o) => o.id);
+  const cursorEffect: CursorEffectType = a?.cursorEffect && validEffects.includes(a.cursorEffect)
+    ? a.cursorEffect
+    : (cursorGlowIntensity > 0 ? 'glow' : 'none');
+  const cursorSkin = typeof a?.cursorSkin === 'string' && a.cursorSkin.trim() ? a.cursorSkin.trim().slice(0, 64) : 'system';
+  const customCursorDataUrl = typeof a?.customCursorDataUrl === 'string' && a.customCursorDataUrl.startsWith('data:image/') && a.customCursorDataUrl.length < 900_000
+    ? a.customCursorDataUrl
+    : '';
+  const customCursorHotspotX = typeof a?.customCursorHotspotX === 'number' && Number.isFinite(a.customCursorHotspotX)
+    ? Math.max(0, Math.min(CURSOR_MAX_PX, Math.round(a.customCursorHotspotX)))
+    : 0;
+  const customCursorHotspotY = typeof a?.customCursorHotspotY === 'number' && Number.isFinite(a.customCursorHotspotY)
+    ? Math.max(0, Math.min(CURSOR_MAX_PX, Math.round(a.customCursorHotspotY)))
+    : 0;
+  const customCursorWidth = typeof a?.customCursorWidth === 'number' && Number.isFinite(a.customCursorWidth)
+    ? Math.max(0, Math.min(CURSOR_MAX_PX, Math.round(a.customCursorWidth)))
+    : 32;
+  const customCursorHeight = typeof a?.customCursorHeight === 'number' && Number.isFinite(a.customCursorHeight)
+    ? Math.max(0, Math.min(CURSOR_MAX_PX, Math.round(a.customCursorHeight)))
+    : 32;
   return {
     accent,
     uiScale,
@@ -531,7 +570,16 @@ export function sanitizeAppearance(a: Partial<Appearance> | null | undefined): A
     crystalGlass,
     crystalGlassStrength,
     crystalGlassTint,
-    cursorGlow: a?.cursorGlow !== false,
+    cursorGlow: a?.cursorGlow !== false && cursorGlowIntensity > 0,
+    cursorGlowIntensity,
+    cursorEffect,
+    cursorSkin,
+    customCursorDataUrl,
+    customCursorHotspotX,
+    customCursorHotspotY,
+    customCursorWidth,
+    customCursorHeight,
+    customCursorAnimated: Boolean(a?.customCursorAnimated && customCursorDataUrl),
     customCss: typeof a?.customCss === 'string' ? a.customCss.slice(0, 12000) : '',
   };
 }
@@ -659,7 +707,65 @@ export function applyAppearance(a: Appearance): void {
   const cgStrength = safe.crystalGlassStrength ?? 0.72;
   root.dataset.crystalGlass = cgOn ? '1' : '0';
   root.dataset.crystalTint = safe.crystalGlassTint || 'auto';
-  root.dataset.cursorGlow = safe.cursorGlow !== false ? '1' : '0';
+  const glowPct = safe.cursorGlow === false ? 0 : (safe.cursorGlowIntensity ?? 28);
+  const glowActive = glowPct > 0 && safe.cursorEffect !== 'none';
+  root.dataset.cursorGlow = glowActive ? '1' : '0';
+  root.style.setProperty('--keth-cursor-glow-alpha', (glowActive ? glowPct / 100 : 0).toFixed(2));
+
+  // Managed cursor skin style tag (zero broken cursors, preserves artboard drawing & text carets)
+  const cursorStyleId = 'ketharune-cursor-skin';
+  let cursorStyleEl = document.getElementById(cursorStyleId) as HTMLStyleElement | null;
+  const isCustomAnimated = safe.cursorSkin === 'custom' && Boolean(safe.customCursorAnimated) && Boolean(safe.customCursorDataUrl);
+  const cursorCssVal = buildCursorCssValue(
+    safe.cursorSkin,
+    safe.accent,
+    safe.customCursorDataUrl
+      ? {
+          dataUrl: safe.customCursorDataUrl,
+          hotspotX: safe.customCursorHotspotX ?? 0,
+          hotspotY: safe.customCursorHotspotY ?? 0,
+          width: safe.customCursorWidth ?? 32,
+          height: safe.customCursorHeight ?? 32,
+          animated: Boolean(safe.customCursorAnimated),
+        }
+      : null,
+  );
+  if (isCustomAnimated) {
+    root.dataset.cursorSkin = 'custom-gif';
+    if (!cursorStyleEl) {
+      cursorStyleEl = document.createElement('style');
+      cursorStyleEl.id = cursorStyleId;
+      document.head.appendChild(cursorStyleEl);
+    }
+    cursorStyleEl.textContent = `
+      html[data-cursor-skin="custom-gif"]:not([data-keth-dragging="1"]),
+      html[data-cursor-skin="custom-gif"]:not([data-keth-dragging="1"]) *:not([data-artboard-stage="true"]):not([data-artboard-stage="true"] *) {
+        cursor: none !important;
+      }
+    `;
+  } else if (cursorCssVal) {
+    root.dataset.cursorSkin = safe.cursorSkin || 'custom';
+    if (!cursorStyleEl) {
+      cursorStyleEl = document.createElement('style');
+      cursorStyleEl.id = cursorStyleId;
+      document.head.appendChild(cursorStyleEl);
+    }
+    cursorStyleEl.textContent = `
+      html[data-cursor-skin]:not([data-keth-dragging="1"]),
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) body,
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) button,
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) a,
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) select,
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) label,
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) [role="button"],
+      html[data-cursor-skin]:not([data-keth-dragging="1"]) .cursor-pointer {
+        cursor: ${cursorCssVal} !important;
+      }
+    `;
+  } else {
+    delete root.dataset.cursorSkin;
+    if (cursorStyleEl) cursorStyleEl.remove();
+  }
   if (cgOn) {
     root.style.setProperty('--cg-strength', String(cgStrength));
     root.style.setProperty('--cg-blur', `${Math.round(14 + cgStrength * 22)}px`);

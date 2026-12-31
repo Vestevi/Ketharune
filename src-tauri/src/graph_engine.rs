@@ -7,6 +7,9 @@
 use crate::asm_kernels::{
     asm_integrate_2d_step, asm_project_3d_batch, asm_repulsion_2d_block, asm_repulsion_3d_block,
 };
+use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, VecDeque};
+use std::time::Instant;
 
 // ============================================================================
 // 1. Multi-Core 2D Force-Directed Layout (Flat Barnes-Hut + AVX2 Integration)
@@ -723,6 +726,8 @@ pub fn step_force_2d_binary(payload: &[u8]) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
+
+
 /// Binary IPC wire format for 3D force simulation:
 /// Input (little-endian):
 ///   Header (28 bytes):
@@ -803,6 +808,8 @@ pub fn step_force_3d_binary(payload: &[u8]) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
+
+
 /// Batch 3D camera projection helper using AVX2 8-wide inline assembly.
 #[allow(clippy::too_many_arguments)]
 pub fn project_3d_points_native(
@@ -880,6 +887,771 @@ pub fn project_3d_points_binary(payload: &[u8]) -> Result<Vec<u8>, String> {
         out.extend_from_slice(&v.to_le_bytes());
     }
     Ok(out)
+}
+
+// ============================================================================
+// 5. Native Rust Structural Graph Layouts (5,000 - 10,000+ Nodes)
+//    Radial, Hierarchical (2-pass barycenter), and Clustered (golden-spiral + O(N) overlap)
+// ============================================================================
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StructuralLayoutRequest {
+    pub kind: String, // "radial" | "hierarchical" | "clustered"
+    pub node_count: usize,
+    #[serde(default)]
+    pub node_kinds: Vec<u8>, // 0=doc, 1=folder, 2=tag, 3=ghost
+    #[serde(default)]
+    pub edge_src: Vec<usize>,
+    #[serde(default)]
+    pub edge_dst: Vec<usize>,
+    #[serde(default)]
+    pub community_ids: Vec<i32>,
+    #[serde(default = "default_neg_one")]
+    pub center_idx: i32,
+    pub width: f32,
+    pub height: f32,
+}
+
+fn default_neg_one() -> i32 {
+    -1
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NativeRingMeta {
+    pub tier: i32,
+    pub radius: f32,
+    pub count: usize,
+    pub isolated: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NativeTierBandMeta {
+    pub tier: i32,
+    pub y: f32,
+    pub count: usize,
+    pub min_x: f32,
+    pub max_x: f32,
+    pub isolated: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NativeClusterMeta {
+    pub id: i32,
+    pub cx: f32,
+    pub cy: f32,
+    pub radius: f32,
+    pub hub_idx: usize,
+    pub count: usize,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StructuralLayoutResult {
+    pub xs: Vec<f32>,
+    pub ys: Vec<f32>,
+    pub tiers: Vec<i32>,
+    pub parents: Vec<i32>,
+    pub roots: Vec<i32>,
+    pub authority: Vec<f32>,
+    pub child_counts: Vec<usize>,
+    pub rings: Vec<NativeRingMeta>,
+    pub tier_bands: Vec<NativeTierBandMeta>,
+    pub clusters: Vec<NativeClusterMeta>,
+    pub elapsed_ms: f64,
+}
+
+fn resolve_overlaps_2d_native(
+    xs: &mut [f32],
+    ys: &mut [f32],
+    node_kinds: &[u8],
+    degrees: &[usize],
+    min_gap: f32,
+    iterations: usize,
+) {
+    let n = xs.len().min(ys.len());
+    if n < 2 {
+        return;
+    }
+    let max_iter = if n > 4000 {
+        3
+    } else if n > 1200 {
+        6
+    } else {
+        iterations
+    };
+    let cell_size = 110.0f32;
+    let radii: Vec<f32> = (0..n)
+        .map(|i| {
+            let k = node_kinds.get(i).copied().unwrap_or(0);
+            let base = if k == 1 {
+                18.0
+            } else if k == 2 || k == 3 {
+                7.0
+            } else {
+                10.0
+            };
+            let deg = degrees.get(i).copied().unwrap_or(0) as f32;
+            base + (deg.sqrt() * 1.8).min(8.0)
+        })
+        .collect();
+
+    let mut grid: HashMap<(i32, i32), Vec<usize>> = HashMap::with_capacity(n / 2 + 16);
+
+    for _ in 0..max_iter {
+        grid.clear();
+        for i in 0..n {
+            let gx = (xs[i] / cell_size).floor() as i32;
+            let gy = (ys[i] / cell_size).floor() as i32;
+            grid.entry((gx, gy)).or_default().push(i);
+        }
+        let mut moved = false;
+        for i in 0..n {
+            let gx = (xs[i] / cell_size).floor() as i32;
+            let gy = (ys[i] / cell_size).floor() as i32;
+            for dx in -1..=1 {
+                for dy in -1..=1 {
+                    let Some(bucket) = grid.get(&(gx + dx, gy + dy)) else {
+                        continue;
+                    };
+                    for &j in bucket {
+                        if j <= i {
+                            continue;
+                        }
+                        let vx = xs[j] - xs[i];
+                        let vy = ys[j] - ys[i];
+                        let dist_sq = vx * vx + vy * vy;
+                        let min_d = radii[i] + radii[j] + min_gap;
+                        if dist_sq < min_d * min_d {
+                            let dist = dist_sq.sqrt().max(0.001);
+                            let push = (min_d - dist) * 0.52;
+                            let ux = if dist > 0.002 {
+                                vx / dist
+                            } else if i % 2 == 0 {
+                                0.7
+                            } else {
+                                -0.7
+                            };
+                            let uy = if dist > 0.002 {
+                                vy / dist
+                            } else if j % 2 == 0 {
+                                0.7
+                            } else {
+                                -0.7
+                            };
+                            xs[i] -= ux * push;
+                            ys[i] -= uy * push;
+                            xs[j] += ux * push;
+                            ys[j] += uy * push;
+                            moved = true;
+                        }
+                    }
+                }
+            }
+        }
+        if !moved {
+            break;
+        }
+    }
+}
+
+pub fn compute_structural_layout_native(req: &StructuralLayoutRequest) -> StructuralLayoutResult {
+    let t0 = Instant::now();
+    let n = req.node_count;
+    let cx = req.width * 0.5;
+    let cy = req.height * 0.5;
+    if n == 0 {
+        return StructuralLayoutResult {
+            xs: Vec::new(),
+            ys: Vec::new(),
+            tiers: Vec::new(),
+            parents: Vec::new(),
+            roots: Vec::new(),
+            authority: Vec::new(),
+            child_counts: Vec::new(),
+            rings: Vec::new(),
+            tier_bands: Vec::new(),
+            clusters: Vec::new(),
+            elapsed_ms: 0.0,
+        };
+    }
+
+    let mut adj: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut in_deg = vec![0usize; n];
+    let mut out_deg = vec![0usize; n];
+    let m = req.edge_src.len().min(req.edge_dst.len());
+    for i in 0..m {
+        let u = req.edge_src[i];
+        let v = req.edge_dst[i];
+        if u < n && v < n && u != v {
+            adj[u].push(v);
+            adj[v].push(u);
+            out_deg[u] += 1;
+            in_deg[v] += 1;
+        }
+    }
+
+    let mut degrees = vec![0usize; n];
+    let mut authority = vec![0.0f32; n];
+    for i in 0..n {
+        let tot = in_deg[i] + out_deg[i];
+        degrees[i] = tot;
+        let kind_bonus = if req.node_kinds.get(i).copied().unwrap_or(0) == 1 {
+            1.6
+        } else {
+            0.0
+        };
+        authority[i] = (in_deg[i] as f32) * 1.45 + (tot as f32) * 0.65 + kind_bonus;
+    }
+
+    // BFS structural hierarchy per connected component (or anchored at center_idx)
+    let mut tiers = vec![-1i32; n];
+    let mut parents = vec![-1i32; n];
+    let mut roots = vec![-1i32; n];
+    let mut child_counts = vec![0usize; n];
+    let mut visited = vec![false; n];
+    let mut queue = VecDeque::with_capacity(n.min(4096));
+
+    let run_bfs = |start: usize,
+                   visited: &mut [bool],
+                   tiers: &mut [i32],
+                   parents: &mut [i32],
+                   roots: &mut [i32],
+                   child_counts: &mut [usize],
+                   queue: &mut VecDeque<usize>| {
+        visited[start] = true;
+        tiers[start] = 0;
+        roots[start] = start as i32;
+        queue.clear();
+        queue.push_back(start);
+        while let Some(u) = queue.pop_front() {
+            let next_t = tiers[u] + 1;
+            for &v in &adj[u] {
+                if !visited[v] {
+                    visited[v] = true;
+                    tiers[v] = next_t;
+                    parents[v] = u as i32;
+                    roots[v] = start as i32;
+                    child_counts[u] += 1;
+                    queue.push_back(v);
+                }
+            }
+        }
+    };
+
+    if req.center_idx >= 0 && (req.center_idx as usize) < n && degrees[req.center_idx as usize] > 0 {
+        run_bfs(
+            req.center_idx as usize,
+            &mut visited,
+            &mut tiers,
+            &mut parents,
+            &mut roots,
+            &mut child_counts,
+            &mut queue,
+        );
+    }
+
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|&a, &b| {
+        authority[b]
+            .partial_cmp(&authority[a])
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    for &i in &order {
+        if visited[i] || degrees[i] == 0 {
+            continue;
+        }
+        run_bfs(
+            i,
+            &mut visited,
+            &mut tiers,
+            &mut parents,
+            &mut roots,
+            &mut child_counts,
+            &mut queue,
+        );
+    }
+
+    let mut xs = vec![cx; n];
+    let mut ys = vec![cy; n];
+    let mut rings = Vec::new();
+    let mut tier_bands = Vec::new();
+    let mut clusters = Vec::new();
+    const GOLDEN_ANGLE: f32 = 2.3999632;
+
+    if req.kind == "radial" {
+        let mut groups: HashMap<i32, Vec<usize>> = HashMap::new();
+        let mut isolated = Vec::new();
+        let mut max_tier = 0i32;
+        for (i, &tier) in tiers.iter().enumerate().take(n) {
+            if tier < 0 {
+                isolated.push(i);
+            } else {
+                max_tier = max_tier.max(tier);
+                groups.entry(tier).or_default().push(i);
+            }
+        }
+        let mut angle_of = vec![0.0f32; n];
+        let mut prev_r = 0.0f32;
+        if let Some(mut roots_arr) = groups.remove(&0) {
+            roots_arr.sort_by(|&a, &b| {
+                authority[b]
+                    .partial_cmp(&authority[a])
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if roots_arr.len() == 1 {
+                let id = roots_arr[0];
+                xs[id] = cx;
+                ys[id] = cy;
+                angle_of[id] = 0.0;
+                rings.push(NativeRingMeta {
+                    tier: 0,
+                    radius: 52.0,
+                    count: 1,
+                    isolated: false,
+                });
+                prev_r = 52.0;
+            } else if !roots_arr.is_empty() {
+                let len_f = roots_arr.len() as f32;
+                let r0 = (len_f * 105.0 / std::f32::consts::TAU).max(95.0);
+                for (i, &id) in roots_arr.iter().enumerate() {
+                    let a = (i as f32 / len_f) * std::f32::consts::TAU - std::f32::consts::FRAC_PI_2;
+                    xs[id] = cx + a.cos() * r0;
+                    ys[id] = cy + a.sin() * r0;
+                    angle_of[id] = a;
+                }
+                rings.push(NativeRingMeta {
+                    tier: 0,
+                    radius: r0,
+                    count: roots_arr.len(),
+                    isolated: false,
+                });
+                prev_r = r0;
+            }
+        }
+
+        for t_idx in 1..=max_tier {
+            let Some(mut arr) = groups.remove(&t_idx) else {
+                continue;
+            };
+            if arr.is_empty() {
+                continue;
+            }
+            arr.sort_by(|&a, &b| {
+                let aa = if parents[a] >= 0 {
+                    angle_of[parents[a] as usize]
+                } else {
+                    0.0
+                };
+                let ab = if parents[b] >= 0 {
+                    angle_of[parents[b] as usize]
+                } else {
+                    0.0
+                };
+                if (aa - ab).abs() > 1e-4 {
+                    aa.partial_cmp(&ab).unwrap_or(std::cmp::Ordering::Equal)
+                } else {
+                    authority[b]
+                        .partial_cmp(&authority[a])
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                }
+            });
+            let len_f = arr.len() as f32;
+            let r = (prev_r + 145.0).max(len_f * 100.0 / std::f32::consts::TAU);
+            for (i, &id) in arr.iter().enumerate() {
+                let a = (i as f32 / len_f) * std::f32::consts::TAU;
+                xs[id] = cx + a.cos() * r;
+                ys[id] = cy + a.sin() * r;
+                angle_of[id] = a;
+            }
+            rings.push(NativeRingMeta {
+                tier: t_idx,
+                radius: r,
+                count: arr.len(),
+                isolated: false,
+            });
+            prev_r = r;
+        }
+
+        if !isolated.is_empty() {
+            let len_f = isolated.len() as f32;
+            let r_iso = (prev_r + 165.0).max(len_f * 90.0 / std::f32::consts::TAU);
+            for (i, &id) in isolated.iter().enumerate() {
+                let a = (i as f32 / len_f) * std::f32::consts::TAU - std::f32::consts::FRAC_PI_2;
+                xs[id] = cx + a.cos() * r_iso;
+                ys[id] = cy + a.sin() * r_iso;
+            }
+            rings.push(NativeRingMeta {
+                tier: max_tier + 1,
+                radius: r_iso,
+                count: isolated.len(),
+                isolated: true,
+            });
+        }
+    } else if req.kind == "hierarchical" {
+        let mut groups: HashMap<i32, Vec<usize>> = HashMap::new();
+        let mut isolated = Vec::new();
+        let mut max_tier = 0i32;
+        for (i, &tier) in tiers.iter().enumerate().take(n) {
+            if tier < 0 {
+                isolated.push(i);
+            } else {
+                max_tier = max_tier.max(tier);
+                groups.entry(tier).or_default().push(i);
+            }
+        }
+        let col_gap = 135.0f32;
+        let row_gap = 165.0f32;
+        let mut active_levels: Vec<i32> = groups.keys().copied().collect();
+        active_levels.sort_unstable();
+        let total_rows = active_levels.len() + usize::from(!isolated.is_empty());
+        let start_y = cy - ((total_rows.max(1) - 1) as f32 * row_gap) * 0.5;
+
+        for (row_idx, &tier) in active_levels.iter().enumerate() {
+            let arr = groups.get_mut(&tier).unwrap();
+            arr.sort_by(|&a, &b| {
+                authority[b]
+                    .partial_cmp(&authority[a])
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            let row_w = (arr.len().saturating_sub(1)) as f32 * col_gap;
+            let y = start_y + row_idx as f32 * row_gap;
+            for (i, &id) in arr.iter().enumerate() {
+                xs[id] = cx - row_w * 0.5 + i as f32 * col_gap;
+                ys[id] = y;
+            }
+        }
+
+        // Two-pass barycenter sweep minimizing edge crossings
+        for _ in 0..2 {
+            for (r, &tier) in active_levels.iter().enumerate().skip(1) {
+                let arr = groups.get_mut(&tier).unwrap();
+                arr.sort_by(|&a, &b| {
+                    let bary = |node: usize| -> f32 {
+                        let p = parents[node];
+                        if p >= 0 {
+                            return xs[p as usize];
+                        }
+                        if adj[node].is_empty() {
+                            return xs[node];
+                        }
+                        let sum: f32 = adj[node].iter().map(|&nb| xs[nb]).sum();
+                        sum / adj[node].len() as f32
+                    };
+                    bary(a)
+                        .partial_cmp(&bary(b))
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                let row_w = (arr.len().saturating_sub(1)) as f32 * col_gap;
+                let y = start_y + r as f32 * row_gap;
+                for (i, &id) in arr.iter().enumerate() {
+                    xs[id] = cx - row_w * 0.5 + i as f32 * col_gap;
+                    ys[id] = y;
+                }
+            }
+        }
+
+        for (row_idx, &tier) in active_levels.iter().enumerate() {
+            let arr = &groups[&tier];
+            let y = start_y + row_idx as f32 * row_gap;
+            let mut min_x = f32::INFINITY;
+            let mut max_x = f32::NEG_INFINITY;
+            for &id in arr {
+                min_x = min_x.min(xs[id]);
+                max_x = max_x.max(xs[id]);
+            }
+            tier_bands.push(NativeTierBandMeta {
+                tier,
+                y,
+                count: arr.len(),
+                min_x: min_x - 70.0,
+                max_x: max_x + 70.0,
+                isolated: false,
+            });
+        }
+
+        if !isolated.is_empty() {
+            let cols = (((isolated.len() * 2) as f32).sqrt().ceil() as usize).clamp(4, 12);
+            let iso_start_y = start_y + active_levels.len() as f32 * row_gap + 30.0;
+            let grid_w = (isolated.len().min(cols).saturating_sub(1)) as f32 * col_gap;
+            for (i, &id) in isolated.iter().enumerate() {
+                let row = i / cols;
+                let col = i % cols;
+                xs[id] = cx - grid_w * 0.5 + col as f32 * col_gap;
+                ys[id] = iso_start_y + row as f32 * 105.0;
+            }
+            tier_bands.push(NativeTierBandMeta {
+                tier: max_tier + 1,
+                y: iso_start_y,
+                count: isolated.len(),
+                min_x: cx - grid_w * 0.5 - 70.0,
+                max_x: cx + grid_w * 0.5 + 70.0,
+                isolated: true,
+            });
+        }
+    } else {
+        // "clustered": non-overlapping golden-spiral community islands + spatial overlap relaxation
+        let mut by_comm: HashMap<i32, Vec<usize>> = HashMap::new();
+        for i in 0..n {
+            let cid = req.community_ids.get(i).copied().unwrap_or(0);
+            by_comm.entry(cid).or_default().push(i);
+        }
+        let mut entries: Vec<(i32, Vec<usize>)> = by_comm.into_iter().collect();
+        entries.sort_by_key(|b| std::cmp::Reverse(b.1.len()));
+
+        let mut centers: Vec<(f32, f32, f32)> = Vec::with_capacity(entries.len());
+        for (ci, (_cid, arr)) in entries.iter().enumerate() {
+            let r = if arr.len() == 1 {
+                58.0
+            } else {
+                (62.0 + (arr.len() as f32).sqrt() * 52.0).max(105.0)
+            };
+            if ci == 0 {
+                centers.push((cx, cy, r));
+                continue;
+            }
+            let mut best_x = cx;
+            let mut best_y = cy;
+            let step = r + 140.0;
+            let mut found = false;
+            for k in 0..280usize {
+                let a = k as f32 * GOLDEN_ANGLE + ci as f32 * 0.5;
+                let dist = step + (k as f32).sqrt() * 58.0;
+                let tx = cx + a.cos() * dist;
+                let ty = cy + a.sin() * dist;
+                let mut ok = true;
+                for &(ox, oy, orad) in &centers {
+                    let min_d = r + orad + 140.0;
+                    let dx = tx - ox;
+                    let dy = ty - oy;
+                    if dx * dx + dy * dy < min_d * min_d {
+                        ok = false;
+                        break;
+                    }
+                }
+                if ok {
+                    best_x = tx;
+                    best_y = ty;
+                    found = true;
+                    break;
+                }
+            }
+            if !found {
+                let a = ci as f32 * GOLDEN_ANGLE;
+                let dist = (centers[0].2 + r + 160.0) * ((ci + 1) as f32).sqrt();
+                best_x = cx + a.cos() * dist;
+                best_y = cy + a.sin() * dist;
+            }
+            centers.push((best_x, best_y, r));
+        }
+
+        for (ci, (cid, arr)) in entries.iter_mut().enumerate() {
+            let (ccx, ccy, ccr) = centers[ci];
+            arr.sort_by(|&a, &b| {
+                authority[b]
+                    .partial_cmp(&authority[a])
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            let hub = arr[0];
+            xs[hub] = ccx;
+            ys[hub] = ccy;
+            if arr.len() > 1 && arr.len() <= 7 {
+                let ring_r = (68.0 + arr.len() as f32 * 11.0).clamp(92.0, 135.0);
+                let denom = (arr.len() - 1) as f32;
+                for (i, &id) in arr.iter().enumerate().skip(1) {
+                    let a = ((i - 1) as f32 / denom) * std::f32::consts::TAU
+                        - std::f32::consts::FRAC_PI_2;
+                    xs[id] = ccx + a.cos() * ring_r;
+                    ys[id] = ccy + a.sin() * ring_r;
+                }
+            } else if arr.len() > 7 {
+                for (i, &id) in arr.iter().enumerate().skip(1) {
+                    let rr = (54.0 * ((i as f32) + 0.8).sqrt()).max(82.0);
+                    let a = i as f32 * GOLDEN_ANGLE;
+                    xs[id] = ccx + a.cos() * rr;
+                    ys[id] = ccy + a.sin() * rr;
+                }
+            }
+            clusters.push(NativeClusterMeta {
+                id: *cid,
+                cx: ccx,
+                cy: ccy,
+                radius: ccr,
+                hub_idx: hub,
+                count: arr.len(),
+            });
+        }
+
+        resolve_overlaps_2d_native(&mut xs, &mut ys, &req.node_kinds, &degrees, 46.0, 8);
+    }
+
+    StructuralLayoutResult {
+        xs,
+        ys,
+        tiers,
+        parents,
+        roots,
+        authority,
+        child_counts,
+        rings,
+        tier_bands,
+        clusters,
+        elapsed_ms: t0.elapsed().as_secs_f64() * 1000.0,
+    }
+}
+
+// ============================================================================
+// 6. Native Rust Transitive Card-Link Network & Sugiyama Flow Solver
+// ============================================================================
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CardNetworkRequest {
+    pub node_count: usize,
+    #[serde(default)]
+    pub edge_src: Vec<usize>,
+    #[serde(default)]
+    pub edge_dst: Vec<usize>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CardNetworkReport {
+    pub components: Vec<Vec<usize>>,
+    pub component_by_node: Vec<usize>,
+    pub in_degree: Vec<usize>,
+    pub out_degree: Vec<usize>,
+    pub root_indices: Vec<usize>,
+    pub has_cycle: bool,
+    pub pos_x: Vec<f32>,
+    pub pos_y: Vec<f32>,
+    pub elapsed_ms: f64,
+}
+
+pub fn analyze_card_network_native(req: &CardNetworkRequest) -> CardNetworkReport {
+    let t0 = Instant::now();
+    let n = req.node_count;
+    if n == 0 {
+        return CardNetworkReport {
+            components: Vec::new(),
+            component_by_node: Vec::new(),
+            in_degree: Vec::new(),
+            out_degree: Vec::new(),
+            root_indices: Vec::new(),
+            has_cycle: false,
+            pos_x: Vec::new(),
+            pos_y: Vec::new(),
+            elapsed_ms: 0.0,
+        };
+    }
+
+    let mut undirected: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut directed: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut in_deg = vec![0usize; n];
+    let mut out_deg = vec![0usize; n];
+
+    let m = req.edge_src.len().min(req.edge_dst.len());
+    for i in 0..m {
+        let u = req.edge_src[i];
+        let v = req.edge_dst[i];
+        if u < n && v < n && u != v {
+            undirected[u].push(v);
+            undirected[v].push(u);
+            directed[u].push(v);
+            out_deg[u] += 1;
+            in_deg[v] += 1;
+        }
+    }
+
+    // 1. Transitive connected components (e.g. A->B, B->{C,D,E,F,G} puts all 7 cards in 1 cluster)
+    let mut component_by_node = vec![usize::MAX; n];
+    let mut components: Vec<Vec<usize>> = Vec::new();
+    let mut q = VecDeque::new();
+    for start in 0..n {
+        if component_by_node[start] != usize::MAX {
+            continue;
+        }
+        let cid = components.len();
+        let mut comp = Vec::new();
+        component_by_node[start] = cid;
+        q.push_back(start);
+        while let Some(u) = q.pop_front() {
+            comp.push(u);
+            for &v in &undirected[u] {
+                if component_by_node[v] == usize::MAX {
+                    component_by_node[v] = cid;
+                    q.push_back(v);
+                }
+            }
+        }
+        components.push(comp);
+    }
+
+    // 2. Kahn's topological sort for cycle detection + hierarchical depth layers
+    let mut rem_in = in_deg.clone();
+    let mut topo_q = VecDeque::new();
+    let mut layer = vec![0usize; n];
+    let mut root_indices = Vec::new();
+    for i in 0..n {
+        if rem_in[i] == 0 {
+            topo_q.push_back(i);
+            if out_deg[i] > 0 || in_deg[i] == 0 {
+                root_indices.push(i);
+            }
+        }
+    }
+    let mut visited_topo = 0usize;
+    while let Some(u) = topo_q.pop_front() {
+        visited_topo += 1;
+        for &v in &directed[u] {
+            layer[v] = layer[v].max(layer[u] + 1);
+            rem_in[v] = rem_in[v].saturating_sub(1);
+            if rem_in[v] == 0 {
+                topo_q.push_back(v);
+            }
+        }
+    }
+    let has_cycle = visited_topo < n;
+
+    // 3. Clean Sugiyama grid coordinates per connected component
+    let mut pos_x = vec![0.0f32; n];
+    let mut pos_y = vec![0.0f32; n];
+    let card_dx = 320.0f32;
+    let card_dy = 210.0f32;
+    let mut y_cursor = 48.0f32;
+    for comp in &components {
+        let mut by_layer: HashMap<usize, Vec<usize>> = HashMap::new();
+        for &idx in comp {
+            by_layer.entry(layer[idx]).or_default().push(idx);
+        }
+        let mut layers_sorted: Vec<usize> = by_layer.keys().copied().collect();
+        layers_sorted.sort_unstable();
+        let mut max_rows = 1usize;
+        for (col_idx, l) in layers_sorted.iter().enumerate() {
+            let nodes_in_col = &by_layer[l];
+            max_rows = max_rows.max(nodes_in_col.len());
+            for (row_idx, &id) in nodes_in_col.iter().enumerate() {
+                pos_x[id] = 48.0 + col_idx as f32 * card_dx;
+                pos_y[id] = y_cursor + row_idx as f32 * card_dy;
+            }
+        }
+        y_cursor += max_rows as f32 * card_dy + 96.0;
+    }
+
+    CardNetworkReport {
+        components,
+        component_by_node,
+        in_degree: in_deg,
+        out_degree: out_deg,
+        root_indices,
+        has_cycle,
+        pos_x,
+        pos_y,
+        elapsed_ms: t0.elapsed().as_secs_f64() * 1000.0,
+    }
 }
 
 #[cfg(test)]
@@ -1006,5 +1778,52 @@ mod tests {
 
         let out3 = step_force_3d_binary(&buf3).expect("3D binary ok");
         assert_eq!(out3.len(), 4 + n * 12);
+    }
+
+    #[test]
+    fn structural_layouts_handle_10000_nodes_in_milliseconds() {
+        let n = 10_000usize;
+        let edge_src: Vec<usize> = (0..n - 1).map(|i| i / 3).collect();
+        let edge_dst: Vec<usize> = (1..n).collect();
+        let node_kinds = vec![0u8; n];
+        let community_ids: Vec<i32> = (0..n).map(|i| (i % 16) as i32).collect();
+
+        for kind in ["radial", "hierarchical", "clustered"] {
+            let res = compute_structural_layout_native(&StructuralLayoutRequest {
+                kind: kind.into(),
+                node_count: n,
+                node_kinds: node_kinds.clone(),
+                edge_src: edge_src.clone(),
+                edge_dst: edge_dst.clone(),
+                community_ids: community_ids.clone(),
+                center_idx: 0,
+                width: 1440.0,
+                height: 900.0,
+            });
+            assert_eq!(res.xs.len(), n);
+            assert_eq!(res.ys.len(), n);
+            assert!(res.xs.iter().all(|v| v.is_finite()));
+            assert!(res.ys.iter().all(|v| v.is_finite()));
+            println!("[RUST 10K STRUCTURAL LAYOUT] kind={kind} elapsed={:.2}ms", res.elapsed_ms);
+            assert!(res.elapsed_ms < 500.0, "10k {kind} layout too slow: {:.2}ms", res.elapsed_ms);
+        }
+    }
+
+    #[test]
+    fn card_network_groups_transitive_7_card_chain_cleanly() {
+        // Card 0 -> Card 1, Card 1 -> {2,3,4,5,6} => all 7 cards belong to 1 transitive component!
+        let rep = analyze_card_network_native(&CardNetworkRequest {
+            node_count: 8,
+            edge_src: vec![0, 1, 1, 1, 1, 1],
+            edge_dst: vec![1, 2, 3, 4, 5, 6],
+        });
+        assert!(!rep.has_cycle);
+        assert_eq!(rep.components.len(), 2); // 7-card chain + 1 isolated card #7
+        let chain_cid = rep.component_by_node[0];
+        for i in 0..7 {
+            assert_eq!(rep.component_by_node[i], chain_cid);
+        }
+        assert_ne!(rep.component_by_node[7], chain_cid);
+        assert!(rep.pos_x[2] > rep.pos_x[1] && rep.pos_x[1] > rep.pos_x[0]);
     }
 }
